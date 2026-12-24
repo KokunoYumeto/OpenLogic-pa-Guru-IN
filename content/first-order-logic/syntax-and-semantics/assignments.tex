@@ -1,0 +1,361 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: assignments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{ass}
+
+\olsection{ਚਲ-ਨਿਯੁਕਤੀਆਂ}
+
+\begin{explain}
+!!{variable}-ਨਿਯੁਕਤੀ~$s$ \emph{ਹਰੇਕ} ਚਲ ਨੂੰ ਮੁੱਲ ਦਿੰਦੀ ਹੈ, ਅਤੇ ਚਲ ਅਨੰਤ ਹਨ।
+ਸਾਫ਼ ਹੈ ਕਿ ਇਹ ਕਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਅਸੀਂ !!{variable}-ਨਿਯੁਕਤੀਆਂ ਲਈ ਇਹ ਸ਼ਰਤ
+ਸਿਰਫ਼ ਇਸ ਲਈ ਰੱਖਦੇ ਹਾਂ ਕਿ ਉਹ ਹਰੇਕ !![obl]{variable} ਨੂੰ ਮੁੱਲ ਦੇਣ ਨਾਲ
+ਸਾਡਾ ਕੰਮ ਬਹੁਤ ਸੌਖਾ ਕਰ ਦਿੰਦੀਆਂ ਹਨ। ਪਦ~$t$ ਦਾ ਮੁੱਲ ਕੀ ਹੈ ਅਤੇ ਕੋਈ
+!!{formula}~$!A$ ਕਿਸੇ !![obl]{structure} ਵਿੱਚ~$s$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸੰਤੁਸ਼ਟ
+ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਸਿਰਫ਼ ਉਹਨਾਂ ਮੁੱਲਾਂ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਜਿਹੜੇ $s$,
+ਪਦ~$t$ ਵਿਚਲੇ !![obl]{variable}s ਅਤੇ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਮੁਕਤ !![obl]{variable}s
+ਨੂੰ ਦਿੰਦੀ ਹੈ। ਅਗਲੇ ਦੋ ਸਾਧਯਾਂ ਵਿੱਚ ਇਹੀ ਗੱਲ ਕਹੀ ਗਈ ਹੈ। ``ਨਿਰਭਰ ਕਰਦਾ ਹੈ''
+ਦਾ ਮਤਲਬ ਪੱਕਾ ਕਰਨ ਲਈ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇ ਦੋ ਚਲ-ਨਿਯੁਕਤੀਆਂ ਪਦ~$t$
+ਦੇ ਹਰੇਕ ਚਲ ਨੂੰ ਇੱਕੋ ਮੁੱਲ ਦੇਣ, ਤਾਂ ਉਹਨਾਂ ਨਾਲ ਪਦ ਦਾ ਮੁੱਲ ਵੀ ਇੱਕੋ ਹੋਵੇਗਾ।
+ਅਤੇ ਜੇ ਦੋ ਚਲ-ਨਿਯੁਕਤੀਆਂ $!A$ ਦੇ ਹਰੇਕ ਮੁਕਤ ਚਲ ਨੂੰ ਇੱਕੋ ਮੁੱਲ ਦੇਣ, ਤਾਂ
+$!A$ ਇੱਕ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਦੂਜੀ ਦੇ ਹਵਾਲੇ ਨਾਲ
+ਸੰਤੁਸ਼ਟ ਹੋਵੇ।
+\end{explain}
+
+\begin{prop}\ollabel{prop:valindep}
+ਜੇਕਰ ਪਦ~$t$ ਦੇ !!{variable}s, ਚਲਾਂ $x_1$, \dots,~$x_n$ ਵਿੱਚੋਂ ਹਨ ਅਤੇ
+$i = 1$, \dots,~$n$ ਲਈ $s_1(x_i) = s_2(x_i)$ ਹੈ, ਤਾਂ
+$\Value{t}{M}[s_1]
+= \Value{t}{M}[s_2]$।
+\end{prop}
+
+\begin{proof}
+ਪਦ~$t$ ਦੀ ਪੇਚੀਦਗੀ 'ਤੇ ਆਗਮਨ ਨਾਲ। ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ $t$ ਜਾਂ ਤਾਂ ਇੱਕ
+!!{constant} ਹੈ ਜਾਂ ਚਲਾਂ~$x_1$, \dots,~$x_n$ ਵਿੱਚੋਂ ਇੱਕ ਹੈ।
+ਜੇਕਰ $t
+= c$ ਹੈ, ਤਾਂ $\Value{t}{M}[s_1] = \Assign{c}{M} = \Value{t}{M}[s_2]$।
+ਜੇਕਰ $t = x_i$ ਹੈ, ਤਾਂ ਸਾਧਯ ਦੀ ਪਰਿਕਲਪਨਾ ਤੋਂ $s_1(x_i) = s_2(x_i)$ ਹੈ,
+ਅਤੇ ਇਸ ਲਈ $\Value{t}{M}[s_1] = s_1(x_i) = s_2(x_i) = \Value{t}{M}[s_2]$।
+
+ਆਗਮਨ ਕਦਮ ਲਈ ਮੰਨ ਲਓ ਕਿ $t = \Atom{f}{t_1, \dots, t_k}$ ਹੈ
+ਅਤੇ ਦਾਅਵਾ ਪਦਾਂ $t_1$, \dots, $t_k$ ਲਈ ਸੱਚ ਹੈ। ਤਾਂ
+\begin{align*}
+  \Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]).
+\intertext{ਹਰੇਕ $j = 1$, \dots,~$k$ ਲਈ, ਪਦ~$t_j$ ਦੇ !!{variable}s, ਚਲਾਂ $x_1$, \dots,~$x_n$ ਵਿੱਚੋਂ ਹਨ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Value{t_j}{M}[s_1] = \Value{t_j}{M}[s_2]$। ਸੋ,}
+\Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]) \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_2], \dots, \Value{t_k}{M}[s_2]) \\
+  & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_2] = \Value{t}{M}[s_2].
+\end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:satindep}
+ਜੇਕਰ ਫ਼ਾਰਮੂਲੇ $!A$ ਦੇ ਮੁਕਤ !!{variable}s, ਚਲਾਂ $x_1$, \dots,~$x_n$
+ਵਿੱਚੋਂ ਹਨ ਅਤੇ $i = 1$, \dots,~$n$ ਲਈ $s_1(x_i) = s_2(x_i)$ ਹੈ,
+ਤਾਂ $\Sat{M}{!A}[s_1]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!A}[s_2]$।
+\end{prop}
+
+\begin{proof}
+ਅਸੀਂ ਫ਼ਾਰਮੂਲੇ $!A$ ਦੀ ਪੇਚੀਦਗੀ 'ਤੇ ਆਗਮਨ ਵਰਤਦੇ ਹਾਂ। ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ
+$!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਫ਼ਾਰਮੂਲਾ $!A$ ਇਹਨਾਂ ਵਿੱਚੋਂ ਹੋ ਸਕਦਾ ਹੈ:
+\iftag{prvTrue}{$\ltrue$,}{}
+\iftag{prvFalse}{$\lfalse$,}{}
+ਕਿਸੇ $k$ ਥਾਵਾਂ ਵਾਲੇ ਵਿਧੇਅ-ਚਿੰਨ੍ਹ $R$ ਅਤੇ ਪਦਾਂ $t_1$, \dots,~$t_k$
+ਲਈ $\Atom{R}{t_1, \dots, t_k}$, ਜਾਂ ਪਦਾਂ $t_1$ ਅਤੇ~$t_2$ ਲਈ
+$\eq[t_1][t_2]$। ਪਿਛਲੀਆਂ ਦੋਹਾਂ ਸਥਿਤੀਆਂ ਵਿੱਚ ਅਸੀਂ !![obl]{biconditional}
+ਦੀ ਸਿਰਫ਼ ਸਿੱਧੀ ਦਿਸ਼ਾ ਦਿਖਾਉਂਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਉਲਟੀ ਦਿਸ਼ਾ ਦਾ ਸਬੂਤ ਇਸੇ ਤਰ੍ਹਾਂ ਹੈ।
+
+\begin{enumerate}
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\Sat{M}{\indfrm}[s_1]$ ਵੀ ਹੈ ਅਤੇ
+    $\Sat{M}{\indfrm}[s_2]$ ਵੀ।}}{}
+
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{$\Sat/{M}{!A}[s_1]$ ਵੀ ਹੈ ਅਤੇ
+    $\Sat/{M}{!A}[s_2]$ ਵੀ।}}{}
+
+\item
+  \indcase{!A}{\Atom{R}{t_1, \ldots, t_k}}{ਮੰਨ ਲਓ $\Sat{M}{\indfrm}[s_1]$
+    ਹੈ। ਤਾਂ
+\[
+    \langle \Value{t_1}{M}[s_1], \ldots, \Value{t_k}{M}[s_1] \rangle
+    \in \Assign{R}{M}.
+    \]
+    \olref{prop:valindep} ਤੋਂ, ਹਰੇਕ $i = 1$, \dots,~$k$ ਲਈ
+    $\Value{t_i}{M}[s_1] =
+    \Value{t_i}{M}[s_2]$ ਹੈ। ਸੋ ਸਾਨੂੰ
+    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    \in \Assign{R}{M}$ ਵੀ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ $\Sat{M}{\indfrm}[s_2]$।}
+\item
+  \indcase{!A}{\eq[t_1][t_2]}{ਮੰਨ ਲਓ $\Sat{M}{\indfrm}[s_1]$ ਹੈ।
+    ਤਾਂ $\Value{t_1}{M}[s_1] = \Value{t_2}{M}[s_1]$ ਹੈ। ਸੋ,
+\begin{align*}
+      \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
+      & \text{(\olref{prop:valindep} ਤੋਂ)} \\
+      & = \Value{t_2}{M}[s_1] 
+      & \text{(ਕਿਉਂਕਿ $\Sat{M}{\eq[t_1][t_2]}[s_1]$ ਹੈ)}\\
+      &= \Value{t_2}{M}[s_2]
+      & \text{(\olref{prop:valindep} ਤੋਂ),}
+    \end{align*}
+    ਇਸ ਲਈ $\Sat{M}{\eq[t_1][t_2]}[s_2]$ ਹੈ।}
+\end{enumerate}
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ~$!A$ ਤੋਂ ਘੱਟ ਪੇਚੀਦਾ ਹਰੇਕ !![obl]{formula} $!B$ ਲਈ
+$\Sat{M}{!B}[s_1]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!B}[s_2]$।
+ਆਗਮਨ ਕਦਮ ਵਿੱਚ ਅਸੀਂ~$!A$ ਦੇ ਮੁੱਖ ਸੰਯੋਜਕ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ।
+ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ !![obl]{biconditional} ਦੀ ਸਿਰਫ਼ ਸਿੱਧੀ ਦਿਸ਼ਾ
+ਦਿਖਾਉਂਦੇ ਹਾਂ; ਉਲਟੀ ਦਿਸ਼ਾ ਦਾ ਸਬੂਤ ਇਸੇ ਤਰ੍ਹਾਂ ਹੈ। ਪਰਿਮਾਣਵਾਚਕਾਂ ਵਾਲੀਆਂ
+ਸਥਿਤੀਆਂ ਤੋਂ ਬਿਨਾਂ, ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ~$!A$ ਦੇ
+!![obl]{subformula}s~$!B$ 'ਤੇ ਲਾਗੂ ਕਰਦੇ ਹਾਂ। ਫ਼ਾਰਮੂਲੇ~$!B$ ਦੇ ਮੁਕਤ
+ਚਲ, ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਮੁਕਤ ਚਲਾਂ ਵਿੱਚੋਂ ਹਨ। ਇਸ ਲਈ ਜੇਕਰ $s_1$ ਅਤੇ $s_2$,
+ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਮੁਕਤ ਚਲਾਂ ਨੂੰ ਇੱਕੋ ਮੁੱਲ ਦਿੰਦੀਆਂ ਹਨ, ਤਾਂ ਉਹ~$!B$ ਦੇ ਮੁਕਤ
+ਚਲਾਂ ਨੂੰ ਵੀ ਇੱਕੋ ਮੁੱਲ ਦਿੰਦੀਆਂ ਹਨ। ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ~$!B$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+
+\begin{enumerate}
+\tagitem{defNot}{}{%
+  \iftag{probNot}{%
+    \indcase!{!A}{\lnot !B}{}}{%
+    \indcase{!A}{\lnot !B}{ਜੇਕਰ $\Sat{M}{\indfrm}[s_1]$ ਹੈ, ਤਾਂ
+      $\Sat/{M}{!B}[s_1]$ ਹੈ। ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\Sat/{M}{!B}[s_2]$, ਅਤੇ ਇਸ ਲਈ $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defAnd}{}{%
+  \iftag{probAnd}{%
+    \indcase!{!A}{!B \land !C}{}}{%
+    \indcase{!A}{!B \land !C}{ਜੇਕਰ $\Sat{M}{\indfrm}[s_1]$ ਹੈ, ਤਾਂ
+      $\Sat{M}{!B}[s_1]$ ਅਤੇ $\Sat{M}{!C}[s_1]$ ਦੋਵੇਂ ਹਨ। ਸੋ ਆਗਮਨ
+      ਪਰਿਕਲਪਨਾ ਤੋਂ $\Sat{M}{!B}[s_2]$ ਅਤੇ $\Sat{M}{!C}[s_2]$ ਦੋਵੇਂ ਹਨ।
+      ਇਸ ਲਈ $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defOr}{}{%
+  \iftag{probOr}{%
+    \indcase!{!A}{!B \lor !C}{}}{%
+    \indcase{!A}{!B \lor !C}{ਜੇਕਰ $\Sat{M}{\indfrm}[s_1]$ ਹੈ, ਤਾਂ
+      $\Sat{M}{!B}[s_1]$ ਜਾਂ $\Sat{M}{!C}[s_1]$ ਹੈ। ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ
+      ਤੋਂ $\Sat{M}{!B}[s_2]$ ਜਾਂ $\Sat{M}{!C}[s_2]$ ਹੈ। ਇਸ ਲਈ
+      $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defIf}{}{%
+  \iftag{probIf}{%
+    \indcase!{!A}{!B \lif !C}{}}{%
+    \indcase{!A}{!B \lif !C}{ਜੇਕਰ $\Sat{M}{\indfrm}[s_1]$ ਹੈ, ਤਾਂ
+    $\Sat/{M}{!B}[s_1]$ ਜਾਂ $\Sat{M}{!C}[s_1]$ ਹੈ। ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ
+    ਤੋਂ $\Sat/{M}{!B}[s_2]$ ਜਾਂ $\Sat{M}{!C}[s_2]$ ਹੈ। ਇਸ ਲਈ
+    $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defIff}{}{%
+  \iftag{probIff}{%
+    \indcase!{!A}{!B \liff !C}{}}{%
+    \indcase{!A}{!B \liff !C}{ਜੇਕਰ $\Sat{M}{\indfrm}[s_1]$ ਹੈ, ਤਾਂ ਜਾਂ
+      $\Sat{M}{!B}[s_1]$ ਅਤੇ $\Sat{M}{!C}[s_1]$ ਦੋਵੇਂ ਹਨ, ਜਾਂ
+      $\Sat/{M}{!B}[s_1]$ ਅਤੇ $\Sat/{M}{!C}[s_1]$ ਦੋਵੇਂ ਹਨ। ਆਗਮਨ
+      ਪਰਿਕਲਪਨਾ ਤੋਂ ਜਾਂ $\Sat{M}{!B}[s_2]$ ਅਤੇ $\Sat{M}{!C}[s_2]$
+      ਦੋਵੇਂ ਹਨ, ਜਾਂ $\Sat/{M}{!B}[s_2]$ ਅਤੇ $\Sat/{M}{!C}[s_2]$
+      ਦੋਵੇਂ ਹਨ। ਦੋਹਾਂ ਸਥਿਤੀਆਂ ਵਿੱਚ $\Sat{M}{\indfrm}[s_2]$ ਹੈ।}}}
+
+\tagitem{defEx}{}{%
+  \iftag{probEx}{%
+    \indcase!{!A}{\lexists[x][!B]}{}}{%
+    \indcase{!A}{\lexists[x][!B]}{ਜੇਕਰ $\Sat{M}{\indfrm}[s_1]$ ਹੈ,
+      ਤਾਂ ਅਜਿਹਾ ਇੱਕ $m \in \Domain{M}$ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$
+      ਹੈ। ਮੰਨ ਲਓ $s_1' = \Subst{s_1}{m}{x}$ ਅਤੇ $s_2' =
+      \Subst{s_2}{m}{x}$। ਫ਼ਾਰਮੂਲੇ~$!B$ ਦੇ ਮੁਕਤ ਚਲ, ਚਲਾਂ $x_1$,
+      \dots, $x_n$ ਅਤੇ $x$ ਵਿੱਚੋਂ ਹਨ। $s_1'(x_i) = s_2'(x_i)$
+      ਹੈ, ਕਿਉਂਕਿ $s_1'$ ਅਤੇ $s_2'$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $s_1$ ਅਤੇ~$s_2$ ਦੇ
+      $x$-ਰੂਪ ਹਨ, ਅਤੇ ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $s_1(x_i) = s_2(x_i)$ ਹੈ।
+      ਅਸੀਂ $s_1'$ ਅਤੇ~$s_2'$ ਜਿਵੇਂ ਤੈਅ ਕੀਤੀਆਂ ਹਨ, ਉਸ ਤੋਂ $s_1'(x) = s_2'(x) = m$।
+      ਤਾਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ, ਫ਼ਾਰਮੂਲੇ $!B$ ਅਤੇ ਚਲ-ਨਿਯੁਕਤੀਆਂ $s_1'$ ਅਤੇ $s_2'$
+      'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਇਸ ਲਈ $\Sat{M}{!B}[s_2']$ ਹੈ।
+      ਸੋ, ਕਿਉਂਕਿ $s_2' = \Subst{s_2}{m}{x}$ ਹੈ, ਅਜਿਹਾ ਇੱਕ
+      $m \in \Domain{M}$ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$
+      ਹੈ, ਅਤੇ ਇਸ ਲਈ $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defAll}{}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B]}{}}{%
+    \indcase{!A}{\lforall[x][!B]}{ਜੇਕਰ $\Sat{M}{\indfrm}[s_1]$ ਹੈ, ਤਾਂ
+      ਹਰੇਕ $m \in \Domain{M}$ ਲਈ $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$ ਹੈ।
+      ਅਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਹਰੇਕ $m \in \Domain{M}$ ਲਈ
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ ਵੀ ਹੈ। ਸੋ ਕੋਈ ਵੀ $m \in \Domain{M}$
+      ਲਓ, ਅਤੇ $s_1' = \Subst{s}{m}{x}$ ਅਤੇ $s_2' =
+      \Subst{s}{m}{x}$ ਨੂੰ ਦੇਖੋ। ਸਾਨੂੰ $\Sat{M}{!B}[s_1']$ ਮਿਲਦਾ ਹੈ।
+      ਫ਼ਾਰਮੂਲੇ~$!B$ ਦੇ ਮੁਕਤ ਚਲ, ਚਲਾਂ $x_1$, \dots, $x_n$ ਅਤੇ $x$ ਵਿੱਚੋਂ
+      ਹਨ। $s_1'(x_i) = s_2'(x_i)$ ਹੈ, ਕਿਉਂਕਿ $s_1'$ ਅਤੇ $s_2'$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $s_1$ ਅਤੇ~$s_2$ ਦੇ $x$-ਰੂਪ ਹਨ, ਅਤੇ ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ,
+      $s_1(x_i) = s_2(x_i)$ ਹੈ। ਅਸੀਂ $s_1'$ ਅਤੇ~$s_2'$ ਜਿਵੇਂ ਤੈਅ ਕੀਤੀਆਂ
+      ਹਨ, ਉਸ ਤੋਂ $s_1'(x) = s_2'(x) = m$ ਹੈ। ਤਾਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ,
+      ਫ਼ਾਰਮੂਲੇ~$!B$ ਅਤੇ ਚਲ-ਨਿਯੁਕਤੀਆਂ $s_1'$ ਅਤੇ $s_2'$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ
+      ਹੈ, ਅਤੇ ਸਾਨੂੰ $\Sat{M}{!B}[s_2']$ ਮਿਲਦਾ ਹੈ। ਇਹ ਗੱਲ ਹਰੇਕ
+      $m \in \Domain{M}$ ਲਈ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਭਾਵ ਸਾਰੇ~$m \in
+      \Domain{M}$ ਲਈ $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ ਹੈ। ਇਸ ਲਈ
+      $\Sat{M}{\indfrm}[s_2]$।}}}
+\end{enumerate}
+ਆਗਮਨ ਤੋਂ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ ਕਿ ਜਦੋਂ ਵੀ ਫ਼ਾਰਮੂਲੇ $!A$ ਦੇ ਮੁਕਤ !!{variable}s,
+ਚਲਾਂ $x_1$, \dots, $x_n$ ਵਿੱਚੋਂ ਹੋਣ ਅਤੇ $i = 1$, \dots,~$n$ ਲਈ
+$s_1(x_i)=s_2(x_i)$ ਹੋਵੇ, ਤਾਂ $\Sat{M}{!A}[s_1]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!A}[s_2]$।
+\end{proof}
+
+\begin{probtag}{probNot,probOr,probAnd,probIf,probIff,probEx,probAll}
+\olref[fol][syn][ass]{prop:satindep} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{probtag}
+
+\begin{explain}
+!![obl]{sentence}s ਵਿੱਚ ਕੋਈ ਵੀ ਮੁਕਤ ਚਲ ਨਹੀਂ ਹੁੰਦਾ। ਇਸ ਲਈ ਕੋਈ ਵੀ ਦੋ
+ਚਲ-ਨਿਯੁਕਤੀਆਂ ਕਿਸੇ ਵਾਕ ਦੇ ਸਾਰੇ (ਸਿਫ਼ਰ) ਮੁਕਤ ਚਲਾਂ ਨੂੰ ਇੱਕੋ ਮੁੱਲ ਦਿੰਦੀਆਂ ਹਨ।
+ਜਿਹੜਾ ਸਾਧਯ ਅਸੀਂ ਹੁਣੇ ਸਿੱਧ ਕੀਤਾ ਹੈ, ਉਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਕਿਸੇ ਬਣਤਰ ਵਿੱਚ
+!!{sentence} ਕਿਸੇ ਚਲ-ਨਿਯੁਕਤੀ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਸ ਗੱਲ ਦਾ
+ਚਲ-ਨਿਯੁਕਤੀ ਨਾਲ ਕੋਈ ਲੈਣਾ-ਦੇਣਾ ਨਹੀਂ। ਅਸੀਂ ਇਹ ਗੱਲ ਦਰਜ ਕਰ ਲੈਂਦੇ ਹਾਂ।
+ਇਸੇ ਦੇ ਅਧਾਰ 'ਤੇ ਅੱਗੇ ਅਸੀਂ ਕਿਸੇ !![obl]{structure} ਵਿੱਚ !![obl]{sentence}
+ਦੇ ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ (ਚਲ-ਨਿਯੁਕਤੀ ਦਾ ਜ਼ਿਕਰ ਕੀਤੇ ਬਿਨਾਂ)।
+\end{explain}
+
+\begin{cor}
+\ollabel{cor:sat-sentence}
+ਜੇਕਰ $!A$ ਇੱਕ !!{sentence} ਹੈ ਅਤੇ $s$ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ, ਤਾਂ ਹਰੇਕ
+ਚਲ-ਨਿਯੁਕਤੀ~$s'$ ਲਈ $\Sat{M}{!A}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!A}[s']$।
+\end{cor}
+
+\begin{proof}
+ਕੋਈ ਵੀ ਚਲ-ਨਿਯੁਕਤੀ $s'$ ਲਓ। ਕਿਉਂਕਿ $!A$ ਇੱਕ !!{sentence} ਹੈ, ਉਸ ਵਿੱਚ
+ਕੋਈ ਵੀ ਮੁਕਤ ਚਲ ਨਹੀਂ। ਸੋ ਜ਼ਾਹਰ ਹੈ ਕਿ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ~$s'$ ਫ਼ਾਰਮੂਲੇ~$!A$
+ਦੇ ਹਰੇਕ ਮੁਕਤ ਚਲ ਨੂੰ ਉਹੀ ਮੁੱਲ ਦਿੰਦੀ ਹੈ ਜੋ~$s$ ਦਿੰਦੀ ਹੈ। ਇਸ ਲਈ
+\olref{prop:satindep} ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੈ, ਅਤੇ $\Sat{M}{!A}[s]$ ਜੇਕਰ ਅਤੇ
+ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!A}[s']$।
+\end{proof}
+
+\begin{defn}
+\ollabel{defn:satisfaction}
+ਜੇਕਰ $!A$ ਇੱਕ !!{sentence} ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ !!{structure}~$\Struct M$
+ਵਾਕ~$!A$ ਨੂੰ \emph{ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ}, $\Sat{M}{!A}$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $\Sat{M}{!A}[s]$ ਹੋਵੇ।
+\end{defn}
+
+ਜੇ $\Sat{M}{!A}$ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ ਸਿੱਧਾ ਇਹ ਵੀ ਕਹਿੰਦੇ ਹਾਂ ਕਿ
+\emph{$!A$ ਬਣਤਰ~$\Struct{M}$ ਵਿੱਚ ਸੱਚ ਹੈ}। ਇੱਕ-ਇੱਕ !![obl]{sentence}
+ਲਈ ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀ ਗੱਲ ਅਸੀਂ ਸਹਿਜੇ ਹੀ !![obl]{sentence}s ਦੇ ਸਮੂਹਾਂ ਲਈ ਵੀ
+ਕਰ ਸਕਦੇ ਹਾਂ।
+
+\begin{defn}
+\ollabel{defn:sat}
+ਜੇਕਰ $\Gamma$, !![obl]{sentence}s ਦਾ ਸਮੂਹ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ
+!!{structure}~$\Struct M$ ਸਮੂਹ~$\Gamma$ ਨੂੰ \emph{ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ},
+$\Sat{M}{\Gamma}$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ $!A \in \Gamma$ ਲਈ
+$\Sat{M}{!A}$ ਹੋਵੇ।
+\end{defn}
+
+\begin{prop}\ollabel{prop:sentence-sat-true}
+ਮੰਨ ਲਓ $\Struct{M}$ ਇੱਕ !!{structure}, $!A$ ਇੱਕ !!{sentence}, ਅਤੇ $s$
+ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ। $\Sat{M}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!A}[s]$।
+\end{prop}
+
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ass]{prop:sentence-sat-true} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prop}\ollabel{prop:sat-quant}
+ਮੰਨ ਲਓ ਫ਼ਾਰਮੂਲੇ $!A(x)$ ਵਿੱਚ ਸਿਰਫ਼ $x$ ਮੁਕਤ ਹੈ ਅਤੇ $\Struct M$
+ਇੱਕ !!{structure} ਹੈ। ਤਾਂ:
+\begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$\Sat{M}{\lexists[x][!A(x)]}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ
+      ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $\Sat{M}{!A(x)}[s]$ ਹੋਵੇ।}{}
+    \tagitem{prvAll}{$\Sat{M}{\lforall[x][!A(x)]}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ
+      ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $\Sat{M}{!A(x)}[s]$ ਹੋਵੇ।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ass]{prop:sat-quant} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prob}
+\DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}
+ਮੰਨ ਲਓ $\Lang L$ ਅਜਿਹੀ ਭਾਸ਼ਾ ਹੈ ਜਿਸ ਵਿੱਚ ਕੋਈ ਵੀ !!{function} ਨਹੀਂ।
+ਇੱਕ !!{structure}~$\Struct M$, ਇੱਕ !!{constant} $c$ ਅਤੇ ਇੱਕ ਤੱਤ
+$a \in \Domain M$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ $\Struct M[a/c]$ ਉਹ !!{structure} ਹੈ
+ਜਿਹੜੀ ਬਣਤਰ~$\Struct M$ ਵਰਗੀ ਹੀ ਹੈ, ਸਿਰਫ਼ $\Assign{c}{M[a/c]} = a$ ਹੈ।
+!![obl]{sentence}s~$!A$ ਲਈ $\Struct M \VDash !A$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿਓ:
+\begin{enumerate}
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ $\Struct{M} \VDash \indfrm$।}}{}
+
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\Struct{M} \VDash \indfrm$।}}{}
+
+\item \indcase{!A}{\Atom{R}{d_1, \dots, d_n}}{$\Struct M \VDash \indfrm$
+  ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\langle \Assign{d_1}{M}, \dots, \Assign{d_n}{M} \rangle \in
+  \Assign{R}{M}$।}
+
+\item \indcase{!A}{\eq[d_1][d_2]}{$\Struct M \VDash \indfrm$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  $\Assign{d_1}{M} = \Assign{d_2}{M}$।}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}{$\Struct{M} \VDash \indfrm$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    ਇਹ ਸੱਚ ਨਾ ਹੋਵੇ ਕਿ $\Struct{M} \VDash {!B}$।}}{}
+
+\tagitem{prvAnd}{%
+  \indcase{!A}{(!B \land !C)}{$\Struct{M} \VDash
+    \indfrm$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Struct{M} \VDash!B$ ਵੀ ਹੋਵੇ
+    ਅਤੇ $\Struct{M} \VDash !C$ ਵੀ।}}{}
+
+\tagitem{prvOr}{%
+  \indcase{!A}{(!B \lor !C)}{$\Struct{M} \VDash \indfrm$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\Struct{M} \VDash !B$ ਜਾਂ $\Struct{M} \VDash !C$ ਹੋਵੇ (ਜਾਂ ਦੋਵੇਂ ਹੋਣ)।}}{}
+
+\tagitem{prvIf}{%
+  \indcase{!A}{(!B \lif !C)}{$\Struct{M} \VDash \indfrm$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\Struct {M} \VDash !B$ ਨਾ ਹੋਵੇ ਜਾਂ $\Struct M \VDash !C$ ਹੋਵੇ
+    (ਜਾਂ ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹੋਣ)।}}{}
+
+\tagitem{prvIff}{%
+  \indcase{!A}{(!B \liff !C)}{$\Struct{M} \VDash {\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    ਜਾਂ ਤਾਂ $\Struct{M} \VDash {!B}$ ਅਤੇ $\Struct{M} \VDash {!C}$ ਦੋਵੇਂ ਹੋਣ,
+    ਜਾਂ ਨਾ $\Struct{M} \VDash {!B}$ ਹੋਵੇ, ਨਾ $\Struct{M} \VDash {!C}$।}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[x][!B]}{ਜੇਕਰ $c$, ਫ਼ਾਰਮੂਲੇ~$!B$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ,
+    ਤਾਂ $\Struct{M} \VDash {\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ
+    $a \in \Domain{M}$ ਲਈ $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$ ਹੋਵੇ।}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[x][!B]}{ਜੇਕਰ $c$, ਫ਼ਾਰਮੂਲੇ~$!B$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ,
+    ਤਾਂ $\Struct{M} \VDash
+  {\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ $a \in \Domain M$ ਹੈ ਜਿਸ ਲਈ
+    $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$ ਹੋਵੇ।}}{}
+\end{enumerate}
+ਮੰਨ ਲਓ $x_1$, \dots, $x_n$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਸਾਰੇ ਮੁਕਤ !!{variable}s
+ਹਨ, $c_1$, \dots, $c_n$ ਅਜਿਹੇ ਅਚਲ-ਚਿੰਨ੍ਹ ਹਨ ਜਿਹੜੇ~$!A$ ਵਿੱਚ ਨਹੀਂ
+ਆਉਂਦੇ, $a_1$, \dots, $a_n \in \Domain M$ ਹਨ, ਅਤੇ $s(x_i) = a_i$ ਹੈ।
+
+ਦਿਖਾਓ ਕਿ $\Sat{M}{!A}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Struct M[a_1/c_1,\dots,a_n/c_n]
+\VDash \Subst{\Subst{!A}{c_1}{x_1}\dots}{c_n}{x_n}$।
+
+(ਇਹ ਸਵਾਲ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਅਜਿਹੇ ਅਰਥ-ਨਿਯਮ ਦਿੱਤੇ ਜਾ
+ਸਕਦੇ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਚਲ-ਨਿਯੁਕਤੀਆਂ ਦੀ ਲੋੜ ਨਾ ਪਵੇ।)
+\end{prob}
+
+\begin{prob}
+ਮੰਨ ਲਓ $f$ ਇੱਕ ਫਲਨ-ਚਿੰਨ੍ਹ ਹੈ ਜਿਹੜਾ~$!A(x,y)$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।
+ਦਿਖਾਓ ਕਿ ਅਜਿਹੀ ਇੱਕ !!{structure}~$\Struct{M}$ ਹੈ ਜਿਸ ਲਈ
+$\Sat{M}{\lforall[x][\lexists[y][!A(x,y)]]}$ ਹੋਵੇ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਅਜਿਹੀ ਇੱਕ ਬਣਤਰ~$\Struct
+M'$ ਹੈ ਜਿਸ ਲਈ $\Sat{M'}{\lforall[x][!A(x,f(x))]}$ ਹੋਵੇ।
+
+(ਇਹ ਸਵਾਲ ਉਸ ਥਿਊਰਮ ਦੀ ਇੱਕ ਖ਼ਾਸ ਸਥਿਤੀ ਹੈ ਜਿਸਨੂੰ ਸਕੋਲਮ ਦੀ ਥਿਊਰਮ ਕਹਿੰਦੇ
+ਹਨ। ਫ਼ਾਰਮੂਲੇ $\lforall[x][!A(x,f(x))]$ ਨੂੰ
+$\lforall[x][\lexists[y][!A(x,y)]]$ ਦਾ ਇੱਕ \emph{ਸਕੋਲਮ ਨਾਰਮਲ ਰੂਪ}
+(Skolem normal form) ਕਹਿੰਦੇ ਹਨ।)
+\end{prob}
+
+\end{document}

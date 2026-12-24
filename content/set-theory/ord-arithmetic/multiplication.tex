@@ -1,0 +1,115 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ord-arithmetic}{mult}
+
+\olsection{ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਗੁਣਾ}
+
+ਹੁਣ ਅਸੀਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਗੁਣੇ ਵੱਲ ਆਉਂਦੇ ਹਾਂ, ਅਤੇ ਇੱਥੇ ਵੀ ਤਰੀਕਾ
+ਜੋੜ ਵਰਗਾ ਹੀ ਹੈ। ਸੋ ਮੰਨ ਲਓ ਕਿ ਅਸੀਂ $\alpha$ ਨੂੰ~$\beta$ ਨਾਲ
+ਗੁਣਾ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਇਸ ਲਈ ਤੁਸੀਂ ਇੱਕ ਆਇਤਾਕਾਰ ਜਾਲੀ ਸੋਚ ਸਕਦੇ
+ਹੋ ਜਿਸਦੀ ਚੌੜਾਈ $\alpha$ ਅਤੇ ਉਚਾਈ $\beta$ ਹੈ। ਹੁਣ $\alpha$ ਅਤੇ
+$\beta$ ਦਾ ਗੁਣਨਫਲ ਇਉਂ ਮਿਲਦਾ ਹੈ: ਪਹਿਲਾਂ ਇੱਕ ਕਤਾਰ ਦੇ ਨਾਲ-ਨਾਲ
+ਚੱਲੋ, ਫਿਰ ਅਗਲੀ ਕਤਾਰ ਵਿੱਚੋਂ ਲੰਘੋ\ldots{} ਅਤੇ ਇਉਂ ਸਾਰੀ ਜਾਲੀ ਵਿੱਚੋਂ
+ਲੰਘ ਜਾਓ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, $\beta$ ਦੇ \emph{ਹਰੇਕ} ਤੱਤ ਦੀ ਥਾਂ
+$\alpha$ ਦੀ ਇੱਕ ਕਾਪੀ ਰੱਖਣ ਨਾਲ $\alpha$ ਅਤੇ $\beta$ ਦਾ ਗੁਣਨਫਲ
+ਮਿਲਦਾ ਹੈ।
+
+ਇਸਨੂੰ ਰਸਮੀ ਰੂਪ ਦੇਣ ਲਈ ਅਸੀਂ $\alpha$ ਅਤੇ $\beta$ ਦੇ ਕਾਰਟੀਜ਼ੀਅਨ
+ਗੁਣਨਫਲ 'ਤੇ ਬੱਸ ਸ਼ਬਦਕੋਸ਼ ਵਾਲਾ ਕ੍ਰਮ ਉਲਟੇ ਪਾਸਿਓਂ ਵਰਤਦੇ ਹਾਂ:
+
+\begin{defn}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha, \beta$ ਲਈ, ਉਹਨਾਂ ਦਾ ਗੁਣਨਫਲ
+$\alpha \ordtimes \beta = \ordtype{\alpha \times \beta, \rlexless}$ ਹੈ।
+\end{defn}
+\noindent
+ਸਾਨੂੰ ਫਿਰ ਪੱਕਾ ਕਰਨਾ ਪਵੇਗਾ ਕਿ ਇਹ ਪਰਿਭਾਸ਼ਾ ਠੀਕ ਹੈ:
+
+\begin{lem}\ollabel{ordtimeslessiswo}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha$ ਅਤੇ $\beta$ ਲਈ,
+$\tuple{\alpha \times \beta, \rlexless}$ ਇੱਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਬਿਲਕੁਲ \olref[add]{ordsumlessiswo} ਵਾਂਗ।
+\end{proof}
+\noindent
+ਅਤੇ ਇਹ ਸਿੱਧ ਕਰਨਾ ਔਖਾ ਨਹੀਂ ਕਿ ਗੁਣਾ ਇਸ ਤਰ੍ਹਾਂ ਚੱਲਦਾ ਹੈ:
+
+\begin{lem}\ollabel{ordtimesrecursion}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha, \beta$ ਲਈ:
+\begin{align*}
+	\alpha \ordtimes 0 &= 0\\
+	\alpha \ordtimes (\beta \ordplus 1) &= 
+		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{ਜਦੋਂ $\beta$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+ਸੱਚਮੁੱਚ, ਜਿਵੇਂ ਜੋੜ ਵਿੱਚ ਕੀਤਾ ਸੀ, ਉਵੇਂ ਹੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦੀ
+ਥਾਂ ਅਸੀਂ ਰਿਕਰਸ਼ਨ ਦੀਆਂ ਇਹਨਾਂ ਸਮੀਕਰਨਾਂ ਨਾਲ ਵੀ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਗੁਣੇ
+ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਸੀ। ਅਤੇ ਜੋੜ ਵਾਂਗ ਹੀ ਇੱਥੇ ਵੀ ਕੁਝ ਗੁਣ
+ਜਾਣੇ-ਪਛਾਣੇ ਹਨ:
+
+\begin{lem}\ollabel{ordinalmultiplicationisnice}
+ਜੇਕਰ $\alpha, \beta, \gamma$ ਕ੍ਰਮ-ਸੂਚਕ ਹਨ, ਤਾਂ:
+\begin{enumerate}
+	\item\ollabel{ordtimes1} ਜੇਕਰ $\alpha \neq 0$ ਅਤੇ $\beta < \gamma$,
+	ਤਾਂ $\alpha \ordtimes \beta < \alpha \ordtimes \gamma$;
+	\item\ollabel{ordtimes2} ਜੇਕਰ $\alpha \neq 0$ ਅਤੇ $\alpha \ordtimes
+	\beta = \alpha\ordtimes\gamma$, ਤਾਂ $\beta = \gamma$;
+	\item\ollabel{ordtimes3} $\alpha \ordtimes (\beta \ordtimes
+	\gamma) = (\alpha \ordtimes \beta) \ordtimes \gamma$;
+	\item\ollabel{ordtimes4} ਜੇਕਰ $\alpha \leq \beta$, ਤਾਂ $\alpha
+	\ordtimes \gamma \leq \beta \ordtimes \gamma$;
+	\item\ollabel{ordtimes5} $\alpha \ordtimes (\beta \ordplus
+	\gamma) = (\alpha \ordtimes \beta )\ordplus (\alpha\ordtimes
+	\gamma)$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+ਤੁਸੀਂ ਜੀ ਭਰ ਕੇ ਹੋਰ ਨਤੀਜੇ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹੋ (ਜਾਂ ਲੱਭ ਕੇ ਪੜ੍ਹ ਸਕਦੇ ਹੋ)।
+ਪਰ \olref[ord-arithmetic][add]{ordsumnotcommute} ਨੂੰ ਦੇਖਦਿਆਂ,
+ਅਗਲੀ ਗੱਲ ਤੋਂ ਹੈਰਾਨੀ ਨਹੀਂ ਹੋਣੀ ਚਾਹੀਦੀ:
+
+\begin{prop}
+ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਗੁਣੇ ਵਿੱਚ ਕ੍ਰਮ-ਵਟਾਂਦਰਾ ਗੁਣ ਨਹੀਂ ਹੈ:
+$2 \ordtimes \omega  =
+\omega < \omega \ordtimes 2$।
+\end{prop}
+
+\begin{proof}
+$2 \ordtimes \omega = \supstrict_{n < \omega}(2\ordtimes  n) = \omega \in \supstrict_{n < \omega}(\omega \ordplus n) = \omega \ordplus \omega = \omega \ordtimes 2$।
+\end{proof}
+\noindent
+ਇੱਥੇ ਵੀ ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਕਾਰਨ ਕਾਫ਼ੀ ਸਿੱਧਾ ਹੈ।
+$2
+\ordtimes \omega$ ਦਾ ਹਿਸਾਬ ਲਾਉਣ ਲਈ ਤੁਸੀਂ ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ
+ਸੰਖਿਆ ਦੀ ਥਾਂ ਦੋ ਚੀਜ਼ਾਂ ਰੱਖਦੇ ਹੋ। ਕ੍ਰਮ ਦੀ ਕਿਸਮ ਉਹੀ ਹੋਵੇਗੀ ਜੇ
+ਤੁਸੀਂ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਵਿੱਚ ਸਾਰੀਆਂ ``ਅੱਧੀਆਂ'' ਸੰਖਿਆਵਾਂ ਪਾ
+ਦਿਓ, ਭਾਵ $\Setabs{\nicefrac{n}{2}}{n \in \omega}$ 'ਤੇ ਸੰਖਿਆਵਾਂ
+ਦਾ ਆਮ ਕ੍ਰਮ ਲਓ। ਅਤੇ ਇਉਂ ਕਹੀਏ ਤਾਂ ਸਪਸ਼ਟ ਹੈ ਕਿ ਕ੍ਰਮ ਦੀ ਕਿਸਮ
+ਉਹੀ ਹੈ ਜੋ $\omega$ ਦੀ ਆਪਣੀ ਹੈ। ਪਰ $\omega \ordtimes 2$ ਦਾ
+ਹਿਸਾਬ ਲਾਉਣ ਲਈ ਤੁਸੀਂ $\omega$ ਦੀਆਂ ਦੋ ਕਾਪੀਆਂ ਇੱਕ ਤੋਂ ਬਾਅਦ
+ਇੱਕ ਰੱਖਦੇ ਹੋ।
+
+\begin{prob}
+\olref[sth][ord-arithmetic][mult]{ordtimeslessiswo},
+\olref[sth][ord-arithmetic][mult]{ordtimesrecursion}
+ਅਤੇ
+\olref[sth][ord-arithmetic][mult]{ordinalmultiplicationisnice}
+ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\end{document}

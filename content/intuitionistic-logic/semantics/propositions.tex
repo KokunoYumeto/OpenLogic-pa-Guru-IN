@@ -1,0 +1,47 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: propositions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sem}{pro}
+
+\olsection{ਕਥਨ}
+
+ਕਦੇ-ਕਦੇ ਉਹਨਾਂ ਦੁਨੀਆਵਾਂ ਦੇ ਸਮੂਹ ਦਾ ਨਾਂ ਰੱਖਣਾ ਕੰਮ ਆਉਂਦਾ ਹੈ ਜਿਹਨਾਂ ਵਿੱਚ !!{formula}~$!A$, !!{relational model}~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੈ। ਅਸੀਂ ਇਸਨੂੰ $!A$ ਨਾਲ ਪਰਿਭਾਸ਼ਾ ਪਾਉਣ ਵਾਲਾ \emph{ਕਥਨ} (proposition) ਕਹਿੰਦੇ ਹਾਂ ਅਤੇ $\Prop{M}{!A}$ ਲਿਖਦੇ ਹਾਂ।
+
+\begin{defn}
+  ਫਲਨ $V$ ਨੂੰ ਵਧਾ ਕੇ ਅਸੀਂ ਫਲਨ $\Prop{M}{!A} \colon \Frm
+  \to \Pow{W}$ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਉਂਦੇ ਹਾਂ:
+  \begin{enumerate}
+  \item $\Prop{M}{\lfalse} = \emptyset$
+  \item $\Prop{M}{p} = V(p)$
+  \item $\Prop{M}{\lnot !B} = {}$
+\[
+      \Setabs{w \in W}{\text{ਅਜਿਹੇ ਹਰੇਕ $w'$ ਲਈ ਜਿਸ ਲਈ $Rww'$ ਹੈ, $w' \notin \Prop{M}{!B}$}}.
+    \]
+  \item $\Prop{M}{!B \land !C} = \Prop{M}{!B} \cap \Prop{M}{!C}$।
+  \item $\Prop{M}{!B \lor !C} = \Prop{M}{!B} \cup \Prop{M}{!C}$।
+  \item $\Prop{M}{!B \lif !C} = {}$
+\[
+      \Setabs{w \in W}{\text{ਅਜਿਹੇ ਹਰੇਕ $w'$ ਲਈ ਜਿਸ ਲਈ $Rww'$ ਹੈ, ਜੇਕਰ $w' \in \Prop{M}{!B}$, ਤਾਂ $w' \in \Prop{M}{!C}$}}.
+    \]
+  \end{enumerate}
+\end{defn}
+
+\begin{prop}
+  \ollabel{prop:propositions-true}
+  $\mSat{M}{!A}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $w \in \Prop{M}{!A}$।
+\end{prop}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  \olref[int][sem][pro]{prop:propositions-true} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\end{document}

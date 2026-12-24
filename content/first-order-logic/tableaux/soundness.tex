@@ -1,0 +1,225 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{tab}{sou}}
+      {\olfileid[pa]{pl}{tab}{sou}}
+
+\olsection{ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{explain}
+ਜੇ ਟੈਬਲੋਆਂ ਵਰਗੀ ਇੱਕ !!{derivation} ਪ੍ਰਣਾਲੀ ਅਜਿਹੀ ਗੱਲ ਨਹੀਂ ਕੱਢ ਸਕਦੀ ਜੋ ਅਸਲ ਵਿੱਚ ਸੱਚ ਨਾ ਹੋਵੇ,
+ਤਾਂ ਉਸਨੂੰ \emph{ਭਰੋਸੇਯੋਗ} (sound) ਕਹਿੰਦੇ ਹਨ। ਇਸ ਤਰ੍ਹਾਂ ਭਰੋਸੇਯੋਗਤਾ !!{derivation} ਪ੍ਰਣਾਲੀਆਂ
+ਦਾ ਇੱਕ ਗੁਣ ਹੈ ਜੋ ਇੱਕ ਤਰ੍ਹਾਂ ਦੀ ਸੁਰੱਖਿਆ ਪੱਕੀ ਕਰਦਾ ਹੈ। ਗੱਲ ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੇ ਕਿਹੜੇ
+ਗੁਣ ਦੀ ਹੈ, ਉਸ ਮੁਤਾਬਕ ਅਸੀਂ ਮਿਸਾਲ ਵਜੋਂ ਇਹ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ:
+\begin{enumerate}
+\item ਜਿਹੜਾ ਵੀ ਫ਼ਾਰਮੂਲਾ~$!A$ !!{derivable} ਹੈ, ਉਹ \iftag{FOL}{ਵੈਧ}{ਸਦਾ-ਸੱਚ} ਹੈ।
+\item ਜੇ ਇੱਕ !!{sentence} ਹੋਰ ਵਾਕਾਂ ਤੋਂ !!{derivable} ਹੈ, ਤਾਂ ਉਹ ਉਹਨਾਂ ਵਾਕਾਂ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਵੀ ਹੈ।
+\item ਜੇ !![obl]{sentence}s ਦਾ ਸਮੂਹ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਉਹ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{enumerate}
+ਇਹ ਕਿਸੇ !!{derivation} ਪ੍ਰਣਾਲੀ ਦੇ ਅਹਿਮ ਗੁਣ ਹਨ। ਜੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਗੁਣ ਦੀ ਵੀ ਘਾਟ ਹੋਵੇ,
+ਤਾਂ !!{derivation} ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਨੁਕਸ ਹੈ: ਉਹ ਹੱਦੋਂ ਵੱਧ ਗੱਲਾਂ ਕੱਢ ਦੇਵੇਗੀ। ਇਸ ਲਈ ਇੱਕ
+!!{derivation} ਪ੍ਰਣਾਲੀ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਸਿੱਧ ਕਰਨੀ ਬੇਹੱਦ ਅਹਿਮ ਹੈ।
+
+ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੇ ਇਹਨਾਂ ਸਾਰੇ ਗੁਣਾਂ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਅਸੀਂ ਕਿਸੇ ਨਾ ਕਿਸੇ ਕਿਸਮ ਦੇ ਬੰਦ
+!![obl]{tableau}s ਰਾਹੀਂ ਦਿੱਤੀਆਂ ਹਨ। ਇਸ ਲਈ ਉੱਪਰਲੀਆਂ ਗੱਲਾਂ (1)--(3) ਸਿੱਧ ਕਰਨ ਲਈ ਸਾਨੂੰ
+ਬੰਦ !![obl]{tableau}s ਦੇ ਅਰਥ ਨਾਲ ਜੁੜੇ ਗੁਣਾਂ ਬਾਰੇ ਇੱਕ ਗੱਲ ਸਿੱਧ ਕਰਨੀ ਪਵੇਗੀ। ਪਹਿਲਾਂ ਅਸੀਂ
+ਦੱਸਾਂਗੇ ਕਿ ਇੱਕ !![obl]{signed formula} ਦੇ ਕਿਸੇ \iftag{FOL}{!![obl]{structure}}{!![obl]{valuation}}
+ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋਣ ਦਾ ਕੀ ਮਤਲਬ ਹੈ। ਫਿਰ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਜੇ ਕੋਈ !!{tableau} ਬੰਦ ਹੈ, ਤਾਂ ਅਜਿਹੀ
+ਕੋਈ \iftag{FOL}{!!{structure}}{!!{valuation}} ਨਹੀਂ ਹੈ ਜੋ ਉਸਦੀਆਂ ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨੂੰ
+ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੋਵੇ। ਇਸ ਨਤੀਜੇ ਤੋਂ (1)--(3) ਕੋਰੋਲਰੀਆਂ ਵਜੋਂ ਮਿਲਦੀਆਂ ਹਨ।
+\end{explain}
+
+\begin{defn}
+\iftag{FOL}{!!{structure}}{!!{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+!![obl]{signed formula} $\sFmla{\True}{!A}$ ਨੂੰ \emph{ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ} (satisfies)
+ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$; ਅਤੇ $\sFmla{\False}{!A}$
+ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$।
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ !![obl]{signed formula}s ਦੇ ਸਮੂਹ~$\Gamma$ ਨੂੰ
+ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਨਿਸ਼ਾਨ ਵਾਲੇ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ $\sFmla{S}{!A} \in \Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਜੇਕਰ ਸਮੂਹ~$\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਨ ਵਾਲੀ ਇੱਕ
+\iftag{FOL}{!!{structure}}{!!{valuation}} ਹੈ, ਤਾਂ ਇਹ ਸਮੂਹ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ}
+(satisfiable)। ਨਹੀਂ ਤਾਂ ਇਹ \emph{ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ} (unsatisfiable)।
+\end{defn}
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+  \ollabel{thm:tableau-soundness}
+  ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ, ਤਾਂ ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ ਕਹਾਂਗੇ ਕਿ ਕਿਸੇ !![obl]{tableau} ਦੀ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਉਸ ਸ਼ਾਖਾ 'ਤੇ ਪਏ !![obl]{signed formula}s ਦਾ ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਅਤੇ ਜੇਕਰ ਇੱਕ
+!![obl]{tableau} ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੀ ਸ਼ਾਖਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਾਂਗੇ ਕਿ
+ਉਹ ਟੈਬਲੋ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+
+ਅਸੀਂ ਇਹ ਦਿਖਾਵਾਂਗੇ: ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਵਰਤ ਕੇ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੇ
+!![obl]{tableau} ਨੂੰ ਅੱਗੇ ਵਧਾਈਏ, ਤਾਂ ਹਮੇਸ਼ਾ ਅਜਿਹਾ !!{tableau} ਮਿਲਦਾ ਹੈ ਜੋ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+ਇਸ ਨਾਲ ਥਿਊਰਮ ਸਿੱਧ ਹੋ ਜਾਵੇਗੀ: ਹਰੇਕ ਬੰਦ !!{tableau} ਸਾਨੂੰ ਉਸ !![obl]{tableau} 'ਤੇ
+ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ ਸਮੂਹ~$\Gamma$ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ।
+ਇਸ ਲਈ ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੁੰਦਾ, ਤਾਂ ਉਸ ਲਈ ਹਰੇਕ !!{tableau} ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੁੰਦਾ। ਪਰ ਸਪਸ਼ਟ ਹੈ ਕਿ ਬੰਦ !!{tableau} ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ: ਕੋਈ ਵੀ
+\iftag{FOL}{!!{structure}}{!!{valuation}} $\sFmla{\True}{!A}$ ਅਤੇ $\sFmla{\False}{!A}$
+ਦੋਹਾਂ ਨੂੰ ਇਕੱਠੇ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰ ਸਕਦੀ।
+\iftag{prvTrue}{ਉਹ $\sFmla{\False}{\ltrue}$ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰ ਸਕਦੀ।}{}
+\iftag{prvFalse}{ਉਹ $\sFmla{\True}{\lfalse}$ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰ ਸਕਦੀ।}{}
+ਇਸ ਲਈ ਹਰੇਕ ਬੰਦ ਸ਼ਾਖਾ ਅਜਿਹੀ ਹੈ ਜੋ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦੀ।
+
+ਮੰਨ ਲਓ ਕਿ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ !!{tableau} ਹੈ, ਭਾਵ ਅਜਿਹਾ !!{tableau} ਜਿਸ ਵਿੱਚ
+ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੀ ਸ਼ਾਖਾ ਹੈ। ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਜਾਂ ਤਾਂ ਇੱਕ
+ਸ਼ਾਖਾ 'ਤੇ !!{signed formula}s ਜੁੜਦੇ ਹਨ ਜਾਂ ਇੱਕ ਸ਼ਾਖਾ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ।
+ਜੇਕਰ !![obl]{tableau} ਵਿੱਚ ਅਜਿਹੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੀ ਸ਼ਾਖਾ ਹੈ ਜਿਸਨੂੰ ਨਿਯਮ ਦੀ ਇਸ ਵਰਤੋਂ
+ਨਾਲ ਅੱਗੇ ਨਹੀਂ ਵਧਾਇਆ ਜਾਂਦਾ, ਤਾਂ ਵਧਾਏ ਹੋਏ !![obl]{tableau} ਵਿੱਚ ਵੀ ਉਹ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ।
+ਇਸ ਲਈ ਵਧਾਇਆ ਹੋਇਆ ਟੈਬਲੋ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਸੋ ਸਾਨੂੰ ਸਿਰਫ਼ ਉਹ ਸਥਿਤੀ ਦੇਖਣੀ ਹੈ ਜਿਸ ਵਿੱਚ
+ਨਿਯਮ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੀ ਸ਼ਾਖਾ 'ਤੇ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
+
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਉਸ ਸ਼ਾਖਾ 'ਤੇ ਪਏ !![obl]{signed formula}s ਦਾ ਸਮੂਹ ਹੈ। \Cut{} ਤੋਂ
+ਬਿਨਾਂ ਹਰੇਕ ਨਿਯਮ ਲਈ, ਮੰਨ ਲਓ ਕਿ $\sFmla{S}{!A} \in \Gamma$ ਉਹ !!{signed formula} ਹੈ ਜਿਸ
+'ਤੇ ਨਿਯਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਜੇਕਰ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਸ਼ਾਖਾ ਨਹੀਂ ਵੰਡੀ ਜਾਂਦੀ, ਤਾਂ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ
+ਕਿ ਵਧੀ ਹੋਈ ਸ਼ਾਖਾ ਅਜੇ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ, ਭਾਵ ਸਮੂਹ $\Gamma$ ਅਤੇ ਨਿਯਮ ਦੇ ਸਿੱਟੇ ਇਕੱਠੇ
+ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੇ ਹਨ। ਜੇਕਰ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਸ਼ਾਖਾ ਵੰਡੀ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ
+ਜਿਹੜੀਆਂ ਦੋ ਸ਼ਾਖਾਵਾਂ ਮਿਲਦੀਆਂ ਹਨ, ਉਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ।
+
+ਪਹਿਲਾਂ ਅਸੀਂ ਉਹ ਸੰਭਵ ਕਦਮ ਦੇਖਦੇ ਹਾਂ ਜਿਹਨਾਂ ਨਾਲ ਸ਼ਾਖਾ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਨਹੀਂ ਵੰਡੀ ਜਾਂਦੀ।
+\begin{enumerate}
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\True}{\lnot !B} \in \Gamma$ 'ਤੇ $\TRule{\True}{\lnot}$
+  ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ। ਫਿਰ ਵਧੀ ਹੋਈ ਸ਼ਾਖਾ 'ਤੇ ਸਮੂਹ $\Gamma \cup
+  \{\sFmla{\False}{!B}\}$ ਦੇ !!{signed formula}s ਹਨ। ਮੰਨ ਲਓ ਕਿ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$। ਖ਼ਾਸ ਕਰਕੇ,
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$। ਇਸ ਲਈ
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, ਭਾਵ
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{!B}$
+  ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\False}{\lnot !B} \in \Gamma$ 'ਤੇ $\TRule{\False}{\lnot}$
+  ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\True}{!B \land !C} \in \Gamma$ 'ਤੇ $\TRule{\True}{\land}$
+  ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਦੋ ਨਵੇਂ !!{signed formula}s ਮਿਲਦੇ ਹਨ:
+  $\sFmla{\True}{!B}$ ਅਤੇ $\sFmla{\True}{!C}$। ਮੰਨ ਲਓ ਕਿ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, ਖ਼ਾਸ ਕਰਕੇ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B \land !C}$। ਇਸ ਲਈ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ ਅਤੇ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$।
+  ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ
+  $\sFmla{\True}{!B}$ ਅਤੇ $\sFmla{\True}{!C}$ ਦੋਹਾਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\False}{!B \lor !C} \in \Gamma$ 'ਤੇ $\TRule{\False}{\lor}$
+  ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ: ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\False}{!B \lif !C} \in \Gamma$ 'ਤੇ $\TRule{\False}{\lif}$
+  ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਦੋ ਨਵੇਂ !!{signed formula}s ਮਿਲਦੇ ਹਨ:
+  $\sFmla{\True}{!B}$ ਅਤੇ $\sFmla{\False}{!C}$। ਮੰਨ ਲਓ ਕਿ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, ਖ਼ਾਸ ਕਰਕੇ
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \lif !C}$। ਇਸ ਲਈ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ ਅਤੇ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$।
+  ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ
+  $\sFmla{\True}{!B}$ ਅਤੇ $\sFmla{\False}{!C}$ ਦੋਹਾਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+
+\iftag{FOL}{%
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$ 'ਤੇ
+  $\TRule{\True}{\lforall}$ ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+  !!{signed formula}~$\sFmla{\True}{!B(t)}$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ ਕਿ $\Sat{M}{\Gamma}$,
+  ਖ਼ਾਸ ਕਰਕੇ $\Sat{M}{\lforall[x][!B(x)]}$। \olref[syn][sem]{prop:quant-terms} ਤੋਂ
+  $\Sat{M}{!B(t)}$। ਇਸ ਲਈ ਬਣਤਰ $\Struct{M}$ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ
+  $\sFmla{\True}{!B(t)}$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$ 'ਤੇ
+  $\TRule{\False}{\lforall}$ ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+  !!{signed formula}~$\sFmla{\False}{!B(a)}$ ਮਿਲਦਾ ਹੈ। ਇੱਥੇ $a$ ਅਜਿਹਾ ਇੱਕ !!{constant}
+  ਹੈ ਜੋ ਸਮੂਹ~$\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਜਿਹੀ ਇੱਕ
+  ਬਣਤਰ $\Struct{M}$ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{\Gamma}$, ਖ਼ਾਸ ਕਰਕੇ
+  $\Sat/{M}{\lforall[x][!B(x)]}$। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਮੂਹ
+  $\Gamma \cup \{\sFmla{\False}{!B(a)}\}$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਢੁਕਵੀਂ
+  ਬਣਤਰ~$\Struct{M'}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ।
+
+  \olref[syn][ass]{prop:sat-quant} ਤੋਂ, $\Sat/{M}{\lforall[x][!B(x)]}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+  ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਲਈ $\Sat/{M}{!B(x)}[s]$ ਹੋਵੇ। ਹੁਣ ਬਣਤਰ
+  $\Struct{M'}$ ਨੂੰ ਬਣਤਰ $\Struct{M}$ ਵਰਗੀ ਹੀ ਲਓ; ਫ਼ਰਕ ਸਿਰਫ਼ ਇਹ ਹੈ ਕਿ
+  $\Assign{a}{M'} = s(x)$ ਹੈ। \olref[syn][ext]{cor:extensionality-sent} ਤੋਂ,
+  ਹਰੇਕ $\sFmla{\True}{!C} \in \Gamma$ ਲਈ $\Sat{M'}{!C}$ ਅਤੇ ਹਰੇਕ
+  $\sFmla{\False}{!C} \in \Gamma$ ਲਈ $\Sat/{M'}{!C}$, ਕਿਉਂਕਿ ਅਚਲ-ਚਿੰਨ੍ਹ $a$
+  ਸਮੂਹ~$\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।
+
+  \olref[syn][ext]{prop:extensionality} ਤੋਂ ਸਾਨੂੰ $\Sat/{M'}{!B(x)}[s]$ ਮਿਲਦਾ ਹੈ।
+  \olref[syn][ext]{prop:ext-formulas} ਤੋਂ $\Sat/{M'}{!B(a)}[s]$। ਕਿਉਂਕਿ ਫ਼ਾਰਮੂਲਾ
+  $!B(a)$ ਇੱਕ !!{sentence} ਹੈ, ਇਸ ਲਈ \olref[syn][ass]{prop:sentence-sat-true} ਤੋਂ
+  $\Sat/{M'}{!B(a)}$। ਭਾਵ, ਬਣਤਰ $\Struct{M'}$ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ
+  $\sFmla{\False}{!B(a)}$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$ 'ਤੇ
+  $\TRule{\True}{\lexists}$ ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\False}{\lexists[x][!B(x)]} \in \Gamma$ 'ਤੇ
+  $\TRule{\False}{\lexists}$ ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ: ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।}{}
+\end{enumerate}
+ਹੁਣ ਉਹ ਸੰਭਵ ਕਦਮ ਦੇਖੀਏ ਜਿਹਨਾਂ ਨਾਲ ਸ਼ਾਖਾ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ।
+\begin{enumerate}
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\False}{!B \land !C} \in \Gamma$ 'ਤੇ
+  $\TRule{\False}{\land}$ ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਦੋ ਸ਼ਾਖਾਵਾਂ ਬਣਦੀਆਂ ਹਨ:
+  ਖੱਬੀ ਸ਼ਾਖਾ $\sFmla{\False}{!B}$ ਤੋਂ ਹੋ ਕੇ ਅੱਗੇ ਜਾਂਦੀ ਹੈ ਅਤੇ ਸੱਜੀ $\sFmla{\False}{!C}$
+  ਤੋਂ ਹੋ ਕੇ। ਮੰਨ ਲਓ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, ਖ਼ਾਸ ਕਰਕੇ
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \land !C}$। ਇਸ ਲਈ
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ ਜਾਂ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$।
+  ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ
+  $\sFmla{\False}{!B}$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਭਾਵ $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+  ਖੱਬੀ ਸ਼ਾਖਾ ਦੇ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{!C}$
+  ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਭਾਵ $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਸੱਜੀ ਸ਼ਾਖਾ ਦੇ
+  ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\True}{!B \lor !C} \in \Gamma$ 'ਤੇ $\TRule{\True}{\lor}$
+  ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ $\sFmla{\True}{!B \lif !C} \in \Gamma$ 'ਤੇ $\TRule{\True}{\lif}$
+  ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ: ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\item ਸ਼ਾਖਾ ਨੂੰ \Cut{} ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਦੋ ਸ਼ਾਖਾਵਾਂ ਮਿਲਦੀਆਂ ਹਨ:
+  ਇੱਕ 'ਤੇ $\sFmla{\True}{!B}$ ਹੈ ਅਤੇ ਦੂਜੀ 'ਤੇ $\sFmla{\False}{!B}$। ਕਿਉਂਕਿ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ਅਤੇ ਜਾਂ ਤਾਂ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$
+  ਜਾਂ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, ਇਸ ਲਈ
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਜਾਂ ਤਾਂ ਖੱਬੀ ਸ਼ਾਖਾ ਨੂੰ ਜਾਂ ਸੱਜੀ ਸ਼ਾਖਾ ਨੂੰ
+  ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][tab][sou]{thm:tableau-soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][tab][sou]{thm:tableau-soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+ਜੇਕਰ $\Proves !A$, ਤਾਂ ਫ਼ਾਰਮੂਲਾ $!A$ \iftag{FOL}{ਵੈਧ}{ਸਦਾ-ਸੱਚ} ਹੈ।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $\Gamma \Entails !A$।
+\end{cor}
+
+\begin{proof}
+  ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹੇ ਵਾਕ $!B_1$, \dots, $!B_n \in
+  \Gamma$ ਹਨ ਕਿ ਸਮੂਹ $\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}\}$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ। \olref{thm:tableau-soundness} ਤੋਂ,
+  ਹਰੇਕ \iftag{FOL}{!!{structure}}{!!{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+  ਵਿੱਚ ਜਾਂ ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!B_i$ ਝੂਠ ਹੈ ਜਾਂ ਵਾਕ $!A$ ਸੱਚ ਹੈ। ਇਸ ਲਈ ਜੇਕਰ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, ਤਾਂ
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ਵੀ।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਉਹ ਅਵਿਰੋਧੀ ਹੈ।
+\end{cor}
+
+\begin{proof}
+ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਮੰਨ ਲਓ ਕਿ ਸਮੂਹ $\Gamma$ ਅਵਿਰੋਧੀ ਨਹੀਂ ਹੈ। ਤਾਂ ਅਜਿਹੇ
+ਵਾਕ $!B_1$, \dots, $!B_n \in \Gamma$ ਹਨ ਕਿ ਸਮੂਹ
+$\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ।
+\olref{thm:tableau-soundness} ਤੋਂ, ਅਜਿਹੀ ਕੋਈ $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+ਨਹੀਂ ਹੈ ਜਿਸ ਵਿੱਚ $i=1$, \dots,~$n$ ਦੇ ਹਰੇਕ ਮੁੱਲ ਲਈ
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B_i}$ ਹੋਵੇ। ਪਰ ਫਿਰ ਤਾਂ ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,107 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[pa]{sth}{replacement}{finiteaxiomatizability}
+\olsection{ਅੰਤਿਕਾ: ਸਵੈ-ਸਿੱਧਾਂ ਦੀ ਸੀਮਿਤ ਸੂਚੀ ਦਾ ਕਾਫ਼ੀ ਹੋਣਾ}
+ਇਸ ਅਧਿਆਇ ਦੇ ਅਖ਼ੀਰ ਵਿੱਚ ਅਸੀਂ ਬਦਲਣ ਦੇ ਸਾਂਚੇ ਤੋਂ ਕੁਝ ਨਤੀਜੇ ਲਵਾਂਗੇ। ਪਹਿਲਾ ਨਤੀਜਾ
+\citet{Montague1961} ਦਾ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ ਇਹ $\ZF$ ਦੇ \emph{ਅੰਦਰ}
+ਦਿੱਤਾ ਸਬੂਤ ਨਹੀਂ, ਸਗੋਂ $\ZF$ \emph{ਬਾਰੇ} ਇੱਕ ਸਬੂਤ ਹੈ:
+\begin{thm}\ollabel{zfnotfinitely}
+	$\ZF$ ਲਈ ਸਵੈ-ਸਿੱਧਾਂ ਦੀ ਸੀਮਿਤ ਸੂਚੀ ਕਾਫ਼ੀ ਨਹੀਂ ਹੈ। ਹੋਰ ਵਿਆਪਕ ਤੌਰ
+	'ਤੇ: ਜੇਕਰ $\Th{T}$ ਸੀਮਿਤ ਹੈ ਅਤੇ $\Th{T} \Proves \ZF$, ਤਾਂ
+	$\Th{T}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+
+	(ਇੱਥੇ ਅਸੀਂ ਬਿਨਾਂ ਉਚੇਚੇ ਤੌਰ 'ਤੇ ਕਹੇ ਆਪਣੇ ਆਪ ਨੂੰ ਪਹਿਲੇ ਦਰਜੇ ਦੇ
+	ਉਹਨਾਂ ਵਾਕਾਂ ਤੱਕ ਰੱਖਦੇ ਹਾਂ ਜਿਹਨਾਂ ਵਿੱਚ ਸਿਰਫ਼ $\in$ ਹੀ ਗ਼ੈਰ-ਤਾਰਕਿਕ
+	ਮੁੱਢਲਾ ਚਿੰਨ੍ਹ ਹੈ। ਅਤੇ $\Th{T} \Proves \ZF$ ਅਸੀਂ ਇਹ ਦੱਸਣ ਲਈ
+	ਲਿਖਦੇ ਹਾਂ ਕਿ ਹਰੇਕ $\phi \in \ZF$ ਲਈ $\Th{T} \Proves \phi$ ਹੈ।)
+\end{thm}
+\begin{proof}
+	ਅਜਿਹਾ ਸੀਮਿਤ $\Th{T}$ ਲਓ ਜਿਸ ਲਈ $\Th{T} \Proves \ZF$। ਸੋ
+	$\Th{T}$ ਤੋਂ ਝਲਕ ਦਾ ਸਾਂਚਾ, ਭਾਵ \olref[sth][replacement][ref]{reflectionschema},
+	ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕਿਉਂਕਿ $\Th{T}$ ਸੀਮਿਤ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ
+	ਇਸਨੂੰ ਇੱਕ ਹੀ ``ਅਤੇ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ $\theta$ ਵਜੋਂ ਲਿਖ ਸਕਦੇ ਹਾਂ।
+	ਇਸ ਫ਼ਾਰਮੂਲੇ ਦੀ ਝਲਕ ਲੈਣ ਨਾਲ $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$।
+	ਕਿਉਂਕਿ ਆਪਣੇ ਆਪ ਹੀ $\Th{T} \Proves \theta$, ਇਸ ਲਈ ਸਾਨੂੰ
+	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$ ਮਿਲਦਾ ਹੈ।
+
+	ਹੁਣ $\psi(X)$ ਹੇਠਲੇ ਫ਼ਾਰਮੂਲੇ ਦਾ ਛੋਟਾ ਰੂਪ ਹੈ:
+\[
+		\theta^X \land X\text{ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ} \land (\forall Y \in X)(Y\text{ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ}\lif \lnot \theta^{Y})
+	\]
+	ਮੋਟੇ ਤੌਰ 'ਤੇ ਇਹ ਕਹਿੰਦਾ ਹੈ: $X$, ਫ਼ਾਰਮੂਲੇ $\theta$ ਦਾ ਅਜਿਹਾ ਮਾਡਲ ਹੈ ਜੋ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ, ਅਤੇ ਇਸ ਪੱਖੋਂ $\in$-ਮਿਨੀਮਲ ਹੈ। ਹੁਣ ਯਾਦ
+	ਕਰੋ ਕਿ $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$।
+	ਸੋ ਰੈਂਕਾਂ ਬਾਰੇ ਜਿਹੜੀਆਂ ਬੁਨਿਆਦੀ ਗੱਲਾਂ $\ZF$ ਵਿੱਚ, ਅਤੇ ਇਸ ਲਈ
+	$\Th{T}$ ਵਿੱਚ ਵੀ, ਸੱਚ ਹਨ, ਉਹਨਾਂ ਤੋਂ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ:
+\begin{equation}
+		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
+	\end{equation}
+	ਫ਼ਾਰਮੂਲੇ $\psi(X)$ ਦੇ ``ਅਤੇ'' ਵਾਲੇ ਪਹਿਲੇ ਹਿੱਸੇ ਨੂੰ ਵਰਤ ਕੇ
+	ਸਾਨੂੰ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜਦੋਂ ਵੀ $\Th{T} \Proves \sigma$,
+	ਤਾਂ $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$।
+	ਸੋ \eqref{Mpsi} ਤੋਂ:
+\begin{align*}
+		\Th{T} &\Proves \forall X(\psi(X) \lif (\exists N \psi(N))^X)\\
+	\intertext{ਇਸਨੂੰ ਅਤੇ \eqref{Mpsi} ਨੂੰ ਫਿਰ ਵਰਤ ਕੇ:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
+	\intertext{ਸੋ ਖ਼ਾਸ ਕਰਕੇ:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ})^N \land (\theta^N)^M))
+	\intertext{ਸੋ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੋਣ ਬਾਰੇ ਇੱਕ ਬੁਨਿਆਦੀ ਦਲੀਲ ਤੋਂ:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ} \land \theta^N))
+	\end{align*}
+	ਇਸ ਲਈ $\Th{T}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।\footnote{ਇਸ ``ਬੁਨਿਆਦੀ ਦਲੀਲ'' ਵਿੱਚ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹਾਂ ਬਾਰੇ ਕੁਝ ``ਅਟੱਲ ਹੋਣ ਦੀਆਂ ਗੱਲਾਂ'' ਸਿੱਧ ਕਰਨੀਆਂ ਪੈਂਦੀਆਂ ਹਨ।}
+\end{proof}
+
+ਇਸੇ ਤਰ੍ਹਾਂ ਦਾ ਇੱਕ ਨਤੀਜਾ \citet[223]{Potter2004} ਨੇ ਨੋਟ ਕੀਤਾ ਹੈ:
+
+\begin{prop}\ollabel{finiteextensionofZ}
+	ਮੰਨ ਲਓ ਕਿ $\Th{T}$ ਉਹ ਸਿਧਾਂਤ ਹੈ ਜੋ $\Z$ ਵਿੱਚ ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ
+	ਨਵੇਂ ਸਵੈ-ਸਿੱਧ ਜੋੜ ਕੇ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ $\Th{T} \Proves \ZF$,
+	ਤਾਂ $\Th{T}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। (ਇੱਥੇ ਅਸੀਂ ਉਹੀ ਅਣਕਹੀਆਂ ਹੱਦਾਂ
+	ਰੱਖਦੇ ਹਾਂ ਜੋ \olref{zfnotfinitely} ਵਿੱਚ ਰੱਖੀਆਂ ਸਨ।)
+\end{prop}
+\begin{proof}
+	$\Th{T}$ ਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਵਿੱਚੋਂ ਛਾਂਟਣ ਦੇ ਸਾਂਚੇ ਦੇ (ਅਨੰਤ) ਨਮੂਨੇ
+	\emph{ਛੱਡ ਕੇ}, ਬਾਕੀ ਸਾਰੇ ਸਵੈ-ਸਿੱਧਾਂ ਨੂੰ ``ਅਤੇ'' ਨਾਲ ਜੋੜ ਕੇ
+	ਬਣੇ ਫ਼ਾਰਮੂਲੇ ਨੂੰ $\theta$ ਕਹੋ। ਜਿਵੇਂ \olref{zfnotfinitely}
+	ਵਿੱਚ ਸੀ, ਉਸੇ ਤਰ੍ਹਾਂ $\theta$ ਤੋਂ $\psi$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਕੇ
+	ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ $\Th{T} \Proves \exists M \psi(M)$।
+
+	\olref{zfnotfinitely} ਵਾਂਗ, ਅਸੀਂ ਇਹ ਸਾਂਚਾ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ:
+	ਜਦੋਂ ਵੀ $\Th{T} \Proves \sigma$, ਤਾਂ
+	$\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$। ਫਿਰ ਅਸੀਂ
+	ਆਪਣਾ ਸਬੂਤ ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ ਪੂਰਾ ਕਰਦੇ ਹਾਂ ਜਿਵੇਂ
+	\olref{zfnotfinitely} ਵਿੱਚ ਕੀਤਾ ਸੀ।
+
+	ਪਰ ਸਾਂਚਾ ਸਿੱਧ ਕਰਨ ਲਈ \olref{zfnotfinitely} ਨਾਲੋਂ ਰਤਾ ਵੱਧ
+	ਕੰਮ ਕਰਨਾ ਪੈਂਦਾ ਹੈ। ਆਖ਼ਰ, ਛਾਂਟਣ ਦੇ ਸਾਂਚੇ ਦੇ ਨਮੂਨੇ $\Th{T}$
+	ਵਿੱਚ ਹਨ, ਪਰ ਉਹ $\theta$ ਦੇ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸੇ ਨਹੀਂ ਹਨ।
+	ਫਿਰ ਵੀ ਅਸੀਂ ਇਹ ਸਿੱਧ ਕਰਕੇ ਇਸ ਰੁਕਾਵਟ ਤੋਂ ਪਾਰ ਲੰਘ ਸਕਦੇ ਹਾਂ ਕਿ
+	ਛਾਂਟਣ ਦੇ ਸਾਂਚੇ ਦੇ ਹਰੇਕ ਨਮੂਨੇ $\sigma$ ਲਈ
+	$\Th{T} \Proves \forall X(X\text{ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ} \lif \sigma^X)$।
+	ਇਹ ਅਸੀਂ ਪਾਠਕ 'ਤੇ ਛੱਡਦੇ ਹਾਂ।
+\end{proof}
+\begin{prob}
+	ਦਿਖਾਓ ਕਿ ਛਾਂਟਣ ਦੇ ਸਾਂਚੇ ਦੇ ਹਰੇਕ ਨਮੂਨੇ $\sigma$ ਲਈ
+	$\Z \Proves \forall X(X\text{ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ} \lif \sigma^X)$।
+	(ਅਸੀਂ ਇਹ ਸਾਂਚਾ \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}
+	ਵਿੱਚ ਵਰਤਿਆ ਸੀ।)
+\end{prob}
+\begin{prob}
+	ਦਿਖਾਓ ਕਿ ਹਰੇਕ $\phi \in \Z$ ਲਈ $\ZF \Proves \phi^{V_{\omega+\omega}}$।
+\end{prob}
+\begin{prob}
+	\olref[sth][replacement][finiteaxiomatizability]{zfnotfinitely} ਅਤੇ
+	\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}
+	ਦੇ ਸਬੂਤਾਂ ਵਿੱਚ ਵਰਤੇ, ਸਾਂਚਿਆਂ ਵਾਲੇ ਬਾਕੀ ਨਤੀਜਿਆਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।
+\end{prob}
+
+ਜਿਵੇਂ \olref[sth][replacement][absinf]{sec} ਵਿੱਚ ਕਿਹਾ ਸੀ, ਇਹ ਦਿਖਾਉਂਦਾ
+ਹੈ ਕਿ ਬਦਲਣ ਦਾ ਸਾਂਚਾ \olref[ordinals][ordtype]{thmOrdinalRepresentation} ਨਾਲੋਂ
+ਮਜ਼ਬੂਤ ਹੈ ਅਤੇ ਦੋਵੇਂ ਸਮਤੁੱਲ ਨਹੀਂ ਹਨ। ਜਾਂ, ਰਤਾ ਹੋਰ ਠੀਕ-ਠੀਕ
+ਕਹੀਏ: ਜੇ $\Z$ + ``ਹਰੇਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਇੱਕੋ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ
+ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ'' ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਇਸ ਤੋਂ ਬਦਲਣ ਦੇ ਸਾਂਚੇ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ
+ਨਮੂਨਾ ਨਹੀਂ ਕੱਢਿਆ ਜਾ ਸਕਦਾ।
+
+\end{document}

@@ -1,0 +1,77 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: proofs-to-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{pty}{pt}
+
+\olsection{\usetoken{obl p}{derivation} ਨੂੰ ਸਬੂਤ-ਪਦਾਂ ਵਿੱਚ ਬਦਲਣਾ}
+
+ਕੁਦਰਤੀ ਨਿਗਮਨ ਦੇ !![obl]{proof}s ਨੂੰ ਸਬੂਤ-ਪਦਾਂ ਵਿੱਚ ਬਦਲਣ ਦਾ ਤਰੀਕਾ, ਭਾਵ~\Log{N2i} ਦੇ !![obl]{proof}s ਦਾ~\Log{tN2i} ਦੇ !![obl]{proof}s ਵਿੱਚ ਅਨੁਵਾਦ ਕਰਨ ਦਾ ਤਰੀਕਾ, ਬੇਹੱਦ ਸਿੱਧਾ ਹੈ। ਇਸਦਾ ਮਤਲਬ ਇਹੀ ਹੈ ਕਿ !![obl]{derivation} ਵਿੱਚ ਸੀਕਵੈਂਟ ਦੇ ਸੱਜੇ ਪਾਸੇ ਆਉਂਦੇ ਹਰੇਕ !![obl]{formula} ਦੇ ਖੱਬੇ ਪਾਸੇ ਇੱਕ ਸਬੂਤ-ਪਦ ਲਿਖ ਦੇਈਏ। ਇਸ ਤੋਂ $\Gamma \Sequent M :
+!A$ ਦੀ ਸ਼ਕਲ ਦੇ ਸੀਕਵੈਂਟ ਮਿਲਦੇ ਹਨ। ਫਿਰ ਅਸੀਂ ਕਹਾਂਗੇ ਕਿ ਸੰਦਰਭ~$\Gamma$ ਵਿੱਚ $M$,~$!A$ ਦਾ \emph{ਗਵਾਹ ਹੈ} (witnesses)। ਕਿਹੜਾ ਸਬੂਤ-ਪਦ ਲਿਖਣਾ ਹੈ, ਇਹ \Log{tN2i} ਦੇ ਨਿਯਮਾਂ ਤੋਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਤੈਅ ਹੋ ਜਾਂਦਾ ਹੈ।
+
+\begin{prop}
+\Log{N2i} ਵਿੱਚ $\Gamma \Sequent !A$ ਦਾ ਹਰੇਕ !!{proof}~$\delta$, \Log{tN2i} ਵਿੱਚ $\Gamma \Sequent N : !A$ ਦੇ ਇੱਕ !![obl]{proof}~$\delta'$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ। ਸਬੂਤ-ਪਦ $N$,~$\delta$ ਤੋਂ ਇੱਕੋ ਤਰ੍ਹਾਂ ਤੈਅ ਹੁੰਦਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਅਸੀਂ~$\delta$ ਦੀ ਉਚਾਈ 'ਤੇ ਆਗਮਨ ਨਾਲ ਚੱਲਦੇ ਹਾਂ। ਜੇਕਰ $\delta$ ਸਵੈ-ਸਿੱਧ $x:!A \Sequent !A$ ਹੈ, ਤਾਂ $\delta'$ ਸਵੈ-ਸਿੱਧ~$x:!A \Sequent
+x:!A$ ਹੈ। ਜੇਕਰ $\delta$ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ ਹਰੇਕ ਅਧਾਰ ਲਈ ਸਬੂਤ-ਪਦ ਮਿਲਦੇ ਹਨ, ਅਤੇ ਹਰੇਕ ਅਧਾਰ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਉਹਨਾਂ ਸੀਕਵੈਂਟਾਂ ਦੇ \Log{tN2i}-!!{proof}s ਵੀ ਮਿਲਦੇ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਇਹ ਸਬੂਤ-ਪਦ ਹਨ। ਅਸੀਂ \Log{tN2i} ਦਾ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਨਿਯਮ ਵਰਤਦੇ ਹਾਂ; ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਸਬੂਤ-ਪਦ \Log{tN2i} ਦੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਤੋਂ ਤੈਅ ਹੁੰਦਾ ਹੈ।
+\end{proof}
+
+\begin{ex}
+  \Log{N1i} ਵਿੱਚ $(!A \land !B)
+  \lif (!B \land !A)$ ਦਾ ਇਹ ਬਹੁਤ ਸੌਖਾ !!{proof} ਦੇਖੋ:
+\[
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[2]}
+  \UnaryInfC{$!B$}
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[1]}
+  \UnaryInfC{$!A$}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$!B \land !A$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+  \DisplayProof
+  \]
+  \Log{N2i} ਵਿੱਚ ਇਹ ਇਉਂ ਦਿਸਦਾ ਹੈ:
+\[
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter !B$
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+  ਅਸੀਂ ਸਬੂਤ-ਪਦ ਉੱਪਰੋਂ ਹੇਠਾਂ ਵੱਲ ਦਿੰਦੇ ਹਾਂ। ਸਵੈ-ਸਿੱਧਾਂ ਦੇ ਸਬੂਤ-ਪਦ ਬੱਸ ਸੰਦਰਭ ਵਾਲਾ ਚਲ ਹੀ ਹਨ, ਭਾਵ~$x$। ਫਿਰ $\Elim\land[i]$ ਨਾਲ ਜੁੜੇ ਸਬੂਤ-ਪਦ $\proj{2}{x}$ ਅਤੇ~$\proj{1}{x}$ ਤੈਅ ਹੁੰਦੇ ਹਨ। ਜਦੋਂ ਅਸੀਂ \Intro{\land} ਵਰਤਦੇ ਹਾਂ, ਤਾਂ ਇਹਨਾਂ ਦੋਹਾਂ ਸਬੂਤ-ਪਦਾਂ ਨੂੰ ਜੋੜਦੇ ਹਾਂ: $\pair{\proj{2}{x}}{\proj{1}{x}}$। ਅਖੀਰ ਵਿੱਚ, \Intro{\lif} ਨਿਯਮ ਇੱਕ $\lambd$-ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਵਰਤਦਾ ਹੈ, ਜੋ~$x$ ਨੂੰ ਬੰਨ੍ਹਦਾ ਹੈ ਅਤੇ ਇਹ ਦਰਜ ਕਰਦਾ ਹੈ ਕਿ $x$ ਪਰਿਕਲਪਨਾ~$!A \land
+  !B$ ਦਾ ਲੇਬਲ ਸੀ: $\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]$।
+  ਇਸ ਤਰ੍ਹਾਂ \Log{tN2i} ਵਿੱਚ !!{proof} ਇਹ ਹੈ:
+\[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+\end{ex}
+
+
+\end{document}

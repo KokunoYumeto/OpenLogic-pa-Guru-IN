@@ -1,0 +1,63 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: entailment
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{syn}{ent}
+
+\olsection{ਤਾਰਕਿਕ ਨਤੀਜਾ}
+
+\begin{explain}
+  ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਨਾਲ ਅਸੀਂ ਦੱਸ ਸਕਦੇ ਹਾਂ ਕਿ ਇੱਕ !!{formula} ਦੂਜੇ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਕਦੋਂ ਹੈ। ਇੱਕ !![obl]{formula}~$!B$ ਤੋਂ $!A$ ਤਾਰਕਿਕ ਨਤੀਜੇ ਵਜੋਂ ਮਿਲਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਦੋਂ ਵੀ $!B$ ਸੱਚ ਹੋਵੇ, ਤਾਂ $!A$ ਵੀ ਸੱਚ ਹੋਵੇ। ਇੱਥੇ ``ਜਦੋਂ ਵੀ'' ਦਾ ਮਤਲਬ ਹੈ ``ਅਸੀਂ ਜਿਹੜਾ ਵੀ ਮਾਡਲ ਲਈਏ'' ਅਤੇ ਨਾਲ ਹੀ ``ਅਸੀਂ ਉਸ ਮਾਡਲ ਦੀ ਜਿਹੜੀ ਵੀ ਦੁਨੀਆ ਲਈਏ।''
+\end{explain}
+
+\begin{defn}
+  ਮੰਨ ਲਓ $\Gamma$, !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ ਅਤੇ $!A$ ਇੱਕ !!{formula} ਹੈ। $!A$, ਸਮੂਹ $\Gamma$ ਦਾ \emph{ਤਾਰਕਿਕ ਨਤੀਜਾ} (entailment) ਹੈ, ਜਿਸਨੂੰ ਅਸੀਂ ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ $\Gamma \Entails !A$ ਲਿਖਦੇ ਹਾਂ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਹਰੇਕ ਮਾਡਲ $\mModel{M} = \tuple{W, R, V}$ ਅਤੇ ਉਸਦੀ ਹਰੇਕ ਦੁਨੀਆ $w \in W$ ਲਈ, ਜੇਕਰ ਹਰੇਕ $!B \in \Gamma$ ਲਈ $\mSat{M}{!B}[w]$ ਹੋਵੇ, ਤਾਂ $\mSat{M}{!A}[w]$ ਹੋਵੇ। ਜੇਕਰ $\Gamma$ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ !!{formula}~$!B$ ਹੈ, ਤਾਂ ਅਸੀਂ $!B \Entails !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{ex}
+  ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਇੱਕ !!{formula} ਦੂਜੇ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ, ਸਾਨੂੰ $\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਰਤ ਕੇ ਸਾਰੇ ਮਾਡਲਾਂ ਬਾਰੇ ਦਲੀਲ ਦੇਣੀ ਪੈਂਦੀ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, $p \lif \Diamond p \Entails \Box\lnot p \lif \lnot p$ ਦਿਖਾਉਣ ਲਈ ਅਸੀਂ ਇਉਂ ਦਲੀਲ ਦੇ ਸਕਦੇ ਹਾਂ: ਇੱਕ ਮਾਡਲ $\mModel{M} = \tuple{W, R,
+    V}$ ਅਤੇ ਦੁਨੀਆ $w \in W$ ਲਓ, ਅਤੇ ਮੰਨ ਲਓ $\mSat{M}{p \lif \Diamond
+    p}[w]$ ਹੈ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\mSat{M}{\Box\lnot p \lif \lnot
+    p}[w]$ ਹੈ। ਮੰਨ ਲਓ ਕਿ ਅਜਿਹਾ ਨਹੀਂ ਹੈ। ਤਾਂ $\mSat{M}{\Box\lnot p}[w]$ ਹੈ ਅਤੇ $\mSat/{M}{\lnot p}[w]$ ਹੈ। ਕਿਉਂਕਿ $\mSat/{M}{\lnot p}[w]$ ਹੈ, ਇਸ ਲਈ $\mSat{M}{
+    p}[w]$ ਹੈ। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $\mSat{M}{p \lif \Diamond p}[w]$ ਹੈ, ਇਸ ਲਈ $\mSat{M}{\Diamond p}[w]$ ਹੈ। $\mSat{M}{\Diamond
+    p}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੀ ਦੁਨੀਆ $w'$ ਹੈ ਜਿਸ ਲਈ $Rww'$ ਹੈ ਅਤੇ $\mSat{M}{p}[w']$ ਹੈ। ਕਿਉਂਕਿ $\mSat{M}{\Box \lnot p}[w]$ ਵੀ ਹੈ, ਇਸ ਲਈ $\mSat{M}{\lnot p}[w']$ ਹੈ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+
+  ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਦੂਜਾ ਫ਼ਾਰਮੂਲਾ~$!A$, ਇੱਕ !![obl]{formula}~$!B$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਨਹੀਂ ਹੈ, ਸਾਨੂੰ ਇੱਕ ਪ੍ਰਤਿ-ਉਦਾਹਰਣ ਦੇਣੀ ਪੈਂਦੀ ਹੈ, ਭਾਵ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M} = \tuple{W, R,
+    V}$ ਜਿਸਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਦੁਨੀਆ~$w \in W$ ਵਿੱਚ ਅਸੀਂ ਦਿਖਾ ਸਕੀਏ ਕਿ $\mSat{M}{!B}[w]$ ਹੈ ਪਰ $\mSat/{M}{!A}[w]$ ਹੈ। ਆਓ ਦਿਖਾਈਏ ਕਿ $p \lif \Diamond p \Entails/
+  \Box p \lif p$ ਹੈ। \olref{fig:counterex} ਦਾ ਮਾਡਲ ਦੇਖੋ। ਇੱਥੇ $\mSat{M}{\Diamond p}[w_1]$ ਹੈ, ਇਸ ਲਈ $\mSat{M}{p \lif
+    \Diamond p}[w_1]$ ਹੈ। ਪਰ ਕਿਉਂਕਿ $\mSat{M}{\Box p}[w_1]$ ਹੈ ਅਤੇ $\mSat/{M}{p}[w_1]$ ਹੈ, ਇਸ ਲਈ $\mSat/{M}{\Box p \lif p}[w_1]$ ਹੈ।
+  \begin{figure}
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label=right:\mFalse{p}]{$w_1$}; 
+      \node[world] (w2) [label=right:\mTrue{p}, above left=of w1]{$w_2$}; 
+      \node[world] (w3) [label=right:\mTrue{p}, above right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{$p \lif \Diamond p
+  \Entails \Box p \lif p$ ਲਈ ਪ੍ਰਤਿ-ਉਦਾਹਰਣ।}
+  \ollabel{fig:counterex}
+  \end{figure}
+  
+  ਅਕਸਰ ਬਹੁਤ ਸਾਦੀਆਂ ਪ੍ਰਤਿ-ਉਦਾਹਰਣਾਂ ਹੀ ਕਾਫ਼ੀ ਹੁੰਦੀਆਂ ਹਨ। ਮਾਡਲ $\mModel{M'} =
+  \{W', R', V'\}$, ਜਿਸ ਵਿੱਚ $W' = \{w\}$, $R' = \emptyset$, ਅਤੇ $V'(p) =
+  \emptyset$ ਹਨ, ਵੀ ਇੱਕ ਪ੍ਰਤਿ-ਉਦਾਹਰਣ ਹੈ: ਕਿਉਂਕਿ $\mSat/{M'}{p}[w]$ ਹੈ, ਇਸ ਲਈ $\mSat{M'}{p \lif \Diamond p}[w]$ ਹੈ। ਕਿਉਂਕਿ ਦੁਨੀਆ~$w$ ਤੋਂ ਕੋਈ ਵੀ ਦੁਨੀਆ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ $\mSat{M'}{\Box p}[w]$ ਹੈ, ਅਤੇ ਇਸ ਲਈ $\mSat/{M'}{\Box p
+    \lif p}[w]$ ਹੈ।
+\end{ex}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ $\Box (!A \land !B) \Entails \Box !A$ ਹੈ।
+\end{prob}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ $\Box (p \lif q) \Entails/ p \lif \Box q$ ਹੈ ਅਤੇ $p \lif \Box
+  q \Entails/\Box (p \lif q)$ ਵੀ ਹੈ।
+\end{prob}
+
+\end{document}

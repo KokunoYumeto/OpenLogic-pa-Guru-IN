@@ -1,0 +1,168 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{cmp}{rec}{prr}
+\olsection{ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧ}
+
+
+\begin{defn}
+ਸੰਬੰਧ $R(\vec x)$ ਨੂੰ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਸੰਬੰਧ (primitive recursive relation)
+ਕਹਿੰਦੇ ਹਾਂ, ਜੇਕਰ ਉਸਦਾ ਹਾਂ-ਨਾਂਹ ਫਲਨ
+\[
+\Char{R}(\vec x) = \left\{
+  \begin{array}{ll}
+  1 & \mbox{ਜੇਕਰ $R(\vec x)$ ਸੱਚ ਹੋਵੇ} \\
+  0 & \mbox{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+  \end{array}
+\right.
+\]
+ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੋਵੇ।
+\end{defn}
+
+ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਜਦੋਂ ਅਸੀਂ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧ $R(\vec x)$ ਦੀ ਗੱਲ ਕਰਦੇ
+ਹਾਂ, ਤਾਂ ਸਾਡਾ ਮਤਲਬ $\Char{R}(\vec
+x) = 1$ ਦੀ ਸ਼ਕਲ ਦਾ ਸੰਬੰਧ ਹੈ। ਇੱਥੇ $\Char{R}$ ਇੱਕ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਫਲਨ ਹੈ,
+ਜੋ ਕਿਸੇ ਵੀ ਇਨਪੁੱਟ 'ਤੇ ਜਾਂ ਤਾਂ 1 ਦਿੰਦਾ ਹੈ ਜਾਂ 0। ਉਦਾਹਰਣ ਵਜੋਂ, ਸੰਬੰਧ
+$\fn{IsZero}(x)$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x = 0$। ਇਹ ਸੰਬੰਧ ਫਲਨ
+$\Char{\fn{IsZero}}$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਅਸੀਂ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ
+ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+\begin{align*}
+\Char{\fn{IsZero}}(0) & = 1,\\
+\Char{\fn{IsZero}}(x+1) & = 0.
+\end{align*}
+
+ਇਹ ਸਪਸ਼ਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਕਿ ਅਸੀਂ ਸੰਬੰਧਾਂ ਦਾ ਹੋਰ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਨਾਲ
+ਸੰਯੋਜਨ ਕਰ ਸਕਦੇ ਹਾਂ। ਸੋ ਇਹ ਵੀ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ:
+\begin{enumerate}
+\item ਬਰਾਬਰੀ ਦਾ ਸੰਬੰਧ $x = y$, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ $\fn{IsZero}(\left|x -
+  y\right|)$ ਨਾਲ ਦਿੱਤੀ ਹੈ।
+\item ``ਤੋਂ ਛੋਟਾ'' ਵਾਲਾ ਸੰਬੰਧ $x \leq y$, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ $\fn{IsZero}(x
+  \tsub y)$ ਨਾਲ ਦਿੱਤੀ ਹੈ।
+\end{enumerate}
+
+
+\begin{prop}
+  ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧਾਂ ਦਾ ਸਮੂਹ ਬੂਲੀਅਨ ਸੰਕਿਰਿਆਵਾਂ ਲਈ ਬੰਦ ਹੈ। ਭਾਵ ਜੇਕਰ
+  $P(\vec x)$ ਅਤੇ $Q(\vec x)$ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ, ਤਾਂ ਹੇਠਲੇ ਸੰਬੰਧ ਵੀ ਮੁੱਢਲੇ
+  ਰਿਕਰਸਿਵ ਹਨ:
+  \begin{enumerate}
+  \item $\lnot P(\vec x)$
+  \item $P(\vec x) \land Q(\vec x)$
+  \item $P(\vec x) \lor Q(\vec x)$
+  \item $P(\vec x) \lif Q(\vec x)$
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  ਮੰਨ ਲਓ $P(\vec x)$ ਅਤੇ $Q(\vec x)$ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ, ਭਾਵ ਉਹਨਾਂ ਦੇ
+  ਹਾਂ-ਨਾਂਹ ਫਲਨ $\Char{P}$ ਅਤੇ $\Char{Q}$ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ। ਸਾਨੂੰ ਇਹ ਦਿਖਾਉਣਾ
+  ਹੈ ਕਿ $\lnot P(\vec x)$ ਆਦਿ ਦੇ ਹਾਂ-ਨਾਂਹ ਫਲਨ ਵੀ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ।
+\[
+  \Char{\lnot P}(\vec x) = \begin{cases}
+    0 & \text{ਜੇਕਰ $\Char{P}(\vec x) = 1$ ਹੋਵੇ}\\
+    1 & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+  \end{cases}
+  \]
+  ਅਸੀਂ $\Char{\lnot P}(\vec x)$ ਦੀ ਪਰਿਭਾਸ਼ਾ $1 \tsub \Char{P}(\vec x)$
+  ਵਜੋਂ ਦੇ ਸਕਦੇ ਹਾਂ।
+\[
+  \Char{P \land Q}(\vec x) = \begin{cases}
+    1 & \text{ਜੇਕਰ $\Char{P}(\vec x) = \Char{Q}(\vec x) = 1$ ਹੋਵੇ}\\
+    0 & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+  \end{cases}
+  \]
+  ਅਸੀਂ $\Char{P \land Q}(\vec x)$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\Char{P}(\vec x) \cdot
+  \Char{Q}(\vec x)$ ਜਾਂ $\fn{min}(\Char{P}(\vec x), \Char{Q}(\vec
+  x))$ ਵਜੋਂ ਦੇ ਸਕਦੇ ਹਾਂ। ਇਸੇ ਤਰ੍ਹਾਂ:
+\begin{align*}
+    \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{ ਅਤੇ}\\
+    \Char{P \lif Q}(\vec x) & = \fn{max}(1 \tsub
+  \Char{P}(\vec x), \Char{Q}(\vec x)).
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧਾਂ ਦਾ ਸਮੂਹ ਹੱਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕਾਂ (bounded quantification)
+  ਲਈ ਬੰਦ ਹੈ। ਭਾਵ ਜੇਕਰ $R(\vec x, z)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਸੰਬੰਧ ਹੈ, ਤਾਂ ਹੇਠਲੇ
+  ਸੰਬੰਧ ਵੀ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ:
+\begin{align*}
+    & \bforall{z < y}{R(\vec x, z)} \text{ ਅਤੇ}\\
+    & \bexists{z < y}{R(\vec x, z)}.
+  \end{align*}
+  ਸੰਬੰਧ $\bforall{z < y}{R(\vec x, z)}$ ਇਨਪੁੱਟਾਂ $\vec x$ ਅਤੇ $y$ ਲਈ ਸੱਚ
+  ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $y$ ਤੋਂ ਛੋਟੇ ਹਰੇਕ~$z$ ਲਈ $R(\vec x, z)$ ਸੱਚ ਹੋਵੇ।
+  ਸੰਬੰਧ $\bexists{z < y}{R(\vec x, z)}$ ਲਈ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ ਤੈਅ ਕਰ ਲੈਂਦੇ ਹਾਂ ਕਿ $\bforall{z < 0}{R(\vec x, z)}$ ਸੱਚ ਹੈ (ਬਿਲਕੁਲ
+  ਸੌਖਾ ਕਾਰਨ ਹੈ:~$0$ ਤੋਂ ਛੋਟਾ ਕੋਈ $z$ ਨਹੀਂ ਹੈ) ਅਤੇ
+  $\bexists{z < 0}{R(\vec x, z)}$ ਝੂਠ ਹੈ। ਹੱਦ ਵਾਲਾ ``ਹਰੇਕ'' ਪਰਿਮਾਣਵਾਚਕ
+  ਠੀਕ ਉਸੇ ਤਰ੍ਹਾਂ ਕੰਮ ਕਰਦਾ ਹੈ ਜਿਵੇਂ ਸੀਮਿਤ ਗੁਣਨਫਲ ਜਾਂ ਵਾਰ-ਵਾਰ ਸਭ ਤੋਂ ਛੋਟਾ
+  ਮੁੱਲ ਲੈਣਾ। ਭਾਵ ਜੇਕਰ $P(\vec x, y) \defiff \bforall{z <
+  y}{R(\vec x, z)}$ ਹੋਵੇ, ਤਾਂ $\Char{P}(\vec x, y)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ
+  ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ:
+\begin{align*}
+    \Char{P}(\vec x, 0) & = 1\\
+    \Char{P}(\vec x, y+1) & =
+    \fn{min}(\Char{P}(\vec x, y), \Char{R}(\vec x, y)).
+  \end{align*}
+  ਇਸੇ ਤਰ੍ਹਾਂ ਹੱਦ ਵਾਲੇ ਹੋਂਦ ਪਰਿਮਾਣਵਾਚਕ ਦੀ ਪਰਿਭਾਸ਼ਾ $\fn{max}$ ਦੀ ਵਰਤੋਂ ਨਾਲ
+  ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਜਾਂ ਫਿਰ ਹੱਦ ਵਾਲੇ ``ਹਰੇਕ'' ਪਰਿਮਾਣਵਾਚਕ ਤੋਂ ਇਹ ਪਰਿਭਾਸ਼ਾ
+  ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਸਮਤੁੱਲਤਾ $\bexists{z < y}{R(\vec x, z)}
+  \liff \lnot \bforall{z < y}{\lnot R(\vec x, z)}$ ਵਰਤਦੇ ਹਾਂ। ਧਿਆਨ ਦਿਓ ਕਿ,
+  ਉਦਾਹਰਣ ਵਜੋਂ, $\bexists{x \leq y}{\dots
+  x\dots}$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੱਦ ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ $\bexists{x < y+1}{\dots x \dots}$
+  ਦੇ ਸਮਤੁੱਲ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ ਤਿੰਨ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ $x \equiv y \mod n$ (ਮੌਡਿਊਲੋ~$n$ ਦੀ
+  ਬਾਕੀ-ਬਰਾਬਰੀ) ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ।
+\end{prob}
+
+ਇੱਕ ਹੋਰ ਕੰਮ ਦਾ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਫਲਨ ਹੈ ਸ਼ਰਤ ਵਾਲਾ ਫਲਨ (conditional function)
+$\fn{cond}(x,y,z)$। ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{align*}
+  \fn{cond}(x,y,z) & = \begin{cases}
+  y & \text{ਜੇਕਰ $x = 0$ ਹੋਵੇ} \\
+  z & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}.
+\end{cases}
+\intertext{ਇਸਦੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:}
+\fn{cond}(0,y,z) & = y,\\
+\fn{cond}(x+1,y,z) & = z.
+\end{align*}
+ਇਸਦੀ ਮਦਦ ਨਾਲ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧਾਂ ਦੇ ਅਧਾਰ 'ਤੇ ਵੱਖ-ਵੱਖ
+ਸਥਿਤੀਆਂ ਲਈ ਵੱਖਰੇ ਮੁੱਲ ਦੇ ਕੇ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਜਾਇਜ਼ ਹੈ:
+
+\begin{prop}
+ਜੇਕਰ $g_0(\vec x)$, \dots,~$g_m(\vec x)$ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨ ਹਨ ਅਤੇ $R_0(\vec
+x)$, \dots, $R_{m-1}(\vec x)$ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧ ਹਨ, ਤਾਂ ਫਲਨ $f$ ਵੀ
+ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ। ਇਸ ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+f(\vec x) = \begin{cases}
+    g_0(\vec x) & \text{ਜੇਕਰ $R_0(\vec{x})$ ਸੱਚ ਹੋਵੇ} \\
+    g_1(\vec x) & \text{ਜੇਕਰ $R_1(\vec{x})$ ਸੱਚ ਹੋਵੇ ਅਤੇ $R_0(\vec{x})$ ਸੱਚ ਨਾ ਹੋਵੇ} \\
+    \vdots & \\
+    g_{m-1}(\vec x) & \text{ਜੇਕਰ $R_{m-1}(\vec{x})$ ਸੱਚ ਹੋਵੇ ਅਤੇ ਪਹਿਲਿਆਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਸੱਚ ਨਾ ਹੋਵੇ}
+    \\
+    g_m(\vec x) & \mbox{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+\end{cases}
+\]
+\end{prop}
+
+\begin{proof}
+  ਜਦੋਂ $m = 1$ ਹੋਵੇ, ਉਦੋਂ ਇਹ ਬੱਸ ਉਹੀ ਫਲਨ ਹੈ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+  f(\vec x) = \fn{cond}(\Char{\lnot R_0}(\vec x),g_0(\vec x),g_1(\vec
+  x)).
+  \]
+  ਜੇਕਰ $m$ ਦਾ ਮੁੱਲ $1$ ਤੋਂ ਵੱਧ ਹੈ, ਤਾਂ ਅਸੀਂ ਇਸੇ ਸ਼ਕਲ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦਾ
+  ਸੰਯੋਜਨ ਕਰ ਸਕਦੇ ਹਾਂ।
+\end{proof}
+\end{document}

@@ -1,0 +1,68 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: abstract-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{lin}{alg}
+\olsection{ਅਮੂਰਤ ਤਰਕ}
+
+\begin{defn}
+ਇੱਕ \emph{ਅਮੂਰਤ ਤਰਕ} (abstract logic) ਜੋੜਾ $\tuple{L, \models_L}$ ਹੈ। ਇੱਥੇ $L$ ਅਜਿਹਾ ਫਲਨ ਹੈ ਜੋ ਹਰੇਕ !![obl]{language}~$\Lang{L}$ ਨੂੰ !![obl]{sentence}s ਦਾ ਸਮੂਹ $L(\Lang{L})$ ਦਿੰਦਾ ਹੈ। ਅਤੇ $\models_L$, !![obl]{language}~$\Lang{L}$ ਦੀਆਂ !![obl]{structure}s ਅਤੇ ਸਮੂਹ $L(\Lang{L})$ ਦੇ !![obl]{element}s ਵਿਚਕਾਰ ਸੰਬੰਧ ਹੈ। ਖ਼ਾਸ ਕਰਕੇ, ਜੋੜਾ $\tuple{F, \models}$ ਆਮ ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਤਰਕ ਹੈ। ਭਾਵ, $F$ ਉਹ ਫਲਨ ਹੈ ਜੋ !![obl]{language}~$\Lang{L}$ ਨੂੰ $\Lang{L}$ ਦੇ ਅਚਲ-ਚਿੰਨ੍ਹਾਂ ਤੋਂ ਬਣੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ !![obl]{sentence}s ਦਾ ਸਮੂਹ ਦਿੰਦਾ ਹੈ, ਅਤੇ $\models$ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਕਰਨ ਦਾ ਸੰਬੰਧ ਹੈ।
+\end{defn}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਕਿਸੇ ਦਿੱਤੀ ਹੋਈ !![obl]{language} ਲਈ ਅਸੀਂ !![obl]{structure} ਦਾ ਉਹੀ ਮਤਲਬ ਲੈ ਰਹੇ ਹਾਂ ਜੋ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਸੀ। ਪਰ ਅਸੀਂ ਪਹਿਲਾਂ ਤੋਂ ਇਹ ਨਹੀਂ ਮੰਨਦੇ ਕਿ !!{sentence}s ਭਾਸ਼ਾ $\Lang{L}$ ਦੇ ਬੁਨਿਆਦੀ ਚਿੰਨ੍ਹਾਂ ਤੋਂ ਆਮ ਢੰਗ ਨਾਲ ਬਣਦੇ ਹਨ, ਨਾ ਇਹ ਕਿ ਸੰਬੰਧ $\models_L$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਾਂਗ ਰਿਕਰਸ਼ਨ ਨਾਲ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। ਸੋ ਇਹ ਪਰਿਭਾਸ਼ਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਵਿਆਪਕ ਇਸ ਲਈ ਰੱਖੀ ਹੈ ਕਿ, ਮਿਸਾਲ ਵਜੋਂ, ਇਸ ਵਿੱਚ ਉਹ ਸਥਿਤੀਆਂ ਵੀ ਆ ਸਕਣ ਜਿਹਨਾਂ ਵਿੱਚ ਤਰਕ $\tuple{L,\models_L}$ ਦੇ !![obl]{sentence}s ਵਿੱਚ ਅਨੰਤ ਲੰਬੇ ``ਅਤੇ'' ਵਾਲੇ ਜਾਂ ``ਜਾਂ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਹੋਣ, ਜਾਂ $\lexists$ ਅਤੇ $\lforall$ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਪਰਿਮਾਣਵਾਚਕ ਹੋਣ (ਜਿਵੇਂ ``ਅਜਿਹੇ ਅਨੰਤ~$x$ ਹਨ ਜਿਹਨਾਂ ਲਈ \dots''), ਜਾਂ ਸ਼ਾਇਦ ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਅਨੰਤ ਲੰਬੇ ਅਗੇਤਰ ਹੋਣ। ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ ਸਮੂਹ $L(\Lang{L})$ ਦੇ ``!!{sentence}s'' ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੇ ਆਮ !!{sentence}s ਹੀ ਹੋਣ। ਇਸ ਗੱਲ 'ਤੇ ਜ਼ੋਰ ਦੇਣ ਲਈ ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਉਹਨਾਂ ਲਈ !!{variable}s $!E$, $!F$,~\dots\ ਵਰਤਦੇ ਹਾਂ, ਅਤੇ $!A$, $!B$,~\dots\ ਸਿਰਫ਼ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਆਮ !![obl]{formula}s ਲਈ ਰੱਖਦੇ ਹਾਂ।
+
+\begin{defn}
+ਸ਼੍ਰੇਣੀ $\Setabs{\Struct{M}}{\Struct{M}
+  \models_L !E}$ ਨੂੰ $\Mod(L){!E}$ ਲਿਖੀਏ। ਜੇਕਰ !![obl]{language} ਨੂੰ ਸਾਫ਼-ਸਾਫ਼ ਦੱਸਣ ਦੀ ਲੋੜ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ $\Mod[L](L){!E}$ ਲਿਖਦੇ ਹਾਂ। ਭਾਸ਼ਾ $\Lang{L}$ ਦੀਆਂ ਦੋ !!{structure}s $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਨੂੰ ਤਰਕ $\tuple{L, \models_L}$ ਵਿੱਚ \emph{ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਕਰਨ ਵਾਲੀਆਂ} (elementarily equivalent) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਸਮੂਹ $L(\Lang{L})$ ਵਿੱਚੋਂ ਬਿਲਕੁਲ ਉਹੀ !!{sentence}s ਦੋਹਾਂ ਵਿੱਚ ਸੱਚ ਹੋਣ। ਇਸਨੂੰ $\Struct{M} \elemequiv[L] \Struct{N}$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}
+ਅਮੂਰਤ ਤਰਕ $\tuple{L,\models_L}$ ਨੂੰ !!{language} $\Lang{L}$ ਲਈ \emph{ਨਾਰਮਲ} (normal) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਉਸ ਵਿੱਚ ਇਹ ਗੁਣ ਹੋਣ:
+\begin{enumerate}
+\item (\emph{$L$ ਦਾ ਨਾ ਘਟਣ ਦਾ ਗੁਣ}) ਜੇਕਰ !![obl]{language}s $\Lang{L}$ ਅਤੇ $\Lang{L'}$ ਲਈ $\Lang{L} \subseteq \Lang{L'}$ ਹੈ, ਤਾਂ $L(\Lang{L}) \subseteq L(\Lang{L'})$।
+\item (\emph{ਚਿੰਨ੍ਹ-ਵਾਧੇ ਦਾ ਗੁਣ}) ਹਰੇਕ $!E \in L(\Lang{L})$ ਲਈ ਭਾਸ਼ਾ $\Lang{L}$ ਦਾ ਇੱਕ \emph{ਸੀਮਿਤ} ਉਪ-ਸਮੂਹ $\Lang{L'}$ ਹੈ ਜਿਸ ਲਈ ਇਹ ਗੱਲ ਸੱਚ ਹੈ: ਉਸ ਉਪ-ਸਮੂਹ ਤੱਕ ਬਣਤਰ $\Struct{M}$ ਦਾ ਜੋ ਚਿੰਨ੍ਹ-ਘਟਾਅ ਹੈ, ਸੰਬੰਧ $\Struct{M} \models_L !E$ ਸਿਰਫ਼ ਉਸੇ 'ਤੇ ਟਿਕਿਆ ਹੈ। ਭਾਵ, ਜੇਕਰ $\Lang{L'}$ ਤੱਕ ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਦਾ ਚਿੰਨ੍ਹ-ਘਟਾਅ ਇੱਕੋ ਹੋਵੇ, ਤਾਂ $\Struct{M}
+  \models_L !E$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Struct{N} \models_L !E$।
+\item (\emph{ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਵਾਲਾ ਗੁਣ}) ਜੇਕਰ $\Struct{M} \models_L !E$ ਅਤੇ $\Struct{M} \simeq \Struct{N}$, ਤਾਂ $\Struct{N} \models_L
+  !E$ ਵੀ।
+\item (\emph{ਨਾਂ ਬਦਲਣ ਵਾਲਾ ਗੁਣ}) ਨਾਂ ਬਦਲਣ ਨਾਲ ਸੰਬੰਧ $\models_L$ ਜਿਉਂ ਦਾ ਤਿਉਂ ਰਹਿੰਦਾ ਹੈ। ਜੇਕਰ !!{language} $\Lang{L}'$ ਸਾਨੂੰ $\Lang{L}$ ਤੋਂ ਇਉਂ ਮਿਲੇ ਕਿ ਹਰੇਕ ਚਿੰਨ੍ਹ $P$ ਦੀ ਥਾਂ ਓਨੀਆਂ ਹੀ ਥਾਵਾਂ ਵਾਲਾ ਚਿੰਨ੍ਹ $P'$ ਰੱਖੀਏ ਅਤੇ ਹਰੇਕ ਅਚਲ-ਚਿੰਨ੍ਹ $c$ ਦੀ ਥਾਂ ਵੱਖਰਾ ਅਚਲ-ਚਿੰਨ੍ਹ $c'$ ਰੱਖੀਏ, ਤਾਂ ਹਰੇਕ !![obl]{structure}~$\Struct{M}$ ਅਤੇ ਹਰੇਕ !![obl]{sentence}~$!E$ ਲਈ $\Struct{M}
+  \models_L !E$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Struct{M}' \models_L !E'$। ਇੱਥੇ $\Struct{M}'$ ਭਾਸ਼ਾ $\Lang{L}'$ ਦੀ ਉਹ !!{structure} ਹੈ ਜੋ ਭਾਸ਼ਾ $\Lang{L}$ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ, ਅਤੇ $!E' \in L(\Lang{L}')$।
+\item (\emph{ਬੂਲੀਅਨ ਗੁਣ}) ਅਮੂਰਤ ਤਰਕ $\tuple{L,
+  \models_L}$ ਬੂਲੀਅਨ ਸੰਯੋਜਕਾਂ ਲਈ ਇਸ ਮਤਲਬ ਵਿੱਚ ਬੰਦ ਹੈ: ਹਰੇਕ $!E \in L(\Lang{L})$ ਲਈ ਅਜਿਹਾ ਇੱਕ ਵਾਕ~$!F \in
+  L(\Lang{L})$ ਹੈ ਕਿ $\Struct{M} \models_L !F$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Struct{M} \not\models_L !E$। ਅਤੇ ਹਰੇਕ $!E$ ਅਤੇ $!F$ ਲਈ ਅਜਿਹਾ ਇੱਕ ਵਾਕ $!G$ ਹੈ ਜਿਸ ਲਈ $\Mod(L){!G} = \Mod(L){!E} \cap
+  \Mod(L){!F}$। ਪਰਮਾਣੂ !![obl]{formula}s ਅਤੇ ਬਾਕੀ ਸੰਯੋਜਕਾਂ ਲਈ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ।
+\item (\emph{ਪਰਿਮਾਣਵਾਚਕ ਵਾਲਾ ਗੁਣ}) ਭਾਸ਼ਾ $\Lang{L}$ ਦੇ ਹਰੇਕ ਅਚਲ-ਚਿੰਨ੍ਹ $c$ ਅਤੇ ਹਰੇਕ $!E \in L(\Lang{L})$ ਲਈ ਅਜਿਹਾ ਇੱਕ ਵਾਕ $!F \in L(\Lang{L})$ ਹੈ ਜਿਸ ਲਈ:
+\[
+  \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\text{ਘੱਟੋ-ਘੱਟ ਇੱਕ } a \in \Domain{M} \text{ ਲਈ } \Expan{M}{a} \in
+  \Mod[L](L){!E}}\text{।}
+\]
+  ਇੱਥੇ $\Lang{L'} = \Lang{L} \setminus \{c\}$ ਹੈ, ਅਤੇ $\Expan{M}{a}$ ਬਣਤਰ $\Struct{M}$ ਦਾ ਭਾਸ਼ਾ $\Lang{L}$ ਤੱਕ ਉਹ ਚਿੰਨ੍ਹ-ਵਾਧਾ ਹੈ ਜੋ ਚਿੰਨ੍ਹ~$c$ ਨੂੰ ਮੁੱਲ $a$ ਦਿੰਦਾ ਹੈ।
+\item (\emph{ਇੱਕ ਹਿੱਸੇ ਤੱਕ ਰੱਖਣ ਦਾ ਗੁਣ}) ਇੱਕ !!{sentence} $!E \in
+  L(\Lang{L})$ ਅਤੇ ਅਜਿਹੇ ਚਿੰਨ੍ਹ $R$, $c_1$, \dots, $c_n$ ਲਓ ਜੋ ਭਾਸ਼ਾ $\Lang{L}$ ਵਿੱਚ ਨਹੀਂ ਹਨ। ਤਾਂ ਅਜਿਹਾ ਇੱਕ !!{sentence} $!F \in L(\Lang{L} \cup \{R,c_1,\ldots,c_n\})$ ਹੈ ਜਿਸਨੂੰ ਵਾਕ $!E$ ਦਾ \emph{ਇੱਕ ਹਿੱਸੇ ਤੱਕ ਰੱਖਿਆ ਰੂਪ} (relativization) ਕਹਿੰਦੇ ਹਾਂ। ਇਹ ਹਿੱਸਾ $\Atom{R}{x, c_1, \dots c_n}$ ਨਾਲ ਦਿੱਤਾ ਹੈ, ਅਤੇ ਹਰੇਕ !![obl]{structure}~$\Struct{M}$ ਲਈ ਇਹ ਗੱਲ ਸੱਚ ਹੈ:
+\[
+  \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \Struct{N} \models_L !E,
+  \]
+  ਇੱਥੇ $\Struct{N}$ ਬਣਤਰ $\Struct{M}$ ਦੀ ਉਹ ਉਪ-ਬਣਤਰ ਹੈ ਜਿਸਦੀ !!{domain} $\Domain{N} = \Setabs{a\in \Domain{M}}{\Assign{R}{M}(a, b_1, \dots, b_n)}$ ਹੈ (\olref[bas][sub]{rem:substructure} ਦੇਖੋ)। ਅਤੇ $\Expan{M}{X, b_1, \ldots,
+    b_n}$ ਬਣਤਰ $\Struct{M}$ ਦਾ ਉਹ ਚਿੰਨ੍ਹ-ਵਾਧਾ ਹੈ ਜਿਸ ਵਿੱਚ ਚਿੰਨ੍ਹਾਂ $R$, $c_1$, \dots, $c_n$ ਨੂੰ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਅਰਥ $X$, $b_1,$ \dots, $b_n$ ਦਿੱਤੇ ਹਨ (ਜਿੱਥੇ $X
+  \subseteq M^{n+1}$)।
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+ਮੰਨ ਲਓ ਦੋ ਅਮੂਰਤ ਤਰਕ $\tuple{L_1, \models_{L_1}}$ ਅਤੇ $\tuple{L_2, \models_{L_2}}$ ਦਿੱਤੇ ਹਨ। ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਦੂਜਾ ਪਹਿਲੇ ਦੇ ਮੁਕਾਬਲੇ \emph{ਘੱਟੋ-ਘੱਟ ਓਨਾ ਕਹਿ ਸਕਣ ਵਾਲਾ} (at least as expressive) ਹੈ ਜੇਕਰ ਹਰੇਕ !![obl]{language} $\Lang{L}$ ਅਤੇ ਹਰੇਕ !![obl]{sentence} $!E \in L_1(\Lang{L})$ ਲਈ ਅਜਿਹਾ ਇੱਕ !!{sentence} $!F
+\in L_2(\Lang{L})$ ਹੈ ਜਿਸ ਲਈ $\Mod[L](L_1){!E} =
+\Mod[L](L_2){!F}$। ਇਸਨੂੰ $\tuple{L_1, \models_{L_1}}
+\leq \tuple{L_2, \models_{L_2}}$ ਲਿਖਦੇ ਹਾਂ। ਤਰਕ $\tuple{L_1, \models_{L_1}}$ ਅਤੇ $\tuple{L_2, \models_{L_2}}$ \emph{ਸਮਤੁੱਲ} (equivalent) ਹਨ ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ: $\tuple{L_1,
+  \models_{L_1}} \leq \tuple{L_2, \models_{L_2}}$ ਅਤੇ $\tuple{L_2,
+  \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$।
+\end{defn}
+
+\begin{rem}
+  ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਤਰਕ, ਭਾਵ ਅਮੂਰਤ ਤਰਕ $\tuple{F, \models}$, ਨਾਰਮਲ ਹੈ। ਅਸਲ ਵਿੱਚ, ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਉੱਪਰਲੇ ਬਹੁਤੇ ਗੁਣ ਸਿੱਧੇ ਹਨ। ਅਸੀਂ ਸਿਰਫ਼ ਇੰਨਾ ਕਹਾਂਗੇ ਕਿ ਚਿੰਨ੍ਹ-ਵਾਧੇ ਦਾ ਗੁਣ ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ ਦਾ ਹੀ ਮਾਮਲਾ ਹੈ, ਅਤੇ ਵਾਕ $!E$ ਦਾ ਇੱਕ ਹਿੱਸੇ ਤੱਕ ਰੱਖਿਆ ਰੂਪ ਇਉਂ ਮਿਲਦਾ ਹੈ: $\Atom{R}{x, c_1, \dots, c_n}$ ਨੂੰ ਹਿੱਸੇ ਦੀ ਸ਼ਰਤ ਮੰਨ ਕੇ, ਹਰੇਕ !![obl]{subformula} $\lforall[x][!F]$ ਦੀ ਥਾਂ $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$ ਰੱਖ ਦਿਓ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਜੇਕਰ ਤਰਕ $\tuple{L, \models_L}$ ਨਾਰਮਲ ਹੈ, ਤਾਂ $\tuple{F, \models} \leq \tuple{L, \models_{L}}$। ਇਹ ਗੱਲ ਅਸੀਂ ਪਹਿਲੇ ਦਰਜੇ ਦੇ !![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਹਰੇਕ !!{sentence} ਹਰੇਕ ਨਾਰਮਲ ਤਰਕ ਵਿੱਚ ਹੈ; ਇਸ ਨਾਲ ਗੱਲ ਘੱਟ ਵਿਆਪਕ ਨਹੀਂ ਹੁੰਦੀ।
+\end{rem}
+
+\end{document}
+

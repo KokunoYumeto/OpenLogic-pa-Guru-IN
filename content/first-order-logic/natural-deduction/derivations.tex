@@ -1,0 +1,82 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{ntd}{der}}
+      {\olfileid[pa]{pl}{ntd}{der}}
+
+\olsection{\usetoken{P}{derivation}}
+
+\begin{explain}
+ਅਸੀਂ ਦੱਸ ਚੁੱਕੇ ਹਾਂ ਕਿ ਪਰਿਕਲਪਨਾ ਕੀ ਹੈ ਅਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਵੀ ਦੇ ਚੁੱਕੇ ਹਾਂ। ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ ਇਹਨਾਂ ਤੋਂ ਆਗਮਨ ਰਾਹੀਂ !!{derivation}s ਬਣਦੇ ਹਨ। ਹਰੇਕ !!{derivation} ਜਾਂ ਤਾਂ ਇਕੱਲੀ ਪਰਿਕਲਪਨਾ ਹੁੰਦਾ ਹੈ ਜਾਂ ਇੱਕ, ਦੋ ਜਾਂ ਤਿੰਨ !![obl]{derivation}s ਤੋਂ ਬਣਦਾ ਹੈ, ਜਿਹਨਾਂ ਹੇਠ ਇੱਕ ਅਜਿਹਾ ਕਦਮ ਹੁੰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੋਵੇ।
+\end{explain}
+
+\begin{defn}[!!{derivation}]
+ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma$ ਤੋਂ !!{sentence}~$!A$ ਦਾ \Article{derivation}\emph{!!{derivation}} (derivation) !![obl]{sentence}s ਦਾ ਇੱਕ ਸੀਮਿਤ ਰੁੱਖ ਹੈ ਜੋ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+\begin{enumerate}
+\item ਰੁੱਖ ਦੇ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਹਰੇਕ !![obl]{sentence} ਲਈ, ਜਾਂ ਤਾਂ ਉਹ $\Gamma$ ਵਿੱਚ ਹੈ ਜਾਂ ਰੁੱਖ ਦੇ ਕਿਸੇ ਕਦਮ ਵਿੱਚ ਨਿਪਟਾਇਆ ਗਿਆ ਹੈ।
+\item ਰੁੱਖ ਦਾ ਸਭ ਤੋਂ ਹੇਠਲਾ !!{sentence}~$!A$ ਹੈ।
+\item ਰੁੱਖ ਦੇ ਸਭ ਤੋਂ ਉੱਪਰਲੇ !![obl]{sentence}s ਤੋਂ ਬਿਨਾਂ ਹਰੇਕ !!{sentence} ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਦੀ ਠੀਕ ਵਰਤੋਂ ਨਾਲ ਮਿਲਿਆ ਸਿੱਟਾ ਹੈ। ਉਸ ਕਦਮ ਦੇ ਅਧਾਰ ਰੁੱਖ ਵਿੱਚ ਉਸ ਸਿੱਟੇ ਦੇ ਠੀਕ ਉੱਪਰਲੇ !!{sentence}s ਹਨ।
+\end{enumerate}
+ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $!A$ ਇਸ !![obl]{derivation} ਦਾ \emph{ਸਿੱਟਾ} (conclusion) ਹੈ ਅਤੇ ਇਸਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ $\Gamma$ ਵਿੱਚ ਹਨ।
+
+ਜੇਕਰ~$\Gamma$ ਤੋਂ $!A$ ਦਾ !!{derivation} ਹੋਵੇ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $!A$,~$\Gamma$ ਤੋਂ \emph{!!{derivable}} (derivable) ਹੈ, ਜਾਂ ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ: $\Gamma \Proves
+!A$। ਜੇਕਰ~$!A$ ਦਾ ਅਜਿਹਾ !!{derivation} ਹੋਵੇ ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਪਰਿਕਲਪਨਾ !![f]{discharged} ਹੋਵੇ, ਤਾਂ ਅਸੀਂ~$\Proves !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{ex}
+ਹਰੇਕ ਪਰਿਕਲਪਨਾ ਆਪਣੇ ਆਪ ਵਿੱਚ ਇੱਕ !!{derivation} ਹੈ। ਸੋ, ਜਿਵੇਂ, ਇਕੱਲਾ $!A$ ਇੱਕ !!{derivation} ਹੈ, ਅਤੇ ਇਕੱਲਾ $!B$ ਵੀ। ਇਹਨਾਂ ਤੋਂ ਅਸੀਂ, ਮਿਸਾਲ ਵਜੋਂ, $\Intro{\land}$ ਦਾ ਨਿਯਮ ਵਰਤ ਕੇ ਨਵਾਂ !!{derivation} ਬਣਾ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\end{prooftree}
+ਇਹ ਨਿਯਮ ਹਰੇਕ ਵਾਕ ਲਈ ਹਨ: ਇੱਥੇ $!A$ ਅਤੇ~$!B$ ਦੀ ਥਾਂ ਅਸੀਂ ਕੋਈ ਵੀ !!{sentence}s ਰੱਖ ਸਕਦੇ ਹਾਂ, ਜਿਵੇਂ $!C$ ਅਤੇ~$!D$। ਉਦੋਂ ਸਿੱਟਾ $!C \land !D$ ਹੋਵੇਗਾ, ਸੋ
+\begin{prooftree}
+\AxiomC{$!C$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\end{prooftree}
+ਇੱਕ ਸਹੀ !!{derivation} ਹੈ। ਬੇਸ਼ੱਕ, ਅਸੀਂ ਪਰਿਕਲਪਨਾਵਾਂ ਦੀਆਂ ਥਾਵਾਂ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ:~$!A$ ਦੀ ਥਾਂ $!D$ ਲੈ ਲਈਏ ਅਤੇ~$!B$ ਦੀ ਥਾਂ $!C$। ਇਸ ਤਰ੍ਹਾਂ
+\begin{prooftree}
+\AxiomC{$!D$}
+\AxiomC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!D \land !C$}
+\end{prooftree}
+ਵੀ ਇੱਕ ਸਹੀ !!{derivation} ਹੈ।
+
+ਹੁਣ ਅਸੀਂ ਕੋਈ ਹੋਰ ਨਿਯਮ ਵਰਤ ਸਕਦੇ ਹਾਂ, ਜਿਵੇਂ $\Intro{\lif}$। ਇਸ ਨਾਲ ਸਾਨੂੰ ਸਿੱਟੇ ਵਜੋਂ ਸ਼ਰਤਬੱਧ ਕਥਨ ਮਿਲਦਾ ਹੈ ਅਤੇ ਅਸੀਂ ਹਰੇਕ ਅਜਿਹੀ ਪਰਿਕਲਪਨਾ ਨੂੰ ਨਿਪਟਾ ਸਕਦੇ ਹਾਂ ਜੋ ਉਸ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੇ ਪਹਿਲੇ ਹਿੱਸੇ ਨਾਲ ਹੂ-ਬ-ਹੂ ਮੇਲ ਖਾਂਦੀ ਹੈ। ਸੋ ਹੇਠਲੇ ਦੋਵੇਂ !!{derivation}s ਸਹੀ ਹੋਣਗੇ:
+\begin{prooftree}
+\AxiomC{$\Discharge{!C}{1}$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!C \lif (!C \land !D)$}
+\DisplayProof\bottomAlignProof
+\AxiomC{$!C$}
+\AxiomC{$\Discharge{!D}{1}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!D \lif (!C \land !D)$}
+\end{prooftree}
+ਇਹ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ $!D \Proves !C \lif (!C \land !D)$ ਅਤੇ $!C \Proves !D \lif (!C \land !D)$।
+
+ਯਾਦ ਕਰੋ ਕਿ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਪਰ ਇਹ ਜ਼ਰੂਰੀ ਨਹੀਂ: ਸਾਨੂੰ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਉਣੀਆਂ ਹੀ ਨਹੀਂ ਪੈਂਦੀਆਂ। ਖ਼ਾਸ ਕਰਕੇ, ਜੇ ਉਹ ਪਰਿਕਲਪਨਾਵਾਂ !![obl]{derivation} ਵਿੱਚ ਨਾ ਵੀ ਹੋਣ, ਤਾਂ ਅਸੀਂ ਨਿਯਮ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਉਦਾਹਰਣ ਵਜੋਂ, ਹੇਠਲਾ ਕਦਮ ਚੱਲਦਾ ਹੈ, ਭਾਵੇਂ ਨਿਪਟਾਉਣ ਲਈ ਪਰਿਕਲਪਨਾ~$!A$ ਹੈ ਹੀ ਨਹੀਂ:
+\begin{prooftree}
+  \AxiomC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+\end{prooftree}
+\end{ex}
+
+\end{document}

@@ -1,0 +1,64 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{axd}{rul}}
+      {\olfileid[pa]{pl}{axd}{rul}}
+
+\olsection{ਨਿਯਮ ਅਤੇ \usetoken{P}{derivation}}
+
+\begin{explain}
+  ਤਰਕ ਵਿੱਚ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ !![obl]{derivation}s ਦੀ ਪ੍ਰਣਾਲੀ ਸ਼ਾਇਦ ਸਭ ਤੋਂ ਸਾਦੀ ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ ਹੈ। ਇੱਕ !!{derivation} ਬੱਸ !![obl]{formula}s ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ। ਅਨੁਕ੍ਰਮ ਨੂੰ !!{derivation} ਤਾਂ ਹੀ ਗਿਣਦੇ ਹਾਂ ਜੇ ਉਸਦਾ ਹਰੇਕ !!{formula} ਜਾਂ ਤਾਂ ਕਿਸੇ ਸਵੈ-ਸਿੱਧ ਦਾ ਨਮੂਨਾ ਹੋਵੇ ਜਾਂ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਨਾਲ ਅਨੁਕ੍ਰਮ ਵਿੱਚ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਆਏ ਇੱਕ ਜਾਂ ਵੱਧ !![obl]{formula}s ਤੋਂ ਮਿਲੇ। !!{derivation} ਆਪਣਾ ਆਖ਼ਰੀ !!{formula} !!{derive}s।
+\end{explain}
+
+\begin{defn}[!!{derivability}]
+ਜੇਕਰ $\Gamma$ ਭਾਸ਼ਾ $\Lang L$ ਦੇ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ, ਤਾਂ $\Gamma$ ਤੋਂ \emph{!!{derivation}} (derivation) !![obl]{formula}s ਦਾ ਅਜਿਹਾ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ $!A_1$,
+\dots,~$!A_n$ ਹੈ ਜਿਸ ਵਿੱਚ ਹਰੇਕ $i \le n$ ਲਈ ਹੇਠ ਲਿਖੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਗੱਲ ਸੱਚ ਹੈ:
+\begin{enumerate}
+\item $!A_i \in \Gamma$; ਜਾਂ
+\item $!A_i$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ; ਜਾਂ
+\item $!A_i$, ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਨਾਲ ਅਜਿਹੇ $!A_j$ ਤੋਂ (ਅਤੇ $!A_k$ ਤੋਂ) ਮਿਲਦਾ ਹੈ ਜਿਸ ਲਈ $j < i$ (ਅਤੇ $k < i$) ਹੈ।
+\end{enumerate}
+\end{defn}
+
+ਕਿਹੜਾ !!{derivation} ਠੀਕ ਹੈ, ਇਹ ਇਸ ਗੱਲ 'ਤੇ ਟਿਕਿਆ ਹੈ ਕਿ ਅਸੀਂ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਹੜੇ ਨਿਯਮ ਵਰਤਣ ਦਿੰਦੇ ਹਾਂ (ਅਤੇ ਬੇਸ਼ੱਕ ਇਸ ਗੱਲ 'ਤੇ ਵੀ ਕਿ ਅਸੀਂ ਕਿਹੜੇ ਸਵੈ-ਸਿੱਧ ਲੈਂਦੇ ਹਾਂ)। ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ ਇੱਕ ``ਜੇਕਰ–ਤਾਂ'' ਕਥਨ ਹੈ। ਇਹ ਦੱਸਦਾ ਹੈ ਕਿ ਕੁਝ ਖ਼ਾਸ ਸ਼ਰਤਾਂ ਹੇਠ !![obl]{derivation} ਦਾ ਕਦਮ~$!A_i$ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਹੈ।
+
+\begin{defn}[ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ]
+\emph{ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ} (rule of inference) ਅਜਿਹੀ ਸ਼ਰਤ ਦਿੰਦਾ ਹੈ ਜੋ ਇਹ ਕਹਿਣ ਲਈ ਕਾਫ਼ੀ ਹੈ ਕਿ $\Gamma$ ਤੋਂ ਬਣੇ !![obl]{derivation} ਵਿੱਚ ਇੱਕ ਕਦਮ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਹੈ।
+\end{defn}
+
+ਮਿਸਾਲ ਵਜੋਂ, ਇੱਕੋ ਤੱਤ ਵਾਲਾ ਹਰੇਕ ਅਨੁਕ੍ਰਮ $!A$ ਆਪਣੇ ਆਪ !!{derivation} ਹੈ, ਜੇ $!A \in \Gamma$ ਹੋਵੇ। ਸੋ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਇੱਕ ਬਹੁਤ ਸੌਖਾ ਨਿਯਮ ਇਹ ਹੋ ਸਕਦਾ ਹੈ:
+\begin{quote}
+  ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\Gamma$ ਤੋਂ ਬਣੇ ਕਿਸੇ ਵੀ !![obl]{derivation} ਵਿੱਚ $!A$ ਹਮੇਸ਼ਾ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕਦਮ ਹੈ।
+\end{quote}
+ਇਸੇ ਤਰ੍ਹਾਂ, ਜੇ $!A$ ਸਵੈ-ਸਿੱਧਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ, ਤਾਂ ਇਕੱਲਾ $!A$ ਹੀ !!{derivation} ਹੈ। ਸੋ ਇਹ ਵੀ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ ਹੈ:
+\begin{quote}
+  ਜੇਕਰ $!A$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $!A$ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕਦਮ ਹੈ।
+\end{quote}
+ਗੱਲ ਹੋਰ ਦਿਲਚਸਪ ਹੁੰਦੀ ਹੈ ਜਦੋਂ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ ਉਸ ਕਦਮ ਤੋਂ ਪਹਿਲਾਂ ਆਏ !![obl]{formula}s ਨੂੰ ਵਰਤਦਾ ਹੈ ਜਿਸਨੂੰ ਅਸੀਂ ਪਰਖ ਰਹੇ ਹਾਂ। ਹੇਠਲੇ ਨਿਯਮ ਨੂੰ \emph{ਮੋਡਸ ਪੋਨੈਂਸ} (modus ponens) ਕਹਿੰਦੇ ਹਨ:
+\begin{quote}
+  ਜੇਕਰ $!B \lif !A$ ਅਤੇ $!B$ ਨਿਗਮਨ ਵਿੱਚ ਪਹਿਲਾਂ ਆ ਚੁੱਕੇ ਹਨ, ਤਾਂ~$!A$ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕਦਮ ਹੈ।
+\end{quote}
+ਜੇ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਇਹ ਇੱਕੋ ਨਿਯਮ ਹੈ, ਤਾਂ ਉੱਪਰ ਦਿੱਤੀ !![obl]{derivation} ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਾ ਮਤਲਬ ਇਹੀ ਹੈ: ਅਨੁਕ੍ਰਮ $!A_1$, \dots,~$!A_n$ ਇੱਕ !!{derivation} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ $i \le n$ ਲਈ ਹੇਠ ਲਿਖੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਗੱਲ ਸੱਚ ਹੈ:
+\begin{enumerate}
+\item $!A_i \in \Gamma$; ਜਾਂ
+\item $!A_i$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ; ਜਾਂ
+\item ਘੱਟੋ-ਘੱਟ ਇੱਕ $j < i$ ਲਈ $!A_j$ ਫ਼ਾਰਮੂਲਾ $!B \lif !A_i$ ਹੈ, ਅਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ $k < i$ ਲਈ $!A_k$ ਫ਼ਾਰਮੂਲਾ~$!B$ ਹੈ।
+\end{enumerate}
+ਆਖ਼ਰੀ ਮੱਦ ਕਹਿੰਦੀ ਹੈ ਕਿ $!A_i$ ਸਾਨੂੰ~$!A_j$ ($!B \lif !A_i$) ਅਤੇ $!A_k$ ($!B$) ਤੋਂ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਜੇ ਅਸੀਂ $1$ ਤੋਂ~$n$ ਤੱਕ ਜਾ ਸਕੀਏ ਅਤੇ ਹਰ ਵਾਰ ਸਾਨੂੰ ਅਜਿਹਾ !!{formula}~$!A_i$ ਮਿਲੇ ਜੋ ਜਾਂ ਤਾਂ~$\Gamma$ ਵਿੱਚ ਹੈ ਜਾਂ ਸਵੈ-ਸਿੱਧ ਹੈ ਜਾਂ ਜਿਸ ਬਾਰੇ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਕੋਈ ਨਿਯਮ ਦੱਸਦਾ ਹੈ ਕਿ ਉਹ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕਦਮ ਹੈ, ਤਾਂ ਸਾਰਾ ਅਨੁਕ੍ਰਮ ਠੀਕ !!{derivation} ਹੈ।
+
+\begin{defn}[!!{derivability}]
+ਜੇਕਰ $\Gamma$ ਤੋਂ ਅਜਿਹਾ !!{derivation} ਹੈ ਜੋ~$!A$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਤਾਂ !!{formula}~$!A$, $\Gamma$ ਤੋਂ \emph{!!{derivable}} (derivable) ਹੈ। ਇਸਨੂੰ ਅਸੀਂ $\Gamma \Proves !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}[ਥਿਊਰਮਾਂ]
+ਜੇਕਰ ਖਾਲੀ ਸਮੂਹ ਤੋਂ~$!A$ ਦਾ !!{derivation} ਹੈ, ਤਾਂ !![obl]{formula}~$!A$ ਨੂੰ \emph{ਥਿਊਰਮ} (theorem) ਕਹਿੰਦੇ ਹਨ। ਜੇਕਰ $!A$ ਥਿਊਰਮ ਹੈ, ਤਾਂ ਅਸੀਂ $\Proves !A$ ਲਿਖਦੇ ਹਾਂ; ਜੇਕਰ ਨਹੀਂ, ਤਾਂ $\Proves/ !A$।
+\end{defn}
+
+
+\end{document}

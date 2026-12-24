@@ -1,0 +1,201 @@
+% Part: model-theory
+% Chapter: basics
+% Section: partial-iso
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{bas}{pis}
+\section{ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ}
+
+\begin{defn}
+  ਦੋ !!{structure}s $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਦਿੱਤੀਆਂ ਹੋਣ, ਤਾਂ $\Struct{M}$ ਤੋਂ ਬਣਤਰ $\Struct{N}$
+  ਤੱਕ \emph{ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ} (partial isomorphism) ਇੱਕ ਸੀਮਿਤ ਅੰਸ਼ਕ ਫਲਨ $p$ ਹੈ। ਇਹ
+  ਪ੍ਰਾਂਤ $\Domain M$ ਵਿੱਚੋਂ ਇਨਪੁੱਟ ਲੈਂਦਾ ਹੈ ਅਤੇ ਪ੍ਰਾਂਤ $\Domain N$ ਵਿੱਚੋਂ ਮੁੱਲ ਦਿੰਦਾ ਹੈ। ਆਪਣੀ ਪ੍ਰਾਂਤ
+  ਉੱਤੇ ਇਹ \olref[iso]{defn:isomorphism} ਦੀਆਂ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਵਾਲੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+  \begin{enumerate}
+  \item ਫਲਨ $p$ !!{injective} ਹੈ।
+  \item ਹਰੇਕ !![obl]{constant}~$c$ ਲਈ: ਜੇਕਰ $p(\Assign{c}{M})$ ਦਾ ਮੁੱਲ ਹੈ, ਤਾਂ
+    $p(\Assign{c}{M}) = \Assign{c}{N}$।
+  \item ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{predicate} $P$ ਲਈ: ਜੇਕਰ $a_1$, \dots, $a_n$
+    ਫਲਨ $p$ ਦੀ ਪ੍ਰਾਂਤ ਵਿੱਚ ਹਨ, ਤਾਂ $\langle a_1, \dots, a_n\rangle \in
+    \Assign P M$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\langle p(a_1), \dots, p(a_n) \rangle
+    \in \Assign P N$।
+  \item ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function} $f$ ਲਈ: ਜੇਕਰ $a_1$, \dots, $a_n$
+    ਫਲਨ $p$ ਦੀ ਪ੍ਰਾਂਤ ਵਿੱਚ ਹਨ, ਤਾਂ $p(\Assign f M (a_1, \dots,a_n))
+    = \Assign f N (p(a_1), \dots, p(a_n))$।
+  \end{enumerate}
+  ਫਲਨ $p$ ਦੇ ਸੀਮਿਤ ਹੋਣ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਉਸਦੀ ਪ੍ਰਾਂਤ $\dom{p}$ ਸੀਮਿਤ ਹੈ।
+\end{defn}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਖਾਲੀ ਫਲਨ~$\emptyset$ ਕਿਸੇ ਵੀ ਦੋ !![obl]{structure}s ਵਿਚਕਾਰ ਹਮੇਸ਼ਾ ਇੱਕ ਅੰਸ਼ਕ
+ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੁੰਦਾ ਹੈ।
+
+\begin{defn}\ollabel{defn:partialisom}
+  ਦੋ !!{structure}s $\Struct{M}$ ਅਤੇ $\Struct{N}$ \emph{ਅੰਸ਼ਕ ਤੌਰ 'ਤੇ ਆਈਸੋਮੌਰਫ਼ਿਕ} (partially isomorphic)
+  ਹਨ, ਜਿਸਨੂੰ ਅਸੀਂ $\Struct{M} \iso[p]
+  \Struct{N}$ ਲਿਖਦੇ ਹਾਂ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਵਿਚਕਾਰ ਅੰਸ਼ਕ
+  ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮਾਂ ਦਾ ਅਜਿਹਾ ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ $I$ ਹੋਵੇ ਜਿਸ ਵਿੱਚ \emph{ਆਉਣ-ਜਾਣ ਵਾਲਾ ਗੁਣ} (back-and-forth)
+  ਹੋਵੇ:
+  \begin{enumerate}
+  \item (\emph{ਜਾਣਾ}) ਹਰੇਕ $p \in I$ ਅਤੇ $a \in \Domain M$ ਲਈ ਅਜਿਹਾ $q \in I$ ਹੈ ਕਿ $p \subseteq q$
+    ਅਤੇ $a$ ਫਲਨ $q$ ਦੀ ਪ੍ਰਾਂਤ ਵਿੱਚ ਹੈ।
+  \item (\emph{ਆਉਣਾ}) ਹਰੇਕ $p \in I$ ਅਤੇ $b \in \Domain N$ ਲਈ ਅਜਿਹਾ $q \in I$ ਹੈ ਕਿ $p \subseteq q$
+    ਅਤੇ $b$ ਫਲਨ $q$ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ ਹੈ।
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:p-isom1}
+  ਜੇਕਰ $\Struct{M} \iso[p] \Struct{N}$ ਅਤੇ ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{N}$ !!{enumerable} ਹਨ,
+  ਤਾਂ $\Struct{M} \iso
+  \Struct{N}$।
+\end{thm}
+
+\begin{proof}
+  ਕਿਉਂਕਿ ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{N}$ !!{enumerable} ਹਨ, ਮੰਨ ਲਓ $\Domain{M} =
+  \{a_0, a_1, \ldots \}$ ਅਤੇ $\Domain{N} = \{b_0, b_1, \ldots \}$। ਕੋਈ ਵੀ $p_0 \in I$ ਲੈ ਕੇ ਅਸੀਂ
+  ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮਾਂ ਦਾ ਵਧਦਾ ਅਨੁਕ੍ਰਮ $p_0 \subseteq p_1 \subseteq p_2
+  \subseteq \cdots$ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਉਂਦੇ ਹਾਂ:
+  \begin{enumerate}
+  \item ਜੇਕਰ $n+1$ ਟਾਂਕ ਹੈ, ਭਾਵ $n = 2r$, ਤਾਂ ``ਜਾਣਾ'' ਵਾਲੇ ਗੁਣ ਦੀ ਮਦਦ ਨਾਲ ਅਜਿਹਾ $p_{n+1} \in I$
+    ਲੱਭੋ ਕਿ $p_n \subseteq p_{n+1}$ ਹੋਵੇ ਅਤੇ $a_r$ ਫਲਨ $p_{n+1}$ ਦੀ ਪ੍ਰਾਂਤ ਵਿੱਚ ਹੋਵੇ।
+  \item ਜੇਕਰ $n+1$ ਜਿਸਤ ਹੈ, ਭਾਵ $n+1 =2r$, ਤਾਂ ``ਆਉਣਾ'' ਵਾਲੇ ਗੁਣ ਦੀ ਮਦਦ ਨਾਲ ਅਜਿਹਾ $p_{n+1} \in I$
+    ਲੱਭੋ ਕਿ $p_n \subseteq p_{n+1}$ ਹੋਵੇ ਅਤੇ $b_r$ ਫਲਨ $p_{n+1}$ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ ਹੋਵੇ।
+  \end{enumerate}
+ਜੇਕਰ ਹੁਣ ਅਸੀਂ ਇਹ ਰੱਖੀਏ:
+\[
+p = \bigcup_{n\ge 0} p_n,
+\]
+ਤਾਂ $p$ ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਵਿਚਕਾਰ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  ਪੂਰੇ ਵੇਰਵੇ ਨਾਲ ਦਿਖਾਓ ਕਿ \olref[mod][bas][pis]{thm:p-isom1} ਵਿੱਚ ਦਿੱਤੀ ਪਰਿਭਾਸ਼ਾ ਅਨੁਸਾਰ $p$ ਅਸਲ
+  ਵਿੱਚ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।
+\end{prob}
+
+\begin{thm}\ollabel{thm:p-isom2}
+  ਮੰਨ ਲਓ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਸਿਰਫ਼ ਸੰਬੰਧਾਂ ਵਾਲੀ !![obl]{language} ਦੀਆਂ !!{structure}s ਹਨ
+  (ਅਜਿਹੀ !!{language} ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ !!{predicate}s ਹਨ, ਨਾ !!{function}s ਹਨ, ਨਾ ਅਚਲ-ਚਿੰਨ੍ਹ)।
+  ਜੇਕਰ $\Struct{M} \iso[p] \Struct{N}$, ਤਾਂ $\Struct{M} \elemequiv
+  \Struct{N}$ ਵੀ।
+\end{thm}
+
+\begin{proof}
+  !![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅਸੀਂ ਹੇਠਲੀ ਗੱਲ ਦਿਖਾਉਂਦੇ ਹਾਂ। ਮੰਨ ਲਓ $a_1$, \dots, $a_n$
+  ਅਤੇ $b_1$, \dots, $b_n$ ਅਜਿਹੇ ਹਨ ਕਿ ਕੋਈ ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ $p$ ਹਰੇਕ $a_i$ ਨੂੰ $b_i$ ਨਾਲ
+  ਜੋੜਦਾ ਹੈ, ਅਤੇ $s_1(x_i) =a_i$ ਅਤੇ $s_2(x_i) =b_i$ ਹਨ (ਜਿੱਥੇ $i =1$, \dots,~$n$)। ਤਾਂ
+  $\Sat{M}{!A}[s_1]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{N}{!A}[s_2]$। ਸਥਿਤੀ $n=0$ ਤੋਂ
+  $\Struct{M} \elemequiv \Struct{N}$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{rem}
+ਜੇ ਭਾਸ਼ਾ ਵਿੱਚ !!{function}s ਹੋਣ, ਤਾਂ ਵੀ ਪਿਛਲਾ ਨਤੀਜਾ ਸੱਚ ਹੈ। ਪਰ ਉਦੋਂ ਸਾਨੂੰ $p$ ਤੋਂ ਬਣਿਆ ਉਹ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ
+ਦੇਖਣਾ ਪੈਂਦਾ ਹੈ ਜੋ ਦੋ ਉਪ-ਬਣਤਰਾਂ ਵਿਚਕਾਰ ਹੈ: ਬਣਤਰ $\Struct{M}$ ਦੀ $a_1$, \dots, $a_n$ ਤੋਂ ਬਣੀ
+ਉਪ-!!{structure} ਅਤੇ ਬਣਤਰ $\Struct{N}$ ਦੀ $b_1$, \dots, $b_n$ ਤੋਂ ਬਣੀ ਉਪ-!!{structure}।
+\end{rem}
+
+ਪਿਛਲੇ ਨਤੀਜੇ ਨੂੰ ਅਸੀਂ ਪੜਾਵਾਂ ਵਿੱਚ ``ਵੰਡ'' ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਅਸੀਂ ਦੋ ਗੱਲਾਂ ਵਿਚਕਾਰ ਸੰਬੰਧ ਸਿੱਧ ਕਰਾਂਗੇ: ਇੱਕ !![obl]{formula} ਵਿੱਚ ਪਰਿਮਾਣਵਾਚਕ ਇੱਕ ਦੇ ਅੰਦਰ ਇੱਕ ਕਿੰਨੇ ਡੂੰਘੇ ਹਨ, ਅਤੇ ਉਸ ਨਾਲ ਸੰਬੰਧਤ ਅੰਸ਼ਕ
+ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮਾਂ ਨੂੰ ਕਿੰਨੀ ਵਾਰ ਵਧਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+
+\begin{defn}
+  ਕੋਈ ਵੀ !!{formula}~$!A$ ਲਓ। ਫ਼ਾਰਮੂਲੇ $!A$ ਦੇ \emph{ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ} (quantifier rank) ਦੀ ਪਰਿਭਾਸ਼ਾ
+  ਅਸੀਂ ਰਿਕਰਸ਼ਨ ਨਾਲ ਦਿੰਦੇ ਹਾਂ: $\QuantRank{!A} \in \Nat$ ਉਹ ਸਭ ਤੋਂ ਵੱਡੀ ਗਿਣਤੀ ਹੈ ਜਿੰਨੇ ਪਰਿਮਾਣਵਾਚਕ
+  ਫ਼ਾਰਮੂਲੇ $!A$ ਵਿੱਚ ਇੱਕ ਦੇ ਅੰਦਰ ਇੱਕ ਹਨ। ਦੋ !!{structure}s $\Struct{M}$ ਅਤੇ $\Struct{N}$
+  \emph{$n$-ਸਮਤੁੱਲ} ($n$-equivalent) ਹਨ, ਜਿਸਨੂੰ ਅਸੀਂ $\Struct{M} \elemequiv[n] \Struct{N}$ ਲਿਖਦੇ ਹਾਂ,
+  ਜੇਕਰ ਉਹਨਾਂ ਵਿੱਚ $n$ ਤੋਂ ਘੱਟ ਜਾਂ ਉਸਦੇ ਬਰਾਬਰ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ ਵਾਲੇ ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਹੋਣ।
+\end{defn}
+
+\begin{prop}\ollabel{prop:qr-finite}
+  ਮੰਨ ਲਓ $\Lang{L}$ ਸਿਰਫ਼ ਸੰਬੰਧਾਂ ਵਾਲੀ ਇੱਕ ਸੀਮਿਤ !!{language} ਹੈ, ਭਾਵ ਅਜਿਹੀ !!{language} ਜਿਸ ਵਿੱਚ
+  ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ !!{predicate}s ਅਤੇ !!{constant}s ਹਨ, ਪਰ ਕੋਈ !!{function} ਨਹੀਂ ਹੈ। ਤਾਂ ਹਰੇਕ
+  $n \in \Nat$ ਲਈ ਇਸ !![obl]{language} $\Lang{L}$ ਵਿੱਚ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਅਜਿਹੇ ਸਿਰਫ਼ ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ
+  !!{sentence}s ਹਨ ਜਿਹਨਾਂ ਦਾ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ $n$ ਤੋਂ ਵੱਧ ਨਹੀਂ, ਜੇਕਰ ਅਸੀਂ ਤਾਰਕਿਕ ਤੌਰ 'ਤੇ ਸਮਤੁੱਲ
+  ਵਾਕਾਂ ਨੂੰ ਇੱਕੋ ਗਿਣੀਏ।
+\end{prop}
+
+\begin{proof}
+  $n$ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+\end{proof}
+
+\begin{defn}
+  ਇੱਕ !!{structure}~$\Struct{M}$ ਦਿੱਤੀ ਹੋਵੇ, ਤਾਂ $\Domain M^{<\omega}$ ਨੂੰ ਪ੍ਰਾਂਤ $\Domain{M}$ ਤੋਂ
+  ਬਣੇ ਸਾਰੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮਾਂ ਦਾ ਸਮੂਹ ਮੰਨ ਲਓ। ਤੱਤਾਂ ਦੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮਾਂ ਲਈ ਅਸੀਂ $\mathbf{a},
+  \mathbf{b}, \mathbf{c}, \ldots$ ਵਰਤਦੇ ਹਾਂ। ਜੇਕਰ $\mathbf{a} \in \Domain{M}^{<\omega}$ ਅਤੇ
+  $a \in \Domain{M}$, ਤਾਂ $\mathbf{a}a$ ਉਹ ਅਨੁਕ੍ਰਮ ਹੈ ਜੋ $\mathbf{a}$ ਦੇ ਸਿਰੇ ਨਾਲ $a$ ਨੂੰ
+  \emph{ਜੋੜਨ} (concatenation) ਨਾਲ ਬਣਦਾ ਹੈ।
+\end{defn}
+
+\begin{defn}
+  ਦੋ !!{structure}s $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਦਿੱਤੀਆਂ ਹੋਣ, ਤਾਂ ਅਸੀਂ ਬਰਾਬਰ ਲੰਬਾਈ ਵਾਲੇ
+  ਅਨੁਕ੍ਰਮਾਂ ਵਿਚਕਾਰ ਸੰਬੰਧਾਂ $I_n \subseteq \Domain M^{<\omega} \times \Domain N^{<\omega}$ ਦੀ
+  ਪਰਿਭਾਸ਼ਾ $n$ 'ਤੇ ਰਿਕਰਸ਼ਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+   \begin{enumerate}
+   \item $I_0(\mathbf{a},\mathbf{b})$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਨੁਕ੍ਰਮ $\mathbf{a}$ ਅਤੇ $\mathbf{b}$
+     ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਵਿੱਚ ਬਿਲਕੁਲ ਉਹੀ ਪਰਮਾਣੂ !!{formula}s ਸੰਤੁਸ਼ਟ ਕਰਦੇ ਹਨ।
+     ਭਾਵ ਜੇਕਰ $s_1(x_i) = a_i$ ਅਤੇ $s_2(x_i) =
+     b_i$ ਹੋਣ, ਫ਼ਾਰਮੂਲਾ $!A$ ਪਰਮਾਣੂ ਹੋਵੇ ਅਤੇ ਉਸਦੇ ਸਾਰੇ !!{variable}s, ਚਲਾਂ $x_1$, \dots,~$x_n$
+     ਵਿੱਚੋਂ ਹੋਣ, ਤਾਂ $\Sat{M}{!A}[s_1]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ~$\Sat{N}{!A}[s_2]$।
+   \item $I_{n+1} (\mathbf{a},\mathbf{b})$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ $a\in \Domain M$ ਲਈ
+     ਅਜਿਹਾ $b\in \Domain N$ ਹੋਵੇ ਕਿ $I_n
+     (\mathbf{a}a,\mathbf{b}b)$, ਅਤੇ ਹਰੇਕ $b\in \Domain N$ ਲਈ ਅਜਿਹਾ $a\in \Domain M$ ਹੋਵੇ ਕਿ
+     $I_n(\mathbf{a}a,\mathbf{b}b)$।
+   \end{enumerate}
+\end{defn}
+
+
+\begin{defn}
+  ਜੇਕਰ ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਲਈ $I_n(\emptyseq,\emptyseq)$ ਲਾਗੂ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ
+  $\Struct{M} \approx_n \Struct{N}$ ਲਿਖਦੇ ਹਾਂ (ਇੱਥੇ $\emptyseq$ ਖਾਲੀ ਅਨੁਕ੍ਰਮ ਹੈ)।
+\end{defn}
+
+\begin{thm}\ollabel{thm:b-n-f}
+  ਮੰਨ ਲਓ $\Lang{L}$ ਸਿਰਫ਼ ਸੰਬੰਧਾਂ ਵਾਲੀ !!{language} ਹੈ। ਜੇਕਰ $I_n
+  (\mathbf{a},\mathbf{b})$ ਲਾਗੂ ਹੋਵੇ, ਤਾਂ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ $!A$ ਲਈ ਜਿਸਦਾ $\QuantRank{!A} \le n$ ਹੈ,
+  $\Sat{M}{!A}[\mathbf{a}]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{N}{!A}[\mathbf{b}]$। (ਇੱਥੇ ਵੀ ਜੇਕਰ
+  $s(x_i) = a_i$ ਵਾਲੀ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਫ਼ਾਰਮੂਲੇ $!A$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ
+  ਕਿ ਅਨੁਕ੍ਰਮ $\mathbf{a}$ ਫ਼ਾਰਮੂਲੇ $!A$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।) ਇੰਨਾ ਹੀ ਨਹੀਂ, ਜੇਕਰ ਭਾਸ਼ਾ $\Lang{L}$
+  ਸੀਮਿਤ ਹੈ, ਤਾਂ ਵਿਲੋਮ ਵੀ ਸੱਚ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਇਹ ਸਿੱਧ ਕਰਨਾ ਸੌਖਾ ਹੈ ਕਿ ਜੇਕਰ $I_n(\mathbf{a},\mathbf{b})$ ਲਾਗੂ ਹੋਵੇ, ਤਾਂ $\mathbf{a}$ ਅਤੇ
+  $\mathbf{b}$ ਬਿਲਕੁਲ ਉਹੀ !!{formula}s ਸੰਤੁਸ਼ਟ ਕਰਦੇ ਹਨ ਜਿਹਨਾਂ ਦਾ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ $n$ ਤੋਂ ਵੱਧ ਨਹੀਂ
+  ਹੈ। ਇਸ ਲਈ ਫ਼ਾਰਮੂਲੇ $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਲਾਉਂਦੇ ਹਾਂ। ਵਿਲੋਮ ਲਈ ਅਸੀਂ $n$ 'ਤੇ ਆਗਮਨ ਲਾਉਂਦੇ ਹਾਂ
+  ਅਤੇ \olref{prop:qr-finite} ਵਰਤਦੇ ਹਾਂ। ਇਸ ਤੋਂ ਗਾਰੰਟੀ ਮਿਲਦੀ ਹੈ ਕਿ ਹਰੇਕ $n$ ਲਈ ਉਸ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ
+  ਵਾਲੇ ਆਪਸ ਵਿੱਚ ਗ਼ੈਰ-ਸਮਤੁੱਲ !![obl]{formula}s ਦੀ ਗਿਣਤੀ ਸੀਮਿਤ ਹੈ।
+
+  ਸਥਿਤੀ $n=0$ ਵਿੱਚ ਸਾਡੀ ਪਰਿਕਲਪਨਾ ਹੈ ਕਿ $\mathbf{a}$ ਅਤੇ $\mathbf{b}$ ਬਿਨਾਂ ਪਰਿਮਾਣਵਾਚਕ ਵਾਲੇ
+  ਬਿਲਕੁਲ ਉਹੀ !!{formula}s ਸੰਤੁਸ਼ਟ ਕਰਦੇ ਹਨ। ਇਸ ਤੋਂ ਉਹ ਬਿਲਕੁਲ ਉਹੀ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲੇ ਵੀ ਸੰਤੁਸ਼ਟ ਕਰਦੇ
+  ਹਨ, ਸੋ $I_0(\mathbf{a},\mathbf{b})$।
+
+  ਹੁਣ $n+1$ ਵਾਲੀ ਸਥਿਤੀ ਵਿੱਚ ਮੰਨ ਲਓ $\mathbf{a}$ ਅਤੇ $\mathbf{b}$ ਬਿਲਕੁਲ ਉਹੀ !!{formula}s ਸੰਤੁਸ਼ਟ
+  ਕਰਦੇ ਹਨ ਜਿਹਨਾਂ ਦਾ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ $n+1$ ਤੋਂ ਵੱਧ ਨਹੀਂ। $I_{n+1}(\mathbf{a},\mathbf{b})$ ਦਿਖਾਉਣ
+  ਲਈ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਹਰੇਕ $a \in \Domain M$ ਲਈ ਅਜਿਹਾ $b \in
+  \Domain N$ ਹੈ ਕਿ $I_n(\mathbf{a}a,\mathbf{b}b)$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਇਸ ਲਈ ਫਿਰ ਇੰਨਾ ਹੀ
+  ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਹਰੇਕ $a \in
+  \Domain M$ ਲਈ ਅਜਿਹਾ $b \in \Domain N$ ਹੈ ਕਿ $\mathbf{a}a$ ਅਤੇ $\mathbf{b}b$ ਬਿਲਕੁਲ ਉਹੀ
+  !!{formula}s ਸੰਤੁਸ਼ਟ ਕਰਦੇ ਹਨ ਜਿਹਨਾਂ ਦਾ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ $n$ ਤੋਂ ਵੱਧ ਨਹੀਂ।
+
+  ਕੋਈ $a \in \Domain M$ ਦਿੱਤਾ ਹੋਵੇ, ਤਾਂ $!T^a_n$ ਨੂੰ ਉਹਨਾਂ ਸਾਰੇ !![obl]{formula}s $!B(x,\mathbf{y})$
+  ਦਾ ਸਮੂਹ ਮੰਨ ਲਓ ਜਿਹਨਾਂ ਦਾ ਰੈਂਕ $n$ ਤੋਂ ਵੱਧ ਨਹੀਂ ਅਤੇ ਜਿਹਨਾਂ ਨੂੰ ਅਨੁਕ੍ਰਮ $\mathbf{a}a$ ਬਣਤਰ $\Struct{M}$
+  ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ। ਸਮੂਹ $!T^a_n$ ਸੀਮਿਤ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਇਸਨੂੰ ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਇੱਕੋ !!{formula}
+  ਮੰਨ ਸਕਦੇ ਹਾਂ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\mathbf{a}$ ਫ਼ਾਰਮੂਲੇ $\lexists[x][!T^a_n(x,\mathbf{y})]$
+  ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਜਿਸਦਾ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ $n+1$ ਤੋਂ ਵੱਧ ਨਹੀਂ। ਪਰਿਕਲਪਨਾ ਤੋਂ $\mathbf{b}$ ਬਣਤਰ
+  $\Struct{N}$ ਵਿੱਚ ਉਸੇ !![obl]{formula} ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ। ਇਸ ਲਈ ਅਜਿਹਾ $b \in \Domain N$ ਹੈ ਕਿ
+  $\mathbf{b}b$, ਫ਼ਾਰਮੂਲੇ $!T^a_n$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ। ਖ਼ਾਸ ਕਰਕੇ, $\mathbf{b}b$ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ
+  $n$ ਤੋਂ ਵੱਧ ਨਾ ਹੋਣ ਵਾਲੇ ਬਿਲਕੁਲ ਉਹੀ !!{formula}s ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ ਜੋ $\mathbf{a}a$ ਕਰਦਾ ਹੈ। ਇਸੇ
+  ਤਰ੍ਹਾਂ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਹਰੇਕ $b \in \Domain N$ ਲਈ ਅਜਿਹਾ $a\in \Domain M$ ਹੈ ਕਿ
+  $\mathbf{a}a$ ਅਤੇ $\mathbf{b}b$ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ $n$ ਤੋਂ ਵੱਧ ਨਾ ਹੋਣ ਵਾਲੇ ਬਿਲਕੁਲ ਉਹੀ !!{formula}s
+  ਸੰਤੁਸ਼ਟ ਕਰਦੇ ਹਨ। ਇਸ ਨਾਲ ਸਬੂਤ ਪੂਰਾ ਹੋਇਆ।
+\end{proof}
+
+\begin{cor}\ollabel{cor:b-n-f}
+  ਜੇਕਰ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਇੱਕ ਸੀਮਿਤ !![obl]{language} ਦੀਆਂ ਸਿਰਫ਼ ਸੰਬੰਧਾਂ ਵਾਲੀਆਂ
+  !!{structure}s ਹਨ, ਤਾਂ $\Struct{M} \approx_n\Struct{N}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  $\Struct{M} \elemequiv[n] \Struct{N}$। ਖ਼ਾਸ ਕਰਕੇ, $\Struct{M} \elemequiv \Struct{N}$ ਜੇਕਰ ਅਤੇ
+  ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ $n$ ਲਈ $\Struct{M} \approx_n \Struct{N}$।
+\end{cor}
+
+\end{document}

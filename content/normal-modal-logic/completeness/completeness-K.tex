@@ -1,0 +1,46 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: completeness-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{com}{cmk}
+
+\olsection{\Log{K} ਨੂੰ ਤੈਅ ਕਰਨਾ ਅਤੇ ਇਸਦੀ ਪੂਰਨਤਾ}
+
+ਹੁਣ ਅਸੀਂ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਵਰਤ ਕੇ ਪੂਰਨਤਾ ਸਿੱਧ ਕਰਨ ਲਈ ਤਿਆਰ ਹਾਂ। ਪੂਰਨਤਾ ਇਸ ਗੱਲ ਤੋਂ ਮਿਲਦੀ ਹੈ ਕਿ~$\Sigma$ ਦੇ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਵਿੱਚ ਸੱਚੇ !!{formula}s ਬਿਲਕੁਲ ਉਹੀ ਹਨ ਜੋ $\Sigma$ ਵਿੱਚ !!{derivable}s ਹਨ। ਇਸ ਗੁਣ ਵਾਲੇ ਮਾਡਲਾਂ ਬਾਰੇ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਉਹ~$\Sigma$ ਨੂੰ \emph{ਤੈਅ ਕਰਦੇ ਹਨ} (determine)।
+
+\begin{defn}
+  ਮਾਡਲ $\mModel{M}$ ਬਾਰੇ ਇਹ ਕਹਿਣ ਦੀ ਠੀਕ-ਠੀਕ ਸ਼ਰਤ ਕਿ ਉਹ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ~$\Sigma$ ਨੂੰ \emph{ਤੈਅ ਕਰਦਾ ਹੈ}, ਇਹ ਹੈ: ਹਰੇਕ !![obl]{formula}~$!A$ ਲਈ $\mSat{M}{!A}$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sigma
+  \Proves !A$ ਹੈ।
+\end{defn}
+
+\begin{thm}[ਤੈਅ ਕਰਨਾ]\ollabel{thm:determination}
+   $\mSat{M^\Sigma}{!A}$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sigma \Proves !A$ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਜੇਕਰ $\mSat{M^\Sigma}{!A}$, ਤਾਂ ਹਰੇਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਲਈ $\mSat{M^\Sigma}{!A}[\Delta]$। ਇਸ ਲਈ ਸੱਚ ਦੇ ਲੈਮੇ ਤੋਂ ਹਰੇਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਲਈ $!A \in
+  \Delta$। ਇਸ ਕਰਕੇ \olref[lin]{cor:provability-characterization} ਤੋਂ ($\Gamma =
+  \emptyset$ ਲੈ ਕੇ) $\Sigma \Proves !A$।
+
+  ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ $\Sigma \Proves !A$, ਤਾਂ \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-closed} ਤੋਂ ਹਰੇਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਵਿੱਚ~$!A$ ਹੈ। ਇਸ ਲਈ ਸੱਚ ਦੇ ਲੈਮੇ ਤੋਂ ਹਰੇਕ~$\Delta \in
+  W^\Sigma$ ਲਈ $\mSat{M^\Sigma}{!A}[\Delta]$, ਭਾਵ $\mSat{M^\Sigma}{!A}$।
+\end{proof}
+
+\Log{K} ਦਾ ਕੈਨੋਨੀਕਲ ਮਾਡਲ~\Log{K} ਨੂੰ ਤੈਅ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ~\Log{K} ਦੀ ਪੂਰਨਤਾ ਸਾਨੂੰ ਸਿੱਧੀ ਕੋਰੋਲਰੀ ਵਜੋਂ ਮਿਲਦੀ ਹੈ:
+
+\begin{cor}\ollabel{cor:Kcomplete}
+  ਬੁਨਿਆਦੀ ਮੋਡੈਲਿਟੀ ਤਰਕ \Log{K} ਸਾਰੇ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਦੇ ਹਵਾਲੇ ਨਾਲ ਪੂਰਨ ਹੈ, ਭਾਵ ਜੇਕਰ $\Entails !A$, ਤਾਂ $\Log{K}
+  \Proves !A$।
+\end{cor}
+
+\begin{proof}
+  ਪ੍ਰਤਿਧਨਾਤਮਕ ਲਓ: ਜੇਕਰ $\Log{K} \Proves/ !A$, ਤਾਂ ਤੈਅ ਕਰਨ ਵਾਲੇ ਨਤੀਜੇ ਤੋਂ $\mSat/{M^{\Log{K}}}{!A}$, ਇਸ ਲਈ $!A$ ਵੈਧ ਨਹੀਂ ਹੈ।
+\end{proof}
+
+ਆਮ ਸਥਿਤੀ ਵਿੱਚ, ਜਦੋਂ ਅਸੀਂ ਮਾਡਲਾਂ ਦੀ ਇੱਕ ਸ਼੍ਰੇਣੀ ਦੇ ਹਵਾਲੇ ਨਾਲ ਪ੍ਰਣਾਲੀ $\Sigma$ ਦੀ ਪੂਰਨਤਾ ਦੀ ਗੱਲ ਕਰੀਏ, ਜਿਵੇਂ ਨਿੱਜਵਾਚਕ, ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਦੇ ਹਵਾਲੇ ਨਾਲ \Log{KTB4} ਦੀ ਪੂਰਨਤਾ, ਤਾਂ ਸਿਰਫ਼ ਤੈਅ ਕਰਨਾ ਕਾਫ਼ੀ ਨਹੀਂ ਹੈ। ਸਾਨੂੰ ਇਹ ਵੀ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਪ੍ਰਣਾਲੀ $\Sigma$ ਦਾ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਉਸ ਸ਼੍ਰੇਣੀ ਦਾ ਮੈਂਬਰ ਹੈ। ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਬਣਾਉਣ ਦੇ ਤਰੀਕੇ ਤੋਂ ਇਹ ਗੱਲ ਸਪਸ਼ਟ ਨਹੀਂ ਹੁੰਦੀ---ਅਤੇ ਇਹ ਹਮੇਸ਼ਾ ਸੱਚ ਵੀ ਨਹੀਂ ਹੁੰਦੀ!
+
+\end{document}

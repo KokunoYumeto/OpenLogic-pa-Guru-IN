@@ -1,0 +1,77 @@
+% Part: model-theory
+% Chapter: basics
+% Section: dlo
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{bas}{dlo}
+\section{ਸੰਘਣੇ ਰੇਖੀ ਕ੍ਰਮ}
+
+\begin{defn}
+  ਜਿਸ !![obl]{language} ਵਿੱਚ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕੋ !!{predicate}~$<$ ਹੋਵੇ, ਉਸਦੀ ਅਜਿਹੀ !![obl]{structure}
+  $\Struct{M}$ ਨੂੰ \emph{ਬਿਨਾਂ ਸਿਰਿਆਂ ਵਾਲਾ ਸੰਘਣਾ ਰੇਖੀ ਕ੍ਰਮ} (dense linear ordering without endpoints)
+  ਕਹਿੰਦੇ ਹਾਂ ਜੋ ਹੇਠਲੇ ਵਾਕਾਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰੇ:
+  \begin{enumerate}
+  \item $\lforall[x][\lnot x < x]$।
+  \item $\lforall[x][\lforall[y][\lforall[z][(x < y \lif (y < z \lif x
+    <z ))]]]$।
+  \item $\lforall[x][\lforall[y][(x< y \lor \eq[x][y] \lor y < x)]]$।
+  \item $\lforall[x][\lexists[y][x < y]]$।
+  \item $\lforall[x][\lexists[y][y < x]]$।
+  \item $\lforall[x][\lforall[y][(x < y \lif \lexists[z][(x < z \land
+        z < y))]]]$।
+ \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:cantorQ}
+  ਬਿਨਾਂ ਸਿਰਿਆਂ ਵਾਲੇ ਕੋਈ ਵੀ ਦੋ !!{enumerable} ਸੰਘਣੇ ਰੇਖੀ ਕ੍ਰਮ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੁੰਦੇ ਹਨ।
+\end{thm}
+
+\begin{proof}
+  ਮੰਨ ਲਓ $\Struct{M_1}$ ਅਤੇ $\Struct{M_2}$ ਬਿਨਾਂ ਸਿਰਿਆਂ ਵਾਲੇ !!{enumerable} ਸੰਘਣੇ ਰੇਖੀ ਕ੍ਰਮ ਹਨ,
+  ਜਿਹਨਾਂ ਵਿੱਚ ${<_1} = \Assign{<}{M_1}$ ਅਤੇ ${<_2} =
+  \Assign{<}{M_2}$ ਹਨ। ਮੰਨ ਲਓ $\PIso{I}$ ਦੋਹਾਂ ਵਿਚਕਾਰ ਸਾਰੇ ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮਾਂ ਦਾ ਸਮੂਹ ਹੈ।
+  ਸਮੂਹ $\PIso{I}$ ਖਾਲੀ ਨਹੀਂ ਹੈ, ਕਿਉਂਕਿ ਘੱਟੋ-ਘੱਟ $\emptyset \in \PIso{I}$। ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ
+  ਸਮੂਹ $\PIso{I}$ ਵਿੱਚ ਆਉਣ-ਜਾਣ ਵਾਲਾ ਗੁਣ ਹੈ। ਫਿਰ $\Struct{M_1} \iso[p] \Struct{M_2}$, ਅਤੇ
+  \olref[pis]{thm:p-isom1} ਤੋਂ ਮਿਲ ਜਾਂਦੀ ਹੈ।
+
+  ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਸਮੂਹ $\PIso{I}$ ਵਿੱਚ ``ਜਾਣਾ'' ਵਾਲਾ ਗੁਣ ਹੈ, ਮੰਨ ਲਓ $p \in
+  \PIso{I}$ ਅਤੇ $i = 1$, \dots,~$n$ ਲਈ $p(a_i) = b_i$। ਇੱਕ ਸਥਿਤੀ ਦੇਖਣੀ ਕਾਫ਼ੀ ਹੈ: ਇੰਡੈਕਸ ਅੱਗੇ-ਪਿੱਛੇ ਕਰ ਕੇ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ $a_1 <_1 a_2 <_1 \cdots <_1
+  a_n$। ਮੰਨ ਲਓ ਕੋਈ $a \in \Domain{M_1}$ ਦਿੱਤਾ ਹੈ। ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$i$ ਲਈ $a = a_i$ ਹੈ, ਤਾਂ $q = p$ ਨਾਲ ਕੰਮ ਚੱਲ ਜਾਂਦਾ ਹੈ। ਨਹੀਂ ਤਾਂ $b \in \Domain{M_2}$ ਇਸ ਤਰ੍ਹਾਂ ਲੱਭੋ:
+  \begin{enumerate}
+  \item ਜੇਕਰ $p = \emptyset$, ਤਾਂ ਕੋਈ ਵੀ $b \in \Domain{M_2}$ ਲਓ।
+  \item ਜੇਕਰ $a <_1 a_1$, ਤਾਂ ਅਜਿਹਾ $b \in \Domain{M_2}$ ਲਓ ਕਿ $b <_2
+    b_1$।
+  \item ਜੇਕਰ $a_n <_1 a$, ਤਾਂ ਅਜਿਹਾ $b \in \Domain{M_2}$ ਲਓ ਕਿ $b_n <_2 b$।
+  \item ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ $i$ ਲਈ $a_i <_1 a <_1 a_{i+1}$, ਤਾਂ ਅਜਿਹਾ $b \in
+   \Domain{M_2}$ ਲਓ ਕਿ $b_i <_2 b <_2 b_{i+1}$।
+  \end{enumerate}
+  ਲੋੜੀਂਦੇ ਗੁਣ ਵਾਲਾ $b$ ਹਮੇਸ਼ਾ ਮਿਲ ਜਾਂਦਾ ਹੈ, ਕਿਉਂਕਿ $\Struct{M_2}$ ਬਿਨਾਂ ਸਿਰਿਆਂ ਵਾਲਾ ਸੰਘਣਾ ਰੇਖੀ
+  ਕ੍ਰਮ ਹੈ। ਅਸੀਂ $q = p \cup \{ \langle a, b \rangle \}$ ਰੱਖਦੇ ਹਾਂ, ਤਾਂ $q \in \PIso{I}$ ਫਲਨ $p$
+  ਦਾ ਲੋੜੀਂਦਾ ਵਧਿਆ ਰੂਪ ਹੈ। ਇਸ ਨਾਲ ``ਜਾਣਾ'' ਵਾਲਾ ਗੁਣ ਸਿੱਧ ਹੋ ਗਿਆ। ``ਆਉਣਾ'' ਵਾਲੇ ਗੁਣ ਲਈ ਵੀ ਇਹੀ
+  ਤਰੀਕਾ ਹੈ। ਸੋ $\Struct{M_1} \iso[p]
+  \Struct{M_2}$; \olref[pis]{thm:p-isom1} ਤੋਂ $\Struct{M_1} \iso
+  \Struct{M_2}$।
+\end{proof}
+
+\begin{prob}
+  ਇਹ ਪਰਖ ਕੇ \olref[mod][bas][dlo]{thm:cantorQ} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ ਕਿ ਸਮੂਹ $\PIso{I}$ ਵਿੱਚ
+  ``ਆਉਣਾ'' ਵਾਲਾ ਗੁਣ ਹੈ।
+\end{prob}
+
+\begin{rem}
+  ਮੰਨ ਲਓ $\Struct{S}$ ਬਿਨਾਂ ਸਿਰਿਆਂ ਵਾਲਾ ਕੋਈ ਵੀ !!{enumerable} ਸੰਘਣਾ ਰੇਖੀ ਕ੍ਰਮ ਹੈ। ਤਾਂ
+  (\olref{thm:cantorQ} ਤੋਂ) $\Struct{S} \iso
+  \Struct{Q}$, ਜਿੱਥੇ $\Struct{Q} = (\Rat, <)$ ਉਹ !!{enumerable} ਸੰਘਣਾ ਰੇਖੀ ਕ੍ਰਮ ਹੈ ਜਿਸਦੀ ਪ੍ਰਾਂਤ
+  ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ $\Rat$ ਹੈ। ਹੁਣ \olref[thm]{remark:R} ਦੀ !![obl]{structure}~$\Struct{R} =
+  (\Real, <)$ ਨੂੰ ਫਿਰ ਦੇਖੋ। ਅਸੀਂ ਦੇਖਿਆ ਸੀ ਕਿ ਇੱਕ ਅਜਿਹੀ !!{enumerable} !!{structure}~$\Struct{S}$
+  ਹੈ ਕਿ $\Struct{R}
+  \elemequiv \Struct{S}$। ਪਰ $\Struct{S}$ ਬਿਨਾਂ ਸਿਰਿਆਂ ਵਾਲਾ ਇੱਕ !!{enumerable} ਸੰਘਣਾ ਰੇਖੀ ਕ੍ਰਮ ਹੈ।
+  ਇਸ ਲਈ ਇਹ !![obl]{structure}~$\Struct{Q}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ (ਅਤੇ ਇਸ ਲਈ ਦੋਵੇਂ ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ
+  ਸੱਚ ਕਰਦੀਆਂ ਹਨ)। ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਕਰਨ ਦਾ ਸੰਬੰਧ ਸਕਰਮਕ ਹੈ, ਇਸ ਲਈ $\Struct{R} \elemequiv
+  \Struct{Q}$। (ਇਹੀ ਆਉਣ-ਜਾਣ ਵਾਲੀ ਦਲੀਲ ਵਰਤ ਕੇ ਅਸੀਂ ਸਿੱਧਾ ਵੀ ਦਿਖਾ ਸਕਦੇ ਸੀ ਕਿ
+  $\Struct{R} \iso[p] \Struct{Q}$।)
+\end{rem}
+\end{document}

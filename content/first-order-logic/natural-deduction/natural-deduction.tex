@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{ntd}{ਕੁਦਰਤੀ ਨਿਗਮਨ}}
+      {\olchapter{pl}{ntd}{ਕੁਦਰਤੀ ਨਿਗਮਨ}}
+
+\begin{editorial}
+ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਗੈਂਟਸਨ ਅਤੇ ਪ੍ਰਾਵਿਤਸ ਦੇ ਢੰਗ ਦੀ ਇੱਕ ਕੁਦਰਤੀ ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ ਪੇਸ਼ ਕਰਦੇ ਹਾਂ।
+
+ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ ਵਜੋਂ ਕੁਦਰਤੀ ਨਿਗਮਨ ਨਾਲ ਜੁੜੀ ਸਮੱਗਰੀ ਸ਼ਾਮਲ ਕਰਨ ਜਾਂ ਛੱਡਣ ਲਈ ``prfND'' ਟੈਗ ਵਰਤੋ।
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{%
+  \olimport{quantifier-rules}
+}{}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{%
+  \olimport{identity}
+  \olimport{soundness-identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

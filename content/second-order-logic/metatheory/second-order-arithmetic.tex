@@ -1,0 +1,96 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: second-order-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{met}{spa}
+
+\olsection{ਦੂਜੇ ਦਰਜੇ ਦਾ ਅੰਕਗਣਿਤ}
+
+ਯਾਦ ਕਰੋ ਕਿ ਪੇਆਨੋ ਅੰਕਗਣਿਤ ਦੇ ਸਿਧਾਂਤ $\Th{PA}$ ਵਿੱਚ~$\Th{Q}$ ਦੇ ਅੱਠ ਸਵੈ-ਸਿੱਧ ਸ਼ਾਮਲ ਹਨ:
+\begin{align*}
+& \lforall[x][\eq/[x'][\Obj 0]]\\
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])]\\ 
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]]\\
+\intertext{ਅਤੇ ਨਾਲ ਇਸ ਸ਼ਕਲ ਦੇ ਸਾਰੇ ਵਾਕ}
+& (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)].
+\end{align*}
+ਪਿਛਲੀ ਗੱਲ ਇੱਕ ``ਸਾਂਚਾ'' ਹੈ, ਭਾਵ ਅਜਿਹਾ ਪੈਟਰਨ ਜਿਸ ਨਾਲ ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ ਦੇ ਅਨੰਤ !!{sentence}s ਬਣਦੇ ਹਨ, ਹਰੇਕ !![obl]{formula}~$!A(x)$ ਲਈ ਇੱਕ। ਇਸ ਸਾਂਚੇ ਨੂੰ ਅਸੀਂ (ਪਹਿਲੇ ਦਰਜੇ ਦਾ) \emph{ਆਗਮਨ ਦਾ ਸਾਂਚਾ} (axiom schema of induction) ਕਹਿੰਦੇ ਹਾਂ।
+\emph{ਦੂਜੇ ਦਰਜੇ ਦੇ} ਪੇਆਨੋ ਅੰਕਗਣਿਤ~$\Th{PA^2}$ ਵਿੱਚ ਆਗਮਨ ਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਵਾਕ ਨਾਲ ਕਹਿ ਸਕਦੇ ਹਾਂ। $\Th{PA^2}$ ਉੱਪਰਲੇ ਪਹਿਲੇ ਅੱਠ ਸਵੈ-ਸਿੱਧਾਂ ਅਤੇ (ਦੂਜੇ ਦਰਜੇ ਦੇ) \emph{ਆਗਮਨ ਦੇ ਸਵੈ-ਸਿੱਧ} (induction axiom) ਤੋਂ ਬਣਦਾ ਹੈ:
+\[
+\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif \lforall[x][X(x)])].
+\]
+ਇਹ ਕਹਿੰਦਾ ਹੈ ਕਿ ਜੇ !![obl]{domain} ਦੇ ਉਪ-ਸਮੂਹ~$X$ ਵਿੱਚ~$\Assign{\Obj{0}}{M}$ ਹੈ ਅਤੇ ਜਦੋਂ ਵੀ ਉਸ ਵਿੱਚ $x \in \Domain{M}$ ਹੋਵੇ ਤਾਂ ਉਸ ਵਿੱਚ~$\Assign{\prime}{M}(x)$ ਵੀ ਹੈ (ਭਾਵ, ਉਹ ``ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ ਲਈ ਬੰਦ'' ਹੈ), ਤਾਂ ਉਸ ਵਿੱਚ !![obl]{domain} ਦੀ ਹਰੇਕ ਚੀਜ਼ ਹੈ (ਭਾਵ, $X =
+\Domain{M}$)।
+
+ਆਗਮਨ ਦਾ ਸਵੈ-ਸਿੱਧ ਇਹ ਪੱਕਾ ਕਰਦਾ ਹੈ ਕਿ ਉਸਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਨ ਵਾਲੀ ਹਰੇਕ !![obl]{structure} ਦੀ ਪ੍ਰਾਂਤ~$\Domain{M}$ ਵਿੱਚ ਸਿਰਫ਼ ਉਹੀ !!{element}s ਹਨ ਜਿਹਨਾਂ ਦਾ ਹੋਣਾ ਸਵੈ-ਸਿੱਧਾਂ ਮੁਤਾਬਕ ਜ਼ਰੂਰੀ ਹੈ। ਭਾਵ, ਹਰੇਕ $n \in \Nat$ ਲਈ~$\num{n}$ ਦੇ ਮੁੱਲ। $\Th{PA^2}$ ਦੇ ਮਾਡਲ ਵਿੱਚ ਕੋਈ ਗ਼ੈਰ-ਮਿਆਰੀ ਸੰਖਿਆ ਨਹੀਂ ਹੈ।
+
+\begin{thm}
+\ollabel{thm:sol-pa-standard}
+ਜੇਕਰ $\Sat{M}{\Th{PA^2}}$, ਤਾਂ $\Domain{M} =
+\Setabs{\Value{\num{n}}{M}}{n \in \Nat}$।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $N = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$ ਅਤੇ $\Sat{M}{\Th{PA^2}}$। ਸਪਸ਼ਟ ਹੈ ਕਿ ਹਰੇਕ $n \in \Nat$ ਲਈ $\Value{\num{n}}{M} \in \Domain{M}$, ਇਸ ਲਈ $N \subseteq \Domain{M}$।
+
+ਹੁਣ ਦੇਖੀਏ ਕਿ ਉਲਟੀ ਦਿਸ਼ਾ ਵਿੱਚ ਵੀ ਉਪ-ਸਮੂਹ ਹੋਣ ਦੀ ਗੱਲ ਸੱਚ ਹੈ। ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਲਓ ਜਿਸ ਲਈ $s(X) = N$। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ,
+\begin{align*}
+\Sat{M}{\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x)
+      \lif X(x'))]) \lif \lforall[x][X(x)])]}, & \text{ ਇਸ ਲਈ}\\
+\Sat{M}{(X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif
+  \lforall[x][X(x)]}[s]. & 
+\end{align*}
+ਇਸ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦਾ ਪਹਿਲਾ ਹਿੱਸਾ ਦੇਖੋ। $\Value{\Obj{0}}{M} \in
+N$, ਇਸ ਲਈ $\Sat{M}{X(\Obj{0})}[s]$। ਦੂਜਾ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ, $\lforall[x][(X(x) \lif X(x'))]$, ਵੀ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ। ਕਾਰਨ ਇਹ ਹੈ: ਮੰਨ ਲਓ $x \in
+N$। ਸਮੂਹ~$N$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ, ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$ ਲਈ $x = \Value{\num{n}}{M}$। ਇਸ ਤੋਂ $\Assign{\prime}{M}(x) = \Value{\num{n+1}}{M} \in N$ ਮਿਲਦਾ ਹੈ। ਸੋ $\Assign{\prime}{M}(x) \in N$।
+
+ਸਾਨੂੰ $\Sat{M}{X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]}[s]$ ਮਿਲਦਾ ਹੈ। ਇਸ ਲਈ $\Sat{M}{\lforall[x][X(x)]}[s]$। ਪਰ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਹਰੇਕ $x \in \Domain{M}$ ਲਈ $x \in s(X) = N$। ਸੋ $\Domain{M}
+\subseteq N$।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:sol-pa-categorical}
+$\Th{PA^2}$ ਦੇ ਕੋਈ ਵੀ ਦੋ ਮਾਡਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ।
+\end{cor}
+
+\begin{proof}
+\olref{thm:sol-pa-standard} ਤੋਂ $\Th{PA^2}$ ਦੇ ਹਰੇਕ ਮਾਡਲ ਦੀ ਪੂਰੀ ਪ੍ਰਾਂਤ $\Value{\num{n}}{M}$ ਦੇ ਮੁੱਲਾਂ ਨਾਲ ਬਣਦੀ ਹੈ। ਅਜਿਹਾ ਹਰੇਕ ਮਾਡਲ~$\Th{Q}$ ਦਾ ਵੀ ਮਾਡਲ ਹੈ। \olref[mod][mar][stm]{prop:thq-standard} ਤੋਂ ਅਜਿਹਾ ਹਰੇਕ ਮਾਡਲ ਮਿਆਰੀ ਹੈ, ਭਾਵ~$\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ।
+\end{proof}
+
+ਉੱਪਰ ਅਸੀਂ $\Th{PA^2}$ ਨੂੰ ਅਜਿਹਾ ਸਿਧਾਂਤ ਦੱਸਿਆ ਸੀ ਜਿਸ ਵਿੱਚ ਅੰਕਗਣਿਤ ਦੇ ਪਹਿਲੇ ਅੱਠ ਸਵੈ-ਸਿੱਧਾਂ ਨਾਲ ਦੂਜੇ ਦਰਜੇ ਦਾ ਆਗਮਨ ਦਾ ਸਵੈ-ਸਿੱਧ ਵੀ ਸ਼ਾਮਲ ਹੈ। ਅਸਲ ਵਿੱਚ, ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੀ ਕਹਿਣ ਦੀ ਤਾਕਤ ਸਦਕਾ, ਦੂਜੇ ਦਰਜੇ ਦੇ ਪੇਆਨੋ ਅੰਕਗਣਿਤ ਲਈ ਅੰਕਗਣਿਤ ਦੇ ਸਿਰਫ਼ \emph{ਪਹਿਲੇ ਦੋ} ਸਵੈ-ਸਿੱਧ ਅਤੇ ਆਗਮਨ ਕਾਫ਼ੀ ਹਨ।
+
+\begin{prop}\ollabel{prop:sol-pa-definable}
+ਮੰਨ ਲਓ $\Th{PA^{2\dagger}}$ ਦੂਜੇ ਦਰਜੇ ਦਾ ਉਹ ਸਿਧਾਂਤ ਹੈ ਜਿਸ ਵਿੱਚ ਅੰਕਗਣਿਤ ਦੇ ਪਹਿਲੇ ਦੋ ਸਵੈ-ਸਿੱਧ (ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ ਦੇ ਸਵੈ-ਸਿੱਧ) ਅਤੇ ਦੂਜੇ ਦਰਜੇ ਦਾ ਆਗਮਨ ਦਾ ਸਵੈ-ਸਿੱਧ ਸ਼ਾਮਲ ਹਨ। ਤਾਂ $\le$, $+$ ਅਤੇ $\times$ ਨੂੰ $\Th{PA^{2\dagger}}$ ਵਿੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਨਾਲ ਦੱਸਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\le$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ ਨਾਲ ਦੱਸਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਸਾਨੂੰ ਅਜਿਹਾ ਫ਼ਾਰਮੂਲਾ~$!A_\le(x, y)$ ਲੱਭਣਾ ਪਵੇਗਾ ਜਿਸ ਲਈ $\Sat{N}{!A_\le(\num n, \num m)}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $n \le m$। ਇਹ ਫ਼ਾਰਮੂਲਾ ਦੇਖੋ:
+\[
+!B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
+\]
+ਜੇਕਰ ਫ਼ਾਰਮੂਲਾ $!B(\num n, Y)$ ਉਪ-ਸਮੂਹ $Y \subseteq \Nat$ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ, ਤਾਂ $\Setabs{m}{n \le m} \subseteq Y$। ਅੱਗੇ ਵੱਲ ਦੇ ਤੱਤਾਂ ਦਾ ਇਹ ਸਮੂਹ ਆਪ ਵੀ $!B(\num n, Y)$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ। ਸੋ ਅਸੀਂ $!A_\le(x, y) \ident
+\lforall[Y][(!B(x, Y) \lif Y(y))]$ ਲੈ ਸਕਦੇ ਹਾਂ।
+
+ਇਹ ਦੇਖਣ ਲਈ ਕਿ ਜੋੜ ਨੂੰ ਫ਼ਾਰਮੂਲੇ ਨਾਲ ਦੱਸ ਸਕਦੇ ਹਾਂ, ਧਿਆਨ ਦਿਓ ਕਿ $k+l=m$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਫਲਨ $u$ ਹੈ ਜਿਸ ਲਈ $u(0)=k$, ਹਰੇਕ $n$ ਲਈ $u(n')=u(n)'$, ਅਤੇ $m = u(l)$। ਇਸ ਸਮਤੁੱਲਤਾ ਨੂੰ ਵਰਤ ਕੇ ਅਸੀਂ $\Th{PA^{2\dagger}}$ ਵਿੱਚ ਜੋੜ ਦੀ ਪਰਿਭਾਸ਼ਾ ਹੇਠਲੇ ਫ਼ਾਰਮੂਲੇ ਨਾਲ ਦੇ ਸਕਦੇ ਹਾਂ:
+\[
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(w')=u
+ (w)'] \land u(y)=z)]
+\]
+ਇਹ ਸਪਸ਼ਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਕਿ $\Sat{N}{!A_+(\num k, \num l, \num m)}$
+ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $k+l=m$।
+\end{proof}
+
+\begin{prob}
+\olref[sol][met][spa]{prop:sol-pa-definable} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\end{document}

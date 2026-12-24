@@ -1,0 +1,86 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{seq}{prq}
+
+\olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਵਾਲੇ \usetoken{P}{derivation}}
+
+\begin{ex}
+ਸੀਕਵੈਂਟ $\lexists[x][\lnot !A(x)]
+\Sequent \lnot \lforall[x][!A(x)]$ ਦਾ ਇੱਕ $\Log{LK}$-!!{derivation} ਦਿਓ।
+
+ਜਦੋਂ ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ ਕੰਮ ਕਰੀਏ, ਇਹ ਪੱਕਾ ਕਰਨਾ ਪੈਂਦਾ ਹੈ ਕਿ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਨਾ ਟੁੱਟੇ। ਇਸ ਲਈ ਕਦੇ-ਕਦੇ ਸਾਨੂੰ ਕੁਝ ਕਦਮਾਂ ਦੇ ਕ੍ਰਮ ਨੂੰ ਅੱਗੇ-ਪਿੱਛੇ ਕਰ ਕੇ ਦੇਖਣਾ ਪੈਂਦਾ ਹੈ। ਆਮ ਤੌਰ 'ਤੇ ਜਿਹੜੇ ਨਿਯਮਾਂ 'ਤੇ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਉਹਨਾਂ ਨੂੰ ਪਹਿਲਾਂ ਦੇਖ ਲੈਣਾ ਕੰਮ ਆਉਂਦਾ ਹੈ (ਪੂਰੇ ਨਿਗਮਨ ਵਿੱਚ ਇਹ ਕਦਮ ਹੋਰ ਹੇਠਾਂ ਹੋਣਗੇ)। ਨਾਲੇ ਅੱਗੇ ਵੱਲ ਝਾਤ ਮਾਰ ਕੇ ਇਹ ਅੰਦਾਜ਼ਾ ਲਾਉਣਾ ਚੰਗਾ ਹੈ ਕਿ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਦੀ ਸ਼ਕਲ ਕਿਹੋ ਜਿਹੀ ਹੋ ਸਕਦੀ ਹੈ। ਸਾਡੀ ਸਥਿਤੀ ਵਿੱਚ ਇਹ $!A(a) \Sequent !A(a)$ ਵਰਗਾ ਹੋਣਾ ਪਵੇਗਾ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜਦੋਂ ਅਸੀਂ ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਨਿਯਮ ``ਉਲਟੇ'' ਵਰਤਾਂਗੇ, ਤਾਂ $\lforall$ ਅਤੇ $\lexists$ ਦੋਹਾਂ ਦੇ ਨਿਯਮਾਂ ਲਈ ਇੱਕੋ ਪਦ ਚੁਣਨਾ ਪਵੇਗਾ, ਜਿਸਨੂੰ ਅਸੀਂ $a$ ਕਹਾਂਗੇ। ਜੇ ਹਰੇਕ ਨਿਯਮ ਲਈ ਵੱਖਰਾ ਪਦ ਚੁਣਦੇ, ਤਾਂ ਅਸੀਂ $!A(a) \Sequent !A(b)$ ਵਰਗੇ ਸੀਕਵੈਂਟ 'ਤੇ ਜਾ ਪਹੁੰਚਦੇ, ਜੋ ਸਪਸ਼ਟ ਹੈ ਕਿ ਕੱਢਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।
+
+ਪਹਿਲਾਂ ਵਾਂਗ ਸ਼ੁਰੂ ਕਰਦਿਆਂ ਅਸੀਂ ਲਿਖਦੇ ਹਾਂ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+ਅਸੀਂ ਨਿਯਮ \LeftR{\exists} ਜਾਂ ਨਿਯਮ \RightR{\lnot} ਵਰਤ ਸਕਦੇ ਹਾਂ। ਨਿਯਮ \LeftR{\exists} 'ਤੇ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਇਸ ਲਈ ਇਸਨੂੰ ਪਿੱਛੋਂ ਵਰਤਣ ਨਾਲੋਂ ਪਹਿਲਾਂ ਵਰਤਣਾ ਚੰਗਾ ਹੈ। ਸੋ ਅਸੀਂ ਪਹਿਲਾਂ ਇਹੀ ਵਰਤਾਂਗੇ।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+ਨਿਯਮਾਂ \LeftR{\lnot} ਅਤੇ \RightR{\lnot} ਨੂੰ ਉਲਟੀ ਦਿਸ਼ਾ ਵਿੱਚ ਵਰਤ ਕੇ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x] !A(x)$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
+\end{prooftree}
+ਇਸ ਥਾਂ ਸਾਡੇ ਕੋਲ ਨਿਯਮ \LeftR{\forall} ਵਰਤਣ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਕੋਈ ਚੋਣ ਨਹੀਂ ਹੈ। ਇਸ ਨਿਯਮ 'ਤੇ ਆਈਗਨ-ਚਲ ਦੀ ਪਾਬੰਦੀ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦੀ, ਸੋ ਇੱਥੇ ਕੋਈ ਔਕੜ ਨਹੀਂ। ਯਾਦ ਕਰੋ, ਅਸੀਂ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਲੈਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਹਾਂ (ਜਿਸਦੀ ਸ਼ਕਲ $!A(a) \Sequent !A(a)$ ਹੈ)। ਸੋ ਨਿਯਮ ਵਰਤਣ ਵੇਲੇ ਫ਼ਾਰਮੂਲੇ $!A$ ਵਿੱਚ ਰੱਖਣ ਲਈ ਪਦ $a$ ਚੁਣਨਾ ਚਾਹੀਦਾ ਹੈ।
+\begin{prooftree}
+\Axiom$!A(a) \fCenter !A(a)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+ਖ਼ਾਸ ਕਰਕੇ ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ ਕੰਮ ਕਰਦਿਆਂ ਇਸ ਥਾਂ ਦੁਬਾਰਾ ਪਰਖ ਲੈਣਾ ਅਹਿਮ ਹੈ ਕਿ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਕਿਤੇ ਟੁੱਟ ਤਾਂ ਨਹੀਂ ਗਈ। ਅਸੀਂ ਸਿਰਫ਼ ਇੱਕ ਅਜਿਹਾ ਨਿਯਮ ਵਰਤਿਆ ਜਿਸ 'ਤੇ ਇਹ ਸ਼ਰਤ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਭਾਵ \LeftR{\exists}। ਆਈਗਨ-ਚਲ~$a$ ਇਸਦੇ ਹੇਠਲੇ ਸੀਕਵੈਂਟ (ਭਾਵ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ) ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ ਇਹ ਨਿਯਮਾਂ ਮੁਤਾਬਕ !!{derivation} ਹੈ।
+\end{ex}
+
+\begin{prob}
+ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{derivation}s ਦਿਓ:
+\begin{enumerate}
+\item $\Sequent (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$।
+\item $\Sequent (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$।
+\item $\lforall[x][(!A(x) \lif !B)] \Sequent \lexists[y][!A(y)] \lif !B$।
+\item $\lforall[x][\lnot !A(x)] \Sequent \lnot\lexists[x][!A(x)]$।
+\item $\Sequent \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$।
+\item $\Sequent \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{derivation}s ਦਿਓ:
+\begin{enumerate}
+\item $\Sequent \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$।
+\item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$।
+\item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$।
+\end{enumerate}
+(ਆਖ਼ਰੀ ਦੋਹਾਂ ਲਈ ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦੇ ਨਿਯਮ ਦੀ ਲੋੜ ਹੈ।)
+\end{prob}
+
+\end{document}

@@ -1,0 +1,138 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: arithmetical-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{rep}{arf}
+\olsection{ਅੰਕਗਣਿਤ ਦੇ \usetoken{P}{lambda definable} ਫਲਨ}
+
+\begin{prop}
+  \ollabel{prop:succ-ld}
+  ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ~$\Succ$ !!{lambda definable} ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਜਿਸ ਪਦ ਨਾਲ ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ ਲੈਮਡਾ ਵਿੱਚ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ, ਅਜਿਹਾ ਇੱਕ ਪਦ ਇਹ ਹੈ:
+\begin{align*}
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f ({a} f x)]].
+  \intertext{ਲਿਖਣ ਦੇ ਸਾਡੇ ਤੈਅ ਤਰੀਕਿਆਂ ਮੁਤਾਬਕ ਇਹ ਹੇਠਲੇ ਪਦ ਦਾ ਛੋਟਾ ਰੂਪ ਹੈ:}
+  \fn{Succ} & \ident \lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]].
+  \intertext{ਫਲਨ $\fn{Succ}$ ਇਨਪੁੱਟ ਵਜੋਂ ਸੰਖਿਆ~$a$ ਲੈਂਦਾ ਹੈ ਅਤੇ ਮੁੱਲ ਵਜੋਂ ਇੱਕ ਹੋਰ ਫਲਨ, $\lambd[fx][f ({a} f x)]$, ਦਿੰਦਾ ਹੈ। ਇਹ ਫਲਨ ਆਪਣੇ ਆਪ ਵਿੱਚ ਚਰਚ ਸੰਖਿਆ-ਪਦ ਨਹੀਂ ਹੈ। ਪਰ ਜੇਕਰ ਇਨਪੁੱਟ $a$ ਚਰਚ ਸੰਖਿਆ-ਪਦ ਹੈ, ਤਾਂ ਰਿਡਕਸ਼ਨ ਨਾਲ ਇੱਕ ਚਰਚ ਸੰਖਿਆ-ਪਦ ਬਣ ਜਾਂਦਾ ਹੈ। ਦੇਖੋ:}
+   (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
+   \lambd[fx][f ({\num{n}} f x)].
+   \intertext{ਅੰਦਰਲਾ ਪਦ $\num{n}fx$ ਇੱਕ ਰੇਡੈਕਸ ਹੈ, ਕਿਉਂਕਿ $\num{n}$ ਪਦ $\lambd[fx][f^nx]$ ਹੈ। ਸੋ $\num{n}fx \redone f^nx$ ਹੈ ਅਤੇ ਇਸ ਲਈ ਪੂਰੇ ਪਦ ਵਾਸਤੇ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ:}
+   \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
+\end{align*}
+ਭਾਵ $\num{n+1}$।
+\end{proof}
+
+\begin{ex}
+  ਦੇਖੋ ਕਿ ਜਦੋਂ ਅਸੀਂ ਫਲਨ $\fn{Succ}$ ਨੂੰ ਸੰਖਿਆ-ਪਦ~$\num{0}$, ਭਾਵ
+  $\lambd[fx][x]$, 'ਤੇ ਲਾਗੂ ਕਰਦੇ ਹਾਂ ਤਾਂ ਕੀ ਹੁੰਦਾ ਹੈ। ਪਦਾਂ ਨੂੰ ਅਸੀਂ ਪੂਰਾ ਲਿਖਾਂਗੇ:
+\begin{align*}
+    \fn{Succ}\, \num{0} & \ident (\lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]])(\lambd[f][\lambd[x][x]])\\
+    & \redone \lambd[f][\lambd[x][(f (({(\lambd[f][\lambd[x][x]])} f) x))]] \\
+    & \redone \lambd[f][\lambd[x][(f ({(\lambd[x][x])} x))]] \\
+    & \redone \lambd[f][\lambd[x][(f x)]] \ident \num{1}\\
+  \end{align*}
+\end{ex}
+
+\begin{prob}
+  ਪਦ
+\begin{align*}
+    \fn{Succ}' & \ident \lambd[{n}][\lambd[fx][{n} f (f x)]]
+  \end{align*}
+  ਨਾਲ ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ !!{lambda defined} ਜਾਂਦਾ ਹੈ। ਸਮਝਾਓ ਕਿ ਕਿਉਂ।
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:add-ld}
+  ਜੋੜ ਦਾ ਫਲਨ~$\Add$ !!{lambda definable} ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਜੋੜ ਇਹਨਾਂ ਪਦਾਂ ਨਾਲ !!{lambda defined} ਜਾਂਦਾ ਹੈ:
+\begin{align*}
+  \fn{Add} & \ident \lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]]
+\intertext{ਜਾਂ ਫਿਰ ਇਉਂ:}
+  \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
+\intertext{ਜੋੜ ਦਾ ਪਹਿਲਾ ਤਰੀਕਾ ਇਉਂ ਕੰਮ ਕਰਦਾ ਹੈ: ਫਲਨ $\fn{Add}$ ਪਹਿਲਾਂ ਦੋ ਸੰਖਿਆਵਾਂ ${a}$ ਅਤੇ ${b}$ ਲੈਂਦਾ ਹੈ। ਨਤੀਜਾ ਇੱਕ ਫਲਨ ਹੈ ਜੋ $f$ ਅਤੇ $x$ ਨੂੰ ਇਨਪੁੱਟ ਵਜੋਂ ਲੈਂਦਾ ਹੈ ਅਤੇ ਮੁੱਲ $af(bfx)$ ਦਿੰਦਾ ਹੈ। ਜੇਕਰ $a$ ਅਤੇ $b$ ਚਰਚ ਸੰਖਿਆ-ਪਦ $\num{n}$ ਅਤੇ $\num{m}$ ਹਨ, ਤਾਂ ਰਿਡਕਸ਼ਨ ਨਾਲ $f^{n+m}(x)$ ਮਿਲਦਾ ਹੈ, ਜੋ ਹੂ-ਬ-ਹੂ $f^{n}(f^{m}(x))$ ਹੈ। ਜਾਂ, ਜ਼ਰਾ ਹੌਲੀ-ਹੌਲੀ:}
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
+  \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
+  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+\intertext{ਜੋੜ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਦੂਜਾ ਪਦ $\fn{Add'}$ ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ। ਚਰਚ ਸੰਖਿਆ-ਪਦਾਂ $\num{n}$ ਅਤੇ $\num{m}$ 'ਤੇ ਇਸਨੂੰ ਲਾਗੂ ਕਰਨ ਨਾਲ:}
+\fn{Add}' \num n \,\num m
+& \redone \num{n}\, \fn{Succ}\, \num{m}.
+\intertext{ਪਰ ਪਦ $\num{n} f x$ ਦੀ ਰਿਡਕਸ਼ਨ ਨਾਲ ਹਮੇਸ਼ਾ $f^n(x)$ ਮਿਲਦਾ ਹੈ। ਸੋ,}
+  \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
+\end{align*}
+ਅਤੇ ਪਦ $\fn{Succ}$ ਨਾਲ ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ !!{lambda defined} ਜਾਂਦਾ ਹੈ, ਅਤੇ
+ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ ਨੂੰ $n$ ਵਾਰ~$m$ 'ਤੇ ਲਾਗੂ ਕਰਨ ਨਾਲ $n+m$ ਮਿਲਦਾ ਹੈ,
+ਇਸ ਲਈ ਅੱਗੋਂ ਰਿਡਕਸ਼ਨ ਨਾਲ~$\num{n+m}$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:mult-ld}
+  ਗੁਣਾ ਇਸ ਪਦ ਰਾਹੀਂ !!{lambda definable} ਹੈ:
+\[
+  \fn{Mult} \ident \lambd[ab][\lambd[fx][a (b f) x]]
+  \]
+\end{prop}
+
+\begin{proof}
+  ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ, ਇਹ ਦੇਖਣ ਲਈ ਮੰਨ ਲਓ ਕਿ ਅਸੀਂ ਫਲਨ $\fn{Mult}$ ਨੂੰ ਚਰਚ
+  ਸੰਖਿਆ-ਪਦਾਂ $\num{n}$ ਅਤੇ $\num{m}$ 'ਤੇ ਲਾਗੂ ਕਰਦੇ ਹਾਂ। ਪਦ
+  $\fn{Mult} \, \num{n} \, \num{m}$ ਦੀ ਰਿਡਕਸ਼ਨ ਨਾਲ
+  $\lambd[fx][\num{n}(\num{m}\, f)x]$ ਮਿਲਦਾ ਹੈ। ਪਦ $\num{m} f$ ਅਜਿਹੇ ਫਲਨ
+  ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ ਜੋ ਆਪਣੇ ਇਨਪੁੱਟ 'ਤੇ ਫਲਨ $f$ ਨੂੰ $m$ ਵਾਰ ਲਾਗੂ ਕਰਦਾ ਹੈ।
+  ਇਸ ਲਈ ਪਦ $\num{n} (\num{m} f) x$, ``ਫਲਨ $f$ ਨੂੰ $m$ ਵਾਰ ਲਾਗੂ ਕਰੋ'' ਵਾਲੇ
+  ਫਲਨ ਨੂੰ ਹੀ~$x$ 'ਤੇ $n$ ਵਾਰ ਲਾਗੂ ਕਰਦਾ ਹੈ। ਭਾਵ ਅਸੀਂ ਫਲਨ $f$ ਨੂੰ $x$ 'ਤੇ
+  $n\cdot
+  m$ ਵਾਰ ਲਾਗੂ ਕਰਦੇ ਹਾਂ। ਪਰ ਇਸ ਤੋਂ ਮਿਲਦਾ ਨਾਰਮਲ ਪਦ ਚਰਚ ਸੰਖਿਆ-ਪਦ $\num{nm}$ ਹੀ ਹੈ।
+\end{proof}
+
+\begin{editorial}
+ਅਸਲ ਵਿੱਚ, $\eta$-ਰਿਡਕਸ਼ਨ ਨਾਲ ਅਸੀਂ ਇਸ ਪਦ ਨੂੰ ਹੋਰ ਸੌਖਾ ਕਰ ਸਕਦੇ ਹਾਂ:
+\[
+  \fn{Mult} \ident \lambd[ab][\lambd[f][a (b f)]].
+\]
+
+ਪਰ ਫਿਰ ਸਾਨੂੰ ਪਹਿਲਾਂ $\eta$-ਰਿਡਕਸ਼ਨ ਸਮਝਾਉਣੀ ਪਵੇਗੀ।
+\end{editorial}
+
+\begin{prop}\ollabel{prop:mult-exp-ld}
+ਗੁਣਾ ਅਤੇ ਘਾਤ ਲਾਉਣ ਨੂੰ ਅਸੀਂ ਇਹਨਾਂ ਪਦਾਂ ਨਾਲ ਲੈਮਡਾ ਵਿੱਚ ਲਿਖ ਸਕਦੇ ਹਾਂ:
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ ਅਤੇ}\\
+  \fn{Exp}'  & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  ਸਮਝਾਓ ਕਿ \olref{prop:mult-exp-ld} ਵਿੱਚ ਦਿੱਤੀਆਂ ਗੁਣਾ ਅਤੇ ਘਾਤ ਲਾਉਣ ਦੀਆਂ
+  ਪਰਿਭਾਸ਼ਾਵਾਂ ਕਿਉਂ ਕੰਮ ਕਰਦੀਆਂ ਹਨ।
+\end{prob}
+
+\begin{editorial}
+ਘਾਤ ਲਾਉਣ ਦੀ ਇੱਕ ਹੈਰਾਨੀਜਨਕ ਤੌਰ 'ਤੇ ਸੌਖੀ ਪਰਿਭਾਸ਼ਾ $\lambd$-ਪਦ ਵਜੋਂ ਇਹ ਹੈ:
+\[
+  \fn{Exp} \ident \lambd[be][e b].
+\]
+ਪਹਿਲਾ ਇਨਪੁੱਟ $b$ ਅਧਾਰ ਹੈ ਅਤੇ ਦੂਜਾ ਇਨਪੁੱਟ~$e$ ਘਾਤ ਹੈ।
+ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ, ਸੰਖਿਆਵਾਂ ਨੂੰ ਕੋਡ ਵਿੱਚ ਬਦਲਣ ਦੇ ਸਾਡੇ ਤਰੀਕੇ ਅਨੁਸਾਰ
+$e b$ ਉਹੀ ਹੈ ਜੋ $b^e$ ਹੈ। ਪਰ $\eta$-ਰਿਡਕਸ਼ਨ ਤੋਂ ਬਿਨਾਂ ਇਹ ਘਾਤ~$0$ ਲਈ
+ਕੰਮ ਨਹੀਂ ਕਰਦਾ।
+\end{editorial}
+
+ਚਰਚ ਸੰਖਿਆ-ਪਦਾਂ 'ਤੇ ਪਿਛਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ ਅਤੇ ਘਟਾਓ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ
+ਓਨੀ ਸੌਖੀ ਨਹੀਂ ਜਿੰਨੀ ਅਸੀਂ ਸੋਚ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਜੋੜਿਆਂ ਨੂੰ ਕੋਡ ਵਿੱਚ ਬਦਲਣਾ ਪੈਂਦਾ ਹੈ।
+
+\end{document}

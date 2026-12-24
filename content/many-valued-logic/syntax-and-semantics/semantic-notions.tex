@@ -1,0 +1,69 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{syn}{sem}
+
+\olsection{ਅਰਥਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ}
+
+ਮੰਨ ਲਓ ਕਿ ਇੱਕ ਮੈਟ੍ਰਿਕਸ ਕਈ ਮੁੱਲਾਂ ਵਾਲਾ ਤਰਕ $\Log L$ ਤੈਅ ਕਰਦਾ ਹੈ।
+ਫਿਰ ਅਸੀਂ~$\Log L$ ਲਈ ਅਰਥਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਆਮ ਗੱਲਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ।
+
+\begin{defn}
+\begin{enumerate}
+\item ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮੁੱਲ-ਵੰਡ~$\pAssign{v}$ ਲਈ $\pSat{v}{!A}$ ਹੈ, ਤਾਂ
+  !!{formula}~$!A$ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ} (satisfiable) ਹੈ।
+  ਜੇਕਰ ਅਜਿਹੀ ਕੋਈ ਮੁੱਲ-ਵੰਡ $\pAssign{v}$ ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ $\pSat{v}{!A}$ ਹੋਵੇ,
+  ਤਾਂ ਇਹ \emph{ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ} (unsatisfiable)।
+\item ਜੇਕਰ ਹਰੇਕ !![obl]{valuation}~$v$ ਲਈ $\pSat{v}{!A}$ ਹੈ, ਤਾਂ !!{formula}~$!A$
+  ਇੱਕ \emph{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ} (tautology) ਹੈ।
+\item ਜੇਕਰ $\Gamma$ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ, ਤਾਂ $\Gamma \Entails !A$
+  (``$!A$, $\Gamma$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ'') ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹੀ ਹਰੇਕ
+  !![obl]{valuation}~$\pAssign{v}$ ਲਈ $\pSat{v}{!A}$ ਹੈ ਜਿਸ ਲਈ $\pSat{v}{\Gamma}$ ਹੈ।
+\item ਜੇਕਰ $\Gamma$ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ ਅਤੇ ਅਜਿਹੀ !!{valuation}~$\pAssign{v}$
+  ਹੈ ਜਿਸ ਲਈ $\pSat{v}{\Gamma}$ ਹੈ, ਤਾਂ $\Gamma$ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ}।
+  ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ $\Gamma$ \emph{ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ}।
+\end{enumerate}
+\end{defn}
+
+ਇਹਨਾਂ ਗੱਲਾਂ ਬਾਰੇ ਕੁਝ ਨਤੀਜੇ ਉਹੀ ਹਨ ਜੋ ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਹਨ:
+
+\begin{prop}
+\ollabel{prop:semanticalfacts}
+\begin{enumerate}
+\item ਫ਼ਾਰਮੂਲਾ $!A$ ਸਦਾ-ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  $\emptyset \Entails !A$ ਹੈ;
+\item ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ $\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ
+  ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ;
+\item\ollabel{def:monotonicity}%
+ਨਾ ਘਟਣ ਦਾ ਗੁਣ: ਜੇਕਰ $\Gamma \subseteq \Delta$ ਅਤੇ $\Gamma \Entails !A$ ਹਨ,
+  ਤਾਂ $\Delta \Entails !A$ ਵੀ ਹੈ;
+\item\ollabel{def:Cut}%
+ਸਕਰਮਕ ਹੋਣਾ: ਜੇਕਰ $\Gamma \Entails !A$ ਅਤੇ
+  $\Delta \cup \{ !A\} \Entails !B$ ਹਨ, ਤਾਂ $\Gamma \cup \Delta \Entails
+  !B$ ਹੈ।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[mvl][syn][sem]{prop:semanticalfacts} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਅਸੀਂ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣ ਅਤੇ ਸ਼ਰਤਬੱਧ ਕਥਨ ਵਿਚਕਾਰ ਸੰਬੰਧ ਦੇਖ ਸਕਦੇ ਹਾਂ।
+ਮਿਸਾਲ ਵਜੋਂ, \emph{ਮੋਡਸ ਪੋਨੈਂਸ} (modus ponens) ਵੈਧ ਹੈ: ਜੇਕਰ $\Gamma
+\Entails !A$ ਅਤੇ $\Gamma \Entails !A \lif !B$ ਹਨ, ਤਾਂ $\Gamma \Entails
+!B$ ਹੈ। ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਸੰਬੰਧ $\Entails$ ਅਤੇ ਸੰਯੋਜਕ $\lif$ ਵਿਚਕਾਰ ਇੱਕ ਹੋਰ
+ਅਹਿਮ ਸੰਬੰਧ ਅਰਥ-ਵਿਗਿਆਨ ਵਿੱਚ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਦੱਸਦੀ ਹੈ: $\Gamma \Entails !A
+\lif !B$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \cup \{!A\} \Entails !B$ ਹੈ।
+ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕਾਂ ਵਿੱਚ ਇਹ ਨਤੀਜੇ ਹਮੇਸ਼ਾ ਸੱਚ \emph{ਨਹੀਂ} ਹੁੰਦੇ।
+ਇਹ ਸੱਚ ਹਨ ਜਾਂ ਨਹੀਂ, ਇਹ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ~$\tf{\lif}$ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ।
+
+\end{document}

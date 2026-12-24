@@ -1,0 +1,104 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: non-standard-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{mar}{nst}
+\section{ਗ਼ੈਰ-ਮਿਆਰੀ ਮਾਡਲ}
+
+\begin{explain}
+ਭਾਸ਼ਾ $\Lang{L_A}$ ਦੀ ਜਿਹੜੀ !!{structure} ਬਣਤਰ~$\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ, ਉਸਨੂੰ ਅਸੀਂ ਮਿਆਰੀ
+ਕਹਿੰਦੇ ਹਾਂ। ਜੇ ਕੋਈ !!{structure} ਬਣਤਰ~$\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਨਹੀਂ ਹੈ, ਤਾਂ ਉਸਨੂੰ ਗ਼ੈਰ-ਮਿਆਰੀ
+ਕਹਿੰਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{defn}
+ਭਾਸ਼ਾ $\Lang{L_A}$ ਦੀ !!{structure}~$\Struct{M}$ ਨੂੰ \emph{ਗ਼ੈਰ-ਮਿਆਰੀ} (non-standard) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ
+ਉਹ ਬਣਤਰ~$\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਨਾ ਹੋਵੇ। ਜਿਹੜੇ !!{element}s $x \in
+\Domain{M}$ ਘੱਟੋ-ਘੱਟ ਇੱਕ $n \in
+\Nat$ ਲਈ $\Value{\num{n}}{M}$ ਦੇ ਬਰਾਬਰ ਹਨ, ਉਹਨਾਂ ਨੂੰ (ਬਣਤਰ $\Struct{M}$ ਦੀਆਂ) \emph{ਮਿਆਰੀ ਸੰਖਿਆਵਾਂ}
+(standard number) ਕਹਿੰਦੇ ਹਨ। ਬਾਕੀਆਂ ਨੂੰ \emph{ਗ਼ੈਰ-ਮਿਆਰੀ ਸੰਖਿਆਵਾਂ} (non-standard number) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{explain}
+\olref[stm]{prop:standard-domain} ਤੋਂ, ਭਾਸ਼ਾ~$\Lang{L_A}$ ਦੀ ਕਿਸੇ ਵੀ ਮਿਆਰੀ !![obl]{structure} ਵਿੱਚ
+ਸਿਰਫ਼ ਮਿਆਰੀ !!{element}s ਹੁੰਦੇ ਹਨ। ਇਸ ਲਈ ਹਰੇਕ ਗ਼ੈਰ-ਮਿਆਰੀ !![obl]{structure} ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਗ਼ੈਰ-ਮਿਆਰੀ ਤੱਤ ਦਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਅਸਲ ਵਿੱਚ ਇੱਕ ਗ਼ੈਰ-ਮਿਆਰੀ !![obl]{element} ਦਾ ਹੋਣਾ ਇਸ ਗੱਲ ਦੀ
+ਗਾਰੰਟੀ ਹੈ ਕਿ !!{structure} ਗ਼ੈਰ-ਮਿਆਰੀ ਹੈ।
+\end{explain}
+
+\begin{prop}
+ਜੇਕਰ ਭਾਸ਼ਾ $\Lang{L_A}$ ਦੀ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ਇੱਕ ਗ਼ੈਰ-ਮਿਆਰੀ ਸੰਖਿਆ ਹੈ, ਤਾਂ
+$\Struct{M}$ ਗ਼ੈਰ-ਮਿਆਰੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਇਸਦੇ ਉਲਟ ਮੰਨ ਲਓ, ਭਾਵ ਮੰਨ ਲਓ ਕਿ $\Struct{M}$ ਮਿਆਰੀ ਹੈ ਪਰ ਇਸ ਵਿੱਚ ਗ਼ੈਰ-ਮਿਆਰੀ ਸੰਖਿਆ~$x$ ਹੈ।
+ਮੰਨ ਲਓ $g\colon \Nat \to \Domain{M}$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਇਹ ਦੇਖਣਾ ਸੌਖਾ ਹੈ ($n$ 'ਤੇ ਆਗਮਨ ਨਾਲ)
+ਕਿ $g(\Value{\num{n}}{N}) = \Value{\num{n}}{M}$। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, $g$ ਬਣਤਰ~$\Struct{N}$ ਦੀਆਂ
+ਮਿਆਰੀ ਸੰਖਿਆਵਾਂ ਨੂੰ ਬਣਤਰ~$\Struct{M}$ ਦੀਆਂ ਮਿਆਰੀ ਸੰਖਿਆਵਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ। ਜੇਕਰ ਬਣਤਰ $\Struct{M}$
+ਵਿੱਚ ਗ਼ੈਰ-ਮਿਆਰੀ ਸੰਖਿਆ ਹੈ, ਤਾਂ ਫਲਨ $g$ !!{surjective} ਨਹੀਂ ਹੋ ਸਕਦਾ, ਜੋ ਪਰਿਕਲਪਨਾ ਦੇ ਉਲਟ ਹੈ।
+\end{proof}
+
+\begin{prob}
+ਯਾਦ ਕਰੋ ਕਿ ਸਿਧਾਂਤ $\Th{Q}$ ਵਿੱਚ ਇਹ ਸਵੈ-ਸਿੱਧ ਹਨ:
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}
+\end{align*}
+ਅਜਿਹੀਆਂ !!{structure}s~$\Struct{M_1}$, $\Struct{M_2}$ ਅਤੇ $\Struct{M_3}$ ਦਿਓ ਜਿਹਨਾਂ ਲਈ:
+\begin{enumerate}
+\item $\Sat{M_1}{!Q_1}$, $\Sat{M_1}{!Q_2}$ ਅਤੇ $\Sat/{M_1}{!Q_3}$।
+\item $\Sat{M_2}{!Q_1}$, $\Sat/{M_2}{!Q_2}$ ਅਤੇ $\Sat{M_2}{!Q_3}$।
+\item $\Sat/{M_3}{!Q_1}$, $\Sat{M_3}{!Q_2}$ ਅਤੇ $\Sat{M_3}{!Q_3}$।
+\end{enumerate}
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਹਰੇਕ ਬਣਤਰ ਲਈ ਤੁਹਾਨੂੰ ਬੱਸ~$\Assign{\Obj{0}}{M_i}$ ਅਤੇ $\Assign{\prime}{M_i}$
+ਦੱਸਣੇ ਪੈਣਗੇ।
+\end{prob}
+
+\begin{explain}
+ਭਾਸ਼ਾ $\Lang{L_A}$ ਦੀਆਂ ਗ਼ੈਰ-ਮਿਆਰੀ !!{structure}s ਦੱਸਣੀਆਂ ਕਾਫ਼ੀ ਸੌਖੀਆਂ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, !![obl]{domain}~$\Int$
+ਵਾਲੀ ਬਣਤਰ ਲਓ ਅਤੇ ਸਾਰੇ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਆਮ ਅਰਥ ਦਿਓ। ਰਿਣ ਸੰਖਿਆਵਾਂ ਕਿਸੇ ਵੀ~$n$ ਲਈ
+$\num{n}$ ਦੇ ਮੁੱਲ ਨਹੀਂ ਹਨ, ਇਸ ਲਈ ਇਹ ਬਣਤਰ ਗ਼ੈਰ-ਮਿਆਰੀ ਹੈ। ਬੇਸ਼ੱਕ, ਇਹ ਅੰਕਗਣਿਤ ਦਾ \emph{ਮਾਡਲ}
+ਉਸ ਮਾਅਨੇ ਵਿੱਚ ਨਹੀਂ ਹੋਵੇਗੀ ਕਿ ਇਸ ਵਿੱਚ ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਹੋਣ ਜਿਹੜੇ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਹਨ।
+ਮਿਸਾਲ ਵਜੋਂ, $\lforall[x][\eq/[x'][\Obj{0}]]$ ਇਸ ਵਿੱਚ ਝੂਠ ਹੈ। ਫਿਰ ਵੀ ਅਸੀਂ ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ
+ਨਾਲ ਸੌਖਿਆਂ ਹੀ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ ਅੰਕਗਣਿਤ ਦੇ ਗ਼ੈਰ-ਮਿਆਰੀ ਮਾਡਲ ਹਨ।
+\end{explain}
+
+\begin{prop}
+ਮੰਨ ਲਓ $\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$ ਬਣਤਰ~$\Struct{N}$ ਦਾ ਸਿਧਾਂਤ ਹੈ। ਸਿਧਾਂਤ $\Th{TA}$ ਦਾ ਇੱਕ
+!!{enumerable} ਗ਼ੈਰ-ਮਿਆਰੀ ਮਾਡਲ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਭਾਸ਼ਾ $\Lang{L_A}$ ਵਿੱਚ ਨਵਾਂ !!{constant}~$c$ ਜੋੜ ਕੇ ਉਸਨੂੰ ਵਧਾਓ ਅਤੇ !![obl]{sentence}s ਦੇ ਇਸ ਸਮੂਹ
+ਨੂੰ ਦੇਖੋ:
+\[
+\Gamma = \Th{TA} \cup \{\eq/[c][\num{0}], \eq/[c][\num{1}],
+\eq/[c][\num{2}], \dots\}
+\]
+ਸਮੂਹ~$\Gamma$ ਦੇ ਕਿਸੇ ਵੀ ਮਾਡਲ~$\Struct{M^c}$ ਵਿੱਚ ਇੱਕ ਗ਼ੈਰ-ਮਿਆਰੀ !!{element}~$x =
+\Assign{c}{M}$ ਹੋਵੇਗਾ, ਕਿਉਂਕਿ ਹਰੇਕ $n \in \Nat$ ਲਈ $x \neq
+\Value{\num{n}}{M}$। ਨਾਲੇ ਸਪਸ਼ਟ ਹੈ ਕਿ $\Sat{M^c}{\Th{TA}}$, ਕਿਉਂਕਿ $\Th{TA} \subseteq \Gamma$।
+ਜੇਕਰ ਅਸੀਂ ਬੱਸ~$c$ ਨੂੰ ਭੁੱਲ ਕੇ ਬਣਤਰ $\Struct{M^c}$ ਤੋਂ ਭਾਸ਼ਾ $\Lang{L_A}$ ਦੀ !!{structure}~$\Struct{M}$
+ਬਣਾ ਲਈਏ, ਤਾਂ ਉਸਦੀ ਪ੍ਰਾਂਤ ਵਿੱਚ ਗ਼ੈਰ-ਮਿਆਰੀ ਤੱਤ~$x$ ਹਾਲੇ ਵੀ ਹੈ ਅਤੇ~$\Sat{M}{\Th{TA}}$ ਵੀ।
+ਦੂਜੀ ਗੱਲ ਦੀ ਗਾਰੰਟੀ ਇਸ ਕਰਕੇ ਹੈ ਕਿ $c$ ਸਿਧਾਂਤ~$\Th{TA}$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਸੋ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ
+ਹੈ ਕਿ $\Gamma$ ਦਾ ਇੱਕ ਮਾਡਲ ਹੈ।
+
+ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ~$\Gamma$ ਦਾ ਇੱਕ ਮਾਡਲ ਹੈ, ਅਸੀਂ ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਵਰਤਦੇ ਹਾਂ। ਜੇਕਰ~$\Gamma$
+ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ~$\Gamma$ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਕੋਈ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ
+$\Gamma_0 \subseteq
+\Gamma$ ਲਓ। ਸਮੂਹ $\Gamma_0$ ਵਿੱਚ ਕੁਝ !!{sentence}s ਸਿਧਾਂਤ~$\Th{TA}$ ਦੇ ਹਨ ਅਤੇ ਕੁਝ~$\eq/[c][\num{n}]$ ਦੀ ਸ਼ਕਲ ਦੇ, ਪਰ ਇਹਨਾਂ ਦੀ ਗਿਣਤੀ ਸੀਮਿਤ ਹੀ ਹੈ। ਮੰਨ ਲਓ $k$ ਸਭ ਤੋਂ ਵੱਡੀ ਅਜਿਹੀ ਸੰਖਿਆ ਹੈ ਕਿ
+$\eq/[c][\num{k}] \in \Gamma_0$। ਬਣਤਰ~$\Struct{N}$ ਦਾ ਚਿੰਨ੍ਹ-ਵਾਧਾ ਕਰ ਕੇ ਉਸ ਵਿੱਚ ਅਰਥ-ਨਿਯੁਕਤੀ
+$\Assign{c}{N_k} = k+1$ ਜੋੜੋ। ਇਸ ਤਰ੍ਹਾਂ ਬਣਤਰ $\Struct{N_k}$ ਮਿਲਦੀ ਹੈ। ਹੁਣ $\Sat{N_k}{\Gamma_0}$:
+ਜੇਕਰ $!A
+\in \Th{TA}$, ਤਾਂ $\Sat{N_k}{!A}$, ਕਿਉਂਕਿ ਬਣਤਰ $\Struct{N_k}$ ਹਰ ਪੱਖੋਂ ਬਣਤਰ~$\Struct{N}$ ਵਰਗੀ ਹੈ,
+ਸਿਰਫ਼~$c$ ਤੋਂ ਬਿਨਾਂ, ਅਤੇ $c$ ਵਾਕ~$!A$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਅਤੇ $\Sat{N_k}{\eq/[c][\num{n}]}$,
+ਕਿਉਂਕਿ $n \le k$ ਹੈ ਅਤੇ $\Value{c}{N_k} = k+1$। ਇਸ ਤਰ੍ਹਾਂ $\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ
+ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{seq}{rul}}
+      {\olfileid[pa]{pl}{seq}{rul}}
+
+\olsection{ਨਿਯਮ ਅਤੇ \usetoken{P}{derivation}}
+
+ਅੱਗੇ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma, \Delta, \Pi, \Lambda$, !![obl]{sentence}s ਦੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਦਰਸਾਉਂਦੇ ਹਨ।
+
+\begin{defn}[ਸੀਕਵੈਂਟ]
+\emph{ਸੀਕਵੈਂਟ} (sequent) ਇਸ ਸ਼ਕਲ ਦਾ ਵਿਅੰਜਕ ਹੈ:
+\[
+\Gamma \Sequent \Delta
+\]
+ਇੱਥੇ $\Gamma$ ਅਤੇ $\Delta$ ਭਾਸ਼ਾ $\Lang L$ ਦੇ !![obl]{sentence}s ਦੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਹਨ (ਇਹ ਖਾਲੀ ਵੀ ਹੋ ਸਕਦੇ ਹਨ)। ਅਨੁਕ੍ਰਮ $\Gamma$ ਨੂੰ \emph{ਖੱਬਾ ਹਿੱਸਾ} (antecedent) ਕਹਿੰਦੇ ਹਨ। ਅਨੁਕ੍ਰਮ $\Delta$ ਨੂੰ \emph{ਸੱਜਾ ਹਿੱਸਾ} (succedent) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{explain}
+ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਸੀਕਵੈਂਟ ਦੀ ਗੱਲ ਇਹ ਹੈ: ਜੇ ਖੱਬੇ ਹਿੱਸੇ ਦਾ ਹਰੇਕ !!{sentence} ਸੱਚ ਹੈ, ਤਾਂ ਸੱਜੇ ਹਿੱਸੇ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ !!{sentence} ਸੱਚ ਹੈ। ਭਾਵ ਜੇ $\Gamma = \tuple{!A_1, \dots, !A_m}$ ਅਤੇ $\Delta = \tuple{!B_1, \dots, !B_n}$, ਤਾਂ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤਬੱਧ ਕਥਨ ਸੱਚ ਹੋਵੇ:
+\[
+(!A_1 \land \cdots \land !A_m) \lif (!B_1 \lor \cdots \lor
+!B_n)
+\]
+ਦੋ ਖ਼ਾਸ ਸਥਿਤੀਆਂ ਹਨ: ਇੱਕ ਵਿੱਚ $\Gamma$ ਖਾਲੀ ਹੈ ਅਤੇ ਦੂਜੀ ਵਿੱਚ~$\Delta$ ਖਾਲੀ ਹੈ। ਜਦੋਂ $\Gamma$ ਖਾਲੀ ਹੋਵੇ, ਭਾਵ $m = 0$, ਤਾਂ ਸੀਕਵੈਂਟ $\quad
+\Sequent \Delta$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B_1 \lor \dots \lor !B_n$ ਸੱਚ ਹੋਵੇ। ਜਦੋਂ $\Delta$ ਖਾਲੀ ਹੋਵੇ, ਭਾਵ $n = 0$, ਤਾਂ ਸੀਕਵੈਂਟ $\Gamma \Sequent \quad$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lnot(!A_1 \land \dots \land !A_m)$ ਸੱਚ ਹੋਵੇ। ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਸੀਕਵੈਂਟ ਵੈਧ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ !!{sentence} ਵੈਧ ਹੋਵੇ।
+\end{explain}
+
+ਜੇ $\Gamma$, !![obl]{sentence}s ਦਾ ਅਨੁਕ੍ਰਮ ਹੋਵੇ, ਤਾਂ~$\Gamma$ ਦੇ ਸੱਜੇ ਸਿਰੇ 'ਤੇ ਵਾਕ $!A$ ਜੋੜ ਕੇ ਜੋ ਮਿਲਦਾ ਹੈ, ਉਸਨੂੰ ਅਸੀਂ $\Gamma, !A$ ਲਿਖਦੇ ਹਾਂ (ਅਤੇ~$\Gamma$ ਦੇ ਖੱਬੇ ਸਿਰੇ 'ਤੇ ਵਾਕ $!A$ ਜੋੜ ਕੇ ਜੋ ਮਿਲਦਾ ਹੈ, ਉਸਨੂੰ $!A,
+\Gamma$ ਲਿਖਦੇ ਹਾਂ)। ਜੇ $\Delta$ ਵੀ !![obl]{sentence}s ਦਾ ਅਨੁਕ੍ਰਮ ਹੋਵੇ, ਤਾਂ ਦੋਹਾਂ ਅਨੁਕ੍ਰਮਾਂ ਦਾ ਸਿਰੇ ਨਾਲ ਸਿਰਾ ਜੋੜ ਕੇ $\Gamma,
+\Delta$ ਮਿਲਦਾ ਹੈ।
+
+\begin{defn}[ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ]
+\emph{ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ} (initial sequent) ਉਹ ਸੀਕਵੈਂਟ ਹੈ ਜਿਸਦੀ ਸ਼ਕਲ
+\iftag{prvFalse,prvTrue}{ਹੇਠਲੀਆਂ ਸ਼ਕਲਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ:
+  \begin{enumerate}
+    \item $!A \Sequent !A$
+    \tagitem{prvTrue}{$\quad \Sequent \ltrue$}{}
+    \tagitem{prvFalse}{$\lfalse \Sequent \quad$}{}
+  \end{enumerate}}
+{$!A \Sequent !A$ ਹੈ।}
+ਇੱਥੇ $!A$ ਭਾਸ਼ਾ ਦਾ ਕੋਈ ਵੀ !!{sentence} ਹੋ ਸਕਦਾ ਹੈ।
+\end{defn}
+
+ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ !!{derivation}s ਸੀਕਵੈਂਟਾਂ ਦੇ ਅਜਿਹੇ ਰੁੱਖ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੁੰਦੇ ਹਨ। ਜੇ ਕੋਈ ਸੀਕਵੈਂਟ ਇੱਕ ਜਾਂ ਦੋ ਹੋਰ ਸੀਕਵੈਂਟਾਂ ਦੇ ਹੇਠਾਂ ਹੋਵੇ, ਤਾਂ ਉਹ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਮੁਤਾਬਕ ਉਹਨਾਂ ਤੋਂ ਮਿਲਣਾ ਚਾਹੀਦਾ ਹੈ। $\Log{LK}$ ਦੇ ਨਿਯਮ ਦੋ ਮੁੱਖ ਕਿਸਮਾਂ ਦੇ ਹਨ। ਪਹਿਲੀ ਕਿਸਮ ਹੈ \emph{ਤਰਕ ਵਾਲੇ ਨਿਯਮਾਂ} (logical rules) ਦੀ, ਅਤੇ ਦੂਜੀ ਹੈ \emph{ਢਾਂਚੇ ਵਾਲੇ ਨਿਯਮਾਂ} (structural rules) ਦੀ। ਤਰਕ ਵਾਲੇ ਨਿਯਮਾਂ ਦੇ ਨਾਂ ਹੇਠਲੇ ਸੀਕਵੈਂਟ ਵਿੱਚ ਉਸ !![obl]{sentence} ਦੇ !![obl]{main operator} ਤੋਂ ਪੈਂਦੇ ਹਨ ਜਿਸ ਵਿੱਚ ਵਾਕ $!A$, ਵਾਕ $!B$, ਜਾਂ ਦੋਵੇਂ ਹੋਣ। ਹਰੇਕ ਨਿਯਮ ਦੇ ਦੋ ਰੂਪ ਹਨ: ਇੱਕ ਨਾਲ ਉਹ ਸੀਕਵੈਂਟ ਕੱਢਦੇ ਹਾਂ ਜਿਸਦੇ ਖੱਬੇ ਹਿੱਸੇ ਵਿੱਚ !!{operator} ਵਾਲਾ !!{sentence} ਹੋਵੇ, ਅਤੇ ਦੂਜੇ ਨਾਲ ਉਹ ਸੀਕਵੈਂਟ ਜਿਸਦੇ ਸੱਜੇ ਹਿੱਸੇ ਵਿੱਚ ਉਹ !!{sentence} ਹੋਵੇ।
+
+\end{document}

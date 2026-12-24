@@ -1,0 +1,82 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: separation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{int}{sep}
+
+\olsection{\printtoken{P}{sentence} ਵੱਖ ਕਰਨੇ}
+
+ਵਿਚਕਾਰਲੇ ਵਾਕ ਦੀ ਥਿਊਰਮ ਦਾ ਸਬੂਤ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਥੋੜ੍ਹੀ ਤਿਆਰੀ ਕਰਨੀ ਪਵੇਗੀ। ਵਾਕਾਂ $!A$ ਅਤੇ $!B$ ਦਾ ਵਿਚਕਾਰਲਾ ਵਾਕ ਇੱਕ ਅਜਿਹਾ !!{sentence}~$!C$ ਹੈ ਜਿਸ ਲਈ $!A \Entails !C$ ਅਤੇ $!C \Entails !B$। ਪ੍ਰਤਿਧਨਾਤਮਕ ਦੇ ਨਿਯਮ ਤੋਂ, ਦੂਜੀ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lnot !B \Entails \lnot
+!C$। ਇਸ ਗੁਣ ਵਾਲੇ !![obl]{sentence}~$!C$ ਬਾਰੇ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਉਹ $!A$ ਅਤੇ $\lnot !B$ ਨੂੰ \emph{ਵੱਖ ਕਰਦਾ ਹੈ} (separation)। ਸੋ ਵਾਕਾਂ $!A$ ਅਤੇ $!B$ ਦਾ ਵਿਚਕਾਰਲਾ ਵਾਕ ਲੱਭਣ ਦਾ ਮਤਲਬ ਇਹੀ ਹੈ ਕਿ ਅਜਿਹਾ ਇੱਕ !!{sentence} ਲੱਭੀਏ ਜੋ $!A$ ਅਤੇ $\lnot !B$ ਨੂੰ ਵੱਖ ਕਰੇ। ਜਿਵੇਂ ਅਕਸਰ ਹੁੰਦਾ ਹੈ, ਇੱਥੇ ਗੱਲ ਨੂੰ ਹੋਰ ਵਿਆਪਕ ਬਣਾਉਣਾ ਕੰਮ ਆਵੇਗਾ: ਅਜਿਹਾ ਵਾਕ ਦੇਖੀਏ ਜੋ !![obl]{sentence}s ਦੇ ਦੋ \emph{ਸਮੂਹਾਂ} ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੋਵੇ।
+
+\begin{defn}
+ਵਾਕ $!C$ ਵਾਕਾਂ ਦੇ ਸਮੂਹਾਂ $\Gamma$ ਅਤੇ $\Delta$ ਨੂੰ \emph{ਵੱਖ ਕਰਦਾ ਹੈ} ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Entails !C$ ਅਤੇ $\Delta \Entails
+\lnot !C$। ਜੇਕਰ ਅਜਿਹਾ ਕੋਈ !!{sentence} ਨਹੀਂ ਹੈ, ਤਾਂ ਸਮੂਹ $\Gamma$ ਅਤੇ $\Delta$ \emph{ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ} (inseparable)।
+\end{defn}
+
+ਸਮੂਹ $\Gamma$, ਸਮੂਹ $\Delta$ ਅਤੇ ਵਾਕ $!C$ ਦੇ ਮਾਡਲਾਂ ਦੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚੋਂ ਕਿਹੜੀ ਕਿਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ, ਇਹ ਹੇਠਾਂ ਦਿਖਾਇਆ ਹੈ:
+\begin{figure}[h]
+  \centering
+\begin{tikzpicture}[node distance=2cm, auto, thick]
+    \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+    \draw (1.5,1.5) circle (0.9cm);
+    \draw (4.5,1.5) circle (0.9cm);
+    \path node at (1.5,1.5) {\Large $\Gamma$}; 
+    \path node at (4.5,1.5) {\Large $\Delta$}; 
+    \path node at (0.4,2.6) {\Large $\formula{C}$};
+    \path node at (3.4,0.4) {\Large $\lnot \formula{C}$};
+    \draw (2.5,0) .. controls (2.5,1.5) and (3.5,1.5) .. (3.5,3);
+  \end{tikzpicture}
+  \caption{ਵਾਕ $!C$ ਸਮੂਹਾਂ $\Gamma$ ਅਤੇ $\Delta$ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ।}
+  \ollabel{fig:sep}
+\end{figure}
+
+
+\begin{lem}\ollabel{lem:sep1}
+ਮੰਨ ਲਓ $\Lang{L}_0$ ਉਹ ਭਾਸ਼ਾ ਹੈ ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਅਜਿਹਾ !!{constant}, !!{function} ਅਤੇ !!{predicate} ਹੈ (ਬਰਾਬਰੀ ਦੇ ਚਿੰਨ੍ਹ $\doteq$ ਤੋਂ ਬਿਨਾਂ) ਜੋ ਸਮੂਹਾਂ $\Gamma$ ਅਤੇ $\Delta$ \emph{ਦੋਹਾਂ} ਵਿੱਚ ਆਉਂਦਾ ਹੈ। ਮੰਨ ਲਓ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਇਸ ਵਿੱਚ ਅਨੰਤ ਨਵੇਂ !!{constant}s ਜੋੜਨ ਨਾਲ ਮਿਲਦੀ ਹੈ, ਭਾਵ ਹਰੇਕ $n
+\ge 0$ ਲਈ ਚਿੰਨ੍ਹ $\Obj c_n$ ਜੋੜਨ ਨਾਲ। ਫਿਰ ਜੇਕਰ ਸਮੂਹਾਂ $\Gamma$ ਅਤੇ $\Delta$ ਨੂੰ ਭਾਸ਼ਾ $\Lang{L}_0$ ਵਿੱਚ ਵੱਖ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ, ਤਾਂ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਵੀ ਵੱਖ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਸਮੂਹ $\Gamma$ ਅਤੇ $\Delta$ ਵੱਖ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ। ਤਾਂ ਅਜਿਹਾ ਇੱਕ ਫ਼ਾਰਮੂਲਾ $!C \in
+\Lang{L}_0$ ਹੈ ਜਿਸ ਲਈ $\Gamma \Entails
+\Subst{!C}{c}{x}$ ਅਤੇ $\Delta \Entails \lnot \Subst{!C}{c}{x}$ (ਇੱਥੇ $c$ ਇੱਕ ਨਵਾਂ !!{constant} ਹੈ---ਜੇਕਰ $!C$ ਵਿੱਚ ਇੱਕ ਤੋਂ ਵੱਧ ਅਜਿਹੇ ਨਵੇਂ !!{constant}s ਹੋਣ, ਤਾਂ ਦਲੀਲ ਇਸੇ ਤਰ੍ਹਾਂ ਚੱਲਦੀ ਹੈ)। ਕੰਪੈਕਟਨੈੱਸ ਤੋਂ ਅਜਿਹੇ \emph{ਸੀਮਿਤ} ਉਪ-ਸਮੂਹ ਮਿਲਦੇ ਹਨ, $\Gamma$ ਦਾ $\Gamma_0$ ਅਤੇ $\Delta$ ਦਾ $\Delta_0$, ਜਿਹਨਾਂ ਲਈ $\Gamma_0 \Entails \Subst{!C}{c}{x}$ ਅਤੇ $\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$। ਮੰਨ ਲਓ $!G$ ਉਹ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜੋ $\Gamma_0$ ਦੇ ਸਾਰੇ !![obl]{formula}s ਨੂੰ ਜੋੜਦਾ ਹੈ, ਅਤੇ $!H$ ਉਹ ਹੈ ਜੋ $\Delta_0$ ਦੇ ਸਾਰੇ !![obl]{formula}s ਨੂੰ ਜੋੜਦਾ ਹੈ। ਤਾਂ:
+\begin{align*}
+  !G & \Entails \Subst{!C}{c}{x}, & !H  \Entails \lnot \Subst{!C}{c}{x}.
+\end{align*}
+ਪਹਿਲੇ ਤਾਰਕਿਕ ਨਤੀਜੇ 'ਤੇ ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦਾ ਨਿਯਮ ਵਰਤਣ ਨਾਲ $!G \Entails
+\lforall[x][!C]$ ਮਿਲਦਾ ਹੈ। ਦੂਜੇ ਤੋਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਦੇ ਨਿਯਮ ਨਾਲ $\Subst{!C}{c}{x} \Entails \lnot !H$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਤੋਂ $\lforall[x][!C]
+\Entails \lnot \delta$ ਵੀ ਮਿਲਦਾ ਹੈ। ਪ੍ਰਤਿਧਨਾਤਮਕ ਦਾ ਨਿਯਮ ਫਿਰ ਵਰਤੀਏ, ਤਾਂ $!H \Entails
+\lnot \lforall[x][!C]$ ਮਿਲਦਾ ਹੈ। ਨਾ ਘਟਣ ਦੇ ਗੁਣ ਤੋਂ:
+\begin{align*}
+  \Gamma &\Entails \lforall[x][!C], & 
+  \Delta & \Entails \lnot \lforall[x][!C],
+\end{align*}
+ਇਸ ਲਈ ਵਾਕ $\lforall[x][!C]$ ਭਾਸ਼ਾ $\Lang{L}_0$ ਵਿੱਚ ਸਮੂਹਾਂ $\Gamma$ ਅਤੇ $\Delta$ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ।
+\end{proof}
+
+\begin{lem}\ollabel{lem:sep2}
+ਮੰਨ ਲਓ ਕਿ ਸਮੂਹ $\Gamma \cup \{ \lexists[x][!S] \}$ ਅਤੇ $\Delta$ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ, ਅਤੇ $c$ ਇੱਕ ਨਵਾਂ !!{constant} ਹੈ ਜੋ ਨਾ $\Gamma$ ਵਿੱਚ ਹੈ, ਨਾ $\Delta$ ਵਿੱਚ, ਨਾ $!S$ ਵਿੱਚ। ਫਿਰ ਸਮੂਹ $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ ਅਤੇ $\Delta$ ਵੀ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ।
+\end{lem}
+
+\begin{proof}
+ਉਲਟਾ ਮੰਨ ਲਓ ਕਿ ਵਾਕ $!C$ ਸਮੂਹ $\Gamma \cup \{
+\lexists[x][!S], \Subst{!S}{c}{x}\}$ ਅਤੇ ਸਮੂਹ $\Delta$ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ, ਪਰ ਇਸੇ ਵੇਲੇ ਸਮੂਹ $\Gamma \cup \{\lexists[x][!S] \}$ ਅਤੇ $\Delta$ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ। ਅਸੀਂ ਦੋ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ:
+\begin{enumerate}
+\item ਚਿੰਨ੍ਹ $c$ ਵਾਕ $!C$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਸਮੂਹ $\Gamma \cup
+  \{\lexists[x][!S], \lnot!C \}$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ (ਨਹੀਂ ਤਾਂ ਵਾਕ $!C$ ਸਮੂਹ $\Gamma \cup \{\lexists[x][!S] \}$ ਅਤੇ $\Delta$ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ)। ਫ਼ਾਰਮੂਲਾ $\Subst{!S}{c}{x}$ ਜੋੜੀਏ, ਤਾਂ ਵੀ ਇਹ ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਸੋ ਵਾਕ $!C$ ਅਸਲ ਵਿੱਚ ਸਮੂਹ $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ ਅਤੇ $\Delta$ ਨੂੰ ਵੱਖ ਨਹੀਂ ਕਰਦਾ।
+\item ਚਿੰਨ੍ਹ $c$ ਵਾਕ $!C$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਵਾਕ $!C$ ਦੀ ਸ਼ਕਲ $\Subst{!C}{c}{x}$ ਵਾਲੀ ਹੈ। ਤਾਂ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ:
+\[
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},
+  \]
+  ਇਸ ਤੋਂ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਅਤੇ ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦੇ ਨਿਯਮ ਨਾਲ $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਅਖ਼ੀਰ ਵਿੱਚ $\Gamma
+  \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$। ਦੂਜੇ ਪਾਸੇ, $\Delta \Entails \lnot \Subst{!C}{c}{x}$ ਹੈ, ਇਸ ਲਈ ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦੇ ਨਿਯਮ ਨਾਲ $\Delta \Entails \lnot \lexists[x][!C]$ ਮਿਲਦਾ ਹੈ। ਸੋ ਸਮੂਹ $\Gamma
+  \cup \{\lexists[x][!S] \}$ ਅਤੇ $\Delta$ ਵੱਖ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ, ਜੋ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+\end{enumerate}
+\end{proof}
+
+\end{document}

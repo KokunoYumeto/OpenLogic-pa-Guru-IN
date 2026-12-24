@@ -1,0 +1,116 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: primitive-recursion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{int}{pr}
+\olsection{\usetoken{P}{lambda definable} ਫਲਨ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਲਈ ਬੰਦ ਹਨ}
+
+ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਦੀ ਵਾਰੀ ਆਈ ਹੈ, ਤਾਂ ਆਖ਼ਰ ਕੁਝ ਕੰਮ ਕਰਨਾ ਪਵੇਗਾ। ਸਾਨੂੰ ਪੜਾਅਵਾਰ ਅੱਗੇ ਵਧਣਾ ਪਵੇਗਾ। ਪਹਿਲਾਂ ਵਾਂਗ, ਮੰਨ ਲਓ ਕਿ ਸਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਪਦ $G$ ਅਤੇ $H$ ਹਨ ਜਿਹਨਾਂ ਨਾਲ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਫਲਨ $g$ ਅਤੇ~$h$ ਲੈਮਡਾ ਵਿੱਚ ਲਿਖੇ ਜਾਂਦੇ ਹਨ। ਸਾਨੂੰ ਅਜਿਹਾ ਪਦ $H$ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਨਾਲ ਹੇਠਾਂ ਦਿੱਤੀ ਪਰਿਭਾਸ਼ਾ ਵਾਲਾ ਫਲਨ~$f$ !!{lambda defined} ਜਾਵੇ:
+\begin{align*}
+f(0, \vec z) & = g(\vec z) \\
+f(x+1, \vec z) & = h(z, f(x,\vec z), \vec z).
+\end{align*}
+ਸੋ, ਕੋਈ ਵੀ ਲੈਮਡਾ ਪਦ $G'$ ਅਤੇ~$H'$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ ਅਜਿਹਾ ਪਦ~$F$ ਲੱਭਣਾ ਕਾਫ਼ੀ ਹੈ ਜਿਸ ਲਈ
+\begin{align*}
+F(\num{0}, \vec z) & \equiv G(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z)
+\end{align*}
+ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ~$n$ 'ਤੇ ਇਹ ਬਰਾਬਰੀਆਂ ਹੋਣ। ਪਦਾਂ $G'$ ਅਤੇ~$H'$ ਨਾਲ ਫਲਨ $g$ ਅਤੇ~$h$ ਲੈਮਡਾ ਵਿੱਚ ਲਿਖੇ ਜਾਂਦੇ ਹਨ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜਦੋਂ ਵੀ ਅਸੀਂ $\vec z$ ਦੀ ਥਾਂ ਸੰਖਿਆ-ਪਦ $\num{\vec m}$ ਰੱਖਦੇ ਹਾਂ, ਤਾਂ $F(\num{n+1}, \num{\vec m})$ ਨਾਰਮਲ ਰੂਪ ਵਿੱਚ ਠੀਕ ਜਵਾਬ ਤੱਕ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ।
+
+ਪਰ ਇਸ ਕੰਮ ਲਈ ਅਜਿਹਾ ਪਦ~$F$ ਲੱਭਣਾ ਕਾਫ਼ੀ ਹੈ ਜੋ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+\begin{align*}
+F(\num 0) & \equiv G \\
+F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
+\intertext{ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ $n$ ਲਈ, ਅਤੇ ਇੱਥੇ}
+G & = \lambd[\vec z][G'(\vec z)] \text{ ਅਤੇ}\\
+H(u,v) & = \lambd[\vec z][H'(u,v(u,\vec z),\vec z)].
+\end{align*}
+ਭਾਵ, ਲੈਮਡਾ ਦੀ ਇਸ ਜੁਗਤ ਨਾਲ ਸਾਨੂੰ ਵਾਧੂ ਪੈਰਾਮੀਟਰਾਂ $\vec z$ ਦੀ ਚਿੰਤਾ ਨਹੀਂ ਕਰਨੀ ਪੈਂਦੀ। ਉਹ ਲੈਮਡਾ ਲਿਖਤ ਵਿੱਚ ਹੀ ਸਮਾ ਜਾਂਦੇ ਹਨ।
+
+ਪਦ $F$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਸਾਨੂੰ ਕ੍ਰਮਬੱਧ ਜੋੜਿਆਂ ਨਾਲ ਕੰਮ ਕਰਨ ਦਾ ਤਰੀਕਾ ਚਾਹੀਦਾ ਹੈ। ਇਹ ਅਗਲੇ ਲੈਮੇ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+
+\begin{lem}
+ਅਜਿਹਾ ਲੈਮਡਾ ਪਦ $D$ ਹੈ ਕਿ ਲੈਮਡਾ ਪਦਾਂ $M$ ਅਤੇ~$N$ ਦੇ ਹਰੇਕ ਜੋੜੇ ਲਈ $D(M,N)(\num{0}) \red M$ ਅਤੇ $D(M,N)(\num{1}) \red N$ ਹਨ।
+\end{lem}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਲੈਮਡਾ ਪਦ $K$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿਓ:
+\[
+K(y) = \lambd[x][y].
+\]
+ਭਾਵ, $K$ ਪਦ $\lambd[y][\lambd[x][y]]$ ਹੈ। ਦੂਜੇ ਢੰਗ ਨਾਲ ਦੇਖੀਏ, ਤਾਂ ਹਰੇਕ $M$ ਲਈ $K(M)$ ਇੱਕ ਅਚਲ ਫਲਨ ਹੈ ਜੋ ਕਿਸੇ ਵੀ ਇਨਪੁੱਟ 'ਤੇ~$M$ ਨੂੰ ਮੁੱਲ ਵਜੋਂ ਦਿੰਦਾ ਹੈ।
+
+ਹੁਣ $D(x,y,z)$ ਦੀ ਪਰਿਭਾਸ਼ਾ $D(x,y,z) = z (K(y))x$ ਨਾਲ ਦਿਓ। ਫਿਰ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+D(M,N,\num 0) & \red \num 0 (K(N)) M \red M \text{ ਅਤੇ}\\
+D(M,N,\num 1) & \red \num 1 (K(N)) M \red K(N) M \red N,
+\end{align*}
+ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+\end{proof}
+
+ਖ਼ਿਆਲ ਇਹ ਹੈ ਕਿ $D(M,N)$ ਜੋੜਾ $\tuple{M, N}$ ਦਰਸਾਉਂਦਾ ਹੈ। ਜੇ $P$ ਨੂੰ ਅਜਿਹਾ ਜੋੜਾ ਦਰਸਾਉਣ ਵਾਲਾ ਮੰਨੀਏ, ਤਾਂ $P(\num 0)$ ਅਤੇ $P(\num 1)$ ਖੱਬੀ ਅਤੇ ਸੱਜੀ ਪ੍ਰੋਜੈਕਸ਼ਨ, ਭਾਵ $(P)_0$ ਅਤੇ $(P)_1$, ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ। ਅੱਗੇ ਅਸੀਂ ਇਹ ਪਿਛਲੀਆਂ ਦੋ ਲਿਖਤਾਂ ਵਰਤਾਂਗੇ।
+
+\begin{lem}
+!!{lambda definable}s ਫਲਨ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਲਈ ਬੰਦ ਹਨ।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਕੋਈ ਵੀ ਪਦ $G$ ਅਤੇ $H$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ ਅਸੀਂ ਅਜਿਹਾ ਪਦ $F$ ਲੱਭ ਸਕਦੇ ਹਾਂ ਜਿਸ ਲਈ
+\begin{align*}
+F(\num{0}) & \equiv G \\
+F(\num{n+1}) & \equiv H(\num{n}, F(\num{n}))
+\end{align*}
+ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ~$n$ 'ਤੇ ਇਹ ਬਰਾਬਰੀਆਂ ਹੋਣ। ਮੋਟੇ ਤੌਰ 'ਤੇ ਖ਼ਿਆਲ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਸੰਖਿਆ-ਪਦਾਂ ਨੂੰ ਦੁਹਰਾਉਣ ਵਾਲਿਆਂ ਵਜੋਂ ਵਰਤ ਕੇ \emph{ਜੋੜਿਆਂ} ਦੇ ਅਨੁਕ੍ਰਮ ਦਾ ਹਿਸਾਬ ਲਾਈਏ:
+\[
+\tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots,
+\]
+ਧਿਆਨ ਦਿਓ ਕਿ ਪਹਿਲਾ ਜੋੜਾ ਬੱਸ $\tuple{\num 0, G}$ ਹੈ। ਜੇਕਰ ਜੋੜਾ $\tuple{\num{n}, F(\num{n})}$ ਦਿੱਤਾ ਹੈ, ਤਾਂ ਅਗਲਾ ਜੋੜਾ, $\tuple{\num{n+1}, F(\num{n+1})}$, ਜੋੜੇ $\tuple{\num{n+1}, H(\num{n}, F(\num{n}))}$ ਦੇ ਸਮਤੁੱਲ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਅਸੀਂ ਅਜਿਹਾ ਲੈਮਡਾ ਪਦ~$T$ ਬਣਾਵਾਂਗੇ ਜੋ ਇੱਕ ਕਦਮ ਵਿੱਚ ਇਹ ਬਦਲਾਅ ਕਰੇ।
+
+ਵੇਰਵੇ ਇਸ ਤਰ੍ਹਾਂ ਹਨ। $T(u)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+T(u) = \tuple{S((u)_0), H((u)_0,(u)_1)}.
+\]
+ਹੁਣ ਕਿਸੇ ਵੀ ਸੰਖਿਆ~$n$ ਲਈ ਇਹ ਜਾਂਚਣਾ ਸੌਖਾ ਹੈ ਕਿ:
+\[
+T(\tuple{\num{n}, M}) \red \tuple{\num{n+1}, H(\num{n}, M)}.
+\]
+ਜਿਵੇਂ ਉੱਪਰ ਸੁਝਾਇਆ ਸੀ, ਪਦ $G$ ਅਤੇ $H$ ਦਿੱਤੇ ਹੋਣ ਤਾਂ~$F(u)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿਓ:
+\[
+F(u) = (u(T,\tuple{\num 0, G}))_1.
+\]
+ਭਾਵ, ਇਨਪੁੱਟ~$\num{n}$ 'ਤੇ $F$, ਜੋੜੇ $\tuple{\num 0, G}$ ਤੋਂ ਸ਼ੁਰੂ ਕਰਕੇ $T$ ਨੂੰ $n$ ਵਾਰ ਲਾਗੂ ਕਰਦਾ ਹੈ ਅਤੇ ਫਿਰ ਦੂਜਾ ਹਿੱਸਾ ਮੁੱਲ ਵਜੋਂ ਦਿੰਦਾ ਹੈ। ਸ਼ੁਰੂ ਵਿੱਚ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{enumerate}
+\item $\num{0} (T, \tuple{\num 0, G}) \equiv \tuple{\num{0}, G}$।
+\item $F(\num{0}) \equiv G$।
+\end{enumerate}
+$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ ਲਈ ਇਹ ਗੱਲਾਂ ਹਨ:
+\begin{enumerate}
+\item $\num{n+1}(T, \tuple{\num{0}, G}) \equiv \tuple{\num{n+1}, F(\num{n+1})}$।
+\item $F(\num{n+1}) \equiv H(\num{n}, F(\num{n}))$।
+\end{enumerate}
+ਦੂਜੀ ਮੱਦ ਲਈ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+F(\num{n+1}) & \red (\num{n+1}(T, \tuple{\num 0, G}))_1 \\
+& \equiv (T(\num{n} (T, \tuple{\num 0, G})))_1 \\
+& \equiv (T(\tuple{\num{n}, F(\num{n})}))_1 \\
+& \equiv (\tuple{\num{n+1}, H(\num{n}, F(\num{n}))})_1 \\
+& \equiv H(\num{n}, F(\num{n})).
+\end{align*}
+ਇੱਥੇ ਅਸੀਂ ਆਖ਼ਰੀ ਤੋਂ ਠੀਕ ਪਹਿਲੀ ਲਾਈਨ ਵਿੱਚ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਵਰਤੀ ਹੈ। ਪਹਿਲੀ ਮੱਦ ਲਈ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+\num{n+1} (T, \tuple{\num 0, G}) &
+\equiv T(\num{n} (T, \tuple{\num 0, G})) \\
+& \equiv T( \tuple{\num{n}, F(\num{n})}) \\
+& \equiv \tuple{\num{n+1}, H(\num{n}, F(\num{n}))} \\
+& \equiv \tuple{\num{n+1}, F(\num{n+1})}.
+\end{align*}
+ਇੱਥੇ ਅਸੀਂ ਆਖ਼ਰੀ ਲਾਈਨ ਵਿੱਚ ਦੂਜੀ ਮੱਦ ਵਰਤੀ ਹੈ। ਸੋ ਅਸੀਂ ਦਿਖਾ ਦਿੱਤਾ ਹੈ ਕਿ $F(\num 0) \equiv G$ ਹੈ ਅਤੇ ਹਰੇਕ $n$ ਲਈ $F(\num {n+1}) \equiv H(\num
+n, F(\num{n}))$ ਹੈ। ਸਾਨੂੰ ਠੀਕ ਇਹੀ ਚਾਹੀਦਾ ਸੀ।
+\end{proof}
+
+\end{document}
+

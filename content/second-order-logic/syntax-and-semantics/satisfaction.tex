@@ -1,0 +1,151 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{syn}{sat}
+
+\olsection{ਸੰਤੁਸ਼ਟ ਕਰਨਾ}
+
+\begin{explain}
+ਦੂਜੇ ਦਰਜੇ ਦੇ !![obl]{formula}s ਲਈ ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੇ ਸੰਬੰਧ $\Sat{M}{!A}[s]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਵਾਸਤੇ ਸਾਨੂੰ ਪਰਿਭਾਸ਼ਾਵਾਂ ਵਧਾਉਣੀਆਂ ਪੈਣਗੀਆਂ, ਤਾਂ ਜੋ ਉਹ ਦੂਜੇ ਦਰਜੇ ਦੇ !![obl]{variable}s 'ਤੇ ਵੀ ਲਾਗੂ ਹੋਣ। !![obl]{structure} ਦਾ ਮਤਲਬ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਉਹੀ ਹੈ ਜੋ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਹੈ। ਫ਼ਰਕ ਸਿਰਫ਼ ਚਲ-ਨਿਯੁਕਤੀਆਂ~$s$ ਵਿੱਚ ਹੈ: ਹੁਣ ਇਹਨਾਂ ਨੇ ਸਿਰਫ਼ ਪਹਿਲੇ ਦਰਜੇ ਦੇ !![obl]{variable}s ਨੂੰ ਹੀ ਨਹੀਂ, ਦੂਜੇ ਦਰਜੇ ਦੇ !![obl]{variable}s ਨੂੰ ਵੀ ਮੁੱਲ ਦੇਣੇ ਹਨ।
+\end{explain}
+
+\begin{defn}[ਚਲ-ਨਿਯੁਕਤੀ]
+ਕਿਸੇ !![obl]{structure}~$\Struct{M}$ ਲਈ \emph{ਚਲ-ਨਿਯੁਕਤੀ} (variable assignment)~$s$ ਉਹ ਫਲਨ ਹੈ ਜੋ:
+\begin{enumerate}
+\item ਚੀਜ਼ਾਂ ਵਾਲੇ ਹਰੇਕ !![obl]{variable}~$\Obj{v_i}$ ਨੂੰ~$\Domain M$ ਦਾ ਇੱਕ ਤੱਤ ਦਿੰਦਾ ਹੈ, ਭਾਵ $s(\Obj{v_i}) \in \Domain{M}$।
+\item $n$ ਥਾਵਾਂ ਵਾਲੇ ਹਰੇਕ ਸੰਬੰਧ-ਚਲ~$\Obj{V_i^n}$ ਨੂੰ~$\Domain{M}$ ਉੱਤੇ $n$ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕ ਸੰਬੰਧ ਦਿੰਦਾ ਹੈ, ਭਾਵ $s(\Obj{V_i^n}) \subseteq \Domain{M}^n$।
+\item $n$ ਥਾਵਾਂ ਵਾਲੇ ਹਰੇਕ ਫਲਨ-ਚਲ~$\Obj{u_i^n}$ ਨੂੰ $\Domain{M}$ ਤੋਂ $\Domain{M}$ ਤੱਕ $n$ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕ ਫਲਨ ਦਿੰਦਾ ਹੈ, ਭਾਵ $s(\Obj{u_i^n})\colon \Domain{M}^n \to \Domain{M}$।
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ਇੱਕ !!{structure} ਹਰੇਕ !![obl]{constant} ਅਤੇ !![obl]{function} ਨੂੰ ਇੱਕ !!{value} ਦਿੰਦੀ ਹੈ। ਦੂਜੇ ਦਰਜੇ ਦੀ ਚਲ-ਨਿਯੁਕਤੀ ਚੀਜ਼ਾਂ ਵਾਲੇ ਹਰੇਕ ਚਲ ਨੂੰ ਇੱਕ ਚੀਜ਼ ਅਤੇ ਹਰੇਕ ਫਲਨ-ਚਲ ਨੂੰ ਇੱਕ ਫਲਨ ਦਿੰਦੀ ਹੈ। ਦੋਹਾਂ ਨਾਲ ਮਿਲ ਕੇ ਅਸੀਂ ਹਰੇਕ ਪਦ ਨੂੰ ਇੱਕ ਮੁੱਲ ਦੇ ਸਕਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{defn}[ਪਦ ਦਾ \usetoken{S}{value}]
+ਜੇਕਰ $t$ ਭਾਸ਼ਾ~$\Lang L$ ਦਾ ਪਦ ਹੈ, $\Struct M$ ਭਾਸ਼ਾ~$\Lang L$ ਦੀ ਇੱਕ !!{structure} ਹੈ, ਅਤੇ $s$ ਬਣਤਰ~$\Struct M$ ਲਈ ਇੱਕ !!{variable}-ਨਿਯੁਕਤੀ ਹੈ, ਤਾਂ \emph{!!{value}} (value)~$\Value{t}{M}[s]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਉਵੇਂ ਹੀ ਦਿੰਦੇ ਹਾਂ ਜਿਵੇਂ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਪਦਾਂ ਲਈ। ਬੱਸ ਇਹ ਮੱਦ ਜੋੜਦੇ ਹਾਂ:
+\begin{quote}
+\indcase{t}{\Atom{u}{t_1, \ldots, t_n}}{
+\[
+\Value{\indfrm}{M}[s] = s(u)(\Value{t_1}{M}[s], \ldots,
+\Value{t_n}{M}[s]).
+\]
+}
+\end{quote}
+\end{defn}
+
+\begin{defn}[$x$-ਰੂਪ]
+ਜੇਕਰ $s$ ਇੱਕ !![obl]{structure}~$\Struct M$ ਲਈ !!{variable}-ਨਿਯੁਕਤੀ ਹੈ, ਤਾਂ $\Struct M$ ਲਈ ਹਰੇਕ ਅਜਿਹੀ !!{variable}-ਨਿਯੁਕਤੀ $s'$ ਨੂੰ~$s$ ਦਾ \emph{$x$-ਰੂਪ} ($x$-variant) ਕਹਿੰਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ $s$ ਨਾਲੋਂ ਵੱਧ ਤੋਂ ਵੱਧ $x$ ਨੂੰ ਦਿੱਤਾ ਮੁੱਲ ਹੀ ਵੱਖਰਾ ਹੋ ਸਕਦਾ ਹੈ। ਜੇਕਰ $s'$, ਨਿਯੁਕਤੀ $s$ ਦਾ $x$-ਰੂਪ ਹੈ, ਤਾਂ ਅਸੀਂ $\varAssign{s'}{s}{x}$ ਲਿਖਦੇ ਹਾਂ। (ਦੂਜੇ ਦਰਜੇ ਦੇ ਚਲਾਂ $X$ ਜਾਂ $u$ ਲਈ ਵੀ ਇਹੀ ਤਰੀਕਾ ਹੈ।)
+\end{defn}
+
+\begin{defn}
+ਜੇਕਰ $s$ ਇੱਕ !![obl]{structure}~$\Struct M$ ਦੀ !!{variable}-ਨਿਯੁਕਤੀ ਹੈ ਅਤੇ $m \in \Domain{M}$, ਤਾਂ ਨਿਯੁਕਤੀ~$\Subst{s}{m}{x}$ ਉਹ !!{variable}-ਨਿਯੁਕਤੀ ਹੈ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[\Subst{s}{m}{x}(y) = \begin{cases}
+    m & \text{ਜੇਕਰ } y \ident x\\
+    s(y) & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ},
+  \end{cases}\]
+ਜੇਕਰ $X$, $n$ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ-!!{variable} ਹੈ ਅਤੇ $M \subseteq
+  \Domain{M}^n$, ਤਾਂ $\Subst{s}{M}{X}$ ਉਹ !!{variable}-ਨਿਯੁਕਤੀ ਹੈ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[\Subst{s}{M}{X}(Y) = \begin{cases}
+    M & \text{ਜੇਕਰ } Y \ident X\\
+    s(Y) & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}. 
+  \end{cases}\]
+ਜੇਕਰ $u$, $n$ ਥਾਵਾਂ ਵਾਲਾ ਫਲਨ-!!{variable} ਹੈ ਅਤੇ $f\colon \Domain{M}^n
+  \to \Domain{M}$, ਤਾਂ $\Subst{s}{f}{u}$ ਉਹ !!{variable}-ਨਿਯੁਕਤੀ ਹੈ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[\Subst{s}{f}{u}(v) = \begin{cases}
+    f & \text{ਜੇਕਰ } v \ident u\\
+    s(v) & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}.
+  \end{cases}\]
+ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ $y$, $Y$ ਜਾਂ~$v$ ਪਹਿਲੇ ਜਾਂ ਦੂਜੇ ਦਰਜੇ ਦਾ ਕੋਈ ਵੀ !!{variable} ਹੋ ਸਕਦਾ ਹੈ।
+\end{defn}
+
+\begin{defn}[ਸੰਤੁਸ਼ਟ ਕਰਨਾ]
+ਦੂਜੇ ਦਰਜੇ ਦੇ !![obl]{formula}s~$!A$ ਲਈ ਸੰਤੁਸ਼ਟ ਕਰਨ (satisfaction) ਦੀ ਪਰਿਭਾਸ਼ਾ \olref[fol][syn][sat]{defn:satisfaction} ਵਰਗੀ ਹੀ ਹੈ। ਬੱਸ ਇਹ ਮੱਦਾਂ ਜੋੜਦੇ ਹਾਂ:
+\begin{enumerate}
+\item \indcase{!A}{\Atom{X^n}{t_1, \dots, t_n}}{$\Sat{M}{\indfrm}[s]$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\langle \Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s] \rangle \in
+  s(X^n)$।}
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[X][!B]}{$\Sat{M}{\indfrm}[s]$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਉਪ-ਸਮੂਹ $M
+  \subseteq \Domain{M}^n$ ਲਈ $\Sat{M}{!B}[\Subst{s}{M}{X}]$ ਸੱਚ ਹੈ।}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[X][!B]}{$\Sat{M}{\indfrm}[s]$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ ਉਪ-ਸਮੂਹ
+  $M \subseteq \Domain{M}^n$ ਹੈ ਜਿਸ ਲਈ
+  $\Sat{M}{!B}[\Subst{s}{M}{X}]$ ਸੱਚ ਹੈ।}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[u][!B]}{$\Sat{M}{\indfrm}[s]$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਫਲਨ
+  $f\colon \Domain{M}^n \to \Domain{M}$ ਲਈ
+  $\Sat{M}{!B}[\Subst{s}{f}{u}]$ ਸੱਚ ਹੈ।}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[u][!B]}{$\Sat{M}{\indfrm}[s]$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ ਫਲਨ
+  $f\colon \Domain{M}^n \to \Domain{M}$ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{!B}[\Subst{s}{f}{u}]$ ਸੱਚ ਹੈ।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+!!{formula} $\lforall[z][(\Atom{X}{z} \liff \lnot
+    \Atom{Y}{z})]$ ਦੇਖੋ। ਇਸ ਵਿੱਚ ਦੂਜੇ ਦਰਜੇ ਦਾ ਕੋਈ ਪਰਿਮਾਣਵਾਚਕ ਨਹੀਂ ਹੈ, ਪਰ ਦੂਜੇ ਦਰਜੇ ਦੇ !!{variable}s $X$ ਅਤੇ~$Y$ ਹਨ (ਇੱਥੇ ਇਹਨਾਂ ਨੂੰ ਇੱਕ ਥਾਂ ਵਾਲੇ ਸਮਝੋ)। ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਪਹਿਲੇ ਦਰਜੇ ਦਾ !!{sentence}
+  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ ਕਹਿੰਦਾ ਹੈ ਕਿ ਹਰੇਕ ਚੀਜ਼ ਵਿਧੇਅ-ਚਿੰਨ੍ਹ~$P$ ਨੂੰ ਦਿੱਤੇ ਸਮੂਹ ਵਿੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ ਵਿਧੇਅ-ਚਿੰਨ੍ਹ~$R$ ਨੂੰ ਦਿੱਤੇ ਸਮੂਹ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਕਿਸੇ !![obl]{structure} ਵਿੱਚ !![obl]{predicate}~$P$ ਦਾ ਅਰਥ ਅਰਥ-ਨਿਯੁਕਤੀ~$\Assign{P}{M}$ ਤੋਂ ਮਿਲਦਾ ਹੈ। ਪਰ ਦੂਜੇ ਦਰਜੇ ਦੇ !![obl]{variable}s $X$ ਅਤੇ~$Y$ ਵਰਗੇ ਚਲਾਂ ਨੂੰ ਅਰਥ !!{structure} ਆਪ ਨਹੀਂ ਦਿੰਦੀ, ਸਗੋਂ !!{variable}-ਨਿਯੁਕਤੀ ਦਿੰਦੀ ਹੈ। ਕਿਉਂਕਿ ਦੂਜੇ ਦਰਜੇ ਦਾ ਇਹ !!{formula} ਕੋਈ !!{sentence} ਨਹੀਂ ਹੈ (ਇਸ ਵਿੱਚ ਮੁਕਤ !!{variable}s $X$ ਅਤੇ~$Y$ ਹਨ), ਇਸ ਲਈ ਇਹ ਸਿਰਫ਼ ਇੱਕ !![obl]{structure}~$\Struct{M}$ ਦੇ ਨਾਲ ਇੱਕ !!{variable}-ਨਿਯੁਕਤੀ~$s$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਹੀ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ।
+
+$\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਚੀਜ਼ $s(X)$ ਅਤੇ~$s(Y)$ ਵਿੱਚੋਂ ਇੱਕ ਅਤੇ ਸਿਰਫ਼ ਇੱਕ ਵਿੱਚ ਹੈ, ਭਾਵ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $s(Y) = \Domain{M} \setminus s(X)$। ਉਦਾਹਰਣ ਵਜੋਂ, $\Domain{M} = \{1, 2, 3\}$ ਲਓ। ਕਿਉਂਕਿ ਇੱਥੇ ਕੋਈ !!{predicate}s, !!{function}s ਜਾਂ !!{constant}s ਨਹੀਂ ਵਰਤੇ ਗਏ, ਇਸ ਲਈ~$\Struct{M}$ ਦੀ ਸਿਰਫ਼ ਪ੍ਰਾਂਤ ਹੀ ਮਾਅਨੇ ਰੱਖਦੀ ਹੈ। ਹੁਣ $s_1(X) = \{1, 2\}$ ਅਤੇ $s_1(Y) = \{3\}$ ਲਈ ਸਾਨੂੰ $\Sat{M}{\lforall[z][(\Atom{X}{z}
+      \liff \lnot \Atom{Y}{z})]}[s_1]$ ਮਿਲਦਾ ਹੈ।
+
+ਇਸਦੇ ਉਲਟ, ਜੇਕਰ $s_2(X) = \{1, 2\}$ ਅਤੇ $s_2(Y) = \{2, 3\}$ ਲਵਾਂਗੇ, ਤਾਂ
+$\Sat/{M}{\lforall[z][(\Atom{X}{z} \liff \lnot
+      \Atom{Y}{z})]}[s_2]$। ਕਾਰਨ ਇਹ ਹੈ ਕਿ $\Sat{M}{\Atom{X}{z}}[\Subst{s_2}{2}{z}]$ (ਕਿਉਂਕਿ $2 \in \Subst{s_2}{2}{z}(X)$), ਪਰ
+$\Sat/{M}{\lnot \Atom{Y}{z}}[\Subst{s_2}{2}{z}]$ (ਕਿਉਂਕਿ $2 \in
+  \Subst{s_2}{2}{z}(Y)$ ਵੀ ਹੈ)।
+\end{ex}
+
+\begin{ex}
+ਜੇਕਰ ਅਜਿਹਾ ਉਪ-ਸਮੂਹ $N \subseteq \Domain{M}$ ਹੈ ਜਿਸ ਲਈ
+$\Sat{M}{(\lexists[y][\Atom{Y}{y}] \land \lforall[z][(\Atom{X}{z}
+  \liff \lnot \Atom{Y}{z})])}[\Subst{s}{N}{Y}]$, ਤਾਂ
+$\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$।
+ਇਹ ਗੱਲ ਹਰੇਕ ਅਜਿਹੇ ਸਮੂਹ ਲਈ ਸੱਚ ਹੈ ਜਿਸ ਲਈ $N \neq \emptyset$ (ਤਾਂ ਜੋ
+$\Sat{M}{\lexists[y][\Atom{Y}{y}]}[\Subst{s}{N}{Y}]$) ਅਤੇ, ਪਿਛਲੀ ਉਦਾਹਰਣ ਵਾਂਗ, $N = \Domain{M} \setminus s(X)$। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ,
+$\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$\Domain{M} \setminus s(X)$ ਗ਼ੈਰ-ਖਾਲੀ ਹੈ, ਭਾਵ $s(X) \neq
+  \Domain{M}$। ਸੋ !!{formula} ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ, ਮਿਸਾਲ ਵਜੋਂ, ਜੇਕਰ $\Domain{M}
+  = \{1, 2, 3\}$ ਅਤੇ $s(X) = \{1, 2\}$, ਪਰ ਉਦੋਂ ਨਹੀਂ ਜਦੋਂ $s(X) = \{1, 2, 3\}
+  = \Domain{M}$।
+
+ਜਦੋਂ ਵੀ $s(X) = \Domain{M}$, ਤਾਂ !!{formula} ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੁੰਦਾ। ਇਸ ਲਈ ਇਹ !!{sentence}
+\[
+  \lforall[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+      \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
+  \]
+ਕਦੇ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੁੰਦਾ: ਕਿਸੇ ਵੀ !![obl]{structure}~$\Struct{M}$ ਲਈ ਨਿਯੁਕਤੀ~$s(X) = \Domain{M}$ ਇਸ !![obl]{sentence} ਨੂੰ ਝੂਠਾ ਕਰ ਦੇਵੇਗੀ। ਦੂਜੇ ਪਾਸੇ, ਵਾਕ
+\[
+  \lexists[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+      \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
+  \]
+ਕਿਸੇ ਵੀ ਨਿਯੁਕਤੀ~$s$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ, ਕਿਉਂਕਿ ਅਸੀਂ ਹਮੇਸ਼ਾ ਅਜਿਹਾ $M \subseteq \Domain{M}$ ਲੱਭ ਸਕਦੇ ਹਾਂ ਜਿਸ ਲਈ $M \neq \Domain{M}$ (ਮਿਸਾਲ ਵਜੋਂ, $M = \emptyset$)।
+\end{ex}
+
+\begin{ex}
+ਦੂਜੇ ਦਰਜੇ ਦਾ !!{sentence}~$\lforall[X][\lforall[y][X(y)]]$ ਕਹਿੰਦਾ ਹੈ ਕਿ ਹਰੇਕ $1$ ਥਾਂ ਵਾਲਾ ਸੰਬੰਧ, ਭਾਵ ਹਰੇਕ ਗੁਣ, ਹਰੇਕ ਚੀਜ਼ 'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਕਦੇ ਸੱਚ ਨਹੀਂ ਹੁੰਦਾ, ਕਿਉਂਕਿ ਹਰੇਕ ਬਣਤਰ~$\Struct{M}$ ਵਿੱਚ, ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ ਜਿਸ ਵਿੱਚ $s(X) = \emptyset$ ਅਤੇ $s(y) = a \in
+  \Domain{M}$, ਸਾਨੂੰ $\Sat/{M}{X(y)}[s]$ ਮਿਲਦਾ ਹੈ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $!A \lif
+  \lforall[X][\lforall[y][X(y)]]$ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ $\lnot !A$ ਦੇ ਸਮਤੁੱਲ ਹੈ, ਭਾਵ $\Sat{M}{!A \lif
+  \lforall[X][\lforall[y][X(y)]]}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{\lnot !A}$। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਅਸੀਂ $\lforall$ ਅਤੇ~$\lif$ ਵਰਤ ਕੇ $\lnot$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ।
+\end{ex}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ $\lforall$ ਅਤੇ~$\lif$ ਨਾਲ ਬਾਕੀ ਸੰਯੋਜਕਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ:
+\begin{enumerate}
+\item ਸਿੱਧ ਕਰੋ ਕਿ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ $!A \land !B$, ਫ਼ਾਰਮੂਲੇ $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)])) \lif
+    \lforall[x][X(x)])]$ ਦੇ ਸਮਤੁੱਲ ਹੈ। ਇੱਥੇ ਇੱਕ ਥਾਂ ਵਾਲਾ ਸੰਬੰਧ-ਚਲ~$X$ ਨਾ ਤਾਂ~$!A$ ਵਿੱਚ ਮੁਕਤ ਆਉਂਦਾ ਹੈ, ਨਾ~$!B$ ਵਿੱਚ।
+\item ਸਿਰਫ਼ $\lforall$ ਅਤੇ $\lif$ ਵਰਤ ਕੇ ਅਜਿਹਾ ਦੂਜੇ ਦਰਜੇ ਦਾ ਫ਼ਾਰਮੂਲਾ ਲੱਭੋ ਜੋ $!A \lor !B$ ਦੇ ਸਮਤੁੱਲ ਹੋਵੇ।
+\end{enumerate}
+\end{prob}
+
+\end{document}

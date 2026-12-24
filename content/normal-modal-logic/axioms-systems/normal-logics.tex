@@ -1,0 +1,94 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: normal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{prf}{nor}
+
+\olsection{ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ}
+
+ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ ਮੋਡੈਲਿਟੀ ਵਾਲੇ !![obl]{formula}s ਦੇ ਹਰੇਕ ਸਮੂਹ ਦੀ ਪਛਾਣ ਉਹਨਾਂ !![obl]{formula}s ਦੇ ਸਮੂਹ ਵਜੋਂ ਸੌਖਿਆਂ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ ਜੋ ਸਵੈ-ਸਿੱਧਾਂ ਦੇ ਕਿਸੇ ਸਮੂਹ ਤੋਂ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ। ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਮੋਡੈਲਿਟੀ ਤਰਕ ਢੰਗ ਨਾਲ ਚੱਲਣ। ਸਭ ਤੋਂ ਪਹਿਲਾਂ, ਕਲਾਸੀਕਲ ਕਥਨ-ਤਰਕ ਵਿੱਚ ਜੋ ਕੁਝ ਅਸੀਂ ਕੱਢ ਸਕਦੇ ਹਾਂ, ਉਹ ਅਜੇ ਵੀ !!{derivable} ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਬੇਸ਼ੱਕ, ਇਹ ਧਿਆਨ ਵਿੱਚ ਰੱਖਣਾ ਪਵੇਗਾ ਕਿ ਹੁਣ !![obl]{formula}s ਵਿੱਚ \iftag{prvBox}{$\Box$\iftag{prvDiamond}{
+    ਅਤੇ~}{}}{}\iftag{prvDiamond}{$\Diamond$}{} ਵੀ ਹੋ ਸਕਦੇ ਹਨ। ਇਸ ਲਈ ਅਸੀਂ ਇਹ ਸ਼ਰਤ ਰੱਖਦੇ ਹਾਂ ਕਿ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਿੱਚ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹੋਣ ਅਤੇ ਇਹ ਮੋਡਸ ਪੋਨੈਂਸ ਲਈ ਬੰਦ ਹੋਵੇ।
+
+\begin{defn}
+  ਇੱਕ \emph{ਮੋਡੈਲਿਟੀ ਤਰਕ} (modal logic) ਮੋਡੈਲਿਟੀ ਵਾਲੇ !![obl]{formula}s ਦਾ ਅਜਿਹਾ ਸਮੂਹ~$\Sigma$ ਹੈ
+  \begin{enumerate}
+  \item ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਹਨ, ਅਤੇ
+  \item ਜਿਸਦੇ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣੇ ਸਾਰੇ ਨਮੂਨੇ ਵੀ ਉਸੇ ਵਿੱਚ ਹਨ, ਭਾਵ ਜੇਕਰ $!A \in \Sigma$ ਹੈ ਅਤੇ $!D_1$, \dots, $!D_n$ ਕੋਈ ਵੀ !!{formula}s ਹਨ, ਤਾਂ
+\[
+    \SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \in \Sigma,
+    \]
+  \item ਜੋ \emph{ਮੋਡਸ ਪੋਨੈਂਸ} ਲਈ ਬੰਦ ਹੈ, ਭਾਵ ਜੇਕਰ $!A$ ਇਸ ਵਿੱਚ ਹੈ ਅਤੇ $!A
+      \lif !B \in \Sigma$ ਹੈ, ਤਾਂ $!B \in \Sigma$ ਹੈ।
+  \end{enumerate}
+\end{defn}
+
+ਮੋਡੈਲਿਟੀ ਤਰਕਾਂ ਲਈ ਸੰਬੰਧਾਂ ਵਾਲੇ ਅਰਥ-ਨਿਯਮ ਵਰਤਣ ਵਾਸਤੇ ਸਾਨੂੰ ਇਹ ਸ਼ਰਤ ਵੀ ਰੱਖਣੀ ਪੈਂਦੀ ਹੈ ਕਿ ਜਿਹੜਾ ਵੀ !!{formula} ਹਰੇਕ ਮੋਡੈਲਿਟੀ ਮਾਡਲ ਵਿੱਚ ਵੈਧ ਹੈ, ਉਹ ਤਰਕ ਵਿੱਚ ਹੋਵੇ। ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋ ਜਾਂਦੀ ਹੈ ਜੇ \Ax{K}\iftag{prvDiamond}{ ਅਤੇ~\Dual{}}{} ਦੇ ਸਾਰੇ ਨਮੂਨੇ !!{derivable}s ਹੋਣ ਅਤੇ ਜਦੋਂ ਵੀ ਕੋਈ !!{formula}~$!A$ !!{derivable} ਹੋਵੇ, ਤਾਂ~$\Box !A$ ਵੀ !!{derivable} ਹੋਵੇ। ਜਿਹੜਾ ਮੋਡੈਲਿਟੀ ਤਰਕ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ, ਉਸਨੂੰ \emph{ਨਾਰਮਲ} (normal) ਕਹਿੰਦੇ ਹਨ। (ਬੇਸ਼ੱਕ, ਅਜਿਹੇ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵੀ ਹਨ ਜੋ ਨਾਰਮਲ ਨਹੀਂ ਹਨ, ਪਰ ਆਮ ਸੰਬੰਧ-ਮਾਡਲ ਉਹਨਾਂ ਲਈ ਕਾਫ਼ੀ ਨਹੀਂ ਹਨ।)
+
+\begin{defn}
+  ਮੋਡੈਲਿਟੀ ਤਰਕ $\Sigma$ \emph{ਨਾਰਮਲ} ਹੈ ਜੇਕਰ ਉਸ ਵਿੱਚ ਹੇਠਲੇ ਫ਼ਾਰਮੂਲੇ ਹਨ
+\begin{align*}
+    \tag{\Ax{K}} & \Box(p \lif q) \lif (\Box p \lif \Box q),
+    \iftag{prvDiamond}{\\
+      \tag{\Dual} & \Diamond p \liff \lnot\Box\lnot p}{}
+  \end{align*}
+  ਅਤੇ ਇਹ \emph{ਲਾਜ਼ਮੀ ਬਣਾਉਣ ਦੇ ਨਿਯਮ} (necessitation) ਲਈ ਬੰਦ ਹੈ, ਭਾਵ ਜੇਕਰ $!A \in
+  \Sigma$ ਹੈ, ਤਾਂ $\Box !A \in \Sigma$ ਹੈ।
+\end{defn}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਕਥਨ-ਤਰਕ ਵਾਲੇ ਨਤੀਜੇ ਵਿੱਚ ਇੰਨੀ ``ਬਾਰੀਕੀ'' ਹੈ ਕਿ ਉਹ \emph{ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੋਣਾ} ਕਾਇਮ ਰੱਖਦਾ ਹੈ। ਪਰ ਨਿਯਮ \Nec{} ਸਿਰਫ਼ \emph{ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੋਣਾ} ਕਾਇਮ ਰੱਖਦਾ ਹੈ (ਅਤੇ ਇਸ ਲਈ ਫ਼ਰੇਮ ਜਾਂ ਫ਼ਰੇਮਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਵੈਧਤਾ ਵੀ)।
+
+\begin{prop}\ollabel{prop:rk}
+  ਹਰੇਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਹੇਠਲੇ ਨਿਯਮ \RK{} ਲਈ ਬੰਦ ਹੈ:
+\begin{prooftree}
+    \AxiomC{$!A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots)$}
+    \RightLabel{\RK}
+    \UnaryInfC{$\Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+      \lif \Box!A_n)\cdots).$}
+  \end{prooftree}
+\end{prop}
+
+\begin{proof}
+  $n$ 'ਤੇ ਆਗਮਨ ਨਾਲ: ਜੇਕਰ $n = 1$ ਹੈ, ਤਾਂ ਨਿਯਮ \Nec{} ਹੀ ਹੈ, ਅਤੇ ਹਰੇਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ \Nec{} ਲਈ ਬੰਦ ਹੈ।
+
+  ਹੁਣ ਮੰਨ ਲਓ ਕਿ ਨਤੀਜਾ $n-1$ ਲਈ ਸੱਚ ਹੈ; ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਇਹ~$n$ ਲਈ ਵੀ ਸੱਚ ਹੈ।
+
+  ਮੰਨ ਲਓ:
+\begin{align*}
+  & !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots) \in \Sigma
+  \intertext{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots \Box(!A_{n-1} \lif !A_n)\cdots)
+  \in \Sigma
+  \intertext{ਕਿਉਂਕਿ $\Sigma$ ਇੱਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਹੈ, ਇਸ ਵਿੱਚ~$\Ax{K}$ ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹਨ। ਖ਼ਾਸ ਕਰਕੇ:}
+  & \Box(!A_{n-1} \lif !A_n) \lif (\Box!A_{n-1} \lif \Box!A_n) \in \Sigma
+  \intertext{ਮੋਡਸ ਪੋਨੈਂਸ ਅਤੇ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਢੁਕਵੇਂ ਨਮੂਨੇ ਵਰਤ ਕੇ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+  \lif \Box!A_n)\cdots) \in \Sigma. 
+  \end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:notDiamondBot}
+  ਹਰੇਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ $\Sigma$ ਵਿੱਚ~$\lnot\Diamond\lfalse$ ਹੈ।
+\end{prop}
+
+\begin{prob}
+  \olref[nml][prf][nor]{prop:notDiamondBot} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prop}
+  ਮੰਨ ਲਓ $!A_1$, \dots, $!A_n$ ਕੋਈ ਵੀ !!{formula}s ਹਨ। ਤਾਂ ਅਜਿਹਾ ਸਭ ਤੋਂ ਛੋਟਾ ਮੋਡੈਲਿਟੀ ਤਰਕ $\Sigma$ ਹੈ ਜਿਸ ਵਿੱਚ $!A_1$, \dots, $!A_n$ ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹਨ।
+\end{prop}
+
+\begin{proof}
+  ਦਿੱਤੇ ਹੋਏ $!A_1$, \dots, $!A_n$ ਲਈ, $\Sigma$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਉਹਨਾਂ ਸਾਰੇ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕਾਂ ਦੀ ਕਾਟ ਵਜੋਂ ਦਿਓ ਜਿਹਨਾਂ ਵਿੱਚ $!A_1$, \dots, $!A_n$ ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹਨ। ਕਾਟ ਗ਼ੈਰ-ਖਾਲੀ ਹੈ, ਕਿਉਂਕਿ ਸਾਰੇ !![obl]{formula}s ਦਾ ਸਮੂਹ $\Frm[L]$ ਅਜਿਹਾ ਹੀ ਇੱਕ ਮੋਡੈਲਿਟੀ ਤਰਕ ਹੈ।
+\end{proof}
+
+\begin{defn}
+ਜਿਸ ਸਭ ਤੋਂ ਛੋਟੇ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਿੱਚ $!A_1$, \dots, $!A_n$ ਸਾਰੇ ਹੋਣ, ਉਸਨੂੰ \emph{ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਪ੍ਰਣਾਲੀ} (modal system) ਕਹਿੰਦੇ ਹਾਂ ਅਤੇ $\Log{K} !A_1 \dots
+!A_n$ ਲਿਖਦੇ ਹਾਂ। ਸਭ ਤੋਂ ਛੋਟੇ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਨੂੰ~\Log{K} ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\end{document}

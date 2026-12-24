@@ -1,0 +1,129 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{card-arithmetic}{opps}
+\olsection{ਬੁਨਿਆਦੀ ਸੰਕਿਰਿਆਵਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ}
+
+ਇੱਥੇ ਸਾਨੂੰ ਕ੍ਰਮ ਦਾ ਹਿਸਾਬ ਨਹੀਂ ਰੱਖਣਾ ਪੈਂਦਾ, ਇਸ ਲਈ ਆਕਾਰ-ਸੂਚਕਾਂ ਦੇ ਅੰਕਗਣਿਤ ਦੀ ਪਰਿਭਾਸ਼ਾ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਅੰਕਗਣਿਤ ਨਾਲੋਂ ਕਾਫ਼ੀ ਸੌਖੀ ਹੈ। ਅਸੀਂ ਜੋੜ, ਗੁਣਾ ਅਤੇ ਘਾਤ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਇੱਕੋ ਵਾਰ ਦੇਵਾਂਗੇ।
+
+\begin{defn}
+ਜਦੋਂ $\cardfont{a}$ ਅਤੇ $\cardfont{b}$ ਆਕਾਰ-ਸੂਚਕ ਹੋਣ, ਤਾਂ:
+\begin{align*}
+	\cardfont{a} \cardplus \cardfont{b} &\defis 
+	\card{\cardfont{a} \disjointsum \cardfont{b}}\\
+	\cardfont{a} \cardtimes \cardfont{b} &\defis 
+	\card{\cardfont{a} \times \cardfont{b}}\\
+	\cardexpo{\cardfont{a}}{\cardfont{b}} &\defis 
+	\card{\funfromto{\cardfont{b}}{\cardfont{a}}}
+\end{align*}
+ਇੱਥੇ $\funfromto{X}{Y} = \Setabs{f}{f \text{ ਇੱਕ ਫਲਨ ਹੈ: } X \to Y}$।
+(ਇਹ ਦਿਖਾਉਣਾ ਸੌਖਾ ਹੈ ਕਿ ਕਿਸੇ ਵੀ ਸਮੂਹ $X$ ਅਤੇ $Y$ ਲਈ $\funfromto{X}{Y}$ ਹੁੰਦਾ ਹੈ; ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।)
+\end{defn}
+
+\begin{prob}
+$\Zminus$ ਵਿੱਚ ਸਿੱਧ ਕਰੋ ਕਿ ਕਿਸੇ ਵੀ ਸਮੂਹ $X$ ਅਤੇ~$Y$ ਲਈ $\funfromto{X}{Y}$ ਹੁੰਦਾ ਹੈ। ਹੁਣ $\ZF$ ਵਿੱਚ ਕੰਮ ਕਰੋ ਅਤੇ $\setrank{X}$ ਅਤੇ $\setrank{Y}$ ਤੋਂ ਰੈਂਕ $\setrank{\funfromto{X}{Y}}$ ਦਾ ਹਿਸਾਬ ਲਾਓ। ਇਸ ਲਈ \olref[sth][ord-arithmetic][using-addition]{rankcomputation} ਵਾਲਾ ਤਰੀਕਾ ਵਰਤੋ।
+\end{prob}
+
+ਇਸ ਪਰਿਭਾਸ਼ਾ ਨੂੰ ਥੋੜ੍ਹਾ ਸਮਝਾ ਦੇਈਏ ਤਾਂ ਗੱਲ ਸੌਖੀ ਹੋ ਸਕਦੀ ਹੈ। ਪਹਿਲਾਂ ਜੋੜ ਦੀ ਗੱਲ: ਇਸ ਵਿੱਚ ਅਸੀਂ ਨਾ-ਜੁੜਿਆ ਜੋੜ $\disjointsum$ ਵਰਤਿਆ ਹੈ, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ \olref[ord-arithmetic][add]{defdissum} ਵਿੱਚ ਦਿੱਤੀ ਸੀ। ਇਹ ਦੇਖਣਾ ਸੌਖਾ ਹੈ ਕਿ ਸੀਮਿਤ ਸਥਿਤੀਆਂ ਵਿੱਚ ਇਹ ਪਰਿਭਾਸ਼ਾ ਠੀਕ ਨਤੀਜਾ ਦਿੰਦੀ ਹੈ। ਹੁਣ ਗੁਣੇ ਦੀ ਗੱਲ: \olref[sfr][set][pai]{cardnmprod} ਸਾਨੂੰ ਦੱਸਦਾ ਹੈ ਕਿ ਜੇਕਰ $A$ ਵਿੱਚ $n$ ਮੈਂਬਰ ਹਨ ਅਤੇ $B$ ਵਿੱਚ $m$ ਮੈਂਬਰ ਹਨ, ਤਾਂ $A \times B$ ਵਿੱਚ $n \cdot m$ ਮੈਂਬਰ ਹਨ। ਸੋ ਸਾਡੀ ਪਰਿਭਾਸ਼ਾ ਬੱਸ ਇਸ ਖ਼ਿਆਲ ਨੂੰ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਗੁਣੇ ਤੱਕ ਵਿਆਪਕ ਬਣਾਉਂਦੀ ਹੈ। ਘਾਤ ਲਈ ਵੀ ਇਹੋ ਗੱਲ ਹੈ: ਅਸੀਂ ਬੱਸ ਸੀਮਿਤ ਸਥਿਤੀ ਵਾਲੇ ਖ਼ਿਆਲ ਨੂੰ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਲੈ ਜਾਂਦੇ ਹਾਂ। ਸਗੋਂ, ਕੁਝ ਪੱਖਾਂ ਤੋਂ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਕਾਰ-ਸੂਚਕਾਂ ਦਾ ਅੰਕਗਣਿਤ, ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਅੰਕਗਣਿਤ ਨਾਲੋਂ, ``ਆਮ'' ਅੰਕਗਣਿਤ ਵਰਗਾ ਕਿਤੇ ਵੱਧ ਲੱਗਦਾ ਹੈ:
+
+\begin{prop}\ollabel{cardplustimescommute}
+$\cardplus$ ਅਤੇ $\cardtimes$ ਦੋਹਾਂ ਵਿੱਚ ਕ੍ਰਮ-ਵਟਾਂਦਰਾ ਗੁਣ ਹੈ ਅਤੇ ਦੋਵੇਂ ਸਹਿਚਰ ਹਨ।
+\end{prop}
+
+\begin{proof}
+ਕ੍ਰਮ-ਵਟਾਂਦਰਾ ਗੁਣ ਲਈ, \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} ਤੋਂ ਇੰਨਾ ਦੇਖਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $\cardeq{(\cardfont{a} \disjointsum
+\cardfont{b})}{(\cardfont{b} \disjointsum \cardfont{a})}$ ਅਤੇ $\cardeq{(\cardfont{a} \times \cardfont{b})}{(\cardfont{b} \times
+\cardfont{a})}$। ਸਹਿਚਰ ਹੋਣ ਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+ਸਿੱਧ ਕਰੋ ਕਿ $\cardplus$ ਅਤੇ $\cardtimes$ ਸਹਿਚਰ ਹਨ।
+\end{prob}
+
+\begin{prop}\ollabel{cardopsmonotone}
+ਮੰਨ ਲਓ ਕਿ $\cardfont{a}, \cardfont{b}, \cardfont{c}$ ਆਕਾਰ-ਸੂਚਕ ਹਨ।
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} ਜੇਕਰ $\cardfont{b} \leq \cardfont{c}$,
+	ਤਾਂ $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a}
+	\cardplus \cardfont{c}$ ਅਤੇ $\cardfont{a} \cardtimes \cardfont{b}
+	\leq \cardfont{a} \cardtimes \cardfont{c}$।
+	\item\ollabel{cardopsmonotone2} ਜੇਕਰ $2 \leq \cardfont{b} \leq
+	\cardfont{a}$, ਤਾਂ $\cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{b}$।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\olref{cardopsmonotone1} ਲਈ ਮੰਨ ਲਓ ਕਿ $\cardfont{b} \leq
+\cardfont{c}$। ਕਿਉਂਕਿ ਆਕਾਰ-ਸੂਚਕ ਕ੍ਰਮ-ਸੂਚਕ ਹਨ, ਇਸ ਲਈ $\cardfont{b} \subseteq
+\cardfont{c}$। ਸੋ $\cardfont{a} \disjointsum \cardfont{b}
+\subseteq \cardfont{a} \disjointsum \cardfont{c}$ ਅਤੇ $\cardfont{a}
+\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$। ਇਹ ਦਾਅਵਾ \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} ਤੋਂ ਮਿਲਦਾ ਹੈ।
+
+\olref{cardopsmonotone2} ਲਈ ਮੰਨ ਲਓ ਕਿ $2 \leq \cardfont{b} \leq
+\cardfont{a}$। \olref{cardopsmonotone1} ਤੋਂ $\cardfont{a} \cardplus
+\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$। ਕਿਉਂਕਿ $2 = \{0, 1\}$, ਇਸ ਲਈ $\cardfont{a} \disjointsum \cardfont{a} =
+\cardfont{a} \times 2$, ਅਤੇ ਇਸ ਤੋਂ $\cardfont{a} \cardplus \cardfont{a} =
+\cardfont{a} \cardtimes 2$ ਮਿਲਦਾ ਹੈ। ਅਖ਼ੀਰ ਵਿੱਚ, ਮੁੜ \olref{cardopsmonotone1} ਤੋਂ $\cardfont{a} \cardtimes 2 \leq \cardfont{a} \cardtimes
+\cardfont{b}$।
+\end{proof}
+
+\begin{prop}
+ਸਮੂਹ $A$ ਅਨੰਤ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\card{A} \cardplus 1 = 1 \cardplus \card{A} = \card{A}$।
+\end{prop}
+
+\begin{proof}
+ਜਿਵੇਂ \olref[cardinals][classing]{generalinfinitycharacter} ਵਿੱਚ ਕੀਤਾ ਸੀ, ਇਹ \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} ਅਤੇ \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+ਇਸ ਤੋਂ ਸਮਝ ਆਉਂਦੀ ਹੈ ਕਿ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਅਤੇ ਆਕਾਰ-ਸੂਚਕਾਂ ਦੇ ਜੋੜ ਅਤੇ ਗੁਣੇ ਲਈ ਵੱਖਰੇ ਚਿੰਨ੍ਹ ਕਿਉਂ ਚਾਹੀਦੇ ਹਨ: ਇਹ ਸੱਚਮੁੱਚ \emph{ਵੱਖਰੀਆਂ} ਸੰਕਿਰਿਆਵਾਂ ਹਨ। ਅਗਲੇ ਦੋ ਨਤੀਜੇ ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੀ ਘਾਤ ਅਤੇ ਆਕਾਰ-ਸੂਚਕਾਂ ਦੀ ਘਾਤ ਵੀ ਵੱਖਰੀਆਂ ਸੰਕਿਰਿਆਵਾਂ ਹਨ। (ਯਾਦ ਕਰੋ ਕਿ \olref[z][infinity-again]{defnomega} ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ ਕਿ $2 = \{0,
+1\}$):
+
+\begin{lem}\ollabel{lem:SizePowerset2Exp}
+ਕਿਸੇ ਵੀ $A$ ਲਈ $\card{\Pow{A}} = \cardexpo{2}{\card{A}}$।
+\end{lem}
+
+\begin{proof}
+ਹਰੇਕ ਉਪ-ਸਮੂਹ $B \subseteq A$ ਲਈ ਫਲਨ $\chi_B \in \funfromto{A}{2}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{align*}
+	\chi_{B}(x) &\defis
+	\begin{cases}
+		1 & \text{ਜੇਕਰ }x\in B\\
+		0 & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ।}
+	\end{cases}
+\end{align*}
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $f(B) = \chi_B$। ਇਸ ਨਾਲ ਸਾਨੂੰ ਇੱਕ !!{bijection} $f \colon \Pow{A}
+\to \funfromto{A}{2}$ ਮਿਲਦਾ ਹੈ। ਸੋ $\cardeq{\Pow{A}}{\funfromto{A}{2}}$। ਇਸ ਲਈ $\cardeq{\Pow{A}}{\funfromto{\card{A}}{2}}$, ਜਿਸ ਤੋਂ $\card{\Pow{A}} = \card{\funfromto{\card{A}}{2}} =
+2^{\card{A}}$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+ਇਸ ਫੁਰਤੀਲੇ ਸਬੂਤ ਵਿੱਚ \olref[sfr][siz][red-alt]{sec} ਦੀ ਗੱਲਬਾਤ ਦਾ ਸਾਰਾ ਮਤਲਬ ਆ ਜਾਂਦਾ ਹੈ। ਉੱਥੇ ਅਸੀਂ ਦਿਖਾਇਆ ਸੀ ਕਿ $\Pow{\omega}$ ਦੇ ਅਣਗਿਣਨਯੋਗ ਹੋਣ ਦੇ ਸਵਾਲ ਨੂੰ ਅਨੰਤ ਬਾਈਨਰੀ ਲੜੀਆਂ ਦੇ ਸਮੂਹ $\Bin^\omega$ ਦੇ ਅਣਗਿਣਨਯੋਗ ਹੋਣ ਦੇ ਸਵਾਲ ਵਿੱਚ ਕਿਵੇਂ ``ਬਦਲ'' ਸਕਦੇ ਹਾਂ। ਅਸਲ ਵਿੱਚ $\Bin^{\omega}$ ਬੱਸ $\funfromto{\omega}{2}$ ਹੀ ਹੈ। ਹੁਣੇ ਦਿੱਤੇ ਸਬੂਤ ਨੇ ਦਿਖਾਇਆ ਕਿ \olref[sfr][siz][red-alt]{sec} ਵਾਲੀ ਦਲੀਲ ਵਿੱਚ $\omega$ ਦੀ ਥਾਂ ਕੋਈ ਵੀ ਸਮੂਹ~$A$ ਲੈ ਲਈਏ, ਤਾਂ ਵੀ ਉਹ ਦਲੀਲ ਚੱਲਦੀ ਹੈ। ਇਸ ਨਤੀਜੇ ਤੋਂ ਆਕਾਰ-ਸੂਚਕਾਂ ਦੀ ਘਾਤ ਬਾਰੇ ਇੱਕ ਗੱਲ ਝੱਟ ਮਿਲ ਜਾਂਦੀ ਹੈ:
+
+\begin{cor}\ollabel{cantorcor}
+ਕਿਸੇ ਵੀ ਆਕਾਰ-ਸੂਚਕ~$\cardfont{a}$ ਲਈ $\cardfont{a} < \cardexpo{2}{\cardfont{a}}$।
+\end{cor}
+
+\begin{proof}
+ਕਾਂਟੋਰ ਦੀ ਥਿਊਰਮ (\olref[sfr][siz][car]{thm:cantor}) ਅਤੇ \olref{lem:SizePowerset2Exp} ਤੋਂ।
+\end{proof}
+\noindent
+ਸੋ $\omega < \cardexpo{2}{\omega}$। ਪਰ ਧਿਆਨ ਦਿਓ: ਇਹ ਨਤੀਜਾ \emph{ਆਕਾਰ-ਸੂਚਕਾਂ ਦੀ} ਘਾਤ ਬਾਰੇ ਹੈ। ਇਸਦਾ ਫ਼ਰਕ \emph{ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੀ} ਘਾਤ ਨਾਲ ਦੇਖੋ, ਕਿਉਂਕਿ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਲਈ $\omega =
+\ordexpo{2}{\omega}$ ਹੈ (\olref[ord-arithmetic][expo]{sec} ਦੇਖੋ)।
+
+ਆਕਾਰ-ਸੂਚਕਾਂ ਦੀ ਘਾਤ ਦੀ ਗੱਲ ਚੱਲ ਹੀ ਰਹੀ ਹੈ, ਤਾਂ ਅਸੀਂ ਇਹ ਵੀ ਥੋੜ੍ਹਾ ਹੋਰ ਠੀਕ-ਠੀਕ ਦੱਸ ਸਕਦੇ ਹਾਂ ਕਿ $\Real$ ਕਿਸ ``ਤਰ੍ਹਾਂ'' !!{nonenumerable} ਹੈ।
+
+\begin{thm}\ollabel{continuumis2aleph0}
+$\card{\Real} = \cardexpo{2}{\omega}$।
+\end{thm}
+
+\begin{proof}[ਸਬੂਤ ਦਾ ਖਾਕਾ]
+ਇਹ ਸਿੱਧ ਕਰਨ ਦੇ ਕਈ ਤਰੀਕੇ ਹਨ। ਸਭ ਤੋਂ ਸਿੱਧਾ ਤਰੀਕਾ ਹੈ ਕਿ ਪਹਿਲਾਂ ਦਿਖਾਈਏ ਕਿ $\cardle{\Pow{\omega}}{\Real}$ ਅਤੇ $\cardle{\Real}{\Pow{\omega}}$। ਫਿਰ ਸ਼੍ਰੋਡਰ–ਬਰਨਸਟਾਈਨ ਤੋਂ $\cardeq{\Real}{\Pow{\omega}}$ ਮਿਲਦਾ ਹੈ, ਅਤੇ \olref[card-arithmetic][opps]{lem:SizePowerset2Exp} ਤੋਂ $\card{\Real} = \cardexpo{2}{\omega}$। ਇੱਕ-ਇੱਕ ਫਲਨਾਂ $f \colon
+\Pow{\omega} \to \Real$ ਅਤੇ $g \colon \Real \to \Pow{\omega}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦਾ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ (ਇਸ ਨਾਲ ਗੱਲ ਹੋਰ ਖੁੱਲ੍ਹੇਗੀ)।
+\end{proof}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ $\cardle{\Pow{\omega}}{\Real}$ ਅਤੇ $\cardle{\Real}{\Pow{\omega}}$, ਅਤੇ ਇੰਝ \olref[sth][card-arithmetic][opps]{continuumis2aleph0} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\end{document}

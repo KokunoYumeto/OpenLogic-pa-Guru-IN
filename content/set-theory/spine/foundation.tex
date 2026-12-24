@@ -1,0 +1,114 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{spine}{foundation}
+
+\olsection{ਨੀਂਹ}
+
+ਸਾਡਾ ਕੰਮ \emph{ਲਗਭਗ} ਹੀ ਮੁੱਕਿਆ ਹੈ, \emph{ਪੂਰਾ} ਨਹੀਂ ਹੋਇਆ, ਕਿਉਂਕਿ $\ZFminus$ ਵਿੱਚ ਅਜਿਹੀ ਕੋਈ ਗੱਲ ਨਹੀਂ ਜੋ ਗਾਰੰਟੀ ਦੇਵੇ ਕਿ \emph{ਹਰੇਕ} ਸਮੂਹ ਕਿਸੇ ਨਾ ਕਿਸੇ
+$V_\alpha$ ਵਿੱਚ ਹੈ, ਭਾਵ ਹਰੇਕ ਸਮੂਹ ਕਿਸੇ ਨਾ ਕਿਸੇ ਪੜਾਅ 'ਤੇ ਬਣਦਾ ਹੈ।
+
+ਹੁਣ ਇੱਕ ਕਾਫ਼ੀ ਸਿੱਧੇ (ਗਣਿਤਕ) ਮਤਲਬ ਵਿੱਚ ਸਾਨੂੰ ਇਸ ਗੱਲ ਦੀ \emph{ਪਰਵਾਹ}
+ਨਹੀਂ ਕਿ ਦਰਜਾਬੰਦੀ ਤੋਂ ਬਾਹਰ ਵੀ ਸਮੂਹ ਹਨ ਜਾਂ ਨਹੀਂ। (ਜੇ ਬਾਹਰ ਕੋਈ ਸਮੂਹ
+ਹਨ, ਤਾਂ ਅਸੀਂ ਉਹਨਾਂ ਨੂੰ ਸਿੱਧਾ ਅਣਡਿੱਠਾ ਕਰ ਸਕਦੇ ਹਾਂ।) ਪਰ ਸਾਡੇ ਸਮੂਹ ਦੇ
+\emph{ਸੰਕਲਪ} ਦੇ ਪਿੱਛੇ ਇਹ ਸੋਚ ਹੈ ਕਿ ਹਰੇਕ ਸਮੂਹ ਕਿਸੇ ਨਾ ਕਿਸੇ ਪੜਾਅ 'ਤੇ ਬਣਦਾ ਹੈ (\olref[z][story]{sec} ਵਿੱਚ \stageshier{} ਦੇਖੋ)। ਸੋ ਅਸੀਂ ਇਹ ਗੁੰਜਾਇਸ਼
+ਨਹੀਂ ਰਹਿਣ ਦੇਣੀ ਚਾਹਾਂਗੇ ਕਿ ਦਰਜਾਬੰਦੀ ਤੋਂ ਬਾਹਰ ਵੀ ਸਮੂਹ ਹੋਣ। ਇਸ ਲਈ ਸਾਨੂੰ
+ਇੱਕ ਨਵਾਂ ਸਵੈ-ਸਿੱਧ ਜੋੜਨਾ ਪਵੇਗਾ ਜੋ ਯਕੀਨੀ ਬਣਾਵੇ ਕਿ ਹਰੇਕ ਸਮੂਹ ਦਰਜਾਬੰਦੀ
+ਵਿੱਚ ਕਿਤੇ ਨਾ ਕਿਤੇ ਆਉਂਦਾ ਹੈ।
+
+ਸਾਡੇ ਪੜਾਅ ਤਾਂ ਸਮੂਹ $V_\alpha$ ਹਨ, ਸੋ ਅਸੀਂ ਸਿੱਧਾ ਇਹ ਸੋਚ ਸਕਦੇ ਹਾਂ ਕਿ
+ਹੇਠਲੀ ਗੱਲ ਸਵੈ-ਸਿੱਧ ਵਜੋਂ ਜੋੜ ਲਈਏ:
+
+\begin{defish}
+\emph{ਬਾਕਾਇਦਗੀ} (Regularity)। $\forall A \exists \alpha\, A \subseteq V_\alpha$।
+\end{defish}
+
+ਇਹ ਬਿਲਕੁਲ ਵਾਜਬ ਤਰੀਕਾ ਹੋਵੇਗਾ। ਪਰ ਜਿਹੜੇ ਕਾਰਨ ਅਗਲੇ ਸੈਕਸ਼ਨ ਵਿੱਚ ਦੱਸਾਂਗੇ,
+ਉਹਨਾਂ ਕਰਕੇ ਅਸੀਂ ਇਸਦੀ ਥਾਂ ਇੱਕ ਹੋਰ ਸਵੈ-ਸਿੱਧ ਲਵਾਂਗੇ:
+
+\begin{axiom}[ਨੀਂਹ]
+$(\forall A \neq \emptyset)(\exists B \in A)A \cap B = \emptyset$।
+\end{axiom}
+
+ਥੋੜ੍ਹੀ ਮਿਹਨਤ ਨਾਲ ਅਸੀਂ ($\ZFminus$ ਵਿੱਚ) ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਬਾਕਾਇਦਗੀ
+ਨੀਂਹ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ:
+\begin{defn}
+ਹਰੇਕ ਸਮੂਹ $A$ ਲਈ, ਮੰਨ ਲਓ:
+\begin{align*}
+	\text{cl}_0(A) &= A,\\
+	\text{cl}_{n+1}(A) &= \bigcup \text{cl}_n(A),\\
+	\text{trcl}(A) &= \bigcup_{n < \omega} \text{cl}_{n}(A).
+\end{align*}
+ਅਸੀਂ $\text{trcl}(A)$ ਨੂੰ ਸਮੂਹ $A$ ਦਾ \emph{ਤੱਤ ਲੈਣ ਵਾਲਾ ਕਲੋਜ਼ਰ}
+(transitive closure) ਕਹਿੰਦੇ ਹਾਂ।
+\end{defn}
+\noindent
+``ਤੱਤ ਲੈਣ ਵਾਲਾ ਕਲੋਜ਼ਰ'' ਢੁਕਵਾਂ ਨਾਂ ਹੈ:
+\begin{prop}\ollabel{subsetoftrcl}
+$A \subseteq \trcl{A}$ ਹੈ ਅਤੇ $\trcl{A}$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਸਪਸ਼ਟ ਹੈ ਕਿ $A = \text{cl}_0(A) \subseteq \text{trcl}(A)$। ਅਤੇ ਜੇਕਰ $x
+\in b \in \trcl{A}$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $n$ ਲਈ $b \in \text{cl}_n(A)$,
+ਇਸ ਲਈ $x
+\in \text{cl}_{n+1}(A) \subseteq \text{trcl}(A)$।
+\end{proof}
+
+\begin{lem}\ollabel{lem:TransitiveWellFounded}
+ਜੇਕਰ $A$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਇੱਕ $\alpha$ ਹੈ ਜਿਸ ਲਈ
+$A
+\subseteq V_\alpha$।
+\end{lem}
+
+\begin{proof}
+\olref[ordinals][opps]{defsupstrict} ਤੋਂ ``$\supstrict(X)$'' ਦੀ
+ਪਰਿਭਾਸ਼ਾ ਯਾਦ ਕਰੋ ਅਤੇ ਦੋ ਸਮੂਹਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿਓ:
+\begin{align*}
+	D  &= \Setabs{x \in A}{\forall \delta\ x \nsubseteq V_\delta}\\
+	\alpha &= \supstrict\Setabs{\delta}{(\exists x \in A)
+	(x \subseteq V_\delta \land (\forall \gamma \in \delta)x \nsubseteq V_\gamma)}
+\end{align*}
+ਮੰਨ ਲਓ ਕਿ $D = \emptyset$। ਸੋ ਜੇਕਰ $x \in A$, ਤਾਂ ਅਜਿਹਾ ਇੱਕ $\delta$
+ਹੈ ਜਿਸ ਲਈ $x \subseteq V_\delta$। ਅਤੇ ਕਿਉਂਕਿ ਕ੍ਰਮ-ਸੂਚਕ ਸੁਚੱਜੇ ਕ੍ਰਮ
+ਵਿੱਚ ਹਨ, ਅਸੀਂ ਇਹ ਵੀ ਲੈ ਸਕਦੇ ਹਾਂ ਕਿ
+$(\forall \gamma \in \delta)x \nsubseteq V_\gamma$।
+ਇਸ ਲਈ $\delta \in \alpha$ ਅਤੇ \olref[spine][Valphabasic]{Valphabasicprops}
+ਤੋਂ $x \in V_\alpha$। ਸੋ $A \subseteq
+V_{\alpha}$, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+ਸੋ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $D = \emptyset$। ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ
+ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ ਇਹ ਗੱਲ ਸੱਚ ਨਹੀਂ। ਨੀਂਹ ਤੋਂ, ਅਜਿਹਾ ਇੱਕ
+$B \in D \subseteq A$ ਹੈ ਜਿਸ ਲਈ $D \cap B
+= \emptyset$। ਜੇਕਰ $x \in B$, ਤਾਂ $x \in A$, ਕਿਉਂਕਿ ਸਮੂਹ $A$ ਤੱਤ
+ਲੈਣ ਲਈ ਬੰਦ ਹੈ। ਅਤੇ ਕਿਉਂਕਿ $x \notin D$, ਇਸ ਲਈ $\exists \delta\ x \subseteq
+V_\delta$। ਸੋ ਹੁਣ ਮੰਨ ਲਓ:
+\[
+	\beta = \supstrict\Setabs{\delta}{(\exists x \in b)(x \subseteq V_\delta \land (\forall \gamma < \delta)x \nsubseteq V_\gamma)}.
+\]
+ਪਹਿਲਾਂ ਵਾਂਗ, $B \subseteq V_\beta$। ਇਹ ਦਾਅਵੇ $B \in
+D$ ਦੇ ਉਲਟ ਹੈ।
+\end{proof}
+
+\begin{thm}\ollabel{zfentailsregularity}
+ਬਾਕਾਇਦਗੀ ਸੱਚ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਸਮੂਹ $A$ ਲਓ। ਹੁਣ \olref{subsetoftrcl} ਤੋਂ $A \subseteq \trcl{A}$ ਹੈ
+ਅਤੇ ਇਹ ਕਲੋਜ਼ਰ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ। ਸੋ
+\olref{lem:TransitiveWellFounded} ਤੋਂ ਅਜਿਹਾ ਇੱਕ $\alpha$ ਹੈ ਜਿਸ ਲਈ
+$A \subseteq \trcl{A} \subseteq V_\alpha$।
+\end{proof}
+
+ਇਹ ਨਤੀਜੇ ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ $\ZFminus$ ਤੋਂ ਸ਼ਰਤਬੱਧ ਕਥਨ $\emph{ਨੀਂਹ}\Rightarrow\emph{ਬਾਕਾਇਦਗੀ}$ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+\olref[spine][rank]{zfminusregularityfoundation} ਵਿੱਚ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ
+ਕਿ $\ZFminus$ ਤੋਂ $\emph{ਬਾਕਾਇਦਗੀ}\Rightarrow\emph{ਨੀਂਹ}$ ਕੱਢਿਆ ਜਾ
+ਸਕਦਾ ਹੈ। ਸੋ ਨੀਂਹ ਅਤੇ ਬਾਕਾਇਦਗੀ ($\ZFminus$ ਦੇ ਅਧਾਰ 'ਤੇ)
+\emph{ਸਮਤੁੱਲ} ਹਨ। ਪਰ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\ZFminus$ ਨੂੰ ਮੰਨ ਕੇ ਅਸੀਂ ਨੀਂਹ
+ਨੂੰ ਇਹ ਕਹਿ ਕੇ ਸਹੀ ਠਹਿਰਾ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹ ਬਾਕਾਇਦਗੀ ਦੇ ਸਮਤੁੱਲ ਹੈ।
+ਅਤੇ ਬਾਕਾਇਦਗੀ ਨੂੰ ਅਸੀਂ ਸਿੱਧੇ \stageshier{} ਦੇ ਅਧਾਰ 'ਤੇ ਸਹੀ ਠਹਿਰਾ
+ਸਕਦੇ ਹਾਂ। 
+
+\end{document}

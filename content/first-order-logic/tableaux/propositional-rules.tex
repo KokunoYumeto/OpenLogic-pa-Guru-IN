@@ -1,0 +1,88 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: propositional-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{tab}{prl}}
+      {\olfileid[pa]{pl}{tab}{prl}}
+
+\olsection{ਕਥਨ-ਤਰਕ ਦੇ ਨਿਯਮ}
+
+\subsection{$\lnot$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lnot !A}}
+\RightLabel{\TRule{\True}{\lnot}}
+\UnaryInfC{\sFmla{\False}{!A}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lnot !A}}
+\RightLabel{\TRule{\False}{\lnot}}
+\UnaryInfC{\sFmla{\True}{!A}}
+\DisplayProof
+\end{defish}
+
+\subsection{$\land$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}\noindent
+\AxiomC{\sFmla{\True}{!A \land !B}}
+\RightLabel{\TRule{\True}{\land}}
+\UnaryInfC{\sFmla{\True}{!A}}
+\noLine
+\UnaryInfC{\sFmla{\True}{!B}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{!A \land !B}}
+\RightLabel{\TRule{\False}{\land}}
+\UnaryInfC{$\sFmla{\False}{!A} \quad \mid \quad \sFmla{\False}{!B}$}
+\DisplayProof
+\end{defish}
+
+\subsection{$\lor$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{!A \lor !B}}
+\RightLabel{\TRule{\True}{\lor}}
+\UnaryInfC{$\sFmla{\True}{!A} \quad \mid \quad \sFmla{\True}{!B}$}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{!A \lor !B}}
+\RightLabel{\TRule{\False}{\lor}}
+\UnaryInfC{\sFmla{\False}{!A}}
+\noLine
+\UnaryInfC{\sFmla{\False}{!B}}
+\DisplayProof
+\end{defish}
+
+\subsection{$\lif$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{!A \lif !B}}
+\RightLabel{\TRule{\True}{\lif}}
+\UnaryInfC{$\sFmla{\False}{!A} \quad \mid \quad \sFmla{\True}{!B}$}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{!A \lif !B}}
+\RightLabel{\TRule{\False}{\lif}}
+\UnaryInfC{\sFmla{\True}{!A}}
+\noLine
+\UnaryInfC{\sFmla{\False}{!B}}
+\DisplayProof
+\end{defish}
+
+\subsection{ਕੱਟ ਦਾ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{}
+\RightLabel{\Cut}
+\UnaryInfC{$\sFmla{\True}{!A} \quad \mid \quad \sFmla{\False}{!A}$}
+\DisplayProof
+\end{defish}
+
+\Cut{} ਦਾ ਨਿਯਮ ਕਿਸੇ ਪਿਛਲੇ !![obl]{signed formula} ``'ਤੇ'' ਨਹੀਂ ਲੱਗਦਾ। ਸਗੋਂ ਇਸ ਨਾਲ ਅਸੀਂ ਕਿਸੇ !![obl]{tableau} ਦੀ ਹਰੇਕ ਸ਼ਾਖਾ ਨੂੰ ਦੋ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡ ਸਕਦੇ ਹਾਂ: ਇੱਕ ਵਿੱਚ $\sFmla{\True}{!A}$ ਹੋਵੇਗਾ ਅਤੇ ਦੂਜੀ ਵਿੱਚ~$\sFmla{\False}{!A}$। ਇਹ ਨਿਯਮ ਜ਼ਰੂਰੀ ਨਹੀਂ: !![obl]{signed formula}s ਦੇ ਜਿਸ ਵੀ ਸਮੂਹ ਲਈ ਬੰਦ !!{tableau} ਹੈ, ਉਸ ਲਈ ਅਜਿਹਾ ਬੰਦ ਟੈਬਲੋ ਵੀ ਹੈ ਜਿਸ ਵਿੱਚ \Cut{} ਨਹੀਂ ਵਰਤਿਆ ਗਿਆ। ਪਰ ਇਸ ਨਿਯਮ ਨਾਲ ਅਸੀਂ ਸੌਖੇ ਤਰੀਕੇ ਨਾਲ !!{tableau}s ਜੋੜ ਸਕਦੇ ਹਾਂ।
+
+\end{document}

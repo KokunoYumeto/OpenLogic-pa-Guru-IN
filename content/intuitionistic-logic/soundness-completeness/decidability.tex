@@ -1,0 +1,35 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sc}{dec}
+
+\olsection{ਫ਼ੈਸਲਾਯੋਗ ਹੋਣਾ}
+ਧਿਆਨ ਦਿਓ ਕਿ ਜਦੋਂ ਵੀ $\Gamma \Proves/ !A$, ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਤੋਂ ਸਾਨੂੰ ਅਨੰਤ ਦੁਨੀਆਵਾਂ ਵਾਲਾ ਇੱਕ ਮਾਡਲ ਮਿਲਦਾ ਹੈ ਜੋ ਇਸ ਗੱਲ ਦਾ ਗਵਾਹ ਹੈ ਕਿ $\Gamma \Entails/ !A$। ਅਗਲਾ ਸਾਧਯ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\Entails !A$ ਸਿੱਧ ਕਰਨ ਲਈ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਹਰੇਕ ਸੀਮਿਤ ਮਾਡਲ (ਭਾਵ, ਅਜਿਹਾ ਮਾਡਲ ਜਿਸਦੀਆਂ ਦੁਨੀਆਵਾਂ ਦਾ ਸਮੂਹ ਸੀਮਿਤ ਹੋਵੇ) ਲਈ $\mSat{M}{!A}$।
+
+\begin{thm}\ollabel{thm:decidability}
+  ਜੇਕਰ $\Entails/ !A$, ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਮਾਡਲ ਹੈ ਜਿਸ ਲਈ $\mSat/{M'}{!A}$।
+\end{thm}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ ਮਾਡਲ $\mModel{M}=\tuple{W, R, V}$ ਅਜਿਹਾ ਹੈ ਕਿ $\mSat/{M}{!A}$, ਅਤੇ $P$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਆਉਣ ਵਾਲੇ !![obl]{propositional variable}s ਦਾ ਸਮੂਹ ਹੈ। ਮਾਡਲ $\mModel{M'}=\tuple{W', R', V'}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਅਸੀਂ $W' = \Setabs{[w]}{w \in W}$ ਲੈਂਦੇ ਹਾਂ। ਇੱਥੇ $[w] = \Setabs{p \in P}{w \in V(p)}$ ਹੈ, $R'$ ਉਪ-ਸਮੂਹ ਦਾ ਸੰਬੰਧ ਹੈ ਅਤੇ $V'(p)=\Setabs{[w]}{p \in [w]}$। ਇਹ ਸਪਸ਼ਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਕਿ $W'$ ਸੀਮਿਤ ਸਮੂਹ ਹੈ ਅਤੇ $\mModel{M'}$ ਇੱਕ !!{relational model} ਹੈ।
+
+  ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਹਰੇਕ ਅਜਿਹੇ !![obl]{formula} $!A$ ਲਈ, ਜਿਸਦੇ !!{propositional variable}s ਸਿਰਫ਼ ਸਮੂਹ~$P$ ਵਿੱਚੋਂ ਹਨ,
+\[
+    \mSat{M}{!A}[w] \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \mSat{M'}{!A}[{[w]}]\text{।}
+  \]
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[int][sc][dec]{thm:decidability} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰਨ ਲਈ ਦਿਖਾਓ ਕਿ ਹਰੇਕ ਅਜਿਹੇ !![obl]{formula}~$!A$ ਲਈ, ਜਿਸਦੇ ਕਥਨ-ਚਲ ਸਿਰਫ਼ ਸਮੂਹ~$P$ ਵਿੱਚੋਂ ਹਨ, $\mSat{M,w}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M',[w]}{!A}$।
+\end{prob}
+
+\olref{thm:decidability} ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਫ਼ੈਸਲਾ ਕਰਨ ਲਈ ਇੱਕ ਐਲਗੋਰਿਦਮ ਹੈ ਕਿ~$\Entails !A$ ਹੈ ਜਾਂ ਨਹੀਂ।
+
+
+\end{document}

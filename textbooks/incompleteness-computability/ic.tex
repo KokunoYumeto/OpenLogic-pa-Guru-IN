@@ -1,0 +1,259 @@
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{ਸਾਰ}\addcontentsline{toc}{section}{ਸਾਰ}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\olimport*[incompleteness/introduction]{introduction}
+
+\olimport*[computability/recursive-functions]{recursive-functions}
+
+\olimport*[incompleteness/arithmetization-syntax]{arithmetization-syntax}
+
+\olimport*[incompleteness/representability-in-q]{representability-in-q}
+
+\olimport*[incompleteness/incompleteness-provability]{incompleteness-provability}
+
+\chapter{ਕੰਪਿਊਟੇਬਿਲਿਟੀ ਅਤੇ ਅਪੂਰਨਤਾ}\label{comp-inc:chap}
+
+\olimport*[computability/computability-theory]{introduction}
+\olimport*[computability/computability-theory]{coding-computations}
+\olimport*[computability/computability-theory]{normal-form}
+\olimport*[computability/computability-theory]{s-m-n}
+\olimport*[computability/computability-theory]{universal-part-function}
+\olimport*[computability/computability-theory]{no-universal-function}
+\olimport*[computability/computability-theory]{halting-problem}
+\olimport*[computability/computability-theory]{computable-sets}
+\olimport*[computability/computability-theory]{ce-sets}
+\olimport*[computability/computability-theory]{equiv-ce-defs}
+\olimport*[computability/computability-theory]{non-comp-set}
+\olimport*[computability/computability-theory]{complement-ce}
+\olimport[include]{ce-theories}
+\olimport[include]{g1-halting-problem}
+
+\OLEndChapterHook
+
+\chapter{ਅੰਕਗਣਿਤ ਦੇ ਮਾਡਲ}\label{mod:chap}
+
+\olimport*[model-theory/models-of-arithmetic]{introduction}
+
+\olimport*[model-theory/basics]{reducts-and-expansions}
+
+\olimport*[model-theory/basics]{isomorphism}
+
+\olimport*[model-theory/basics]{theory-of-m}
+
+\olimport*[model-theory/models-of-arithmetic]{standard-models}
+
+\olimport*[model-theory/models-of-arithmetic]{non-standard-models}
+
+\olimport*[model-theory/models-of-arithmetic]{models-of-q}
+
+\olimport*[model-theory/models-of-arithmetic]{models-of-pa}
+
+\olimport*[model-theory/models-of-arithmetic]{computable-models}
+
+\OLEndChapterHook
+
+\chapter{ਦੂਜੇ ਦਰਜੇ ਦਾ ਤਰਕ}\label{sol:chap}
+
+\olimport*[second-order-logic/syntax-and-semantics]{introduction}
+
+\let\oldolsection\olsection
+\let\olsection\nosection
+\olimport*[second-order-logic/sol-and-set-theory]{introduction}
+\let\olsection\oldolsection
+
+\olimport*[second-order-logic/syntax-and-semantics]{terms-formulas}
+
+\olimport*[second-order-logic/syntax-and-semantics]{satisfaction}
+
+\olimport*[second-order-logic/syntax-and-semantics]{semantic-notions}
+
+\olimport*[second-order-logic/syntax-and-semantics]{expressive-power}
+
+\olimport*[second-order-logic/syntax-and-semantics]{inf-count}
+
+\olimport*[second-order-logic/metatheory]{second-order-arithmetic}
+
+\olimport*[second-order-logic/metatheory]{undecidability-and-axiomatizability}
+
+\olimport*[second-order-logic/metatheory]{compactness}
+
+\olimport*[second-order-logic/metatheory]{loewenheim-skolem}
+
+\olimport*[second-order-logic/sol-and-set-theory]{comparing-sets}
+
+\olimport*[second-order-logic/sol-and-set-theory]{cardinalities}
+
+\olimport*[second-order-logic/sol-and-set-theory]{power-of-continuum}
+
+\OLEndChapterHook
+
+\chapter{ਲੈਮਡਾ ਕੈਲਕੁਲਸ}\label{lambda:chap}
+
+\olimport*[lambda-calculus/introduction]{overview}
+
+\olimport*[lambda-calculus/introduction]{syntax}
+
+\olimport*[lambda-calculus/introduction]{reduction}
+
+\olimport*[lambda-calculus/introduction]{church-rosser}
+
+\olimport*[lambda-calculus/introduction]{currying}
+
+\olsection{ਲੈਮਡਾ ਵਿੱਚ ਲਿਖਿਆ ਜਾ ਸਕਣਾ}
+
+\let\oldolsection\olsection
+\def\olsection#1{}
+\olimport*[lambda-calculus/lambda-definability]{introduction}
+\let\olsection\oldolsection
+
+\olimport*[lambda-calculus/lambda-definability]{arithmetical-functions}
+\olimport*[lambda-calculus/lambda-definability]{pairs}
+\olimport*[lambda-calculus/lambda-definability]{truth-values}
+\olimport*[lambda-calculus/lambda-definability]{primitive-recursive-functions}
+\olimport*[lambda-calculus/lambda-definability]{fixpoints}
+\olimport*[lambda-calculus/lambda-definability]{minimization}
+\olimport*[lambda-calculus/lambda-definability]{partial-recursive-functions}
+\olimport*[lambda-calculus/lambda-definability]{lambda-definable-recursive}
+
+\OLEndChapterHook
+
+\appendix
+
+\input{include/ic-derivations}
+
+\let\intro\comment
+\let\endintro\endcomment
+
+\chapter{ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਤਰਕ}\label{fol:chap}
+
+\olimport*[first-order-logic/syntax-and-semantics]{first-order-languages}
+
+\olimport*[first-order-logic/syntax-and-semantics]{terms-formulas}
+
+\olimport*[first-order-logic/syntax-and-semantics]{free-vars-sentences}
+
+\olimport*[first-order-logic/syntax-and-semantics]{substitution}
+
+\olimport*[first-order-logic/syntax-and-semantics]{structures}
+
+\olimport*[first-order-logic/syntax-and-semantics]{satisfaction}
+
+\olimport*[first-order-logic/syntax-and-semantics]{assignments}
+
+\olimport*[first-order-logic/syntax-and-semantics]{extensionality}
+
+\olimport*[first-order-logic/syntax-and-semantics]{semantic-notions}
+
+\section{ਸਿਧਾਂਤ}
+
+\begin{defn}
+!![obl]{sentence}s ਦਾ ਸਮੂਹ~$\Gamma$ \emph{ਬੰਦ} (closed) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਦੋਂ ਵੀ $\Gamma \Entails !A$ ਹੋਵੇ, ਤਾਂ $!A \in \Gamma$ ਹੋਵੇ। !![obl]{sentence}s ਦੇ ਸਮੂਹ~$\Gamma$ ਦਾ \emph{ਕਲੋਜ਼ਰ} (closure) $\Setabs{!A}{\Gamma \Entails !A}$ ਹੈ।
+
+ਜੇਕਰ $\Gamma$, ਸਮੂਹ~$\Delta$ ਦਾ ਕਲੋਜ਼ਰ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $\Gamma$ ਵਾਕਾਂ ਦੇ ਸਮੂਹ~$\Delta$ \emph{ਤੋਂ ਬਣਿਆ} (axiomatized by) ਹੈ।
+\end{defn}
+
+\begin{ex}
+ਭਾਸ਼ਾ~$\Lang L_<$ ਵਿੱਚ ਸਖ਼ਤ ਰੇਖੀ ਕ੍ਰਮਾਂ ਦਾ ਸਿਧਾਂਤ ਇਸ ਸਮੂਹ ਤੋਂ ਬਣਿਆ ਹੈ:
+\begin{align*}
+& \lforall[x][\lnot x < x], \\
+& \lforall[x][\lforall[y][((x < y \lor y <
+    x) \lor x = y)]], \\
+& \lforall[x][\lforall[y][\lforall[z][((x < y
+      \land y < z) \lif x < z)]]]
+\end{align*}
+ਇਹ ਸਿਧਾਂਤ ਮਨ ਵਿਚਲੀਆਂ !![obl]{structure}s ਦੀ ਪੂਰੀ ਪਛਾਣ ਦਿੰਦਾ ਹੈ: ਹਰੇਕ ਸਖ਼ਤ ਰੇਖੀ ਕ੍ਰਮ ਇਸ ਸਵੈ-ਸਿੱਧਾਂ ਦੀ ਪ੍ਰਣਾਲੀ ਦਾ ਮਾਡਲ ਹੈ। ਅਤੇ ਜੇਕਰ $R$ ਸਮੂਹ $X$ ਉੱਤੇ ਇੱਕ ਰੇਖੀ ਕ੍ਰਮ ਹੈ, ਤਾਂ ਬਣਤਰ $\Struct M$, ਜਿਸਦੀ ਪ੍ਰਾਂਤ $\Domain M = X$ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ $\Assign{<}{M} = R$ ਹੈ, ਇਸ ਸਿਧਾਂਤ ਦਾ ਮਾਡਲ ਹੈ।
+\end{ex}
+
+\begin{ex}
+ਜਿਸ ਭਾਸ਼ਾ ਵਿੱਚ $\Obj 1$ (!!{constant}) ਅਤੇ $\cdot$ (ਦੋ ਥਾਵਾਂ ਵਾਲਾ !!{function}) ਹਨ, ਉਸ ਵਿੱਚ ਗਰੁੱਪਾਂ ਦਾ ਸਿਧਾਂਤ ਇਹਨਾਂ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਬਣਿਆ ਹੈ:
+\begin{align*}
+& \lforall[x][(x \cdot \Obj 1) = x]\\
+& \lforall[x][\lforall[y][\lforall[z][\eq[(x \cdot (y \cdot z))][((x
+          \cdot y) \cdot z)]]]]\\
+& \lforall[x][\lexists[y][(x \cdot y) = \Obj 1]]
+\end{align*}
+\end{ex}
+
+\begin{ex}
+ਪੇਆਨੋ ਅੰਕਗਣਿਤ ਦਾ ਸਿਧਾਂਤ ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ~$\Lang L_A$ ਦੇ ਇਹਨਾਂ ਵਾਕਾਂ ਤੋਂ ਬਣਿਆ ਹੈ:
+\begin{align*}
+& \lnot\lexists[x][x' = \Obj 0]\\
+& \lforall[x][\lforall[y][(x' = y' \lif x = y)]]\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]]\\
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+\intertext{ਅਤੇ ਇਸ ਸ਼ਕਲ ਦੇ ਸਾਰੇ ਵਾਕ}
+& (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
+\end{align*}
+ਕਿਉਂਕਿ ਅਖ਼ੀਰਲੀ ਸ਼ਕਲ ਦੇ ਵਾਕਾਂ ਦੀ ਗਿਣਤੀ ਅਨੰਤ ਹੈ, ਇਸ ਲਈ ਸਵੈ-ਸਿੱਧਾਂ ਦੀ ਇਹ ਪ੍ਰਣਾਲੀ ਅਨੰਤ ਹੈ। ਅਖ਼ੀਰਲੀ ਸ਼ਕਲ ਨੂੰ \emph{ਆਗਮਨ ਦਾ ਸਾਂਚਾ} (induction schema) ਕਹਿੰਦੇ ਹਨ। (ਅਸਲ ਵਿੱਚ ਆਗਮਨ ਦਾ ਸਾਂਚਾ ਇੱਥੇ ਦਿੱਤੇ ਰੂਪ ਨਾਲੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਗੁੰਝਲਦਾਰ ਹੈ।)
+
+ਤੀਜਾ ਸਵੈ-ਸਿੱਧ ਚਿੰਨ੍ਹ~$<$ ਦੀ \emph{ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ} (explicit definition) ਹੈ।
+\end{ex}
+
+\OLEndChapterHook
+
+\chapter{ਕੁਦਰਤੀ ਨਿਗਮਨ}\label{nd:chap}
+
+\olimport*[first-order-logic/proof-systems]{natural-deduction}[\nosection]
+
+\olimport*[first-order-logic/natural-deduction]{rules-and-proofs}
+
+\olimport*[first-order-logic/natural-deduction]{propositional-rules}
+
+\olimport*[first-order-logic/natural-deduction]{quantifier-rules}
+
+\olimport*[first-order-logic/natural-deduction]{derivations}
+
+\olimport*[first-order-logic/natural-deduction]{proving-things}
+
+\olimport*[first-order-logic/natural-deduction]{proving-things-quant}
+
+\olimport*[first-order-logic/natural-deduction]{identity}
+
+\olimport*[first-order-logic/natural-deduction]{proof-theoretic-notions}
+
+\olimport*[first-order-logic/natural-deduction]{soundness}
+
+\OLEndChapterHook
+
+
+\stopproblems
+\def\ifproblems#1{}
+
+\def\figurename{ਚਿੱਤਰ}
+
+\chapter{ਜੀਵਨੀਆਂ}\label{bios:chap}
+
+\olimport*[history/biographies]{alonzo-church}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{rozsa-peter}
+
+\olimport*[history/biographies]{julia-robinson}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\backmatter
+
+\clearpage
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic.bib}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

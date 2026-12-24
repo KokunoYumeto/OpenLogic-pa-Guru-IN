@@ -1,0 +1,101 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: deduction-theorem
+
+% verification of properties of provability needed for maximally 
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{axd}{ded}}
+      {\olfileid[pa]{pl}{axd}{ded}}
+
+\olsection{ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ}
+
+ਜਿਵੇਂ ਅਸੀਂ ਦੇਖਿਆ ਹੈ, ਸਵੈ-ਸਿੱਧਾਂ ਵਾਲੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚ !!{derivation}s ਲਿਖਣਾ ਝੰਜਟ ਦਾ ਕੰਮ ਹੈ, ਅਤੇ !!{derivation}s ਲੱਭਣੇ ਵੀ ਔਖੇ ਹੋ ਸਕਦੇ ਹਨ। !![obl]{formula}s ਦੀਆਂ ਲੰਮੀਆਂ ਸੂਚੀਆਂ ਲਿਖਣ ਨਾਲੋਂ ਆਮ ਤੌਰ 'ਤੇ ਕੁਝ ਸੌਖੇ ਨਤੀਜੇ ਵਰਤ ਕੇ ਇਹ ਦਲੀਲ ਦੇਣੀ ਸੌਖੀ ਹੁੰਦੀ ਹੈ ਕਿ ਅਜਿਹੇ !!{derivation}s ਹਨ। ਅਜਿਹੇ ਤਿੰਨ ਨਤੀਜੇ ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਸਿੱਧ ਕਰ ਚੁੱਕੇ ਹਾਂ। \olref[ptn]{prop:reflexivity} ਕਹਿੰਦਾ ਹੈ ਕਿ ਜਦੋਂ ਸਾਨੂੰ ਪਤਾ ਹੋਵੇ ਕਿ $!A \in
+\Gamma$, ਤਾਂ ਅਸੀਂ ਹਮੇਸ਼ਾ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ $\Gamma
+\Proves !A$। \olref[ptn]{prop:monotonicity} ਕਹਿੰਦਾ ਹੈ ਕਿ ਜੇ $\Gamma \Proves !A$, ਤਾਂ $\Gamma \cup \{!B\} \Proves !A$ ਵੀ ਹੈ। ਅਤੇ \olref[ptn]{prop:transitivity} ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜੇ $\Gamma \Proves !A$ ਅਤੇ $!A \Proves !B$, ਤਾਂ $\Gamma \Proves !B$। ਇਹ ਰਿਹਾ ਇੱਕ ਹੋਰ ਸੌਖਾ ਨਤੀਜਾ, ਮੋਡਸ ਪੋਨੈਂਸ ਦਾ ``ਮੈਟਾ'' ਰੂਪ:
+
+\begin{prop}
+  \ollabel{prop:mp} ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\Gamma \Proves !A \lif
+  !B$, ਤਾਂ $\Gamma \Proves !B$।
+\end{prop}
+
+\begin{proof}
+  ਸਾਨੂੰ $\{!A, !A \lif !B\} \Proves !B$ ਮਿਲਦਾ ਹੈ:
+\begin{derivation}
+    1. & $!A$ & Hyp.\\
+    2. & $!A \lif !B$ & Hyp.\\
+    3. & $!B$ & 1, 2, MP
+  \end{derivation}
+  \olref[ptn]{prop:transitivity} ਤੋਂ $\Gamma \Proves !B$।
+\end{proof}
+
+ਇਸ ਸੰਦਰਭ ਵਿੱਚ ਜਿਹੜਾ ਸਭ ਤੋਂ ਅਹਿਮ ਨਤੀਜਾ ਅਸੀਂ ਵਰਤਾਂਗੇ, ਉਹ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ (Deduction Theorem) ਹੈ:
+
+\begin{thm}[ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ]
+\ollabel{thm:deduction-thm} $\Gamma \cup \{!A\} \Proves !B$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Proves !A \lif !B$।
+\end{thm}
+
+\begin{proof}
+``ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ ਸਿੱਧੀ ਹੈ। ਜੇਕਰ $\Gamma \Proves !A \lif !B$, ਤਾਂ \olref[ptn]{prop:monotonicity} ਤੋਂ $\Gamma \cup \{!A\} \Proves !A \lif !B$ ਵੀ ਹੈ। ਨਾਲੇ, \olref[ptn]{prop:reflexivity} ਤੋਂ $\Gamma \cup \{!A\} \Proves !A$। ਸੋ \olref{prop:mp} ਤੋਂ $\Gamma \cup
+\{!A\} \Proves !B$।
+
+``ਕੇਵਲ ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ ਲਈ ਅਸੀਂ $\Gamma \cup \{!A\}$ ਤੋਂ $!B$ ਦੇ !![obl]{derivation} ਦੀ ਲੰਬਾਈ 'ਤੇ ਆਗਮਨ ਕਰਦੇ ਹਾਂ।
+
+ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ ਅਸੀਂ ਲੰਬਾਈ~$1$ ਦੇ ਹਰੇਕ !![obl]{derivation} ਲਈ ਦਾਅਵਾ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। $\Gamma \cup \{!A\}$ ਤੋਂ~$!B$ ਦੇ ਲੰਬਾਈ~$1$ ਵਾਲੇ !![obl]{derivation} ਵਿੱਚ ਇਕੱਲਾ $!B$ ਹੀ ਹੈ। ਜੇਕਰ ਨਿਗਮਨ ਠੀਕ ਹੈ, ਤਾਂ $!B$ ਜਾਂ ਤਾਂ $\in \Gamma \cup \{!A\}$ ਹੈ ਜਾਂ ਸਵੈ-ਸਿੱਧ ਹੈ। ਜੇਕਰ $!B \in \Gamma$ ਹੈ ਜਾਂ $!B$ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $\Gamma \Proves !B$। \olref[prp]{ax:lif1} ਤੋਂ ਸਾਨੂੰ $\Gamma
+\Proves !B \lif (!A \lif !B)$ ਵੀ ਮਿਲਦਾ ਹੈ, ਅਤੇ \olref{prop:mp} ਤੋਂ $\Gamma \Proves !A \lif !B$ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ $!B \in \{ !A\}$, ਤਾਂ $\Gamma \Proves !A \lif !B$, ਕਿਉਂਕਿ ਆਖ਼ਰੀ !!{sentence}~$!A
+\lif !B$ ਉਹੀ ਹੈ ਜੋ $!A \lif !A$ ਹੈ, ਅਤੇ ਉਹ ਅਸੀਂ \olref[pro]{ex:identity} ਵਿੱਚ ਕੱਢ ਚੁੱਕੇ ਹਾਂ।
+
+ਆਗਮਨ ਕਦਮ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma \cup \{!A\}$ ਤੋਂ~$!B$ ਦਾ !!{derivation} ਅਜਿਹੇ ਕਦਮ~$!B$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਜਿਸਨੂੰ ਮੋਡਸ ਪੋਨੈਂਸ ਸਹੀ ਠਹਿਰਾਉਂਦਾ ਹੈ। (ਜੇਕਰ ਮੋਡਸ ਪੋਨੈਂਸ ਇਸਨੂੰ ਸਹੀ ਨਹੀਂ ਠਹਿਰਾਉਂਦਾ, ਤਾਂ ਜਾਂ $!B \in \Gamma$, ਜਾਂ $!B
+\ident !A$, ਜਾਂ $!B$ ਸਵੈ-ਸਿੱਧ ਹੈ, ਅਤੇ ਪਹਿਲੇ ਕਦਮ ਵਾਲੀ ਦਲੀਲ ਹੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।) ਫਿਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ !![obl]{formula}~$!C$ ਲਈ !![obl]{derivation} ਵਿੱਚ $!C \lif !B$ ਅਤੇ $!C$ ਪਹਿਲਾਂ ਆਏ ਹਨ। ਭਾਵ, $\Gamma \cup \{!A\} \Proves !C \lif !B$ ਅਤੇ $\Gamma \cup \{!A\}
+\Proves !C$। ਦੋਹਾਂ ਦੇ !!{derivation}s ਛੋਟੇ ਹਨ, ਸੋ ਉਹਨਾਂ 'ਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਸਾਨੂੰ ਦੋਵੇਂ ਗੱਲਾਂ ਮਿਲਦੀਆਂ ਹਨ:
+\begin{align*}
+  & \Gamma \Proves !A \lif (!C \lif !B); \\
+  & \Gamma \Proves !A \lif !C.
+\end{align*}
+ਪਰ \olref[prp]{ax:lif2} ਤੋਂ ਸਾਨੂੰ ਇਹ ਵੀ ਮਿਲਦਾ ਹੈ:
+\[
+\Gamma \Proves (!A \lif (!C \lif !B)) \lif
+((!A\lif !C)  \lif (!A \lif !B)),
+\]
+ਅਤੇ \olref{prop:mp} ਨੂੰ ਦੋ ਵਾਰ ਵਰਤਣ ਨਾਲ $\Gamma \Proves !A \lif !B$ ਮਿਲਦਾ ਹੈ। ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+\end{proof}
+
+ਧਿਆਨ ਦਿਓ ਕਿ \olref[prp]{ax:lif1} ਅਤੇ \olref[prp]{ax:lif2} ਨੂੰ ਠੀਕ ਇਸੇ ਲਈ ਚੁਣਿਆ ਗਿਆ ਸੀ ਕਿ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਸੱਚ ਹੋਵੇ।
+
+!![obl]{derivability} ਬਾਰੇ ਹੇਠਾਂ ਕੁਝ ਕੰਮ ਦੀਆਂ ਗੱਲਾਂ ਹਨ। ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+
+\begin{prop}
+  \ollabel{prop:derivfacts}
+\begin{enumerate}
+\item $\Proves (!A \lif !B) \lif ((!B \lif !C)
+  \lif (!A \lif !C))$; \ollabel{derivfacts:a}
+\item ਜੇਕਰ $\Gamma \cup \{ \lnot !A\}
+  \Proves \lnot !B$, ਤਾਂ $\Gamma \cup \{ !B\} \Proves
+  !A$ (ਪ੍ਰਤਿਧਨਾਤਮਕ ਦਾ ਨਿਯਮ); \ollabel{derivfacts:b}
+\item $\{ !A, \lnot!A\} \Proves
+    !B$ (ਝੂਠ ਤੋਂ ਸਭ ਕੁਝ ਨਿਕਲ ਆਉਂਦਾ ਹੈ, ``ਝੂਠ ਤੋਂ ਸਭ ਕੁਝ''); \ollabel{derivfacts:c}
+\item $\{ \lnot\lnot!A\} \Proves
+  !A$ (ਦੋਹਰਾ ਖੰਡਨ ਹਟਾਉਣ ਦਾ ਨਿਯਮ); \ollabel{derivfacts:d}
+\item ਜੇਕਰ $\Gamma \Proves \lnot\lnot!A$, ਤਾਂ $\Gamma \Proves
+  !A$; \ollabel{derivfacts:e}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+  \olref[fol][axd][ded]{prop:derivfacts} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  \olref[pl][axd][ded]{prop:derivfacts} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\end{document}

@@ -1,0 +1,82 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: g1-halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{cpi}{hal}
+\olsection{ਰੁਕਣ ਦੇ ਸਵਾਲ ਰਾਹੀਂ ਅਪੂਰਨਤਾ}
+
+\begin{thm}\ollabel{thm:undecidable}
+ਜੇਕਰ $\Th{T}$ ਇੱਕ $\omega$-ਅਵਿਰੋਧੀ ਸਿਧਾਂਤ ਹੈ ਜੋ ਸਾਰੇ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧਾਂ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਤਾਂ $\Th{T}$~ਗ਼ੈਰ-ਫ਼ੈਸਲਾਯੋਗ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਕਿਉਂਕਿ ਸਿਧਾਂਤ $\Th{T}$ ਸਾਰੇ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਖ਼ਾਸ ਕਰਕੇ ਇਹ ਕਲੇਨੀ ਦੇ ਵਿਧੇਅ $T$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਭਾਵ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!T(e, x, s)$ ਹੈ ਜਿਸ ਲਈ:
+  \begin{enumerate}
+    \item\ollabel{case:def} ਜੇਕਰ $\cfind{e}(n) \fdefined$ ਹੈ, ਤਾਂ ਅਜਿਹਾ~$k \in \Nat$ ਹੈ ਜਿਸ ਲਈ $\Th{T} \Proves !T(\num{e}, \num{n}, \num{k})$, ਅਤੇ
+    \item\ollabel{case:undef} ਜੇਕਰ $\cfind{e}(n) \fundefined$ ਹੈ, ਤਾਂ ਹਰੇਕ $k \in \Nat$ ਲਈ $\Th{T} \Proves \lnot !T(\num{e}, \num{n}, \num{k})$।
+  \end{enumerate}
+  ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਜੇਕਰ $\Th{T}$, $\omega$-ਅਵਿਰੋਧੀ ਹੋਵੇ ਅਤੇ ਸਾਰੇ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧਾਂ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ ਸਮੂਹ $K = \Setabs{e}{\cfind{e}(e) \fdefined}$ ਦਾ ਫ਼ੈਸਲਾ ਕਰ ਸਕਾਂਗੇ। ਇਹੀ ``ਆਪਣੇ ਆਪ 'ਤੇ ਰੁਕਣ ਦਾ ਸਵਾਲ'' ਹੈ।
+
+  ਕਿਉਂਕਿ $\Th{T}$ ਇੱਕ ਸਿਧਾਂਤ ਹੈ, ਇਸ ਲਈ ਇਹ ਤਾਰਕਿਕ ਨਤੀਜਿਆਂ ਲਈ ਬੰਦ ਹੈ। ਖ਼ਾਸ ਕਰਕੇ, ਜੇਕਰ $\Th{T} \Proves !T(\num{e}, \num{e}, \num{k})$, ਤਾਂ $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ ਵੀ। ਇਸ ਤੋਂ ਅਤੇ \olref{case:def} ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜੇਕਰ $\cfind{e}(e) \fdefined$, ਤਾਂ $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$। ਦੂਜੇ ਪਾਸੇ, ਕਿਉਂਕਿ $\Th{T}$, $\omega$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ ਕਿ ਹਰੇਕ $k
+  \in \Nat$ ਲਈ $\Th{T} \Proves \lnot !T(\num{e}, \num{e}, \num{k})$ ਹੋਵੇ ਅਤੇ ਨਾਲ ਹੀ $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e},
+  z)]$ ਵੀ ਹੋਵੇ। ਸੋ \olref{case:undef} ਤੋਂ, ਜੇਕਰ $\cfind{e}(e) \fundefined$, ਤਾਂ $\Th{T} \Proves/
+  \lexists[z][!T(\num{e}, \num{n}, z)]$। ਦੋਹਾਂ ਗੱਲਾਂ ਨੂੰ ਜੋੜ ਕੇ ਮਿਲਦਾ ਹੈ ਕਿ $\cfind{e}(e) \fdefined$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Th{T} \Proves \lexists[z][!T(\num{e},
+  \num{n}, z)]$।
+
+  ਜੇਕਰ ਸਿਧਾਂਤ $\Th{T}$ ਫ਼ੈਸਲਾਯੋਗ ਹੁੰਦਾ, ਤਾਂ ਇਸ ਨਾਲ ਅਸੀਂ ਪਤਾ ਕਰ ਸਕਦੇ ਕਿ $\cfind{e}(e)$ ਦਾ ਮੁੱਲ ਹੈ ਜਾਂ ਨਹੀਂ, ਭਾਵ ਕਿ $e \in K$ ਹੈ ਜਾਂ ਨਹੀਂ। ਇਸ ਲਈ ਅਸੀਂ ਫ਼ੈਸਲਾ ਕਰਦੇ ਕਿ $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ ਹੈ ਜਾਂ ਨਹੀਂ। ਪਰ ਸਮੂਹ $K$ ਗ਼ੈਰ-ਫ਼ੈਸਲਾਯੋਗ ਹੈ (\olref[cmp][thy][ncp]{thm:K})।
+\end{proof}
+
+\begin{thm}
+  \ollabel{thm:complete-decidable}
+  ਜੇਕਰ\/ $\Th{T}$ ਇੱਕ !!{complete}, ਅਵਿਰੋਧੀ ਅਤੇ !!{c.e.} ਸਿਧਾਂਤ ਹੈ, ਤਾਂ $\Th{T}$ ਫ਼ੈਸਲਾਯੋਗ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਗੱਲ ਕਰੀਏ ਤਾਂ ਅਸੀਂ ਕਿਸੇ !!{c.e.} ਸਿਧਾਂਤ ਦੀਆਂ ਸਾਰੀਆਂ ਥਿਊਰਮਾਂ ਦੀ ਕੰਪਿਊਟੇਬਲ ਸੂਚੀ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਦਿੱਤੇ ਵਾਕ $!A$ ਲਈ ਇਹ ਫ਼ੈਸਲਾ ਕਰਨ ਵਾਸਤੇ ਕਿ $\Th{T} \Proves !A$ ਹੈ ਜਾਂ ਨਹੀਂ, ਬੱਸ ਸਾਰੀਆਂ ਥਿਊਰਮਾਂ ਦੀ ਇਸ ਸੂਚੀ ਵਿੱਚ ਉਦੋਂ ਤੱਕ ਲੱਭਦੇ ਜਾਓ ਜਦੋਂ ਤੱਕ ਜਾਂ ਤਾਂ $!A$ ਜਾਂ $\lnot !A$ ਮਿਲ ਨਾ ਜਾਵੇ। ਕਿਉਂਕਿ $\Th{T}$ !!{complete} ਹੈ, ਇਸ ਲਈ ਆਖ਼ਰ ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਮਿਲਣਾ ਹੀ ਹੈ। ਜਦੋਂ ਵਾਕ $!A$ ਸੂਚੀ ਵਿੱਚ ਆ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਸਾਨੂੰ ਪਤਾ ਲੱਗ ਜਾਂਦਾ ਹੈ ਕਿ $\Th{T} \Proves !A$। ਅਵਿਰੋਧੀ ਹੋਣ ਕਰਕੇ $!A$ ਅਤੇ $\lnot !A$ ਵਿੱਚੋਂ ਸਿਰਫ਼ ਇੱਕ ਥਿਊਰਮ ਹੈ। ਇਸ ਲਈ ਜਦੋਂ $\lnot !A$ ਸੂਚੀ ਵਿੱਚ ਆ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਸਾਨੂੰ ਪਤਾ ਲੱਗ ਜਾਂਦਾ ਹੈ ਕਿ $\Th{T} \Proves/ !A$।
+
+  ਵੱਧ ਰਸਮੀ ਢੰਗ ਨਾਲ, ਕਿਉਂਕਿ $\Th{T}$ ਪੂਰਨ ਅਤੇ ਅਵਿਰੋਧੀ ਹੈ, ਅਤੇ ਕੰਪਿਊਟੇਬਲ ਫਲਨ~$f$ ਉਸਦੀ ਸੂਚੀ ਬਣਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ $\Th{T}$ ਦੀਆਂ ਥਿਊਰਮਾਂ ਦੀਆਂ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਦੇ ਸਮੂਹ ਦਾ ਪੂਰਕ ਇਹ ਹੈ:
+\[\Complement{\Gn{\Th{T}}} = \Setabs{n}{\lexists[k][(\lnot
+  \fn{Sent}(n) \lor (\Gn{\lnot} \concat f(k)) = n)]},\]
+($\Gn{!A} \in \Nat \setminus \Gn{\Th{T}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A$ ਵਾਕ ਹੀ ਨਹੀਂ ਹੈ ਜਾਂ ਉਸਦਾ ਖੰਡਨ $\Th{T}$ ਦੀ ਥਿਊਰਮ ਹੈ।) \olref[cmp][thy][eqc]{thm:exists-char} ਤੋਂ ਪੂਰਕ $\Complement{\Gn{\Th{T}}}$ !!{c.e.} ਹੈ। ਇਸ ਲਈ \olref[cmp][thy][cmp]{thm:ce-comp} ਤੋਂ $\Th{T}$ ਫ਼ੈਸਲਾਯੋਗ ਹੈ।
+\end{proof}
+
+\begin{cor}
+  ਜੇਕਰ\/ $\Th{T}$, $\omega$-ਅਵਿਰੋਧੀ ਅਤੇ !!{c.e.} ਹੈ ਅਤੇ ਸਾਰੇ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧਾਂ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਤਾਂ ਇਹ ਅਪੂਰਨ ਹੈ।
+\end{cor}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\Th{T}$ ਪੂਰਨ ਹੈ। ਕਿਉਂਕਿ $\omega$-ਅਵਿਰੋਧੀ ਸਿਧਾਂਤ ਅਵਿਰੋਧੀ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ $\Th{T}$ ਅਵਿਰੋਧੀ ਹੈ ਅਤੇ \olref{thm:complete-decidable} ਤੋਂ ਫ਼ੈਸਲਾਯੋਗ ਵੀ ਹੈ। ਇਹ ਗੱਲ \olref{thm:undecidable} ਨਾਲ ਟਕਰਾਉਂਦੀ ਹੈ।
+\end{proof}
+
+ਗੋਡਲ ਦੀ ਅਪੂਰਨਤਾ ਦੀ ਪਹਿਲੀ ਥਿਊਰਮ ਦਾ ਇਹ ਸਬੂਤ ਕਿਸੇ ਗ਼ੈਰ-ਫ਼ੈਸਲਾਯੋਗ ਵਾਕ ਦੀ ਉਦਾਹਰਣ ਨਹੀਂ ਦਿੰਦਾ। ਸਥਿਰ-ਬਿੰਦੂ ਲੈਮੇ ਰਾਹੀਂ ਦਿੱਤਾ ਸਬੂਤ ਅਜਿਹੀ ਉਦਾਹਰਣ ਦਿੰਦਾ ਹੈ (ਦੇਖੋ \olref[inc][inp][1in]{sec})।
+
+\begin{thm}\ollabel{thm:g1}
+  ਮੰਨ ਲਓ ਕਿ $\Th{T}$ ਇੱਕ $\omega$-ਅਵਿਰੋਧੀ ਅਤੇ !!{c.e.} ਸਿਧਾਂਤ ਹੈ ਜੋ ਸਾਰੇ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਸੰਬੰਧਾਂ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਤਾਂ ਅਜਿਹਾ ਇੱਕ !!{sentence}~$G$ ਹੈ ਜਿਸ ਲਈ $\Th{T} \Proves/ G$ ਅਤੇ $\Th{T} \Proves/ \lnot G$ ਹਨ। ਵਾਕ $G$~ਨੂੰ ਸਿਧਾਂਤ\/~$\Th{T}$ ਦੀ ਕੰਪਿਊਟੇਬਲ ਸੂਚੀ ਤੋਂ ਸਿੱਧੇ ਤੌਰ 'ਤੇ ਲਿਖਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਮੰਨ ਲਓ $f$, ਸਿਧਾਂਤ~$\Th{T}$ ਦੀ ਕੰਪਿਊਟੇਬਲ ਸੂਚੀ ਹੈ। ਫਲਨ~$g(e)$ ਨੂੰ ਦੇਖੋ। ਜੇਕਰ ਸੂਚੀ~$f$ ਦੀ ਮਦਦ ਨਾਲ $\lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ ਦਾ ਨਿਗਮਨ ਲੱਭ ਜਾਵੇ, ਤਾਂ ਇਹ ਮੁੱਲ $0$ ਦਿੰਦਾ ਹੈ; ਨਹੀਂ ਤਾਂ ਇਸਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ। ਮੰਨ ਲਓ $k$, ਫਲਨ~$g$ ਦਾ ਇੰਡੈਕਸ ਹੈ, ਭਾਵ $g
+  = \cfind{k}$। ਫਲਨ $g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ, $g(e) \fdefined$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Th{T} \Proves
+  \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$। ਇਸ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ $m$ ਲਈ $T(k, e, m)$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$। ਹੁਣ $e = k$ ਲੈ ਕੇ ਮਿਲਦਾ ਹੈ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ $m$ ਲਈ $T(k, k, m)$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$।
+
+  ਮੰਨ ਲਓ ਕਿ $g(k) \fdefined$, ਭਾਵ $\cfind{k}(k) \fdefined$, ਭਾਵ ਘੱਟੋ-ਘੱਟ ਇੱਕ $m$ ਲਈ $T(k, k, m)$ ਸੱਚ ਹੈ। ਪਿਛਲੀ ਸਮਤੁੱਲਤਾ ਤੋਂ ਸਾਨੂੰ $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k},
+  z)]$ ਮਿਲਦਾ ਹੈ। ਦੂਜੇ ਪਾਸੇ, ਕਿਉਂਕਿ $\Th{T}$ ਵਿਧੇਅ~$T$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ $\Th{T} \Proves !T(\num{k}, \num{k}, \num{m})$ ਅਤੇ ਇਸ ਤੋਂ $\Th{T}
+  \Proves \lexists[z][!T(\num{k}, \num{k}, z)]$ ਵੀ। ਇਹ ਗੱਲ ਸਿਧਾਂਤ~$\Th{T}$ ਦੇ ਅਵਿਰੋਧੀ ਹੋਣ ਨਾਲ ਟਕਰਾਉਂਦੀ ਹੈ। ਇਸ ਤੋਂ ਅਸੀਂ ਸਿੱਟਾ ਕੱਢ ਸਕਦੇ ਹਾਂ ਕਿ $g(k) \fundefined$, ਭਾਵ $\Th{T} \Proves/ \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$।
+
+  ਕਿਉਂਕਿ $g(k) \fundefined$, ਇਸ ਲਈ ਕਿਸੇ ਵੀ~$m$ ਲਈ $T(k, k, m)$ ਸੱਚ ਨਹੀਂ ਹੈ। ਕਿਉਂਕਿ $\Th{T}$ ਵਿਧੇਅ~$T$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਹਰੇਕ~$m$ ਲਈ $\Th{T} \Proves \lnot
+  !T(\num{k}, \num{k}, \num{m})$। ਕਿਉਂਕਿ $\Th{T}$, $\omega$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $\Th{T} \Proves/ \lexists[z][!T(\num{k},
+  \num{k}, z)]$।
+
+  ਅਸੀਂ ਦਿਖਾ ਦਿੱਤਾ ਹੈ ਕਿ ਵਾਕ $G$ ਵਜੋਂ $\lnot\lexists[z][!T(\num{k}, \num{k}, z)]$ ਲੈ ਸਕਦੇ ਹਾਂ। ਜੇਕਰ ਸਾਡੇ ਕੋਲ ਫਲਨ~$g$ ਦਾ ਸਿੱਧਾ ਵੇਰਵਾ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ ਉਸਦਾ ਇੰਡੈਕਸ~$k$ ਪਤਾ ਕਰ ਸਕਦੇ ਹਾਂ। ਜੇਕਰ ਇਸਦੇ ਨਾਲ ਵਿਧੇਅ~$T$ ਦਾ ਸਿੱਧਾ ਵੇਰਵਾ ਅਤੇ ਇਸ ਗੱਲ ਦਾ ਪੱਕੇ ਤਰੀਕੇ ਵਾਲਾ ਸਬੂਤ ਵੀ ਹੋਵੇ ਕਿ $\Th{T}$ ਵਿੱਚ ਵਿਧੇਅ~$T$ ਨੂੰ !!{formula}~$!T$ ਦਰਸਾਉਂਦਾ ਹੈ, ਤਾਂ ਵਾਕ $G$ ਨੂੰ $\Th{T}$ ਦੀ ਕੰਪਿਊਟੇਬਲ ਸੂਚੀ ਤੋਂ ਪੱਕੇ ਤਰੀਕੇ ਨਾਲ ਲੱਭ ਸਕਦੇ ਹਾਂ।
+\end{proof}
+
+ਯਾਦ ਕਰੋ ਕਿ $\lexists[z][!T(\num{e}, \num{k}, z)]$ ``ਕਹਿੰਦਾ ਹੈ ਕਿ'' $\cfind{e}(k)\fdefined$। ਇਸ ਲਈ $\lexists[z][!T(\num{k},
+\num{k}, z)]$ ``ਕਹਿੰਦਾ ਹੈ ਕਿ'' $g(k) = \cfind{k}(k)\fdefined$, ਭਾਵ ਕਿ $g$ ਆਪਣੇ ਆਪ 'ਤੇ ਰੁਕਦਾ ਹੈ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, $g$ ਸਿਧਾਂਤ~$\Th{T}$ ਵਿੱਚ ਉਸ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਿਗਮਨ ਲੱਭਦਾ ਹੈ ਜੋ ਕਹਿੰਦਾ ਹੈ ਕਿ ``$g$ ਆਪਣੇ ਆਪ 'ਤੇ ਨਹੀਂ ਰੁਕਦਾ''। ਜੇ ਅਜਿਹਾ ਨਿਗਮਨ ਹੋਵੇ, ਤਾਂ $g$ ਰੁਕ ਜਾਂਦਾ ਹੈ; ਜੇ ਨਾ ਹੋਵੇ, ਤਾਂ ਨਹੀਂ ਰੁਕਦਾ। 
+
+\end{document}

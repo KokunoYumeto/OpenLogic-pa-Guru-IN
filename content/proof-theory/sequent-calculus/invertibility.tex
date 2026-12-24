@@ -1,0 +1,295 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: invertibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{seq}{inv}
+
+\olsection{ਨਿਯਮਾਂ ਦਾ ਉਲਟਾਉਣਯੋਗ ਹੋਣਾ}
+
+\begin{defn}
+ਨਿਯਮ~$R$ ਨੂੰ ਦੇਖੋ:
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+ਜੇਕਰ ਜਦੋਂ ਵੀ $\Proves S$ ਹੈ, ਤਾਂ $i = 1$, \dots,~$n$ ਲਈ $\Proves[h_i] S_i$ ਹੈ, ਤਾਂ ਇਹ ਨਿਯਮ ਉਸ ਪ੍ਰਣਾਲੀ ਵਿੱਚ \emph{ਉਲਟਾਉਣਯੋਗ} (invertible) ਹੈ। ਜੇਕਰ ਜਦੋਂ ਵੀ $\Proves_n S$ ਹੈ, ਤਾਂ $i =
+1$, \dots,~$n$ ਲਈ $\Proves[n] S_i$ ਹੈ, ਤਾਂ ਇਹ ਨਿਯਮ ਉਸ ਪ੍ਰਣਾਲੀ ਵਿੱਚ \emph{!!{height} ਵਧਾਏ ਬਿਨਾਂ ਉਲਟਾਉਣਯੋਗ} (height-preserving invertible, ਜਾਂ \emph{!!{hp} ਉਲਟਾਉਣਯੋਗ}, hp-invertible) ਹੈ।
+\end{defn}
+
+\begin{lem}\ollabel{lem:G3c-invert}
+$\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਲਈ~\Log{G3c} ਦੇ ਨਿਯਮ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਉਲਟਾਉਣਯੋਗ ਹਨ, ਭਾਵ:
+\begin{enumerate}
+  \item \RightR{\lnot}: ਜੇਕਰ $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, \lnot !A$, ਤਾਂ $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta$।
+  \item \LeftR{\lnot}: ਜੇਕਰ $\Log{G3c} \Proves[n] \Gamma, \lnot !A
+  \Sequent \Delta$, ਤਾਂ $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  !A$।
+  \item \RightR{\land}: ਜੇਕਰ $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \land !B$, ਤਾਂ $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A$ ਅਤੇ $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !B$।
+  \item \LeftR{\land}: ਜੇਕਰ $\Log{G3c} \Proves[n] \Gamma, !A \land !B
+  \Sequent \Delta$, ਤਾਂ $\Log{G3c} \Proves[n] !A, !B, \Gamma \Sequent
+  \Delta$।
+  \item \RightR{\lor}: ਜੇਕਰ $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \lor !B$, ਤਾਂ $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A, !B$।
+  \item \LeftR{\lor}: ਜੇਕਰ $\Log{G3c} \Proves[n] !A \lor !B, \Gamma \Sequent
+  \Delta$, ਤਾਂ $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta$ ਅਤੇ $\Log{G3c} \Proves[n] !B, \Gamma \Sequent
+  \Delta$।
+  \item \RightR{\lif}: ਜੇਕਰ $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \lif !B$, ਤਾਂ $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta, !B$।
+  \item \LeftR{\lif}: ਜੇਕਰ $\Log{G3c} \Proves[n] !A \lif !B, \Gamma
+  \Sequent \Delta$, ਤਾਂ $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  !A$ ਅਤੇ $\Log{G3c} \Proves[n] !B, \Gamma \Sequent \Delta$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ~\Log{G3c} ਦੇ ਕਿਸੇ ਵੀ ਨਿਯਮ~$R$ ਲਈ, ਜੇਕਰ $R$ ਦੇ ਸਿੱਟੇ~$S$ ਦਾ ਇੱਕ !!{proof}~$\pi$ ਹੈ, ਤਾਂ ਉਸ ਨਿਯਮ ਦੇ ਅਧਾਰਾਂ $S_i$ ਦੇ !!{proof}s~$\pi_i$ ਵੀ ਹਨ, ਜਿਹਨਾਂ ਲਈ $\pheight{\pi_i}
+\le \pheight{\pi}$ ਹੈ। ਨਿਯਮ \LeftR{\land} ਨੂੰ ਦੇਖੋ: ਮੰਨ ਲਓ ਇੱਕ ਅਜਿਹਾ !!{proof}~$\pi$ ਹੈ ਜਿਸਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $!A \land !B, \Gamma
+\Sequent \Delta$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $!A, !B, \Gamma \Sequent \Delta$ ਦਾ ਇੱਕ ਅਜਿਹਾ !!{proof} $\pi'$ ਹੈ ਜਿਸ ਲਈ $\pheight{\pi'} \le
+\pheight{\pi}$ ਹੈ। ਅਸੀਂ ਇਹ $n = \pheight{\pi}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਕਰਦੇ ਹਾਂ।
+
+ਜੇਕਰ $n = 0$, ਤਾਂ $\pi$ ਸਿਰਫ਼ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਤੋਂ ਬਣਿਆ ਹੈ: $!A \land !B, \Gamma
+\Sequent \Delta$। \Log{G3c} ਵਿੱਚ ਸਵੈ-ਸਿੱਧ $!C, \Gamma
+\Sequent \Delta, !C$ ਦੀ ਸ਼ਕਲ ਦੇ ਹਨ, ਜਿੱਥੇ $!C$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਭਾਵ, $!C$, $!A \land !B$ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਜੇਕਰ $!A \land !B, \Gamma \Sequent \Delta$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ $!C$, $\Gamma$ ਅਤੇ~$\Delta$ ਦੋਹਾਂ ਦਾ !!{element} ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਪਰ ਫਿਰ $!A, !B, \Gamma \Sequent \Delta$ ਵੀ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ, ਅਤੇ ਸਾਨੂੰ ਆਪਣਾ !!{proof}~$\pi'$ ਮਿਲ ਗਿਆ (ਜਿਸਦੀ !!{height} ਵੀ~$0$ ਹੈ)।
+
+ਜੇਕਰ $n>0$, ਤਾਂ ਨਿਗਮਨ ਇੱਕ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਸਾਨੂੰ~$n$ ਲਈ ਦਾਅਵਾ ਸਿੱਧ ਕਰਨਾ ਹੈ, ਪਰ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹ ਉਚਾਈ~$<n$ ਵਾਲੇ ਕਿਸੇ ਵੀ !![obl]{proof} ਲਈ ਸੱਚ ਹੈ, ਭਾਵੇਂ ਸੰਦਰਭ ਵੱਖਰਾ ਹੋਵੇ। ਭਾਵ, ਕਿਸੇ ਵੀ $k<n$ ਅਤੇ ਕਿਸੇ ਵੀ $\Pi$ ਅਤੇ $\Lambda$ ਲਈ, ਜੇਕਰ $!A \land !B, \Pi \Sequent \Lambda$ ਦਾ !!{height}~$k$ ਵਾਲਾ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ $!A, !B, \Pi \Sequent \Lambda$ ਦਾ !!{height}~$\le k$ ਵਾਲਾ ਇੱਕ !!{proof} ਹੈ।
+
+ਦੋ ਸਥਿਤੀਆਂ ਹਨ: ਖੱਬੇ ਪਾਸੇ ਦਾ $!A \land
+!B$ ਜਾਂ ਤਾਂ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਜੇਕਰ ਇਹ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ ਆਖ਼ਰੀ ਕਦਮ \LeftR{\land} ਹੈ ਅਤੇ ਠੀਕ ਉੱਪਰਲਾ ਉਪ-!!{proof}~$\pi_1$, $!A, !B, \Gamma \Sequent \Delta$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਨਤੀਜਾ ਸੱਚ ਹੈ, ਕਿਉਂਕਿ $\pheight{\pi_1} < \pheight{\pi}$।
+
+ਜੇਕਰ $!A \land !B$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ, ਤਾਂ ਕੋਈ ਹੋਰ !!{formula} ਮੁੱਖ ਹੈ ਅਤੇ $!A
+\land !B$ ਆਖ਼ਰੀ ਕਦਮ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਹੈ। ਫਿਰ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਆਖ਼ਰੀ ਨਿਯਮ~$R$ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ। ਇਸ ਤੋਂ ਇੱਕ !!{proof}~$\pi_1'$ ਜਾਂ ਦੋ !!{proof}s~$\pi_1'$ ਅਤੇ~$\pi_2'$ ਮਿਲਦੇ ਹਨ, ਜਿਹਨਾਂ ਦੀ !!{height}, $\pi$ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s ਦੀ ਉਚਾਈ (ਜਾਂ ਉਚਾਈਆਂ) ਨਾਲੋਂ ਵੱਧ ਨਹੀਂ ਹੈ। $\pi_1'$ ਅਤੇ $\pi_2'$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟਾਂ ਦੇ ਖੱਬੇ ਸੰਦਰਭ ਵਿੱਚ $!A \land !B$ ਦੀ ਥਾਂ $!A, !B$ ਹਨ। ਨਿਯਮ~$R$ ਵਰਤੋ ਤਾਂ ਨਿਗਮਨ~$\pi'$ ਮਿਲਦਾ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਮੰਨ ਲਓ $\pi$,~\LeftR{\lif} 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A \land !B, \Gamma' \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A \land !B, \Gamma', !D \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!A \land !B, \Gamma', !C \lif !D \fCenter \Delta$
+\DisplayProof
+\]
+ਇੱਥੇ ਖੱਬੇ ਪਾਸੇ ਦਾ $!C \lif !D$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਅਤੇ ਖੱਬੇ ਪਾਸੇ ਦਾ ਸੰਦਰਭ $!A \land !B, \Gamma'$ ਹੈ (ਭਾਵ, $\Gamma = \Gamma', !C \lif !D$)। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ !!{proof}s $\pi_1'$ ਅਤੇ $\pi_2'$ ਮਿਲਦੇ ਹਨ, ਪਹਿਲਾ $!A \land !B, \Gamma' \Sequent \Delta, !C$ ਦਾ ਅਤੇ ਦੂਜਾ $!A \land !B, \Gamma',
+!D \Sequent \Delta$ ਦਾ। ਇਹ ਦੋ ਸੀਕਵੈਂਟ ਫਿਰ \LeftR{\lif} ਨਿਯਮ ਦੇ ਅਧਾਰ ਬਣ ਸਕਦੇ ਹਨ, ਜਿਸ ਤੋਂ~$\pi'$ ਮਿਲਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!A, !B, \Gamma' \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, \Gamma', !D \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!A, !B, \Gamma', !C \lif !D \fCenter \Delta$
+\DisplayProof
+\]
+ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+\pheight{\pi} & = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1\\
+\pheight{\pi'} & = \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1
+\intertext{ਪਰਿਭਾਸ਼ਾ ਤੋਂ, ਅਤੇ}
+\pheight{\pi_1'} & \le \pheight{\pi_1}\\
+\pheight{\pi_2'} & \le \pheight{\pi_2}
+\intertext{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ। ਇਸ ਲਈ,}
+\pheight{\pi'} & \le \pheight{\pi}.
+\end{align*}
+\end{proof}
+
+\begin{prob}
+\RightR{\lif} ਲਈ \olref{lem:G3c-invert} ਦਾ ਸਬੂਤ ਦਿਓ।
+\end{prob}
+
+\begin{lem}\ollabel{lem:invert-quant}
+ਨਿਯਮ \RightR{\lforall} ਅਤੇ \LeftR{\lexists} ਇਸ ਮਤਲਬ ਵਿੱਚ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਉਲਟਾਉਣਯੋਗ ਹਨ:
+\begin{enumerate}
+  \item ਜੇਕਰ $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  \lforall[x][!A(x)]$, ਤਾਂ $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A(c)$, ਅਤੇ
+  \item ਜੇਕਰ $\Log{G3c} \Proves[n] \lexists[x][!A(x)], \Gamma \Sequent
+  \Delta$, ਤਾਂ $\Log{G3c} \Proves[n] !A(c), \Gamma \Sequent \Delta$,
+\end{enumerate}
+ਕਿਸੇ ਵੀ ਅਜਿਹੇ $c$ ਲਈ ਜੋ ਨਾ $\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ $\Delta$ ਵਿੱਚ, ਅਤੇ ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਨਾ $\lforall[x][!A(x)]$ ਵਿੱਚ, ਦੂਜੀ ਵਿੱਚ ਨਾ $\lexists[x][!A(x)]$ ਵਿੱਚ।
+\end{lem}
+
+\begin{proof}
+  ਅਸੀਂ (1) ਦਿਖਾਉਂਦੇ ਹਾਂ; (2) ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ। ਦਲੀਲ \olref{lem:G3c-invert} ਦੇ ਸਬੂਤ ਵਰਗੀ ਹੈ। ਆਗਮਨ ਕਦਮ ਵਿੱਚ ਫਿਰ ਦੋ ਸਥਿਤੀਆਂ ਹਨ। $\lforall[x][!A(x)]$ ਦੇ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੋਣ ਵਾਲੀ ਸਥਿਤੀ ਫਿਰ ਛੇਤੀ ਨਿੱਬੜ ਜਾਂਦੀ ਹੈ: ਆਖ਼ਰੀ $\RightR{\lforall}$ ਕਦਮ ਦਾ ਅਧਾਰ ਲੋੜੀਂਦੀ ਸ਼ਕਲ $\Gamma
+  \Sequent \Delta, !A(a)$ ਦਾ ਹੈ, ਅਤੇ ਉਸ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}~$\pi_1$ ਲਈ $\pheight{\pi_1} < \pheight{\pi}$ ਹੈ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਤੋਂ ਸਾਨੂੰ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $a$ ਨਾ $\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ $\Delta$ ਵਿੱਚ ਅਤੇ ਨਾ $\lforall[x][!A(x)]$ ਵਿੱਚ। ਕਿਉਂਕਿ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ $\pi_1$ ਬਾਕਾਇਦਾ ਹੈ, ਇਸ ਲਈ \olref[qua]{lem:subst-regular} ਤੋਂ $\Subst{\pi_1}{c}{a}$, $\Gamma \Sequent \Delta, !A(c)$ ਦਾ ਉਸੇ !!{height} ਵਾਲਾ ਇੱਕ !!{proof} ਹੈ।
+
+  ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ $\lforall[x][!A(x)]$ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ; ਕੋਈ ਹੋਰ ਫ਼ਾਰਮੂਲਾ ਮੁੱਖ ਹੈ। ਅਸੀਂ ਫਿਰ ਉਦਾਹਰਣ ਵਜੋਂ ਇੱਕ ਸਥਿਤੀ ਦੇਖਦੇ ਹਾਂ। ਮੰਨ ਲਓ ਆਖ਼ਰੀ ਕਦਮ~\RightR{\land} ਹੈ। $\Delta$ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ !!{formula}~$!B \land !C$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ ਅਤੇ ਉਹ ਮੁੱਖ ਹੈ। !!{proof}~$\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+  ਇੱਥੇ $\Delta = \Delta', !B \land !C$ ਹੈ। ਮੰਨ ਲਓ $c$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ $\Delta$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ; ਤਾਂ ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ $\Delta', !B$ ਜਾਂ $\Delta', !C$ ਵਿੱਚ ਵੀ ਨਹੀਂ ਆਉਂਦਾ। ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ $\pi_1$ ਅਤੇ~$\pi_2$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ। ਸਾਨੂੰ !!{proof}s~$\pi_1'$ ਅਤੇ $\pi_2'$ ਮਿਲਦੇ ਹਨ, ਜਿਹਨਾਂ ਲਈ $\pheight{\pi_1'} \le \pheight{\pi_1}$ ਅਤੇ $\pheight{\pi_2'} \le
+\pheight{\pi_2}$ ਹਨ। $\Gamma \Sequent
+\Delta, !A(c)$ ਦਾ ਲੋੜੀਂਦਾ !!{proof}~$\pi'$ ਇਹ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta', !A(c), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !A(c), !B \land !C$
+\DisplayProof
+\]
+  ਇੱਥੇ $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'})+1 \le \pheight{\pi}$ ਹੈ।
+\end{proof}
+
+\Olref{lem:G3c-invert} ਕੱਟ ਹਟਾਉਣ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਿੱਚ ਅਹਿਮ ਕੰਮ ਕਰਦਾ ਹੈ। ਪਰ ਇਸ ਨਾਲ ਅਸੀਂ ਇਹ ਵੀ ਦਿਖਾ ਸਕਦੇ ਹਾਂ:
+
+\begin{prop}\ollabel{prop:G3c-cont-adm}
+\Log{G1c} ਦੇ ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਵਾਲੇ ਨਿਯਮ \LeftR{\Contraction} ਅਤੇ \RightR{\Contraction}, \Log{G3c} ਵਿੱਚ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਜਾਇਜ਼ ਹਨ।
+\end{prop}
+
+\begin{proof}
+ਅਸੀਂ \RightR{\Contraction} ਅਤੇ \LeftR{\Contraction} ਦੋਹਾਂ ਲਈ ਦਲੀਲ ਇਕੱਠੀ ਦਿੰਦੇ ਹਾਂ। ਮੰਨ ਲਓ $\pi$, \Log{G3c} ਵਿੱਚ $\Gamma \Sequent \Delta, !A, !A$ ਜਾਂ $!A, !A, \Gamma \Sequent
+\Delta$ ਦਾ ਇੱਕ !!{proof} ਹੈ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $\Gamma \Sequent \Delta, !A$ ਦਾ ਅਤੇ ਦੂਜੀ ਵਿੱਚ $!A,
+\Gamma \Sequent \Delta$ ਦਾ~\Log{G3c} ਵਿੱਚ ਇੱਕ !!{proof}~$\pi'$ ਵੀ ਹੈ, ਜਿਸ ਲਈ $\pheight{\pi'} \le
+\pheight{\pi}$ ਹੈ। ਅਸੀਂ ਇਹ $n = \pheight{\pi}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਕਰਦੇ ਹਾਂ।
+
+ਜੇਕਰ $n=0$, ਤਾਂ $\pi$ ਸਿਰਫ਼ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ। ਪਰ ਜੇਕਰ $\Gamma \Sequent \Delta, !A,
+!A$, \Log{G3c} ਦਾ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $\Gamma \Sequent \Delta, !A$ ਵੀ ਹੈ: ਜਾਂ ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ~$!C$, $\Gamma$ ਅਤੇ~$\Delta$ ਦੋਹਾਂ ਦਾ !!{element} ਹੈ, ਜਾਂ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ~$\Gamma$ ਦਾ !!{element} ਹੈ। ਜੇਕਰ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $!A, !A, \Gamma \Sequent
+\Delta$ ਹੈ, ਤਾਂ ਇਹੀ ਦਲੀਲ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+
+ਜੇਕਰ $n>0$, ਤਾਂ $\pi$ ਕਿਸੇ ਨਿਯਮ~$R$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਜੇਕਰ ਇਸ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ $!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ, ਤਾਂ ਅਸੀਂ \olref{lem:G3c-invert} ਦੇ ਸਬੂਤ ਵਾਂਗ ਇੱਕ !!{proof}~$\pi'$ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਆਗਮਨ ਪਰਿਕਲਪਨਾ~$\pi$ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s 'ਤੇ ਲਾਗੂ ਕਰੋ, ਅਤੇ ਫਿਰ ਮਿਲੇ !![obl]{proof} ਜਾਂ !![obl]{proof}s 'ਤੇ ਉਹੀ ਨਿਯਮ~$R$ ਵਰਤੋ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਹੈ: ਜੇਕਰ ਜਾਂ ਤਾਂ $\Pi \Sequent \Lambda, !D,
+!D$ ਦਾ ਜਾਂ $!D, !D, \Pi \Sequent \Lambda$ ਦਾ !!{height}~$k<n$ ਵਾਲਾ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $\Pi \Sequent \Lambda, !D$ ਦਾ ਅਤੇ ਦੂਜੀ ਵਿੱਚ $!D, \Pi \Sequent
+\Lambda$ ਦਾ !!{height}~$\le k$ ਵਾਲਾ ਇੱਕ !!{proof} ਹੈ। (ਧਿਆਨ ਦਿਓ ਕਿ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਉਦੋਂ ਵੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ ਜਦੋਂ ਸੰਦਰਭ ਜਾਂ ਜਿਸ !![obl]{formula} ਦੀਆਂ ਦੋ ਕਾਪੀਆਂ ਨੂੰ ਇੱਕ ਕਰਦੇ ਹਾਂ, ਉਹ $\Gamma$, $\Delta$ ਜਾਂ~$!A$ ਤੋਂ ਵੱਖਰੇ ਹੋਣ!)
+
+ਮਿਸਾਲ ਵਜੋਂ, ਮੰਨ ਲਓ $R$, $\RightR{\land}$ ਹੈ, ਅਤੇ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B, !A, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta', !C, !A, !A$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A, !A$
+\DisplayProof
+\]
+ਇੱਥੇ $\Delta = \Delta', !B \land !C$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ !!{proof}s $\pi_1'$ ਅਤੇ $\pi_2'$ ਮਿਲਦੇ ਹਨ, ਪਹਿਲਾ $\Gamma \fCenter \Delta', !B, !A$ ਦਾ ਅਤੇ ਦੂਜਾ $\Gamma \fCenter \Delta', !C, !A$ ਦਾ। ਇਹਨਾਂ ਲਈ $\pheight{\pi_1'} \le  \pheight{\pi_1}$ ਅਤੇ $\pheight{\pi_2'} \le
+\pheight{\pi_2}$ ਹਨ। !!{proof}~$\pi'$ ਇਹ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta', !C, !A$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+\DisplayProof
+\]
+
+ਜੇਕਰ $!A$ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ ਅਸੀਂ~$\pi$ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s 'ਤੇ ਪਹਿਲਾਂ ਉਲਟਾਉਣ ਵਾਲਾ ਲੈਮਾ (\olref{lem:G3c-invert}), ਫਿਰ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਅਤੇ ਫਿਰ ਨਿਯਮ~$R$ ਮੁੜ ਲਾਗੂ ਕਰਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, ਮੰਨ ਲਓ $\pi$, $\Gamma \Sequent \Delta, !A, !A$ ਕੱਢਦਾ ਹੈ, ਅਤੇ $!A
+\ident (!B \land !C)$ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਹੈ। ਫਿਰ $\pi$ ਇਉਂ ਦਿਸਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+$\pi_1$ 'ਤੇ \olref{lem:G3c-invert} ਲਾਗੂ ਕਰਨ ਨਾਲ $\Gamma \Sequent \Delta, !B, !B$ ਦਾ ਇੱਕ !!{proof}~$\pi_1'$ ਮਿਲਦਾ ਹੈ। (ਇਸ ਤੋਂ $\Gamma \Sequent \Delta, !C, !B$ ਦਾ ਇੱਕ !!{proof} ਵੀ ਮਿਲਦਾ ਹੈ, ਪਰ ਸਾਨੂੰ ਉਸਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।) ਇਸੇ ਤਰ੍ਹਾਂ, \olref{lem:G3c-invert} ਨੂੰ~$\pi_2$ 'ਤੇ ਲਾਗੂ ਕਰਨ ਨਾਲ ਸਾਨੂੰ $\Gamma \Sequent \Delta, !C, !C$ ਦਾ ਇੱਕ !!{proof}~$\pi_2'$ ਮਿਲਦਾ ਹੈ। ਕਿਉਂਕਿ \RightR{\land} ਨੂੰ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਉਲਟਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ $\pheight{\pi_1'} \le  \pheight{\pi_1} < \pheight{\pi}$ ਅਤੇ $\pheight{\pi_2'} \le  \pheight{\pi_2} < \pheight{\pi}$। ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ $\pi_1'$ ਅਤੇ $\pi_2'$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ: !!{proof}s~$\pi_1''$ ਅਤੇ $\pi_2''$ ਹਨ, ਪਹਿਲਾ $\Gamma \Sequent \Delta, !B$ ਦਾ ਅਤੇ ਦੂਜਾ $\Gamma \Sequent \Delta, !C$ ਦਾ। ਇਹਨਾਂ ਲਈ $\pheight{\pi_1''}
+\le \pheight{\pi_1'} \le \pheight{\pi_1}$ ਅਤੇ $\pheight{\pi_2''} \le
+\pheight{\pi_2'} \le \pheight{\pi_2}$ ਹਨ। ਫਿਰ !!{proof}~$\pi'$ ਇਹ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$\Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+ਇੱਥੇ $\pheight{\pi'} \le \pheight{\pi}$ ਹੈ।
+
+ਜਿਹਨਾਂ ਸਥਿਤੀਆਂ ਵਿੱਚ !!{formula} ਮੁੱਖ ਹੈ, ਉਹਨਾਂ ਵਿੱਚ ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਨਿਯਮਾਂ ਲਈ ਸਾਨੂੰ ਖ਼ਾਸ ਧਿਆਨ ਰੱਖਣਾ ਪੈਂਦਾ ਹੈ।
+
+ਮੰਨ ਲਓ $!A \ident \lforall[x][!B(x)]$ ਸੱਜੇ ਪਾਸੇ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਫਿਰ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, \lforall[x][!B(x)], !B(a)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)], \lforall[x][!B(x)]$
+\DisplayProof
+\]
+\olref{lem:invert-quant} ਤੋਂ $\Gamma \fCenter \Delta, !B(c),
+!B(a)$ ਦਾ ਇੱਕ !!{proof}~$\pi_1'$ ਹੈ ਜਿਸਦੀ !!{height} $\le \pheight{\pi_1}$ ਹੈ। ਇਹ ਕਿਸੇ ਵੀ ਅਜਿਹੇ~$c$ ਲਈ ਹੈ ਜੋ $\Gamma \fCenter \Delta,
+\lforall[x][!B(x)], !B(a)$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ $\pi_1'$ ਬਾਕਾਇਦਾ ਹੈ। ਸੋ \olref[qua]{lem:subst-regular} ਤੋਂ !!{proof} $\Subst{\pi_1'}{a}{c}$, $\Gamma \fCenter \Delta, !B(a),
+!B(a)$ ਦਾ ਇੱਕ !!{proof} ਹੈ, ਜਿਸਦੀ !!{height} ਵੀ $\le \pheight{\pi_1}$ ਹੈ। ਹੁਣ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ ਅਤੇ ਸਾਨੂੰ $\Gamma
+\fCenter \Delta, !B(a)$ ਦਾ ਇੱਕ !!{proof}~$\pi_1''$ ਦਿੰਦੀ ਹੈ। ਨਿਯਮ \RightR{\lforall} ਲਾਗੂ ਕਰੋ ਤਾਂ~$\pi'$ ਮਿਲਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B(a)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+ਇੱਥੇ $\pheight{\pi'} \le \pheight{\pi}$ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ $!A \ident \lexists[x][!B(x)]$ ਹੈ ਅਤੇ ਇਹ ਸੱਜੇ ਪਾਸੇ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਫਿਰ $\pi$ ਇਉਂ ਦਿਸਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)], !B(t)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)]$
+\DisplayProof
+\]
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ~$\pi_1$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ ਅਤੇ $\Gamma \Sequent \Delta, \lexists[x][!B(x)],
+!B(t)$ ਦਾ ਇੱਕ !!{proof}~$\pi_1'$ ਹੈ। (ਧਿਆਨ ਦਿਓ ਕਿ ਇੱਥੇ ਉਲਟਾਉਣ ਵਾਲੇ ਕਿਸੇ ਲੈਮੇ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ!) ਫਿਰ !!{proof}~$\pi'$ ਇਹ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta,  \lexists[x][!B(x)], !B(t)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)]$
+\DisplayProof
+\]
+ਇੱਥੇ $\pheight{\pi'} \le \pheight{\pi}$ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\LeftR{\Contraction} ਲਈ \olref{prop:G3c-cont-adm} ਦੇ ਸਬੂਤ ਦਾ ਖਾਕਾ ਦਿਓ। $!A \ident (!B \land !C)$ ਅਤੇ $!A \ident (!B
+\lif !C)$ ਵਾਲੀਆਂ ਸਥਿਤੀਆਂ ਬਾਰੇ ਦੱਸੋ।
+\end{prob}
+
+\begin{prob}
+ਪਰਿਮਾਣਵਾਚਕਾਂ ਵਾਲੀਆਂ ਬਾਕੀ ਸਥਿਤੀਆਂ ਲਈ \LeftR{\Contraction} ਵਾਸਤੇ \olref{prop:G3c-cont-adm} ਦੇ ਸਬੂਤ ਦਾ ਖਾਕਾ ਦਿਓ, ਭਾਵ ਜਿੱਥੇ $!A \ident
+\lforall[x][!B(x)]$ ਅਤੇ ਜਿੱਥੇ $!A \ident \lexists[x][!B(x)]$।
+\end{prob}
+
+
+\end{document}

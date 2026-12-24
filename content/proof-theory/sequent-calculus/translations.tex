@@ -1,0 +1,73 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{seq}{tr}
+
+\olsection{\Log{G1c} ਅਤੇ \Log{G3c} ਵਿਚਕਾਰ ਅਨੁਵਾਦ}
+
+ਅਸੀਂ ਦੱਸਿਆ ਸੀ ਕਿ \Log{G1c} ਅਤੇ \Log{G3c} ਦੋਵੇਂ ਕਲਾਸੀਕਲ ਤਰਕ ਲਈ ਭਰੋਸੇਯੋਗ ਅਤੇ ਪੂਰਨ ਹਨ। ਭਾਵ, ਦੋਵੇਂ ਉਹ ਸਾਰੇ ਅਤੇ ਸਿਰਫ਼ ਉਹੀ ਸੀਕਵੈਂਟ ਕੱਢਦੇ ਹਨ ਜਿਹੜੇ ਹਰੇਕ !![obl]{structure} ਵਿੱਚ ਸੱਚ ਹਨ। ਖ਼ਾਸ ਕਰਕੇ, ਦੋਵੇਂ ਬਿਲਕੁਲ ਉਹੀ ਸੀਕਵੈਂਟ ਕੱਢਦੇ ਹਨ। ਹੁਣ ਅਸੀਂ ਭਰੋਸੇਯੋਗਤਾ ਅਤੇ ਪੂਰਨਤਾ ਦੀਆਂ ਥਿਊਰਮਾਂ ਦਾ ਗੇੜ ਪਾਏ ਬਿਨਾਂ, ਨਿਰੋਲ ਸਬੂਤ ਸਿਧਾਂਤ ਦੇ ਤਰੀਕਿਆਂ ਨਾਲ ਇਹ ਗੱਲ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ। ਅਜਿਹੇ ਸਬੂਤ ਤੋਂ ਸਾਨੂੰ \emph{ਰੂਪਾਂਤਰਨ} (transformations) ਮਿਲਦੇ ਹਨ, ਜਿਹਨਾਂ ਨਾਲ ਅਸੀਂ \Log{G1c} ਦੇ !![obl]{proof}s ਨੂੰ \Log{G3c} ਦੇ !![obl]{proof}s ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ ਅਤੇ \Log{G3c} ਦੇ ਨਿਗਮਨਾਂ ਨੂੰ \Log{G1c} ਦੇ ਨਿਗਮਨਾਂ ਵਿੱਚ ਵੀ।
+
+\begin{prop}
+ਜੇਕਰ $\Log{G1c} \Proves S$, ਤਾਂ $\Log{G3c} \Proves S$।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $\pi$, \Log{G1c} ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ \Log{G3c} ਵਿੱਚ~$S$ ਦਾ ਇੱਕ !!{proof}~$\pi'$ ਹੈ। ਅਸੀਂ ਇਹ $n
+  = \pheight{\pi}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਕਰਦੇ ਹਾਂ।
+
+  ਜੇਕਰ $n = 0$, ਤਾਂ $\pi$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ। ਸਵੈ-ਸਿੱਧ $\lfalse \Sequent
+  \quad$, \Log{G3c} ਵਿੱਚ ਵੀ ਸਵੈ-ਸਿੱਧ ਹੈ (ਸੰਦਰਭ $\Gamma,
+  \Delta$ ਨੂੰ ਖਾਲੀ ਲਓ)। \Log{G3c} ਵਿੱਚ $!A \Sequent !A$ ਦੀ ਸ਼ਕਲ ਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਵਿੱਚ~$!A$ ਕੋਈ ਵੀ ਫ਼ਾਰਮੂਲਾ ਹੋ ਸਕਦਾ ਹੈ, ਸਿਰਫ਼ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੀ ਨਹੀਂ। ਪਰ ਅਸੀਂ \olref[ex]{prop:G3c-axioms} ਵਿੱਚ ਸਿੱਧ ਕੀਤਾ ਸੀ ਕਿ ਅਜਿਹੇ ਸਾਰੇ ਸੀਕਵੈਂਟ~\Log{G3c} ਵਿੱਚ !!{provable}s ਹਨ।
+
+  ਜੇਕਰ $n>0$, ਤਾਂ $\pi$ ਕਿਸੇ ਨਿਯਮ~$R$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਯਕੀਨੀ ਬਣਾਉਂਦੀ ਹੈ ਕਿ ਉਸ ਨਿਯਮ ਦੇ ਅਧਾਰਾਂ ਦੇ !!{proof}s~\Log{G3c} ਵਿੱਚ ਹਨ, ਭਾਵ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s ਦੇ ਅਨੁਵਾਦ~\Log{G3c} ਵਿੱਚ ਹਨ। ਜੇਕਰ ਨਿਯਮ~$R$, \Log{G3c} ਦਾ ਵੀ ਨਿਯਮ ਹੈ, ਤਾਂ ਅਸੀਂ ਇਹ ਨਿਯਮ ਅਧਾਰਾਂ ਦੇ ਅਨੁਵਾਦ ਕੀਤੇ !![obl]{proof}s 'ਤੇ ਵਰਤਦੇ ਹਾਂ। ਜਿਹੜੇ ਨਿਯਮ \Log{G3c} ਦੇ ਨਿਯਮ ਨਹੀਂ ਹਨ, ਉਹਨਾਂ ਬਾਰੇ ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਦਿਖਾ ਚੁੱਕੇ ਹਾਂ ਕਿ ਉਹ ਜਾਇਜ਼ ਤਾਂ ਹਨ ਹੀ। ਸੋ ਜੇਕਰ ਨਿਯਮ~$R$, $\LeftR{\land}$ ਜਾਂ $\RightR{\lor}$ ਸੀ, ਤਾਂ \olref[adm]{prop:lor-G3-adm} ਲਾਗੂ ਕਰੋ। ਜੇਕਰ ਇਹ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦਾ ਨਿਯਮ ਸੀ, ਤਾਂ \olref[adm]{prop:weak-G3c-adm} ਲਾਗੂ ਕਰੋ। ਜੇਕਰ ਇਹ ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦਾ ਨਿਯਮ ਸੀ, ਤਾਂ \olref[inv]{prop:G3c-cont-adm} ਲਾਗੂ ਕਰੋ।
+\end{proof}
+
+\begin{prop}
+ਜੇਕਰ $\Log{G3c} \Proves S$, ਤਾਂ $\Log{G1c} \Proves S$।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ ਫਿਰ $S$ ਦੇ ਇੱਕ !![obl]{proof}~$\pi$ ਦੀ !!{height} 'ਤੇ ਆਗਮਨ ਨਾਲ ਚੱਲਦੇ ਹਾਂ। \Log{G3c} ਦਾ ਹਰੇਕ ਸਵੈ-ਸਿੱਧ~\Log{G1c} ਵਿੱਚ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਤੋਂ, \LeftR{\Weakening} ਅਤੇ \RightR{\Weakening} ਨਿਯਮਾਂ ਨੂੰ ਕਈ ਵਾਰ ਵਰਤ ਕੇ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ:
+\[
+  \Axiom$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter !C$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter \Delta, !C$
+  \DisplayProof
+\qquad
+  \Axiom$\lfalse \fCenter$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  ਜੇਕਰ $\pi$ ਕਿਸੇ ਨਿਯਮ~$R$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਅਧਾਰਾਂ ਦੇ !!{proof}s \Log{G1c} ਵਿੱਚ ਮਿਲਦੇ ਹਨ, ਅਤੇ ਅਸੀਂ ਉਹੀ ਨਿਯਮ~$R$ ਉਹਨਾਂ !![obl]{proof}s 'ਤੇ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਇਸ ਤੋਂ ਛੋਟ \LeftR{\land} ਅਤੇ \RightR{\lor} ਨਿਯਮਾਂ ਨੂੰ ਹੈ, ਜਿਹੜੇ \Log{G1c} ਅਤੇ~\Log{G3c} ਵਿੱਚ ਵੱਖਰੇ ਹਨ। \Log{G3c} ਵਾਲੇ ਰੂਪ \Log{G1c} ਵਿੱਚ ਇਸ ਤਰ੍ਹਾਂ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ:
+\[
+  \Axiom$!A, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+\qquad
+  \Axiom$\Gamma \fCenter \Delta, !A, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !A \lor !B$
+  \RightLabel{\RightR{\Contraction}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

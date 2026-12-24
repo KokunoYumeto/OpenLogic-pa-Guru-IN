@@ -1,0 +1,36 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: completeness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sc}{cpl}
+
+\olsection{ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ}
+
+\begin{thm}\ollabel{thm:completeness}
+  ਜੇਕਰ $\Gamma \Entails !A$, ਤਾਂ $\Gamma \Proves !A$।
+\end{thm}
+
+\begin{proof}
+  ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves/ !A$। ਫਿਰ \olref[lin]{lem:lindenbaum} ਤੋਂ ਅਜਿਹਾ ਪ੍ਰਾਈਮ ਸਮੂਹ~$\Gamma^*
+  \supseteq \Gamma$ ਮਿਲਦਾ ਹੈ ਜਿਸ ਲਈ $\Gamma^* \Proves/ !A$। ਸਮੂਹ $\Gamma^*$ ਦਾ ਕੈਨੋਨੀਕਲ ਮਾਡਲ~$\mModel{M(\Gamma^*)}$ ਦੇਖੋ, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ \olref[mod]{defn:canonical-model} ਵਿੱਚ ਹੈ। ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ $!B \in \Gamma$ ਲਈ $\Gamma^*
+  \Proves !B$। ਧਿਆਨ ਦਿਓ ਕਿ $\Gamma^*(\emptyseq) = \Gamma^*$। ਸੱਚ ਦੇ ਲੈਮੇ (\olref[tru]{lem:truth}) ਤੋਂ ਸਾਨੂੰ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ $!B \in \Gamma$ ਲਈ $\mSat{M(\Gamma^*)}{!B}[\emptyseq]$ ਮਿਲਦਾ ਹੈ ਅਤੇ $\mSat/{M(\Gamma^*)}{!A}[\emptyseq]$ ਵੀ ਮਿਲਦਾ ਹੈ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma
+  \Entails/ !A$।
+\end{proof}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ ਜੇਕਰ ਫ਼ਾਰਮੂਲੇ $!A$ ਵਿੱਚ ਸਿਰਫ਼ !!{propositional variable}s, $\lor$ ਅਤੇ~$\land$ ਆਉਂਦੇ ਹਨ, ਤਾਂ $\Entails/ !A$। ਇਸ ਤੋਂ ਸਿੱਟਾ ਕੱਢੋ ਕਿ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਅਸੀਂ $\lor$ ਅਤੇ~$\land$ ਨਾਲ ਸੰਯੋਜਕ $\lif$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਨਹੀਂ ਦੇ ਸਕਦੇ।
+\end{prob}
+  
+\begin{prob}
+  ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਵਰਤ ਕੇ ਸਿੱਧ ਕਰੋ ਕਿ ਜੇਕਰ $\Proves !A \lor !B$, ਤਾਂ ਜਾਂ ਤਾਂ $\Proves !A$ ਜਾਂ $\Proves !B$। (ਇਸ਼ਾਰਾ: ਮੰਨ ਲਓ ਕਿ $\mSat/{M_1}{!A}$ ਅਤੇ $\mSat/{M_2}{!B}$, ਅਤੇ ਅਜਿਹਾ ਨਵਾਂ ਮਾਡਲ $\mModel{M}$ ਬਣਾਓ ਜਿਸ ਲਈ $\mSat/{M}{!A \lor !B}$।)
+\end{prob}
+  
+\begin{prob} 
+  ਦਿਖਾਓ ਕਿ ਜੇਕਰ $\mModel{M}$ ਰੇਖੀ ਕ੍ਰਮ ਵਾਲਾ ਸੰਬੰਧ-ਮਾਡਲ ਹੈ, ਤਾਂ $\mSat{M}{(!A \lif !B)\lor(!B \lif !A)}$।
+\end{prob}
+
+\end{document}

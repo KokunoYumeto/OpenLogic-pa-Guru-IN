@@ -1,0 +1,181 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: construction-of-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{com}{mod}}
+      {\olfileid[pa]{pl}{com}{mod}}
+
+\olsection{ਮਾਡਲ ਬਣਾਉਣਾ}
+
+\begin{explain}
+\iftag{FOL}{ਅਜੇ ਸਾਨੂੰ $\eq$ ਦੀ ਫ਼ਿਕਰ ਨਹੀਂ, ਭਾਵ ਅਸੀਂ ਸਿਰਫ਼ ਇਹ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ !![obl]{sentence}s ਦਾ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma$, ਜਿਸ ਵਿੱਚ~$\eq$ ਨਹੀਂ ਆਉਂਦਾ, ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਪਹਿਲਾਂ ਅਸੀਂ~$\Gamma$ ਨੂੰ ਅਜਿਹੇ ਸਮੂਹ~$\Gamma^*$ ਤੱਕ ਵਧਾਉਂਦੇ ਹਾਂ ਜੋ ਅਵਿਰੋਧੀ ਹੈ, !!{complete} ਹੈ ਅਤੇ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਮਾਡਲ~$\Struct{M(\Gamma^*)}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸੌਖੀ ਹੈ: ਪ੍ਰਾਂਤ ਵਜੋਂ ਅਸੀਂ~$\Lang{L'}$ ਦੇ ਬੰਦ ਪਦਾਂ ਦਾ ਸਮੂਹ ਲੈਂਦੇ ਹਾਂ। ਹਰੇਕ !![obl]{constant} ਨੂੰ ਅਸੀਂ ਉਹੀ ਚਿੰਨ੍ਹ ਮੁੱਲ ਵਜੋਂ ਦਿੰਦੇ ਹਾਂ। ਅਤੇ ਇਸ ਤੋਂ ਵਿਆਪਕ ਤੌਰ 'ਤੇ ਅਸੀਂ ਇਹ ਪੱਕਾ ਕਰਦੇ ਹਾਂ ਕਿ ਹਰੇਕ ਬੰਦ ਪਦ~$t$ ਲਈ $\Value{t}{M(\Gamma^*)} = t$। ਅਸੀਂ !![obl]{predicate}s ਨੂੰ ਇੰਝ ਫੈਲਾਅ ਦਿੰਦੇ ਹਾਂ ਕਿ ਪਰਮਾਣੂ !!{sentence}, $\Struct{M(\Gamma^*)}$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ~$\Gamma^*$ ਵਿੱਚ ਹੋਵੇ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਸ ਨਾਲ~$\Gamma^*$ ਦੇ ਸਾਰੇ ਪਰਮਾਣੂ !!{sentence}s, $\Struct{M(\Gamma^*)}$ ਵਿੱਚ ਸੱਚ ਹੋਣਗੇ। ਜੇ ਜਿਸ $\Gamma^*$ ਤੋਂ ਅਸੀਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ ਉਹ ਅਵਿਰੋਧੀ, ਪੂਰਨ ਅਤੇ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ, ਤਾਂ ਬਾਕੀ ਵਾਕ ਵੀ ਸੱਚ ਹੋਣਗੇ।}{ਹੁਣ ਅਸੀਂ ਅਜਿਹੀ !![obl]{valuation} ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ ਹਰੇਕ $!A \in \Gamma$ ਸੱਚ ਹੋਵੇ। ਇਸ ਲਈ ਪਹਿਲਾਂ ਅਸੀਂ ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ ਵਰਤਦੇ ਹਾਂ: ਸਾਨੂੰ ਪੂਰਨ ਅਵਿਰੋਧੀ ਸਮੂਹ $\Gamma^* \supseteq
+  \Gamma$ ਮਿਲਦਾ ਹੈ। ਫਿਰ ਅਸੀਂ~$\Gamma^*$ ਦੇ !![obl]{propositional variable}s ਤੋਂ~$\pAssign v(\Gamma^*)$ ਤੈਅ ਕਰਦੇ ਹਾਂ।}
+\end{explain}
+
+\iftag{FOL}{%
+\begin{defn}[ਪਦਾਂ ਦਾ ਮਾਡਲ]
+\ollabel{defn:termmodel}
+ਮੰਨ ਲਓ $\Gamma^*$ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ !![obl]{sentence}s ਦਾ !!{complete} ਅਵਿਰੋਧੀ ਸਮੂਹ ਹੈ ਜੋ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ। $\Gamma^*$ ਦਾ \emph{ਪਦਾਂ ਦਾ ਮਾਡਲ} (term model)~$\Struct M(\Gamma^*)$ ਉਹ !!{structure} ਹੈ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{enumerate}
+\item !!{domain}~$\Domain{M(\Gamma^*)}$ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਸਾਰੇ ਬੰਦ ਪਦਾਂ ਦਾ ਸਮੂਹ ਹੈ।
+\item !![obl]{constant} $c$ ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ਵਿੱਚ ਉਸਨੂੰ ਖ਼ੁਦ $c$ ਹੀ ਮਿਲਦਾ ਹੈ: $\Assign{c}{M(\Gamma^*)} = c$।
+\item !![obl]{function}~$f$ ਨੂੰ ਅਸੀਂ ਉਹ ਫਲਨ ਦਿੰਦੇ ਹਾਂ ਜਿਸਨੂੰ ਬੰਦ ਪਦ $t_1$, \dots, $t_n$ ਇਨਪੁੱਟ ਵਜੋਂ ਦੇਈਏ, ਤਾਂ ਉਸਦਾ ਮੁੱਲ ਬੰਦ ਪਦ $f(t_1, \dots, t_n)$ ਹੋਵੇ:
+\[
+\Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) = f(t_1,\dots, t_n)
+\]
+\item ਜੇਕਰ $R$ ਇੱਕ $n$ ਥਾਵਾਂ ਵਾਲਾ !!{predicate} ਹੈ, ਤਾਂ
+\[
+  \tuple{t_1, \dots,
+  t_n} \in \Assign{R}{M(\Gamma^*)} \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \Atom{R}{t_1, \dots,
+    t_n} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{defn}
+}{%
+\begin{defn}
+\ollabel{defn:termmodel}
+ਮੰਨ ਲਓ $\Gamma^*$, !![obl]{formula}s ਦਾ ਪੂਰਨ ਅਵਿਰੋਧੀ ਸਮੂਹ ਹੈ। ਫਿਰ ਅਸੀਂ ਲੈਂਦੇ ਹਾਂ:
+\[
+\pAssign v(\Gamma^*)(p) = \begin{cases}
+  \True & \text{ਜੇਕਰ $p \in \Gamma^*$}\\
+  \False & \text{ਜੇਕਰ $p \notin \Gamma^*$}
+  \end{cases}
+\]
+\end{defn}
+}
+
+\iftag{FOL}{%
+ਹੁਣ ਅਸੀਂ ਪਰਖਾਂਗੇ ਕਿ ਸੱਚਮੁੱਚ $\Value{t}{M(\Gamma^*)} = t$ ਹੈ।
+
+\begin{lem}
+\ollabel{lem:val-in-termmodel} ਮੰਨ ਲਓ $\Struct M(\Gamma^*)$, \olref{defn:termmodel} ਵਿੱਚ ਦਿੱਤਾ ਪਦਾਂ ਦਾ ਮਾਡਲ ਹੈ। ਫਿਰ $\Value{t}{M(\Gamma^*)} = t$।
+\end{lem}
+\begin{proof}
+ਸਬੂਤ $t$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਹੈ। ਪਹਿਲਾ ਕਦਮ, ਜਦੋਂ $t$ ਇੱਕ !!{constant} ਹੈ, ਪਦਾਂ ਦੇ ਮਾਡਲ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਸਿੱਧਾ ਮਿਲਦਾ ਹੈ। ਆਗਮਨ ਕਦਮ ਲਈ ਮੰਨ ਲਓ $t_1, \ldots, t_n$ ਅਜਿਹੇ ਬੰਦ ਪਦ ਹਨ ਜਿਹਨਾਂ ਲਈ $\Value{t_i}{M(\Gamma^*)} = t_i$, ਅਤੇ $f$ ਇੱਕ $n$ ਥਾਵਾਂ ਵਾਲਾ !!{function} ਹੈ। ਫਿਰ
+\begin{align*}
+\Value{f(t_1,\ldots,t_n)}{M(\Gamma^*)} &= \Assign{f}{M(\Gamma^*)}(\Value{t_1}
+ {M(\Gamma^*)}, 
+\ldots, \Value{t_n}{M(\Gamma^*)}) \\
+&= \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) \\
+&= f(t_1,\dots, t_n),
+\end{align*}
+ਸੋ ਆਗਮਨ ਨਾਲ ਇਹ ਹਰੇਕ ਬੰਦ ਪਦ~$t$ ਲਈ ਸੱਚ ਹੈ।
+\end{proof}
+}
+
+\iftag{FOL}{%
+\begin{explain}
+  \iftag{prvEx}{ਹੋ ਸਕਦਾ ਹੈ ਕਿ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣਿਆ !!{sentence}~$\lexists[x][!A(x)]$ ਸੱਚ ਹੋਵੇ, ਪਰ ਉਸਦਾ ਕੋਈ ਵੀ ਨਮੂਨਾ~$!A(t)$ ਉਸ ਵਿੱਚ ਸੱਚ ਨਾ ਹੋਵੇ।}{}
+  \iftag{prvAll}{ਹੋ ਸਕਦਾ ਹੈ ਕਿ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣੇ !![obl]{sentence}~$\lforall[x][!A(x)]$ ਦੇ ਸਾਰੇ ਨਮੂਨੇ~$!A(t)$ ਸੱਚ ਹੋਣ, ਪਰ~$\lforall[x][!A(x)]$ ਖ਼ੁਦ ਸੱਚ ਨਾ ਹੋਵੇ।}{} ਇਹ ਇਸ ਕਰਕੇ ਹੈ ਕਿ ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ~$\Domain{M}$ ਦਾ ਹਰੇਕ !!{element} ਕਿਸੇ ਬੰਦ ਪਦ ਦਾ ਮੁੱਲ ਹੋਵੇ (ਹੋ ਸਕਦਾ ਹੈ $\Struct{M}$ ਨਾਵਾਂ ਵਾਲੀ ਨਾ ਹੋਵੇ)। ਇਸੇ ਕਰਕੇ ਅਸੀਂ ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੇ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਚਲ-ਨਿਯੁਕਤੀਆਂ ਰਾਹੀਂ ਦਿੰਦੇ ਹਾਂ। ਪਰ ਸਾਡੇ ਪਦਾਂ ਦੇ ਮਾਡਲ~$\Struct{M(\Gamma^*)}$ ਲਈ ਇਸਦੀ ਲੋੜ ਨਹੀਂ ਪਵੇਗੀ, ਕਿਉਂਕਿ ਇਹ ਨਾਵਾਂ ਵਾਲਾ ਹੈ। ਅਗਲਾ ਨਤੀਜਾ ਇਹੀ ਗੱਲ ਕਹਿੰਦਾ ਹੈ।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:quant-termmodel}
+ਮੰਨ ਲਓ $\Struct M(\Gamma^*)$, \olref{defn:termmodel} ਵਿੱਚ ਦਿੱਤਾ ਪਦਾਂ ਦਾ ਮਾਡਲ ਹੈ।
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਬੰਦ ਪਦ~$t$ ਲਈ $\Sat{M(\Gamma^*)}{!A(t)}$।}{}
+\tagitem{prvAll}{$\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਬੰਦ ਪਦ~$t$ ਲਈ $\Sat{M(\Gamma^*)}{!A(t)}$।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{%
+  \iftag{probEx}{ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।}{\olref[syn][ass]{prop:sat-quant} ਤੋਂ $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $\Sat{M(\Gamma^*)}{!A(x)}[s]$। ਕਿਉਂਕਿ $\Domain{M(\Gamma^*)}$ ਭਾਸ਼ਾ~$\Lang{L}$ ਦੇ ਬੰਦ ਪਦਾਂ ਤੋਂ ਬਣਦੀ ਹੈ, ਇਸ ਲਈ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਬੰਦ ਪਦ~$t$ ਹੈ ਜਿਸ ਲਈ $s(x) = t$ ਅਤੇ $\Sat{M(\Gamma^*)}{!A(x)}[s]$। \olref[fol][syn][ext]{prop:ext-formulas} ਤੋਂ $\Sat{M(\Gamma^*)}{!A(x)}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M(\Gamma^*)}{!A(t)}[s]$। ਇੱਥੇ $s(x) = t$। \olref[fol][syn][ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M(\Gamma^*)}{!A(t)}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M(\Gamma^*)}{!A(t)}$, ਕਿਉਂਕਿ $!A(t)$ ਇੱਕ ਵਾਕ ਹੈ।}}{}
+\tagitem{prvAll}{%
+  \iftag{probAll}{ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।}{\olref[syn][ass]{prop:sat-quant} ਤੋਂ $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਲਈ $\Sat{M(\Gamma^*)}{!A(x)}[s]$। ਯਾਦ ਕਰੋ ਕਿ $\Domain{M(\Gamma^*)}$ ਭਾਸ਼ਾ~$\Lang{L}$ ਦੇ ਬੰਦ ਪਦਾਂ ਤੋਂ ਬਣਦੀ ਹੈ। ਸੋ ਹਰੇਕ ਬੰਦ ਪਦ~$t$ ਲਈ $s(x) = t$ ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ, ਅਤੇ ਕਿਸੇ ਵੀ ਚਲ-ਨਿਯੁਕਤੀ ਲਈ $s(x)$ ਇੱਕ ਬੰਦ ਪਦ~$t$ ਹੈ। \olref[fol][syn][ext]{prop:ext-formulas} ਤੋਂ $\Sat{M(\Gamma^*)}{!A(x)}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M(\Gamma^*)}{!A(t)}[s]$। ਇੱਥੇ $s(x) = t$। \olref[fol][syn][ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M(\Gamma^*)}{!A(t)}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M(\Gamma^*)}{!A(t)}$, ਕਿਉਂਕਿ $!A(t)$ ਇੱਕ ਵਾਕ ਹੈ।}}{}
+\end{tagenumerate}
+\end{proof}
+}{}
+
+\tagprob[FOL]{probEx,probAll}
+\begin{prob}
+\olref[fol][com][mod]{prop:quant-termmodel} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{lem}[ਸੱਚ ਦਾ ਲੈਮਾ]
+\ollabel{lem:truth} \iftag{FOL}{ਮੰਨ ਲਓ $!A$ ਵਿੱਚ~$\eq$ ਨਹੀਂ ਹੈ। ਫਿਰ}{}
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma^*$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦੋਵੇਂ ਦਿਸ਼ਾਵਾਂ ਇਕੱਠੀਆਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}
+  {ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\iftag{FOL}{\Sat/{M(\Gamma^*)}{\lfalse}}{\pSat/{v(\Gamma^*)}{\lfalse}}$। ਦੂਜੇ ਪਾਸੇ, $\lfalse \notin
+    \Gamma^*$, ਕਿਉਂਕਿ $\Gamma^*$ ਅਵਿਰੋਧੀ ਹੈ।}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}
+  {ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\ltrue}$। ਦੂਜੇ ਪਾਸੇ, $\ltrue \in
+    \Gamma^*$, ਕਿਉਂਕਿ $\Gamma^*$ ਅਵਿਰੋਧੀ ਅਤੇ !!{complete} ਹੈ, ਅਤੇ $\Gamma^* \Proves \ltrue$।}}{}
+
+\tagitem{FOL}{\indcase{!A}{R(t_1, \dots, t_n)}
+  {$\Sat{M(\Gamma^*)}{\Atom{R}{t_1, \dots, t_n}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\tuple{t_1,
+      \dots, t_n} \in \Assign{R}{M(\Gamma^*)}$ (ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)। ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $R(t_1, \dots, t_n) \in \Gamma^*$ (ਜਿਵੇਂ ਅਸੀਂ $\Struct
+    M(\Gamma^*)$ ਨੂੰ ਬਣਾਇਆ ਹੈ)।}}{\indcase{!A}{p}{$\pSat{v(\Gamma^*)}{p}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\pAssign v(\Gamma^*)(p) = \True$ (ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)। ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $p \in \Gamma^*$ (ਜਿਵੇਂ ਅਸੀਂ $\pAssign v(\Gamma^*)$ ਨੂੰ ਬਣਾਇਆ ਹੈ)।}}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ (ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \notin \Gamma^*$। ਕਿਉਂਕਿ $\Gamma^*$ ਅਵਿਰੋਧੀ ਅਤੇ !!{complete} ਹੈ, ਇਸ ਲਈ $!B
+    \notin \Gamma^*$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lnot !B \in \Gamma^*$।}}{}
+
+\tagitem{prvAnd}{%
+\iftag{probAnd}{%
+  \indcase!{!A}{!B \land !C}{}}{%
+  \indcase{!A}{!B \land
+    !C}{$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ ਅਤੇ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ ਦੋਵੇਂ ਸੱਚ ਹਨ (ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)। ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \in \Gamma^*$ ਅਤੇ $!C \in
+    \Gamma^*$ ਦੋਵੇਂ ਸੱਚ ਹਨ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)। \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and} ਤੋਂ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $(!B \land !C) \in \Gamma^*$।}}}{}
+
+\tagitem{prvOr}{%
+\iftag{probOr}{%
+  \indcase!{!A}{!B \lor !C}{}}{%
+  \indcase{!A}{!B \lor !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ ਜਾਂ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)। ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \in \Gamma^*$ ਜਾਂ $!C \in \Gamma^*$ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)। ਅਤੇ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $(!B
+    \lor !C) \in \Gamma^*$ (\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or} ਤੋਂ)।}}}{}
+
+\tagitem{prvIf}{%
+\iftag{probIf}{%
+  \indcase!{!A}{!B \lif !C}{}}{%
+  \indcase{!A}{!B \lif !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\iftag{FOL}{\Sat/{M(\Gamma^*)}}{\pSat/{v(\Gamma^*)}}{!B}$ ਜਾਂ $\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)। ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \notin \Gamma^*$ ਜਾਂ $!C \in
+    \Gamma^*$ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)। ਅਤੇ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $(!B
+    \lif !C) \in \Gamma^*$ (\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} ਤੋਂ)।}}}{}
+
+\iftag{FOL}{%
+\tagitem{prvAll}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
+    \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਪਦ~$t$ ਲਈ $\Sat{M(\Gamma^*)}{!B(t)}$ (\olref{prop:quant-termmodel})। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਪਦ~$t$ ਲਈ $!B(t) \in \Gamma^*$। ਅਤੇ \olref[hen]{prop:saturated-instances} ਤੋਂ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lforall[x][!A(x)] \in \Gamma^*$।}}}{}
+
+\tagitem{prvEx}{%
+  \iftag{probEx}{%
+    \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
+    \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਦ~$t$ ਲਈ $\Sat{M(\Gamma^*)}{!B(t)}$ (\olref{prop:quant-termmodel})। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਦ~$t$ ਲਈ $!B(t) \in \Gamma^*$। \olref[hen]{prop:saturated-instances} ਤੋਂ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lexists[x][!B(x)] \in \Gamma^*$।}}}{}
+}{}
+\end{enumerate}
+\end{proof}
+
+
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
+
+\begin{prob}
+\olref[fol][com][mod]{lem:truth} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\tagendprob
+
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
+
+\begin{prob}
+\olref[pl][com][mod]{lem:truth} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\tagendprob
+
+\end{document}

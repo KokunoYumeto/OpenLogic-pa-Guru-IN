@@ -1,0 +1,98 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{seq}{der}}
+      {\olfileid[pa]{pl}{seq}{der}}
+
+\olsection{\usetoken{P}{derivation}}
+
+\begin{explain}
+ਅਸੀਂ ਦੱਸ ਦਿੱਤਾ ਹੈ ਕਿ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਦੀ ਸ਼ਕਲ ਕਿਹੋ ਜਿਹੀ ਹੁੰਦੀ ਹੈ, ਅਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਵੀ ਦੇ ਦਿੱਤੇ ਹਨ। ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ !!{derivation}s ਇਹਨਾਂ ਤੋਂ ਆਗਮਨ ਰਾਹੀਂ ਬਣਦੇ ਹਨ: ਹਰੇਕ !!{derivation} ਜਾਂ ਤਾਂ ਇਕੱਲਾ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੈ, ਜਾਂ ਇੱਕ ਜਾਂ ਦੋ !![obl]{derivation}s ਤੋਂ ਬਣਦਾ ਹੈ ਜਿਹਨਾਂ ਤੋਂ ਪਿੱਛੋਂ ਇੱਕ ਕਦਮ ਹੈ।
+\end{explain}
+
+\begin{defn}[$\Log{LK}$ ਵਿੱਚ !!{derivation}]
+ਸੀਕਵੈਂਟ~$S$ ਦਾ \emph{$\Log{LK}$-!!{derivation}} (LK-derivation) ਸੀਕਵੈਂਟਾਂ ਦਾ ਇੱਕ ਸੀਮਿਤ ਰੁੱਖ ਹੈ ਜੋ ਹੇਠਲੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+\begin{enumerate}
+\item ਰੁੱਖ ਦੇ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹਨ।
+\item ਰੁੱਖ ਦਾ ਸਭ ਤੋਂ ਹੇਠਲਾ ਸੀਕਵੈਂਟ~$S$ ਹੈ।
+\item ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟਾਂ ਤੋਂ ਬਿਨਾਂ ਰੁੱਖ ਦਾ ਹਰੇਕ ਸੀਕਵੈਂਟ ਅਜਿਹੇ ਕਦਮ ਦਾ ਸਿੱਟਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ ਠੀਕ ਵਰਤਿਆ ਗਿਆ ਹੈ। ਉਸ ਕਦਮ ਦੇ ਅਧਾਰ ਉਹ ਸੀਕਵੈਂਟ ਹਨ ਜੋ ਰੁੱਖ ਵਿੱਚ ਉਸਦੇ ਠੀਕ ਉੱਪਰ ਹਨ।
+\end{enumerate}
+ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $S$ ਉਸ !![obl]{derivation} ਦਾ \emph{ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ} (end-sequent) ਹੈ। ਅਸੀਂ ਇਹ ਵੀ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਸੀਕਵੈਂਟ $S$ \emph{$\Log{LK}$ ਵਿੱਚ !!{derivable}} ਹੈ (derivable in LK), ਜਾਂ ਇਉਂ ਕਹਿ ਲਓ ਕਿ ਇਹ $\Log{LK}$-!!{derivable} ਹੈ।
+\end{defn}
+
+\begin{ex}
+ਹਰੇਕ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ, ਜਿਵੇਂ $!C \Sequent !C$, ਆਪਣੇ ਆਪ ਵਿੱਚ ਇੱਕ !!{derivation} ਹੈ। ਇਸ ਤੋਂ ਕੋਈ ਨਿਯਮ ਵਰਤ ਕੇ ਨਵਾਂ !!{derivation} ਬਣਾ ਸਕਦੇ ਹਾਂ, ਜਿਵੇਂ ਨਿਯਮ $\LeftR{\Weakening}$ ਵਰਤ ਕੇ:
+\begin{prooftree}
+\Axiom$ \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\end{prooftree}
+ਪਰ ਨਿਯਮ ਵਿਆਪਕ ਹੈ: ਇਸ ਵਿੱਚ ਵਾਕ $!A$ ਦੀ ਥਾਂ ਕੋਈ ਵੀ !!{sentence} ਰੱਖ ਸਕਦੇ ਹਾਂ, ਮਿਸਾਲ ਵਜੋਂ~$!D$ ਵੀ। ਜੇ ਅਧਾਰ ਸਾਡੇ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ $!C \Sequent !C$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ, ਤਾਂ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\Gamma$ ਅਤੇ $\Delta$ ਦੋਵੇਂ ਬੱਸ~$!C$ ਹਨ, ਅਤੇ ਸਿੱਟਾ ਫਿਰ $!D, !C \Sequent !C$ ਹੋਵੇਗਾ। ਸੋ ਇਹ ਇੱਕ !!{derivation} ਹੈ:
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\end{prooftree}
+ਹੁਣ ਅਸੀਂ ਕੋਈ ਹੋਰ ਨਿਯਮ ਵਰਤ ਸਕਦੇ ਹਾਂ, ਜਿਵੇਂ $\LeftR{\Exchange}$, ਜਿਸ ਨਾਲ ਖੱਬੇ ਪਾਸੇ ਦੋ !![obl]{sentence}s ਦੀਆਂ ਥਾਵਾਂ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਸੋ ਇਹ ਵੀ ਨਿਯਮਾਂ ਮੁਤਾਬਕ !!{derivation} ਹੈ:
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\end{prooftree}
+ਇਹ ਨਿਯਮ ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਦਿੱਤਾ ਸੀ:
+\begin{prooftree}
+\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta,$
+\end{prooftree}
+ਇੱਥੇ ਜਦੋਂ ਅਸੀਂ ਨਿਯਮ ਵਰਤਿਆ, ਤਾਂ $\Gamma$ ਅਤੇ $\Pi$ ਦੋਵੇਂ ਖਾਲੀ ਸਨ, $\Delta$ ਸੀ $!C$, ਅਤੇ $!A$ ਦੀ ਥਾਂ $!D$ ਸੀ ਅਤੇ $!B$ ਦੀ ਥਾਂ~$!C$। ਲਗਭਗ ਇਸੇ ਤਰ੍ਹਾਂ ਅਸੀਂ ਇਹ ਵੀ ਦੇਖਦੇ ਹਾਂ ਕਿ
+\begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\end{prooftree}
+ਇੱਕ !!{derivation} ਹੈ। ਹੁਣ ਅਸੀਂ ਇਹਨਾਂ ਦੋਹਾਂ !![obl]{derivation}s ਨੂੰ ਲੈ ਕੇ ਨਿਯਮ $\RightR{\land}$ ਨਾਲ ਜੋੜ ਸਕਦੇ ਹਾਂ। ਉਹ ਨਿਯਮ ਇਹ ਸੀ:
+\begin{prooftree}
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\end{prooftree}
+ਸਾਡੀ ਸਥਿਤੀ ਵਿੱਚ ਨਿਯਮ ਦੇ ਅਧਾਰ ਉਹਨਾਂ !![obl]{derivation}s ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟਾਂ ਨਾਲ ਮੇਲ ਖਾਣੇ ਚਾਹੀਦੇ ਹਨ ਜੋ ਇਹਨਾਂ ਅਧਾਰਾਂ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\Gamma$ ਵਿੱਚ $!C, !D$ ਹਨ, $\Delta$ ਖਾਲੀ ਹੈ, $!A$ ਦੀ ਥਾਂ $!C$ ਹੈ ਅਤੇ $!B$ ਦੀ ਥਾਂ $!D$ ਹੈ। ਸੋ ਕਦਮ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਹੋਵੇ, ਤਾਂ ਸਿੱਟਾ ਇਹ ਹੈ: $!C, !D \Sequent !C
+\land !D$।
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !C \land !D $
+\end{prooftree}
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਅਸੀਂ ਅਧਾਰਾਂ ਦਾ ਕ੍ਰਮ ਉਲਟਾ ਵੀ ਕਰ ਸਕਦੇ ਹਾਂ। ਫਿਰ $!A$ ਦੀ ਥਾਂ $!D$ ਹੋਵੇਗਾ ਅਤੇ $!B$ ਦੀ ਥਾਂ~$!C$।
+\begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !D \land !C $
+\end{prooftree}
+\end{ex}
+
+\end{document}

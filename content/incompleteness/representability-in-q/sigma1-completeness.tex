@@ -1,0 +1,153 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: sigma1-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{inp}{s1c}
+\olsection{\texorpdfstring{$\Sigma_1$}{Sigma-1} ਪੂਰਨਤਾ}
+
+ਭਾਵੇਂ $\Th{Q}$ ਅਤੇ ਇਸਦੇ ਅਵਿਰੋਧੀ, ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਬਣ ਸਕਣ ਵਾਲੇ ਵੱਡੇ ਸਿਧਾਂਤ ਅਪੂਰਨ ਹਨ, ਅਸੀਂ ਦੇਖਿਆ ਹੈ ਕਿ $\Th{Q}$ ਸੰਖਿਆ-ਪਦਾਂ ਬਾਰੇ ਕਈ ਬੁਨਿਆਦੀ ਗੱਲਾਂ ਕੱਢ ਲੈਂਦਾ ਹੈ। ਅਸਲ ਵਿੱਚ ਇਹ ਗੱਲ ਕਾਫ਼ੀ ਦੂਰ ਤੱਕ ਵਧਾਈ ਜਾ ਸਕਦੀ ਹੈ। ਇਹ ਸਮਝਣ ਲਈ ਕਿ~$\Th{Q}$ ਵਿੱਚ ਕੀ ਕੁਝ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਅਸੀਂ $\Delta_0$, $\Sigma_1$ ਅਤੇ $\Pi_1$ !![obl]{formula}s ਦੀ ਜਾਣ-ਪਛਾਣ ਕਰਾਉਂਦੇ ਹਾਂ। ਮੋਟੇ ਤੌਰ 'ਤੇ, $\Sigma_1$ !!{formula} ਉਹ ਹੈ ਜੋ $\lexists[x][!B(x)]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੋਵੇ, ਜਿੱਥੇ $!B$ ਸਿਰਫ਼ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਅਤੇ ਹੱਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ ਬਣਿਆ ਹੋਵੇ। ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਜੇਕਰ $!A$ ਇੱਕ $\Sigma_1$ !!{sentence} ਹੈ ਜੋ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ $\Th{Q} \Proves !A$ (\olref{thm:sigma1-completeness})।
+
+\begin{defn}
+\ollabel{defn:bd-quant}
+$\lexists[x][(x < t \land !A(x))]$ ਦੀ ਸ਼ਕਲ ਦੇ ਫ਼ਾਰਮੂਲੇ ਨੂੰ \emph{ਹੱਦ ਨਾਲ ਹੋਂਦ ਵਾਲਾ !!{formula}} (bounded existential formula) ਕਹਿੰਦੇ ਹਨ। ਇੱਥੇ $t$ ਕੋਈ ਵੀ ਪਦ ਹੈ ਅਤੇ ਰਿਵਾਜ ਮੁਤਾਬਕ ਅਸੀਂ ਇਸ ਫ਼ਾਰਮੂਲੇ ਨੂੰ $\bexists{x < t}{!A(x)}$ ਲਿਖਦੇ ਹਾਂ।
+$\lforall[x][(x < t \lif !A(x))]$ ਦੀ ਸ਼ਕਲ ਦੇ ਫ਼ਾਰਮੂਲੇ ਨੂੰ \emph{ਹੱਦ ਨਾਲ ਹਰੇਕ ਵਾਲਾ !!{formula}} (bounded universal formula) ਕਹਿੰਦੇ ਹਨ। ਇੱਥੇ $t$ ਕੋਈ ਵੀ ਪਦ ਹੈ ਅਤੇ ਰਿਵਾਜ ਮੁਤਾਬਕ ਅਸੀਂ ਇਸ ਫ਼ਾਰਮੂਲੇ ਨੂੰ $\bforall{x < t}{!A(x)}$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:delta0-sigma1-pi1-frm}
+ਜੇਕਰ !!{formula} $!B$ ਪਰਮਾਣੂ !![obl]{formula}s ਤੋਂ ਸਿਰਫ਼ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਅਤੇ ਹੱਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ ਬਣਿਆ ਹੋਵੇ, ਤਾਂ ਉਹ $\Delta_0$ ਹੈ।
+ਜੇਕਰ $!A \ident \lexists[x][!B(x)]$ ਅਤੇ $!B$, $\Delta_0$ ਹੈ, ਤਾਂ !!{formula} $!A$, $\Sigma_1$ ਹੈ।
+ਜੇਕਰ $!A \ident \lforall[x][!B(x)]$ ਅਤੇ $!B$, $\Delta_0$ ਹੈ, ਤਾਂ !!{formula} $!A$, $\Pi_1$ ਹੈ।
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:q-proves-clterm-id} ਮੰਨ ਲਓ ਕਿ $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ ਅਤੇ $\Value{t}{N} = n$। ਤਾਂ $\Th{Q} \Proves \eq[t][\num n]$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਪਦ~$t$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਇਹ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ $\Value{\Obj 0}{N} = 0$, ਅਤੇ $\Th{Q} \Proves \eq[\Obj 0][\num 0]$, ਕਿਉਂਕਿ $\num 0 \ident \Obj 0$।
+ਆਗਮਨ ਕਦਮ ਲਈ ਮੰਨ ਲਓ ਕਿ $t_1$ ਅਤੇ $t_2$ ਅਜਿਹੇ ਪਦ ਹਨ ਜਿਹਨਾਂ ਲਈ $\Value{t_1}{N} = n_1$ ਅਤੇ $\Value{t_2}{N} = n_2$, ਅਤੇ $\Th{Q} \Proves \eq[t_1][\num n_1]$ ਅਤੇ $\Th{Q} \Proves \eq[t_2][\num n_2]$।
+
+ਫਿਰ $\Value{(t_1')}{N} = n_1 + 1$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਅਤੇ !![obl]{formula} $\eq[\num{n_1}'][\num{n_1}']$ ਉੱਤੇ ਬਰਾਬਰੀ ਦੇ ਪਹਿਲੇ ਦਰਜੇ ਵਾਲੇ ਨਿਯਮ ਵਰਤ ਕੇ ਸਾਨੂੰ $\Th{Q} \Proves
+\eq[t_1'][{\num n_1}']$ ਮਿਲਦਾ ਹੈ। ਇਸ ਲਈ ਸੰਖਿਆ-ਪਦਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\Th{Q} \Proves \eq[t_1'][\num{n_1 + 1}]$।
+
+ਜੋੜ ਲਈ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[
+      \Value{(t_1 + t_2)}{N}
+    = \Value{t_1}{N} + \Value{t_2}{N}
+    = n_1 + n_2.
+\]
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਅਤੇ ਬਰਾਬਰੀ ਦੇ ਨਿਯਮਾਂ ਤੋਂ $\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1} + t_2]$। ਫਿਰ ਬਰਾਬਰੀ ਦੇ ਨਿਯਮ ਦੁਬਾਰਾ ਵਰਤਣ ਨਾਲ $\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1} + \num{n_2}]$।
+\olref[inc][req][bre]{lem:q-proves-add} ਤੋਂ $\Th{Q} \Proves \eq[\num{n_1} + \num{n_2}][\num{n_1 + n_2}]$, ਇਸ ਲਈ $\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1 + n_2}]$।
+
+\olref[inc][req][bre]{lem:q-proves-mult} ਵਰਤ ਕੇ ਅਜਿਹੀ ਹੀ ਦਲੀਲ~$\times$ ਲਈ ਵੀ ਚੱਲਦੀ ਹੈ। ਇਸ ਨਾਲ ਅੰਕਗਣਿਤ ਦੇ ਹਰੇਕ ਬੰਦ ਪਦ ਦੀ ਵਾਰੀ ਆ ਜਾਂਦੀ ਹੈ। ਇਸ ਲਈ ਹਰੇਕ ਅਜਿਹੇ ਬੰਦ ਪਦ~$t$ ਲਈ ਜਿਸਦਾ ਮੁੱਲ $\Value{t}{N} = n$ ਹੈ, $\Th{Q} \Proves \eq[t][\num n]$।
+\end{proof}
+
+\begin{prob}
+\olref{lem:q-proves-clterm-id} ਵਿੱਚ~$\times$ ਵਾਲੇ ਹਿੱਸੇ ਦਾ ਪੂਰਾ ਸਬੂਤ ਦਿਓ।
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:atomic-completeness}
+ਮੰਨ ਲਓ ਕਿ $t_1$ ਅਤੇ $t_2$ ਬੰਦ ਪਦ ਹਨ। ਤਾਂ:
+\begin{enumerate}
+\item ਜੇਕਰ $\Value{t_1}{N} = \Value{t_2}{N}$, ਤਾਂ $\Th{Q} \Proves \eq[t_1][t_2]$।
+\item ਜੇਕਰ $\Value{t_1}{N} \neq \Value{t_2}{N}$, ਤਾਂ $\Th{Q} \Proves \eq/[t_1][t_2]$।
+\item ਜੇਕਰ $\Value{t_1}{N} < \Value{t_2}{N}$, ਤਾਂ $\Th{Q} \Proves t_1 < t_2$।
+\item ਜੇਕਰ $\Value{t_2}{N} \leq \Value{t_1}{N}$, ਤਾਂ $\Th{Q} \Proves \lnot(t_1 < t_2)$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਪਦ $t_1$ ਅਤੇ $t_2$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ ਅਸੀਂ $n = \Value{t_1}{N}$ ਅਤੇ $m = \Value{t_2}{N}$ ਲੈਂਦੇ ਹਾਂ।
+
+ਮੰਨ ਲਓ ਕਿ $!A \ident t_1 = t_2$। \olref{lem:q-proves-clterm-id} ਤੋਂ $\Th{Q} \Proves \eq[t_1][\num n]$ ਅਤੇ $\Th{Q} \Proves \eq[t_2][\num n]$।
+ਜੇਕਰ $n = m$, ਤਾਂ $\Th{Q} \Proves \eq[\num n][\num m]$, ਅਤੇ ਬਰਾਬਰੀ ਦੇ ਸਕਰਮਕ ਹੋਣ ਤੋਂ $\Th{Q} \Proves \eq[t_1][t_2]$।
+ਜੇਕਰ $n \neq m$, ਤਾਂ $\Th{Q} \Proves \eq/[\num n][\num m]$, ਅਤੇ ਫਿਰ ਬਰਾਬਰੀ ਦੇ ਸਕਰਮਕ ਹੋਣ ਤੋਂ $\Th{Q} \Proves \eq/[t_1][t_2]$।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $!A \ident t_1 < t_2$। ਦੋਹਾਂ ਸਥਿਤੀਆਂ ਲਈ ਅਸੀਂ ਸਵੈ-ਸਿੱਧ~$!Q_8$ ਵਰਤਦੇ ਹਾਂ। ਇਹ ਕਹਿੰਦਾ ਹੈ ਕਿ ਹਰੇਕ $x,y$ ਲਈ $x < y \liff \lexists[z][\eq[z' + x][y]]$।
+
+ਮੰਨ ਲਓ ਕਿ $\Sat{N}{t_1 < t_2}$। ਫਿਰ ਅਜਿਹਾ $k \in \Nat$ ਹੈ ਜਿਸ ਲਈ $n + k + 1 = m$। \olref{lem:q-proves-clterm-id} ਤੋਂ $\Th{Q} \Proves \eq[t_1][\num n]$ ਅਤੇ $\Th{Q} \Proves \eq[t_2][\num m]$, ਅਤੇ ਇਸ ਲੈਮੇ ਦੇ ਪਹਿਲੇ ਹਿੱਸੇ ਤੋਂ $\Th{Q} \Proves \eq[\num n + {\num k}'][\num m]$। ਬਰਾਬਰੀ ਦੇ ਸਕਰਮਕ ਹੋਣ ਤੋਂ $\Th{Q} \Proves \eq[{\num k}' + t_1][t_2]$ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ $\Th{Q} \Proves \lexists[z][\eq[z' + t_1][t_2]]$। ਸਵੈ-ਸਿੱਧ~$!Q_8$ ਦੀ ਸੱਜੇ ਤੋਂ ਖੱਬੇ ਵਾਲੀ ਦਿਸ਼ਾ ਤੋਂ $\Th{Q} \Proves t_1 < t_2$।
+
+ਇਸਦੀ ਥਾਂ ਮੰਨ ਲਓ ਕਿ $\Sat/{N}{t_1 < t_2}$, ਭਾਵ $m \leq n$। ਅਸੀਂ~$\Th{Q}$ ਦੇ ਅੰਦਰ ਕੰਮ ਕਰਦੇ ਹਾਂ ਅਤੇ $t_1 < t_2$ ਨੂੰ ਪਰਿਕਲਪਨਾ ਲੈਂਦੇ ਹਾਂ। ਸਵੈ-ਸਿੱਧ~$!Q_8$ ਦੀ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵਾਲੀ ਦਿਸ਼ਾ ਤੋਂ ਅਜਿਹਾ~$z$ ਹੈ ਕਿ $\eq[z' + t_1][t_2]$। ਕਿਉਂਕਿ $\Th{Q} \Proves \eq[t_1][\num n]$ ਅਤੇ $\Th{Q} \Proves \eq[t_2][\num m]$, ਇਸ ਲਈ $\eq[z' + \num n][\num m]$। ਹੁਣ~$!Q_5$ ਵਰਤ ਕੇ~$m$ 'ਤੇ, ਸਿਧਾਂਤ ਤੋਂ ਬਾਹਰ ਆਗਮਨ ਨਾਲ, $\eq[z' + \num{n - m}][\Obj 0]$ ਮਿਲਦਾ ਹੈ।
+ਜੇਕਰ $m = n$, ਤਾਂ $\eq/[z'][\Obj 0]$, ਜਿਸ ਤੋਂ~$!Q_3$ ਰਾਹੀਂ ਸਵੈ-ਵਿਰੋਧ ਮਿਲਦਾ ਹੈ।
+ਜੇਕਰ $m < n$, ਤਾਂ ਮੁੜ~$!Q_5$ ਤੋਂ $\eq[(z' + \num{n - m - 1})'][\Obj 0]$, ਜਿਸ ਤੋਂ~$!Q_3$ ਰਾਹੀਂ ਸਵੈ-ਵਿਰੋਧ ਮਿਲਦਾ ਹੈ।
+ਸੋ $\Th{Q} \Proves \lnot(t_1 < t_2)$।
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:bounded-quant-equiv}
+ਮੰਨ ਲਓ ਕਿ $!A$ ਇੱਕ !!{formula} ਹੈ, $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ ਅਤੇ $k=\Value{t}{N}$। ਤਾਂ:
+\begin{enumerate}
+\item $\Th{Q} \Proves \bforall{x<t}{!A(x)}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Th{Q} \Proves
+    !A(\num 0) \land \dots \land !A(\num{k-1})$।
+\item $\Th{Q} \Proves \bexists{x<t}{!A(x)}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Th{Q} \Proves
+    !A(\num 0) \lor \dots \lor !A(\num{k-1})$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਹੱਦ ਨਾਲ ``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਦੀ ਸਥਿਤੀ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+ਜੇਕਰ $\Value{t}{N} = 0$, ਤਾਂ ਸਮਤੁੱਲਤਾ ਦਾ ਖੱਬਾ ਪਾਸਾ~$\Th{Q}$ ਵਿੱਚ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਕਿਉਂਕਿ \olref[inc][req][min]{lem:less-zero} ਤੋਂ ਅਜਿਹਾ ਕੋਈ $x<\num 0$ ਨਹੀਂ ਹੈ।
+ਇਸੇ ਤਰ੍ਹਾਂ ਅਸੀਂ ਖਾਲੀ ``ਅਤੇ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਨੂੰ ਸਿਰਫ਼ $\ltrue$ ਮੰਨ ਸਕਦੇ ਹਾਂ, ਅਤੇ ਇਹ ਵੀ~$\Th{Q}$ ਵਿੱਚ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+ਇਸ ਲਈ ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ~$k$ ਲਈ $\Value{t}{N} = k+1$।
+\olref{lem:q-proves-clterm-id} ਤੋਂ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਅਸੀਂ $\bforall{x<\num{k+1}}{!A(x)}$ ਦੀ ਸ਼ਕਲ ਦੇ ਇੱਕ !![obl]{formula} ਨਾਲ ਕੰਮ ਕਰ ਰਹੇ ਹਾਂ।
+
+ਮੰਨ ਲਓ ਕਿ $\Th{Q} \Proves \bforall{x<\num{k+1}}{!A(x)}$, ਅਤੇ ਮੰਨ ਲਓ ਕਿ $n \leq k$। \olref{lem:atomic-completeness} ਤੋਂ $\Th{Q} \Proves \num n < \num{k+1}$, ਇਸ ਲਈ ਤਰਕ ਤੋਂ $\Th{Q} \Proves !A(\num n)$। ਇਹ ਗੱਲ ਹਰੇਕ $n \leq k$ ਲਈ ਵਰਤ ਕੇ, ਭਾਵ ਕੁੱਲ $k+1$ ਵਾਰ, ਸਾਨੂੰ $\Th{Q} \Proves !A(\num 0)
+    \land \dots \land !A(\num k)$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+ਦੂਜੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Th{Q} \Proves
+    !A(\num 0) \land \dots \land !A(\num k)$। ਸਿਧਾਂਤ $\Th{Q}$ ਦੇ ਅੰਦਰ ਕੰਮ ਕਰਦਿਆਂ $x < \num{k+1}$ ਨੂੰ ਪਰਿਕਲਪਨਾ ਲਓ।
+\olref[inc][req][min]{lem:less-nsucc} ਤੋਂ ਸਾਨੂੰ $x = \num 0 \lor \dots \lor x = \num k$ ਮਿਲਦਾ ਹੈ। ਇਸ ਲਈ ਤਰਕ ਤੋਂ~$!A(x)$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ ``ਹਰੇਕ'' ਵਾਲਾ ਕਥਨ $\bforall{x<\num{k+1}}{!A(x)}$ ਵੀ ਮਿਲਦਾ ਹੈ।
+
+ਹੱਦ ਨਾਲ ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਵਾਲੇ !![obl]{formula}s ਲਈ ਸਮਤੁੱਲਤਾ ਦਾ ਸਬੂਤ ਇਸੇ ਤਰ੍ਹਾਂ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref{lem:bounded-quant-equiv} ਵਿੱਚ ਹੋਂਦ ਵਾਲੀ ਸਥਿਤੀ ਦਾ ਪੂਰਾ ਸਬੂਤ ਦਿਓ।
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:delta0-completeness}
+ਜੇਕਰ $!A$ ਇੱਕ $\Delta_0$ !!{sentence} ਹੈ ਜੋ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ $\Th{Q} \Proves !A$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ !![obl]{formula} ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਇਹ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+ਪਹਿਲਾ ਕਦਮ \olref{lem:atomic-completeness} ਤੋਂ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਆਗਮਨ ਕਦਮ ਵੱਲ ਵਧਦੇ ਹਾਂ। ਸੌਖ ਲਈ ਅਸੀਂ ਖੰਡਨ ਵਾਲੀ ਸਥਿਤੀ ਨੂੰ ਅੱਗੇ ਵੰਡ ਲੈਂਦੇ ਹਾਂ। ਇਹ ਵੰਡ ਉਸ !![obl]{formula} ਦੀ ਬਣਾਵਟ ਮੁਤਾਬਕ ਹੈ ਜਿਸਦਾ ਖੰਡਨ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
+
+\begin{enumerate}
+\item ਮੰਨ ਲਓ ਕਿ $(!A \land !B)$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਇਸ ਲਈ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹਨ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Th{Q} \Proves !A$ ਅਤੇ $\Th{Q} \Proves !B$, ਇਸ ਲਈ ਤਰਕ ਤੋਂ $\Th{Q} \Proves (!A \land !B)$।
+\item ਮੰਨ ਲਓ ਕਿ $\lnot (!A \land !B)$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਇਸ ਲਈ ਜਾਂ ਤਾਂ $\lnot !A$ ਜਾਂ $\lnot !B$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ। ਦੋਹਾਂ ਦੀ ਭੂਮਿਕਾ ਇੱਕੋ ਜਿਹੀ ਹੈ, ਇਸ ਲਈ ਪਹਿਲੀ ਸਥਿਤੀ ਦੇਖਣੀ ਕਾਫ਼ੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Th{Q} \Proves \lnot !A$, ਅਤੇ ਇਸ ਲਈ ਤਰਕ ਤੋਂ $\Th{Q} \Proves \lnot (!A \land !B)$।
+\item ਮੰਨ ਲਓ ਕਿ $(!A \lor !B)$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਇਸ ਲਈ ਜਾਂ ਤਾਂ $!A$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ ਜਾਂ $!B$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ। ਦੋਹਾਂ ਦੀ ਭੂਮਿਕਾ ਇੱਕੋ ਜਿਹੀ ਹੈ, ਇਸ ਲਈ ਪਹਿਲੀ ਸਥਿਤੀ ਦੇਖਣੀ ਕਾਫ਼ੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Th{Q} \Proves !A$, ਅਤੇ ਇਸ ਲਈ ਤਰਕ ਤੋਂ $\Th{Q} \Proves (!A \lor !B)$।
+\item ਮੰਨ ਲਓ ਕਿ $\lnot(!A \lor !B)$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਇਸ ਲਈ $\lnot !A$ ਅਤੇ $\lnot !B$ ਦੋਵੇਂ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹਨ। ਫਿਰ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Th{Q} \Proves \lnot !A$ ਅਤੇ $\Th{Q} \Proves \lnot !B$। ਇਸ ਲਈ ਤਰਕ ਤੋਂ $\Th{Q} \Proves \lnot(!A \lor !B)$।
+\item ਮੰਨ ਲਓ ਕਿ $\bforall{x<t}{!A(x)}$ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਜਿੱਥੇ $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ ਅਤੇ $k=\Value{t}{N}$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਅਤੇ ਤਰਕ ਤੋਂ, ਜੇਕਰ ਹਰੇਕ $n < \Value{t}{N}$ ਲਈ $!A(\num n)$ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ $\Th{Q} \Proves
+!A(\num 0) \land \dots \land !A(\num{k-1})$।
+\olref{lem:bounded-quant-equiv} ਤੋਂ $\Th{Q} \Proves \bforall{x<t}{!A(x)}$ ਮਿਲਦਾ ਹੈ।
+\item ਹੱਦ ਨਾਲ ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਦੀ ਸਥਿਤੀ, ਜਿੱਥੇ ਸਾਡੇ ਕੋਲ $\bexists{x < t}{!A(x)}$ ਦੀ ਸ਼ਕਲ ਦਾ ਇੱਕ !!{sentence} ਹੈ, ਹੱਦ ਨਾਲ ``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਦੀ ਸਥਿਤੀ ਵਰਗੀ ਹੈ।
+\item ਮੰਨ ਲਓ ਕਿ $\lnot \bforall{x<t}{!A(x)}$ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਜਿੱਥੇ $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ। ਇਹ !!{sentence}, !![obl]{sentence} $\bexists{x<t}{\lnot !A(x)}$ ਦੇ ਸਮਤੁੱਲ ਹੈ, ਅਤੇ ਇਹ ਸਮਤੁੱਲਤਾ~$\Th{Q}$ ਵਿੱਚ ਕੱਢੀ ਜਾ ਸਕਦੀ ਹੈ। ਸੋ ਅਸੀਂ ਹੱਦ ਨਾਲ ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੀ ਦਲੀਲ ਵਰਤ ਸਕਦੇ ਹਾਂ।
+\item ਇਸੇ ਤਰ੍ਹਾਂ, ਮੰਨ ਲਓ ਕਿ $\lnot \bexists{x<t}!A(x)$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਜਿੱਥੇ $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ। ਇਹ !!{sentence}, $\Th{Q}$ ਵਿੱਚ $\bforall{x<t}{\lnot!A(x)}$ ਦੇ ਸਮਤੁੱਲ ਹੈ। ਸੋ ਅਸੀਂ ਹੱਦ ਨਾਲ ``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੀ ਦਲੀਲ ਵਰਤ ਸਕਦੇ ਹਾਂ।
+\item ਅਖ਼ੀਰ ਵਿੱਚ ਮੰਨ ਲਓ ਕਿ $\lnot !A$ ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ।
+ਹੁਣ ਸਿਰਫ਼ ਦੋ ਸਥਿਤੀਆਂ ਰਹਿ ਜਾਂਦੀਆਂ ਹਨ: ਇੱਕ, $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ; ਦੂਜੀ, ਅਜਿਹਾ ਇੱਕ $\Delta_0$ !!{sentence} $!B$ ਹੈ ਜਿਸ ਲਈ $\lnot !A \ident \lnot\lnot !B$। ਜੇਕਰ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ \olref{lem:atomic-completeness} ਤੋਂ $\Th{Q} \Proves \lnot !A$।
+ਜੇਕਰ $\lnot !A \ident \lnot\lnot !B$, ਤਾਂ ਤਰਕ ਤੋਂ~$\Th{Q}$ ਵਿੱਚ ਇਸਦੀ~$!B$ ਨਾਲ ਸਮਤੁੱਲਤਾ ਕੱਢੀ ਜਾ ਸਕਦੀ ਹੈ। ਵਾਕ~$!B$ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਕਿਉਂਕਿ $\lnot !A$ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ। ਇਸ ਲਈ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Th{Q} \Proves \lnot !A$।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref{lem:delta0-completeness} ਵਿੱਚ ਹੋਂਦ ਵਾਲੀ ਸਥਿਤੀ ਦਾ ਪੂਰਾ ਸਬੂਤ ਦਿਓ।
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:sigma1-completeness}
+ਜੇਕਰ $!A$ ਇੱਕ $\Sigma_1$ !!{sentence} ਹੈ ਜੋ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ $\Th{Q} \Proves !A$।
+\end{thm}
+
+\begin{proof}
+ਜੇਕਰ $\lexists{x}!A(x)$ ਇੱਕ $\Sigma_1$ !!{sentence} ਹੈ ਜੋ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ ਅਜਿਹੀ ਇੱਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ~$n$ ਅਤੇ ਅਜਿਹੀ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਹੈ ਕਿ $s(x) = n$ ਅਤੇ $\Sat{N}{!A(x)}[s]$। ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੇ ਸੰਬੰਧ ਬਾਰੇ ਮਿਆਰੀ ਗੱਲਾਂ ਤੋਂ $\Sat{N}{!A(\num n)}$ ਮਿਲਦਾ ਹੈ। ਪਰ $!A(\num n)$ ਇੱਕ $\Delta_0$ !!{formula} ਹੈ, ਇਸ ਲਈ \olref{lem:delta0-completeness} ਤੋਂ $\Th{Q} \Proves !A(\num n)$, ਅਤੇ ਫਿਰ ਤਰਕ ਤੋਂ $\Th{Q} \Proves \lexists[x][!A(x)]$ ਵੀ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\end{document}

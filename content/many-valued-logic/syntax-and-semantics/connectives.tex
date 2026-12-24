@@ -1,0 +1,71 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: connectives
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{syn}{con}
+
+\olsection{ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਸੰਯੋਜਕ}
+
+ਕਲਾਸੀਕਲ ਕਥਨ-ਤਰਕ ਅਤੇ ਹੋਰ ਬਹੁਤ ਸਾਰੇ ਤਰਕਾਂ ਵਿੱਚ ਵਰਤੇ ਜਾਣ ਵਾਲੇ
+\emph{ਕਥਨ-ਤਰਕ ਦੇ ਅਚਲ-ਚਿੰਨ੍ਹ} (propositional constants) ਪਹਿਲਾਂ ਤੋਂ ਤੈਅ ਹੁੰਦੇ ਹਨ।
+ਇਹਨਾਂ ਤਰਕਾਂ ਵਿੱਚ ਵਰਤੇ ਜਾਣ ਵਾਲੇ \emph{ਸੰਯੋਜਕ} (connectives) ਵੀ ਤੈਅ ਹੁੰਦੇ ਹਨ।
+ਮਿਸਾਲ ਵਜੋਂ, ਅਸੀਂ ਇਹਨਾਂ ਨੂੰ ਮੁੱਢਲੇ ਚਿੰਨ੍ਹ ਵਜੋਂ ਵਰਤਦੇ ਹਾਂ:
+\begin{enumerate}
+\tagitem{prvFalse}{!![obl]{falsity} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$।}{}
+\tagitem{prvTrue}{!![obl]{truth} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\ltrue$।}{}
+\item ਤਾਰਕਿਕ ਸੰਯੋਜਕ:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+\end{enumerate}
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+ਇਹਨਾਂ ਮੁੱਢਲੇ ਸੰਯੋਜਕਾਂ ਤੋਂ ਇਲਾਵਾ ਅਸੀਂ ਉਹ ਚਿੰਨ੍ਹ ਵੀ ਵਰਤਦੇ ਹਾਂ ਜਿਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ
+ਛੋਟੇ ਰੂਪਾਂ ਵਜੋਂ ਦਿੰਦੇ ਹਾਂ, ਜਿਵੇਂ
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}।}{}
+
+ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕਾਂ ਵਿੱਚ ਵੀ ਇਹੀ ਸੰਯੋਜਕ ਵਰਤੇ ਜਾਂਦੇ ਹਨ। ਪਰ ਇੱਕੋ ਤਰਕ ਵਿੱਚ,
+ਮਿਸਾਲ ਵਜੋਂ, ``ਅਤੇ'' ਦੇ ਵੱਖ-ਵੱਖ ਰੂਪ ਸ਼ਾਮਲ ਕਰਨੇ ਅਕਸਰ ਫ਼ਾਇਦੇਮੰਦ ਹੁੰਦੇ ਹਨ।
+ਉਹਨਾਂ ਰੂਪਾਂ ਨੂੰ ਵੱਖਰਾ ਰੱਖਣ ਲਈ ਵੱਖ-ਵੱਖ ਚਿੰਨ੍ਹ ਚਾਹੀਦੇ ਹੋਣਗੇ।
+ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਕੁਝ ਤਰਕਾਂ ਵਿੱਚ ਅਜਿਹੇ ਸੰਯੋਜਕ ਵੀ ਹਨ ਜਿਹਨਾਂ ਦੇ ਬਰਾਬਰ ਦਾ ਕੋਈ
+ਸੰਯੋਜਕ ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਸੋ ਅਸੀਂ ਆਮ ਨਾਲੋਂ ਥੋੜ੍ਹੀ ਵਿਆਪਕ ਪਰਿਭਾਸ਼ਾ ਦੇਵਾਂਗੇ।
+
+\begin{defn}
+  \emph{ਕਥਨ-ਤਰਕ ਦੀ ਭਾਸ਼ਾ} (propositional language) ਇੱਕ ਸਮੂਹ $\Lang L$ ਤੋਂ
+  ਬਣਦੀ ਹੈ। ਇਹ \emph{ਸੰਯੋਜਕਾਂ} ਦਾ ਸਮੂਹ ਹੈ। ਹਰੇਕ ਸੰਯੋਜਕ $\star$ ਦੀਆਂ
+  \emph{ਥਾਵਾਂ ਦੀ ਗਿਣਤੀ} (arity) ਹੁੰਦੀ ਹੈ। ਜੇਕਰ ਇਹ ਗਿਣਤੀ~$n$ ਹੈ, ਤਾਂ
+  ਸੰਯੋਜਕ ਨੂੰ \emph{$n$ ਥਾਵਾਂ ਵਾਲਾ} (n-place) ਕਹਿੰਦੇ ਹਨ।
+  ਜਿਹਨਾਂ ਸੰਯੋਜਕਾਂ ਦੀਆਂ~$0$ ਥਾਵਾਂ ਹਨ, ਉਹਨਾਂ ਨੂੰ \emph{ਅਚਲ-ਚਿੰਨ੍ਹ} (constants) ਵੀ
+  ਕਹਿੰਦੇ ਹਨ। ਜਿਹਨਾਂ ਸੰਯੋਜਕਾਂ ਦੀ~$1$ ਥਾਂ ਹੈ, ਉਹਨਾਂ ਨੂੰ \emph{ਇੱਕ ਥਾਂ ਵਾਲੇ} (unary)
+  ਕਹਿੰਦੇ ਹਨ। ਅਤੇ ਜਿਹਨਾਂ ਸੰਯੋਜਕਾਂ ਦੀਆਂ~$2$ ਥਾਵਾਂ ਹਨ, ਉਹਨਾਂ ਨੂੰ
+  \emph{ਦੋ ਥਾਵਾਂ ਵਾਲੇ} (binary) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{ex}
+  ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$ ਇਹਨਾਂ ਸੰਯੋਜਕਾਂ ਤੋਂ ਬਣਦੀ ਹੈ (ਨਾਲ ਹੀ
+  ਹਰੇਕ ਦੀਆਂ ਥਾਵਾਂ ਦੀ ਗਿਣਤੀ ਦਿੱਤੀ ਹੈ):
+  $\lfalse$~($0$),
+  $\lnot$~($1$),
+  $\land$~($2$),
+  $\lor$~($2$),
+  $\lif$~($2$)। ਜਿਹੜੇ ਤਰਕ ਅਸੀਂ ਦੇਖਾਂਗੇ, ਉਹਨਾਂ ਵਿੱਚੋਂ ਬਹੁਤੇ ਇਹੀ ਭਾਸ਼ਾ ਵਰਤਣਗੇ।
+  ਕੁਝ ਤਰਕਾਂ ਵਿੱਚ ਕੁਝ ਸੰਯੋਜਕਾਂ ਲਈ ਰਵਾਇਤ ਅਤੇ ਲਿਖਣ ਦੇ ਤੈਅ ਤਰੀਕੇ ਕਰਕੇ ਵੱਖਰੇ ਚਿੰਨ੍ਹ
+  ਵਰਤਦੇ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਗੁਣਨਫਲ ਤਰਕ ਵਿੱਚ ``ਅਤੇ'' ਲਈ ਅਕਸਰ ਚਿੰਨ੍ਹ~$\land$ ਦੀ ਥਾਂ
+  $\odot$ ਵਰਤਦੇ ਹਨ। ਕਦੇ-ਕਦੇ ਨਵਾਂ ਸੰਯੋਜਕ ਜੋੜਨਾ ਸੌਖਾ ਪੈਂਦਾ ਹੈ, ਜਿਵੇਂ ਤੈਅ ਹੋਣ ਦਾ
+  ਸੰਯੋਜਕ $\triangle$ ($1$ ਥਾਂ ਵਾਲਾ)।
+\end{ex}
+
+\end{document}

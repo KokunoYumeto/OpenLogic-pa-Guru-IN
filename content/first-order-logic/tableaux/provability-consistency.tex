@@ -1,0 +1,129 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{tab}{prv}}
+      {\olfileid[pa]{pl}{tab}{prv}}
+
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਅਵਿਰੋਧੀ ਹੋਣਾ}
+
+ਹੁਣ ਅਸੀਂ !![obl]{derivability} ਵਾਲੇ ਸੰਬੰਧ ਦੇ ਕਈ ਗੁਣ ਸਿੱਧ ਕਰਾਂਗੇ। ਇਹ ਗੁਣ ਆਪਣੇ ਆਪ ਵਿੱਚ
+ਦਿਲਚਸਪ ਹਨ, ਪਰ ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਿੱਚ ਕੰਮ ਆਵੇਗਾ।
+
+\begin{prop}\ollabel{prop:provability-contr}
+  ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ ਸਮੂਹ $\Gamma \cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਸਮੂਹ
+  $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਅਜਿਹੇ ਦੋ ਸੀਮਿਤ ਸਮੂਹ $\Gamma_0 = \{!B_1, \dots, !B_n\}$ ਅਤੇ $\Gamma_1
+  =\{!C_1, \dots, !C_m\} \subseteq \Gamma$ ਹਨ ਕਿ ਹੇਠਲੇ ਦੋਹਾਂ ਸਮੂਹਾਂ ਲਈ ਬੰਦ !!{tableau}s ਹਨ:
+\begin{align*}
+    \{\sFmla{\False}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  \iftag{FOL}{\olref[ptn]{prop:transitivity} ਦੇ ਸਬੂਤ ਵਾਂਗ, ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹਨਾਂ ਵਿੱਚੋਂ
+  ਕਿਸੇ ਇੱਕ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਜੋਂ ਵਰਤਿਆ ਗਿਆ ਕੋਈ ਵੀ !!{constant} ਦੂਜੇ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ
+  ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।}{} ਵਾਕ $!A$ 'ਤੇ \Cut{} ਨਿਯਮ ਵਰਤ ਕੇ ਅਸੀਂ ਇਹਨਾਂ ਨੂੰ ਜੋੜ ਕੇ ਇੱਕੋ ਬੰਦ
+  !!{tableau} ਬਣਾ ਸਕਦੇ ਹਾਂ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ $\Gamma_0
+  \cup \Gamma_1$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਕਿਉਂਕਿ $\Gamma_0
+  \subseteq \Gamma$ ਅਤੇ $\Gamma_1 \subseteq \Gamma$, ਇਸ ਲਈ $\Gamma_0 \cup
+  \Gamma_1 \subseteq \Gamma$, ਅਤੇ ਇਸ ਕਰਕੇ ਸਮੂਹ $\Gamma$~ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸਮੂਹ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$, ਭਾਵ ਹੇਠਲੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ:
+\[
+\{\sFmla{\False}{!A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+\]
+ਨਿਯਮ $\TRule{\True}{\lnot}$ ਵਰਤ ਕੇ ਅਸੀਂ ਇਸਨੂੰ ਹੇਠਲੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬੰਦ !!{tableau}
+ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ:
+\[
+\{\sFmla{\True}{\lnot !A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਮੰਨ ਲਓ ਕਿ ਦੂਜੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ। ਪਹਿਲੇ ਸਮੂਹ ਵਾਲੀਆਂ
+ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਵਾਕ~$\lnot !A$ 'ਤੇ \Cut{} ਨਿਯਮ ਵਰਤੋ। ਜਿਸ ਸ਼ਾਖਾ 'ਤੇ
+$\sFmla{\True}{\lnot !A}$ ਹੈ, ਉੱਥੇ ਬੰਦ !![obl]{tableau} ਦੀਆਂ ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਹੱਥ ਵਿੱਚ ਹਨ।
+ਇਸ ਲਈ ਅਸੀਂ ਉਸਦਾ ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ ਹੇਠਲਾ ਹਿੱਸਾ ਉਸ ਸ਼ਾਖਾ ਨਾਲ ਜੋੜ ਸਕਦੇ ਹਾਂ, ਅਤੇ ਹਰੇਕ ਸ਼ਾਖਾ
+ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ। ਜਿਸ ਸ਼ਾਖਾ 'ਤੇ $\sFmla{\False}{\lnot !A}$ ਹੈ, ਉੱਥੇ $\TRule{\False}{\lnot}$
+ਨਿਯਮ ਵਰਤੋ, ਤਾਂ $\sFmla{\True}{!A}$ ਮਿਲਦਾ ਹੈ। ਇਹ ਸ਼ਾਖਾ ਬੰਦ ਹੈ, ਕਿਉਂਕਿ $\sFmla{\False}{!A}$
+ਪਰਿਕਲਪਨਾਵਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ।
+\end{proof}
+
+\begin{prob}
+ਸਿੱਧ ਕਰੋ ਕਿ $\Gamma \Proves \lnot !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸਮੂਹ $\Gamma \cup \{!A\}$
+ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\lnot !A \in \Gamma$, ਤਾਂ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$ ਅਤੇ $\lnot !A \in \Gamma$। ਤਾਂ ਅਜਿਹੇ ਵਾਕ
+  $!B_1$, \dots, $!B_n \in \Gamma$ ਹਨ ਕਿ ਹੇਠਲੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬੰਦ ਟੈਬਲੋ ਹੈ: \
+\[
+  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+  \]
+  ਪਰਿਕਲਪਨਾ \sFmla{\False}{!A} ਦੀ ਥਾਂ \sFmla{\True}{\lnot !A} ਰੱਖੋ। ਫਿਰ
+  \sFmla{\True}{\lnot !A} 'ਤੇ \TRule{\True}{\lnot} ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਜੋ ਸਿੱਟਾ ਮਿਲਦਾ ਹੈ,
+  ਉਸਨੂੰ ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ ਬਾਅਦ ਜੋੜੋ। ਪੁਰਾਣੇ !![obl]{tableau} ਵਿੱਚ ਜਿਹੜਾ ਵੀ !!{sentence}
+  ਲਾਈਨ~$1$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਸੀ, ਨਵੇਂ !![obl]{tableau} ਵਿੱਚ ਉਹ ਲਾਈਨ~$n+2$
+  ਦੇ ਹਵਾਲੇ ਨਾਲ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਹੈ। ਇਸ ਲਈ ਜੇਕਰ ਪੁਰਾਣਾ !!{tableau} ਬੰਦ ਸੀ, ਤਾਂ ਨਵਾਂ ਵੀ ਬੰਦ
+  ਹੈ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਕਿਉਂਕਿ ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ
+  ਸਮੂਹ~$\Gamma$ ਵਿੱਚ ਹਨ।
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  ਜੇਕਰ ਸਮੂਹ $\Gamma \cup \{!A\}$ ਅਤੇ $\Gamma \cup \{\lnot !A\}$ ਦੋਵੇਂ ਸਵੈ-ਵਿਰੋਧੀ ਹਨ,
+  ਤਾਂ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਜੇਕਰ ਵਾਕ $!B_1$, \dots, $!B_n \in \Gamma$ ਅਤੇ ਵਾਕ $!C_1$, \dots,
+  $!C_m \in \Gamma$ ਅਜਿਹੇ ਹੋਣ ਕਿ
+\begin{align*}
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \text{ ਅਤੇ}\\
+    \{\sFmla{\True}{\lnot !A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  ਦੋਹਾਂ ਸਮੂਹਾਂ ਲਈ ਬੰਦ !!{tableau}s ਹੋਣ, ਤਾਂ ਅਸੀਂ ਦੋਹਾਂ ਨੂੰ ਜੋੜ ਕੇ ਇੱਕੋ !!{tableau} ਬਣਾ ਸਕਦੇ ਹਾਂ
+  ਜਿਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਇਸਨੂੰ ਬਣਾਉਣ ਲਈ ਅਸੀਂ
+  $\sFmla{\True}{!B_1}$, \dots, $\sFmla{\True}{!B_n}$ ਦੇ ਨਾਲ
+  $\sFmla{\True}{!C_1}$, \dots, $\sFmla{\True}{!C_m}$ ਨੂੰ ਪਰਿਕਲਪਨਾਵਾਂ ਵਜੋਂ ਲੈਂਦੇ ਹਾਂ
+  ਅਤੇ ਫਿਰ \Cut{} ਨਿਯਮ ਵਰਤਦੇ ਹਾਂ। ਇਸ ਤੋਂ ਦੋ ਸ਼ਾਖਾਵਾਂ ਮਿਲਦੀਆਂ ਹਨ: ਇੱਕ
+  $\sFmla{\True}{!A}$ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ ਅਤੇ ਦੂਜੀ $\sFmla{\False}{!A}$ ਨਾਲ।
+
+  \iftag{FOL}{\olref[ptn]{prop:transitivity} ਦੇ ਸਬੂਤ ਵਾਂਗ, ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਦਿੱਤੇ ਹੋਏ
+  ਦੋਹਾਂ !![obl]{tableau}s ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਜੋਂ ਵਰਤਿਆ ਗਿਆ ਕੋਈ ਵੀ !!{constant}
+  ਦੂਜੇ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।}{}
+  ਖੱਬੇ ਪਾਸੇ ਪਹਿਲੇ !![obl]{tableau} ਦਾ ਉਹ ਹਿੱਸਾ ਜੋੜੋ ਜੋ ਉਸਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ ਹੇਠਾਂ ਹੈ।
+  ਇੱਥੇ ਨਿਯਮ ਦੀ ਹਰੇਕ ਵਰਤੋਂ ਅਜੇ ਵੀ ਠੀਕ ਹੈ, ਕਿਉਂਕਿ ਪਹਿਲੇ !![obl]{tableau} ਦੀ ਹਰੇਕ
+  ਪਰਿਕਲਪਨਾ ਹੱਥ ਵਿੱਚ ਹੈ, $\sFmla{\True}{!A}$ ਸਮੇਤ। ਇਸ ਲਈ $\sFmla{\True}{!A}$
+  ਤੋਂ ਹੇਠਾਂ ਹਰੇਕ ਸ਼ਾਖਾ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।
+
+  ਸੱਜੇ ਪਾਸੇ ਫਿਰ \Cut{} ਨਿਯਮ ਵਰਤੋ, ਇਸ ਵਾਰ ਵਾਕ~$\lnot
+  !A$ 'ਤੇ। ਜਿਸ ਸ਼ਾਖਾ 'ਤੇ $\sFmla{\True}{\lnot !A}$ ਹੈ, ਉੱਥੇ ਦੂਜੇ !![obl]{tableau} ਦੀਆਂ
+  ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਹੱਥ ਵਿੱਚ ਹਨ। ਇਸ ਲਈ ਅਸੀਂ ਉਸਦਾ ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ ਹੇਠਲਾ ਹਿੱਸਾ ਜੋੜ ਸਕਦੇ ਹਾਂ,
+  ਅਤੇ ਹਰੇਕ ਸ਼ਾਖਾ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ। ਜਿਸ ਸ਼ਾਖਾ 'ਤੇ $\sFmla{\False}{\lnot !A}$ ਹੈ, ਉੱਥੇ
+  $\TRule{\False}{\lnot}$ ਨਿਯਮ ਵਰਤੋ, ਤਾਂ $\sFmla{\True}{!A}$ ਮਿਲਦਾ ਹੈ। ਇਹ ਸ਼ਾਖਾ
+  ਬੰਦ ਹੈ, ਕਿਉਂਕਿ ਇਸ 'ਤੇ~$\sFmla{\False}{!A}$ ਵੀ ਹੈ।
+  \end{proof}
+
+\end{document}

@@ -1,0 +1,125 @@
+% Part: model-theory
+% Chapter: basics
+% Section: isomorphism
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{bas}{iso}
+\olsection{ਆਈਸੋਮੌਰਫ਼ਿਕ ਬਣਤਰਾਂ}
+
+ਪਹਿਲੇ ਦਰਜੇ ਦੀਆਂ !!{structure}s ਦੋ ਤਰੀਕਿਆਂ ਨਾਲ ਇੱਕੋ ਜਿਹੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇੱਕ ਤਰੀਕਾ ਇਹ ਹੈ ਕਿ
+ਉਹਨਾਂ ਵਿੱਚ ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਹੋਣ। ਅਜਿਹੀਆਂ !![obl]{structure}s ਨੂੰ ਅਸੀਂ \emph{ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਕਰਨ
+ਵਾਲੀਆਂ} (elementarily equivalent) ਕਹਿੰਦੇ ਹਾਂ। ਪਰ ਬਣਤਰਾਂ ਵਿੱਚ ਬੜਾ ਫ਼ਰਕ ਹੋ ਸਕਦਾ ਹੈ ਅਤੇ ਫਿਰ ਵੀ
+ਉਹਨਾਂ ਵਿੱਚ ਉਹੀ !!{sentence}s ਸੱਚ ਹੋ ਸਕਦੇ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਇੱਕ ਬਣਤਰ !!{enumerable} ਹੋ ਸਕਦੀ ਹੈ
+ਅਤੇ ਦੂਜੀ ਅਣਗਿਣਨਯੋਗ। ਇਸਦਾ ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਕਿਸੇ !![obl]{structure} ਦੇ ਕਈ ਗੁਣ ਪਹਿਲੇ ਦਰਜੇ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ
+ਵਿੱਚ ਕਹੇ ਨਹੀਂ ਜਾ ਸਕਦੇ। ਕਦੇ ਭਾਸ਼ਾ ਕੋਲ ਲੋੜੀਂਦੇ ਚਿੰਨ੍ਹ ਨਹੀਂ ਹੁੰਦੇ, ਕਦੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੀਆਂ
+ਬੁਨਿਆਦੀ ਹੱਦਾਂ ਆੜੇ ਆਉਂਦੀਆਂ ਹਨ, ਜਿਵੇਂ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਥਿਊਰਮ ਦਿਖਾਉਂਦੀ ਹੈ। ਸੋ ਇੱਕ ਹੋਰ, ਵੱਧ ਸਖ਼ਤ ਮਾਅਨੇ ਵਿੱਚ !!{structure}s ਇੱਕੋ ਜਿਹੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ: ਬੁਨਿਆਦੀ ਤੌਰ 'ਤੇ ਉਹ ਇੱਕੋ ਜਿਹੀਆਂ ਹੋਣ, ਭਾਵ
+ਫ਼ਰਕ ਸਿਰਫ਼ ਉਹਨਾਂ ਚੀਜ਼ਾਂ ਦਾ ਹੋਵੇ ਜਿਹਨਾਂ ਤੋਂ ਉਹ ਬਣੀਆਂ ਹਨ, ਬਣਤਰ ਦੇ ਗੁਣਾਂ ਦਾ ਨਹੀਂ। ਇਸ ਗੱਲ ਨੂੰ ਪੱਕੇ
+ਰੂਪ ਵਿੱਚ ਕਹਿਣ ਦਾ ਇੱਕ ਤਰੀਕਾ \emph{ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ} (isomorphism) ਹੈ।
+
+\begin{defn}
+\ollabel{defn:elem-equiv}
+ਮੰਨ ਲਓ $\Struct{M}$ ਅਤੇ $\Struct M'$ ਇੱਕੋ !![obl]{language}~$\Lang{L}$ ਦੀਆਂ ਦੋ !!{structure}s ਹਨ।
+ਅਸੀਂ ਇਹਨਾਂ ਨੂੰ \emph{ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਕਰਨ ਵਾਲੀਆਂ} ਬਣਤਰਾਂ ਕਹਿੰਦੇ ਹਾਂ ਅਤੇ
+$\Struct{M} \equiv \Struct M'$ ਲਿਖਦੇ ਹਾਂ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਭਾਸ਼ਾ~$\Lang{L}$ ਦੇ ਹਰੇਕ
+!![obl]{sentence}~$!A$ ਲਈ ਇਹ ਗੱਲ ਲਾਗੂ ਹੋਵੇ: $\Sat{M}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M'}{!A}$।
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:isomorphism}
+ਮੰਨ ਲਓ $\Struct{M}$ ਅਤੇ $\Struct M'$ ਇੱਕੋ !![obl]{language}~$\Lang L$ ਦੀਆਂ ਦੋ !!{structure}s ਹਨ।
+ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $\Struct{M}$, ਬਣਤਰ~$\Struct M'$ ਨਾਲ \emph{ਆਈਸੋਮੌਰਫ਼ਿਕ} (isomorphic) ਹੈ ਅਤੇ ਅਸੀਂ
+$\Struct{M}
+\simeq \Struct M'$ ਲਿਖਦੇ ਹਾਂ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਫਲਨ $h \colon
+\Domain{M} \to \Domain{M'}$ ਹੋਵੇ ਜੋ ਹੇਠਲੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰੇ:
+\begin{enumerate}
+\item ਫਲਨ $h$ !!{injective} (injective) ਹੈ: ਜੇਕਰ $h(x) =
+  h(y)$, ਤਾਂ $x = y$।
+\item ਫਲਨ $h$ !!{surjective} (surjective) ਹੈ: ਹਰੇਕ $y \in \Domain{M'}$ ਲਈ ਅਜਿਹਾ
+  $x \in \Domain{M}$ ਹੈ ਕਿ $h(x) = y$।
+\item \ollabel{defn:iso-const}ਹਰੇਕ !![obl]{constant} $c$ ਲਈ
+  $h(\Assign{c}{M}) = \Assign{c}{M'}$।
+\item \ollabel{defn:iso-pred}ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{predicate}~$P$ ਲਈ:
+\[
+  \tuple{a_1, \dots, a_n}\in \Assign{P}{M} \quad\text{ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ}\quad
+  \tuple{h(a_1), \dots, h(a_n)} \in \Assign{P}{M'};
+  \]
+\item \ollabel{defn:iso-func}ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function} $f$ ਲਈ:
+\[
+  h(\Assign{f}{M}(a_1, \dots, a_n)) =
+  \Assign{f}{M'}(h(a_1), \dots, h(a_n)).
+  \]
+\end{enumerate}
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:isom}
+ਜੇਕਰ $\Struct{M} \iso \Struct M'$, ਤਾਂ $\Struct{M} \elemequiv
+\Struct{M'}$।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $h$ ਬਣਤਰ $\Struct{M}$ ਤੋਂ ਪੂਰੀ ਬਣਤਰ $\Struct M'$ ਉੱਤੇ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਕਿਸੇ ਵੀ
+ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $h \circ s$, ਫਲਨ $h$ ਅਤੇ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਦਾ ਸੰਯੋਜਨ (composition) ਹੈ। ਭਾਵ ਇਹ
+ਬਣਤਰ $\Struct{M'}$ ਵਿੱਚ ਉਹ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ ਜਿਸ ਲਈ $(h \circ s)(x) = h(s(x))$। ਪਦ $t$ ਅਤੇ ਫ਼ਾਰਮੂਲੇ
+$!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅਸੀਂ ਇਹ ਵੱਧ ਮਜ਼ਬੂਤ ਦਾਅਵੇ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item[a.] $h(\Value{t}{M}[s]) = \Value{t}{M'}[h\circ s]$।
+  \item[b.] $\Sat{M}{!A}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M'}{!A}[h \circ s]$।
+\end{enumerate}
+ਪਹਿਲਾ ਦਾਅਵਾ ਅਸੀਂ ਪਦ~$t$ ਦੀ ਗੁੰਝਲ 'ਤੇ ਆਗਮਨ ਨਾਲ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+\begin{enumerate}
+\item ਜੇਕਰ $t \ident c$, ਤਾਂ $\Value{c}{M}[s] = \Assign{c}{M}$ ਅਤੇ
+  $\Value{c}{M'}[h \circ s] = \Assign{c}{M'}$। ਇਸ ਲਈ
+  $h(\Value{t}{M}[s]) = h(\Assign{c}{M}) = \Assign{c}{M'}$
+  (\olref{defn:isomorphism} ਦੀ ਸ਼ਰਤ \olref{defn:iso-const} ਤੋਂ) $=
+  \Value{t}{M'}[h \circ s]$।
+\item ਜੇਕਰ $t \ident x$, ਤਾਂ $\Value{x}{M}[s] = s(x)$ ਅਤੇ
+  $\Value{x}{M'}[h \circ s] = h(s(x))$। ਇਸ ਲਈ $h(\Value{x}{M}[s]) =
+  h(s(x)) = \Value{x}{M'}[h \circ s]$।
+\item ਜੇਕਰ $t \ident f(t_1, \dots, t_n)$, ਤਾਂ
+\begin{align*}
+    \Value{t}{M}[s] & = \Assign{f}{M}(\Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s]) \quad\text{ਅਤੇ}\\
+  \Value{t}{M'}[h \circ s] & = \Assign{f}{M'}(\Value{t_1}{M'}[h \circ
+    s], \dots, \Value{t_n}{M'}[h \circ s]).
+  \end{align*}
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਹੈ ਕਿ ਹਰੇਕ $i$ ਲਈ $h(\Value{t_i}{M}[s])
+  = \Value{t_i}{M'}[h\circ s]$। ਸੋ:
+\begin{align}
+    h(\Value{t}{M}[s]) 
+    & = h(\Assign{f}{M}(\Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s]))\notag\\
+    & = \Assign{f}{M'}(h(\Value{t_1}{M}[s]), \dots,
+    h(\Value{t_n}{M}[s])) \ollabel{iso-1}\\
+    & = \Assign{f}{M'}(\Value{t_1}{M'}[h \circ s], \dots,
+    \Value{t_n}{M'}[h \circ s]) \ollabel{iso-2}\\
+    & = \Value{t}{M'}[h\circ s] \notag
+  \end{align}
+  ਇੱਥੇ ਬਰਾਬਰੀ \olref{iso-1}, ਪਰਿਭਾਸ਼ਾ \olref{defn:isomorphism} ਦੀ ਸ਼ਰਤ \olref{defn:iso-func} ਤੋਂ
+  ਮਿਲਦੀ ਹੈ ਅਤੇ ਬਰਾਬਰੀ \olref{iso-2} ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ।
+\end{enumerate}
+ਹਿੱਸੇ (b) ਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+
+ਜੇਕਰ $!A$ ਇੱਕ ਵਾਕ ਹੈ, ਤਾਂ ਚਲ-ਨਿਯੁਕਤੀਆਂ~$s$ ਅਤੇ $h \circ s$ ਨਾਲ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ। ਸੋ
+$\Sat{M}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M'}{!A}$।
+\end{proof}
+
+\begin{prob}
+\olref[mod][bas][iso]{thm:isom} ਦੇ ਹਿੱਸੇ (b) ਦਾ ਪੂਰਾ ਸਬੂਤ ਦਿਓ। \olref[mod][bas][iso]{defn:isomorphism}
+ਵਿੱਚ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਦੇ ਜਿਹੜੇ ਪੰਜ ਗੁਣ ਦਿੱਤੇ ਹਨ, ਉਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਬਾਰੇ ਜ਼ਰੂਰ ਦੱਸੋ ਕਿ ਉਹ ਕਿੱਥੇ ਵਰਤਿਆ
+ਗਿਆ ਹੈ।
+\end{prob}
+
+\begin{defn}
+ਬਣਤਰ $\Struct{M}$ ਤੋਂ ਉਸੇ ਬਣਤਰ $\Struct{M}$ ਉੱਤੇ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਨੂੰ ਉਸ ਬਣਤਰ ਦਾ
+\emph{ਆਟੋਮੌਰਫ਼ਿਜ਼ਮ} (automorphism) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{prob}
+ਕੋਈ ਵੀ ਬਣਤਰ $\Struct{M}$ ਲਓ। ਦਿਖਾਓ ਕਿ ਜੇਕਰ $X$ ਬਣਤਰ $\Struct{M}$ ਦਾ ਅਜਿਹਾ ਉਪ-ਸਮੂਹ ਹੈ ਜੋ ਫ਼ਾਰਮੂਲੇ ਨਾਲ ਦੱਸਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਅਤੇ $h$ ਬਣਤਰ $\Struct{M}$ ਦਾ ਆਟੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ, ਤਾਂ $X
+= \Setabs{h(x)}{x \in X}$ (ਭਾਵ $h$ ਲਾਉਣ ਨਾਲ $X$ ਨਹੀਂ ਬਦਲਦਾ)।
+\end{prob}
+
+
+\end{document}

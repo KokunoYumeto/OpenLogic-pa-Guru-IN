@@ -1,0 +1,227 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ord-arithmetic}{add}
+\olsection{ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਜੋੜ}
+
+ਮੰਨ ਲਓ ਕਿ ਅਸੀਂ $\alpha$ ਅਤੇ $\beta$ ਨੂੰ ਜੋੜਨਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਅਸੀਂ
+ਬੱਸ $\beta$ ਦੀ ਇੱਕ {ਕਾਪੀ} $\alpha$ ਦੀ ਇੱਕ ਕਾਪੀ ਦੇ ਠੀਕ ਪਿੱਛੇ ਰੱਖ
+ਸਕਦੇ ਹਾਂ। (ਸਾਨੂੰ \emph{ਕਾਪੀਆਂ} ਲੈਣੀਆਂ ਪੈਂਦੀਆਂ ਹਨ ਕਿਉਂਕਿ
+\olref[ordinals][basic]{ordinalsaresubsets} ਤੋਂ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ
+ਜਾਂ ਤਾਂ $\alpha
+\subseteq \beta$ ਜਾਂ $\beta \subseteq \alpha$।) ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ
+ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਦਮਾਂ ਦਾ ਇੱਕ $\alpha$-ਅਨੁਕ੍ਰਮ ਤੈਅ ਕਰਨਾ, \emph{ਅਤੇ
+ਫਿਰ} ਇੱਕ $\beta$-ਅਨੁਕ੍ਰਮ ਤੈਅ ਕਰਨਾ। ਜਿਹੜਾ ਅਨੁਕ੍ਰਮ ਮਿਲੇਗਾ, ਉਹ
+ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਾਲਾ ਹੋਵੇਗਾ। ਸੋ \olref[ordinals][ordtype]{thmOrdinalRepresentation}
+ਤੋਂ ਉਹ ਇੱਕ (ਇੱਕੋ ਇੱਕ) ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ। ਉਸ ਕ੍ਰਮ-ਸੂਚਕ
+ਨੂੰ ਅਸੀਂ $\alpha$ ਅਤੇ $\beta$ ਦਾ \emph{ਜੋੜ} (sum) ਮੰਨ ਸਕਦੇ ਹਾਂ।
+
+ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਜੋੜ ਦੇ ਪਿੱਛੇ ਸਹਿਜ ਸੋਚ ਇਹ ਹੈ। ਇਸਦੀ ਪੱਕੀ ਪਰਿਭਾਸ਼ਾ
+ਦੇਣ ਲਈ ਅਸੀਂ ਸਮੂਹਾਂ ਦੀਆਂ \emph{ਕਾਪੀਆਂ} ਲੈਣ ਦੇ ਵਿਚਾਰ ਤੋਂ ਸ਼ੁਰੂ
+ਕਰਦੇ ਹਾਂ। ਤਰੀਕਾ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਪਛਾਣ ਲਈ ਕੋਈ ਵੀ ਦੋ ਚਿੰਨ੍ਹ, ਇੱਥੇ
+$0$ ਅਤੇ $1$, ਵਰਤੀਏ ਤਾਂ ਜੋ ਪਤਾ ਰਹੇ ਕਿ ਕਿਹੜੀ ਚੀਜ਼ ਕਿੱਥੋਂ ਆਈ:
+
+\begin{defn}\ollabel{defdissum}
+$A$ ਅਤੇ $B$ ਦਾ \emph{ਨਾ-ਜੁੜਿਆ ਜੋੜ} (disjoint sum)
+$A \disjointsum B = (A\times
+\{0\}) \cup (B \times \{1\})$ ਹੈ।
+\end{defn}
+
+ਹੁਣ ਅਸੀਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਜੋੜਿਆਂ 'ਤੇ ਇੱਕ ਕ੍ਰਮ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ:
+
+\begin{defn}
+ਸਾਰੇ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha_1, \alpha_2, \beta_1, \beta_2$ ਲਈ,
+ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ:
+\begin{align*}
+	\tuple{\alpha_1, \alpha_2} \rlexless \tuple{\beta_1, \beta_2}\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }& 
+	\text{ਜਾਂ ਤਾਂ $\alpha_2 \in \beta_2$}\\
+	& \text{ਜਾਂ ਦੋਵੇਂ: $\alpha_2 = \beta_2$ ਅਤੇ $\alpha_1 \in \beta_1$।}
+\end{align*}
+\end{defn}
+
+ਇਹ \emph{ਸ਼ਬਦਕੋਸ਼ ਵਾਲਾ ਕ੍ਰਮ ਉਲਟੇ ਪਾਸਿਓਂ} (reverse lexicographic
+order) ਹੈ, ਕਿਉਂਕਿ ਤੁਸੀਂ ਪਹਿਲਾਂ ਦੂਜੇ ਤੱਤ ਮੁਤਾਬਕ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਂਦੇ
+ਹੋ, ਫਿਰ ਪਹਿਲੇ ਮੁਤਾਬਕ। ਹੁਣ ਯਾਦ ਕਰੋ ਕਿ ਅਸੀਂ $\alpha \ordplus \beta$
+ਦੀ ਪਰਿਭਾਸ਼ਾ ਉਸ ਕ੍ਰਮ ਦੀ ਕਿਸਮ ਵਜੋਂ ਦੇਣੀ ਚਾਹੁੰਦੇ ਸੀ ਜਿਸ ਵਿੱਚ
+$\alpha$ ਦੀ ਇੱਕ ਕਾਪੀ ਪਿੱਛੋਂ $\beta$ ਦੀ ਇੱਕ ਕਾਪੀ ਆਉਂਦੀ ਹੈ। ਇਸ ਲਈ
+ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ:
+
+\begin{defn}\ollabel{defordplus}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha$, $\beta$ ਦਾ ਜੋੜ $\alpha \ordplus
+\beta = \ordtype{\alpha \disjointsum \beta, \rlexless}$ ਹੈ।
+\end{defn}
+\noindent
+ਧਿਆਨ ਦਿਓ ਕਿ ਇੱਥੇ ਅਸੀਂ ਚਿੰਨ੍ਹ ਨੂੰ ਉਸਦੀ ਠੀਕ ਵਰਤੋਂ ਤੋਂ ਰਤਾ ਹਟ ਕੇ
+ਵਰਤਿਆ ਹੈ। ਠੀਕ-ਠੀਕ ਕਹੀਏ ਤਾਂ ਸਾਨੂੰ ``$\rlexless$'' ਦੀ ਥਾਂ
+``$\Setabs{\tuple{x,y}\in (\alpha\disjointsum\beta)^2}{x \rlexless y}$''
+ਲਿਖਣਾ ਚਾਹੀਦਾ ਹੈ। ਪਰ ਲਿਖਤ ਛੋਟੀ ਰੱਖਣ ਲਈ ਅੱਗੇ ਵੀ ਅਸੀਂ ਚਿੰਨ੍ਹ ਨੂੰ
+ਇਸੇ ਤਰ੍ਹਾਂ ਵਰਤਦੇ ਰਹਾਂਗੇ।
+
+ਅਗਲਾ ਨਤੀਜਾ, \olref[ordinals][ordtype]{thmOrdinalRepresentation}
+ਦੇ ਨਾਲ ਮਿਲ ਕੇ, ਪੱਕਾ ਕਰਦਾ ਹੈ ਕਿ ਸਾਡੀ ਪਰਿਭਾਸ਼ਾ ਠੀਕ ਹੈ:
+
+\begin{lem}\ollabel{ordsumlessiswo}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha$ ਅਤੇ $\beta$ ਲਈ,
+$\tuple{\alpha \disjointsum \beta, \rlexless}$ ਇੱਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਸੰਬੰਧ $\rlexless$, ਸਮੂਹ $\alpha \disjointsum \beta$
+'ਤੇ ਕਨੈਕਟਡ ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਇਹ ਨੀਂਹ ਵਾਲਾ ਹੈ, ਇੱਕ ਗ਼ੈਰ-ਖਾਲੀ
+$X \subseteq \alpha
+\disjointsum \beta$ ਲਓ। ਸਮੂਹ $Y$ ਵਿੱਚ $X$ ਦੇ ਉਹ ਤੱਤ ਲਓ ਜਿਹਨਾਂ
+ਦਾ ਦੂਜਾ ਨਿਰਦੇਸ਼ ਅੰਕ ਸਭ ਤੋਂ ਛੋਟਾ ਹੈ, ਭਾਵ
+$Y = \Setabs{\tuple{\gamma, i} \in X}{(\forall \tuple{\delta, j} \in X)i \leq j}$।
+ਹੁਣ ਸਮੂਹ $Y$ ਦਾ ਉਹ ਤੱਤ ਚੁਣੋ ਜਿਸਦਾ ਪਹਿਲਾ ਨਿਰਦੇਸ਼ ਅੰਕ ਸਭ ਤੋਂ ਛੋਟਾ ਹੈ।
+\end{proof}
+\noindent
+ਸੋ ਸਾਨੂੰ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਜੋੜ ਦੀ ਇੱਕ ਚੰਗੀ, ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਮਿਲ ਗਈ।
+ਇੱਕ ਅਜਿਹੀ ਗੱਲ ਦੇਖੋ ਜਿਸ ਤੋਂ ਹੈਰਾਨੀ ਨਹੀਂ ਹੋਵੇਗੀ (ਯਾਦ ਕਰੋ ਕਿ
+\olref[z][infinity-again]{defnomega} ਤੋਂ $1 = \{0\}$):
+\begin{prop}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ, $\alpha \ordplus  1 = \ordsucc{\alpha}$।
+\end{prop}
+
+\begin{proof}
+$\ordsucc{\alpha} = \alpha \cup
+\{\alpha\}$ ਤੋਂ $\alpha\disjointsum1 = (\alpha \times \{0\})
+\cup (\{0\} \times \{1\})$ ਤੱਕ ਦਾ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ $f$ ਦੇਖੋ। ਇਹ
+$\gamma \in \alpha$ ਲਈ $f(\gamma) =
+\tuple{\gamma, 0}$ ਅਤੇ $f(\alpha) = \tuple{0,
+1}$ ਲੈਣ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+\noindent
+ਇਸ ਤੋਂ ਇਲਾਵਾ, ਇਹ ਦਿਖਾਉਣਾ ਸੌਖਾ ਹੈ ਕਿ ਜੋੜ ਰਿਕਰਸ਼ਨ ਦੀਆਂ ਕੁਝ ਸ਼ਰਤਾਂ
+ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+
+\begin{lem}\ollabel{ordadditionrecursion}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha, \beta$ ਲਈ:
+\begin{align*}
+	\alpha\ordplus 0 &= \alpha\\
+	\alpha \ordplus  (\beta\ordplus 1) &= (\alpha \ordplus  \beta) \ordplus  1\\
+	\alpha  \ordplus  \beta &= \supstrict_{\delta < \beta}(\alpha \ordplus  \delta) && \text{ਜੇਕਰ $\beta $ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਇੱਕ-ਇੱਕ ਸਥਿਤੀ ਦੇਖਦੇ ਹਾਂ; ਪਹਿਲਾਂ:
+\begin{align*}
+	\alpha \ordplus  0 
+	& = \ordtype{(\alpha \times \{0\}) \cup (0 \times \{1\}), \rlexless} \\
+	&= \ordtype{\alpha \times \{0\}, \rlexless}\\
+	&= \alpha\\
+	\alpha \ordplus (\beta \ordplus  1) 
+	&= \ordtype{(\alpha\times \{0\}) \cup (\ordsucc{\beta}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\beta \times \{1\}), \rlexless} \ordplus 1\\
+	&= (\alpha \ordplus  \beta) \ordplus  1
+\end{align*}
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\beta \neq \emptyset$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।
+ਜੇਕਰ $\delta < \beta$, ਤਾਂ $\delta\ordplus 1 < \beta$ ਵੀ ਹੈ।
+ਸੋ $\alpha \ordplus  \delta$, ਕ੍ਰਮ-ਸੂਚਕ $\alpha \ordplus  \beta$
+ਦਾ ਸ਼ੁਰੂ ਦਾ ਉਚਿਤ ਹਿੱਸਾ ਹੈ। ਸੋ $\alpha
+\ordplus  \beta$, ਸਮੂਹ $X = \Setabs{\alpha
+\ordplus  \delta}{\delta < \beta}$ ਦੀ ਇੱਕ ਸਖ਼ਤ ਉੱਪਰਲੀ ਹੱਦ ਹੈ।
+ਇਸ ਤੋਂ ਇਲਾਵਾ, ਜੇਕਰ $\alpha \leq \gamma <
+\alpha \ordplus  \beta$, ਤਾਂ ਸਪਸ਼ਟ ਹੈ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ $\delta < \beta$
+ਲਈ $\gamma = \alpha \ordplus
+\delta$। ਸੋ $\alpha \ordplus  \beta =
+\supstrict_{\delta< \beta}(\alpha\ordplus \delta)$।
+\end{proof}
+
+ਪਰ ਇਹ ਕਮਾਲ ਦੀ ਗੱਲ ਦੇਖੋ। ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਜੋੜ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਲਈ
+ਅਸੀਂ \emph{ਇਸਦੀ ਥਾਂ} ਬੱਸ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੀ ਰਿਕਰਸ਼ਨ ਦੀ ਥਿਊਰਮ
+ਵਰਤ ਸਕਦੇ ਸੀ ਅਤੇ ਰਿਕਰਸ਼ਨ ਦੀਆਂ ਸਮੀਕਰਨਾਂ ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ ਰੱਖ ਸਕਦੇ
+ਸੀ ਜਿਵੇਂ \olref{ordadditionrecursion} ਵਿੱਚ ਦਿੱਤੀਆਂ ਹਨ (ਪਰ
+``$\beta \ordplus 1$'' ਦੀ ਥਾਂ ``$\ordsucc{\beta}$'' ਵਰਤ ਕੇ)।
+
+ਸੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ 'ਤੇ ਸੰਕਿਰਿਆਵਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦੇ ਦੋ ਵੱਖਰੇ ਤਰੀਕੇ
+ਹਨ। ਅਸੀਂ \emph{ਸਿੰਥੈਟਿਕ ਢੰਗ ਨਾਲ} (synthetically) ਪਰਿਭਾਸ਼ਾ ਦੇ
+ਸਕਦੇ ਹਾਂ: ਸਿੱਧਾ ਇੱਕ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਾਲਾ ਸਮੂਹ ਬਣਾਈਏ ਅਤੇ ਉਸਦੇ ਕ੍ਰਮ
+ਦੀ ਕਿਸਮ ਦੇਖੀਏ। ਜਾਂ ਅਸੀਂ \emph{ਰਿਕਰਸ਼ਨ ਰਾਹੀਂ} (recursively)
+ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ: ਬੱਸ ਰਿਕਰਸ਼ਨ ਦੀਆਂ ਸਮੀਕਰਨਾਂ ਰੱਖ ਦੇਈਏ।
+ਪਰ ਠੀਕ ਤਰ੍ਹਾਂ ਕਰੀਏ ਤਾਂ ਨਤੀਜਾ ਹੂ-ਬ-ਹੂ ਇੱਕੋ ਹੈ। ਕਿਉਂਕਿ
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} ਗਾਰੰਟੀ ਦਿੰਦੀ
+ਹੈ ਕਿ ਰਿਕਰਸ਼ਨ ਦੀਆਂ ਇਹ ਸਮੀਕਰਨਾਂ ਹਰੇਕ ਵਾਰ \emph{ਇੱਕੋ ਇੱਕ} ਕ੍ਰਮ-ਸੂਚਕ
+ਤੈਅ ਕਰਦੀਆਂ ਹਨ।
+
+ਕਈ ਪੱਖਾਂ ਤੋਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਅੰਕਗਣਿਤ ਬਿਲਕੁਲ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ
+ਦੇ ਜੋੜ ਵਾਂਗ ਚੱਲਦਾ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਅਸੀਂ ਇਹ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ:
+
+\begin{lem}\ollabel{ordinaladditionisnice}
+ਜੇਕਰ $\alpha, \beta, \gamma$ ਕ੍ਰਮ-ਸੂਚਕ ਹਨ, ਤਾਂ:
+\begin{enumerate}
+	\item\ollabel{ordaddition1} ਜੇਕਰ $\beta < \gamma$, ਤਾਂ $\alpha
+	\ordplus  \beta < \alpha \ordplus  \gamma$।
+	\item\ollabel{ordaddition2} ਜੇਕਰ $\alpha \ordplus  \beta =
+	\alpha\ordplus \gamma$, ਤਾਂ $\beta = \gamma$।
+	\item\ollabel{ordaddition3} $\alpha \ordplus  (\beta \ordplus
+	\gamma) = (\alpha \ordplus  \beta) \ordplus  \gamma$, ਭਾਵ ਜੋੜ ਸਹਿਚਰ (associative) ਹੈ।
+	\item\ollabel{ordaddition4} ਜੇਕਰ $\alpha \leq \beta$, ਤਾਂ $\alpha
+	\ordplus  \gamma \leq \beta \ordplus \gamma$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ \olref{ordaddition3} ਸਿੱਧ ਕਰਦੇ ਹਾਂ, ਬਾਕੀ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+ਸਬੂਤ $\gamma$ 'ਤੇ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਦੇ ਸਾਦੇ ਰੂਪ ਨਾਲ ਹੈ,
+ਜਿਸ ਵਿੱਚ ਅਸੀਂ \olref{ordadditionrecursion} ਵਰਤਦੇ ਹਾਂ। ਜਦੋਂ
+$\gamma = 0$:
+\[
+(\alpha \ordplus  \beta) \ordplus  0 = \alpha \ordplus  \beta  = \alpha \ordplus  (\beta \ordplus  0)
+\]
+ਜਦੋਂ $\gamma = \delta\ordplus 1$, ਤਾਂ ਆਗਮਨ ਲਈ ਮੰਨ ਲਓ ਕਿ
+$(\alpha
+\ordplus  \beta) \ordplus  \delta = \alpha \ordplus  (\beta \ordplus
+\delta)$। ਹੁਣ \olref{ordadditionrecursion} ਨੂੰ ਤਿੰਨ ਵਾਰ ਵਰਤ ਕੇ:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  (\delta \ordplus  1) & = ((\alpha \ordplus  \beta) \ordplus  \delta)\ordplus 1\\
+	& = (\alpha \ordplus  (\beta \ordplus  \delta)) \ordplus  1\\
+	& = \alpha \ordplus  ((\beta \ordplus  \delta)\ordplus 1)\\
+	& = \alpha \ordplus  (\beta \ordplus  (\delta\ordplus 1))
+\end{align*}
+ਜਦੋਂ $\gamma$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, ਤਾਂ ਆਗਮਨ ਲਈ ਮੰਨ ਲਓ ਕਿ
+ਜੇਕਰ $\delta \in \gamma$, ਤਾਂ $(\alpha \ordplus  \beta) \ordplus  \delta =
+\alpha \ordplus  (\beta \ordplus  \delta)$। ਹੁਣ:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  \gamma & = \supstrict_{\delta < \gamma}((\alpha \ordplus  \beta) \ordplus  \delta) \\
+	&= \supstrict_{\delta < \gamma}(\alpha \ordplus  (\beta \ordplus  \delta))\\
+	&= \alpha \ordplus  \supstrict_{\delta < \gamma}(\beta \ordplus  \delta)\\
+	& = \alpha \ordplus  (\beta \ordplus  \gamma)
+\end{align*}
+\end{proof}
+
+\begin{prob}
+\olref[sth][ord-arithmetic][add]{ordinaladditionisnice} ਦਾ ਬਾਕੀ
+ਹਿੱਸਾ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+ਇਹਨਾਂ ਪੱਖਾਂ ਤੋਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਜੋੜ ਤੁਹਾਨੂੰ ਬੜਾ ਜਾਣਿਆ-ਪਛਾਣਿਆ
+ਲੱਗਣਾ ਚਾਹੀਦਾ ਹੈ। ਪਰ ਇੱਕ ਅਹਿਮ ਗੱਲ ਹੈ ਜਿਸ ਵਿੱਚ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਜੋੜ
+ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਜੋੜ ਵਰਗਾ \emph{ਨਹੀਂ} ਹੈ।
+
+\begin{prop}\ollabel{ordsumnotcommute}
+ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਜੋੜ ਵਿੱਚ ਕ੍ਰਮ-ਵਟਾਂਦਰਾ ਗੁਣ {ਨਹੀਂ} ਹੈ;
+$1 \ordplus  \omega = \omega <
+\omega \ordplus  1$।
+\end{prop}
+
+\begin{proof}
+ਧਿਆਨ ਦਿਓ ਕਿ $1 \ordplus  \omega = \supstrict_{n < \omega} (1 \ordplus n)
+= \omega \in \omega \cup \{\omega\} = \ordsucc{\omega} = \omega
+\ordplus  1$।
+\end{proof}
+\noindent
+ਭਾਵੇਂ ਪਹਿਲਾਂ ਇਹ ਹੈਰਾਨੀ ਵਾਲੀ ਗੱਲ ਲੱਗੇ, ਪਰ \emph{ਲੱਗਣੀ ਨਹੀਂ
+ਚਾਹੀਦੀ}। ਇੱਕ ਪਾਸੇ, ਜਦੋਂ ਤੁਸੀਂ $1 \ordplus  \omega$ ਨੂੰ ਦੇਖਦੇ
+ਹੋ, ਤਾਂ ਤੁਸੀਂ ਉਸ ਕ੍ਰਮ ਦੀ ਕਿਸਮ ਬਾਰੇ ਸੋਚ ਰਹੇ ਹੋ ਜੋ ਸਾਰੀਆਂ
+ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ \emph{ਤੋਂ ਪਹਿਲਾਂ} ਇੱਕ ਵਾਧੂ ਤੱਤ ਰੱਖਣ ਨਾਲ
+ਮਿਲਦਾ ਹੈ। \olref[sfr][infinite][hilbert]{sec} ਵਿੱਚ ਹਿਲਬਰਟ ਦੇ
+ਹੋਟਲ ਵਾਲੀ ਦਲੀਲ ਵਾਂਗ ਸੋਚੀਏ, ਤਾਂ ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਇਸ ਵਾਧੂ ਪਹਿਲੇ
+ਤੱਤ ਨਾਲ ਕ੍ਰਮ ਦੀ ਸਮੁੱਚੀ ਕਿਸਮ ਵਿੱਚ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਪੈਣਾ ਚਾਹੀਦਾ। ਦੂਜੇ
+ਪਾਸੇ, ਜਦੋਂ ਤੁਸੀਂ $\omega \ordplus  1$ ਨੂੰ ਦੇਖਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ
+ਉਸ ਕ੍ਰਮ ਦੀ ਕਿਸਮ ਬਾਰੇ ਸੋਚ ਰਹੇ ਹੋ ਜੋ ਸਾਰੀਆਂ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ
+\emph{ਤੋਂ ਬਾਅਦ} ਇੱਕ ਵਾਧੂ ਤੱਤ ਰੱਖਣ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਅਤੇ ਇਹ ਤਾਂ ਉੱਕਾ
+ਹੀ ਵੱਖਰੀ ਚੀਜ਼ ਹੈ!
+
+\end{document}

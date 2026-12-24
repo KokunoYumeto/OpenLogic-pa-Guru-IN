@@ -1,0 +1,91 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: disciplined-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{tur}{mac}{dis}
+\olsection{ਸਲੀਕੇ ਵਾਲੀਆਂ ਮਸ਼ੀਨਾਂ}
+
+\begin{explain}
+\olref[hal]{sec} ਵਿੱਚ ਅਸੀਂ ਅਜਿਹੀਆਂ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਦੇਖੀਆਂ ਸਨ ਜਿਹਨਾਂ ਲਈ ਰੁਕਣ ਵਾਲੀ
+ਇੱਕੋ ਅਵਸਥਾ~$h$ ਤੈਅ ਹੈ। ਇਹ ਪੱਕਾ ਹੈ ਕਿ ਅਜਿਹੀ ਮਸ਼ੀਨ ਜੇ ਰੁਕੇਗੀ, ਤਾਂ ਅਵਸਥਾ~$h$ ਵਿੱਚ ਹੀ ਰੁਕੇਗੀ।
+ਇਸ ਲਿਹਾਜ਼ ਨਾਲ ਰੁਕਣ ਵਾਲੀ ਇੱਕੋ ਅਵਸਥਾ ਵਾਲੀਆਂ ਮਸ਼ੀਨਾਂ ਉਸ ਤੋਂ ਵੱਧ ``ਸਲੀਕੇ ਵਾਲੀਆਂ'' ਹਨ ਜਿੰਨਾ ਸਲੀਕਾ ਅਸੀਂ
+ਹਰੇਕ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਤੋਂ ਮੰਗਦੇ ਹਾਂ। ਅਸੀਂ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਦੇ ਵਤੀਰੇ 'ਤੇ ਹੋਰ ਪਾਬੰਦੀਆਂ ਵੀ ਲਾ ਸਕਦੇ ਹਾਂ।
+ਜਿਵੇਂ, ਅਸੀਂ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਨੂੰ ਖ਼ਾਨਾ~$0$ 'ਤੇ ਟੇਪ ਦੇ ਸਿਰੇ ਦਾ ਚਿੰਨ੍ਹ ਮਿਟਾਉਣ ਜਾਂ ਖ਼ਾਨਾ~$0$ ਤੋਂ
+ਖੱਬੇ ਵੱਲ ਖਿਸਕਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਵੀ ਨਹੀਂ ਰੋਕਿਆ। (ਸਾਡੀ ਪਰਿਭਾਸ਼ਾ ਮੁਤਾਬਕ ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਹੈੱਡ ਬੱਸ
+ਖ਼ਾਨਾ~$0$ 'ਤੇ ਟਿਕਿਆ ਰਹਿੰਦਾ ਹੈ; ਹੋਰ ਪਰਿਭਾਸ਼ਾਵਾਂ ਮੁਤਾਬਕ ਮਸ਼ੀਨ ਰੁਕ ਜਾਂਦੀ ਹੈ।) ਇਸੇ ਤਰ੍ਹਾਂ ਕਦੇ-ਕਦੇ
+ਇਹ ਮੰਨ ਸਕਣਾ ਕੰਮ ਆਉਂਦਾ ਹੈ ਕਿ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਜੇ ਰੁਕੇ, ਤਾਂ ਖ਼ਾਨਾ~$1$ 'ਤੇ ਹੀ ਰੁਕੇ।
+\end{explain}
+
+\begin{defn}\ollabel{defn:disciplined}
+ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M$ ਨੂੰ \emph{ਸਲੀਕੇ ਵਾਲੀ} (disciplined) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ:
+\begin{enumerate}
+    \item ਉਸਦੀ ਰੁਕਣ ਵਾਲੀ ਇੱਕੋ ਅਵਸਥਾ~$h$ ਤੈਅ ਹੋਵੇ,
+    \item ਜੇਕਰ ਉਹ ਰੁਕੇ, ਤਾਂ ਖ਼ਾਨਾ~$1$ ਪੜ੍ਹਦਿਆਂ ਰੁਕੇ,
+    \item ਉਹ ਖ਼ਾਨਾ~$0$ 'ਤੇ ਲਿਖਿਆ ਚਿੰਨ੍ਹ $\TMendtape$ ਕਦੇ ਨਾ ਮਿਟਾਏ, ਅਤੇ
+    \item ਉਹ ਖ਼ਾਨਾ~$0$ ਤੋਂ ਖੱਬੇ ਵੱਲ ਖਿਸਕਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਦੇ ਨਾ ਕਰੇ।
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਦੇਖ ਚੁੱਕੇ ਹਾਂ ਕਿ ਕਿਸੇ ਵੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਨੂੰ ਅਜਿਹੀ ਮਸ਼ੀਨ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ
+ਜਿਸਦਾ ਵਤੀਰਾ ਉਹੀ ਹੋਵੇ ਪਰ ਜਿਸਦੀ ਰੁਕਣ ਵਾਲੀ ਖ਼ਾਸ ਅਵਸਥਾ ਤੈਅ ਹੋਵੇ। ਇਸ ਲਈ ਬੱਸ ਇੱਕ ਨਵੀਂ ਅਵਸਥਾ~$h$
+ਜੋੜੋ, ਅਤੇ ਹਰੇਕ ਅਜਿਹੇ ਜੋੜੇ $\tuple{q,\sigma}$ ਲਈ ਹਦਾਇਤ $\delta(q, \sigma) = \tuple{h, \sigma, N}$
+ਜੋੜੋ ਜਿਸ ਲਈ ਪਹਿਲੇ ਫਲਨ $\delta$ ਦਾ ਕੋਈ ਮੁੱਲ ਨਹੀਂ ਹੈ। ਇਹ ਗੱਲ ਸੱਚ ਹੈ, ਭਾਵੇਂ ਸਿੱਧ ਕਰਨੀ ਥਕਾਊ ਹੈ,
+ਕਿ ਕਿਸੇ ਵੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M$ ਨੂੰ ਅਜਿਹੀ ਸਲੀਕੇ ਵਾਲੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M'$ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ ਜੋ
+ਉਹਨਾਂ ਹੀ ਇਨਪੁੱਟਾਂ 'ਤੇ ਰੁਕੇ ਅਤੇ ਉਹੀ ਆਊਟਪੁੱਟ ਦੇਵੇ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਰੁਕ ਜਾਵੇ ਅਤੇ
+ਖ਼ਾਨਾ~$1$ 'ਤੇ ਨਾ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ ਅਜਿਹੀਆਂ ਹਦਾਇਤਾਂ ਜੋੜ ਸਕਦੇ ਹਾਂ ਜੋ ਹੈੱਡ ਨੂੰ ਖੱਬੇ ਵੱਲ ਲੈ ਜਾਣ।
+ਜਦੋਂ ਉਸਨੂੰ ਟੇਪ ਦੇ ਸਿਰੇ ਦਾ ਚਿੰਨ੍ਹ ਲੱਭ ਪਏ, ਤਾਂ ਉਹ ਇੱਕ ਖ਼ਾਨਾ ਸੱਜੇ ਵੱਲ ਖਿਸਕੇ ਅਤੇ ਫਿਰ ਮਸ਼ੀਨ ਰੁਕ ਜਾਵੇ।
+ਬਾਕੀ ਸ਼ਰਤਾਂ ਕਿਵੇਂ ਪੂਰੀਆਂ ਕਰਨੀਆਂ ਹਨ, ਇਹ ਤੁਸੀਂ ਆਪ ਸੋਚੋ।
+\end{explain}
+
+\begin{ex}
+    \olref{fig:adder-disc} ਵਿੱਚ ਅਸੀਂ \olref[una]{ex:adder} ਦੀ ਜੋੜਨ ਵਾਲੀ ਮਸ਼ੀਨ ਨੂੰ ਸਲੀਕੇ ਵਾਲੀ
+    ਮਸ਼ੀਨ ਵਿੱਚ ਬਦਲਦੇ ਹਾਂ।
+    \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (H) [left of=D] {$h$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+        edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
+\end{tikzpicture}
+\]
+\caption{ਸਲੀਕੇ ਵਾਲੀ ਜੋੜਨ ਵਾਲੀ ਮਸ਼ੀਨ}
+\ollabel{fig:adder-disc}
+\end{figure}
+\end{ex}
+
+\begin{prop}\ollabel{prop:disciplined}
+ਹਰੇਕ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M$ ਲਈ ਇੱਕ ਸਲੀਕੇ ਵਾਲੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M'$ ਹੈ। ਜੇਕਰ ਮਸ਼ੀਨ~$M$
+ਆਊਟਪੁੱਟ~$O$ ਨਾਲ ਰੁਕੇ, ਤਾਂ ਇਹ ਵੀ ਆਊਟਪੁੱਟ~$O$ ਨਾਲ ਰੁਕਦੀ ਹੈ; ਅਤੇ ਜੇਕਰ ਮਸ਼ੀਨ~$M$ ਨਾ ਰੁਕੇ,
+ਤਾਂ ਇਹ ਵੀ ਨਹੀਂ ਰੁਕਦੀ। ਖ਼ਾਸ ਕਰਕੇ, ਜਿਹੜਾ ਵੀ ਫਲਨ $f\colon\Nat^n \to \Nat$ ਕਿਸੇ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ
+ਨਾਲ ਕੰਪਿਊਟੇਬਲ ਹੈ, ਉਹ ਸਲੀਕੇ ਵਾਲੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਨਾਲ ਵੀ ਕੰਪਿਊਟੇਬਲ ਹੈ।
+\end{prop}
+
+\begin{prob}\label{tur:mac:dis:prob:disc-succ}
+ਫਲਨ $f(x) = x+1$ ਕੰਪਿਊਟ ਕਰਨ ਵਾਲੀ ਇੱਕ ਸਲੀਕੇ ਵਾਲੀ ਮਸ਼ੀਨ ਦਿਓ।
+\end{prob}
+
+
+\begin{prob}\label{tur:mac:dis:prob:copier}
+ਅਜਿਹੀ ਇੱਕ ਸਲੀਕੇ ਵਾਲੀ ਮਸ਼ੀਨ ਲੱਭੋ ਜਿਸਨੂੰ ਜੇਕਰ ਇਨਪੁੱਟ $\TMstroke^n$ 'ਤੇ ਚਲਾਈਏ, ਤਾਂ ਉਹ
+ਆਊਟਪੁੱਟ $\TMstroke^n \concat \TMblank \concat \TMstroke^n$ ਦੇਵੇ।
+\end{prob}
+
+\end{document}

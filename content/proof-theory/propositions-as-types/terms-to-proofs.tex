@@ -1,0 +1,76 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: terms-to-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{pty}{tp}
+
+\olsection{ਸਬੂਤ-ਪਦਾਂ ਤੋਂ \usetoken{P}{derivation} ਮੁੜ ਬਣਾਉਣਾ}
+
+ਹੁਣ ਦੂਜੀ ਦਿਸ਼ਾ ਦੇਖੀਏ: ਸਬੂਤ-ਪਦ~$N$ ਦਾ ਮੁੜ \Log{N2i} ਦੇ ਇੱਕ !![obl]{proof} ਵਿੱਚ ਅਨੁਵਾਦ। ਕਿਸੇ ਵੀ ਦਿੱਤੇ ਸਬੂਤ-ਪਦ ਲਈ ਇਹ ਕੰਮ ਸਿਰਫ਼ ਅਜਿਹੇ ਸੰਦਰਭ ਦੇ ਹਵਾਲੇ ਨਾਲ ਹੋ ਸਕਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਉਸ ਸਬੂਤ-ਪਦ ਵਿੱਚ ਮੁਕਤ ਆਉਂਦੇ ਹਰੇਕ ਚਲ~$x$ ਲਈ $x : !A$ ਦਾ ਜੋੜਾ ਹੋਵੇ। ਪਰ ਆਓ ਇੱਕ ਅਜਿਹੀ ਉਦਾਹਰਣ ਤੋਂ ਸ਼ੁਰੂ ਕਰੀਏ ਜਿਸ ਵਿੱਚ ਕੋਈ ਵੀ ਮੁਕਤ ਚਲ ਨਹੀਂ ਹੈ, ਭਾਵ ਇਸ ਪਦ ਤੋਂ:
+\[
+\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]
+\]
+ਇਹ $\lambd[\typeof{x}{!A \land !B}][N_1]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਕਿਉਂਕਿ \Log{tN2i} ਦਾ ਸਿਰਫ਼~\Intro{\lif} ਨਿਯਮ ਹੀ ਇਸ ਸ਼ਕਲ ਦਾ ਪਦ ਦਿੰਦਾ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ~$N$ ਜਿਸ !![obl]{proof} ਦਾ ਕੋਡ ਹੈ, ਉਸਨੂੰ~\Intro{\lif} 'ਤੇ ਖ਼ਤਮ ਹੋਣਾ ਪਵੇਗਾ। ਭਾਵ, ਉਹ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+  \Axiom$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif !C$
+  \DisplayProof
+  \]
+ਸਾਨੂੰ ਅਜੇ ਨਹੀਂ ਪਤਾ ਕਿ $!C$ ਕੀ ਹੈ, ਪਰ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਪਹਿਲਾ ਹਿੱਸਾ $!A \land !B$ ਹੈ, ਅਤੇ ਅਧਾਰ ਦੇ ਸੰਦਰਭ ਵਿੱਚ $x:!A \land !B$ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ।
+
+ਹੁਣ ਅਧਾਰ ਨਾਲ ਜੁੜਿਆ ਸਬੂਤ-ਪਦ ਪਹਿਲਾਂ ਹੀ ਤੈਅ ਹੈ: $\pair{\proj{2}{x}}{\proj{1}{x}}$। \emph{ਇਹ} ਜਿਸ !![obl]{proof} ਦਾ ਕੋਡ ਹੈ, ਉਸਨੂੰ \Intro{\land} 'ਤੇ ਖ਼ਤਮ ਹੋਣਾ ਪਵੇਗਾ। ਸਾਨੂੰ ਅਜੇ ਵੀ ਨਹੀਂ ਪਤਾ ਕਿ $!C$ ਕੀ ਹੈ, ਪਰ ਕਿਉਂਕਿ ਇਹ~\Intro{\land} ਦਾ ਸਿੱਟਾ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਇਹ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੀ ਹੈ, ਭਾਵ $!C \ident (!C_1 \land !C_2)$। ਅਸੀਂ ਮੁੜ ਬਣਾਉਣ ਦਾ ਕੰਮ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ:
+\[
+  \Axiom$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+ਸਬੂਤ-ਪਦ $\pi_2(x)$ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਖੱਬੇ ਪਾਸੇ ਦਾ ਸਭ ਤੋਂ ਉੱਪਰਲਾ ਸੀਕਵੈਂਟ \Elim{\land}[2] ਨਾਲ ਮਿਲਿਆ ਸੀ। ਭਾਵ, ਅਧਾਰ $!D
+\land !C_1$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਸੱਜੇ ਪਾਸੇ ਅਸੀਂ ਪਤਾ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ ਜਿਸ ਕਦਮ ਤੋਂ $!C_2$ ਮਿਲਦਾ ਹੈ ਉਹ \Elim{\land}[1] ਹੀ ਹੈ, ਅਤੇ ਅਧਾਰ $!C_2 \land !E$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ।
+\[
+  \Axiom$x : !A\land !B \fCenter x: !D\land !C_1$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter x: !C_2\land !E$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+ਕਿਉਂਕਿ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ ਸਬੂਤ-ਪਦ ਹੁਣ ਚਲ ਹਨ, ਇਸ ਲਈ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਇਹ ਸੀਕਵੈਂਟ ਸਵੈ-ਸਿੱਧ ਹੀ ਹਨ। ਇਸ ਤੋਂ $!C_1$, $!C_2$, $!D$ ਅਤੇ $!E$ ਤੈਅ ਹੋ ਜਾਂਦੇ ਹਨ: $!D \ident !A$ ਅਤੇ $!C_1 \ident !B$, ਨਹੀਂ ਤਾਂ ਖੱਬਾ ਸੀਕਵੈਂਟ ਸਵੈ-ਸਿੱਧ ਨਹੀਂ ਹੈ; ਅਤੇ $!C_2 \ident !A$ ਤੇ $!E \ident !B$, ਨਹੀਂ ਤਾਂ ਸੱਜਾ ਸੀਕਵੈਂਟ ਸਵੈ-ਸਿੱਧ ਨਹੀਂ ਹੈ। ਅਸੀਂ ਪੂਰਾ ਨਿਗਮਨ ਮੁੜ ਬਣਾ ਲਿਆ ਹੈ:
+\[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+
+
+\end{document}

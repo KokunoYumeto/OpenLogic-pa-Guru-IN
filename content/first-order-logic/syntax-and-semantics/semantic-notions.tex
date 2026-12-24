@@ -1,0 +1,167 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Semantic Notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{sem}
+\olsection{ਅਰਥ-ਵਿਗਿਆਨ ਦੀਆਂ ਧਾਰਨਾਵਾਂ}
+
+\begin{explain}
+ਪਹਿਲੇ ਦਰਜੇ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ ਲਈ !![obl]{structure}s ਦੀ ਪਰਿਭਾਸ਼ਾ ਹੁਣ ਸਾਡੇ
+ਕੋਲ ਹੈ। ਇਸ ਨਾਲ ਅਸੀਂ ਵਾਕਾਂ ਦੇ ਅਰਥਾਂ ਨਾਲ ਜੁੜੇ ਕੁਝ ਬੁਨਿਆਦੀ ਗੁਣ ਅਤੇ ਵਾਕਾਂ
+ਵਿਚਕਾਰ ਅਜਿਹੇ ਸੰਬੰਧ ਤੈਅ ਕਰ ਸਕਦੇ ਹਾਂ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਸੌਖੀ ਧਾਰਨਾ
+ਵਾਕ ਦੀ \emph{ਵੈਧਤਾ} (validity) ਹੈ। ਜੇ ਵਾਕ ਹਰੇਕ !![obl]{structure}
+ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਉਹ ਵੈਧ ਹੈ। ਵੈਧ ਵਾਕ ਉਹ ਹਨ ਜਿਹੜੇ ਇਸ ਗੱਲ ਦੀ
+ਪਰਵਾਹ ਕੀਤੇ ਬਿਨਾਂ ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ ਕਿ ਉਹਨਾਂ ਵਿਚਲੇ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹਾਂ
+ਦੇ ਕੀ ਅਰਥ ਲਏ ਗਏ ਹਨ। ਇਸ ਲਈ ਵੈਧ ਵਾਕਾਂ ਨੂੰ \emph{ਤਾਰਕਿਕ ਸੱਚ}
+(logical truths) ਵੀ ਕਹਿੰਦੇ ਹਨ। ਉਹ ਕਿਸੇ ਵੀ !![obl]{structure} ਵਿੱਚ
+ਸੱਚ ਹਨ, ਭਾਵ ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ। ਇਸ ਲਈ ਉਹਨਾਂ ਦਾ ਸੱਚ ਸਿਰਫ਼ ਉਹਨਾਂ ਵਿਚਲੇ
+ਤਾਰਕਿਕ ਚਿੰਨ੍ਹਾਂ ਅਤੇ ਉਹਨਾਂ ਦੀ ਵਾਕ-ਰਚਨਾ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ, ਗ਼ੈਰ-ਤਾਰਕਿਕ
+ਚਿੰਨ੍ਹਾਂ ਜਾਂ ਉਹਨਾਂ ਦੇ ਅਰਥਾਂ 'ਤੇ ਨਹੀਂ।
+\end{explain}
+
+\begin{defn}[ਵੈਧਤਾ]
+ਵਾਕ $!A$ \emph{ਵੈਧ} (valid) ਹੈ, $\Entails !A$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਹਰੇਕ !![obl]{structure}~$\Struct M$ ਲਈ $\Sat{M}{!A}$ ਹੋਵੇ।
+\end{defn}
+
+\begin{defn}[ਤਾਰਕਿਕ ਨਤੀਜਾ]
+ਵਾਕਾਂ ਦੇ ਸਮੂਹ~$\Gamma$ ਦਾ ਵਾਕ~$!A$ \emph{ਤਾਰਕਿਕ ਨਤੀਜਾ} (entailment)
+ਹੈ, $\Gamma
+\Entails !A$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{\Gamma}$ ਵਾਲੀ ਹਰੇਕ
+!![obl]{structure}~$\Struct M$ ਲਈ $\Sat{M}{!A}$ ਹੋਵੇ।
+\end{defn}
+
+
+\begin{defn}[ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣਾ]
+ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੀ !!{structure}~$\Struct M$ ਹੈ ਜਿਸ ਲਈ
+$\Sat{M}{\Gamma}$ ਹੋਵੇ, ਤਾਂ ਵਾਕਾਂ ਦਾ ਸਮੂਹ~$\Gamma$
+\emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ} (satisfiable) ਹੈ। ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ
+ਹੋ ਸਕਦਾ, ਤਾਂ ਉਸਨੂੰ ਅਜਿਹਾ ਸਮੂਹ ਕਹਿੰਦੇ ਹਨ \emph{ਜੋ ਸੰਤੁਸ਼ਟ ਨਾ ਹੋ ਸਕੇ}
+(unsatisfiable)।
+\end{defn}
+
+\begin{prop}
+ਵਾਕ $!A$ ਵੈਧ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਵਾਕਾਂ ਦੇ ਹਰੇਕ ਸਮੂਹ~$\Gamma$ ਲਈ
+$\Gamma \Entails !A$ ਹੋਵੇ।
+\end{prop}
+
+\begin{proof}
+ਸਿੱਧੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $!A$ ਵੈਧ ਹੈ ਅਤੇ $\Gamma$ ਵਾਕਾਂ ਦਾ ਸਮੂਹ ਹੈ।
+ਮੰਨ ਲਓ $\Struct M$ ਅਜਿਹੀ !!{structure} ਹੈ ਜਿਸ ਲਈ $\Sat{M}{\Gamma}$
+ਹੈ। ਕਿਉਂਕਿ $!A$ ਵੈਧ ਹੈ, ਇਸ ਲਈ $\Sat{M}{!A}$ ਹੈ, ਅਤੇ ਇਸ ਤੋਂ
+$\Gamma
+\Entails !A$ ਮਿਲਦਾ ਹੈ।
+
+ਉਲਟੀ ਦਿਸ਼ਾ ਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਨ ਲਈ ਮੰਨ ਲਓ ਕਿ $!A$ ਗ਼ੈਰ-ਵੈਧ ਹੈ।
+ਸੋ ਅਜਿਹੀ ਇੱਕ !!{structure}~$\Struct M$ ਹੈ ਜਿਸ ਲਈ $\Sat/{M}{!A}$
+ਹੈ। ਜਦੋਂ $\Gamma
+= \{ \ltrue \}$ ਹੈ, ਤਾਂ $\ltrue$ ਦੇ ਵੈਧ ਹੋਣ ਕਰਕੇ $\Sat{M}{\Gamma}$
+ਹੈ। ਇਸ ਲਈ ਅਜਿਹੀ ਇੱਕ !!{structure}~$\Struct M$ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{\Gamma}$
+ਹੈ ਪਰ $\Sat/{M}{!A}$ ਹੈ। ਸੋ $!A$, ਸਮੂਹ $\Gamma$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਨਹੀਂ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:entails-unsat}
+$\Gamma \Entails !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \cup \{\lnot !A\}$
+ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{prop}
+
+\begin{proof}
+ਸਿੱਧੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma \Entails !A$ ਹੈ ਅਤੇ ਇਸਦੇ ਉਲਟ ਮੰਨ ਲਓ
+ਕਿ ਅਜਿਹੀ ਇੱਕ !!{structure}~$\Struct M$ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{\Gamma
+  \cup \{ \lnot !A \}}$ ਹੈ। ਕਿਉਂਕਿ $\Sat{M}{\Gamma}$ ਅਤੇ $\Gamma \Entails
+!A$ ਹਨ, ਇਸ ਲਈ $\Sat{M}{!A}$ ਹੈ। ਨਾਲ ਹੀ, ਕਿਉਂਕਿ $\Sat{M}{\Gamma\cup \{ \lnot !A \}}$
+ਹੈ, ਇਸ ਲਈ $\Sat{M}{\lnot !A}$ ਹੈ। ਸੋ $\Sat{M}{!A}$ ਵੀ ਹੈ ਅਤੇ
+$\Sat/{M}{!A}$ ਵੀ, ਜੋ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਇਸ ਲਈ ਅਜਿਹੀ ਕੋਈ !!{structure}~$\Struct M$
+ਨਹੀਂ ਹੋ ਸਕਦੀ। ਸੋ $\Gamma \cup \{ \lnot !A \}$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+
+ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma \cup \{ \lnot !A \}$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ
+ਹੋ ਸਕਦਾ। ਸੋ ਹਰੇਕ !![obl]{structure}~$\Struct M$ ਲਈ ਜਾਂ ਤਾਂ
+$\Sat/{M}{\Gamma}$ ਹੈ ਜਾਂ $\Sat{M}{!A}$ ਹੈ। ਇਸ ਲਈ $\Sat{M}{\Gamma}$
+ਵਾਲੀ ਹਰੇਕ !![obl]{structure} $\Struct M$ ਲਈ $\Sat{M}{!A}$ ਹੈ।
+ਸੋ $\Gamma \Entails
+!A$।
+\end{proof}
+
+\begin{prob}
+\begin{enumerate}
+\item ਦਿਖਾਓ ਕਿ $\Gamma \Entails \bot$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\item ਦਿਖਾਓ ਕਿ $\Gamma \cup \{!A\} \Entails \bot$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Entails \lnot !A$।
+\item ਮੰਨ ਲਓ $c$, ਫ਼ਾਰਮੂਲੇ $!A$ ਜਾਂ ਸਮੂਹ $\Gamma$ ਵਿੱਚ ਕਿਤੇ ਵੀ ਨਹੀਂ ਆਉਂਦਾ।
+  ਦਿਖਾਓ ਕਿ $\Gamma \Entails \lforall[x][!A]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Entails
+  \Subst{!A}{c}{x}$।
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+ਜੇਕਰ $\Gamma \subseteq \Gamma'$ ਅਤੇ $\Gamma \Entails !A$, ਤਾਂ $\Gamma'
+\Entails !A$।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\Gamma \subseteq \Gamma'$ ਅਤੇ $\Gamma \Entails !A$।
+ਮੰਨ ਲਓ $\Struct M$ ਅਜਿਹੀ ਬਣਤਰ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{\Gamma'}$ ਹੈ। ਤਾਂ
+$\Sat{M}{\Gamma}$ ਹੈ, ਅਤੇ ਕਿਉਂਕਿ $\Gamma \Entails !A$ ਹੈ, ਸਾਨੂੰ
+$\Sat{M}{!A}$ ਮਿਲਦਾ ਹੈ। ਇਸ ਲਈ ਜਦੋਂ ਵੀ $\Sat{M}{\Gamma'}$ ਹੋਵੇ,
+ਤਾਂ $\Sat{M}{!A}$ ਹੁੰਦਾ ਹੈ। ਸੋ $\Gamma' \Entails !A$।
+\end{proof}
+
+
+\begin{thm}[ਅਰਥ-ਵਿਗਿਆਨ ਵਿੱਚ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ]
+\ollabel{thm:sem-deduction}
+$\Gamma \cup \{!A\} \Entails !B$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Entails !A \lif !B$।
+\end{thm}
+
+\begin{proof}
+ਸਿੱਧੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ $\Gamma \cup \{ !A \} \Entails !B$ ਅਤੇ
+ਮੰਨ ਲਓ $\Struct M$ ਅਜਿਹੀ !!{structure} ਹੈ ਜਿਸ ਲਈ $\Sat{M}{\Gamma}$
+ਹੈ। ਜੇਕਰ $\Sat{M}{!A}$ ਹੈ, ਤਾਂ $\Sat{M}{\Gamma \cup \{ !A \} }$
+ਹੈ। ਸੋ, ਕਿਉਂਕਿ $!B$ ਸਮੂਹ $\Gamma
+\cup \{ !A \}$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ, ਸਾਨੂੰ $\Sat{M}{!B}$ ਮਿਲਦਾ ਹੈ।
+ਇਸ ਲਈ $\Sat{M}{!A \lif !B}$, ਸੋ $\Gamma \Entails !A \lif !B$।
+
+ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ $\Gamma \Entails !A \lif !B$ ਅਤੇ ਮੰਨ ਲਓ
+$\Struct M$ ਅਜਿਹੀ !!{structure} ਹੈ ਜਿਸ ਲਈ $\Sat{M}{\Gamma \cup \{ !A
+  \}}$ ਹੈ। ਤਾਂ $\Sat{M}{\Gamma}$ ਹੈ, ਇਸ ਲਈ $\Sat{M}{!A \lif !B}$
+ਹੈ, ਅਤੇ ਕਿਉਂਕਿ $\Sat{M}{!A}$ ਹੈ, ਇਸ ਲਈ $\Sat{M}{!B}$ ਹੈ।
+ਸੋ ਜਦੋਂ ਵੀ $\Sat{M}{\Gamma \cup \{
+  !A \} }$ ਹੋਵੇ, ਤਾਂ $\Sat{M}{!B}$ ਹੁੰਦਾ ਹੈ। ਇਸ ਲਈ
+$\Gamma \cup \{ !A \} \Entails !B$।
+\end{proof}
+
+\begin{prop}\ollabel{prop:quant-terms}
+ਮੰਨ ਲਓ $\Struct{M}$ ਇੱਕ !!{structure} ਹੈ, $!A(x)$ ਅਜਿਹਾ !!{formula}
+ਹੈ ਜਿਸ ਵਿੱਚ ਇੱਕ ਮੁਕਤ ਚਲ~$x$ ਹੈ, ਅਤੇ $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ। ਤਾਂ:
+\begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$!A(t) \Entails \lexists[x][!A(x)]$।}{}
+    \tagitem{prvAll}{$\lforall[x][!A(x)] \Entails !A(t)$।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{%
+      \iftag{probEx}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਮੰਨ ਲਓ $\Sat{M}{!A(t)}$ ਹੈ।
+        ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਲਓ ਜਿਸ ਲਈ $s(x) = \Value{t}{M}$ ਹੋਵੇ।
+        ਕਿਉਂਕਿ $!A(t)$ ਇੱਕ !!{sentence} ਹੈ, ਇਸ ਲਈ $\Sat{M}{!A(t)}[s]$
+        ਹੈ। \olref[ext]{prop:ext-formulas} ਤੋਂ $\Sat{M}{!A(x)}[s]$ ਹੈ।
+        \olref[ass]{prop:sat-quant} ਤੋਂ $\Sat{M}{\lexists[x][!A(x)]}$ ਹੈ।}}{}
+    \tagitem{prvAll}{%
+      \iftag{probAll}{ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।}{ਮੰਨ ਲਓ
+        $\Sat{M}{\lforall[x][!A(x)]}$ ਹੈ। ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਲਓ
+        ਜਿਸ ਲਈ $s(x) = \Value{t}{M}$ ਹੋਵੇ। \olref[ass]{prop:sat-quant}
+        ਤੋਂ $\Sat{M}{!A(x)}[s]$ ਹੈ। \olref[ext]{prop:ext-formulas}
+        ਤੋਂ $\Sat{M}{!A(t)}[s]$ ਹੈ। ਕਿਉਂਕਿ $!A(t)$ ਇੱਕ !!{sentence}
+        ਹੈ, ਇਸ ਲਈ \olref[ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M}{!A(t)}$ ਹੈ।}}{}
+\end{tagenumerate}
+\end{proof}
+
+\begin{probtag}{probEx,probAll}
+  \olref[fol][syn][sem]{prop:quant-terms} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{probtag} 
+
+\end{document}

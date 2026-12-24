@@ -1,0 +1,125 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{spine}{rank}
+\olsection{ਰੈਂਕ}
+
+ਹੁਣ ਅਸੀਂ ਪੜਾਵਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸਮੂਹਾਂ $V_\alpha$ ਵਜੋਂ ਦੇ ਚੁੱਕੇ ਹਾਂ ਅਤੇ
+ਜਾਣਦੇ ਹਾਂ ਕਿ ਹਰੇਕ ਸਮੂਹ ਕਿਸੇ ਨਾ ਕਿਸੇ ਪੜਾਅ ਦਾ ਉਪ-ਸਮੂਹ ਹੈ। ਸੋ ਅਸੀਂ ਸਮੂਹ ਦੇ
+\emph{ਰੈਂਕ} (rank) ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ। ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ, ਸਮੂਹ
+$A$ ਦਾ ਰੈਂਕ ਉਹ ਪਹਿਲਾ ਪਲ ਹੈ ਜਦੋਂ ਸਮੂਹ $A$ ਬਣਦਾ ਹੈ। ਠੀਕ-ਠੀਕ ਕਹੀਏ ਤਾਂ:
+
+\begin{defn}\ollabel{defnsetrank}
+ਹਰੇਕ ਸਮੂਹ $A$ ਲਈ, $\setrank{A}$ ਉਹ ਸਭ ਤੋਂ ਛੋਟਾ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$
+ਹੈ ਜਿਸ ਲਈ $A
+\subseteq V_\alpha$।
+\end{defn}
+\begin{prop}\ollabel{ranksexist}
+	ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਲਈ $\setrank{A}$ ਹੁੰਦਾ ਹੈ।
+\end{prop}
+\begin{proof}
+	ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+\begin{prob}
+	\olref[sth][spine][rank]{ranksexist} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\noindent
+ਰੈਂਕਾਂ ਦੇ ਸੁਚੱਜੇ ਕ੍ਰਮ ਨਾਲ ਅਸੀਂ ਕੁਝ ਅਹਿਮ ਨਤੀਜੇ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ:
+\begin{prop}\ollabel{valphalowerrank}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ, $V_\alpha = \Setabs{x}{\setrank{x} \in \alpha}$।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ $\setrank{x} \in \alpha$, ਤਾਂ $x \subseteq V_{\setrank{x}} \in
+V_\alpha$। ਕਿਉਂਕਿ ਸਮੂਹ $V_\alpha$ ਦਮਦਾਰ ਹੈ, ਇਸ ਲਈ $x \in V_\alpha$
+(ਅਸੀਂ \olref[Valphabasic]{Valphabasicprops} ਨੂੰ ਇੱਕ ਤੋਂ ਵੱਧ ਵਾਰ ਵਰਤਿਆ ਹੈ)।
+ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ $x \in V_\alpha$, ਤਾਂ $x \subseteq V_\alpha$,
+ਇਸ ਲਈ $\setrank{x} \leq \alpha$। ਹੁਣ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਸਾਦੇ ਆਗਮਨ ਨਾਲ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $x \notin V_\alpha$।
+\end{proof}
+\begin{prob}
+	\olref[sth][spine][rank]{valphalowerrank} ਵਿੱਚ ਜਿਸ ਸਾਦੇ ਆਗਮਨ (ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ) ਦਾ ਜ਼ਿਕਰ ਕੀਤਾ ਹੈ, ਉਸਨੂੰ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{prop}\ollabel{rankmemberslower}
+ਜੇਕਰ $B \in A$, ਤਾਂ $\setrank{B} \in \setrank{A}$।
+\end{prop}
+
+\begin{proof}
+\olref{valphalowerrank} ਤੋਂ $A \subseteq V_{\setrank{A}} = \Setabs{x}{\setrank{x} \in
+\setrank{A}}$।
+\end{proof}
+\noindent
+ਇਸ ਗੱਲ ਨੂੰ ਵਰਤ ਕੇ ਅਸੀਂ ਇੱਕ ਅਜਿਹਾ ਨਤੀਜਾ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ ਜਿਸ ਨਾਲ
+ਆਗਮਨ ਦੇ ਇੱਕ ਰੂਪ ਰਾਹੀਂ ਅਸੀਂ \emph{ਹਰੇਕ ਸਮੂਹ} ਬਾਰੇ ਗੱਲਾਂ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ:
+
+\begin{thm}[$\in$-ਆਗਮਨ ਦਾ ਸਾਂਚਾ]
+ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ $\phi$ ਲਈ:
+\[
+	\forall A((\forall x \in A)\phi(x) \lif \phi(A)) \lif \forall A \phi(A).
+\]
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਾਂਗੇ। ਸੋ ਮੰਨ ਲਓ ਕਿ $\lnot \forall A
+\phi(A)$। ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਤੋਂ
+(\olref[ordinals][basic]{ordinductionschema}), ਜਿਹਨਾਂ ਸਮੂਹਾਂ ਲਈ
+ਫ਼ਾਰਮੂਲਾ $\phi$ ਸੱਚ ਨਹੀਂ ਹੈ, ਉਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਦਾ ਰੈਂਕ ਸਭ ਤੋਂ
+ਛੋਟਾ ਹੈ। ਭਾਵ, ਅਜਿਹਾ ਇੱਕ $A$ ਹੈ ਜਿਸ ਲਈ $\lnot \phi(A)$ ਅਤੇ
+$\forall x(\setrank{x} \in \setrank{A}
+\lif \phi(x))$। ਹੁਣ ਜੇਕਰ $x \in A$, ਤਾਂ \olref{rankmemberslower} ਤੋਂ
+$\setrank{x} \in
+\setrank{A}$, ਇਸ ਲਈ $\phi(x)$। ਭਾਵ, $(\forall x \in
+A)\phi(x) \land \lnot \phi(A)$।
+\end{proof}\noindent
+ਇਸ ਤਾਕਤਵਰ ਨਤੀਜੇ ਨੂੰ ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਇਉਂ ਸਮਝ ਸਕਦੇ ਹਾਂ।
+ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $\phi$ \emph{ਜੱਦੀ} (hereditary) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+ਜੇਕਰ, ਜਦੋਂ ਵੀ ਕਿਸੇ ਸਮੂਹ ਦੇ ਹਰੇਕ !!{element} ਲਈ ਫ਼ਾਰਮੂਲਾ $\phi$ ਸੱਚ
+ਹੋਵੇ, ਤਾਂ ਖ਼ੁਦ ਉਸ ਸਮੂਹ ਲਈ ਵੀ ਫ਼ਾਰਮੂਲਾ $\phi$ ਸੱਚ ਹੋਵੇ।
+ਫਿਰ $\in$-ਆਗਮਨ ਤੁਹਾਨੂੰ ਇਹ ਦੱਸਦਾ ਹੈ: ਜੇ ਫ਼ਾਰਮੂਲਾ $\phi$ ਜੱਦੀ ਹੈ, ਤਾਂ
+ਹਰੇਕ ਸਮੂਹ ਲਈ $\phi$ ਸੱਚ ਹੈ।
+
+ਰੈਂਕਾਂ ਦੀ ਗੱਲ (ਫ਼ਿਲਹਾਲ) ਮੁਕਾਉਣ ਲਈ ਅਸੀਂ ਕੁਝ ਦਾਅਵੇ ਸਿੱਧ ਕਰਾਂਗੇ ਜਿਹਨਾਂ
+ਵੱਲ ਪਹਿਲਾਂ ਕਈ ਵਾਰ ਇਸ਼ਾਰਾ ਕਰ ਚੁੱਕੇ ਹਾਂ।
+
+\begin{prop}\ollabel{ranksupstrict}
+$\setrank{A} = \supstrict_{x \in A}\setrank{x}$।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $\alpha = \supstrict_{x \in A}\setrank{x}$।
+\olref{rankmemberslower} ਤੋਂ $\alpha \leq \setrank{A}$। ਪਰ ਜੇਕਰ
+$x \in A$, ਤਾਂ $\setrank{x} \in \alpha$, ਇਸ ਲਈ \olref{valphalowerrank}
+ਤੋਂ $x \in V_\alpha$। ਸੋ $A
+\subseteq V_\alpha$, ਭਾਵ $\setrank{A} \leq \alpha$। ਇਸ ਲਈ
+$\setrank{A} = \alpha$।
+\end{proof}
+
+\begin{cor}\ollabel{ordsetrankalpha}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ, $\setrank{\alpha} = \alpha$।
+\end{cor}
+
+\begin{proof}
+ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਲਈ ਮੰਨ ਲਓ ਕਿ ਹਰੇਕ $\beta \in \alpha$ ਲਈ $\setrank{\beta} = \beta$।
+ਹੁਣ \olref{ranksupstrict} ਤੋਂ $\setrank{\alpha} = \supstrict_{\beta \in
+\alpha}\setrank{\beta} = \supstrict_{\beta \in \alpha}\beta = \alpha$।
+\end{proof}
+
+ਅਖ਼ੀਰ ਵਿੱਚ, ਇਹ ਹੈ ਉਸ ਨਤੀਜੇ ਦਾ ਛੋਟਾ ਜਿਹਾ ਸਬੂਤ ਜਿਸਦਾ ਵਾਅਦਾ ਅਸੀਂ
+\olref[foundation]{sec} ਦੇ ਅੰਤ ਵਿੱਚ ਕੀਤਾ ਸੀ: $\ZFminus$ ਤੋਂ
+ਸ਼ਰਤਬੱਧ ਕਥਨ $\emph{ਬਾਕਾਇਦਗੀ} \Rightarrow \emph{ਨੀਂਹ}$ ਕੱਢਿਆ ਜਾ
+ਸਕਦਾ ਹੈ। (ਧਿਆਨ ਦਿਓ ਕਿ ਇਸ ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ ``ਰੈਂਕ'' ਦਾ ਸੰਕਲਪ ਅਤੇ
+\olref{rankmemberslower} ਵਰਤ ਸਕਦੇ ਹਾਂ, ਕਿਉਂਕਿ---ਜਿਵੇਂ ਇਸ ਸੈਕਸ਼ਨ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਕਿਹਾ ਸੀ---ਇਹਨਾਂ ਨੂੰ $\ZFminus + \text{ਬਾਕਾਇਦਗੀ}$ ਵਿੱਚ ਪੇਸ਼ ਕਰ ਸਕਦੇ ਹਾਂ।)
+
+\begin{prop}[$\ZFminus + \text{ਬਾਕਾਇਦਗੀ}$ ਵਿੱਚ ਕੰਮ ਕਰਦਿਆਂ]\ollabel{zfminusregularityfoundation}
+ਨੀਂਹ ਸੱਚ ਹੈ।
+\end{prop}
+
+\begin{proof}
+$A \neq \emptyset$ ਲਓ ਅਤੇ ਸਭ ਤੋਂ ਛੋਟੇ ਸੰਭਵ ਰੈਂਕ ਵਾਲਾ ਇੱਕ $B \in A$
+ਲਓ। ਜੇਕਰ $c \in B$, ਤਾਂ \olref{rankmemberslower} ਤੋਂ
+$\setrank{c} \in \setrank{B}$। ਸੋ ਜਿਸ ਤਰ੍ਹਾਂ ਅਸੀਂ $B$ ਚੁਣਿਆ ਹੈ,
+ਉਸ ਤੋਂ $c \notin A$।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,73 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: subformulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{sbf}
+
+\olsection{\printtoken{P}{subformula}}
+
+\begin{explain}
+ਅਕਸਰ ਉਹਨਾਂ !![obl]{formula}s ਦੀ ਗੱਲ ਕਰਨੀ ਕੰਮ ਆਉਂਦੀ ਹੈ ਜਿਹੜੇ ਰਲ ਕੇ ਕਿਸੇ ਦਿੱਤੇ ਹੋਏ !![obl]{formula} ਨੂੰ ``ਬਣਾਉਂਦੇ'' ਹਨ। ਅਸੀਂ ਇਹਨਾਂ ਨੂੰ ਉਸਦੇ \emph{!!{subformula}s} (subformula) ਕਹਿੰਦੇ ਹਾਂ। ਹਰੇਕ !!{formula} ਖ਼ੁਦ ਆਪਣਾ !!{subformula} ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ। ਖ਼ੁਦ $!A$ ਤੋਂ ਬਿਨਾਂ ਜਿਹੜਾ ਵੀ ਉਪ-ਫ਼ਾਰਮੂਲਾ $!A$ ਦਾ ਹੋਵੇ, ਉਹ ਉਸਦਾ \emph{ਉਚਿਤ !!{subformula}} (proper subformula) ਹੈ।
+\end{explain}
+
+\begin{defn}[ਠੀਕ ਅੰਦਰਲਾ !!{subformula}]
+ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $!A$ ਦੇ \emph{ਠੀਕ ਅੰਦਰਲੇ !![obl]{subformula}s} (immediate subformulas) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਹ ਹੈ:
+\begin{enumerate}
+\item ਪਰਮਾਣੂ !![obl]{formula}s ਦਾ ਕੋਈ ਵੀ ਠੀਕ ਅੰਦਰਲਾ !!{subformula} ਨਹੀਂ ਹੁੰਦਾ।
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ ਦਾ ਇੱਕੋ ਇੱਕ ਠੀਕ ਅੰਦਰਲਾ !!{subformula}~$!B$ ਹੈ।}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ ਦੇ ਠੀਕ ਅੰਦਰਲੇ !!{subformula}s $!B$ ਅਤੇ $!C$ ਹਨ ($\ast$ ਦੋ ਥਾਵਾਂ ਵਾਲੇ ਸੰਯੋਜਕਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਇੱਕ ਹੈ)।}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ ਦਾ ਇੱਕੋ ਇੱਕ ਠੀਕ ਅੰਦਰਲਾ !!{subformula}~$!B$ ਹੈ।}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ ਦਾ ਇੱਕੋ ਇੱਕ ਠੀਕ ਅੰਦਰਲਾ !!{subformula}~$!B$ ਹੈ।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[ਉਚਿਤ !!{subformula}]
+ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $!A$ ਦੇ \emph{ਉਚਿਤ !![obl]{subformula}s} ਦੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{enumerate}
+\item ਪਰਮਾਣੂ !![obl]{formula}s ਦਾ ਕੋਈ ਵੀ ਉਚਿਤ !!{subformula} ਨਹੀਂ ਹੁੰਦਾ।
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ ਦੇ ਉਚਿਤ !!{subformula}s~$!B$ ਅਤੇ~$!B$ ਦੇ ਸਾਰੇ ਉਚਿਤ !!{subformula}s ਹਨ।}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ ਦੇ ਉਚਿਤ !!{subformula}s ਹਨ $!B$ ਅਤੇ $!C$, ਨਾਲ ਹੀ $!B$ ਦੇ ਸਾਰੇ ਉਚਿਤ !!{subformula}s ਅਤੇ~$!C$ ਦੇ ਸਾਰੇ ਉਚਿਤ ਉਪ-ਫ਼ਾਰਮੂਲੇ।}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ ਦੇ ਉਚਿਤ !!{subformula}s~$!B$ ਅਤੇ~$!B$ ਦੇ ਸਾਰੇ ਉਚਿਤ !!{subformula}s ਹਨ।}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ ਦੇ ਉਚਿਤ !!{subformula}s~$!B$ ਅਤੇ~$!B$ ਦੇ ਸਾਰੇ ਉਚਿਤ !!{subformula}s ਹਨ।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[!!{subformula}]
+ਫ਼ਾਰਮੂਲੇ $!A$ ਦੇ !!{subformula}s ਹਨ: ਖ਼ੁਦ $!A$ ਅਤੇ ਉਸਦੇ ਸਾਰੇ ਉਚਿਤ !!{subformula}s।
+\end{defn}
+
+\begin{explain}
+ਧਿਆਨ ਦਿਓ ਕਿ ਠੀਕ ਅੰਦਰਲੇ !![obl]{subformula}s ਅਤੇ ਉਚਿਤ !![obl]{subformula}s ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦੇ ਢੰਗ ਵਿੱਚ ਇੱਕ ਬਾਰੀਕ ਫ਼ਰਕ ਹੈ। ਪਹਿਲੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਅਸੀਂ~$!A$ ਦੀ ਹਰੇਕ ਸੰਭਵ ਸ਼ਕਲ ਲਈ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਠੀਕ ਅੰਦਰਲੇ !!{subformula}s ਸਿੱਧੇ ਦੱਸ ਦਿੱਤੇ ਹਨ। ਇਹ ਵੱਖ-ਵੱਖ ਸਥਿਤੀਆਂ ਵਾਲੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਹੈ। ਇਸਦੀਆਂ ਸਥਿਤੀਆਂ !![obl]{formula}s ਦੇ ਸਮੂਹ ਦੀ ਆਗਮਨ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ ਦੀਆਂ ਸਥਿਤੀਆਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ। ਦੂਜੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਵੀ ਅਸੀਂ ਸਾਰੇ !![obl]{formula}s ਦੇ ਸਮੂਹ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਾਲਾ ਢੰਗ ਅਪਣਾਇਆ ਹੈ। ਪਰ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਛੋਟੇ !![obl]{formula}s $!B$ ਅਤੇ $!C$ ਨੂੰ ਹੀ ਨਹੀਂ, ਸਗੋਂ ਇਹਨਾਂ !![obl]{formula}s ਦੇ ਉਚਿਤ !![obl]{subformula}s ਨੂੰ ਵੀ ਸ਼ਾਮਲ ਕੀਤਾ ਹੈ। ਇਸ ਨਾਲ ਪਰਿਭਾਸ਼ਾ \emph{ਰਿਕਰਸਿਵ} (recursive) ਬਣਦੀ ਹੈ। ਜਦੋਂ ਕਿਸੇ ਸਮੂਹ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਮਿਲੇ (ਜਿਵੇਂ ਸਾਡੇ ਇੱਥੇ !![obl]{formula}s ਦਾ ਸਮੂਹ), ਤਾਂ ਉਸ 'ਤੇ ਕਿਸੇ ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਰਿਕਰਸਿਵ ਹੁੰਦੀ ਹੈ ਜੇਕਰ ਉਸ ਪਰਿਭਾਸ਼ਾ ਦੀਆਂ ਸਥਿਤੀਆਂ ਵਿੱਚ ਅਸੀਂ ਖ਼ੁਦ ਉਸ ਫਲਨ ਨੂੰ ਵਰਤਦੇ ਹਾਂ। ਪਰ ਪਰਿਭਾਸ਼ਾ ਠੀਕ ਹੋਵੇ, ਇਸ ਲਈ ਪੱਕਾ ਕਰਨਾ ਪੈਂਦਾ ਹੈ ਕਿ ਜਿਹੜਾ ਮੁੱਲ ਅਸੀਂ ਤੈਅ ਕਰ ਰਹੇ ਹਾਂ, ਉਸ ਲਈ ਅਸੀਂ ਸਿਰਫ਼ ਉਹਨਾਂ ਇਨਪੁੱਟਾਂ ਦੇ ਮੁੱਲ ਵਰਤੀਏ ਜਿਹੜੇ ਉਸ ਇਨਪੁੱਟ ਤੋਂ ``ਪਹਿਲਾਂ'' ਆਉਂਦੇ ਹਨ। ਸਾਡੇ ਇੱਥੇ, $(!B \ast !C)$ ਲਈ ``ਉਚਿਤ !!{subformula}'' ਤੈਅ ਕਰਦਿਆਂ ਅਸੀਂ ਸਿਰਫ਼ ``ਪਹਿਲਾਂ ਦੇ'' !![obl]{formula}s $!B$ ਅਤੇ $!C$ ਦੇ ਉਚਿਤ !!{subformula}s ਵਰਤਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:subfrm-trans}
+ਮੰਨ ਲਓ $!B$ ਫ਼ਾਰਮੂਲੇ $!A$ ਦਾ ਉਪ-ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ $!C$ ਫ਼ਾਰਮੂਲੇ $!B$ ਦਾ ਉਪ-ਫ਼ਾਰਮੂਲਾ ਹੈ। ਤਾਂ $!C$ ਫ਼ਾਰਮੂਲੇ $!A$ ਦਾ ਉਪ-ਫ਼ਾਰਮੂਲਾ ਹੈ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਉਪ-ਫ਼ਾਰਮੂਲਾ ਹੋਣ ਦਾ ਸੰਬੰਧ ਸਕਰਮਕ ਹੈ।
+\end{prop}
+
+\begin{prob}
+\olref[fol][syn][sbf]{prop:subfrm-trans} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:count-subfrms}
+ਮੰਨ ਲਓ $!A$ ਅਜਿਹਾ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜਿਸ ਵਿੱਚ ਕੁੱਲ $n$ ਸੰਯੋਜਕ ਅਤੇ ਪਰਿਮਾਣਵਾਚਕ ਹਨ। ਤਾਂ $!A$ ਦੇ ਵੱਧ ਤੋਂ ਵੱਧ $2n+1$ ਉਪ-ਫ਼ਾਰਮੂਲੇ ਹਨ।
+\end{prop}
+
+\begin{prob}
+\olref[fol][syn][sbf]{prop:count-subfrms} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,139 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{frd}{acc}
+
+\olsection{ਪਹੁੰਚ ਦੇ ਸੰਬੰਧਾਂ ਦੇ ਗੁਣ}
+
+ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਕਈ ਮੋਡੈਲਿਟੀ ਵਾਲੇ !!{formula}s ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਦੇ ਸਾਦੇ, ਸਗੋਂ ਜਾਣੇ-ਪਛਾਣੇ, ਗੁਣਾਂ ਦੀ ਪਛਾਣ ਦਿੰਦੇ ਹਨ। ਇੱਕ ਦਿਸ਼ਾ ਵਿੱਚ ਇਸਦਾ ਮਤਲਬ ਇਹ ਹੈ ਕਿ ਜਿਸ ਵੀ ਮਾਡਲ ਵਿੱਚ ਦਿੱਤਾ ਗੁਣ ਹੋਵੇ, ਉਸ ਵਿੱਚ ਮੇਲ ਖਾਂਦਾ !!{formula} (ਅਤੇ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣੇ ਉਸਦੇ ਸਾਰੇ ਨਮੂਨੇ) ਸੱਚ ਹੁੰਦਾ ਹੈ। ਅਸੀਂ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧਾਂ ਦੀਆਂ ਕਿਸਮਾਂ ਦੀਆਂ ਪੰਜ ਕਲਾਸੀਕਲ ਉਦਾਹਰਣਾਂ ਤੋਂ ਸ਼ੁਰੂ ਕਰਾਂਗੇ, ਅਤੇ ਉਹ ਫ਼ਾਰਮੂਲੇ ਦੇਖਾਂਗੇ ਜਿਹਨਾਂ ਦਾ ਸੱਚ ਹੋਣਾ ਇਹ ਸੰਬੰਧ ਪੱਕਾ ਕਰਦੇ ਹਨ।
+
+\begin{thm}\ollabel{thm:soundschemas}
+  ਮੰਨ ਲਓ $\mModel{M} = \tuple{W, R, V}$ ਇੱਕ ਮਾਡਲ ਹੈ। ਜੇਕਰ $R$ ਵਿੱਚ \olref{tab:five} ਦੇ ਖੱਬੇ ਪਾਸੇ ਵਾਲਾ ਗੁਣ ਹੈ, ਤਾਂ ਸੱਜੇ ਪਾਸੇ ਵਾਲੇ !![obl]{formula} ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੈ।
+\end{thm}
+
+\begin{table}[t]
+\begin{tabular}{| l || l |}
+      \hline
+      {\emph{ਜੇਕਰ $R$ \dots{} ਹੈ}} & {\emph{ਤਾਂ \dots~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੈ:}} \\
+      \hline \hline
+      \emph{ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ} (serial): $\forall u \exists v Ruv$ & \hbox to.43\textwidth
+           {$\Box p \lif \Diamond p$ \hfill (\Ax{D})} \\
+      \hline
+      \emph{ਨਿੱਜਵਾਚਕ} (reflexive): $\forall w Rww$  
+      & \hbox to.43\textwidth
+          {$\Box p \lif p$ \hfill (\Ax{T})} \\
+      \hline
+      \emph{ਸਮਮਿਤਈ} (symmetric): &  \hbox to .43\textwidth
+           {$p \lif \Box\Diamond p$ \hfill (\Ax{B})} \\
+           $\forall u\forall v(Ruv \lif Rvu)$ & \\
+      \hline
+      \emph{ਸਕਰਮਕ} (transitive): & \hbox to.43\textwidth
+           {$\Box p \lif \Box \Box p$ \hfill (\Ax{4})} \\
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & \\
+      \hline 
+      \emph{ਯੂਕਲਿਡੀ} (euclidean): & \hbox to .43\textwidth
+        {$\Diamond p \lif \Box\Diamond p$ \hfill (\Ax{5})} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &\\
+      \hline
+    \end{tabular}
+    \caption{ਮੇਲ ਬਾਰੇ ਪੰਜ ਤੱਥ।}
+    \ollabel{tab:five}
+  \end{table} 
+
+
+\begin{proof}
+  \Ax{B} ਵਾਲੀ ਸਥਿਤੀ ਇਹ ਹੈ: ਸਾਂਚੇ ਨੂੰ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਦਿਖਾਉਣ ਲਈ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਉਸਦਾ ਹਰੇਕ ਨਮੂਨਾ ਮਾਡਲ ਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੈ। ਸੋ ਮੰਨ ਲਓ $!A \lif \Box\Diamond !A$, ਸਾਂਚੇ \Ax{B} ਦਾ ਦਿੱਤਾ ਨਮੂਨਾ ਹੈ, ਅਤੇ ਕੋਈ ਵੀ ਦੁਨੀਆ $w \in W$ ਲਓ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\Box \Diamond
+  !A$ ਦੁਨੀਆ $w$ ਵਿੱਚ ਸੱਚ ਹੈ, ਮੰਨ ਲਓ ਕਿ ਪਹਿਲਾ ਹਿੱਸਾ $!A$ ਦੁਨੀਆ $w$ ਵਿੱਚ ਸੱਚ ਹੈ। ਸੋ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Diamond !A$ ਹਰੇਕ ਅਜਿਹੀ ਦੁਨੀਆ $w'$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੋ $w$ ਤੋਂ ਪਹੁੰਚਯੋਗ ਹੈ। ਹੁਣ, ਜਿਸ ਵੀ $w'$ ਲਈ $Rww'$ ਹੈ, ਸਮਮਿਤਈ ਹੋਣ ਦੀ ਪਰਿਕਲਪਨਾ ਤੋਂ $Rw'w$ ਵੀ ਹੈ (\olref{fig:Bsymm} ਦੇਖੋ)। ਕਿਉਂਕਿ $\mSat{M}{!A}[w]$ ਹੈ, ਇਸ ਲਈ $\mSat{M}{\Diamond !A}[w']$ ਹੈ। ਕਿਉਂਕਿ ਅਸੀਂ $Rww'$ ਵਾਲੀ ਕੋਈ ਵੀ ਦੁਨੀਆ $w'$ ਲਈ ਸੀ, ਇਸ ਲਈ $\mSat{M}{\Box\Diamond!A}[w]$ ਹੈ।
+
+  ਬਾਕੀ ਸਥਿਤੀਆਂ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹਨ।
+\end{proof}
+
+\begin{prob}
+  \olref[nml][frd][acc]{thm:soundschemas} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{figure}
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below:$\mSat{{}}{\formula{A}}$\\
+          $\mSat{{}}{\Box\Diamond \formula{A}}$}] {$w$}; 
+      \node[world] (w2) [label=below:{$\mSat{{}}{\Diamond \formula{A}}$},
+        right=of w1] {$w'$}; 
+      \draw[->, bend left] (w1) to (w2); 
+      \draw[->, bend left] (w2) to (w1); 
+    \end{tikzpicture}
+  \end{center}
+\caption{ਸਮਮਿਤਈ ਹੋਣ ਤੋਂ ਮਿਲਦੀ ਦਲੀਲ।}
+\ollabel{fig:Bsymm}
+\end{figure}
+
+ਧਿਆਨ ਦਿਓ ਕਿ \olref{thm:soundschemas} ਦੇ ਵਿਲੋਮ ਸੱਚ ਨਹੀਂ ਹਨ: ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ ਜੇ ਕਿਸੇ ਮਾਡਲ ਵਿੱਚ ਕੋਈ ਸਾਂਚਾ ਸੱਚ ਹੋਵੇ, ਤਾਂ ਉਸ ਮਾਡਲ ਦੇ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਵਿੱਚ ਉਸ ਸਾਂਚੇ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਗੁਣ ਹੋਵੇ। \Ax{T} ਅਤੇ ਨਿੱਜਵਾਚਕ ਮਾਡਲਾਂ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਅਜਿਹੇ ਮਾਡਲ ਦੀ ਉਦਾਹਰਣ ਦੇਣੀ ਸੌਖੀ ਹੈ ਜਿਸ ਵਿੱਚ \Ax{T} ਆਪ ਹੀ ਸੱਚ ਨਹੀਂ ਹੈ: ਮੰਨ ਲਓ $W = \{w\}$ ਹੈ ਅਤੇ $V(p) = \emptyset$ ਹੈ। ਤਾਂ $R$ ਨਿੱਜਵਾਚਕ ਨਹੀਂ ਹੈ, ਪਰ $\mSat{M}{\Box
+  p}[w]$ ਅਤੇ $\mSat/{M}{p}[w]$ ਦੋਵੇਂ ਹਨ। ਪਰ ਇੱਥੇ ਸਾਡੇ ਕੋਲ \Ax{T} ਦਾ ਸਿਰਫ਼ ਇੱਕ ਨਮੂਨਾ ਹੈ ਜੋ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਨਹੀਂ; ਹੋਰ ਨਮੂਨੇ, ਜਿਵੇਂ $\Box \lnot p \lif \lnot p$, ਸੱਚ ਹਨ। ਅਜਿਹੀਆਂ ਉਦਾਹਰਣਾਂ ਦੇਣੀਆਂ ਵੱਧ ਔਖੀਆਂ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣਿਆ~\Ax{T} ਦਾ \emph{ਹਰੇਕ ਨਮੂਨਾ} ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੋਵੇ ਅਤੇ $\mModel{M}$ ਨਿੱਜਵਾਚਕ ਨਾ ਹੋਵੇ। ਪਰ ਅਜਿਹੇ ਮਾਡਲ ਵੀ ਹਨ:
+
+\begin{prop}\ollabel{prop:reflexive}
+  ਮੰਨ ਲਓ $\mModel{M} = \tuple{W, R, V}$ ਇੱਕ ਮਾਡਲ ਹੈ ਜਿਸ ਲਈ $W = \{u, v
+  \}$ ਹੈ। ਦੁਨੀਆਵਾਂ $u$ ਅਤੇ $v$, ਸੰਬੰਧ $R$ ਨਾਲ ਜੁੜੀਆਂ ਹਨ: ਭਾਵ $Ruv$ ਅਤੇ $Rvu$ ਦੋਵੇਂ ਹਨ। ਮੰਨ ਲਓ ਹਰੇਕ $p$ ਲਈ $u \in V(p) \Leftrightarrow v
+  \in V(p)$ ਹੈ। ਤਾਂ:
+  \begin{enumerate}
+  \item ਹਰੇਕ $!A$ ਲਈ $\mSat{M}{!A}[u]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!A}[v]$ ਹੈ ($!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਵਰਤੋ)।
+  \item \Ax{T} ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਮਾਡਲ $\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੈ।
+  \end{enumerate}
+  ਕਿਉਂਕਿ $\mModel{M}$ ਨਿੱਜਵਾਚਕ ਨਹੀਂ ਹੈ (ਸਗੋਂ ਇਹ \emph{ਅ-ਨਿੱਜਵਾਚਕ} (irreflexive) ਹੈ), ਇਸ ਲਈ \Ax{T} ਦੀ ਸਥਿਤੀ ਵਿੱਚ \olref{thm:soundschemas} ਦਾ ਵਿਲੋਮ ਸੱਚ ਨਹੀਂ ਹੈ (\olref{thm:soundschemas} ਵਿੱਚ ਦਿੱਤੇ ਬਾਕੀ ਸਾਂਚਿਆਂ ਵਿੱਚੋਂ ਕੁਝ ਲਈ---ਪਰ ਹਰੇਕ ਲਈ ਨਹੀਂ---ਇਸੇ ਤਰ੍ਹਾਂ ਦਲੀਲਾਂ ਦਿੱਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ)।
+\end{prop}
+
+\begin{prob}
+  \olref[nml][frd][acc]{prop:reflexive} ਦੇ ਦਾਅਵੇ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+ਭਾਵੇਂ ਅਸੀਂ ਪੰਜ ਕਲਾਸੀਕਲ !![obl]{formula}s \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} ਅਤੇ \Ax{5} 'ਤੇ ਧਿਆਨ ਦੇਵਾਂਗੇ, ਪਰ \olref{tab:anotherfive} ਵਿੱਚ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧਾਂ ਦੇ ਕੁਝ ਹੋਰ ਗੁਣ ਵੀ ਦਰਜ ਕਰਦੇ ਹਾਂ। ਜੇ ਹਰੇਕ ਦੁਨੀਆ ਤੋਂ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਦੁਨੀਆ ਪਹੁੰਚਯੋਗ ਹੋਵੇ, ਤਾਂ ਪਹੁੰਚ ਦਾ ਸੰਬੰਧ~$R$ ਅੰਸ਼ਕ ਫਲਨ ਵਾਲਾ (partially functional) ਹੈ। ਜੇ ਹਰੇਕ ਦੁਨੀਆ ਤੋਂ ਇੱਕ ਅਤੇ ਸਿਰਫ਼ ਇੱਕ ਦੁਨੀਆ ਪਹੁੰਚਯੋਗ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ ਉਸਨੂੰ ਫਲਨ ਵਾਲਾ (functional) ਕਹਿੰਦੇ ਹਾਂ। (ਭਾਵ ਫਲਨ ਵਾਲੇ ਸੰਬੰਧ ਬਿਲਕੁਲ ਉਹੀ ਹਨ ਜੋ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲੇ ਵੀ ਹਨ ਅਤੇ ਅੰਸ਼ਕ ਫਲਨ ਵਾਲੇ ਵੀ।) ਇਹਨਾਂ ਨੂੰ ``ਫਲਨ ਵਾਲੇ'' ਕਹਿੰਦੇ ਹਨ, ਕਿਉਂਕਿ ਪਹੁੰਚ ਦਾ ਸੰਬੰਧ ਇੱਕ (ਅੰਸ਼ਕ) ਫਲਨ ਵਾਂਗ ਕੰਮ ਕਰਦਾ ਹੈ। ਜੇ ਜਦੋਂ ਵੀ $Ruv$ ਹੋਵੇ, ਇੱਕ ਦੁਨੀਆ~$w$, ਦੁਨੀਆਵਾਂ $u$ ਅਤੇ~$v$ ਦੇ ``ਵਿਚਕਾਰ'' ਹੋਵੇ, ਤਾਂ ਸੰਬੰਧ ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਸੰਘਣਾ (weakly dense) ਹੈ। ਸੋ ਇੱਕ ਮਤਲਬ ਵਿੱਚ ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਸੰਘਣੇ ਸੰਬੰਧ, ਸਕਰਮਕ ਸੰਬੰਧਾਂ ਦੇ ਉਲਟ ਹਨ: ਸਕਰਮਕ ਸੰਬੰਧ ਵਿੱਚ ਜਦੋਂ ਵੀ ਤੁਸੀਂ $u$ ਤੋਂ~$v$ ਤੱਕ~$w$ ਰਾਹੀਂ ਚੱਕਰ ਲਾ ਕੇ ਪਹੁੰਚ ਸਕਦੇ ਹੋ, ਤਾਂ $u$ ਤੋਂ $v$ ਤੱਕ ਸਿੱਧੇ ਵੀ ਪਹੁੰਚ ਸਕਦੇ ਹੋ। ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਸੰਘਣੇ ਸੰਬੰਧ ਵਿੱਚ ਜਦੋਂ ਵੀ ਤੁਸੀਂ $u$ ਤੋਂ~$v$ ਤੱਕ ਸਿੱਧੇ ਪਹੁੰਚ ਸਕਦੇ ਹੋ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਦੁਨੀਆ~$w$ ਰਾਹੀਂ ਚੱਕਰ ਲਾ ਕੇ ਵੀ ਪਹੁੰਚ ਸਕਦੇ ਹੋ। ਜੇ ਜਦੋਂ ਵੀ ਤੁਸੀਂ ਇੱਕ ਦੁਨੀਆ~$w$ ਤੋਂ ਦੁਨੀਆਵਾਂ $u$ ਅਤੇ~$v$ ਤੱਕ ਪਹੁੰਚ ਸਕੋ, $u$ ਅਤੇ~$v$ ਦੋਹਾਂ ਤੋਂ ਇੱਕੋ ਦੁਨੀਆ~$t$ ਤੱਕ ਵੀ ਪਹੁੰਚ ਸਕੋ, ਤਾਂ ਸੰਬੰਧ ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਅੱਗੇ ਮਿਲ ਜਾਣ ਵਾਲਾ (weakly directed) ਹੈ। ਇਸਨੂੰ ਕਦੇ-ਕਦੇ ``ਹੀਰੇ ਵਾਲਾ ਗੁਣ'' ਜਾਂ ``ਸੰਗਮ'' ਕਹਿੰਦੇ ਹਨ।
+
+\begin{table}[t]
+\begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}
+      \hline
+      {\emph{ਜੇਕਰ $R$ \dots{} ਹੈ}} & {\emph{ਤਾਂ \dots~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੈ:}} \\
+      \hline \hline
+      \emph{ਅੰਸ਼ਕ ਫਲਨ ਵਾਲਾ}: & 
+      \multirow{2}{*}{$\Diamond p \lif \Box p$} \\
+      $ \forall w \forall u \forall v ((Rwu \land Rwv) \lif u =v )$ & \\
+      \hline
+      \multirow{2}{*}{\emph{ਫਲਨ ਵਾਲਾ}: $\forall w \exists v \forall u(Rwu \liff \eq[u][v]) $} 
+      & \multirow{2}{*}{$\Diamond p \liff \Box p$} \\
+      & \\
+      \hline
+      \emph{ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਸੰਘਣਾ}: &  \multirow{2}{*}{$\Box \Box p \lif
+        \Box p$} \\
+      $\forall u\forall v(Ruv \lif \exists w(Ruw \land Rwv))$ & \\
+      \hline
+      \emph{ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਕਨੈਕਟਡ} (weakly connected): &
+      \multirow{3}{*}{\hbox to.43\textwidth{$
+        \begin{array}{@{}l@{}}
+          \Box ((p \land \Box p) \lif q) \lor {} \\
+          \qquad \Box ((q \land \Box q) \lif p)
+        \end{array}$ \hfill (\Ax{L})}
+      } \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ &\\
+      \qquad $(Ruv \lor u=v \lor Rvu))$ & \\
+      \hline 
+      \emph{ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਅੱਗੇ ਮਿਲ ਜਾਣ ਵਾਲਾ}: & \multirow{3}{*}{\hbox to .43\textwidth
+        {$\Diamond\Box p \lif \Box\Diamond p$\hfill (\Ax{G})}} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ & \\
+      \qquad $\exists t (Rut \land Rvt))$ & \\
+      \hline
+    \end{tabular}
+    \caption{ਮੇਲ ਬਾਰੇ ਪੰਜ ਹੋਰ ਤੱਥ।}
+    \ollabel{tab:anotherfive}
+  \end{table} 
+
+\begin{prob}
+  ਮੰਨ ਲਓ $\mModel{M} = \tuple{W, R, V}$ ਇੱਕ ਮਾਡਲ ਹੈ। ਦਿਖਾਓ ਕਿ ਜੇਕਰ $R$, \olref[nml][frd][acc]{tab:anotherfive} ਦੇ ਖੱਬੇ ਪਾਸੇ ਵਾਲਾ ਗੁਣ ਪੂਰਾ ਕਰਦਾ ਹੈ, ਤਾਂ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਸੱਜੇ ਪਾਸੇ ਦੇ ਫ਼ਾਰਮੂਲੇ ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੈ।
+\end{prob}
+
+
+
+\end{document}

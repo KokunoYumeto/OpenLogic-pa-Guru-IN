@@ -1,0 +1,227 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: more-soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{tab}{msn}
+
+\olsection{ਵਾਧੂ ਨਿਯਮਾਂ ਦੀ ਭਰੋਸੇਯੋਗਤਾ}
+
+ਅਸੀਂ ਕਿਸੇ ਨਿਯਮ ਨੂੰ ਮਾਡਲਾਂ ਦੀ ਇੱਕ ਸ਼੍ਰੇਣੀ ਲਈ ਭਰੋਸੇਯੋਗ ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਇਹ
+ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਜਦੋਂ ਵੀ ਕਿਸੇ !![obl]{tableau} ਦੀ ਸ਼ਾਖਾ ਉਸ ਸ਼੍ਰੇਣੀ ਦੇ
+ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮਾਡਲ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ, ਤਾਂ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਬਣੀ ਸ਼ਾਖਾ ਵੀ
+ਉਸੇ ਸ਼੍ਰੇਣੀ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮਾਡਲ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ।
+
+\begin{prop}
+  \ollabel{prop:soundness-T}
+  ਨਿਯਮ \iftag{prvBox}{\Ax{T}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ ਅਤੇ }%
+  \iftag{prvDiamond}{\Ax{T}$\Diamond$}{}
+  ਨਿੱਜਵਾਚਕ ਮਾਡਲਾਂ ਲਈ
+  \iftag{notprvBox,notprvDiamond}{ਭਰੋਸੇਯੋਗ ਹੈ।}{ਭਰੋਸੇਯੋਗ ਹਨ।}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{ਅਸੀਂ $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  T$\Box$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probBox}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\True}{!B}[\sigma]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ ਕਿ
+    $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat{M}{\Box
+      !B}[f(\sigma)]$। ਕਿਉਂਕਿ $R$ ਨਿੱਜਵਾਚਕ ਹੈ, ਇਸ ਲਈ
+    $Rf(\sigma)f(\sigma)$। ਇਸ ਲਈ $\mSat{M}{!B}[f(\sigma)]$, ਭਾਵ ਜੋੜਾ
+    $\mModel{M}, f$, $\sFmla{\True}{!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\tagitem{prvDiamond}{ਅਸੀਂ $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  T$\Diamond$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probDiamond}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\False}{!B}[\sigma]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ ਕਿ
+    $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$। ਕਿਉਂਕਿ $R$ ਨਿੱਜਵਾਚਕ ਹੈ, ਇਸ ਲਈ
+    $Rf(\sigma)f(\sigma)$। ਇਸ ਲਈ $\mSat/{M}{!B}[f(\sigma)]$, ਭਾਵ ਜੋੜਾ
+    $\mModel{M}, f$, $\sFmla{\False}{!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-T} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-D}
+  ਨਿਯਮ \iftag{prvBox}{\Ax{D}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ ਅਤੇ }%
+  \iftag{prvDiamond}{\Ax{D}$\Diamond$}{}
+  ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲੇ ਮਾਡਲਾਂ ਲਈ
+  \iftag{notprvBox,notprvDiamond}{ਭਰੋਸੇਯੋਗ ਹੈ।}{ਭਰੋਸੇਯੋਗ ਹਨ।}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{ਅਸੀਂ $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  D$\Box$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probBox}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\True}{\Diamond !B}[\sigma]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ
+    ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ
+    $\mSat{M}{\Box !B}[f(\sigma)]$। ਕਿਉਂਕਿ $R$ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਹੈ, ਇਸ ਲਈ ਅਜਿਹੀ
+    ਦੁਨੀਆ $w
+    \in W$ ਹੈ ਜਿਸ ਲਈ $Rf(\sigma)w$। ਤਾਂ $\mSat{M}{!B}[w]$, ਅਤੇ ਇਸ ਲਈ
+    $\mSat{M}{\Diamond !B}[f(\sigma)]$। ਸੋ ਜੋੜਾ $\mModel{M}, f$,
+    $\sFmla{\True}{\Diamond!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\tagitem{prvDiamond}{ਅਸੀਂ $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  D$\Diamond$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probDiamond}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\False}{\Box !B}[\sigma]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ
+    ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$। ਕਿਉਂਕਿ $R$ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਹੈ, ਇਸ ਲਈ
+    ਅਜਿਹੀ ਦੁਨੀਆ $w
+    \in W$ ਹੈ ਜਿਸ ਲਈ $Rf(\sigma)w$। ਤਾਂ $\mSat/{M}{!B}[w]$, ਅਤੇ ਇਸ ਲਈ
+    $\mSat/{M}{\Box !B}[f(\sigma)]$। ਸੋ ਜੋੜਾ $\mModel{M}, f$,
+    $\sFmla{\False}{\Box!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-D} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-B}
+  ਨਿਯਮ \iftag{prvBox}{\Ax{B}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ ਅਤੇ }%
+  \iftag{prvDiamond}{\Ax{B}$\Diamond$}{}
+  ਸਮਮਿਤਈ ਮਾਡਲਾਂ ਲਈ
+  \iftag{notprvBox,notprvDiamond}{ਭਰੋਸੇਯੋਗ ਹੈ।}{ਭਰੋਸੇਯੋਗ ਹਨ।}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{ਅਸੀਂ $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$ ਉੱਤੇ
+  B$\Box$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probBox}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\True}{!B}[\sigma]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ ਕਿ
+    $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$। ਕਿਉਂਕਿ $f$ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸ਼ਾਖਾ ਦੇ ਅਗੇਤਰਾਂ
+    ਦਾ ਅਰਥ ਹੈ, ਇਸ ਲਈ $Rf(\sigma)f(\sigma.n)$। ਕਿਉਂਕਿ $R$ ਸਮਮਿਤਈ
+    ਹੈ, ਇਸ ਲਈ $Rf(\sigma.n)f(\sigma)$। ਕਿਉਂਕਿ $\mSat{M}{\Box !B}[f(\sigma.n)]$,
+    ਇਸ ਲਈ $\mSat{M}{!B}[f(\sigma)]$। ਸੋ ਜੋੜਾ $\mModel{M}, f$,
+    $\sFmla{\True}{!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\tagitem{prvDiamond}{ਅਸੀਂ $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$
+  ਉੱਤੇ B$\Diamond$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probDiamond}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\False}{!B}[\sigma]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ ਕਿ
+    $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$। ਕਿਉਂਕਿ $f$ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸ਼ਾਖਾ ਦੇ ਅਗੇਤਰਾਂ
+    ਦਾ ਅਰਥ ਹੈ, ਇਸ ਲਈ $Rf(\sigma)f(\sigma.n)$। ਕਿਉਂਕਿ $R$ ਸਮਮਿਤਈ
+    ਹੈ, ਇਸ ਲਈ $Rf(\sigma.n)f(\sigma)$। ਕਿਉਂਕਿ $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$,
+    ਇਸ ਲਈ $\mSat/{M}{!B}[f(\sigma)]$। ਸੋ ਜੋੜਾ $\mModel{M}, f$,
+    $\sFmla{\False}{!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-B} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4}
+  ਨਿਯਮ \iftag{prvBox}{\Ax{4}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ ਅਤੇ }%
+  \iftag{prvDiamond}{\Ax{4}$\Diamond$}{}
+  ਸਕਰਮਕ ਮਾਡਲਾਂ ਲਈ
+  \iftag{notprvBox,notprvDiamond}{ਭਰੋਸੇਯੋਗ ਹੈ।}{ਭਰੋਸੇਯੋਗ ਹਨ।}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{ਅਸੀਂ $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  4$\Box$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probBox}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\True}{\Box!B}[\sigma.n]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ
+    ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ
+    $\mSat{M}{\Box !B}[f(\sigma)]$। ਕਿਉਂਕਿ $f$ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ
+    ਸ਼ਾਖਾ ਦੇ ਅਗੇਤਰਾਂ ਦਾ ਅਰਥ ਹੈ ਅਤੇ $\sigma.n$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੋਣਾ ਜ਼ਰੂਰੀ
+    ਹੈ, ਇਸ ਲਈ $Rf(\sigma)f(\sigma.n)$। ਹੁਣ ਕੋਈ ਵੀ ਅਜਿਹੀ ਦੁਨੀਆ $w$ ਲਓ
+    ਜਿਸ ਲਈ $Rf(\sigma.n)w$। ਕਿਉਂਕਿ $R$ ਸਕਰਮਕ ਹੈ, ਇਸ ਲਈ
+    $Rf(\sigma)w$। ਕਿਉਂਕਿ $\mSat{M}{\Box !B}[f(\sigma)]$,
+    ਇਸ ਲਈ $\mSat{M}{!B}[w]$। ਇਸ ਤੋਂ $\mSat{M}{\Box !B}[f(\sigma.n)]$,
+    ਅਤੇ ਜੋੜਾ $\mModel{M}, f$, $\sFmla{\True}{\Box !B}[\sigma.n]$ ਨੂੰ
+    ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\tagitem{prvDiamond}{ਅਸੀਂ $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$
+  ਉੱਤੇ 4$\Diamond$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probDiamond}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\False}{\Diamond!B}[\sigma.n]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ
+    ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$। ਕਿਉਂਕਿ $f$ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ
+    ਸ਼ਾਖਾ ਦੇ ਅਗੇਤਰਾਂ ਦਾ ਅਰਥ ਹੈ ਅਤੇ $\sigma.n$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ,
+    ਇਸ ਲਈ $Rf(\sigma)f(\sigma.n)$। ਹੁਣ ਕੋਈ ਵੀ ਅਜਿਹੀ ਦੁਨੀਆ $w$ ਲਓ
+    ਜਿਸ ਲਈ $Rf(\sigma.n)w$। ਕਿਉਂਕਿ $R$ ਸਕਰਮਕ ਹੈ, ਇਸ ਲਈ
+    $Rf(\sigma)w$। ਕਿਉਂਕਿ $\mSat/{M}{\Diamond !B}[f(\sigma)]$,
+    ਇਸ ਲਈ $\mSat/{M}{!B}[w]$। ਇਸ ਤੋਂ $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$,
+    ਅਤੇ ਜੋੜਾ $\mModel{M}, f$, $\sFmla{\False}{\Diamond !B}[\sigma.n]$ ਨੂੰ
+    ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-4} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4r}
+  ਨਿਯਮ \iftag{prvBox}{\Ax{4r}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ ਅਤੇ }%
+  \iftag{prvDiamond}{\Ax{4r}$\Diamond$}{}
+  ਯੂਕਲਿਡੀ ਮਾਡਲਾਂ ਲਈ
+  \iftag{notprvBox,notprvDiamond}{ਭਰੋਸੇਯੋਗ ਹੈ।}{ਭਰੋਸੇਯੋਗ ਹਨ।}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{ਅਸੀਂ $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$ ਉੱਤੇ
+  4r$\Box$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probBox}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\True}{\Box!B}[\sigma]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ
+    ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$। ਕਿਉਂਕਿ $f$ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸ਼ਾਖਾ ਦੇ ਅਗੇਤਰਾਂ
+    ਦਾ ਅਰਥ ਹੈ, ਇਸ ਲਈ $Rf(\sigma)f(\sigma.n)$। ਹੁਣ ਕੋਈ ਵੀ ਅਜਿਹੀ ਦੁਨੀਆ $w$
+    ਲਓ ਜਿਸ ਲਈ $Rf(\sigma)w$। ਕਿਉਂਕਿ $R$ ਯੂਕਲਿਡੀ ਹੈ, ਇਸ ਲਈ $Rf(\sigma.n)w$।
+    ਕਿਉਂਕਿ $\mSat{M}{\Box !B}[f(\sigma).n]$, ਇਸ ਲਈ $\mSat{M}{!B}[w]$।
+    ਇਸ ਤੋਂ $\mSat{M}{\Box !B}[f(\sigma)]$, ਅਤੇ ਜੋੜਾ $\mModel{M}, f$,
+    $\sFmla{\True}{\Box !B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\tagitem{prvDiamond}{ਅਸੀਂ $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$
+  ਉੱਤੇ 4r$\Diamond$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probDiamond}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\True}{\Box!B}[\sigma]$ ਮਿਲਦਾ ਹੈ। ਮੰਨ ਲਓ
+    ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$। ਕਿਉਂਕਿ $f$ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸ਼ਾਖਾ ਦੇ ਅਗੇਤਰਾਂ
+    ਦਾ ਅਰਥ ਹੈ, ਇਸ ਲਈ $Rf(\sigma)f(\sigma.n)$। ਹੁਣ ਕੋਈ ਵੀ ਅਜਿਹੀ ਦੁਨੀਆ $w$
+    ਲਓ ਜਿਸ ਲਈ $Rf(\sigma)w$। ਕਿਉਂਕਿ $R$ ਯੂਕਲਿਡੀ ਹੈ, ਇਸ ਲਈ $Rf(\sigma.n)w$।
+    ਕਿਉਂਕਿ $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, ਇਸ ਲਈ $\mSat/{M}{!B}[w]$।
+    ਇਸ ਤੋਂ $\mSat/{M}{\Diamond !B}[f(\sigma)]$, ਅਤੇ ਜੋੜਾ $\mModel{M}, f$,
+    $\sFmla{\False}{\Diamond !B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-4r} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:soundness-logics} \olref[mru]{tab:logics-rules} ਵਿੱਚ ਦਿੱਤੀਆਂ
+!![obl]{tableau}s ਦੀਆਂ ਪ੍ਰਣਾਲੀਆਂ ਮਾਡਲਾਂ ਦੀਆਂ ਆਪੋ-ਆਪਣੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਲਈ ਭਰੋਸੇਯੋਗ ਹਨ।
+\end{cor}
+
+\end{document}

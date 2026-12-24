@@ -1,0 +1,46 @@
+% Part: model-theory
+% Chapter: basics
+% Section: substructures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{bas}{sub}
+\olsection{ਉਪ-\printtoken{p}{structure}}
+
+ਇੱਕ !![obl]{structure}~$\Struct{M}$ ਦੀ !!{domain} ਦੂਜੀ ਬਣਤਰ~$\Struct{M'}$ ਦੀ ਪ੍ਰਾਂਤ ਦਾ ਉਪ-ਸਮੂਹ ਹੋ
+ਸਕਦੀ ਹੈ। ਪਰ ਸਪਸ਼ਟ ਹੈ ਕਿ $\Struct{M}$ ਨੂੰ $\Struct{M'}$ ਦਾ ``ਹਿੱਸਾ'' ਮੰਨਣ ਲਈ ਇੰਨਾ ਕਾਫ਼ੀ ਨਹੀਂ ਕਿ
+$\Domain{M}
+\subseteq \Domain{M'}$। ਘੱਟੋ-ਘੱਟ ਸਾਂਝੇ ਹਿੱਸੇ~$\Domain{M}$ ਉੱਤੇ ਭਾਸ਼ਾ ਦੇ ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਅਰਥ ਦੇਣ ਵਿੱਚ
+ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{M'}$ ਦਾ ``ਮੇਲ'' ਵੀ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।
+
+\begin{defn}
+\ollabel{defn:substructure}
+ਮੰਨ ਲਓ $\Struct M$ ਅਤੇ $\Struct M'$ ਇੱਕੋ ਭਾਸ਼ਾ~$\Lang L$ ਦੀਆਂ !!{structure}s ਹਨ। ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ
+ਕਿ $\Struct M$, ਬਣਤਰ $\Struct M'$ ਦੀ \emph{ਉਪ-!!{structure}} (substructure) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਹੇਠਲੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ। ਠੀਕ ਇਹਨਾਂ ਹੀ ਸ਼ਰਤਾਂ ਹੇਠ $\Struct M'$ ਨੂੰ ਬਣਤਰ $\Struct M$ ਦਾ
+\emph{ਪ੍ਰਾਂਤ-ਵਾਧਾ} (extension) ਕਹਿੰਦੇ ਹਾਂ ਅਤੇ $\Struct M \substruct \Struct M'$ ਲਿਖਦੇ ਹਾਂ:
+\begin{enumerate}
+\item $\Domain{M} \subseteq \Domain{M'}$।
+\item ਹਰੇਕ ਅਚਲ-ਚਿੰਨ੍ਹ $c \in \Lang L$ ਲਈ $\Assign{c}{M} =
+    \Assign{c}{M'}$।
+\item ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function} $f \in \Lang L$ ਲਈ ਅਤੇ ਸਾਰੇ $a_1$, \dots,
+  $a_n \in \Domain{M}$ ਲਈ
+  $\Assign{f}{M}(a_1, \dots, a_n) = \Assign{f}{M'}(a_1, \dots, a_n)$।
+\item ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{predicate} $R \in \Lang L$ ਲਈ ਅਤੇ ਸਾਰੇ $a_1$, \dots, $a_n \in
+  \Domain{M}$ ਲਈ, $\langle
+  a_1, \dots, a_n\rangle \in \Assign{R}{M}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\langle a_1, \dots,
+  a_n\rangle \in \Assign{R}{M'}$।
+\end{enumerate}
+\end{defn}
+
+\begin{rem}
+\ollabel{rem:substructure}
+ਜੇ ਭਾਸ਼ਾ ਵਿੱਚ ਨਾ ਅਚਲ-ਚਿੰਨ੍ਹ ਹੋਣ, ਨਾ !!{function}s, ਤਾਂ ਕੋਈ ਵੀ ਉਪ-ਸਮੂਹ $N
+\subseteq \Domain{M}$ ਬਣਤਰ $\Struct M$ ਦੀ ਇੱਕ ਉਪ-!!{structure}~$\Struct{N}$ ਤੈਅ ਕਰਦਾ ਹੈ, ਜਿਸਦੀ
+!!{domain}~$\Domain{N} = N$ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ $\Assign{R}{N} =
+\Assign{R}{M} \cap N^n$ ਰੱਖਦੇ ਹਾਂ।
+\end{rem}
+
+\end{document}

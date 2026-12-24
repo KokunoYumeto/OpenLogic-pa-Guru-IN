@@ -1,0 +1,43 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{int}{fml}
+
+\section{\usetoken{P}{formula}}
+
+ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੇ !![obl]{sentence}s ਨੂੰ ਪਕਿਆਈ ਨਾਲ ਤੈਅ ਕਰਨ ਅਤੇ !![obl]{variable}s ਦੀ ਵਰਤੋਂ ਨਾਲ ਉੱਠਦੀਆਂ ਦਿੱਕਤਾਂ ਸੁਲਝਾਉਣ ਲਈ ਅਸੀਂ ਇਹ ਤਰੀਕਾ ਵਰਤਾਂਗੇ। ਪਹਿਲਾਂ ਅਸੀਂ ਵਿਅੰਜਕਾਂ ਦੇ ਇੱਕ \emph{ਵੱਖਰੇ} ਸਮੂਹ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ: !!{formula}s। ਫਿਰ ਅਸੀਂ ਦੇਖ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹਨਾਂ ਵਿੱਚ !![obl]{variable}s ਦਾ ਕੀ ਕੰਮ ਹੈ। ਕੁਝ ਹੋਰ ਖ਼ਿਆਲਾਂ, ਭਾਵ ``ਮੁਕਤ'' ਅਤੇ ``ਬੰਨ੍ਹੇ ਹੋਏ'' !![obl]{variable}s ਦੀ ਮਦਦ ਨਾਲ ਅਸੀਂ ਦੱਸ ਸਕਦੇ ਹਾਂ ਕਿ !!{sentence} ਕੀ ਹੈ (ਭਾਵ ਅਜਿਹਾ !!{formula} ਜਿਸ ਵਿੱਚ ਕੋਈ ਮੁਕਤ !!{variable} ਨਾ ਹੋਵੇ)। ਅਸੀਂ ਇਹ ਸਿਰਫ਼ ਇਸ ਲਈ ਨਹੀਂ ਕਰਦੇ ਕਿ ਇਸ ਨਾਲ ``!!{sentence}'' ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਸੌਖੀ ਹੁੰਦੀ ਹੈ। ਅਰਥ-ਵਿਗਿਆਨ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਜਿਸ ਤਰ੍ਹਾਂ ਅਸੀਂ ਦੇਵਾਂਗੇ, ਉਸ ਲਈ ਵੀ ਇਹ ਗੱਲ ਬਹੁਤ ਅਹਿਮ ਹੋਵੇਗੀ।
+
+ਆਓ, ਇੱਕ ਸਾਦੀ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ ਲਈ ``!!{formula}'' ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਈਏ। ਇਸ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ !!{predicate}~$\Obj P$, ਇੱਕ !!{constant}~$\Obj a$, ਅਤੇ ਸਿਰਫ਼ ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ $\lnot$, $\land$ ਅਤੇ~$\lexists$ ਹਨ। ਸਾਡੀਆਂ ਪੂਰੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਕਿਤੇ ਵੱਧ ਵਿਆਪਕ ਹੋਣਗੀਆਂ: ਉਹਨਾਂ ਵਿੱਚ ਅਸੀਂ ਅਨੰਤ !!{predicate}s ਅਤੇ !!{constant}s ਲੈ ਸਕਾਂਗੇ। ਸਗੋਂ ਅਸੀਂ ਅਜਿਹੇ !!{function}s ਵੀ ਲਵਾਂਗੇ ਜਿਹਨਾਂ ਨੂੰ !![obl]{constant}s ਅਤੇ !![obl]{variable}s ਨਾਲ ਜੋੜ ਕੇ ``ਪਦ'' ਬਣਾ ਸਕੀਏ। ਫ਼ਿਲਹਾਲ ਸਾਡੇ ਪਦ ਸਿਰਫ਼ $\Obj a$ ਅਤੇ ਚਲ ਹੋਣਗੇ। ਹਾਂ, !!{variable}s ਸਾਨੂੰ ਅਨੰਤ ਚਾਹੀਦੇ ਹਨ। ਰਸਮੀ ਤੌਰ 'ਤੇ ਅਸੀਂ ਚਿੰਨ੍ਹ $\Obj v_0$, $\Obj
+v_1$, \dots\ ਚਲਾਂ ਵਜੋਂ ਵਰਤਾਂਗੇ।
+
+\begin{defn}
+\emph{!![obl]{formula}s} (formula) ਦੇ ਸਮੂਹ~$\Frm$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{enumerate}
+\item\ollabel{fmls-atom} $\Atom{\Obj P}{\Obj a}$ ਅਤੇ $\Atom{\Obj
+  P}{\Obj v_i}$ ਦੋਵੇਂ !!{formula}s ਹਨ ($i \in \Nat$)।
+
+\tagitem{prvNot}{\ollabel{fmls-not}ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\lnot !A$ ਵੀ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvAnd}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \land
+  !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvEx}{\ollabel{fmls-ex}ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ ਅਤੇ $x$ ਇੱਕ !!{variable} ਹੈ, ਤਾਂ $\lexists[x][!A]$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{limitClause}{\ollabel{fmls-limit}ਇਹਨਾਂ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਕੋਈ !!{formula} ਨਹੀਂ ਹੈ।}{}
+\end{enumerate}
+\end{defn}
+
+\olref{fmls-atom} ਦੱਸਦੀ ਹੈ ਕਿ $\Atom{\Obj P}{\Obj a}$ ਅਤੇ $\Atom{\Obj P}{\Obj v_i}$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਕਿਸੇ ਵੀ $i \in
+\Nat$ ਲਈ। ਇਹਨਾਂ ਨੂੰ \emph{ਪਰਮਾਣੂ !!{formula}s} (atomic formulas) ਕਹਿੰਦੇ ਹਨ। ਇਹ ਸਾਨੂੰ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੁਝ ਦਿੰਦੇ ਹਨ। ਬਾਕੀ ਮੱਦਾਂ ਦੱਸਦੀਆਂ ਹਨ ਕਿ ਪਹਿਲਾਂ ਬਣਾਏ ਹੋਏ !![obl]{formula}s ਤੋਂ ਅਸੀਂ ਨਵੇਂ !!{formula}s ਕਿਵੇਂ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਸੋ, ਮਿਸਾਲ ਵਜੋਂ, \olref{fmls-not} ਤੋਂ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ ਕਿ $\lnot \Atom{\Obj P}{\Obj v_2}$ ਇੱਕ !!{formula} ਹੈ, ਕਿਉਂਕਿ \olref{fmls-atom} ਮੁਤਾਬਕ $\Atom{\Obj P}{\Obj v_2}$ ਪਹਿਲਾਂ ਹੀ ਇੱਕ !!{formula} ਹੈ। ਫਿਰ \olref{fmls-ex} ਤੋਂ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ ਕਿ $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ ਇੱਕ ਹੋਰ !!{formula} ਹੈ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ। \olref{fmls-limit} ਸਾਨੂੰ ਦੱਸਦੀ ਹੈ ਕਿ \emph{ਸਿਰਫ਼} ਉਹ ਲੜੀਆਂ !!{formula}s ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜਿਹੜੀਆਂ ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਖ਼ਾਸ ਕਰਕੇ, $\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]$ ਅਤੇ $\lexists[\Obj
+  v_0][\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]]$ ਤਾਂ !!{formula}s \emph{ਹਨ}, ਪਰ $(\lnot \Atom{\Obj P}{\Obj a})$ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ, ਕਿਉਂਕਿ ਉਸਦੇ ਬਾਹਰ ਵਾਧੂ ਬਰੈਕਟਾਂ ਹਨ।
+
+!![obl]{formula}s ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦੇ ਇਸ ਤਰੀਕੇ ਨੂੰ \emph{ਆਗਮਨ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ} (inductive definition) ਕਹਿੰਦੇ ਹਨ। ਇਸ ਕਰਕੇ ਅਸੀਂ !![obl]{formula}s ਬਾਰੇ ਗੱਲਾਂ ਆਗਮਨ ਦੇ ਇੱਕ ਖ਼ਾਸ ਢੰਗ ਨਾਲ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ, ਜਿਸਨੂੰ \emph{ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ} (structural induction) ਕਹਿੰਦੇ ਹਨ। ਇਹਨਾਂ ਦੋਹਾਂ ਦੀ ਵਿਆਪਕ ਚਰਚਾ \olref[mth][ind][idf]{sec} ਅਤੇ \olref[mth][ind][sti]{sec} ਵਿੱਚ ਹੈ। ਅੱਗੇ ਦੇ ਸਬੂਤਾਂ ਵਿੱਚ ਪੈਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹ ਹਿੱਸੇ ਫਿਰ ਦੇਖ ਲਓ। ਬੁਨਿਆਦੀ ਖ਼ਿਆਲ ਇਹ ਹੈ ਕਿ ਜੇ ਤੁਸੀਂ ਸਿੱਧ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ ਕਿ ਕੋਈ ਗੱਲ ਹਰੇਕ !![obl]{formula} ਲਈ ਸੱਚ ਹੈ, ਤਾਂ ਪਹਿਲਾਂ ਪਰਮਾਣੂ !![obl]{formula}s ਲਈ ਉਹ ਗੱਲ ਸਿੱਧ ਕਰੋ। ਫਿਰ ਦਿਖਾਓ ਕਿ \emph{ਜੇਕਰ} ਉਹ ਕਿਸੇ ਵੀ !![obl]{formula}~$!A$ (ਅਤੇ~$!B$) ਲਈ ਸੱਚ ਹੈ, ਤਾਂ ਉਹ $\lnot !A$, $(!A \land !B)$ ਅਤੇ $\lexists[x][!A]$ ਲਈ \emph{ਵੀ} ਸੱਚ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਇਸ ਤਰੀਕੇ ਨਾਲ ਉਹ ਗੱਲ $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ ਲਈ ਸਿੱਧ ਹੋ ਜਾਂਦੀ ਹੈ: ਪਹਿਲੇ ਹਿੱਸੇ ਤੋਂ ਤੁਹਾਨੂੰ ਪਤਾ ਹੈ ਕਿ ਉਹ ਪਰਮਾਣੂ !![obl]{formula}~$\Atom{\Obj
+P}{\Obj v_2}$ ਲਈ ਸੱਚ ਹੈ। ਫਿਰ ਦੂਜੇ ਹਿੱਸੇ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਉਹ $\lnot \Atom{\Obj
+P}{\Obj v_2}$ ਲਈ ਸੱਚ ਹੈ, ਅਤੇ ਫਿਰ ਉਸੇ ਹਿੱਸੇ ਤੋਂ ਇਹ ਵੀ ਕਿ ਉਹ ਖ਼ੁਦ $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ ਲਈ ਸੱਚ ਹੈ। ਹਰੇਕ !!{formula} ਪਰਮਾਣੂ !![obl]{formula}s ਤੋਂ ਆਗਮਨ ਨਾਲ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਤਰੀਕਾ ਹਰੇਕ ਲਈ ਚੱਲਦਾ ਹੈ।
+
+\end{document}

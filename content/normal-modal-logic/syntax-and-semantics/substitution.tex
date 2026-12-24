@@ -1,0 +1,96 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{syn}{sub}
+
+\olsection{ਇਕੱਠੇ ਥਾਂ ਰੱਖਣਾ}
+
+ਇੱਕ !![obl]{formula}~$!A$ ਵਿੱਚ ਜਿੱਥੇ-ਜਿੱਥੇ ਕੋਈ ਇੱਕ !!{propositional variable} ਆਉਂਦਾ ਹੈ, ਉੱਥੇ ਉਸਦੀ ਥਾਂ ਕੋਈ ਹੋਰ !!{formula} ਰੱਖੀਏ, ਤਾਂ ਜੋ ਮਿਲਦਾ ਹੈ ਉਹ $!A$ ਦਾ \emph{ਨਮੂਨਾ} (instance) ਹੈ। ਵੈਧਤਾ ਦੀ ਗੱਲ ਕਰਦਿਆਂ ਵੀ ਅਤੇ !![obl]{derivability} ਦੀ ਗੱਲ ਕਰਦਿਆਂ ਵੀ ਅਸੀਂ ਅਕਸਰ !![obl]{formula}s ਦੇ ਨਮੂਨਿਆਂ ਦਾ ਜ਼ਿਕਰ ਕਰਾਂਗੇ। ਇਸ ਲਈ ਇਸਦੀ ਪੱਕੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਲਾਹੇਵੰਦ ਹੈ।
+
+\begin{defn}\ollabel{def:subst-inst}
+  ਮੰਨ ਲਓ $!A$ ਮੋਡੈਲਿਟੀ ਵਾਲਾ ਇੱਕ !!{formula} ਹੈ ਅਤੇ ਉਸਦੇ ਸਾਰੇ !!{propositional variable}s $p_1$, \dots, $p_n$ ਵਿੱਚੋਂ ਹਨ। ਮੰਨ ਲਓ $!D_1$, \dots,
+  $!D_n$ ਵੀ ਮੋਡੈਲਿਟੀ ਵਾਲੇ !!{formula}s ਹਨ। ਜਦੋਂ ਅਸੀਂ $!A$ ਵਿੱਚ ਇਕੱਠੇ ਹਰੇਕ $p_i$ ਦੀ ਥਾਂ ਉਸਦਾ $!D_i$ ਰੱਖਦੇ ਹਾਂ, ਤਾਂ ਜੋ !!{formula} ਮਿਲਦਾ ਹੈ ਉਸਨੂੰ
+  $\SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ਲਿਖਦੇ ਹਾਂ। ਇਕੱਠੇ ਥਾਂ ਰੱਖਣ (simultaneous substitution) ਦੀ ਪੱਕੀ ਪਰਿਭਾਸ਼ਾ $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਇਹ ਹੈ:
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ $\lfalse$ ਹੈ।}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ $\ltrue$ ਹੈ।}}{}
+    \item \indcase{!A}{q}{ਜੇਕਰ $i
+      = 1$, \dots,~$n$ ਵਿੱਚੋਂ ਹਰੇਕ ਲਈ $q \not\ident p_i$ ਹੈ, ਤਾਂ $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+        \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ $q$ ਹੈ।}
+    \item \indcase{!A}{p_i}{$\SSubst{\indfrm}{\subst{!D_1}{p_1},
+        \dots, \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ $!D_i$ ਹੈ।}
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ
+        $\lnot \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ਹੈ।}}{}
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land
+        !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ ਇਹ ਹੈ:
+\[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \land
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]
+}}{}
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ ਇਹ ਹੈ:
+\[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lor
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]
+}}{}
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ ਇਹ ਹੈ:
+\[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lif
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]
+}}{}
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ ਇਹ ਹੈ:
+\[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \liff
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]
+}}{}
+    \item \indcase{!A}{\Box !B}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ
+        $\Box
+        \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ਹੈ।}
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ਦਾ ਨਤੀਜਾ
+        $\Diamond
+        \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ਹੈ।}}{}
+  \end{enumerate}
+  !![obl]{formula} $\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+    \subst{!D_n}{p_n}}$ ਨੂੰ $!A$ ਵਿੱਚ \emph{ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣਿਆ ਨਮੂਨਾ} (substitution instance) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{ex}
+  ਮੰਨ ਲਓ $!A$ ਦੀ ਸ਼ਕਲ $p_1 \lif \Box(p_1 \land p_2)$ ਹੈ, $!D_1$ ਦੀ ਸ਼ਕਲ
+  $\Diamond(p_2 \lif p_3)$ ਹੈ ਅਤੇ $!D_2$ ਦੀ ਸ਼ਕਲ $\lnot\Box p_1$ ਹੈ। ਤਾਂ
+  $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ ਦਾ ਨਤੀਜਾ ਇਹ ਹੈ:
+\begin{align*}
+    \Diamond(p_2 \lif p_3) &
+    \lif \Box(\Diamond(p_2 \lif p_3) \land \lnot\Box p_1)
+    \intertext{ਜਦਕਿ $\SSubst{!A}{\subst{!D_2}{p_1}, \subst{!D_1}{p_2}}$ ਦਾ ਨਤੀਜਾ ਇਹ ਹੈ:}
+    \lnot\Box p_1 &
+    \lif \Box(\lnot\Box p_1 \land \Diamond(p_2 \lif p_3))
+    \intertext{ਧਿਆਨ ਦਿਓ ਕਿ ਇਕੱਠੇ ਥਾਂ ਰੱਖਣ ਅਤੇ ਇੱਕ ਤੋਂ ਬਾਅਦ ਇੱਕ ਥਾਂ ਰੱਖਣ ਨਾਲ ਹਰ ਵਾਰ ਇੱਕੋ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਦਾ। ਮਿਸਾਲ ਵਜੋਂ, ਉੱਪਰਲੇ $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ ਨੂੰ $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$ ਨਾਲ ਮਿਲਾ ਕੇ ਦੇਖੋ, ਜੋ ਇਹ ਹੈ:}
+    \Diamond(p_2 \lif p_3) & \Subst{\lif \Box(\Diamond(p_2 \lif p_3) \land p_2)}{\lnot\Box p_1}{p_2},\\
+    \intertext{ਭਾਵ}
+    \Diamond(\lnot\Box p_1 \lif p_3) &
+    \lif \Box(\Diamond(\lnot\Box p_1
+    \lif p_3) \land \lnot\Box p_1)\\
+    \intertext{ਅਤੇ $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$ ਨਾਲ ਵੀ ਮਿਲਾ ਕੇ ਦੇਖੋ:}
+    p_1 & \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}{\Diamond(p_2 \lif p_3)}{p_1},\\
+    \intertext{ਭਾਵ}
+    \Diamond(p_2 \lif p_3) &
+    \lif \Box(\Diamond(p_2
+    \lif p_3) \land \lnot\Box\Diamond(p_2 \lif p_3))\text{।}
+  \end{align*}
+\end{ex}
+
+\end{document}

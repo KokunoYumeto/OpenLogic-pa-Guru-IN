@@ -1,0 +1,55 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: turing-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{tur}{mac}{tur}
+\olsection{ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ}
+
+\begin{explain}
+ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਕਿਸਨੂੰ ਕਹਿੰਦੇ ਹਨ, ਇਸਦੀ ਰਸਮੀ ਪਰਿਭਾਸ਼ਾ ਦੇਖਣ ਨੂੰ ਅਮੂਰਤ ਲੱਗਦੀ ਹੈ, ਪਰ ਅਸਲ ਵਿੱਚ ਸੌਖੀ ਹੈ।
+ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਦੇ ਕੰਮ ਕਰਨ ਦਾ ਢੰਗ ਦੱਸਣ ਲਈ ਜਿਹੜੀ ਜਾਣਕਾਰੀ ਚਾਹੀਦੀ ਹੈ, ਇਹ ਬੱਸ ਉਸ ਸਾਰੀ ਜਾਣਕਾਰੀ ਨੂੰ
+ਇੱਕ ਗਣਿਤਕ ਬਣਤਰ ਵਿੱਚ ਪਾ ਦਿੰਦੀ ਹੈ। ਇਸ ਵਿੱਚ ਇਹ ਗੱਲਾਂ ਆਉਂਦੀਆਂ ਹਨ: (1) ਮਸ਼ੀਨ ਕਿਹੜੀਆਂ ਅਵਸਥਾਵਾਂ
+ਵਿੱਚ ਹੋ ਸਕਦੀ ਹੈ, (2) ਟੇਪ 'ਤੇ ਕਿਹੜੇ ਚਿੰਨ੍ਹ ਹੋ ਸਕਦੇ ਹਨ, (3) ਮਸ਼ੀਨ ਕਿਹੜੀ ਅਵਸਥਾ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਵੇ,
+ਅਤੇ (4) ਮਸ਼ੀਨ ਦੀਆਂ ਹਦਾਇਤਾਂ ਦਾ ਸਮੂਹ ਕੀ ਹੈ।
+\end{explain}
+
+\begin{defn}[ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ]
+\emph{ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ} (Turing machine) $M$ ਇੱਕ ਟਪਲ $\langle Q, \Sigma, q_0,
+\delta\rangle$ ਹੈ, ਜੋ ਇਹਨਾਂ ਤੋਂ ਬਣਦਾ ਹੈ:
+\begin{enumerate}
+\item \emph{ਅਵਸਥਾਵਾਂ} (state) ਦਾ ਇੱਕ ਸੀਮਿਤ ਸਮੂਹ~$Q$,
+\item ਇੱਕ ਸੀਮਿਤ \emph{ਵਰਣਮਾਲਾ} (alphabet) $\Sigma$, ਜਿਸ ਵਿੱਚ $\TMendtape$ ਅਤੇ $\TMblank$ ਹਨ,
+\item ਇੱਕ \emph{ਸ਼ੁਰੂਆਤੀ ਅਵਸਥਾ} (initial state)~$q_0 \in Q$,
+\item ਇੱਕ ਸੀਮਿਤ \emph{ਹਦਾਇਤਾਂ ਦਾ ਸਮੂਹ} (instruction set)~$\delta\colon Q \times \Sigma
+  \pto Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$।
+\end{enumerate}
+ਅੰਸ਼ਕ ਫਲਨ~$\delta$ ਨੂੰ ਮਸ਼ੀਨ~$M$ ਦਾ \emph{ਅਗਲਾ ਕਦਮ ਦੱਸਣ ਵਾਲਾ ਫਲਨ} (transition function) ਵੀ ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{explain}
+ਅਸੀਂ ਮੰਨਦੇ ਹਾਂ ਕਿ ਟੇਪ ਸਿਰਫ਼ ਇੱਕ ਦਿਸ਼ਾ ਵੱਲ ਅਨੰਤ ਹੈ। ਇਸ ਲਈ ਟੇਪ ਦੇ ਖੱਬੇ ਸਿਰੇ ਦੀ ਨਿਸ਼ਾਨੀ ਵਜੋਂ ਇੱਕ
+ਖ਼ਾਸ ਚਿੰਨ੍ਹ~$\TMendtape$ ਤੈਅ ਕਰਨਾ ਕੰਮ ਆਉਂਦਾ ਹੈ। ਇਸ ਨਾਲ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਦੇ ਪ੍ਰੋਗਰਾਮਾਂ ਨੂੰ ਸੌਖਿਆਂ ਪਤਾ
+ਲੱਗ ਜਾਂਦਾ ਹੈ ਕਿ ਕਦੋਂ ਟੇਪ ਤੋਂ ਬਾਹਰ ਨਿਕਲਣ ਦਾ ``ਖ਼ਤਰਾ'' ਹੈ। ਅਸੀਂ ਇਹ ਮੰਨ ਸਕਦੇ ਸੀ ਕਿ ਇਸ ਚਿੰਨ੍ਹ ਦੇ
+ਉੱਤੇ ਕਦੇ ਹੋਰ ਚਿੰਨ੍ਹ ਨਹੀਂ ਲਿਖਿਆ ਜਾਂਦਾ, ਭਾਵ ਜੇ $\delta(q,\TMendtape)$ ਦਾ ਮੁੱਲ ਹੋਵੇ, ਤਾਂ
+$\delta(q,\TMendtape) = \tuple{q', \TMendtape, x}$। ਕੁਝ ਪਾਠ ਪੁਸਤਕਾਂ ਇਹ ਮੰਨਦੀਆਂ ਹਨ, ਅਸੀਂ ਨਹੀਂ।
+ਆਪਣੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਬਣਾਉਂਦਿਆਂ ਤੁਸੀਂ ਬੱਸ ਇੰਨਾ ਧਿਆਨ ਰੱਖ ਸਕਦੇ ਹੋ ਕਿ ਇਹ ਕਦੇ ਚਿੰਨ੍ਹ~$\TMendtape$
+ਉੱਤੇ ਹੋਰ ਚਿੰਨ੍ਹ ਨਾ ਲਿਖੇ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਕਦੇ-ਕਦੇ ਚਿੰਨ੍ਹ ਦੇ ਉੱਤੇ ਹੋਰ ਚਿੰਨ੍ਹ ਲਿਖਣ ਦੀ ਖੁੱਲ੍ਹ ਕੰਮ ਆਉਂਦੀ ਹੈ।
+\end{explain}
+
+\begin{ex}
+\emph{ਜਿਸਤ ਜਾਂਚਣ ਵਾਲੀ ਮਸ਼ੀਨ:} ਰਸਮੀ ਤੌਰ 'ਤੇ ਜਿਸਤ ਜਾਂਚਣ ਵਾਲੀ ਮਸ਼ੀਨ ਚੌਕੜੀ
+$\tuple{Q, \Sigma, q_0, \delta}$ ਹੈ, ਜਿਸ ਵਿੱਚ
+\begin{align*}
+Q & = \{ q_0, q_1 \} \\
+\Sigma & = \{ \TMendtape, \TMblank, \TMstroke \}, \\
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}.
+\end{align*}
+\end{ex}
+
+\end{document}

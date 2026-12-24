@@ -1,0 +1,86 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: simple-S5
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{tab}{s5}
+
+\olsection{\Log{S5} ਲਈ ਸਿੱਧੇ-ਸਾਦੇ \usetoken{P}{tableau}}
+
+ਤਰਕ \Log{S5} ਸਰਵਵਿਆਪੀ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਦੇ ਹਵਾਲੇ ਨਾਲ ਭਰੋਸੇਯੋਗ ਅਤੇ ਪੂਰਨ
+ਹੈ। ਸਰਵਵਿਆਪੀ ਮਾਡਲ ਉਹ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਹਰੇਕ ਦੁਨੀਆ ਹਰੇਕ ਦੁਨੀਆ ਤੋਂ ਪਹੁੰਚਯੋਗ ਹੈ।
+ਸਰਵਵਿਆਪੀ ਮਾਡਲਾਂ ਵਿੱਚ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਨਾਲ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ: ``ਅਜਿਹੀ ਦੁਨੀਆ~$w$
+ਹੈ ਜਿਸ ਵਿੱਚ $\mSat{M}{!A}[w]$'' ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹੀ ਇੱਕ ਦੁਨੀਆ $w$
+ਹੋਵੇ ਜੋ~$u$ ਤੋਂ ਪਹੁੰਚਯੋਗ ਹੈ। ਸੋ \Log{S5} ਵਿੱਚ ਮਾਡਲ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਲਈ
+ਅਸੀਂ ਸਿਰਫ਼ ਦੁਨੀਆਵਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਅਤੇ ਇੱਕ ਮੁੱਲ-ਵੰਡ~$V$ ਲੈ ਸਕਦੇ ਹਾਂ। ਇਸ ਤੋਂ
+ਲੱਗਦਾ ਹੈ ਕਿ ਅਸੀਂ !![obl]{tableau}s ਦੇ ਨਿਯਮ ਵੀ ਸਿੱਧੇ-ਸਾਦੇ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਵਿਆਪਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਧਨਾਤਮਕ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਦੇ ਅਨੁਕ੍ਰਮ ਅਗੇਤਰਾਂ ਵਜੋਂ
+ਲੈਂਦੇ ਹਾਂ, ਤਾਂ ਜੋ ਪਤਾ ਰਹੇ ਕਿ ਕਿਹੜੇ ਅਗੇਤਰ ਹੋਰ ਦੁਨੀਆਵਾਂ ਤੋਂ ਪਹੁੰਚਯੋਗ ਦੁਨੀਆਵਾਂ
+ਦੇ ਨਾਂ ਹਨ: $\sigma.n$ ਅਜਿਹੀ ਦੁਨੀਆ ਦਾ ਨਾਂ ਹੈ ਜਿਹੜੀ~$\sigma$ ਤੋਂ ਪਹੁੰਚਯੋਗ
+ਹੈ। ਪਰ \Log{S5} ਵਿੱਚ ਹਰੇਕ ਦੁਨੀਆ ਹਰੇਕ ਦੁਨੀਆ ਤੋਂ ਪਹੁੰਚਯੋਗ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ
+ਹਿਸਾਬ ਰੱਖਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਇਸਦੀ ਥਾਂ ਅਸੀਂ ਧਨਾਤਮਕ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਨੂੰ ਅਗੇਤਰ ਵਜੋਂ
+ਵਰਤ ਸਕਦੇ ਹਾਂ। ਸਿੱਧੇ-ਸਾਦੇ ਨਿਯਮ \olref{tab:rules-S5} ਵਿੱਚ ਦਿੱਤੇ ਹਨ।
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+\begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[n]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[n]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ & $m$ ਨਵਾਂ ਹੈ
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ ਨਵਾਂ ਹੈ & $m$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{\Log{S5} ਲਈ ਸਿੱਧੇ-ਸਾਦੇ ਨਿਯਮ।}
+  \ollabel{tab:rules-S5}
+\end{table}
+
+\begin{ex}
+  ਅਸੀਂ ਇੱਕ ਸਿੱਧਾ-ਸਾਦਾ ਬੰਦ ਟੈਬਲੋ ਦਿੰਦੇ ਹਾਂ ਜੋ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\Log{S5} \Proves
+  \Ax{5}$, ਭਾਵ $\Diamond!A \lif \Box\Diamond!A$।
+\begin{oltableau}
+    [\pFmla{\False}{\Diamond\formula{A} \lif \Box\Diamond \formula{A}}{1},
+      just = \TAss
+      [\pFmla{\True}{\Diamond \formula{A}}{1}, just = {\TRule{\False}{\lif}[1]}
+        [\pFmla{\False}{\Box\Diamond \formula{A}}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\False}{\Diamond \formula{A}}{2},
+            just = {\TRule{\False}{\Box}[3]}
+            [\pFmla{\True}{\formula{A}}{3},
+              just = {\TRule{\True}{\Diamond}[2]}
+                [\pFmla{\False}{\formula{A}}{3},
+                  just = {\TRule{\False}{\Diamond}[4]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+\end{ex}
+
+\end{document}

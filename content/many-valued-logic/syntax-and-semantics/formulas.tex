@@ -1,0 +1,42 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{syn}{fml}
+
+\olsection{\usetoken{P}{formula}}
+
+\begin{defn}[ਫ਼ਾਰਮੂਲਾ]
+\ollabel{defn:formulas}
+ਕਥਨ-ਤਰਕ ਦੀ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ \emph{!![obl]{formula}s} (formulas) ਦੇ ਸਮੂਹ~$\Frm[L]$ ਦੀ
+ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\item ਹਰੇਕ !!{propositional variable}~$\Obj p_i$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।
+\item ਭਾਸ਼ਾ~$\Lang L$ ਦਾ ਹਰੇਕ $0$ ਥਾਵਾਂ ਵਾਲਾ ਸੰਯੋਜਕ (ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ)
+ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।
+\item ਜੇਕਰ $\star$ ਭਾਸ਼ਾ~$\Lang L$ ਦਾ $n$ ਥਾਵਾਂ ਵਾਲਾ ਸੰਯੋਜਕ ਹੈ ਅਤੇ
+$!A_1$, \dots, $!A_n$ !!{formula}s ਹਨ, ਤਾਂ $\star(!A_1, \dots, !A_n)$ ਇੱਕ !!{formula} ਹੈ।
+\tagitem{limitClause}{ਇਹਨਾਂ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਕੋਈ !!{formula} ਨਹੀਂ ਹੈ।}{}
+\end{enumerate}
+ਜੇਕਰ $\star$ ਇੱਕ ਥਾਂ ਵਾਲਾ ਹੈ, ਤਾਂ ਅਸੀਂ $\star(!A_1)$ ਨੂੰ ਅਕਸਰ ਸਿਰਫ਼
+$\star !A_1$ ਲਿਖਾਂਗੇ। ਜੇਕਰ $\star$ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਹੈ, ਤਾਂ $\star(!A_1,!A_2)$ ਨੂੰ
+ਅਕਸਰ $(!A_1 \star !A_2)$ ਲਿਖਾਂਗੇ।
+\end{defn}
+
+ਆਮ ਵਾਂਗ, ਅਸੀਂ ਅਕਸਰ ਬਿਨਾਂ ਦੱਸੇ ਸਭ ਤੋਂ ਬਾਹਰਲੀਆਂ ਬਰੈਕਟਾਂ ਛੱਡ ਦਿਆਂਗੇ।
+
+\begin{ex}
+  ਮਿਆਰੀ ਭਾਸ਼ਾ~$\Lang{L_0}$ ਵਿੱਚ $\Obj p_1 \lif (\Obj p_1
+  \land \lnot \Obj p_2)$ ਇੱਕ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਗੁਣਨਫਲ ਤਰਕ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਸਦੀ ਥਾਂ
+  $\Obj p_1 \lif (\Obj p_1 \odot
+  \lnot \Obj p_2)$ ਲਿਖਾਂਗੇ। ਜੇ ਅਸੀਂ ਭਾਸ਼ਾ ਵਿੱਚ $1$ ਥਾਂ ਵਾਲਾ ਸੰਯੋਜਕ $\triangle$
+  ਜੋੜ ਦੇਈਏ, ਤਾਂ ਸਾਡੇ ਫ਼ਾਰਮੂਲਿਆਂ ਵਿੱਚ $\triangle (\Obj p_1
+  \land \Obj p_2) \lif (\triangle \Obj p_1 \land \triangle \Obj p_2)$
+  ਵਰਗੇ ਫ਼ਾਰਮੂਲੇ ਵੀ ਹੋਣਗੇ।
+\end{ex}
+
+\end{document}

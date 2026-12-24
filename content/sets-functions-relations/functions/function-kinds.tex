@@ -1,0 +1,98 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: kinds
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{fun}{kin}
+\olsection{ਫਲਨਾਂ ਦੀਆਂ ਕਿਸਮਾਂ}
+
+\begin{explain}
+ਜਿਹੜੇ ਫਲਨ ਸਾਨੂੰ ਸਭ ਤੋਂ ਵੱਧ ਮਿਲਦੇ ਹਨ, ਉਹਨਾਂ ਵਿੱਚੋਂ ਕੁਝ ਨੂੰ ਕਿਸਮਾਂ ਵਿੱਚ ਵੰਡਣਾ ਕੰਮ ਆਵੇਗਾ।
+
+ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਅਸੀਂ ਅਜਿਹੇ ਫਲਨ ਦੇਖ ਸਕਦੇ ਹਾਂ ਜਿਹਨਾਂ ਦੀ ਸਹਿ-ਪ੍ਰਾਂਤ ਦਾ ਹਰੇਕ ਮੈਂਬਰ ਫਲਨ ਦਾ ਮੁੱਲ ਹੁੰਦਾ ਹੈ।
+ਅਜਿਹੇ ਫਲਨਾਂ ਨੂੰ !!{surjective}s (surjective) ਕਹਿੰਦੇ ਹਨ ਅਤੇ ਇਹਨਾਂ ਨੂੰ \olref{fig:surjective} ਵਾਂਗ ਦਿਖਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+
+\begin{figure}
+  \olasset{assets/diagrams/surjective.tikz}
+  \caption{!!{surjective} ਫਲਨ ਦੀ ਸਹਿ-ਪ੍ਰਾਂਤ ਦਾ ਹਰੇਕ !!{element} ਫਲਨ ਦਾ ਇੱਕ ਮੁੱਲ ਹੁੰਦਾ ਹੈ।}
+  \ollabel{fig:surjective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{surjective} ਫਲਨ]
+ਫਲਨ $f \colon A \rightarrow B$ \emph{!!{surjective}} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $B$ ਫਲਨ~$f$ ਦਾ ਵਿਸਥਾਰ ਵੀ ਹੋਵੇ।
+ਭਾਵ, ਹਰੇਕ $y \in B$ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ $x \in A$ ਹੈ ਜਿਸ ਲਈ~$f(x) = y$।
+ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ:
+\[
+  (\forall y \in B)(\exists x \in A)f(x) = y.
+\]
+ਅਜਿਹੇ ਫਲਨ ਨੂੰ ਅਸੀਂ $A$ ਤੋਂ $B$ 'ਤੇ !!{surjection} (surjection) ਕਹਿੰਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{explain}
+ਜੇ ਤੁਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ ਕਿ $f$ ਇੱਕ !!{surjection} ਹੈ, ਤਾਂ ਤੁਹਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ $f$ ਦੀ ਸਹਿ-ਪ੍ਰਾਂਤ ਦੀ ਹਰੇਕ ਚੀਜ਼ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਇਨਪੁੱਟ $x$ ਲਈ ਮੁੱਲ $f(x)$ ਹੈ।
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਕਿਸੇ ਵੀ ਫਲਨ ਤੋਂ ਇੱਕ !!{surjection} \emph{ਬਣਦਾ ਹੈ}।
+ਆਖ਼ਰ, ਫਲਨ $f \colon A \to B$ ਦਿੱਤਾ ਹੋਵੇ, ਤਾਂ $f' \colon A \to \ran{f}$ ਦੀ ਪਰਿਭਾਸ਼ਾ $f'(x) = f(x)$ ਦੇ ਸਕਦੇ ਹਾਂ।
+ਕਿਉਂਕਿ $\ran{f}$ ਦੀ \emph{ਪਰਿਭਾਸ਼ਾ ਹੀ} $\Setabs{f(x) \in B}{x \in A}$ ਹੈ, ਇਸ ਲਈ ਫਲਨ $f'$ ਜ਼ਰੂਰ ਇੱਕ !!{surjection} ਹੈ।
+\end{explain}
+
+\begin{explain}
+ਹੁਣ, ਕੋਈ ਵੀ ਫਲਨ ਹਰੇਕ ਸੰਭਵ ਇਨਪੁੱਟ ਨਾਲ ਇੱਕੋ ਇੱਕ ਆਊਟਪੁੱਟ ਜੋੜਦਾ ਹੈ।
+ਪਰ ਅਜਿਹੇ ਫਲਨ ਵੀ ਹਨ ਜੋ ਵੱਖ-ਵੱਖ ਇਨਪੁੱਟਾਂ ਨਾਲ ਕਦੇ ਇੱਕੋ ਆਊਟਪੁੱਟ ਨਹੀਂ ਜੋੜਦੇ।
+ਅਜਿਹੇ ਫਲਨਾਂ ਨੂੰ !!{injective}s (injective) ਕਹਿੰਦੇ ਹਨ ਅਤੇ ਇਹਨਾਂ ਨੂੰ \olref{fig:injective} ਵਾਂਗ ਦਿਖਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+\begin{figure}
+  \olasset{assets/diagrams/injective.tikz}
+  \caption{!!{injective} ਫਲਨ ਕਦੇ ਦੋ ਵੱਖਰੇ ਇਨਪੁੱਟਾਂ ਨਾਲ ਇੱਕੋ ਮੁੱਲ ਨਹੀਂ ਜੋੜਦਾ।}
+  \ollabel{fig:injective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{injective} ਫਲਨ]
+ਫਲਨ $f \colon A \rightarrow B$ \emph{!!{injective}} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ $y \in B$ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ $x \in A$ ਹੋਵੇ ਜਿਸ ਲਈ~$f(x) = y$।
+ਅਜਿਹੇ ਫਲਨ ਨੂੰ ਅਸੀਂ $A$ ਤੋਂ~$B$ ਵਿੱਚ ਜਾਣ ਵਾਲਾ !!{injection} (injection) ਕਹਿੰਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{explain}
+ਜੇ ਤੁਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ ਕਿ $f$ !!{injection} ਹੈ, ਤਾਂ ਤੁਹਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ $f$ ਦੀ ਪ੍ਰਾਂਤ ਦੇ ਕਿਸੇ ਵੀ ਦੋ !![obl]{element}s $x$ ਅਤੇ $y$ ਲਈ, ਜੇ $f(x)=f(y)$, ਤਾਂ $x=y$।
+\end{explain}
+
+\begin{ex}
+ਪਰਿਭਾਸ਼ਾ $f(x) = 1$ ਵਾਲਾ ਅਚਲ ਫਲਨ $f\colon \Nat \to \Nat$ ਨਾ !!{injective} ਹੈ, ਨਾ !!{surjective}।
+
+ਪਰਿਭਾਸ਼ਾ $f(x) = x$ ਵਾਲਾ ਤਤਸਮਕ ਫਲਨ $f\colon \Nat \to \Nat$, !!{injective} ਵੀ ਹੈ ਅਤੇ !!{surjective} ਵੀ।
+
+ਪਰਿਭਾਸ਼ਾ $f(x) = x+1$ ਵਾਲਾ ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ $f \colon \Nat \to \Nat$, !!{injective} ਹੈ ਪਰ !!{surjective} ਨਹੀਂ।
+  
+ਫਲਨ $f \colon \Nat \to \Nat$, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+  f(x) =
+  \begin{cases}
+    \frac{x}{2} & \text{ਜੇਕਰ $x$ ਜਿਸਤ ਹੋਵੇ} \\
+    \frac{x+1}{2} & \text{ਜੇਕਰ $x$ ਟਾਂਕ ਹੋਵੇ।}
+  \end{cases}
+\]
+!!{surjective} ਹੈ, ਪਰ !!{injective} ਨਹੀਂ।
+\end{ex}
+
+\begin{explain}
+ਅਕਸਰ ਅਸੀਂ ਅਜਿਹੇ ਫਲਨ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਜੋ !!{injective}s ਵੀ ਹਨ ਅਤੇ !!{surjective}s ਵੀ।
+ਅਜਿਹੇ ਫਲਨਾਂ ਨੂੰ ਅਸੀਂ !!{bijective} (bijective) ਕਹਿੰਦੇ ਹਾਂ।
+ਇਹ \olref{fig:bijective} ਵਿੱਚ ਦਿਖਾਏ ਫਲਨ ਵਰਗੇ ਹੁੰਦੇ ਹਨ।
+!![obl]{bijection}s (bijection) ਨੂੰ ਕਦੇ-ਕਦੇ \emph{ਇੱਕ ਨਾਲ ਇੱਕ ਦਾ ਮੇਲ} (one-to-one correspondence) ਵੀ ਕਹਿੰਦੇ ਹਨ, ਕਿਉਂਕਿ ਇਹ ਸਹਿ-ਪ੍ਰਾਂਤ ਦੇ ਹਰੇਕ ਤੱਤ ਨੂੰ ਪ੍ਰਾਂਤ ਦੇ ਇੱਕੋ ਇੱਕ ਤੱਤ ਨਾਲ ਜੋੜਦੇ ਹਨ।
+\begin{figure}
+  \olasset{assets/diagrams/bijective.tikz}
+  \caption{!!{bijective} ਫਲਨ ਸਹਿ-ਪ੍ਰਾਂਤ ਦੇ ਹਰੇਕ ਤੱਤ ਨੂੰ ਪ੍ਰਾਂਤ ਦੇ ਇੱਕੋ ਇੱਕ ਤੱਤ ਨਾਲ ਜੋੜਦਾ ਹੈ।}
+  \ollabel{fig:bijective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{bijection}]
+ਫਲਨ $f \colon A \to B$ \emph{!!{bijective}} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ !!{surjective} ਵੀ ਹੋਵੇ ਅਤੇ !!{injective} ਵੀ।
+ਅਜਿਹੇ ਫਲਨ ਨੂੰ ਅਸੀਂ $A$ ਤੋਂ~$B$ ਤੱਕ (ਜਾਂ $A$ ਅਤੇ~$B$ ਵਿਚਕਾਰ) ਇੱਕ !!{bijection} ਕਹਿੰਦੇ ਹਾਂ।
+\end{defn}
+
+\end{document}

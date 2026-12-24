@@ -1,0 +1,39 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: provability-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{prf}{prp}
+
+\olsection{\usetoken{obl s}{derivability} ਦੇ ਗੁਣ}
+
+\begin{prop}\ollabel{prop:derivabilityfacts}
+  ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਇੱਕ ਪ੍ਰਣਾਲੀ ਹੈ ਅਤੇ $\Gamma$ ਮੋਡੈਲਿਟੀ ਵਾਲੇ !![obl]{formula}s ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ। ਹੇਠਲੇ ਗੁਣ ਲਾਗੂ ਹੁੰਦੇ ਹਨ:
+  \begin{enumerate}
+  \item\ollabel{prop:derivabilityfacts-monotonicity} \emph{ਨਾ ਘਟਣ ਦਾ ਗੁਣ} (Monotonicity): ਜੇਕਰ $\Gamma \Proves[\Sigma] !A$ ਅਤੇ $\Gamma \subseteq \Delta$, ਤਾਂ $\Delta \Proves[\Sigma] !A$;
+  \item\ollabel{prop:derivabilityfacts-reflexivity}
+    \emph{ਨਿੱਜਵਾਚਕ ਹੋਣਾ} (Reflexivity): ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\Gamma
+    \Proves[\Sigma] !A$;
+  \item\ollabel{prop:derivabilityfacts-cut} \emph{ਕੱਟ ਦਾ ਨਿਯਮ} (Cut): ਜੇਕਰ $\Gamma
+    \Proves[\Sigma] !A$ ਅਤੇ $\Delta \cup \{!A\} \Proves[\Sigma] !B$, ਤਾਂ $\Gamma \cup \Delta \Proves[\Sigma] !B$;
+  \item\ollabel{prop:derivabilityfacts-deduction} \emph{ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ} (Deduction theorem): $\Gamma \cup \{!B\}
+    \Proves[\Sigma] !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Proves[\Sigma] !B \lif
+      !A$;
+  \item \ollabel{prop:derivabilityfacts-ruleT} \emph{ਨਿਯਮ T} (Rule T): ਜੇਕਰ $\Gamma \Proves[\Sigma] !A_1$ ਅਤੇ \dots{} ਅਤੇ $\Gamma
+    \Proves[\Sigma] !A_n$, ਅਤੇ $!A_1 \to (!A_2 \lif \cdots (!A_n \lif
+    !B)\cdots)$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ, ਤਾਂ $\Gamma
+    \Proves[\Sigma] !B$।
+  \end{enumerate}
+\end{prop}
+
+ਇਸਦਾ ਸਬੂਤ ਇੱਕ ਸੌਖਾ ਸਵਾਲ ਹੈ। \olref{prop:derivabilityfacts} ਦੇ \olref{prop:derivabilityfacts-ruleT} ਤੋਂ ਸਾਨੂੰ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ, ਮਿਸਾਲ ਵਜੋਂ, ਜੇਕਰ $\Gamma \Proves[\Sigma] !A \lor !B$ ਅਤੇ $\Gamma \Proves[\Sigma] \lnot !A$, ਤਾਂ $\Gamma \Proves[\Sigma]
+!B$। ਅੱਗੇ ਅਸੀਂ $\Gamma \cup \{ !A\} \Proves[\Sigma] !B$ ਦੀ ਥਾਂ $\Gamma, !A \Proves[\Sigma] !B$ ਵੀ ਲਿਖਾਂਗੇ।
+
+\begin{defn}
+  ਸਮੂਹ $\Gamma$ ਨੂੰ ਪ੍ਰਣਾਲੀ $\Sigma$ ਦੇ ਹਵਾਲੇ ਨਾਲ \emph{ਨਿਗਮਨ ਲਈ ਬੰਦ} (deductively closed) ਕਹਿੰਦੇ ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Proves[\Sigma] !A$ ਤੋਂ $!A \in \Gamma$ ਨਿਕਲਦਾ ਹੈ।
+\end{defn}
+
+\end{document}

@@ -1,0 +1,350 @@
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{ਸਾਰ}\addcontentsline{toc}{section}{ਸਾਰ}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{ਸ਼ੁਰੂਆਤ ਤੋਂ ਪਹਿਲਾਂ}
+
+\olchapter{his}{set}{ਇਤਿਹਾਸ ਅਤੇ ਮਿੱਥਾਂ}
+
+ਫ਼ਲਸਫ਼ੇ ਲਈ ਸਮੂਹ ਸਿਧਾਂਤ ਦੀ ਅਹਿਮੀਅਤ ਸਮਝਣੀ ਸੌਖੀ ਹੋਵੇਗੀ ਜੇ ਸਾਨੂੰ
+ਕੁਝ ਅੰਦਾਜ਼ਾ ਹੋਵੇ ਕਿ ਸਮੂਹ ਸਿਧਾਂਤ ਉੱਭਰਿਆ ਹੀ ਕਿਉਂ। ਇਹ ਸਮਝਣ ਲਈ
+ਗਣਿਤ ਦੇ ਇਤਿਹਾਸ ਅਤੇ ਉਸਦੀਆਂ ਮਿੱਥਾਂ ਬਾਰੇ ਥੋੜ੍ਹਾ ਸੋਚਣਾ ਕੰਮ ਆਵੇਗਾ।
+ਸੋ ਸਮੂਹ ਸਿਧਾਂਤ ਦੀ ਚਰਚਾ ਛੇੜਨ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਇੱਕ ਬਹੁਤ ਛੋਟੇ
+``ਇਤਿਹਾਸ'' ਨਾਲ ਸ਼ੁਰੂ ਕਰਾਂਗੇ। ਪਰ ਅਸੀਂ ਇਸਨੂੰ ਹਵਾਲਾ-ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ
+ਰੱਖਿਆ ਹੈ, ਕਿਉਂਕਿ ਇਹ ਬਹੁਤ ਛੋਟਾ ਹੈ, ਇਸ ਵਿੱਚ ਬਹੁਤ ਚੋਣ ਕਰਕੇ ਗੱਲਾਂ
+ਲਈਆਂ ਹਨ, ਅਤੇ ਇਸ ਨਾਲ ਕੁਝ ਹੱਦ ਤੱਕ ਅਸਹਿਮਤੀ ਹੋ ਸਕਦੀ ਹੈ।
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{ਅੱਗੇ ਦਾ ਰਾਹ}
+
+ਪਿਛਲੇ ਸੈਕਸ਼ਨ ਤੋਂ ਮਿਲਦੀ ਇੱਕ ਸਿੱਖਿਆ ਇਹ ਹੈ ਕਿ ਗਣਿਤ ਦਾ ਇਤਿਹਾਸ
+ਜ਼ਿਆਦਾਤਰ ਜੇਤੂਆਂ ਨੇ ਲਿਖਿਆ ਸੀ। ਉਹਨਾਂ ਨੇ ਆਪੋ-ਆਪਣੀਆਂ ਰੋਟੀਆਂ ਸੇਕਣੀਆਂ ਸਨ; ਫ਼ਲਸਫ਼ੇ ਦੀਆਂ ਰੋਟੀਆਂ ਅਤੇ ਗਣਿਤ ਦੀਆਂ ਰੋਟੀਆਂ।
+ਗਣਿਤ ਦਾ ਇਤਿਹਾਸ ਸੱਚਮੁੱਚ ਸਮਝਣ ਲਈ ਪੜ੍ਹਨਾ ਸੱਚਮੁੱਚ ਔਖਾ ਹੈ (ਅਤੇ
+ਮਿਹਨਤ ਦਾ ਮੁੱਲ ਵੀ ਪੈਂਦਾ ਹੈ), ਅਤੇ ਮਿਨਰਵਾ ਦਾ ਉੱਲੂ ਸੰਝ ਵੇਲੇ ਹੀ
+ਉਡਾਣ ਭਰਦਾ ਹੈ।
+
+ਇਸ ਸਭ ਦੇ ਬਾਵਜੂਦ, ਇਸ ਗੱਲ 'ਤੇ ਕੋਈ ਝਗੜਾ ਨਹੀਂ ਕਿ ਇਹਨਾਂ ``ਬੇਢੰਗੇ''
+ਨਤੀਜਿਆਂ ਕਰਕੇ ਗਣਿਤ ਦੇ ਦਿਲਚਸਪ ਨਵੇਂ ਸਾਧਨ ਵਿਕਸਤ ਹੋਏ ਅਤੇ ਗਣਿਤਕ
+ਪਕਿਆਈ ਦੇ ਮਿਆਰਾਂ ਬਾਰੇ ਨਵੇਂ ਸਿਰਿਓਂ ਸੋਚਣਾ ਪਿਆ। ਮਿਸਾਲ ਵਜੋਂ,
+ਕੰਟੀਨੂਅਮ (``ਵਾਸਤਵਿਕ ਸੰਖਿਆ-ਰੇਖਾ'') ਨੂੰ ਇੱਕ ਖ਼ਾਸ ਢੰਗ ਨਾਲ ਸੋਚਣਾ
+ਪਿਆ, ਅਤੇ ਫਲਨਾਂ ਨੂੰ ਇੱਕ-ਇੱਕ ਬਿੰਦੂ 'ਤੇ ਕੰਮ ਕਰਨ ਵਾਲੀਆਂ ਮੈਪਿੰਗਾਂ
+ਵਾਂਗ ਦੇਖਣਾ ਪਿਆ। ਅਖ਼ੀਰ ਇਹਨਾਂ ਸਾਰੇ ਸਾਧਨਾਂ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਵਿਕਸਤ
+ਕਰਨ ਲਈ ਸਮੂਹ ਸਿਧਾਂਤ ਨੂੰ ਪੂਰੀ ਪਕਿਆਈ ਨਾਲ ਵਿਕਸਤ ਕਰਨਾ ਪਿਆ। ਬਾਕੀ
+ਕਿਤਾਬ ਵਿੱਚ ਅਸੀਂ ਉਸ ਵਿਕਾਸ ਦੇ ਕੁਝ ਹਿੱਸੇ ਸਮਝਾਵਾਂਗੇ।
+
+\Olref[sfr][][]{part} ਵਿੱਚ ਅਸੀਂ \emph{ਭੋਲੇ-ਭਾਲੇ} (naïve) ਸਮੂਹ
+ਸਿਧਾਂਤ ਦਾ ਇੱਕ ਰੂਪ ਪੇਸ਼ ਕਰਾਂਗੇ। ਹੁਣੇ ਦੱਸਿਆ ਸਾਰਾ ਗਣਿਤ ਵਿਕਸਤ ਕਰਨ
+ਲਈ ਇਹ ਸੌਖਿਆਂ ਹੀ ਕਾਫ਼ੀ ਹੈ। ਇਸ ਵਿੱਚ ਕੁਝ ਸਮਾਂ ਲੱਗੇਗਾ। ਪਰ
+\olref[sfr][][]{part} ਦੇ ਅੰਤ ਤੱਕ ਅਸੀਂ ਸਮਝ ਸਕਾਂਗੇ ਕਿ ਵਾਸਤਵਿਕ
+ਸੰਖਿਆਵਾਂ ਨੂੰ ਕੁਝ ਖ਼ਾਸ ਸਮੂਹਾਂ ਵਜੋਂ ਕਿਵੇਂ ਲੈਣਾ ਹੈ, ਅਤੇ ਉਹਨਾਂ
+ਸੰਖਿਆਵਾਂ 'ਤੇ ਫਲਨਾਂ ਨੂੰ---ਥਾਂ ਭਰਨ ਵਾਲੇ ਵਕਰਾਂ ਸਮੇਤ---\emph{ਹੋਰ}
+ਸਮੂਹਾਂ ਵਜੋਂ ਕਿਵੇਂ ਲੈਣਾ ਹੈ।
+
+ਪਰ ਇਸ ਸਮੂਹ ਸਿਧਾਂਤ ਦਾ \emph{ਭੋਲਾਪਣ} ਸਾਨੂੰ \olref[sth][][]{part}
+ਵਿੱਚ ਦਿੱਸੇਗਾ, ਜਦੋਂ ਸਾਨੂੰ ਸਮੂਹ ਸਿਧਾਂਤ ਦੇ ਵਿਰੋਧਾਭਾਸ ਮਿਲਣਗੇ ਅਤੇ
+ਗੱਲਾਂ ਨੂੰ ਕਿਤੇ ਵੱਧ ਠੀਕ-ਠੀਕ ਕਹਿਣ ਦੀ ਲੋੜ ਮਹਿਸੂਸ ਹੋਵੇਗੀ। ਉਸ ਵੇਲੇ
+ਸਮੂਹਾਂ ਨੂੰ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਸਮਝਣ ਦਾ ਤਰੀਕਾ ਬਣਾਉਣਾ ਪਵੇਗਾ। ਉਸ
+ਤਰੀਕੇ ਨਾਲ ਅਸੀਂ ਆਪਣੇ ਭੋਲੇ-ਭਾਲੇ ਸਾਰੇ ਨਤੀਜੇ ਮੁੜ ਕੱਢ ਸਕਾਂਗੇ ਅਤੇ
+(ਆਸ ਹੈ ਕਿ) ਵਿਰੋਧਾਭਾਸਾਂ ਤੋਂ ਬਚ ਸਕਾਂਗੇ। (ਗਣਿਤਕ ਪਕਿਆਈ ਦਾ ਉੱਲੂ ਵੀ
+ਸੰਝ ਵੇਲੇ ਹੀ ਉਡਾਣ ਭਰਦਾ ਹੈ।)
+
+\OLEndChapterHook
+
+\olpart{sfr}{ਭੋਲਾ-ਭਾਲਾ ਸਮੂਹ ਸਿਧਾਂਤ}
+
+\section*{\Olref[sfr][][]{part} ਨਾਲ ਜਾਣ-ਪਛਾਣ}
+
+\olref[sfr][][]{part} ਵਿੱਚ ਅਸੀਂ ਸਮੂਹਾਂ ਨੂੰ ਭੋਲੇ-ਭਾਲੇ, ਗ਼ੈਰ-ਰਸਮੀ
+ਢੰਗ ਨਾਲ ਦੇਖਾਂਗੇ। \Olref[sfr][set][]{chap} ਵਿੱਚ ਅਸੀਂ ਬੁਨਿਆਦੀ ਗੱਲ
+ਦੱਸਾਂਗੇ ਕਿ ਸਮੂਹ ਅਜਿਹੇ ਇਕੱਠ ਹਨ ਜਿਹਨਾਂ ਨੂੰ ਸਿਰਫ਼ ਉਹਨਾਂ ਦੇ ਤੱਤਾਂ
+ਤੋਂ ਪਛਾਣਦੇ ਹਾਂ, ਅਤੇ ਕੁਝ ਬਹੁਤ ਹੀ ਬੁਨਿਆਦੀ ਸੰਕਿਰਿਆਵਾਂ ਨਾਲ ਜਾਣ-ਪਛਾਣ
+ਕਰਾਂਗੇ। ਫਿਰ \zcref[range]{sfr:rel::chap,sfr:fun::chap} ਸਮਝਾਉਣਗੇ
+ਕਿ ਸਮੂਹ ਸਿਧਾਂਤ ਨਾਲ ਅਸੀਂ ਸੰਬੰਧਾਂ ਅਤੇ (ਇਸ ਲਈ) ਫਲਨਾਂ ਦੀ ਗੱਲ ਕਿਵੇਂ
+ਕਰ ਸਕਦੇ ਹਾਂ।
+
+ਫਿਰ \zcref[S,range]{sfr:siz::chap,sfr:infinite::chap} ਵਿੱਚ ਅਸੀਂ
+ਭੋਲੇ-ਭਾਲੇ ਸਮੂਹ ਸਿਧਾਂਤ ਦੀਆਂ ਕੁਝ ਮੁੱਢਲੀਆਂ ਪ੍ਰਾਪਤੀਆਂ ਦੇਖਾਂਗੇ।
+\olref[sfr][siz][]{chap} ਵਿੱਚ ਅਸੀਂ ਦੇਖਾਂਗੇ ਕਿ ਸਮੂਹਾਂ ਦੇ ਆਕਾਰਾਂ
+ਦੀ ਤੁਲਨਾ ਕਿਵੇਂ ਕਰੀਏ। \olref[sfr][arith][]{chap} ਵਿੱਚ ਅਸੀਂ
+ਦੇਖਾਂਗੇ ਕਿ ਸੰਪੂਰਨ, ਪਰਿਮੇਯ ਅਤੇ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ ਨੂੰ ਸਮੂਹ ਸਿਧਾਂਤ
+ਅਤੇ ਬੁਨਿਆਦੀ ਅੰਕਗਣਿਤ ਦੇ ਸਹਾਰੇ ਕਿਵੇਂ ਬਣਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+\olref[sfr][infinite][]{chap} ਵਿੱਚ ਅਸੀਂ ਦੇਖਾਂਗੇ ਕਿ ਸਮੂਹ ਸਿਧਾਂਤ
+ਦੇ ਅੰਦਰ ਬੁਨਿਆਦੀ ਅੰਕਗਣਿਤ ਨੂੰ ਕਿਵੇਂ ਬਣਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+
+ਫਿਰ ਕਹਿ ਦੇਈਏ, ਇਹ ਸਭ ਅਸੀਂ \emph{ਭੋਲੇ-ਭਾਲੇ ਢੰਗ ਨਾਲ} ਕਰਾਂਗੇ। ਪਰ
+ਜੋ ਕੁਝ ਅਸੀਂ \olref[sfr][][]{part} ਵਿੱਚ ਕਰਾਂਗੇ, ਉਹ ਸਭ ਪੂਰੀ ਪਕਿਆਈ
+ਨਾਲ ਵੀ ਹੋ ਸਕਦਾ ਹੈ, ਉਸ ਰਸਮੀ ਸਮੂਹ ਸਿਧਾਂਤ ਵਿੱਚ ਜਿਸ ਨਾਲ ਅਸੀਂ
+\olref[sth][][]{part} ਵਿੱਚ ਜਾਣ-ਪਛਾਣ ਕਰਾਂਗੇ।
+
+\olchapter{sfr}{set}{ਆਓ, ਸ਼ੁਰੂ ਕਰੀਏ}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{ਸੰਬੰਧ}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{ਫਲਨ}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{ਸਮੂਹਾਂ ਦਾ ਆਕਾਰ}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{ਸਮੂਹਾਂ ਤੋਂ ਸੰਖਿਆਵਾਂ ਬਣਾਉਣਾ}
+
+\olref[his][set][]{chap} ਵਿੱਚ ਅਸੀਂ ਉਸ ਇਤਿਹਾਸ ਦੀ ਕੁਝ ਗੱਲ ਕੀਤੀ
+ਜਿਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਾਡੇ ਕੋਲ ਸਮੂਹ ਸਿਧਾਂਤ ਹੈ ਹੀ \emph{ਕਿਉਂ}।
+ਫਿਰ \zcref[range]{sfr:set::chap,sfr:siz::chap} ਵਿੱਚ ਅਸੀਂ
+ਭੋਲੇ-ਭਾਲੇ ਸਮੂਹ ਸਿਧਾਂਤ ਦੇ ਕੁਝ ਅਸੂਲਾਂ ਨੂੰ ਦੇਖਿਆ। ਸੋ ਹੁਣ ਅਸੀਂ
+ਭੋਲੇ-ਭਾਲੇ ਢੰਗ ਨਾਲ ਸਮਝਦੇ ਹਾਂ ਕਿ ਸੰਬੰਧ ਅਤੇ ਫਲਨ ਕਿਵੇਂ ਬਣਾਉਣੇ ਹਨ,
+ਸਮੂਹਾਂ ਦੇ ਆਕਾਰਾਂ ਦੀ ਤੁਲਨਾ ਕਿਵੇਂ ਕਰਨੀ ਹੈ, ਅਤੇ \emph{ਇਸ ਤਰ੍ਹਾਂ
+ਦੀਆਂ ਹੋਰ ਗੱਲਾਂ}।
+
+ਹੁਣ ਇਹ ਗੱਲਾਂ ਹੱਥ ਵਿੱਚ ਹਨ, ਤਾਂ ਅਸੀਂ ਸਮੂਹ ਸਿਧਾਂਤ ਦੀਆਂ ਕੁਝ
+ਮੁੱਢਲੀਆਂ ਪ੍ਰਾਪਤੀਆਂ ਵੱਲ ਵਧ ਸਕਦੇ ਹਾਂ: ਗਣਿਤ ਦੇ ਵੱਡੇ-ਵੱਡੇ ਹਿੱਸਿਆਂ ਨੂੰ (ਇੱਕ ਅਰਥ ਵਿੱਚ) ਘਟਾ ਕੇ ਸਮੂਹ ਸਿਧਾਂਤ ਅਤੇ ਅੰਕਗਣਿਤ ਤੱਕ ਲੈ ਆਉਣਾ। ਇਸ
+ਅਧਿਆਇ ਦਾ ਇਹੀ ਮਕਸਦ ਹੈ।
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{ਅਨੰਤ ਸਮੂਹ}
+
+ਪਿਛਲੇ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਦਿਖਾਇਆ ਸੀ ਕਿ ਥੋੜ੍ਹਾ ਜਿਹਾ ਭੋਲਾ-ਭਾਲਾ ਸਮੂਹ
+ਸਿਧਾਂਤ ਅਤੇ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਮੰਨ ਕੇ ਕਈ ਚੀਜ਼ਾਂ ਕਿਵੇਂ ਬਣਾਈਆਂ
+ਜਾ ਸਕਦੀਆਂ ਹਨ---ਸੰਪੂਰਨ, ਪਰਿਮੇਯ ਅਤੇ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ। ਇਸ ਅਧਿਆਇ
+ਦਾ ਸਵਾਲ ਹੈ: ਕੀ \emph{ਖ਼ੁਦ} ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ ਅਸੀਂ ਸਮੂਹ ਸਿਧਾਂਤ ਵਰਤ ਕੇ ਬਣਾ ਸਕਦੇ ਹਾਂ?
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{ਪੜਾਅ-ਦਰ-ਪੜਾਅ ਬਣਦੇ ਸਮੂਹਾਂ ਦੀ ਧਾਰਨਾ}
+
+\section*{\Olref[sth][][]{part} ਨਾਲ ਜਾਣ-ਪਛਾਣ}
+
+\Olref[sfr][][]{part} ਵਿੱਚ ਅਸੀਂ ਸਮੂਹਾਂ ਦੀ ਗੱਲ ਭੋਲੇ-ਭਾਲੇ,
+ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਕੀਤੀ ਸੀ। ਹੁਣ ਵੇਲਾ ਹੈ ਕਿ ਉਸ ਗੱਲ ਨੂੰ ਹੋਰ ਪੱਕਾ
+ਕਰੀਏ ਅਤੇ ਸਮੂਹਾਂ ਦਾ ਰਸਮੀ ਸਿਧਾਂਤ ਦੇਈਏ। \olref[sth][][]{part} ਦਾ
+ਇਹੀ ਮਕਸਦ ਹੈ।
+
+ਸਾਡਾ ਰਸਮੀ ਸਿਧਾਂਤ ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਹੈ। ਇਸ ਵਿੱਚ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸਿਰਫ਼ ਇੱਕ ਵਿਧੇਅ ਹੈ, $\in$। ਮੈਂਬਰ ਹੋਣ ਦਾ ਸੰਬੰਧ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ, ਇਹ
+ਤੈਅ ਕਰਨ ਲਈ ਅਸੀਂ ਕਈ ਸਵੈ-ਸਿੱਧ ਰੱਖਾਂਗੇ। ਪਰ ਹਰੇਕ ਸਵੈ-ਸਿੱਧ ਨੂੰ ਅਸੀਂ
+ਉਦੋਂ ਹੀ ਲਿਆਵਾਂਗੇ ਜਦੋਂ ਉਸਦੀ ਲੋੜ ਪਵੇਗੀ, ਅਤੇ ਉਸੇ ਵੇਲੇ ਦੇਖਾਂਗੇ ਕਿ
+ਉਸਨੂੰ ਕਿਵੇਂ ਸਹੀ ਠਹਿਰਾਇਆ ਜਾ ਸਕਦਾ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਆਪਣੇ
+ਸਵੈ-ਸਿੱਧਾਂ ਨੂੰ ਅਗਲੇ ਅਧਿਆਇਆਂ ਵਿੱਚ \emph{ਥਾਂ-ਥਾਂ} ਲਿਆਵਾਂਗੇ।
+
+ਉਂਝ ਪਾਠਕ ਲਈ ਸਾਰੇ ਸਵੈ-ਸਿੱਧਾਂ ਦੀ ਸੂਚੀ ਇੱਕੋ ਥਾਂ ਹੋਣੀ ਕੰਮ ਆ ਸਕਦੀ
+ਹੈ। ਸੋ ਜਿਹੜੇ \emph{ਸਾਰੇ} ਸਵੈ-ਸਿੱਧ ਅਸੀਂ \olref[sth][][]{part}
+ਵਿੱਚ ਦੇਖਾਂਗੇ, ਉਹ ਇੱਥੇ ਹਨ। ਜਿਵੇਂ \olref[sfr][][]{part} ਵਿੱਚ ਸੀ,
+ਇੱਥੇ ਵੀ ਵੱਡੇ ਅਤੇ ਛੋਟੇ ਅੱਖਰਾਂ ਦੀ ਚੋਣ ਸਿਰਫ਼ ਇਸ ਲਈ ਕੀਤੀ ਹੈ ਕਿ
+ਲਿਖਤ ਪੜ੍ਹਨੀ ਸੌਖੀ ਹੋਵੇ:
+
+\begin{defish}
+\emph{ਤੱਤਾਂ ਤੋਂ ਪਛਾਣ।}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{ਸੰਘ।}
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+ਭਾਵ, ਹਰੇਕ ਸਮੂਹ~$A$ ਲਈ ਸੰਘ $\bigcup A$ ਹੈ।
+\end{defish}
+
+\begin{defish}
+\emph{ਜੋੜੇ।}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+ਭਾਵ, ਕਿਸੇ ਵੀ $a$ ਅਤੇ~$b$ ਲਈ ਸਮੂਹ $\{a, b\}$ ਹੈ।
+\end{defish}
+
+\begin{defish}
+\emph{ਘਾਤ ਸਮੂਹ।}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+ਭਾਵ, ਹਰੇਕ ਸਮੂਹ~$A$ ਲਈ ਘਾਤ ਸਮੂਹ $\Pow{A}$ ਹੈ।
+\end{defish}
+
+\begin{defish}
+\emph{ਅਨੰਤ।}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+ਭਾਵ, ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜਿਸਦਾ ਇੱਕ !!{element} $\emptyset$ ਹੈ ਅਤੇ
+ਜੋ ਸੰਕਿਰਿਆ $x \mapsto x \cup \{x\}$ ਲਈ ਬੰਦ ਹੈ।
+\end{defish}
+
+\begin{defish}
+\emph{ਨੀਂਹ।}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+ਭਾਵ, ਜਾਂ ਤਾਂ $A = \emptyset$ ਹੈ ਜਾਂ $(\exists b \in A)A\cap b = \emptyset$ ਹੈ।
+\end{defish}
+
+\begin{defish}
+\emph{ਸੁਚੱਜਾ ਕ੍ਰਮ।}
+ਹਰੇਕ ਸਮੂਹ $A$ ਲਈ ਅਜਿਹਾ ਇੱਕ ਸੰਬੰਧ ਹੈ ਜੋ $A$ ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ
+ਵਿੱਚ ਲਾਉਂਦਾ ਹੈ।
+(ਇਸਨੂੰ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਪੂਰਾ ਲਿਖਣਾ ਇੰਨਾ ਔਖਾ ਹੈ ਕਿ ਇਸਦੀ
+ਖੇਚਲ ਨਾ ਹੀ ਕਰੀਏ।)
+\end{defish}
+
+\begin{defish}
+\emph{ਛਾਂਟਣ ਦਾ ਸਾਂਚਾ।}
+ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ $\phi(x)$ ਲਈ ਜਿਸ ਵਿੱਚ~``$S$'' ਨਹੀਂ ਆਉਂਦਾ:
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+ਭਾਵ, ਹਰੇਕ ਸਮੂਹ~$A$ ਲਈ ਸਮੂਹ $\Setabs{x \in A}{\phi(x)}$ ਹੈ।
+\end{defish}
+
+\begin{defish}
+\emph{ਬਦਲਣ ਦਾ ਸਾਂਚਾ।} ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ $\phi(x, y)$ ਲਈ ਜਿਸ
+ਵਿੱਚ~``$B$'' ਨਹੀਂ ਆਉਂਦਾ:
+\[
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\]
+ਭਾਵ, ਜੇਕਰ $\phi$ ``ਫਲਨ ਵਾਲਾ'' ਹੈ, ਤਾਂ ਕਿਸੇ ਵੀ $A$ ਲਈ ਸਮੂਹ
+$\Setabs{y}{(\exists x \in A)\phi(x,y)}$ ਹੈ।
+\end{defish}
+
+ਦੋਹਾਂ ਸਾਂਚਿਆਂ ਵਿੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਵਿੱਚ ਪੈਰਾਮੀਟਰ ਹੋ ਸਕਦੇ ਹਨ। ਸਗੋਂ
+ਸਾਰੇ \olref[sth][][]{part} ਵਿੱਚ ਅਸੀਂ ਇਹ ਤੈਅ ਤਰੀਕਾ ਵਰਤਦੇ ਹਾਂ ਕਿ
+ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ ਵਿੱਚ ਪੈਰਾਮੀਟਰ ਹੋ ਸਕਦੇ ਹਨ। (ਕਿਸੇ ਫ਼ਾਰਮੂਲੇ ਵਿੱਚ
+ਪੈਰਾਮੀਟਰ ਹੋ ਸਕਣ ਦਾ ਕੀ ਮਤਲਬ ਹੈ, ਇਹ ਯਾਦ ਕਰਨ ਲਈ
+\olref[sfr][infinite][induction]{sec} ਦੇਖੋ।)
+
+\begin{description}
+\item[$\Zminus$] ਵਿੱਚ ਤੱਤਾਂ ਤੋਂ ਪਛਾਣ, ਸੰਘ, ਜੋੜੇ, ਘਾਤ ਸਮੂਹ, ਅਨੰਤ ਅਤੇ ਛਾਂਟਣ ਦਾ ਸਾਂਚਾ ਹਨ।
+\item[$\Z$] ਵਿੱਚ $\Zminus$ ਦੇ ਨਾਲ ਨੀਂਹ ਵੀ ਹੈ।
+\item[$\ZFminus$] ਵਿੱਚ $\Z$ ਦੇ ਨਾਲ ਬਦਲਣ ਦਾ ਸਾਂਚਾ ਵੀ ਹੈ।
+\item[$\ZF$] ਵਿੱਚ $\ZFminus$ ਦੇ ਨਾਲ ਨੀਂਹ ਵੀ ਹੈ।
+\item[$\ZFC$] ਵਿੱਚ $\ZF$ ਦੇ ਨਾਲ ਸੁਚੱਜਾ ਕ੍ਰਮ ਵੀ ਹੈ।
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{$\Z$ ਵੱਲ ਕੁਝ ਕਦਮ}
+
+ਪਿਛਲੇ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਪੜਾਅ-ਦਰ-ਪੜਾਅ ਬਣਦੇ ਸਮੂਹਾਂ ਦੀ ਧਾਰਨਾ
+ਦੇਖੀ ਸੀ। ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਜ਼ਰਮੇਲੋ ਦੇ ਸਮੂਹ ਸਿਧਾਂਤ, ਭਾਵ~$\Z$,
+ਦੇ ਬਹੁਤੇ ਸਵੈ-ਸਿੱਧ ਕੱਢਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗੇ। ਇਸ ਤਰੀਕੇ ਲਈ ਪ੍ਰੇਰਣਾ
+\emph{ਪੂਰੀ ਤਰ੍ਹਾਂ} \citet{Boolos1971}, \citet{Scott1974} ਅਤੇ
+\citet{Shoenfield:AST} ਤੋਂ ਮਿਲੀ ਹੈ।
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{ਆਕਾਰ-ਸੂਚਕਾਂ ਦਾ ਅੰਕਗਣਿਤ}
+
+\olref[sth][cardinals][]{chap} ਵਿੱਚ ਅਸੀਂ ਆਕਾਰ-ਸੂਚਕਾਂ ਦਾ ਇੱਕ
+ਸਿਧਾਂਤ ਬਣਾਇਆ ਸੀ। ਹੁਣ ਅਗਲਾ ਕਦਮ ਆਕਾਰ-ਸੂਚਕਾਂ ਦੇ ਅੰਕਗਣਿਤ ਦੇ ਇੱਕ
+ਸਿਧਾਂਤ ਦੀ ਰੂਪ-ਰੇਖਾ ਦੇਣਾ ਹੈ। ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਕੁਝ ਬੁਨਿਆਦੀ
+ਗੱਲਾਂ ਦਾ ਛੋਟਾ ਜਿਹਾ ਸਾਰ ਦੇਵਾਂਗੇ ਅਤੇ ਫਿਰ ਕੁਝ ਔਕੜਾਂ ਵੱਲ ਇਸ਼ਾਰਾ
+ਕਰਾਂਗੇ। ਇਹ ਔਕੜਾਂ ਬੜੀਆਂ ਦਿਲਚਸਪ ਨਿਕਲਦੀਆਂ ਹਨ, ਅਤੇ ਫ਼ਲਸਫ਼ੇ ਪੱਖੋਂ
+ਵੀ ਇਹਨਾਂ ਵਿੱਚ ਸੋਚਣ ਨੂੰ ਬਹੁਤ ਕੁਝ ਹੈ।
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{ਅੰਤਿਕਾ}\addcontentsline{toc}{part}{ਅੰਤਿਕਾ}
+\def\figurename{ਚਿੱਤਰ}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{ਜੀਵਨੀਆਂ}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

@@ -1,0 +1,76 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: covered-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{cov}
+
+\olsection{ਪਹਿਲੇ ਦਰਜੇ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ ਲਈ ਨਾਵਾਂ ਵਾਲੀਆਂ \printtoken{P}{structure}}
+
+\begin{explain}
+ਯਾਦ ਕਰੋ ਕਿ ਜੇ ਕਿਸੇ ਪਦ ਵਿੱਚ ਕੋਈ ਵੀ !!{variable} ਨਾ ਹੋਵੇ, ਤਾਂ ਉਹ ਪਦ
+\emph{ਬੰਦ} (closed) ਹੈ।
+\end{explain}
+
+\begin{defn}[ਬੰਦ ਪਦਾਂ ਦਾ !!{value}]
+ਜੇਕਰ $t$ ਭਾਸ਼ਾ~$\Lang L$ ਦਾ ਬੰਦ ਪਦ ਹੈ ਅਤੇ $\Struct M$ ਭਾਸ਼ਾ~$\Lang L$
+ਲਈ ਇੱਕ !!{structure} ਹੈ, ਤਾਂ ਪਦ ਦਾ \emph{!!{value}} (value)~$\Value{t}{M}$
+ਇਸ ਤਰ੍ਹਾਂ ਤੈਅ ਕਰਦੇ ਹਾਂ:
+\begin{enumerate}
+\item ਜੇਕਰ $t$ ਸਿਰਫ਼ !!{constant}~$c$ ਹੈ, ਤਾਂ $\Value{c}{M} = \Assign{c}{M}$।
+\item ਜੇਕਰ $t$, $\Atom{f}{t_1, \ldots, t_n}$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ, ਤਾਂ
+\[
+  \Value{t}{M} = \Assign{f}{M}(\Value{t_1}{M}, \ldots,
+  \Value{t_n}{M}).
+  \]
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[ਨਾਵਾਂ ਵਾਲੀ !!{structure}]
+ਜੇਕਰ ਪ੍ਰਾਂਤ ਦਾ ਹਰੇਕ ਤੱਤ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਬੰਦ ਪਦ ਦਾ !!{value} ਹੋਵੇ, ਤਾਂ ਉਸ
+!![obl]{structure} ਨੂੰ \emph{ਨਾਵਾਂ ਵਾਲੀ !!{structure}} (covered structure) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{ex}
+ਮੰਨ ਲਓ ਭਾਸ਼ਾ~$\Lang L$ ਵਿੱਚ !!{constant}s $\Obj{zero}$, $\Obj{one}$,
+$\Obj{two}$, \dots, ਦੋ ਥਾਵਾਂ ਵਾਲਾ !!{predicate}~$<$ ਅਤੇ ਦੋ ਥਾਵਾਂ ਵਾਲੇ
+!!{function}s $+$ ਅਤੇ $\times$ ਹਨ। ਤਾਂ~$\Lang L$ ਲਈ ਇੱਕ !!{structure}~$\Struct
+M$ ਉਹ ਹੈ ਜਿਸਦੀ ਪ੍ਰਾਂਤ $\Domain M = \{0, 1, 2, \ldots
+\}$ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ ਅਸੀਂ $\Assign{\Obj{zero}}{M} = 0$,
+$\Assign{\Obj{one}}{M} = 1$, $\Assign{\Obj{two}}{M} = 2$ ਮੁੱਲ ਦਿੰਦੇ ਹਾਂ,
+ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ। ਦੋ ਥਾਵਾਂ ਵਾਲੇ ਵਿਧੇਅ-ਚਿੰਨ੍ਹ $<$ ਲਈ ਸਮੂਹ
+$\Assign{<}{M}$ ਵਿੱਚ ਉਹ ਸਾਰੇ ਜੋੜੇ $\tuple{c_1, c_2} \in \Domain{M}^2$
+ਹਨ ਜਿਹਨਾਂ ਲਈ $c_1$, ਸੰਖਿਆ~$c_2$ ਤੋਂ ਛੋਟੀ ਹੈ। ਉਦਾਹਰਣ ਵਜੋਂ,
+$\tuple{1, 3} \in
+\Assign{<}{M}$, ਪਰ $\tuple{2, 2} \notin \Assign{<}{M}$।
+ਦੋ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function} $+$ ਲਈ $\Assign{+}{M}$ ਦੀ ਪਰਿਭਾਸ਼ਾ
+ਆਮ ਢੰਗ ਨਾਲ ਦਿਓ: ਜਿਵੇਂ, $\Assign{+}{M}(2,3)$ ਦਾ ਮੁੱਲ~$5$ ਹੈ।
+ਦੋ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function}~$\times$ ਲਈ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਕਰੋ।
+ਇਸ ਲਈ $\Obj{four}$ ਦਾ !!{value} ਸਿਰਫ਼~$4$ ਹੈ, ਅਤੇ ਪਦ
+$\times(\Obj{two},
++(\Obj{three},\Obj{zero}))$ ਦਾ (ਜਾਂ ਚਿੰਨ੍ਹ ਵਿਚਕਾਰ ਲਿਖੀਏ ਤਾਂ ਪਦ
+$\Obj{two} \times
+(\Obj{three} + \Obj{zero})$ ਦਾ) !!{value} ਇਹ ਹੈ:
+\begin{multline*}
+\Value{\times(\Obj{two}, +(\Obj{three},\Obj{zero}))}{M} =\\
+\begin{aligned}
+& =\Assign{\times}{M}(\Value{\Obj{two}}{M}, \Value{+(\Obj{three}, \Obj{zero})}{M})\\
+& = \Assign{\times}{M}(\Value{\Obj{two}}{M}, \Assign{+}{M}(\Value{\Obj{three}}{M},
+\Value{\Obj{zero}}{M})) \\
+& = \Assign{\times}{M}(\Assign{\Obj{two}}{M}, \Assign{+}{M}(\Assign{\Obj{three}}{M},
+\Assign{\Obj{zero}}{M})) \\
+& = \Assign{\times}{M}(2, \Assign{+}{M}(3, 0)) \\
+& = \Assign{\times}{M}(2, 3) \\
+& = 6
+\end{aligned}
+\end{multline*}
+\end{ex}
+
+\begin{prob}
+ਕੀ ਅੰਕਗਣਿਤ ਦਾ ਮਿਆਰੀ ਮਾਡਲ $\Struct N$ ਨਾਵਾਂ ਵਾਲਾ ਹੈ? ਸਮਝਾਓ।
+\end{prob}
+
+\end{document}

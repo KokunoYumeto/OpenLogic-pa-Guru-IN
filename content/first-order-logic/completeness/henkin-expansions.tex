@@ -1,0 +1,155 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: henkin-expansion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{com}{hen}
+
+\olsection{ਹੈਂਕਿਨ ਚਿੰਨ੍ਹ-ਵਾਧਾ}
+
+\begin{explain}
+ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਸਿੱਧ ਕਰਨ ਦੀ ਇੱਕ ਔਕੜ ਇਹ ਹੈ ਕਿ ਪੂਰਨ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma$ ਤੋਂ ਬਣਾਏ ਮਾਡਲ ਵਿੱਚ~$\Gamma$ ਦੇ ਪਰਿਮਾਣਵਾਚਕ ਵਾਲੇ ਸਾਰੇ !!{formula}s ਸੱਚ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ। ਇਹ ਪੱਕਾ ਕਰਨ ਲਈ ਅਸੀਂ ਲੀਓਨ ਹੈਂਕਿਨ ਦੀ ਇੱਕ ਜੁਗਤ ਵਰਤਦੇ ਹਾਂ। ਮੁੱਕਦੀ ਗੱਲ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਭਾਸ਼ਾ ਵਿੱਚ ਅਨੰਤ !!{constant}s ਜੋੜਦੇ ਹਾਂ ਅਤੇ ਇੱਕ ਮੁਕਤ !![obl]{variable} ਵਾਲੇ ਹਰੇਕ !![obl]{formula} $!A(x)$ ਲਈ ਹੇਠਲੀ ਸ਼ਕਲ ਦਾ ਇੱਕ ਫ਼ਾਰਮੂਲਾ ਜੋੜਦੇ ਹਾਂ:
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c)$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}।
+ਇੱਥੇ $c$ ਨਵੇਂ !![obl]{constant}s ਵਿੱਚੋਂ ਇੱਕ ਹੈ। ਜਦੋਂ ਅਸੀਂ~$\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਨ ਵਾਲੀ !!{structure} ਬਣਾਵਾਂਗੇ, ਤਾਂ ਇਹ ਪੱਕਾ ਹੋਵੇਗਾ ਕਿ ਨਵੇਂ ਅਚਲ-ਚਿੰਨ੍ਹਾਂ ਵਿੱਚੋਂ \iftag{prvEx}
+{ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣੇ ਹਰੇਕ ਸੱਚੇ ਵਾਕ ਲਈ ਇੱਕ ਗਵਾਹ ਮਿਲੇਗਾ}
+{``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣੇ ਹਰੇਕ ਝੂਠੇ ਵਾਕ ਲਈ ਇੱਕ ਪ੍ਰਤਿ-ਉਦਾਹਰਣ ਮਿਲੇਗੀ}।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:lang-exp}
+ਜੇਕਰ $\Gamma$, $\Lang L$ ਵਿੱਚ ਅਵਿਰੋਧੀ ਹੈ, ਅਤੇ $\Lang L'$ ਸਾਨੂੰ $\Lang L$ ਵਿੱਚ ਨਵੇਂ !![obl]{constant}s $\Obj d_0$,
+$\Obj d_1$, \dots\ ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ ਜੋੜ ਕੇ ਮਿਲਦੀ ਹੈ, ਤਾਂ $\Gamma$,~$\Lang L'$ ਵਿੱਚ ਅਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{defn}[ਗਵਾਹਾਂ ਵਾਲਾ ਸਮੂਹ]
+ਭਾਸ਼ਾ $\Lang {L}$ ਦੇ !![obl]{formula}s ਦਾ ਸਮੂਹ $\Gamma$ \emph{ਗਵਾਹਾਂ ਵਾਲਾ} (saturated) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਹਰੇਕ !![obl]{formula}~$!A(x) \in \Frm[L]$ ਲਈ ਜਿਸਦਾ ਇੱਕੋ ਇੱਕ ਮੁਕਤ !!{variable}~$x$ ਹੈ, ਅਜਿਹਾ !!{constant}~$c \in \Lang{L}$ ਹੈ ਕਿ
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}।
+\end{defn}
+
+ਅਗਲੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ ਹੇਠਲੀ ਪਰਿਭਾਸ਼ਾ ਵਰਤਾਂਗੇ।
+
+\begin{defn}
+\ollabel{defn:henkin-exp}
+ਮੰਨ ਲਓ $\Lang L'$ ਉਹੀ ਭਾਸ਼ਾ ਹੈ ਜੋ \olref{prop:lang-exp} ਵਿੱਚ ਲਈ ਸੀ। ਭਾਸ਼ਾ~$\Lang L'$ ਦੇ ਉਹਨਾਂ ਸਾਰੇ !![obl]{formula}s~$!A_i(x_i)$ ਦੀ ਇੱਕ ਸੂਚੀ $!A_0(x_0)$, $!A_1(x_1)$, \dots\ ਤੈਅ ਕਰੋ ਜਿਹਨਾਂ ਵਿੱਚ ਇੱਕ ਚਲ ($x_i$) ਮੁਕਤ ਹੈ। ਅਸੀਂ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ !![obl]{sentence}s~$!D_n$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ।
+
+ਜਿਹੜੇ $\Obj d_i$ ਅਸੀਂ~$\Lang{L}$ ਵਿੱਚ ਜੋੜੇ ਸਨ, ਉਹਨਾਂ ਵਿੱਚੋਂ ਪਹਿਲੇ ਅਜਿਹੇ !![obl]{constant} ਨੂੰ $c_0$ ਕਹੋ ਜੋ~$!A_0(x_0)$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਮੰਨ ਲਓ ਕਿ $!D_0$, \dots,~$!D_{n-1}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਅਸੀਂ ਦੇ ਚੁੱਕੇ ਹਾਂ। ਹੁਣ ਨਵੇਂ !![obl]{constant}s~$\Obj d_i$ ਵਿੱਚੋਂ ਪਹਿਲੇ ਅਜਿਹੇ ਚਿੰਨ੍ਹ ਨੂੰ $c_n$ ਕਹੋ ਜੋ ਨਾ ਤਾਂ $!D_0$, \dots,~$!D_{n-1}$ ਵਿੱਚੋਂ ਕਿਸੇ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ~$!A_n(x_n)$ ਵਿੱਚ।
+
+ਹੁਣ $!D_{n}$ ਉਸ !![obl]{formula} ਨੂੰ ਕਹੋ ਜੋ ਇਹ ਹੈ: \iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_{n})] \lif
+  !A_{n}(c_{n})$}{$\lnot\lforall[x_{n}][!A_{n}(x_{n})] \lif \lnot
+  !A_{n}(c_{n})$}।
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:henkin}
+ਹਰੇਕ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma$ ਨੂੰ ਅਜਿਹੇ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma'$ ਤੱਕ ਵਧਾਇਆ ਜਾ ਸਕਦਾ ਹੈ ਜੋ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਭਾਸ਼ਾ~$\Lang{L}$ ਦੇ ਵਾਕਾਂ ਦਾ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma$ ਦਿੱਤਾ ਹੈ। ਭਾਸ਼ਾ ਵਿੱਚ ਨਵੇਂ !![obl]{constant}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ ਜੋੜ ਕੇ~$\Lang{L'}$ ਬਣਾਓ। \olref{prop:lang-exp} ਤੋਂ $\Gamma$ ਇਸ ਵੱਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਵੀ ਅਵਿਰੋਧੀ ਹੈ। ਨਾਲੇ $!D_i$ ਉਹੀ ਲਓ ਜੋ \olref{defn:henkin-exp} ਵਿੱਚ ਲਿਆ ਸੀ। ਹੁਣ ਲਓ:
+\begin{align*}
+\Gamma_0 & = \Gamma \\
+\Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
+\end{align*}
+ਭਾਵ, $\Gamma_{n+1} = \Gamma \cup \{ !D_0, \dots, !D_n \}$, ਅਤੇ ਲਓ $\Gamma' = \bigcup_{n} \Gamma_n$। ਸਪਸ਼ਟ ਹੈ ਕਿ $\Gamma'$ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ।
+
+ਜੇਕਰ $\Gamma'$ ਸਵੈ-ਵਿਰੋਧੀ ਹੁੰਦਾ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $n$ ਲਈ $\Gamma_n$ ਸਵੈ-ਵਿਰੋਧੀ ਹੁੰਦਾ (ਸਵਾਲ: ਸਮਝਾਓ ਕਿ ਕਿਉਂ)। ਸੋ ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\Gamma'$ ਅਵਿਰੋਧੀ ਹੈ,~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਹਰੇਕ ਸਮੂਹ~$\Gamma_n$ ਅਵਿਰੋਧੀ ਹੈ।
+
+ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ ਦਾਅਵਾ ਬੱਸ ਇਹ ਹੈ ਕਿ $\Gamma_0 = \Gamma$ ਅਵਿਰੋਧੀ ਹੈ, ਅਤੇ ਇਹ ਤਾਂ ਥਿਊਰਮ ਦੀ ਪਰਿਕਲਪਨਾ ਹੀ ਹੈ। ਆਗਮਨ ਕਦਮ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma_{n}$ ਅਵਿਰੋਧੀ ਹੈ, ਪਰ $\Gamma_{n+1} =
+\Gamma_n \cup \{!D_n\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਯਾਦ ਕਰੋ ਕਿ $!D_n$ ਇਹ ਹੈ:
+\iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
+{$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$}।
+ਇੱਥੇ $!A_n(x_n)$ ਭਾਸ਼ਾ $\Lang{L'}$ ਦਾ ਅਜਿਹਾ !!{formula} ਹੈ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ ਚਲ~$x_n$ ਮੁਕਤ ਹੈ। ਜਿਵੇਂ ਅਸੀਂ~$c_n$ ਨੂੰ ਚੁਣਿਆ ਹੈ (ਦੇਖੋ \olref{defn:henkin-exp}), ਉਸ ਮੁਤਾਬਕ $c_n$ ਨਾ~$!A_n(x_n)$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ~$\Gamma_n$ ਵਿੱਚ।
+
+ਜੇਕਰ $\Gamma_n \cup \{!D_n\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma_n
+\Proves \lnot !D_n$, ਅਤੇ ਇਸ ਲਈ ਹੇਠਲੀਆਂ ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ:
+\iftag{prvEx}{
+\[
+\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves \lnot !A_n(c_n)
+\]
+}{
+\[
+\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves !A_n(c_n)
+\]
+}
+ਕਿਉਂਕਿ $c_n$ ਨਾ $\Gamma_n$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ~$!A_n(x_n)$ ਵਿੱਚ, ਇਸ ਲਈ
+\tagrefs{prfAX/{fol:axd:qpr:thm:strong-generalization},prfSC/{fol:seq:qpr:thm:strong-generalization},prfND/{fol:ntd:qpr:thm:strong-generalization},prfTab/{fol:tab:qpr:thm:strong-generalization}} ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+\iftag{prvEx}
+{$\Gamma_n \Proves \lnot !A_n(c_n)$}
+{$\Gamma_n \Proves !A_n(c_n)$}
+ਤੋਂ ਸਾਨੂੰ
+\iftag{prvEx}
+{$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}
+ਮਿਲਦਾ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਸਾਨੂੰ ਦੋਵੇਂ ਗੱਲਾਂ ਮਿਲਦੀਆਂ ਹਨ:
+\iftag{prvEx}
+{$\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]$ ਅਤੇ
+$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]$ ਅਤੇ
+$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}।
+ਸੋ ਖ਼ੁਦ $\Gamma_n$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\iftag{prvEx}
+{(ਧਿਆਨ ਦਿਓ ਕਿ
+\iftag{prvAll}
+{$\lforall[x_n][\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}
+{$\lforall[x_n][\lnot !A_n]$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$ ਹੈ ਅਤੇ $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}।)}{}
+ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ: ਅਸੀਂ ਤਾਂ $\Gamma_n$ ਨੂੰ ਅਵਿਰੋਧੀ ਮੰਨਿਆ ਸੀ। ਇਸ ਲਈ $\Gamma_n \cup \{ !D_n\}$ ਅਵਿਰੋਧੀ ਹੈ।
+\end{proof}
+
+\begin{explain}
+ਹੁਣ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ \emph{ਪੂਰਨ} ਅਵਿਰੋਧੀ ਸਮੂਹ ਜਿਹੜੇ ਗਵਾਹਾਂ ਵਾਲੇ ਹਨ, ਉਹਨਾਂ ਵਿੱਚ ਇਹ ਗੁਣ ਹੈ:
+\iftag{prvAll}{ਉਹਨਾਂ ਵਿੱਚ ``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣਿਆ !!{sentence} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦੇ ਸਾਰੇ ਨਮੂਨੇ ਉਹਨਾਂ ਵਿੱਚ ਹੋਣ}{}\iftag{defAll,defEx}{}{; ਅਤੇ }\iftag{prvEx}{ਉਹਨਾਂ ਵਿੱਚ ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣਿਆ !!{sentence} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਨਮੂਨਾ ਉਹਨਾਂ ਵਿੱਚ ਹੋਵੇ}{}। ਅਸੀਂ ਇਹ ਗੁਣ ਵਰਤ ਕੇ ਦਿਖਾਵਾਂਗੇ ਕਿ ਪੂਰਨ, ਅਵਿਰੋਧੀ ਅਤੇ ਗਵਾਹਾਂ ਵਾਲੇ ਸਮੂਹ ਤੋਂ ਜਿਹੜੀ !!{structure} ਅਸੀਂ ਬਣਾਵਾਂਗੇ, ਉਸ ਵਿੱਚ ਸਮੂਹ ਦੇ ਪਰਿਮਾਣਵਾਚਕ ਵਾਲੇ ਸਾਰੇ ਵਾਕ ਸੱਚ ਹਨ।
+\end{explain}
+
+\begin{prop}\ollabel{prop:saturated-instances}
+ਮੰਨ ਲਓ $\Gamma$ ਪੂਰਨ ਹੈ, ਅਵਿਰੋਧੀ ਹੈ ਅਤੇ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ।
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਬੰਦ ਪਦ~$t$ ਲਈ $!A(t) \in \Gamma$।}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਬੰਦ ਪਦ~$t$ ਲਈ $!A(t) \in \Gamma$।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+  \tagitem{prvEx}{%
+    \iftag{probEx}{ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।}{ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਕਿ $\lexists[x][!A(x)]
+      \in \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ, ਇਸ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ !![obl]{constant}~$c$ ਲਈ $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$।
+      \tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}} ਦੀ ਮੱਦ~(1) ਅਤੇ \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} ਤੋਂ $!A(c)
+      \in \Gamma$।
+
+    ਦੂਜੀ ਦਿਸ਼ਾ ਲਈ ਸਮੂਹ ਦਾ ਗਵਾਹਾਂ ਵਾਲਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਮੰਨ ਲਓ $!A(t) \in \Gamma$। ਫਿਰ
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}
+    ਦੀ ਮੱਦ~(1) ਤੋਂ $\Gamma \Proves \lexists[x][!A(x)]$। \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} ਤੋਂ $\lexists[x][!A(x)] \in \Gamma$।}}{}
+  \tagitem{prvAll}{%
+    \iftag{probAll}{ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।}{ਮੰਨ ਲਓ ਕਿ ਹਰੇਕ ਬੰਦ ਪਦ~$t$ ਲਈ $!A(t) \in \Gamma$। ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ $\lforall[x][!A(x)] \notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ ਹੈ, ਇਸ ਲਈ $\lnot\lforall[x][!A(x)] \in \Gamma$। $\Gamma$ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ, ਇਸ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ !![obl]{constant}~$c$ ਲਈ
+      \iftag{prvEx}{$(\lexists[x][\lnot !A(x)] \lif \lnot !A(c)) \in
+        \Gamma$}{$(\lnot\lforall[x][!A(x)] \lif \lnot !A(c)) \in \Gamma$}। ਕਿਉਂਕਿ $c$ ਬੰਦ ਪਦ ਹੈ, ਇਸ ਲਈ ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $!A(c) \in \Gamma$। ਪਰ ਇਸ ਨਾਲ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋ ਜਾਵੇਗਾ। (ਸਵਾਲ: ਉਹ !!{derivation} ਦਿਓ ਜੋ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਇਹ ਸਮੂਹ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ:
+\[
+      \lnot \lforall[x][!A(x)],
+      \iftag{prvEx}{\lexists[x][\lnot !A(x)] \lif \lnot
+        !A(c)}{\lnot\lforall[x][!A(x)] \lif \lnot
+        !A(c)}, !A(c)
+      \]
+      )
+
+      ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਸਾਨੂੰ ਸਮੂਹ ਦੇ ਗਵਾਹਾਂ ਵਾਲੇ ਹੋਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਮੰਨ ਲਓ $\lforall[x][!A(x)] \in \Gamma$। ਫਿਰ
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}
+      ਦੀ ਮੱਦ~(2) ਤੋਂ $\Gamma \Proves !A(t)$। \olref[ccs]{prop:ccs} ਤੋਂ ਸਾਨੂੰ $!A(t) \in \Gamma$ ਮਿਲਦਾ ਹੈ।}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\end{document}

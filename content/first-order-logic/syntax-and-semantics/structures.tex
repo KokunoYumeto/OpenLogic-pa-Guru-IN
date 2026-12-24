@@ -1,0 +1,111 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{str}
+
+\olsection{ਪਹਿਲੇ ਦਰਜੇ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ ਲਈ \printtoken{P}{structure}}
+
+\begin{explain}
+ਪਹਿਲੇ ਦਰਜੇ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ ਦੇ ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਆਪਣੇ ਆਪ \emph{ਅਰਥ ਨਹੀਂ ਮਿਲਦੇ}
+(uninterpreted): !![obl]{constant}s, !![obl]{function}s ਅਤੇ !![obl]{predicate}s
+ਨਾਲ ਕੋਈ ਖ਼ਾਸ ਅਰਥ ਨਹੀਂ ਜੁੜਿਆ ਹੁੰਦਾ। ਅਰਥ ਦੇਣ ਲਈ ਅਸੀਂ \article{structure}
+ਇੱਕ \emph{!!{structure}} (structure) ਤੈਅ ਕਰਦੇ ਹਾਂ। ਇਸ ਵਿੱਚ ਅਸੀਂ
+\emph{ਪ੍ਰਾਂਤ} (domain) ਦੱਸਦੇ ਹਾਂ, ਭਾਵ ਉਹ ਚੀਜ਼ਾਂ ਜਿਹਨਾਂ ਦੇ ਨਾਂ !!{constant}s
+ਹਨ, ਜਿਹਨਾਂ 'ਤੇ !!{function}s ਲਾਗੂ ਹੁੰਦੇ ਹਨ ਅਤੇ ਜਿਹਨਾਂ 'ਤੇ ਪਰਿਮਾਣਵਾਚਕ ਲੱਗਦੇ ਹਨ।
+ਇਸਦੇ ਨਾਲ ਅਸੀਂ ਇਹ ਵੀ ਦੱਸਦੇ ਹਾਂ ਕਿ ਕਿਹੜਾ !!{constant} ਕਿਸ ਚੀਜ਼ ਦਾ ਨਾਂ ਹੈ,
+ਕਿਸ !![obl]{function} ਹੇਠ ਚੀਜ਼ਾਂ ਤੋਂ ਚੀਜ਼ਾਂ ਕਿਵੇਂ ਮਿਲਦੀਆਂ ਹਨ, ਅਤੇ ਕਿਹੜੇ
+!!{predicate} ਕਿਹੜੀਆਂ ਚੀਜ਼ਾਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦੇ ਹਨ। ਤਰਕ ਵਿੱਚ
+\emph{ਅਰਥ-ਵਿਗਿਆਨ ਦੀਆਂ} (semantic) ਧਾਰਨਾਵਾਂ ਦਾ ਅਧਾਰ !!{structure}s ਹਨ।
+ਤਾਰਕਿਕ ਨਤੀਜਾ, ਵੈਧਤਾ ਅਤੇ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣਾ ਅਜਿਹੀਆਂ ਧਾਰਨਾਵਾਂ ਹਨ। ਵੱਖ-ਵੱਖ ਲਿਖਤਾਂ ਵਿੱਚ !![obl]{structure}s ਨੂੰ ``ਬਣਤਰਾਂ'', ``ਅਰਥ-ਨਿਯੁਕਤੀਆਂ'' ਜਾਂ ``ਮਾਡਲ'' ਕਹਿੰਦੇ ਹਨ।
+\end{explain}
+
+\begin{defn}[!!{structure}s]
+ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੀ ਭਾਸ਼ਾ $\Lang{L}$ ਲਈ \Article{structure} ਇੱਕ
+\emph{!!{structure}}~$\Struct M$ ਹੇਠਲੀਆਂ ਚੀਜ਼ਾਂ ਤੋਂ ਬਣਦੀ ਹੈ:
+\begin{enumerate}
+\item \emph{ਪ੍ਰਾਂਤ:} ਇੱਕ ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ, $\Domain M$।
+\item \emph{!![obl]{constant}s ਦੇ ਅਰਥ:} ਭਾਸ਼ਾ $\Lang{L}$ ਦੇ ਹਰੇਕ
+  !![obl]{constant}~$c$ ਲਈ ਇੱਕ !!{element} $\Assign{c}{M} \in \Domain M$।
+\item \emph{!![obl]{predicate}s ਦੇ ਅਰਥ:} ਭਾਸ਼ਾ $\Lang{L}$ ਦੇ ਹਰੇਕ
+  $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{predicate}~$R$ ਲਈ ($\eq$ ਤੋਂ ਬਿਨਾਂ),
+  ਇੱਕ $n$ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ $\Assign{R}{M} \subseteq \Domain{M}^n$।
+\item \emph{!![obl]{function}s ਦੇ ਅਰਥ:} ਭਾਸ਼ਾ $\Lang{L}$ ਦੇ ਹਰੇਕ
+  $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function}~$f$ ਲਈ,
+  ਇੱਕ $n$ ਥਾਵਾਂ ਵਾਲਾ ਫਲਨ $\Assign{f}{M}
+  \colon \Domain{M}^n \to \Domain{M}$।
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ ਲਈ ਇੱਕ !!{structure}~$\Struct M$ ਵਿੱਚ ਇੱਕ ਸਮੂਹ ਹੈ।
+!![obl]{constant}~$\Obj 0$ ਦੇ ਅਰਥ ਵਜੋਂ $\Domain M$ ਦਾ ਇੱਕ ਤੱਤ
+$\Assign{\Obj 0}{M}$ ਹੈ। ਇਸ ਵਿੱਚ ਇੱਕ ਥਾਂ ਵਾਲਾ ਫਲਨ
+$\Assign{\Obj \prime}{M} \colon \Domain{M} \to \Domain M$ ਅਤੇ ਦੋ ਥਾਵਾਂ
+ਵਾਲੇ ਦੋ ਫਲਨ $\Assign{\Obj +}{M}$ ਅਤੇ $\Assign{\Obj
+    \times}{M}$ ਹਨ। ਇਹ ਦੋਵੇਂ $\Domain M^2 \to \Domain M$ ਹਨ।
+ਇੱਕ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ $\Assign{\Obj <}{M} \subseteq \Domain{M}^2$ ਵੀ ਹੈ।
+
+ਅਜਿਹੀ ਬਣਤਰ ਦੀ ਇੱਕ ਸਿੱਧੀ ਜਿਹੀ ਉਦਾਹਰਣ ਇਹ ਹੈ:
+\begin{enumerate}
+\item $\Domain N = \Nat$।
+\item $\Assign{\Obj 0}{N} = 0$।
+\item ਹਰੇਕ $n \in \Nat$ ਲਈ $\Assign{\Obj \prime}{N}(n) = n + 1$।
+\item ਸਾਰੇ $n, m \in \Nat$ ਲਈ $\Assign{\Obj +}{N}(n, m) = n + m$।
+\item ਸਾਰੇ $n, m \in \Nat$ ਲਈ $\Assign{\Obj \times}{N}(n, m) = n\cdot m$।
+\item $\Assign{\Obj <}{N} = \Setabs{\tuple{n, m}}{n \in \Nat, m \in
+  \Nat, n < m}$।
+\end{enumerate}
+ਭਾਸ਼ਾ $\Lang L_A$ ਲਈ ਇਉਂ ਬਣਾਈ ਬਣਤਰ~$\Struct N$ ਨੂੰ
+\emph{ਅੰਕਗਣਿਤ ਦਾ ਮਿਆਰੀ ਮਾਡਲ} (standard model of arithmetic) ਕਹਿੰਦੇ ਹਨ,
+ਕਿਉਂਕਿ ਇਹ ਭਾਸ਼ਾ~$\Lang L_A$ ਦੇ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਅਚਲ-ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਠੀਕ ਉਹੀ ਅਰਥ
+ਦਿੰਦੀ ਹੈ ਜਿਹੜੇ ਤੁਸੀਂ ਸੋਚੋਗੇ।
+
+ਪਰ ਭਾਸ਼ਾ~$\Lang
+L_A$ ਲਈ ਹੋਰ ਵੀ ਬਹੁਤ ਸਾਰੀਆਂ !!{structure}s ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ,
+ਅਸੀਂ ਪ੍ਰਾਂਤ ਵਜੋਂ~$\Nat$ ਦੀ ਥਾਂ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ~$\Int$ ਲੈ ਸਕਦੇ
+ਹਾਂ, ਅਤੇ ਚਿੰਨ੍ਹਾਂ $\Obj
+0$, $\Obj \prime$, $\Obj +$, $\Obj \times$ ਅਤੇ $\Obj <$ ਦੇ ਅਰਥ ਉਸ
+ਮੁਤਾਬਕ ਤੈਅ ਕਰ ਸਕਦੇ ਹਾਂ। ਪਰ ਅਸੀਂ ਭਾਸ਼ਾ~$\Lang L_A$ ਲਈ ਅਜਿਹੀਆਂ ਬਣਤਰਾਂ
+ਵੀ ਬਣਾ ਸਕਦੇ ਹਾਂ ਜਿਹਨਾਂ ਦਾ ਸੰਖਿਆਵਾਂ ਨਾਲ ਦੂਰ ਦਾ ਵੀ ਵਾਸਤਾ ਨਾ ਹੋਵੇ।
+\end{ex}
+
+\begin{ex}
+ਸਮੂਹ ਸਿਧਾਂਤ ਦੀ ਭਾਸ਼ਾ~$\Lang L_Z$ ਲਈ ਬਣਤਰ~$\Struct M$ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ
+ਸਮੂਹ ਅਤੇ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕ ਸੰਬੰਧ ਚਾਹੀਦਾ ਹੈ। ਸੋ ਪਰਿਭਾਸ਼ਾ ਮੁਤਾਬਕ, ਮਿਸਾਲ
+ਵਜੋਂ, ਲੋਕਾਂ ਦਾ ਸਮੂਹ ਅਤੇ ਸੰਬੰਧ ``$x$ ਉਮਰ ਵਿੱਚ $y$ ਤੋਂ ਵੱਡਾ ਹੈ'' ਰਲ ਕੇ
+$\Lang L_Z$ ਲਈ ਇੱਕ !!{structure} ਬਣ ਸਕਦੇ ਹਨ। ਇਸੇ ਤਰ੍ਹਾਂ $\Nat$ ਦੇ
+ਨਾਲ ਸੰਬੰਧ $n \ge m$ ਲੈ ਸਕਦੇ ਹਾਂ, ਜਿੱਥੇ $n, m \in \Nat$।
+
+ਭਾਸ਼ਾ $\Lang L_Z$ ਲਈ ਇੱਕ ਖ਼ਾਸ ਦਿਲਚਸਪ !!{structure} ਹੈ
+\emph{ਧੁਰ ਅੰਦਰ ਤੱਕ ਸੀਮਿਤ ਸਮੂਹਾਂ} (hereditarily finite sets) ਦੀ
+!!{structure}~$\Struct{{HF}}$। ਇਸਦੀ ਪ੍ਰਾਂਤ ਦੇ !!{element}s ਸੱਚਮੁੱਚ
+ਸਮੂਹ ਹਨ ਅਤੇ ਚਿੰਨ੍ਹ $\Obj \in$ ਦਾ ਅਰਥ ਸੱਚਮੁੱਚ ਸੰਬੰਧ ``$x$ ਸਮੂਹ~$y$
+ਦਾ !!{element} ਹੈ'' ਹੈ:
+\begin{enumerate}
+\item $\Domain{{{HF}}} = \emptyset \cup \Pow{\emptyset} \cup
+  \Pow{\Pow{\emptyset}} \cup \Pow{\Pow{\Pow{\emptyset}}} \cup \dots$;
+\item $\Assign{\Obj \in}{{{HF}}} = \Setabs{\tuple{x, y}}{x, y \in
+  \Domain{{{HF}}}, x \in y}$।
+\end{enumerate}
+\end{ex}
+
+\begin{digress}
+ਅਸੀਂ ਕਿਸਨੂੰ !!{structure} ਗਿਣਦੇ ਹਾਂ, ਇਸ ਲਈ ਜਿਹੜੀਆਂ ਸ਼ਰਤਾਂ ਲਾਉਂਦੇ ਹਾਂ,
+ਉਹਨਾਂ ਦਾ ਅਸਰ ਸਾਡੇ ਤਰਕ 'ਤੇ ਪੈਂਦਾ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਪਰਿਮਾਣਵਾਚਕ ਵਾਲੇ ਵਾਕਾਂ
+ਦੇ ਸੰਤੁਸ਼ਟ ਹੋਣ (ਜਾਂ ਸੱਚ ਹੋਣ) ਦਾ ਆਮ ਅਰਥ ਲਈਏ। ਫਿਰ ਖਾਲੀ ਪ੍ਰਾਂਤਾਂ ਦੀ ਇਜਾਜ਼ਤ
+ਨਾ ਦੇਣ ਨਾਲ $\lexists[x][(!A(x) \lor \lnot !A(x))]$ ਵੈਧ ਹੁੰਦਾ ਹੈ,
+ਭਾਵ ਇਹ ਇੱਕ ਤਾਰਕਿਕ ਸੱਚ ਹੈ। ਅਤੇ ਹਰੇਕ !![obl]{constant} ਲਈ ਇਹ ਸ਼ਰਤ ਕਿ ਉਹ
+ਪ੍ਰਾਂਤ ਦੀ ਹੀ ਕਿਸੇ ਚੀਜ਼ ਦਾ ਨਾਂ ਹੋਵੇ, ਹੋਂਦ ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ ਲਾਉਣ ਨੂੰ ਸਿੱਟਾ ਕੱਢਣ ਦਾ
+ਭਰੋਸੇਯੋਗ ਪੈਟਰਨ ਬਣਾਉਂਦੀ ਹੈ: $!A(a)$, ਇਸ ਲਈ $\lexists[x][!A(x)]$।
+ਜੇ ਅਸੀਂ ਨਾਵਾਂ ਨੂੰ ਪ੍ਰਾਂਤ ਤੋਂ ਬਾਹਰ ਦੀਆਂ ਚੀਜ਼ਾਂ ਦੇ ਨਾਂ ਹੋਣ ਦੇਈਏ, ਜਾਂ ਅਜਿਹੇ
+ਨਾਂ ਮੰਨ ਲਈਏ ਜਿਹੜੇ ਕਿਸੇ ਚੀਜ਼ ਦੇ ਨਾਂ ਹੀ ਨਹੀਂ, ਤਾਂ ਅਸੀਂ
+\emph{ਮੁਕਤ ਤਰਕ} (free logic) ਵੱਲ ਵਧ ਰਹੇ ਹੋਵਾਂਗੇ। ਉਸ ਵਿੱਚ ਹੋਂਦ ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ ਲਾਉਣ ਲਈ ਇੱਕ ਹੋਰ ਅਧਾਰ ਚਾਹੀਦਾ ਹੈ: $!A(a)$ ਅਤੇ $\lexists[x][\eq[x][a]]$,
+ਇਸ ਲਈ $\lexists[x][!A(x)]$।
+\end{digress}
+
+\end{document}

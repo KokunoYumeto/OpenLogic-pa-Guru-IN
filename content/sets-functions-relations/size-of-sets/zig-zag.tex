@@ -1,0 +1,121 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: zig-zag
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{siz}{zigzag}
+
+\olsection{ਕਾਂਟੋਰ ਦਾ ਜ਼ਿਗਜ਼ੈਗ ਤਰੀਕਾ}
+
+\begin{explain}
+ਅਸੀਂ ਕੁਝ ``ਸੌਖੀਆਂ'' ਸੂਚੀਆਂ ਪਹਿਲਾਂ ਹੀ ਦੇਖ ਚੁੱਕੇ ਹਾਂ।
+ਹੁਣ ਅਸੀਂ ਕੁਝ ਥੋੜ੍ਹਾ ਔਖਾ ਦੇਖਾਂਗੇ।
+ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਜੋੜਿਆਂ ਦਾ ਸਮੂਹ ਦੇਖੋ\oliflabeldef{sfr:set:pai:sec}{, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਅਸੀਂ \olref[set][pai]{sec} ਵਿੱਚ ਇਉਂ ਦਿੱਤੀ ਸੀ:}{। ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:}
+\[
+\Nat \times \Nat = \Setabs{\tuple{n,m}}{n,m \in \Nat}
+\]
+ਅਸੀਂ ਇਹਨਾਂ ਕ੍ਰਮਬੱਧ ਜੋੜਿਆਂ ਨੂੰ \emph{ਕਤਾਰਾਂ ਅਤੇ ਕਾਲਮਾਂ ਵਾਲੀ ਸਾਰਣੀ} (array) ਵਿੱਚ ਇਸ ਤਰ੍ਹਾਂ ਰੱਖ ਸਕਦੇ ਹਾਂ:
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf 0 & \tuple{0,0} & \tuple{0,1} & \tuple{0,2} & \tuple{0,3} & \dots \\
+\hline
+\mathbf 1 & \tuple{1,0} & \tuple{1,1} & \tuple{1,2} & \tuple{1,3} & \dots \\
+\hline
+\mathbf 2 & \tuple{2,0} & \tuple{2,1} & \tuple{2,2} & \tuple{2,3} & \dots \\
+\hline
+\mathbf 3 & \tuple{3,0} & \tuple{3,1} & \tuple{3,2} & \tuple{3,3} & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+ਸਪਸ਼ਟ ਹੈ ਕਿ $\Nat \times \Nat$ ਦਾ ਹਰੇਕ ਕ੍ਰਮਬੱਧ ਜੋੜਾ ਸਾਰਣੀ ਵਿੱਚ ਇੱਕ ਅਤੇ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਆਵੇਗਾ।
+ਖ਼ਾਸ ਕਰਕੇ, ਜੋੜਾ $\tuple{n,m}$, $n$ਵੀਂ ਕਤਾਰ ਅਤੇ $m$ਵੇਂ ਕਾਲਮ ਵਿੱਚ ਆਵੇਗਾ।
+ਪਰ ਅਸੀਂ ਅਜਿਹੀ ਸਾਰਣੀ ਦੇ ਤੱਤਾਂ ਨੂੰ ``ਇੱਕ ਪਸਾਰ ਵਾਲੀ'' ਸੂਚੀ ਵਿੱਚ ਕਿਵੇਂ ਲਾਈਏ?
+ਹੇਠਲੀ ਸਾਰਣੀ ਦਾ ਪੈਟਰਨ ਇਸਦਾ ਇੱਕ ਤਰੀਕਾ ਦਿਖਾਉਂਦਾ ਹੈ (ਬੇਸ਼ੱਕ ਹੋਰ ਕਈ ਤਰੀਕੇ ਹਨ):
+\[
+\begin{array}{ c | c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 &\dots \\
+\hline
+\mathbf 0 & 0  & 1& 3 & 6& 10 &\ldots \\
+\hline
+\mathbf 1 &2 & 4& 7 & 11 & \dots &\ldots \\
+\hline
+\mathbf 2 & 5 & 8 & 12 & \ldots & \dots&\ldots \\
+\hline
+\mathbf 3 & 9 & 13 & \ldots & \ldots & \dots & \ldots \\
+\hline
+\mathbf 4 & 14 & \ldots & \ldots & \ldots & \dots & \ldots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots&\ldots & \ddots\\
+\end{array}
+\]
+\noindent
+ਇਸ ਪੈਟਰਨ ਨੂੰ \emph{ਕਾਂਟੋਰ ਦਾ ਜ਼ਿਗਜ਼ੈਗ ਤਰੀਕਾ} (Cantor's zig-zag method) ਕਹਿੰਦੇ ਹਨ।
+ਇਸ ਨਾਲ $\Nat \times \Nat$ ਦੀ ਸੂਚੀ ਇਉਂ ਬਣਦੀ ਹੈ:
+\[
+\tuple{0,0}, \tuple{0,1}, \tuple{1,0}, \tuple{0,2}, \tuple{1,1},
+\tuple{2,0}, \tuple{0,3}, \tuple{1,2}, \tuple{2,1}, \tuple{3,0}, \dots
+\]
+ਇਸ ਤੋਂ ਇਹ ਗੱਲ ਸਿੱਧ ਹੁੰਦੀ ਹੈ:
+\end{explain}
+
+\begin{prop}\ollabel{natsquaredenumerable}
+ਸਮੂਹ $\Nat \times \Nat$ !!{enumerable} ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ ਫਲਨ $f \colon \Nat \to \Nat\times\Nat$ ਹਰੇਕ $k \in \Nat$ ਨੂੰ ਉਸ ਟਪਲ $\tuple{n,m} \in \Nat \times \Nat$ ਨਾਲ ਜੋੜਦਾ ਹੈ ਜਿਸ ਲਈ $k$, ਕਾਂਟੋਰ ਦੀ ਜ਼ਿਗਜ਼ੈਗ ਸਾਰਣੀ ਦੀ $n$ਵੀਂ ਕਤਾਰ ਅਤੇ $m$ਵੇਂ ਕਾਲਮ ਦਾ ਮੁੱਲ ਹੈ।
+\end{proof}
+
+\begin{explain}
+ਇਹ ਤਰੀਕਾ ਬੜੇ ਸੋਹਣੇ ਢੰਗ ਨਾਲ ਹੋਰ ਵਿਆਪਕ ਵੀ ਹੋ ਜਾਂਦਾ ਹੈ।
+ਮਿਸਾਲ ਵਜੋਂ, ਇਸ ਨਾਲ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੀਆਂ ਕ੍ਰਮਬੱਧ ਤਿੱਗੜੀਆਂ ਦੇ ਸਮੂਹ ਦੀ ਸੂਚੀ ਬਣਾ ਸਕਦੇ ਹਾਂ, ਭਾਵ:
+\[
+\Nat \times \Nat \times \Nat = \Setabs{\tuple{n,m,k}}{n,m,k \in \Nat}
+\]
+ਅਸੀਂ $\Nat \times \Nat \times \Nat$ ਨੂੰ $\Nat \times \Nat$ ਅਤੇ $\Nat$ ਦਾ ਕਾਰਟੀਜ਼ੀਅਨ ਗੁਣਨਫਲ ਮੰਨਦੇ ਹਾਂ, ਭਾਵ
+\[
+\Nat^3 = (\Nat \times \Nat) \times \Nat =
+\Setabs{\tuple{\tuple{n,m},k}}{n, m, k
+  \in \Nat }
+\]
+ਇਸ ਤਰ੍ਹਾਂ ਅਸੀਂ ਇੱਕ ਧੁਰੇ 'ਤੇ $\Nat$ ਦੀ ਸੂਚੀ ਅਤੇ ਦੂਜੇ ਧੁਰੇ 'ਤੇ $\Nat^2$ ਦੀ ਸੂਚੀ ਦੇ ਲੇਬਲ ਲਾ ਕੇ ਸਾਰਣੀ ਰਾਹੀਂ $\Nat^3$ ਦੀ ਸੂਚੀ ਬਣਾ ਸਕਦੇ ਹਾਂ:
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf{\tuple{0,0}} & \tuple{0,0,0} & \tuple{0,0,1} & \tuple{0,0,2} & \tuple{0,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,1}} & \tuple{0,1,0} & \tuple{0,1,1} & \tuple{0,1,2} & \tuple{0,1,3} & \dots \\
+\hline
+\mathbf{\tuple{1,0}} & \tuple{1,0,0} & \tuple{1,0,1} & \tuple{1,0,2} & \tuple{1,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,2}} & \tuple{0,2,0} & \tuple{0,2,1} & \tuple{0,2,2} & \tuple{0,2,3} & \dots\\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots \\
+\end{array}
+\]
+ਇਸ ਤਰ੍ਹਾਂ ਕਾਂਟੋਰ ਦੇ ਜ਼ਿਗਜ਼ੈਗ ਤਰੀਕੇ ਵਰਗਾ ਤਰੀਕਾ ਵਰਤ ਕੇ ਸਾਨੂੰ ਇਸੇ ਢੰਗ ਨਾਲ~$\Nat^3$ ਦੀ ਸੂਚੀ ਮਿਲ ਸਕਦੀ ਹੈ।
+ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ ਚੱਲ ਕੇ ਕਿਸੇ ਵੀ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ $n$ ਲਈ $\Nat^n$ ਦੀ ਸੂਚੀ ਬਣਾ ਸਕਦੇ ਹਾਂ।
+ਸੋ ਸਾਨੂੰ ਇਹ ਨਤੀਜਾ ਮਿਲਦਾ ਹੈ:
+\end{explain}
+
+\begin{prop}
+ਹਰੇਕ $n \in \Nat$ ਲਈ $\Nat^n$ ਸਮੂਹ !!{enumerable} ਹੈ।
+\end{prop}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-n}
+ਦਿਖਾਓ ਕਿ ਹਰੇਕ $n \in \Nat$ ਲਈ $(\PosInt)^n$ ਸਮੂਹ !!{enumerable} ਹੈ।
+\end{prob}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-star}
+  ਦਿਖਾਓ ਕਿ $(\PosInt)^*$ ਸਮੂਹ !!{enumerable} ਹੈ।
+  ਤੁਸੀਂ \zcref{sfr:siz:zigzag:prob:posint-n} ਦਾ ਨਤੀਜਾ ਮੰਨ ਸਕਦੇ ਹੋ।
+\end{prob}
+
+\end{document}

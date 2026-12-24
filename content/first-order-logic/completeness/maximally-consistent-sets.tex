@@ -1,0 +1,122 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: maximally-consistent-sets
+
+% Definition of maximally consistent sets. Properties of mcs required
+% for completeness proved are in maximally-consistent-sets.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{com}{mcs}
+\olsection{\usetoken{obl p}{sentence} ਦੇ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ}
+
+\begin{defn}[ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ]
+\ollabel{mcs}
+!![obl]{sentence}s ਦਾ ਸਮੂਹ~$\Gamma$ \emph{ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ} (maximally consistent) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:
+\begin{enumerate}
+\item $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ, ਅਤੇ
+\item ਜੇਕਰ $\Gamma \subsetneq \Gamma'$, ਤਾਂ $\Gamma'$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ਉੱਪਰ ਦਿੱਤੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਮਤੁੱਲ ਇੱਕ ਹੋਰ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ: ਵਾਕਾਂ ਦਾ ਸਮੂਹ $\Gamma$ \emph{ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:
+\begin{enumerate}
+\item $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ, ਅਤੇ
+\item ਜੇਕਰ $\Gamma \cup \{ !A \}$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $!A \in \Gamma$।
+\end{enumerate}
+ਭਾਵ ਜਿਹੜੇ !!{sentence}s ਪਹਿਲਾਂ ਤੋਂ~$\Gamma$ ਵਿੱਚ ਨਹੀਂ ਹਨ, ਉਹਨਾਂ ਨੂੰ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma$ ਵਿੱਚ ਜੋੜਨ ਨਾਲ ਬਣਿਆ ਵੱਡਾ ਸਮੂਹ ਸਵੈ-ਵਿਰੋਧੀ ਹੋ ਹੀ ਜਾਵੇਗਾ।
+\end{explain}
+
+\begin{explain}
+ਪੂਰਨਤਾ ਦੇ ਸਬੂਤ ਵਿੱਚ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ ਅਹਿਮ ਹਨ, ਕਿਉਂਕਿ ਅਸੀਂ ਦੋ ਗੱਲਾਂ ਦੀ ਗਾਰੰਟੀ ਦੇ ਸਕਦੇ ਹਾਂ। ਪਹਿਲੀ, !![obl]{sentence}s ਦਾ ਹਰੇਕ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma$ ਇੱਕ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma^*$ ਵਿੱਚ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ। ਦੂਜੀ, ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ ਵਿੱਚ ਜਾਂ ਤਾਂ $!A$ ਹੁੰਦਾ ਹੈ ਜਾਂ ਉਸਦਾ ਖੰਡਨ $\lnot !A$। ਇਹ ਗੱਲ ਖ਼ਾਸ ਕਰਕੇ ਪਰਮਾਣੂ !![obl]{sentence}s ਲਈ ਸੱਚ ਹੈ। ਇਸ ਲਈ, ਜੇ ਭਾਸ਼ਾ ਵਿੱਚ ਢੁਕਵੇਂ !!{constant}s ਜੋੜ ਕੇ ਉਸਨੂੰ ਵਧਾਈਏ, ਤਾਂ ਉਸ ਭਾਸ਼ਾ ਦੇ ਇੱਕ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਸਮੂਹ ਤੋਂ ਅਸੀਂ ਇੱਕ !!{structure} ਬਣਾ ਸਕਦੇ ਹਾਂ। ਉਸ ਵਿੱਚ !![obl]{predicate}s ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ਇਸ ਹਿਸਾਬ ਨਾਲ ਤੈਅ ਹੁੰਦੀ ਹੈ ਕਿ~$\Gamma^*$ ਵਿੱਚ ਕਿਹੜੇ ਪਰਮਾਣੂ !!{sentence}s ਹਨ। ਫਿਰ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਇਸ !![obl]{structure} ਵਿੱਚ~$\Gamma^*$ ਦੇ ਸਾਰੇ !!{sentence}s (ਅਤੇ ਇਸ ਲਈ $\Gamma$ ਦੇ ਸਾਰੇ ਵਾਕ ਵੀ) ਸੱਚ ਹਨ। ਇਸ ਪਿਛਲੀ ਗੱਲ ਦੇ ਸਬੂਤ ਲਈ ਇਹ ਸ਼ਰਤਾਂ ਜ਼ਰੂਰੀ ਹਨ: $\lnot !A \in
+\Gamma^*$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \notin \Gamma^*$; $(!A \lor !B) \in \Gamma^*$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A
+\in \Gamma^*$ ਜਾਂ $!B \in \Gamma^*$; ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:mcs}
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ। ਤਾਂ:
+\begin{enumerate}
+\item \ollabel{prop:mcs-prov-in} ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $!A \in
+  \Gamma$।
+
+\item \ollabel{prop:mcs-either-or} ਕਿਸੇ ਵੀ $!A$ ਲਈ, ਜਾਂ ਤਾਂ $!A \in
+  \Gamma$ ਜਾਂ $\lnot !A \in \Gamma$।
+
+\tagitem{prvAnd}{\ollabel{prop:mcs-and} $(!A \land !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ।}{}
+
+\tagitem{prvOr}{\ollabel{prop:mcs-or} $(!A \lor !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!A \in \Gamma$ ਜਾਂ $!B \in \Gamma$।}{}
+
+\tagitem{prvIf}{\ollabel{prop:mcs-if} $(!A \lif !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!A \notin \Gamma$ ਜਾਂ $!B \in \Gamma$।}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਹੇਠਲੀਆਂ ਸਾਰੀਆਂ ਗੱਲਾਂ ਲਈ ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ $\Gamma$ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ।
+\begin{enumerate}
+\item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $!A \in \Gamma$।
+
+ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$। ਇਸਦੇ ਉਲਟ ਮੰਨ ਲਓ ਕਿ $!A
+\notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $\Gamma
+\cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਅਤੇ ਇਸ ਤੋਂ $\Gamma \cup \{!A\} \Proves
+\lfalse$। \tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr}} ਤੋਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਇਹ ਸਾਡੀ ਪਰਿਕਲਪਨਾ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ ਕਿ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ। ਇਸ ਲਈ $!A \notin
+\Gamma$ ਹੋ ਨਹੀਂ ਸਕਦਾ, ਸੋ $!A \in \Gamma$।
+
+\item ਕਿਸੇ ਵੀ $!A$ ਲਈ, ਜਾਂ ਤਾਂ $!A \in \Gamma$ ਜਾਂ $\lnot !A \in \Gamma$।
+
+ਇਸਦੇ ਉਲਟ ਮੰਨ ਲਓ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$!A$ ਲਈ $!A \notin \Gamma$ ਅਤੇ $\lnot !A \notin \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ। ਕਿਉਂਕਿ $\Gamma$ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $\Gamma \cup \{!A\}$ ਅਤੇ $\Gamma \cup \{\lnot !A\}$ ਦੋਵੇਂ ਸਵੈ-ਵਿਰੋਧੀ ਹਨ। ਸੋ $\Gamma \cup \{!A\} \Proves \lfalse$ ਅਤੇ $\Gamma \cup
+\{\lnot !A\} \Proves \lfalse$। \tagrefs{prfSC/{fol:seq:prv:prop:provability-exhaustive},prfND/{fol:ntd:prv:prop:provability-exhaustive}} ਤੋਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਇਸ ਲਈ ਕੋਈ ਅਜਿਹਾ !!{sentence}~$!A$ ਨਹੀਂ ਹੋ ਸਕਦਾ ਅਤੇ, ਹਰੇਕ $!A$ ਲਈ, $!A \in \Gamma$ ਜਾਂ $\lnot !A
+\in \Gamma$।
+
+\tagitem{defAnd}{}{%
+\iftag{probAnd}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{%
+$(!A \land !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ:
+
+ਸਿੱਧੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $(!A \land !B) \in \Gamma$। ਤਾਂ $\Gamma \Proves !A \land !B$। \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left}} ਤੋਂ $\Gamma \Proves !A$ ਅਤੇ $\Gamma \Proves !B$। \olref{prop:mcs-prov-in} ਤੋਂ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $!A \in \Gamma$ ਅਤੇ $!B \in
+\Gamma$। ਤਾਂ $\Gamma \Proves !A$ ਅਤੇ $\Gamma \Proves !B$। \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right}} ਤੋਂ $\Gamma \Proves !A \land !B$। \olref{prop:mcs-prov-in} ਤੋਂ $(!A \land
+!B) \in \Gamma$।}}
+
+\tagitem{defOr}{}{%
+\iftag{probOr}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{%
+$(!A \lor !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!A \in \Gamma$ ਜਾਂ $!B \in \Gamma$।
+
+ਸਿੱਧੀ ਦਿਸ਼ਾ ਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਨ ਲਈ ਮੰਨ ਲਓ ਕਿ $!A
+\notin \Gamma$ ਅਤੇ $!B \notin \Gamma$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $(!A \lor
+!B) \notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $\Gamma
+\cup \{!A\} \Proves \lfalse$ ਅਤੇ $\Gamma \cup \{!B\} \Proves \lfalse$।
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}} ਤੋਂ $\Gamma \cup \{(!A \lor !B)\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਇਸ ਲਈ $(!A \lor !B)
+\notin \Gamma$, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $!A \in \Gamma$ ਜਾਂ $!B \in
+\Gamma$। ਤਾਂ $\Gamma \Proves !A$ ਜਾਂ $\Gamma \Proves !B$।
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}} ਤੋਂ $\Gamma \Proves !A \lor !B$। \olref{prop:mcs-prov-in} ਤੋਂ $(!A \lor
+!B) \in \Gamma$, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।}}
+
+\tagitem{defIf}{}{%
+\iftag{probIf}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{%
+$(!A \lif !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!A \notin \Gamma$ ਜਾਂ $!B \in \Gamma$:
+
+ਸਿੱਧੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $(!A \lif !B) \in \Gamma$, ਅਤੇ ਇਸਦੇ ਉਲਟ ਮੰਨ ਲਓ ਕਿ $!A \in \Gamma$ ਅਤੇ $!B \notin \Gamma$। ਇਹਨਾਂ ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ $\Gamma \Proves !A \lif !B$ ਅਤੇ $\Gamma \Proves !A$।
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left}} ਤੋਂ $\Gamma \Proves !B$। ਪਰ ਫਿਰ \olref{prop:mcs-prov-in} ਤੋਂ $!B \in
+\Gamma$, ਜੋ ਇਸ ਪਰਿਕਲਪਨਾ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ ਕਿ $!B \notin \Gamma$।
+
+ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਪਹਿਲਾਂ ਉਹ ਸਥਿਤੀ ਦੇਖੋ ਜਿਸ ਵਿੱਚ $!A \notin
+\Gamma$। \olref{prop:mcs-either-or} ਤੋਂ $\lnot !A \in \Gamma$ ਅਤੇ ਇਸ ਲਈ $\Gamma \Proves \lnot !A$।
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}} ਤੋਂ $\Gamma \Proves !A \lif !B$। ਮੁੜ \olref{prop:mcs-prov-in} ਤੋਂ $(!A \lif !B) \in \Gamma$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+ਹੁਣ ਉਹ ਸਥਿਤੀ ਦੇਖੋ ਜਿਸ ਵਿੱਚ $!B \in \Gamma$। ਤਾਂ $\Gamma \Proves !B$, ਅਤੇ \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}} ਤੋਂ $\Gamma \Proves !A \lif !B$। \olref{prop:mcs-prov-in} ਤੋਂ $(!A \lif
+!B) \in \Gamma$।}}
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[fol][com][mcs]{prop:mcs} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\end{document}

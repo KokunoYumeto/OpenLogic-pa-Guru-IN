@@ -1,0 +1,170 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: basic-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{req}{bre}
+\olsection{ਬੁਨਿਆਦੀ ਫਲਨ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਏ ਜਾ ਸਕਦੇ ਹਨ}
+
+ਪਹਿਲਾਂ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਹਰੇਕ ਬੁਨਿਆਦੀ ਫਲਨ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ। ਅਖ਼ੀਰ ਵਿੱਚ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $k$ ਥਾਵਾਂ ਵਾਲੇ ਹਰੇਕ ਬੁਨਿਆਦੀ ਫਲਨ $f(x_0,\dots,x_{k-1})$ ਲਈ ਉਸਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਇੱਕ !!{formula} $!A_f(x_0,\dots,x_{k-1},y)$ ਕਿਵੇਂ ਚੁਣੀਏ।
+
+ਅਸੀਂ ਸਿਫ਼ਰ ਦੇਣ ਵਾਲਾ ਫਲਨ, ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ, ਜੋੜ, ਗੁਣਾ, ਬਰਾਬਰੀ ਦਾ ਹਾਂ-ਨਾਂਹ ਫਲਨ ਅਤੇ ਪ੍ਰੋਜੈਕਸ਼ਨਾਂ ਦਰਸਾ ਸਕਾਂਗੇ। ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਦਰਸਾਉਣ ਵਾਲਾ ਢੁਕਵਾਂ ਫਲਨ ਬਿਲਕੁਲ ਸਿੱਧਾ ਹੈ। ਉਦਾਹਰਣ ਵਜੋਂ, ਸਿਫ਼ਰ ਨੂੰ ਫ਼ਾਰਮੂਲਾ $y = \Obj 0$ ਦਰਸਾਉਂਦਾ ਹੈ, ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ ਨੂੰ !!{formula} $x_0' = y$ ਦਰਸਾਉਂਦਾ ਹੈ ਅਤੇ ਜੋੜ ਨੂੰ !!{formula} $(x_0 + x_1) = y$ ਦਰਸਾਉਂਦਾ ਹੈ। ਕੰਮ ਇਹ ਦਿਖਾਉਣ ਵਿੱਚ ਹੈ ਕਿ $\Th{Q}$ ਇਹਨਾਂ ਨਾਲ ਜੁੜੇ !!{sentence}s ਕੱਢ ਸਕਦਾ ਹੈ। ਉਦਾਹਰਣ ਵਜੋਂ, ਇਹ ਕਹਿਣ ਲਈ ਕਿ ਉੱਪਰਲਾ !!{formula} ਜੋੜ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ $m$ ਅਤੇ $n$ ਦੇ ਹਰੇਕ ਜੋੜੇ ਲਈ $\Th{Q}$ ਇਹ ਵਾਕ ਕੱਢਦਾ ਹੈ:
+\begin{align*}
+& \eq[\num n + \num m][\num {n+m}] \text{ ਅਤੇ}\\
+& \lforall[y][(\eq[(\num n + \num m)][y] \lif \eq[y][\num{n+m}])].
+\end{align*}
+
+\begin{prop}
+\ollabel{prop:rep-zero}
+ਫ਼ਾਰਮੂਲਾ $!A_{\Zero}(x,y) \ident \eq[y][\Obj 0]$, ਸਿਫ਼ਰ ਦੇਣ ਵਾਲੇ ਫਲਨ $\Zero(x) = 0$ ਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਉਂਦਾ ਹੈ।
+\end{prop}
+
+\begin{prop}
+\ollabel{prop:rep-succ}
+ਫ਼ਾਰਮੂਲਾ $!A_{\Succ}(x,y) \ident \eq[y][x']$, ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ $\Succ(x) = x+1$ ਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਉਂਦਾ ਹੈ।
+\end{prop}
+
+\begin{prop}
+\ollabel{prop:rep-proj}
+ਇੱਕ ਇਨਪੁੱਟ ਚੁਣਨ ਵਾਲੇ ਫਲਨ $\Proj{n}{i}(x_0, \dots, x_{n-1}) = x_i$ ਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਇਹ ਫ਼ਾਰਮੂਲਾ ਦਰਸਾਉਂਦਾ ਹੈ:
+\[!A_{\Proj{n}{i}}(x_0, \dots, x_{n-1}, y) \ident \eq[y][x_i].\]
+\end{prop}
+
+\begin{prob}
+ਸਿੱਧ ਕਰੋ ਕਿ ਫ਼ਾਰਮੂਲੇ $\eq[y][\Obj 0]$, $\eq[y][x']$ ਅਤੇ $\eq[y][x_i]$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\Zero$, $\Succ$ ਅਤੇ $\Proj{n}{i}$ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:rep-id}
+ਬਰਾਬਰੀ~$=$ ਦਾ ਹਾਂ-ਨਾਂਹ ਫਲਨ ਇਹ ਹੈ:
+\[
+\Char{=}(x_0, x_1) =
+\begin{cases}
+  1 & \text{ਜੇਕਰ } x_0 =x_1\\
+  0 & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+\end{cases}
+\]
+ਇਸਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਇਹ ਫ਼ਾਰਮੂਲਾ ਦਰਸਾਉਂਦਾ ਹੈ:
+\[
+  !A_{\Char{=}}(x_0, x_1, y) \ident (\eq[x_0][x_1] \land \eq[y][\num{1}]) \lor (\eq/[x_0][x_1] \land
+\eq[y][\num{0}]).
+\]
+\end{prop}
+
+ਸਬੂਤ ਲਈ ਸਾਨੂੰ ਹੇਠਲੇ ਲੈਮੇ ਦੀ ਲੋੜ ਹੈ।
+
+\begin{lem}
+\ollabel{lem:q-proves-neq} ਕੋਈ ਵੀ ਦੋ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ $n$ ਅਤੇ $m$ ਲਓ। ਜੇਕਰ $n
+\neq m$, ਤਾਂ $\Th{Q} \Proves \eq/[\num n][\num m]$।
+\end{lem}
+
+\begin{proof}
+$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਓ ਕਿ ਹਰੇਕ $m$ ਲਈ ਜੇਕਰ $n \neq m$, ਤਾਂ $Q \Proves \eq/[\num n][\num m]$।
+
+ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ $n = 0$ ਹੈ। ਜੇਕਰ $m$ ਸੰਖਿਆ $0$ ਦੇ ਬਰਾਬਰ ਨਹੀਂ ਹੈ, ਤਾਂ ਅਜਿਹੀ ਇੱਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ $k$ ਹੈ ਜਿਸ ਲਈ $m = k +
+1$। ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ ਜੋ ਕਹਿੰਦਾ ਹੈ ਕਿ $\lforall[x][\eq/[0][x']]$। ਪਰਿਮਾਣਵਾਚਕਾਂ ਦਾ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਵਰਤ ਕੇ, ਚਲ $x$ ਦੀ ਥਾਂ $\num k$ ਰੱਖਣ ਨਾਲ, ਅਸੀਂ $\eq/[0][\num k']$ ਕੱਢ ਸਕਦੇ ਹਾਂ। ਪਰ $\num k'$ ਤਾਂ ਸੰਖਿਆ-ਪਦ $\num m$ ਹੀ ਹੈ।
+
+ਆਗਮਨ ਕਦਮ ਵਿੱਚ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਦਾਅਵਾ $n$ ਲਈ ਸੱਚ ਹੈ, ਅਤੇ ਹੁਣ $n+1$ ਨੂੰ ਦੇਖਦੇ ਹਾਂ। ਮੰਨ ਲਓ $m$ ਕੋਈ ਵੀ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ ਹੈ। ਦੋ ਸਥਿਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ: ਜਾਂ ਤਾਂ $m = 0$, ਜਾਂ ਅਜਿਹਾ $k$ ਹੈ ਜਿਸ ਲਈ $m = k+1$। ਪਹਿਲੀ ਸਥਿਤੀ ਨੂੰ ਉੱਪਰ ਵਾਂਗ ਨਜਿੱਠਦੇ ਹਾਂ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਮੰਨ ਲਓ ਕਿ $n+1 \neq
+k+1$। ਤਾਂ $n \neq k$। $n$ ਲਈ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Th{Q} \Proves \eq/[\num n][\num k]$। ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ ਜੋ ਕਹਿੰਦਾ ਹੈ ਕਿ $\lforall[x][\lforall[y][\eq[x'][y'] \lif \eq[x][y]]]$। ਪਰਿਮਾਣਵਾਚਕਾਂ ਦਾ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਵਰਤ ਕੇ ਸਾਨੂੰ $\eq[\num n'][\num k'] \lif \eq[\num n][\num
+  k]$ ਮਿਲਦਾ ਹੈ। ਕਥਨ-ਤਰਕ ਵਰਤ ਕੇ ਅਸੀਂ $\Th{Q}$ ਵਿੱਚ $\eq/[\num n][\num k] \lif \eq/[\num n'][\num k']$ ਕੱਢ ਸਕਦੇ ਹਾਂ। ਮੋਡਸ ਪੋਨੈਂਸ ਵਰਤ ਕੇ ਅਸੀਂ $\eq/[\num n'][\num k']$ ਕੱਢ ਸਕਦੇ ਹਾਂ, ਅਤੇ ਇਹੀ ਸਾਨੂੰ ਚਾਹੀਦਾ ਸੀ, ਕਿਉਂਕਿ $\num k'$ ਹੀ $\num m$ ਹੈ।
+\end{proof}
+
+\begin{explain}
+ਧਿਆਨ ਦਿਓ ਕਿ ਲੈਮਾ ਬਹੁਤੀ ਗੱਲ ਨਹੀਂ ਕਹਿੰਦਾ। ਮੁੱਕਦੀ ਗੱਲ ਇਹ ਹੈ ਕਿ $\Th{Q}$ ਇਹ ਕੱਢ ਸਕਦਾ ਹੈ ਕਿ ਵੱਖ-ਵੱਖ ਸੰਖਿਆ-ਪਦ ਵੱਖ-ਵੱਖ ਚੀਜ਼ਾਂ ਦੇ ਨਾਂ ਹਨ। ਉਦਾਹਰਣ ਵਜੋਂ, $\Th{Q}$ ਵਾਕ $0'' \neq 0'''$ ਕੱਢਦਾ ਹੈ। ਪਰ ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਇਹ ਗੱਲ ਹਰੇਕ ਸੰਖਿਆ-ਪਦ ਲਈ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਥੋੜ੍ਹਾ ਧਿਆਨ ਰੱਖਣਾ ਪੈਂਦਾ ਹੈ। ਇਹ ਵੀ ਧਿਆਨ ਦਿਓ ਕਿ ਭਾਵੇਂ ਅਸੀਂ ਆਗਮਨ ਵਰਤ ਰਹੇ ਹਾਂ, ਇਹ ਆਗਮਨ $\Th{Q}$ \emph{ਤੋਂ ਬਾਹਰ} ਹੈ।
+\end{explain}
+
+\begin{proof}[\olref{prop:rep-id} ਦਾ ਸਬੂਤ]
+ਜੇਕਰ $n = m$, ਤਾਂ $\num{n}$ ਅਤੇ $\num{m}$ ਇੱਕੋ ਪਦ ਹਨ, ਅਤੇ $\Char{=}(n, m) = 1$। ਪਰ $\Th{Q} \Proves (\eq[\num{n}][\num{m}] \land
+\eq[\num{1}][\num{1}])$, ਇਸ ਲਈ ਸਿਧਾਂਤ $!A_=(\num{n}, \num{m},
+\num{1})$ ਕੱਢਦਾ ਹੈ। ਜੇਕਰ $n \neq m$, ਤਾਂ $\Char=(n, m) = 0$। \olref{lem:q-proves-neq} ਤੋਂ $\Th{Q} \Proves \eq/[\num{n}][\num{m}]$, ਇਸ ਲਈ ਸਿਧਾਂਤ $(\eq/[\num{n}][\num{m}] \land \Obj 0 = \Obj 0)$ ਵੀ ਕੱਢਦਾ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ $\Th{Q}
+\Proves !A_=(\num{n}, \num{m}, \num{0})$।
+
+ਦੂਜੇ ਹਿੱਸੇ ਵਿੱਚ ਵੀ ਦੋ ਸਥਿਤੀਆਂ ਹਨ। ਜੇਕਰ $n = m$, ਤਾਂ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Th{Q} \Proves \lforall[y][(!A_=(\num{n}, \num{m}, y)
+  \lif \eq[y][\num{1}])]$। ਰਸਮੀ ਨਿਗਮਨ ਦਿੱਤੇ ਬਿਨਾਂ ਦਲੀਲ ਇਉਂ ਹੈ: ਮੰਨ ਲਓ ਕਿ $!A_=(\num{n},
+\num{m}, y)$, ਭਾਵ
+\[
+(\eq[\num{n}][\num{n}] \land \eq[y][\num{1}]) \lor
+(\eq/[\num{n}][\num{n}] \land \eq[y][\num{0}])
+\]
+ਖੱਬੇ ``ਜਾਂ'' ਵਾਲੇ ਹਿੱਸੇ ਤੋਂ, ਤਰਕ ਨਾਲ ਹੀ, $\eq[y][\num{1}]$ ਨਿਕਲਦਾ ਹੈ। ਸੱਜਾ ਹਿੱਸਾ $\eq[\num{n}][\num{n}]$ ਨਾਲ ਸਵੈ-ਵਿਰੋਧ ਵਿੱਚ ਹੈ, ਅਤੇ ਇਹ ਬਰਾਬਰੀ ਤਰਕ ਤੋਂ ਕੱਢੀ ਜਾ ਸਕਦੀ ਹੈ।
+
+ਦੂਜੇ ਪਾਸੇ, ਮੰਨ ਲਓ ਕਿ $n \neq m$। ਤਾਂ $!A_=(\num{n},
+\num{m}, y)$ ਇਹ ਹੈ:
+\[
+(\eq[\num{n}][\num{m}] \land \eq[y][\num{1}]) \lor
+(\eq/[\num{n}][\num{m}] \land \eq[y][\num{0}])
+\]
+ਇੱਥੇ ਖੱਬਾ ``ਜਾਂ'' ਵਾਲਾ ਹਿੱਸਾ $\eq/[\num{n}][\num{m}]$ ਨਾਲ ਸਵੈ-ਵਿਰੋਧ ਵਿੱਚ ਹੈ, ਅਤੇ ਇਹ ਵਾਕ \olref{lem:q-proves-neq} ਤੋਂ $\Th{Q}$ ਵਿੱਚ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਵਾਕ $\eq[y][\num{0}]$ ਸੱਜੇ ``ਜਾਂ'' ਵਾਲੇ ਹਿੱਸੇ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-add}
+ਜੋੜ ਦੇ ਫਲਨ $\Add(x_0, x_1) = x_0+x_1$ ਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਇਹ ਫ਼ਾਰਮੂਲਾ ਦਰਸਾਉਂਦਾ ਹੈ:
+\[
+  !A_{\Add}(x_0, x_1, y) \ident \eq[y][(x_0 + x_1)].
+\]
+\end{prop}
+
+\begin{lem}
+\ollabel{lem:q-proves-add}
+$\Th{Q} \Proves \eq[(\num{n} + \num{m})][\num{n+m}]$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ~$m$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਇਹ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਜੇਕਰ $m = 0$, ਤਾਂ ਦਾਅਵਾ ਇਹ ਹੈ ਕਿ $\Th{Q} \Proves \eq[(\num{n} + \Obj 0)][\num{n}]$। ਇਹ ਸਵੈ-ਸਿੱਧ~$!Q_4$ ਤੋਂ ਮਿਲਦਾ ਹੈ। ਹੁਣ ਮੰਨ ਲਓ ਕਿ ਦਾਅਵਾ $m$ ਲਈ ਸੱਚ ਹੈ। ਆਓ $m+1$ ਲਈ ਦਾਅਵਾ ਸਿੱਧ ਕਰੀਏ, ਭਾਵ ਕਿ $\Th{Q} \Proves \eq[(\num{n} +
+  \num{m+1})][\num{n+m+1}]$। ਧਿਆਨ ਦਿਓ ਕਿ $\num{m+1}$ ਤਾਂ $\num{m}'$ ਹੀ ਹੈ, ਅਤੇ $\num{n+m+1}$ ਤਾਂ $\num{n+m}'$ ਹੀ ਹੈ। ਸਵੈ-ਸਿੱਧ $!Q_5$ ਤੋਂ $\Th{Q}
+\Proves \eq[(\num{n} + \num{m}')][(\num{n}+\num{m})']$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Th{Q} \Proves \eq[(\num{n} + \num{m})][\num{n+m}]$। ਇਸ ਲਈ $\Th{Q} \Proves \eq[(\num{n} + \num{m}')][\num{n+m}']$।
+\end{proof}
+
+\begin{proof}[\olref{prop:rep-add} ਦਾ ਸਬੂਤ]
+ਫਲਨ $\Add$ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ !!{formula}~$!A_\Add(x_0, x_1, y)$ ਇਹ ਹੈ: $\eq[y][(x_0 + x_1)]$। ਪਹਿਲਾਂ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $\Add(n, m) = k$, ਤਾਂ $\Th{Q} \Proves !A_\Add(\num{n}, \num{m}, \num{k})$, ਭਾਵ $\Th{Q}
+\Proves \eq[\num{k}][(\num{n} + \num{m})]$। ਪਰ ਕਿਉਂਕਿ $k = n + m$, ਇਸ ਲਈ $\num{k}$ ਤਾਂ $\num{n+m}$ ਹੀ ਹੈ। ਅਤੇ ਅਸੀਂ \olref{lem:q-proves-add} ਵਿੱਚ ਦਿਖਾਇਆ ਹੈ ਕਿ $\Th{Q} \Proves \eq[(\num{n} +
+  \num{m})][\num{n+m}]$।
+
+ਸਾਨੂੰ ਇਹ ਵੀ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ $\Add(n, m) = k$, ਤਾਂ
+\[
+\Th{Q} \Proves \lforall[y][(!A_\Add(\num{n}, \num{m}, y) \lif
+  \eq[y][\num{k}])].
+\]
+ਮੰਨ ਲਓ ਕਿ $\eq[(\num{n} + \num{m})][y]$। ਕਿਉਂਕਿ
+\[
+\Th{Q} \Proves \eq[(\num{n}+\num{m})][\num{n+m}],
+\]
+ਇਸ ਲਈ ਅਸੀਂ ਖੱਬੇ ਪਾਸੇ ਦੀ ਥਾਂ $\num{n+m}$ ਰੱਖ ਕੇ $\eq[\num{n+m}][y]$ ਲੈ ਸਕਦੇ ਹਾਂ, ਕਿਸੇ ਵੀ~$y$ ਲਈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-mult}
+ਗੁਣੇ ਦੇ ਫਲਨ $\Mult(x_0, x_1) = x_0 \cdot x_1$ ਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਇਹ ਫ਼ਾਰਮੂਲਾ ਦਰਸਾਉਂਦਾ ਹੈ:
+\[
+  !A_{\Mult}(x_0, x_1, y) \ident y = (x_0 \times x_1).
+\]
+\end{prop}
+
+\begin{proof} ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ। \end{proof}
+
+\begin{lem}
+\ollabel{lem:q-proves-mult}
+$\Th{Q} \Proves \eq[(\num{n} \times \num{m})][\num{n \cdot m}]$।
+\end{lem}
+
+\begin{proof} ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ। \end{proof}
+
+\begin{prob}
+\olref[inc][req][bre]{lem:q-proves-mult} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prob}
+\olref[inc][req][bre]{lem:q-proves-mult} ਵਰਤ ਕੇ
+\olref[inc][req][bre]{prop:rep-mult} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{explain}
+ਯਾਦ ਕਰੋ ਕਿ ਅਸੀਂ $\times$ ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ ਦੇ ਫਲਨ-ਚਿੰਨ੍ਹ ਲਈ ਵਰਤਦੇ ਹਾਂ, ਅਤੇ $\cdot$ ਸੰਖਿਆਵਾਂ 'ਤੇ ਗੁਣੇ ਦੀ ਆਮ ਸੰਕਿਰਿਆ ਲਈ। ਸੋ $\cdot$ ਸੰਖਿਆਵਾਂ ਵਾਲੇ ਵਿਅੰਜਕਾਂ ਵਿਚਕਾਰ ਆ ਸਕਦਾ ਹੈ (ਜਿਵੇਂ $m \cdot n$ ਵਿੱਚ), ਜਦਕਿ $\times$ ਸਿਰਫ਼ ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ ਦੇ ਪਦਾਂ ਵਿਚਕਾਰ ਆਉਂਦਾ ਹੈ (ਜਿਵੇਂ $(\num{m} \times
+  \num{n})$ ਵਿੱਚ)। ਇਸ ਤੋਂ ਵੀ ਵੱਧ ਉਲਝਣ ਵਾਲੀ ਗੱਲ ਇਹ ਹੈ ਕਿ $+$, !!{function} ਅਤੇ ਜੋੜ ਦੀ ਸੰਕਿਰਿਆ ਦੋਹਾਂ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਜਦੋਂ ਇਹ ਪਦਾਂ ਵਿਚਕਾਰ ਆਉਂਦਾ ਹੈ, ਜਿਵੇਂ $(\num{n} + \num{m})$ ਵਿੱਚ, ਤਾਂ ਇਹ ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ ਦਾ $2$ ਥਾਵਾਂ ਵਾਲਾ !!{function} ਹੈ। ਜਦੋਂ ਇਹ ਸੰਖਿਆਵਾਂ ਵਿਚਕਾਰ ਆਉਂਦਾ ਹੈ, ਜਿਵੇਂ $n+m$ ਵਿੱਚ, ਤਾਂ ਇਹ ਜੋੜ ਦੀ ਸੰਕਿਰਿਆ ਹੈ। ਇਸ ਵਿੱਚ $\num{n+m}$ ਵਾਲੀ ਸਥਿਤੀ ਵੀ ਆ ਜਾਂਦੀ ਹੈ: ਇਹ ਸੰਖਿਆ~$n+m$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਮਿਆਰੀ ਸੰਖਿਆ-ਪਦ ਹੈ।
+\end{explain}
+
+\end{document}

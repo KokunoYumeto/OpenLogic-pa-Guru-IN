@@ -1,0 +1,135 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: euclidean-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{fil}{euc}
+
+\olsection{ਯੂਕਲਿਡੀ ਮਾਡਲਾਂ ਦੀਆਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ}
+
+\olref[acc]{sec} ਦਾ ਤਰੀਕਾ ਉਹਨਾਂ ਮਾਡਲਾਂ ਲਈ ਨਹੀਂ ਚੱਲਦਾ ਜਿਹੜੇ ਯੂਕਲਿਡੀ ਹਨ ਜਾਂ
+ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲੇ ਅਤੇ ਯੂਕਲਿਡੀ ਦੋਵੇਂ ਹਨ। \olref{fig:ser-eucl} ਦੇ ਉੱਪਰ ਵਾਲਾ ਮਾਡਲ ਦੇਖੋ,
+ਜਿਹੜਾ ਯੂਕਲਿਡੀ ਵੀ ਹੈ ਅਤੇ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਵੀ। ਮੰਨ ਲਓ ਕਿ $\Gamma = \{p, \Box p \}$।
+ਸਮੂਹ $\Gamma$ ਰਾਹੀਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਲਈਏ ਤਾਂ $[w_1] = [w_3]$, ਕਿਉਂਕਿ $w_1$
+ਅਤੇ $w_3$ ਹੀ ਉਹ ਦੁਨੀਆਵਾਂ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ~$\Gamma$ ਦੇ ਬਿਲਕੁਲ ਉਹੀ ਫ਼ਾਰਮੂਲੇ
+ਸੱਚ ਹਨ। ਕਿਸੇ ਵੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਵਿੱਚ ਮਾਡਲ $\mModel{M}$ ਤੋਂ ਮਿਲਿਆ ਤੀਰ ਵੀ ਹੋਵੇਗਾ,
+ਜਿਵੇਂ \olref{fig:ser-eucl2} ਵਿੱਚ ਦਿਖਾਇਆ ਹੈ। ਉਹ ਮਾਡਲ ਯੂਕਲਿਡੀ ਨਹੀਂ ਹੈ।
+ਇੰਨਾ ਹੀ ਨਹੀਂ, ਅਸੀਂ ਉਸ ਮਾਡਲ ਵਿੱਚ ਤੀਰ ਜੋੜ ਕੇ ਵੀ ਉਸਨੂੰ ਯੂਕਲਿਡੀ ਨਹੀਂ ਬਣਾ ਸਕਦੇ।
+ਸਾਨੂੰ $[w_2]$ ਅਤੇ $[w_4]$ ਵਿਚਕਾਰ ਦੋਹੀਂ ਪਾਸੀਂ ਤੀਰ ਜੋੜਨੇ ਪੈਣਗੇ, ਅਤੇ ਫਿਰ
+$w_2$ ਅਤੇ~$w_5$ ਵਿਚਕਾਰ ਵੀ। ਪਰ ਫ਼ਾਰਮੂਲਾ $\Box
+p$ ਦੁਨੀਆ~$w_2$ ਵਿੱਚ ਸੱਚ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਜਦਕਿ $p$ ਦੁਨੀਆ~$w_5$ ਵਿੱਚ ਝੂਠ ਹੈ।
+
+\begin{figure}[htpb]
+  \centering
+\begin{tikzpicture}[modal]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$}] {$w_1$}; 
+    \node[world] (w2)
+          [label={right: \mTrue{p}},
+            label = {below: $\mSat{{}}{\Box p}$},
+            right=of w1] {$w_2$}; 
+    \draw[->] (w1) to (w2);
+    \draw[reflexive above] (w2) to (w2);  
+    \node[world] (w3)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$},
+            below=of w1] {$w_3$}; 
+    \node[world] (w4)
+          [label={right:\mTrue{p}},
+            label={below: $\mSat/{{}}{\Box p}$},
+            right=of w3] {$w_4$};
+    \draw[->] (w3) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+          [label={right: \mFalse{p}},
+            label=below:$\mSat/{{}}{\Box p}$,
+            right=of w4] {$w_5$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਅਤੇ ਯੂਕਲਿਡੀ ਮਾਡਲ।}
+  \ollabel{fig:ser-eucl}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+\begin{tikzpicture}[modal,every text node part/.style={align=center}]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={right:$[w_1]=[w_3]$},
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+    \node[world] (w2)
+         [label={right: \mTrue{p}},
+           label = {below: $\mSat{{}}{\Box p}$},
+           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+    \draw[->] (w1) to (w2);
+    \node[world] (w4)
+         [label={right:\mTrue{p}},
+           label={below: $\mSat/{{}}{\Box p}$},
+           right=of w1,yshift=-1.5cm] {$[w_4]$};
+    \draw[->] (w1) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+         [label={right: \mFalse{p}},
+             label=below:$\mSat/{{}}{\Box p}$,
+             right=of w4] {$[w_5]$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{\olref{fig:ser-eucl} ਵਿਚਲੇ ਮਾਡਲ ਦੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ।}
+  \ollabel{fig:ser-eucl2}
+\end{figure}
+
+ਖ਼ਾਸ ਕਰਕੇ, ਯੂਕਲਿਡੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਬਣਾਉਣ ਲਈ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਵਾਸਤੇ ਬੰਦ ਕੋਈ ਵੀ
+$\Gamma$ ਲੈ ਕੇ ਉਸ ਰਾਹੀਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਦੇਖਣੀਆਂ ਕਾਫ਼ੀ ਨਹੀਂ ਹਨ। ਇਸਦੀ ਥਾਂ ਸਾਨੂੰ
+ਅਜਿਹੇ ਸਮੂਹ $\Gamma$ ਲੈਣੇ ਪੈਣਗੇ ਜੋ \emph{ਮੋਡੈਲਿਟੀ ਲਈ ਬੰਦ} (modally closed)
+ਹੋਣ (\olref[pre]{defn:modallyclosed} ਦੇਖੋ)। ਵਾਕਾਂ ਦੇ ਅਜਿਹੇ ਸਮੂਹ ਅਨੰਤ ਹਨ,
+ਇਸ ਲਈ ਇਹਨਾਂ ਤੋਂ ਸਿੱਧੇ ਹੀ ਨਾ ਸੀਮਿਤ ਮਾਡਲ ਵਾਲਾ ਗੁਣ ਮਿਲਦਾ ਹੈ, ਨਾ ਇਹ ਪਤਾ ਲੱਗਦਾ ਹੈ
+ਕਿ ਇਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਪ੍ਰਣਾਲੀ ਫ਼ੈਸਲਾਯੋਗ ਹੈ।
+
+\begin{thm}\ollabel{thm:modal-closed-filt}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਮੋਡੈਲਿਟੀ ਲਈ ਬੰਦ ਹੈ, ਕਿ $\mModel{M}=\tuple{W,R,V}$,
+  ਅਤੇ ਕਿ $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ ਮਾਡਲ $\mModel{M}$ ਦੀ ਇੱਕ
+  ਸਭ ਤੋਂ ਮੋਟੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ।
+  \begin{enumerate}
+  \item ਜੇਕਰ ਮਾਡਲ $\mModel{M}$ ਸਮਮਿਤਈ ਹੈ, ਤਾਂ $\mModel{M^*}$ ਵੀ ਸਮਮਿਤਈ ਹੈ।
+  \item ਜੇਕਰ ਮਾਡਲ $\mModel{M}$ ਸਕਰਮਕ ਹੈ, ਤਾਂ $\mModel{M^*}$ ਵੀ ਸਕਰਮਕ ਹੈ।
+  \item ਜੇਕਰ ਮਾਡਲ $\mModel{M}$ ਯੂਕਲਿਡੀ ਹੈ, ਤਾਂ $\mModel{M^*}$ ਵੀ ਯੂਕਲਿਡੀ ਹੈ।
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+\begin{enumerate}
+  \item ਸਵਾਲ। ਇਹ ਗੱਲ ਵਰਤੋ ਕਿ \Ax{B} ਅਤੇ $\Ax{B_\Diamond}$ ਹਰੇਕ ਸਮਮਿਤਈ ਮਾਡਲ
+    ਵਿੱਚ ਵੈਧ ਹਨ।
+  \item ਜੇਕਰ $\mModel{M^*}$ ਇੱਕ ਸਭ ਤੋਂ ਮੋਟੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ, ਤਾਂ ਪਰਿਭਾਸ਼ਾ ਤੋਂ
+    $R^*[u][v]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $C_1(u,v)$। ਸਕਰਮਕ ਹੋਣਾ ਦਿਖਾਉਣ ਲਈ ਮੰਨ ਲਓ
+    ਕਿ $C_1(u,v)$ ਅਤੇ $C_1(v,w)$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ
+    $C_1(u,w)$। \iftag{prvBox}{ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Box !A}[u]$।
+      ਤਾਂ $\mSat{M}{\Box\Box!A}[u]$, ਕਿਉਂਕਿ \Ax{4} ਹਰੇਕ ਸਕਰਮਕ ਮਾਡਲ ਵਿੱਚ
+      ਵੈਧ ਹੈ। ਬੰਦ ਹੋਣ ਕਰਕੇ $\Box\Box!A \in \Gamma$, ਇਸ ਲਈ ਸ਼ਰਤ $C_1(u,v)$
+      ਤੋਂ $\mSat{M}{\Box!A}[v]$ ਅਤੇ ਸ਼ਰਤ $C_1(v,w)$ ਤੋਂ $\mSat{M}{!A}[w]$ ਵੀ
+      ਮਿਲਦੇ ਹਨ। }{}\iftag{prvDiamond}{ਮੰਨ ਲਓ ਕਿ
+      $\mSat{M}{!A}[w]$। ਤਾਂ ਸ਼ਰਤ $C_1(v,w)$ ਤੋਂ
+      $\mSat{M}{\Diamond !A}[v]$, ਕਿਉਂਕਿ ਮੋਡੈਲਿਟੀ ਲਈ ਬੰਦ ਹੋਣ ਕਰਕੇ
+      $\Diamond !A \in \Gamma$। ਸ਼ਰਤ $C_1(u,v)$ ਤੋਂ ਸਾਨੂੰ
+      $\mSat{M}{\Diamond\Diamond !A}[u]$ ਮਿਲਦਾ ਹੈ, ਕਿਉਂਕਿ ਮੋਡੈਲਿਟੀ ਲਈ ਬੰਦ
+      ਹੋਣ ਕਰਕੇ $\Diamond\Diamond!A \in \Gamma$। ਕਿਉਂਕਿ
+      $\Ax{4}_\Diamond$ ਹਰੇਕ ਸਕਰਮਕ ਮਾਡਲ ਵਿੱਚ ਵੈਧ ਹੈ, ਇਸ ਲਈ
+      $\mSat{M}{\Diamond!A}[u]$।}{}
+  \item ਸਵਾਲ। ਇਹ ਗੱਲ ਵਰਤੋ ਕਿ \Ax{5} ਅਤੇ $\Ax{5_\Diamond}$ ਦੋਵੇਂ ਹਰੇਕ ਯੂਕਲਿਡੀ
+    ਮਾਡਲ ਵਿੱਚ ਵੈਧ ਹਨ।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[nml][fil][euc]{thm:modal-closed-filt} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\end{document}

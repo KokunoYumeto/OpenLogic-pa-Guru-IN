@@ -1,0 +1,206 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{cardinals}{classing}
+\olsection{ਸੀਮਿਤ, \usetoken{S}{enumerable}, \usetoken{S}{nonenumerable}}
+
+ਹੁਣ ਜਦੋਂ ਅਸੀਂ ਆਕਾਰ-ਸੂਚਕਾਂ ਨਾਲ ਜਾਣ-ਪਛਾਣ ਕਰ ਲਈ ਹੈ, ਤਾਂ ਵੱਖ-ਵੱਖ
+ਕਿਸਮਾਂ ਦੇ ਆਕਾਰ-ਸੂਚਕਾਂ ਬਾਰੇ ਰਤਾ ਗੱਲ ਕਰ ਲੈਣੀ ਚਾਹੀਦੀ ਹੈ। ਖ਼ਾਸ
+ਕਰਕੇ, ਸੀਮਿਤ, !!{enumerable} ਅਤੇ !!{nonenumerable} ਆਕਾਰ-ਸੂਚਕਾਂ ਬਾਰੇ।
+
+ਸਾਡੇ ਪਹਿਲੇ ਦੋ ਨਤੀਜਿਆਂ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸੀਮਿਤ ਆਕਾਰ-ਸੂਚਕ
+ਠੀਕ ਉਹੀ ਹਨ ਜੋ ਸੀਮਿਤ ਕ੍ਰਮ-ਸੂਚਕ ਹਨ। ਇਹਨਾਂ ਨੂੰ ਅਸੀਂ
+\olref[z][infinity-again]{defnomega} ਵਿੱਚ ਆਪਣੀਆਂ
+\emph{ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ} ਕਿਹਾ ਸੀ:
+
+\begin{prop}\ollabel{finitecardisoequal}
+ਮੰਨ ਲਓ $n, m \in \omega$। ਫਿਰ $n = m$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$\cardeq{n}{m}$।
+\end{prop}
+
+\begin{proof}
+\emph{ਖੱਬੇ ਤੋਂ ਸੱਜੇ} ਵਾਲੀ ਦਿਸ਼ਾ ਬਿਲਕੁਲ ਸੌਖੀ ਹੈ।
+\emph{ਸੱਜੇ ਤੋਂ ਖੱਬੇ} ਵਾਲੀ ਦਿਸ਼ਾ ਸਿੱਧ ਕਰਨ ਲਈ ਮੰਨ ਲਓ ਕਿ
+$\cardeq{n}{m}$ ਹੈ ਭਾਵੇਂ $n \neq m$ ਹੈ। ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਇੱਕ
+ਦੇ ਅਸੂਲ ਤੋਂ ਜਾਂ ਤਾਂ $n
+\in m$ ਜਾਂ $m \in n$। ਇੱਕ ਸਥਿਤੀ ਦੇਖਣੀ ਕਾਫ਼ੀ ਹੈ: ਮੰਨ ਲਓ
+$n \in m$। ਦੂਜੀ ਵਿੱਚ ਸਿਰਫ਼ ਨਾਂ ਬਦਲਣਗੇ। ਫਿਰ $n \subsetneq m$
+ਅਤੇ ਇੱਕ !!{bijection} $f \colon m \to n$ ਹੈ। ਸੋ $m$ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ
+ਹੈ, ਜੋ \olref[z][infinity-again]{naturalnumbersarentinfinite}
+ਦੇ ਉਲਟ ਹੈ।
+\end{proof}
+
+\begin{cor}\ollabel{naturalsarecardinals}
+ਜੇਕਰ $n \in \omega$, ਤਾਂ $n$ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ।
+\end{cor}
+
+\begin{proof}
+ਸਿੱਧਾ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+\noindent
+ਇਸ ਤੋਂ ਇਹ ਵੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਕਿਸੇ ਆਕਾਰ-ਸੂਚਕ ਨੂੰ ``ਸੀਮਿਤ'' ਜਾਂ
+``ਅਨੰਤ'' ਕਹਿਣ ਦੇ ਕਈ ਵਾਜਬ ਮਤਲਬ ਇੱਕੋ ਹਨ:
+\begin{thm}\ollabel{generalinfinitycharacter}
+ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਲਈ ਇਹ ਸਾਰੀਆਂ ਗੱਲਾਂ ਜਾਂ ਤਾਂ ਇਕੱਠੀਆਂ ਸੱਚ ਹਨ ਜਾਂ
+ਇਕੱਠੀਆਂ ਝੂਠ:
+\begin{enumerate}
+	\item\ollabel{card:notinomega} $\card{A} \notin \omega$, ਭਾਵ
+	$A$ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ ਨਹੀਂ ਹੈ;
+	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$;
+	\item\ollabel{card:infinite} $A$ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਹੈ।
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter},
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} ਅਤੇ
+\olref{naturalsarecardinals} ਤੋਂ।
+\end{proof}
+
+ਇਸਦੇ ਅਧਾਰ 'ਤੇ ਅਸੀਂ ਉਹਨਾਂ ਕੁਝ ਵਿਚਾਰਾਂ ਦੀ ਹੇਠਲੀ \emph{ਪਰਿਭਾਸ਼ਾ}
+ਦੇ ਸਕਦੇ ਹਾਂ ਜੋ ਅਸੀਂ \olref[sfr][][]{part} ਵਿੱਚ ਕਾਫ਼ੀ ਗ਼ੈਰ-ਰਸਮੀ
+ਢੰਗ ਨਾਲ ਵਰਤੇ ਸਨ:
+
+\begin{defn}\ollabel{defnfinite}
+ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਸਮੂਹ $A$ \emph{ਸੀਮਿਤ} (finite) ਹੈ ਜੇਕਰ ਅਤੇ
+ਕੇਵਲ ਜੇਕਰ $\card{A}$ ਇੱਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ ਹੈ, ਭਾਵ
+$\card{A} \in \omega$। ਨਹੀਂ ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $A$
+\emph{ਅਨੰਤ} (infinite) ਹੈ।
+\end{defn}
+\noindent
+ਪਰ ਧਿਆਨ ਦਿਓ ਕਿ ਇਹ ਪਰਿਭਾਸ਼ਾ ਅਸੀਂ $\ZFC$ ਨੂੰ ਮੰਨ ਕੇ ਪੇਸ਼ ਕੀਤੀ ਹੈ।
+ਆਖ਼ਰ ਹਰੇਕ ਸਮੂਹ ਦਾ ਆਕਾਰ-ਸੂਚਕ ਹੋਣ ਦੀ ਗਾਰੰਟੀ ਲਈ ਸਾਨੂੰ ਸੁਚੱਜੇ
+ਕ੍ਰਮ ਦਾ ਸਵੈ-ਸਿੱਧ ਚਾਹੀਦਾ ਸੀ। ਅਤੇ ਸੱਚਮੁੱਚ, ਸੁਚੱਜੇ ਕ੍ਰਮ ਦੇ
+ਸਵੈ-ਸਿੱਧ ਤੋਂ ਬਿਨਾਂ ਅਜਿਹਾ ਸਮੂਹ ਹੋ ਸਕਦਾ ਹੈ ਜੋ ਨਾ ਸੀਮਿਤ ਹੋਵੇ,
+ਨਾ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ। \olref[choice][]{chap} ਵਿੱਚ ਅਸੀਂ ਫਿਰ ਇਸ
+ਕਿਸਮ ਦੀ ਔਖ ਵੱਲ ਮੁੜਾਂਗੇ। ਫ਼ਿਲਹਾਲ ਅਸੀਂ ਸੁਚੱਜੇ ਕ੍ਰਮ ਦਾ ਸਵੈ-ਸਿੱਧ
+ਵਰਤਦੇ ਰਹਾਂਗੇ।
+
+ਹੁਣ ਅਸੀਂ ਸੀਮਿਤ ਆਕਾਰ-ਸੂਚਕਾਂ ਤੋਂ ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕਾਂ ਵੱਲ ਆਉਂਦੇ ਹਾਂ।
+ਦੋ ਬੁਨਿਆਦੀ ਗੱਲਾਂ ਦੇਖੋ:
+
+\begin{cor}\ollabel{omegaisacardinal}
+$\omega$ ਸਭ ਤੋਂ ਛੋਟਾ ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕ ਹੈ।
+\end{cor}
+
+\begin{proof}
+$\omega$ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ, ਕਿਉਂਕਿ $\omega$ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਹੈ,
+ਅਤੇ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ $n \in \omega$ ਲਈ $\cardeq{\omega}{n}$ ਹੋਵੇ, ਤਾਂ
+$n$ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਹੋਵੇਗਾ, ਜੋ
+\olref[z][infinity-again]{naturalnumbersarentinfinite} ਦੇ ਉਲਟ ਹੈ।
+ਹੁਣ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\omega$ ਸਭ ਤੋਂ ਛੋਟਾ ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕ ਹੈ।
+\end{proof}
+
+\begin{cor}
+ਹਰੇਕ ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।
+\end{cor}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\alpha$ ਇੱਕ ਅਨੰਤ ਅਗਲਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, ਸੋ ਘੱਟੋ-ਘੱਟ ਇੱਕ
+$\beta$ ਲਈ $\alpha = \beta
+\ordplus 1$। \olref[z][infinity-again]{defnomega} ਤੋਂ, $\beta$
+ਵੀ ਅਨੰਤ ਹੈ। ਸੋ \olref[ord-arithmetic][using-addition]{ordinfinitycharacter}
+ਤੋਂ $\cardeq{\beta}{\beta \ordplus 1}$। ਹੁਣ
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} ਤੋਂ
+$\card{\beta} = \card{\beta\ordplus 1} = \card{\alpha}$, ਇਸ ਲਈ
+$\alpha \neq \card{\alpha}$।
+\end{proof}
+
+ਅਸੀਂ \olref[sfr][siz][enm-alt]{defn:enumerable} ਵਿੱਚ ਹੀ ਇਸ਼ਾਰਾ
+ਕਰ ਦਿੱਤਾ ਸੀ ਕਿ ਅਸੀਂ !!{enumerable} ਅਤੇ !!{nonenumerable} ਅਨੰਤ
+ਸਮੂਹਾਂ ਵਿੱਚ ਫ਼ਰਕ ਕਰ ਸਕਦੇ ਹਾਂ। ਉਸ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਇਹ ਗੱਲ ਸਹਿਜੇ ਹੀ
+ਮਿਲਦੀ ਹੈ:
+
+\begin{prop}
+$A$ !!{enumerable} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\card{A} \leq \omega$,
+ਅਤੇ $A$ !!{nonenumerable} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\omega < \card{A}$।
+\end{prop}
+
+\begin{proof}
+ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦੇ ਅਸੂਲ ਤੋਂ ਦੋਵੇਂ ਦਾਅਵੇ ਸਮਤੁੱਲ ਹਨ। ਸੋ ਇਹ
+ਸਿੱਧ ਕਰਨਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $A$ !!{enumerable} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+ਜੇਕਰ $\card{A} \leq \omega$। \emph{ਸੱਜੇ ਤੋਂ ਖੱਬੇ}: ਜੇਕਰ
+$\card{A} \leq \omega$, ਤਾਂ \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}
+ਅਤੇ \olref{omegaisacardinal} ਤੋਂ $\cardle{A}{\omega}$।
+\emph{ਖੱਬੇ ਤੋਂ ਸੱਜੇ}: ਮੰਨ ਲਓ ਕਿ $A$ !!{enumerable} ਹੈ। ਫਿਰ
+\olref[sfr][siz][enm-alt]{defn:enumerable} ਤੋਂ ਤਿੰਨ ਸਥਿਤੀਆਂ ਸੰਭਵ
+ਹਨ:
+\begin{enumerate}
+	\item ਜੇਕਰ $A = \emptyset$, ਤਾਂ \olref{naturalsarecardinals} ਅਤੇ
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} ਤੋਂ
+	$\card{A} = 0 \in \omega$।
+	\item ਜੇਕਰ $\cardeq{n}{A}$, ਤਾਂ \olref{naturalsarecardinals} ਅਤੇ
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} ਤੋਂ
+	$\card{A} = n \in \omega$।
+	\item ਜੇਕਰ $\cardeq{\omega}{A}$, ਤਾਂ \olref{omegaisacardinal}
+	ਤੋਂ $\card{A} = \omega$।
+\end{enumerate}
+ਸੋ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ $\card{A} \leq \omega$।
+\end{proof}
+\noindent
+ਸੱਚਮੁੱਚ, $\omega$ ਦੀ ਇੱਕ ਖ਼ਾਸ ਥਾਂ ਹੈ। ਗਿਣਨਯੋਗ ਕ੍ਰਮ-ਸੂਚਕ ਤਾਂ
+ਬਹੁਤ ਹਨ, ਪਰ:
+
+\begin{cor}
+$\omega$ ਇੱਕੋ ਇੱਕ !!{enumerable} ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕ ਹੈ।
+\end{cor}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\cardfont{a}$ ਇੱਕ !!{enumerable} ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕ ਹੈ।
+ਕਿਉਂਕਿ $\cardfont{a}$ ਅਨੰਤ ਹੈ, ਇਸ ਲਈ $\omega \leq \cardfont{a}$।
+ਕਿਉਂਕਿ $\cardfont{a}$ ਇੱਕ !!{enumerable} ਆਕਾਰ-ਸੂਚਕ ਹੈ, ਇਸ ਲਈ
+$\cardfont{a} =
+\card{\cardfont{a}} \leq \omega$। ਸੋ ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦੇ ਅਸੂਲ
+ਤੋਂ $\cardfont{a} = \omega$।
+\end{proof}
+
+ਬੇਸ਼ੱਕ, ਆਕਾਰ-ਸੂਚਕਾਂ ਦੀ ਗਿਣਤੀ ਅਨੰਤ ਹੈ। ਸੋ ਅਸੀਂ ਪੁੱਛ ਸਕਦੇ ਹਾਂ:
+\emph{ਕਿੰਨੇ ਆਕਾਰ-ਸੂਚਕ ਹਨ?} ਅਗਲੇ ਨਤੀਜੇ ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ ਸ਼ਾਇਦ
+ਸਾਨੂੰ ਇਸ ਸਵਾਲ ਬਾਰੇ ਮੁੜ ਸੋਚਣਾ ਚਾਹੀਦਾ ਹੈ।
+
+\begin{prop}\ollabel{unioncardinalscardinal}
+ਜੇਕਰ ਸਮੂਹ $X$ ਦਾ ਹਰੇਕ ਮੈਂਬਰ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ, ਤਾਂ $\bigcup X$
+ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਇਹ ਦੇਖਣਾ ਸੌਖਾ ਹੈ ਕਿ $\bigcup X$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ। ਕੋਈ ਵੀ
+ਕ੍ਰਮ-ਸੂਚਕ $\alpha \in
+\bigcup X$ ਲਓ। ਫਿਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ $\cardfont{b}$ ਲਈ
+$\alpha \in \cardfont{b} \in X$। ਕਿਉਂਕਿ $\cardfont{b}$ ਇੱਕ
+ਆਕਾਰ-ਸੂਚਕ ਹੈ, ਇਸ ਲਈ $\cardless{\alpha}{\cardfont{b}}$।
+ਕਿਉਂਕਿ $\cardfont{b} \subseteq
+\bigcup X$, ਇਸ ਲਈ $\cardle{\cardfont{b}}{\bigcup X}$, ਸੋ
+$\cardneq{\alpha}{\bigcup X}$। ਇਹ ਗੱਲ ਹਰੇਕ ਅਜਿਹੇ ਕ੍ਰਮ-ਸੂਚਕ
+ਲਈ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਇਸ ਲਈ $\bigcup X$ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ।
+\end{proof}
+
+\begin{thm}\ollabel{lem:NoLargestCardinal}
+ਅਜਿਹਾ ਕੋਈ ਆਕਾਰ-ਸੂਚਕ ਨਹੀਂ ਹੈ ਜੋ ਸਭ ਤੋਂ ਵੱਡਾ ਹੋਵੇ।
+\end{thm}
+
+\begin{proof}
+ਕਿਸੇ ਵੀ ਆਕਾਰ-ਸੂਚਕ $\cardfont{a}$ ਲਈ, ਕਾਂਟੋਰ ਦੀ ਥਿਊਰਮ
+(\olref[sfr][siz][car]{thm:cantor}) ਅਤੇ
+\olref[cardinals][cardsasords]{lem:CardinalsExist} ਤੋਂ ਇਹ
+ਤਾਰਕਿਕ ਨਤੀਜਾ ਮਿਲਦਾ ਹੈ ਕਿ $\cardfont{a} < \card{\Pow{\cardfont{a}}}$।
+\end{proof}
+
+\begin{thm}
+ਸਾਰੇ ਆਕਾਰ-ਸੂਚਕਾਂ ਦਾ ਸਮੂਹ ਹੁੰਦਾ ਹੀ ਨਹੀਂ।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ $C = \Setabs{\cardfont{a}}{\cardfont{a} \text{
+ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ}}$। ਹੁਣ \olref{unioncardinalscardinal} ਤੋਂ
+$\bigcup C$ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ। ਸੋ \olref{lem:NoLargestCardinal}
+ਤੋਂ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ $\cardfont{b} > \bigcup C$ ਹੈ। ਪਰਿਭਾਸ਼ਾ
+ਤੋਂ $\cardfont{b} \in C$, ਇਸ ਲਈ $\cardfont{b} \subseteq \bigcup{C}$,
+ਅਤੇ ਇਸ ਲਈ $\cardfont{b} \leq \bigcup C$। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+\end{proof}
+
+ਤੁਹਾਨੂੰ ਇਸਦੀ ਤੁਲਨਾ ਰਸਲ ਦੇ ਵਿਰੋਧਾਭਾਸ ਅਤੇ ਬੁਰਾਲੀ-ਫ਼ੋਰਤੀ ਦੇ
+ਵਿਰੋਧਾਭਾਸ, ਦੋਹਾਂ ਨਾਲ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ। 
+
+\end{document}

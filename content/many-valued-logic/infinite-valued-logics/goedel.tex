@@ -1,0 +1,114 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{inf}{god}
+
+\olsection{ਗੋਡਲ ਤਰਕ}
+
+\begin{editorial}
+  ਇਹ ਅਨੰਤ ਮੁੱਲਾਂ ਵਾਲੇ ਗੋਡਲ ਤਰਕ ਬਾਰੇ ਸੈਕਸ਼ਨ ਦਾ ਛੋਟਾ ਜਿਹਾ ``ਮੁੱਢਲਾ ਖਰੜਾ'' ਹੈ।
+\end{editorial}
+
+\begin{defn}\ollabel{def:goedel}
+ਅਨੰਤ ਮੁੱਲਾਂ ਵਾਲੇ ਗੋਡਲ ਤਰਕ~$\LogGod[\infty]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਇਹ ਮੈਟ੍ਰਿਕਸ ਵਰਤਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ $\lfalse$, $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+  \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V_\infty$।
+  \item ਸਿਰਫ਼ $1$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਭਾਵ $V^+ = \{1\}$।
+  \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਇਹ ਹਨ:
+\begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogGod](x) & = \begin{cases}
+      1 & \text{ਜੇਕਰ } x =0\\
+      0 & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+    \end{cases}\\
+    \tf{\land}[\LogGod](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogGod](x,y) & = \begin{cases}
+      1 & \text{ਜੇਕਰ } x \le y\\
+      y & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ।}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+$m$ ਮੁੱਲਾਂ ਵਾਲੇ ਗੋਡਲ ਤਰਕ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹੀ ਹੈ, ਬੱਸ $V = V_m$ ਰੱਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{prop}
+  \olref[thr][god]{defn:goedel} ਵਿੱਚ ਜਿਸ ਤਰਕ $\LogGod[3]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਹੈ, ਉਹ ਬਿਲਕੁਲ ਉਹੀ ਤਰਕ $\LogGod[3]$ ਹੈ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ \olref{def:goedel} ਵਿੱਚ ਦਿੱਤੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਸੰਯੋਜਕਾਂ ਲਈ \olref[thr][god]{defn:goedel} ਵਿੱਚ ਦਿੱਤੀਆਂ ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਨੂੰ \olref{def:goedel} ਦੀਆਂ ਸਮੀਕਰਨਾਂ ਤੋਂ ਬਣਦੀਆਂ ਸਾਰਣੀਆਂ ਨਾਲ ਮਿਲਾ ਕੇ ਇਹ ਦੇਖ ਸਕਦੇ ਹਾਂ:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod[3]]$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $0$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $0$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:god-infty-m}
+  ਜੇਕਰ $\Gamma \Entails[\LogGod[\infty]] !B$, ਤਾਂ ਹਰੇਕ~$m \ge 2$ ਲਈ $\Gamma
+  \Entails[\LogGod[m]] !B$।
+\end{prop}
+
+\begin{proof}
+  ਸਵਾਲ।
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][inf][god]{prop:god-infty-m} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+ਅਸਲ ਵਿੱਚ, ਵਿਲੋਮ ਵੀ ਸੱਚ ਹੈ।
+
+ਤਰਕ $\LogGod[3]$ ਵਾਂਗ, $\LogGod[\infty]$ ਵਿੱਚ ਵੀ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦੇ ਸਾਰੇ ਵੈਧ !!{formula}s ਸਦਾ-ਸੱਚ ਹਨ। ਜਿਹੜੀਆਂ ਉਦਾਹਰਣਾਂ ਉੱਥੇ ਸਦਾ-ਸੱਚ ਨਹੀਂ ਹਨ, ਉਹ~$\LogGod[\infty]$ ਵਿੱਚ ਵੀ ਸਦਾ-ਸੱਚ ਨਹੀਂ ਹਨ:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਗ਼ੈਰ-ਵੈਧ !![obl]{formula} ਦੀ ਉਹ ਉਦਾਹਰਣ, $(p \lif q) \lor (q \lif
+p)$, ਜੋ ਫਿਰ ਵੀ~$\LogGod[3]$ ਵਿੱਚ ਸਦਾ-ਸੱਚ ਹੈ, ਤਰਕ~$\LogGod[\infty]$ ਵਿੱਚ ਵੀ ਸਦਾ-ਸੱਚ ਹੈ। ਸਗੋਂ, ਜੇ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਸਾਂਚਾ $(!A \lif !B) \lor (!B \lif !A)$ ਜੋੜੀਏ, ਤਾਂ ਬਿਲਕੁਲ ਉਹੀ ਤਰਕ ਮਿਲਦਾ ਹੈ ਜੋ $\LogGod[\infty]$ ਹੈ। ਇਹ ਗੱਲ ਮਾਈਕਲ ਡਮਿਟ ਨੇ ਸਿੱਧ ਕੀਤੀ ਸੀ, ਇਸ ਲਈ $\LogGod[\infty]$ ਨੂੰ ਅਕਸਰ ਗੋਡਲ--ਡਮਿਟ ਤਰਕ~$\Log{LC}$ ਕਹਿੰਦੇ ਹਨ।
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ $(p \lif q) \lor (q \lif p)$ ਤਰਕ~$\LogGod[\infty]$ ਦਾ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ।
+\end{prob}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ $(p \lif q) \lor (q \lif r) \lor (r \lif s)$, ਜੋ $\LogGod[3]$ ਦਾ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਰਕ~$\LogGod[\infty]$ ਦਾ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ।
+\end{prob}
+
+\end{document}

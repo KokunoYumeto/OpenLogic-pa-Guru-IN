@@ -1,0 +1,111 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{seq}{rul}
+
+\olsection{\Log{K} ਲਈ ਨਿਯਮ}
+
+ਕਥਨ-ਤਰਕ ਦੇ ਆਮ ਸੰਯੋਜਕਾਂ ਲਈ ਬਿਲਕੁਲ ਉਹੀ ਨਿਯਮ ਹਨ ਜੋ ਆਮ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ~$\Log{LK}$ ਵਿੱਚ ਹਨ। ਸਵੈ-ਸਿੱਧ ਵੀ ਬਿਲਕੁਲ ਉਹੀ ਹਨ: $!A \Sequent !A$ ਦੀ ਸ਼ਕਲ ਦੇ ਹਰੇਕ ਸੀਕਵੈਂਟ ਨੂੰ ਸਵੈ-ਸਿੱਧ ਮੰਨਦੇ ਹਾਂ।
+
+\iftag{prvBox}{\iftag{prvDiamond}{ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕਾਂ~$\Box$ ਅਤੇ}{ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕ~$\Box$}}{ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕ}\iftag{prvDiamond}{~$\Diamond$}{} ਲਈ ਅੱਗੇ ਦਿੱਤੇ ਵਾਧੂ \iftag{notprvBox,notprvDiamond}{ਨਿਯਮ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਾਂ}{ਨਿਯਮਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਾਂ}:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{%
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{%
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{%
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+ਇੱਥੇ \iftag{prvBox}{$\Box\Gamma$ ਉਹ ਅਨੁਕ੍ਰਮ ਹੈ ਜੋ $\Gamma$ ਤੋਂ ਇੰਝ ਬਣਦਾ ਹੈ ਕਿ $\Gamma$ ਦੇ ਹਰੇਕ !![obl]{formula} ਅੱਗੇ $\Box$ ਲਾਉਂਦੇ ਹਾਂ\iftag{prvDiamond}{, ਅਤੇ
+}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$ ਉਹ ਅਨੁਕ੍ਰਮ ਹੈ ਜੋ $\Delta$ ਤੋਂ ਇੰਝ ਬਣਦਾ ਹੈ ਕਿ $\Delta$ ਦੇ ਹਰੇਕ !![obl]{formula} ਅੱਗੇ $\Diamond$ ਲਾਉਂਦੇ ਹਾਂ}{}। \iftag{notprvDiamond}{ਨਿਯਮ $\Box$ ਦੇ ਅਧਾਰ ਦੇ ਸੱਜੇ ਪਾਸੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ !!{formula}~$!A$ ਹੋ ਸਕਦਾ ਹੈ। }{}%
+\iftag{notprvBox}{ਨਿਯਮ $\Diamond$ ਦੇ ਅਧਾਰ ਦੇ ਖੱਬੇ ਪਾਸੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ !!{formula}~$!A$ ਹੋ ਸਕਦਾ ਹੈ। }{}%
+\iftag{prvBox}{$\Gamma$\iftag{prvDiamond}{ ਅਤੇ }{}}{}\iftag{prvDiamond}{$\Delta$}{}
+ਦੇ ਖਾਲੀ ਹੋਣ ਦੀ ਵੀ ਗੁੰਜਾਇਸ਼ ਹੈ; ਉਸ ਸਥਿਤੀ ਵਿੱਚ ਸਿੱਟੇ ਵਾਲੇ ਸੀਕਵੈਂਟ ਦੇ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਹਿੱਸੇ
+\iftag{prvBox}{$\Box\Gamma$\iftag{prvDiamond}{ ਅਤੇ }{}}{}\iftag{prvDiamond}{$\Diamond\Delta$}{}
+ਵਿੱਚ ਵੀ ਕੋਈ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੁੰਦਾ।
+
+ਇਹ ਪਾਬੰਦੀ ਜ਼ਰੂਰੀ ਹੈ ਕਿ ਸਿਰਫ਼ ਇੱਕ !![obl]{formula}~$!A$ ਨਾਲ ਹੀ
+\iftag{prvBox}{ਸੱਜੇ ਪਾਸੇ $\Box$\iftag{prvDiamond}{ ਅਤੇ
+}{}}{}\iftag{prvDiamond}{ਖੱਬੇ ਪਾਸੇ $\Diamond$}{} ਜੋੜੀਏ।
+ਜੇ ਸਾਨੂੰ \iftag{prvBox}{ਸੱਜੇ ਪਾਸੇ ਦੇ ਕਿੰਨੇ ਵੀ !![obl]{formula}s ਅੱਗੇ $\Box$ ਲਾਉਣ\iftag{prvDiamond}{ ਜਾਂ }{}}{}\iftag{prvDiamond}{ਖੱਬੇ ਪਾਸੇ ਦੇ ਕਿੰਨੇ ਵੀ !![obl]{formula}s ਅੱਗੇ $\Diamond$ ਲਾਉਣ}{} ਦੀ ਇਜਾਜ਼ਤ ਹੁੰਦੀ, ਤਾਂ ਅਸੀਂ ਇਹ ਕੱਢ ਸਕਦੇ ਸਾਂ:
+\[
+    \iftag{prvBox}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\fCenter !A, \lnot !A$
+      \RightLabel{$\Box*$}
+      \UnaryInf$\fCenter \Box!A, \Box\lnot !A$
+      \doubleLine
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$\fCenter \Box!A \lor \Box \lnot !A$
+      \DisplayProof}{}
+    \iftag{notprvBox,notprvDiamond}{}{\qquad}
+    \iftag{prvDiamond}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \RightLabel{$\Diamond*$}
+      \UnaryInf$\Diamond\lnot !A,\Diamond!A \fCenter $
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\Diamond!A \fCenter \lnot\Diamond\lnot !A$
+      \RightLabel{\RightR{\lif}}
+      \UnaryInf$ \fCenter \Diamond!A \lif \lnot\Diamond\lnot !A$
+      \DisplayProof}{}
+  \]
+ਪਰ ਤਰਕ~$\Log{K}$ ਵਿੱਚ \iftag{prvBox}{$\Box!A \lor \Box \lnot !A$\iftag{prvDiamond}{ ਅਤੇ
+$\Diamond!A \lif \lnot\Diamond\lnot !A$ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਵੈਧ ਨਹੀਂ ਹੈ}{ ਵੈਧ ਨਹੀਂ ਹੈ}}{$\Diamond!A \lif
+\lnot\Diamond\lnot !A$ ਵੈਧ ਨਹੀਂ ਹੈ}।
+
+ਜੇ ਅਸੀਂ ਅਧਾਰ ਵਿੱਚ ਫ਼ਾਰਮੂਲੇ~$!A$ ਤੋਂ ਇਲਾਵਾ ਨਾਲ ਦੇ ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੇ, ਅਤੇ
+\iftag{prvBox}{$\Box$ ਨਿਯਮ ਨੂੰ ਸੱਜੇ ਪਾਸੇ ਸਿਰਫ਼~$!A$ ਅੱਗੇ $\Box$ ਲਾਉਣ\iftag{prvDiamond}{ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੇ, ਜਾਂ }{}}{}\iftag{prvDiamond}{$\Diamond$ ਨਿਯਮ ਨੂੰ ਖੱਬੇ ਪਾਸੇ ਸਿਰਫ਼~$!A$ ਅੱਗੇ $\Diamond$ ਲਾਉਣ}{} ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੇ (ਪਰ ਨਾਲ ਦੇ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਉਵੇਂ ਹੀ ਰਹਿਣ ਦਿੰਦੇ), ਤਾਂ ਅਸੀਂ ਇਹ ਕੱਢ ਸਕਦੇ ਸਾਂ:
+\[
+  \iftag{prvBox}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\fCenter !A, \lnot !A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$\fCenter \lnot !A, !A$
+    \RightLabel{$\Box*$}
+    \UnaryInf$\fCenter \lnot!A, \Box !A$
+    \doubleLine
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\fCenter \lnot!A \lor \Box !A$
+    \DisplayProof}{}
+  \iftag{notprvBox,notprvDiamond}{}{\qquad}
+  \iftag{prvDiamond}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{$\Diamond*$}
+    \UnaryInf$\Diamond\lnot !A, !A \fCenter $
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$!A \fCenter \lnot\Diamond\lnot !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif \lnot\Diamond\lnot !A$
+    \DisplayProof}{}
+\]
+ਪਰ ਤਰਕ~$\Log{K}$ ਵਿੱਚ \iftag{prvBox}{$\lnot!A \lor \Box !A$ (ਜੋ $!A
+\lif \Box!A$ ਦੇ ਸਮਤੁੱਲ ਹੈ)\iftag{prvDiamond}{ ਅਤੇ $!A \lif \lnot\Diamond\lnot !A$
+ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਵੈਧ ਨਹੀਂ ਹੈ}{ ਵੈਧ ਨਹੀਂ ਹੈ}}{$!A \lif \lnot\Diamond\lnot !A$ ਵੈਧ ਨਹੀਂ ਹੈ}।
+
+\end{document}

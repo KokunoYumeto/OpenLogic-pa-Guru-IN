@@ -1,0 +1,47 @@
+% Part: first-order logic
+
+\documentclass[../../include/open-logic-part]{subfiles}
+
+\begin{document}
+
+\olpart{fol}{ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਤਰਕ}
+
+\begin{editorial}
+ਇਸ ਭਾਗ ਵਿੱਚ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦਾ ਮੈਟਾ-ਸਿਧਾਂਤ ਪੂਰਨਤਾ ਤੱਕ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਹਾਲੇ ਇਹ ਭਾਗ ਕਥਨ-ਤਰਕ ਦੀ ਕਿਸੇ ਵੱਖਰੀ ਪੇਸ਼ਕਾਰੀ 'ਤੇ ਨਹੀਂ ਟਿਕਿਆ; ਹਰੇਕ ਗੱਲ ਇੱਥੇ ਹੀ ਸਿੱਧ ਕੀਤੀ ਗਈ ਹੈ। ਜੇ ``FOL'' ਟੈਗ ਝੂਠ 'ਤੇ ਹੋਵੇ, ਤਾਂ ਸਰੋਤ ਫ਼ਾਈਲਾਂ ਵਿੱਚੋਂ ਪਰਿਮਾਣਵਾਚਕਾਂ ਬਾਰੇ ਸਮੱਗਰੀ ਛੱਡ ਦਿੱਤੀ ਜਾਵੇਗੀ (ਅਤੇ ``!!{structure}'' ਦੀ ਥਾਂ ``!!{valuation}'', $\Struct{M}$ ਦੀ ਥਾਂ $\pAssign{v}$ ਲਿਖਿਆ ਜਾਵੇਗਾ, ਆਦਿ)। ਅਸਲ ਵਿੱਚ ਕਥਨ-ਤਰਕ ਵਾਲੇ ਭਾਗ ਦੀ ਬਹੁਤੀ ਸਮੱਗਰੀ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਹੀ ਹੈ, ਬੱਸ ``FOL'' ਟੈਗ ਬੰਦ ਹੈ।
+
+ਜੇ ਕਥਨ-ਤਰਕ ਦਾ ਭਾਗ ਵੀ ਸ਼ਾਮਲ ਹੋਵੇ, ਤਾਂ ਇਸ ਕਾਰਨ ਕਾਫ਼ੀ ਦੁਹਰਾਅ ਹੁੰਦਾ ਹੈ। ਪਰ ਯੋਜਨਾ ਇਹ ਹੈ ਕਿ ਇਹ ਭਾਗ ਕਥਨ-ਤਰਕ ਵਾਲੀ ਸਮੱਗਰੀ ਨੂੰ ਧਿਆਨ ਵਿੱਚ ਰੱਖ ਸਕੇ (ਜੋ ਸਮੱਗਰੀ ਉੱਥੇ ਆ ਚੁੱਕੀ ਹੈ, ਉਸਨੂੰ ਛੱਡ ਦੇਵੇ ਅਤੇ ਉਸ ਭਾਗ ਦੀਆਂ ਸੰਬੰਧਿਤ ਥਾਵਾਂ ਦੇ ਹਵਾਲੇ ਦੇ ਕੇ ਸਬੂਤ ਵੀ ਛੋਟੇ ਕਰ ਦੇਵੇ)।
+\end{editorial}
+
+\olimport[introduction]{introduction}
+
+\olimport[syntax-and-semantics]{syntax}
+
+\olimport[syntax-and-semantics]{semantics}
+
+\olimport[models-theories]{models-theories}
+
+\olimport[proof-systems]{proof-systems}
+
+\iftag{prfSC}{%
+  \olimport[sequent-calculus]{sequent-calculus}
+}{}
+
+\iftag{prfND}{%
+  \olimport[natural-deduction]{natural-deduction}
+}{}
+
+\iftag{prfTab}{%
+  \olimport[tableaux]{tableaux}
+}{}
+
+\iftag{prfAX}{%
+  \olimport[axiomatic-deduction]{axiomatic-deduction}
+}{}
+
+\olimport[completeness]{completeness}
+
+\olimport[beyond]{beyond}
+
+\OLEndPartHook
+
+\end{document}

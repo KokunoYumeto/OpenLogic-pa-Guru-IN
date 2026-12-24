@@ -1,0 +1,137 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{spine}{recursion}
+\olsection{ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੀ ਰਿਕਰਸ਼ਨ ਦੀਆਂ ਥਿਊਰਮਾਂ}
+
+ਪਰ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਸਾਨੂੰ ਇਹ ਪੱਕਾ ਕਰਨਾ ਪਵੇਗਾ ਕਿ
+\olref[valpha]{defValphas} ਸੱਚਮੁੱਚ ਇੱਕ ਕਾਮਯਾਬ ਪਰਿਭਾਸ਼ਾ ਹੈ। ਇਸ ਤੋਂ ਵਿਆਪਕ ਗੱਲ
+ਇਹ ਹੈ ਕਿ ਸਾਨੂੰ ਸਿੱਧ ਕਰਨਾ ਪਵੇਗਾ: (ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੀ) ਰਿਕਰਸ਼ਨ ਨਾਲ ਪਰਿਭਾਸ਼ਾ
+ਦੇਣ ਦੀ ਹਰੇਕ ਕੋਸ਼ਿਸ਼ ਕਾਮਯਾਬ ਹੋਵੇਗੀ। ਇਸ ਸੈਕਸ਼ਨ ਦਾ ਇਹੀ ਮਕਸਦ ਹੈ।
+
+\emph{ਖ਼ਬਰਦਾਰ: ਇਹ ਹਿੱਸਾ ਔਖਾ ਹੈ}। ਪਰ ਇਸਦੀ ਮੁੱਖ ਗੱਲ ਬੜੀ ਸਾਦੀ ਹੈ: ਅਨੰਤ ਤੋਂ
+ਅੱਗੇ ਦਾ ਆਗਮਨ ਅਤੇ ਬਦਲਣ ਦਾ ਸਾਂਚਾ ਮਿਲ ਕੇ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੀ ਰਿਕਰਸ਼ਨ ਦੇ ਕਈ ਰੂਪਾਂ ਨੂੰ
+ਸਹੀ ਠਹਿਰਾਉਂਦੇ ਹਨ।\footnote{ਯਾਦ ਰੱਖੋ: ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ ਅਤੇ ਹਰੇਕ ਪਦ ਵਿੱਚ ਪੈਰਾਮੀਟਰ ਹੋ ਸਕਦੇ ਹਨ (ਜਦੋਂ ਤੱਕ ਸਾਫ਼ ਤੌਰ 'ਤੇ ਕੁਝ ਹੋਰ ਨਾ ਕਿਹਾ ਹੋਵੇ)।}
+
+\begin{defn}
+	ਮੰਨ ਲਓ $\tau(x)$ ਇੱਕ ਪਦ ਹੈ, $f$ ਇੱਕ ਫਲਨ ਹੈ ਅਤੇ $\alpha$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ। ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $f$, ਪਦ $\tau$ ਦਾ \emph{$\alpha$-ਨੇੜਲਾ ਰੂਪ} (approximation) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ: $\dom{f} = \alpha$ ਅਤੇ $(\forall \beta \in \alpha)f(\beta) = \tau(\funrestrictionto{f}{\beta})$।
+\end{defn}
+
+\begin{lem}[ਹੱਦ ਵਾਲੀ ਰਿਕਰਸ਼ਨ]\ollabel{transrecursionfun}
+ਕਿਸੇ ਵੀ ਪਦ $\tau(x)$ ਅਤੇ ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ, ਪਦ $\tau$ ਦਾ ਇੱਕੋ ਇੱਕ $\alpha$-ਨੇੜਲਾ ਰੂਪ ਹੈ।
+\end{lem}
+\begin{proof}
+ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਕਿਸੇ ਵੀ $\gamma \leq \alpha$ ਲਈ ਇੱਕੋ ਇੱਕ
+$\gamma$-ਨੇੜਲਾ ਰੂਪ ਹੈ।
+
+ਪਹਿਲਾਂ ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ ਅਜਿਹਾ ਰੂਪ ਇੱਕੋ ਇੱਕ ਹੈ। ਮੰਨ ਲਓ ਕਿ $g$ ਇੱਕ
+$\gamma$-ਨੇੜਲਾ ਰੂਪ ਹੈ ਅਤੇ $h$ ਇੱਕ $\delta$-ਨੇੜਲਾ ਰੂਪ ਹੈ। ਇਹਨਾਂ ਦੇ ਇਨਪੁੱਟਾਂ
+'ਤੇ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਨਾਲ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਕਿਸੇ ਵੀ
+$\beta \in \dom{g} \cap \dom{h} =
+\gamma \cap \delta = \min(\gamma, \delta)$ ਲਈ $g(\beta) = h(\beta)$ ਹੈ।
+ਸੋ ਸਾਡੇ ਨੇੜਲੇ ਰੂਪ, ਜੇਕਰ ਹੋਣ, ਤਾਂ ਇੱਕੋ ਇੱਕ ਹਨ ਅਤੇ ਹਰੇਕ ਮੁੱਲ 'ਤੇ ਮੇਲ ਖਾਂਦੇ ਹਨ।
+
+ਹੁਣ ਇਹ ਸਿੱਧ ਕਰਨ ਲਈ ਕਿ ਅਜਿਹੇ ਰੂਪ ਹਨ, ਅਸੀਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ
+$\delta \leq \alpha$ 'ਤੇ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦਾ ਸਾਦਾ ਆਗਮਨ ਵਰਤਦੇ ਹਾਂ
+(\olref[ordinals][opps]{simpletransrecursion})।
+
+ਖਾਲੀ ਫਲਨ ਆਪਣੇ ਆਪ ਹੀ ਇੱਕ $\emptyset$-ਨੇੜਲਾ ਰੂਪ ਹੈ।
+
+ਜੇਕਰ $g$ ਇੱਕ $\gamma$-ਨੇੜਲਾ ਰੂਪ ਹੈ, ਤਾਂ $g \cup
+\{\tuple{\gamma, \tau(g)}\}$ ਇੱਕ $\ordsucc{\gamma}$-ਨੇੜਲਾ ਰੂਪ ਹੈ।
+
+ਜੇਕਰ $\gamma$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ ਅਤੇ ਹਰੇਕ $\delta < \gamma$ ਲਈ
+$g_\delta$ ਇੱਕ $\delta$-ਨੇੜਲਾ ਰੂਪ ਹੈ, ਤਾਂ ਮੰਨ ਲਓ
+$g = \bigcup_{\delta \in \gamma} g_\delta$। ਇਹ ਇੱਕ ਫਲਨ ਹੈ, ਕਿਉਂਕਿ
+ਵੱਖ-ਵੱਖ ਫਲਨ $g_\delta$ ਹਰੇਕ ਮੁੱਲ 'ਤੇ ਮੇਲ ਖਾਂਦੇ ਹਨ। ਅਤੇ ਜੇਕਰ
+$\delta \in \gamma$, ਤਾਂ $g(\delta) = g_{\ordsucc{\delta}}(\delta) =
+\tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta}) =
+\tau(\funrestrictionto{g}{\delta})$।
+
+ਇਸ ਨਾਲ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਵਾਲਾ ਸਬੂਤ ਪੂਰਾ ਹੋਇਆ।
+\end{proof}
+
+ਜੇ ਅਸੀਂ ਫਲਨ ਦੀ ਥਾਂ ਇੱਕ \emph{ਪਦ} ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦੀ ਖੁੱਲ੍ਹ ਲਈਏ, ਤਾਂ
+ਪਿਛਲੇ ਨਤੀਜੇ ਵਿੱਚੋਂ ਹੱਦ $\alpha$ ਹਟਾ ਸਕਦੇ ਹਾਂ। ਅਗਲੇ ਨਤੀਜੇ ਦੇ ਕਥਨ ਅਤੇ
+ਸਬੂਤ ਵਿੱਚ, ਜਦੋਂ $\sigma$ ਇੱਕ ਪਦ ਹੋਵੇ, ਅਸੀਂ
+$\funrestrictionto{\sigma}{\alpha} = \Setabs{\tuple{\beta,
+\sigma(\beta)}}{\beta \in \alpha}$ ਲੈਂਦੇ ਹਾਂ।
+
+\begin{thm}[ਬਿਨਾਂ ਹੱਦ ਦੀ ਰਿਕਰਸ਼ਨ]\ollabel{transrecursionschema}
+ਕਿਸੇ ਵੀ ਪਦ $\tau(x)$ ਲਈ ਅਸੀਂ ਇੱਕ ਪਦ $\sigma(x)$ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦੇ
+ਸਕਦੇ ਹਾਂ, ਤਾਂ ਜੋ ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ~$\alpha$ ਲਈ
+$\sigma(\alpha) = \tau(\funrestrictionto{\sigma}{\alpha})$ ਹੋਵੇ।
+\end{thm}
+
+\begin{proof}
+\olref{transrecursionfun} ਤੋਂ, ਹਰੇਕ $\alpha$ ਲਈ ਪਦ~$\tau$ ਦਾ ਇੱਕੋ ਇੱਕ
+$\alpha$-ਨੇੜਲਾ ਰੂਪ $f_\alpha$ ਹੈ। ਅਸੀਂ $\sigma(\alpha)$ ਦੀ ਪਰਿਭਾਸ਼ਾ $f_{\ordsucc{\alpha}}(\alpha)$ ਵਜੋਂ ਦਿੰਦੇ ਹਾਂ। ਹੁਣ:
+\begin{align*}
+		\sigma(\alpha) &= 
+		f_{\ordsucc{\alpha}}(\alpha) \\&= 
+		\tau(\funrestrictionto{f_{\ordsucc{\alpha}}}{\alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\alpha}}(\beta)}}{\beta \in \alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\beta}}(\beta)}}{\beta \in \alpha})\\&=
+		\tau(\funrestrictionto{\sigma}{\alpha})
+	\end{align*}
+ਇੱਥੇ ਧਿਆਨ ਦਿਓ ਕਿ ਹਰੇਕ $\beta < \alpha$ ਲਈ
+$f_{\ordsucc{\beta}}(\beta) = f_{\ordsucc{\alpha}}(\beta)$ ਹੈ, ਜਿਵੇਂ
+\olref{transrecursionfun} ਵਿੱਚ ਸੀ।
+\end{proof}
+\noindent
+ਧਿਆਨ ਦਿਓ ਕਿ \olref{transrecursionschema} ਇੱਕ \emph{ਸਾਂਚਾ} (schema) ਹੈ।
+ਅਹਿਮ ਗੱਲ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਪਦ $\sigma$ ਤੋਂ ਕਿਸੇ ਫਲਨ, ਭਾਵ ਇੱਕ ਖ਼ਾਸ ਕਿਸਮ ਦੇ
+\emph{ਸਮੂਹ}, ਦੀ ਪਰਿਭਾਸ਼ਾ ਮਿਲਣ ਦੀ ਉਮੀਦ ਨਹੀਂ ਰੱਖ ਸਕਦੇ। ਨਹੀਂ ਤਾਂ
+$\dom{\sigma}$ ਸਾਰੇ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਸਮੂਹ ਹੋਵੇਗਾ, ਜੋ ਬੁਰਾਲੀ-ਫ਼ੋਰਤੀ ਦੇ
+ਵਿਰੋਧਾਭਾਸ ਦੇ ਉਲਟ ਹੈ (\olref[ordinals][basic]{buraliforti})।
+
+ਪਰ ਇਹ ਦਿਖਾਉਣਾ ਅਜੇ ਬਾਕੀ ਹੈ ਕਿ \olref{transrecursionschema} ਸਮੂਹਾਂ
+$V_\alpha$ ਦੀ ਸਾਡੀ ਪਰਿਭਾਸ਼ਾ ਨੂੰ ਸਹੀ ਠਹਿਰਾਉਂਦੀ ਹੈ। ਇਹ ਗੱਲ ਸ਼ਾਇਦ ਝੱਟ
+ਸਪਸ਼ਟ ਨਾ ਹੋਵੇ, ਪਰ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੀ ਰਿਕਰਸ਼ਨ ਦਾ ਇੱਕ ਆਖ਼ਰੀ, ਸਾਦਾ ਰੂਪ
+ਇਸਨੂੰ ਸਾਫ਼ ਕਰ ਦੇਵੇਗਾ।
+
+\begin{thm}[ਸਾਦੀ ਰਿਕਰਸ਼ਨ]\ollabel{simplerecursionschema}
+ਕਿਸੇ ਵੀ ਦੋ ਪਦਾਂ $\tau(x)$ ਅਤੇ $\theta(x)$ ਅਤੇ ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਲਈ ਅਸੀਂ
+ਅਜਿਹੇ ਪਦ $\sigma(x)$ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ ਜਿਸ ਲਈ:
+\begin{align*}
+	\sigma(\emptyset) &= A\\
+	\sigma(\ordsucc{\alpha}) &= \tau(\sigma(\alpha)) &&
+		\text{ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ }\alpha\text{ ਲਈ}\\
+	\sigma(\alpha) &= \theta(\ran{\funrestrictionto{\sigma}{\alpha}})&&
+	\text{ਜਦੋਂ }\alpha\text{ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।}
+\end{align*}
+\end{thm}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਅਸੀਂ ਪਦ $\xi(x)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+\[
+	\xi(x) = 
+	\begin{cases}
+			A &\text{ਜੇਕਰ $x$ ਅਜਿਹਾ ਫਲਨ ਨਹੀਂ ਹੈ}\\
+			&\hspace{1em}\text{ਜਿਸਦੀ ਪ੍ਰਾਂਤ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੋਵੇ; ਬਾਕੀ ਸਥਿਤੀਆਂ ਵਿੱਚ:}\\
+			\tau(x(\alpha)) & \text{ਜੇਕਰ $\dom{x} = \ordsucc{\alpha}$}\\
+			\theta(\ran{x}) & \text{ਜੇਕਰ $\dom{x}$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।}
+	\end{cases}
+\]
+\olref{transrecursionschema} ਤੋਂ, ਇੱਕ ਪਦ $\sigma(x)$ ਹੈ ਜਿਸ ਲਈ ਹਰੇਕ
+ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ 'ਤੇ $\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha})$
+ਹੈ। ਇਸ ਤੋਂ ਇਲਾਵਾ, $\funrestrictionto{\sigma}{\alpha}$ ਇੱਕ ਫਲਨ ਹੈ ਜਿਸਦੀ
+ਪ੍ਰਾਂਤ $\alpha$ ਹੈ। ਅਸੀਂ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਸਾਦੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਵਾਂਗੇ ਕਿ ਪਦ $\sigma$ ਵਿੱਚ ਲੋੜੀਂਦੇ ਗੁਣ ਹਨ
+(\olref[ordinals][opps]{simpletransrecursion})।
+
+ਪਹਿਲਾਂ, $\sigma(\emptyset) = \xi(\emptyset) = A$।
+
+ਫਿਰ, $\sigma(\ordsucc{\alpha}) = \xi(\funrestrictionto{\sigma}{\ordsucc{\alpha}}) = \tau(\funrestrictionto{\sigma}{\ordsucc{\alpha}}(\alpha)) = \tau(\sigma(\alpha))$।
+
+ਅਖ਼ੀਰ ਵਿੱਚ, ਜਦੋਂ $\alpha$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, ਤਾਂ
+$\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha}) = \theta(\ran{\funrestrictionto{\sigma}{\alpha}})$।
+\end{proof}
+\noindent
+ਹੁਣ \olref[valpha]{defValphas} ਨੂੰ ਸਹੀ ਠਹਿਰਾਉਣ ਲਈ ਬੱਸ
+$A
+= \emptyset$, $\tau(x) = \Pow{x}$ ਅਤੇ $\theta(x) = \bigcup x$ ਲਓ।
+ਆਖ਼ਰਕਾਰ, ਇਸ ਨਾਲ ਸਮੂਹਾਂ $V_\alpha$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸਹੀ ਠਹਿਰਦੀ ਹੈ!{}
+
+
+\end{document}

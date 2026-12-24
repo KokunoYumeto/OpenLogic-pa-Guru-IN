@@ -1,0 +1,28 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{seq}{sid}
+
+\olsection{\usetoken{S}{identity} ਨਾਲ ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{prop}
+ਬਰਾਬਰੀ ਲਈ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟਾਂ ਅਤੇ ਨਿਯਮਾਂ ਸਮੇਤ $\Log{LK}$ ਭਰੋਸੇਯੋਗ ਹੈ।
+\end{prop}
+
+\begin{proof}
+${} \Sequent \eq[t][t]$ ਦੀ ਸ਼ਕਲ ਦੇ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਵੈਧ ਹਨ, ਕਿਉਂਕਿ ਹਰੇਕ !![obl]{structure}~$\Struct M$ ਲਈ $\Sat{M}{\eq[t][t]}$। (ਧਿਆਨ ਦਿਓ ਕਿ ਅਸੀਂ ਪਦ $t$ ਨੂੰ ਬੰਦ ਮੰਨਦੇ ਹਾਂ, ਭਾਵ ਇਸ ਵਿੱਚ ਕੋਈ ਚਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਚਲ-ਨਿਯੁਕਤੀਆਂ ਨਾਲ ਇੱਥੇ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ।)
+
+ਮੰਨ ਲਓ ਕਿ ਕਿਸੇ !![obl]{derivation} ਦਾ ਆਖ਼ਰੀ ਕਦਮ ਪਹਿਲੇ $\eq$ ਨਿਯਮ ਦਾ ਹੈ। ਤਾਂ ਅਧਾਰ $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ ਹੈ ਅਤੇ ਸਿੱਟਾ $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$ ਹੈ। ਕੋਈ ਵੀ !!{structure}~$\Struct M$ ਲਓ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਿੱਟਾ ਵੈਧ ਹੈ। ਭਾਵ, ਜੇਕਰ $\Sat{M}{\eq[t_1][t_2]}$ ਅਤੇ $\Sat{M}{\Gamma}$, ਤਾਂ ਜਾਂ ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Delta$ ਲਈ $\Sat{M}{!C}$, ਜਾਂ $\Sat{M}{!A(t_2)}$।
+
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਅਧਾਰ ਵੈਧ ਹੈ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜੇਕਰ $\Sat{M}{\eq[t_1][t_2]}$ ਅਤੇ $\Sat{M}{\Gamma}$, ਤਾਂ ਜਾਂ ਤਾਂ (a) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C
+\in \Delta$ ਲਈ $\Sat{M}{!C}$, ਜਾਂ (b) $\Sat{M}{!A(t_1)}$। ਸਥਿਤੀ (a) ਵਿੱਚ ਸਾਡਾ ਕੰਮ ਹੋ ਗਿਆ। ਸਥਿਤੀ (b) ਦੇਖੋ। ਮੰਨ ਲਓ $s$ ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ ਕਿ $s(x) = \Value{t_1}{M}$। \olref[syn][ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M}{!A(t_1)}[s]$। ਕਿਉਂਕਿ $\varAssign{s}{s}{x}$, ਇਸ ਲਈ \olref[syn][ext]{prop:ext-formulas} ਤੋਂ $\Sat{M}{!A(x)}[s]$। ਕਿਉਂਕਿ $\Sat{M}{\eq[t_1][t_2]}$, ਇਸ ਲਈ $\Value{t_1}{M} = \Value{t_2}{M}$, ਅਤੇ ਇਸ ਤੋਂ $s(x) = \Value{t_2}{M}$। \olref[syn][ext]{prop:ext-formulas} ਨੂੰ ਮੁੜ ਲਾਗੂ ਕਰੀਏ, ਤਾਂ $\Sat{M}{!A(t_2)}[s]$ ਵੀ ਮਿਲਦਾ ਹੈ। \olref[syn][ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M}{!A(t_2)}$।
+
+ਦੂਜਾ $\eq$ ਨਿਯਮ ਵੀ ਇਸੇ ਸਮਤੁੱਲਤਾ ਨਾਲ ਨਿਬੜ ਜਾਂਦਾ ਹੈ, ਬੱਸ $t_1$ ਅਤੇ $t_2$ ਦੀਆਂ ਥਾਵਾਂ ਵਟਾ ਲਓ।
+\end{proof}
+
+\end{document}

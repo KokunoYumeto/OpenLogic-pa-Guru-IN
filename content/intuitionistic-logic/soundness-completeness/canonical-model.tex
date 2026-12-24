@@ -1,0 +1,51 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: canonical-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sc}{mod}
+
+\olsection{ਕੈਨੋਨੀਕਲ ਮਾਡਲ}
+
+ਸਾਡੇ ਮਾਡਲ ਦੀਆਂ ਦੁਨੀਆਵਾਂ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ~$\sigma$ ਹੋਣਗੀਆਂ, ਭਾਵ $\sigma \in \Nat^*$। ਧਿਆਨ ਦਿਓ ਕਿ $\Nat^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\item $\emptyseq \in \Nat^*$।
+\item ਜੇਕਰ $\sigma \in \Nat^*$ ਅਤੇ $n \in \Nat$, ਤਾਂ $\sigma.n \in
+  \Nat^*$ (ਇੱਥੇ $\sigma.n$ ਦਾ ਮਤਲਬ $\sigma \concat \tuple{n}$ ਹੈ ਅਤੇ $\sigma \concat \sigma'$ ਅਨੁਕ੍ਰਮਾਂ $\sigma$ ਅਤੇ $\sigma'$ ਨੂੰ ਸਿਰੇ ਨਾਲ ਜੋੜ ਕੇ ਬਣਦਾ ਹੈ)।
+\item ਇਹਨਾਂ ਤੋਂ ਬਿਨਾਂ $\Nat^*$ ਵਿੱਚ ਹੋਰ ਕੁਝ ਨਹੀਂ ਹੈ।
+\end{enumerate}
+ਸੋ ਅਸੀਂ ਆਗਮਨ ਵਾਲੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦੇਣ ਲਈ $\Nat^*$ ਵਰਤ ਸਕਦੇ ਹਾਂ।
+
+ਮੰਨ ਲਓ $\tuple{!B_1, !C_1}$, $\tuple{!B_2, !C_2}$, \dots, !![obl]{formula}s ਦੇ ਸਾਰੇ ਜੋੜਿਆਂ ਦੀ ਸੂਚੀ ਹੈ। !![obl]{formula}s ਦਾ ਸਮੂਹ~$\Delta$ ਦਿੱਤਾ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ $\Delta(\sigma)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+\begin{enumerate}
+\item $\Delta(\emptyseq) = \Delta$।
+\item $\Delta(\sigma.n) = {}$
+\[
+  \begin{cases}
+    (\Delta(\sigma) \cup \{!B_n\})^* &
+    \text{ਜੇਕਰ $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$} \\
+    \Delta(\sigma) & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+  \end{cases}\text{।}
+  \]
+\end{enumerate}
+ਇੱਥੇ $(\Delta(\sigma) \cup \{!B_n\})^*$ ਤੋਂ ਸਾਡਾ ਮਤਲਬ !![obl]{formula}s ਦਾ ਉਹ ਪ੍ਰਾਈਮ ਸਮੂਹ ਹੈ ਜੋ ਸਾਨੂੰ \olref[lin]{lem:lindenbaum} ਨੂੰ ਸਮੂਹ $\Delta(\sigma) \cup \{!B_n\}$ ਅਤੇ !![obl]{formula}~$!C_n$ 'ਤੇ ਲਾਗੂ ਕਰ ਕੇ ਮਿਲਦਾ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ ਇਸ ਪਰਿਭਾਸ਼ਾ ਮੁਤਾਬਕ ਜੇਕਰ $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$, ਤਾਂ $\Delta(\sigma.n)
+\Proves !B_n$ ਅਤੇ $\Delta(\sigma.n) \Proves/ !C_n$। ਇਹ ਵੀ ਧਿਆਨ ਦਿਓ ਕਿ ਕਿਸੇ ਵੀ~$n$ ਲਈ $\Delta(\sigma) \subseteq \Delta(\sigma.n)$। ਜੇਕਰ ਸਮੂਹ $\Delta$ ਪ੍ਰਾਈਮ ਹੈ, ਤਾਂ ਹਰੇਕ~$\sigma$ ਲਈ ਸਮੂਹ $\Delta(\sigma)$ ਪ੍ਰਾਈਮ ਹੈ।
+
+\begin{defn}\ollabel{defn:canonical-model}
+  ਮੰਨ ਲਓ ਕਿ ਸਮੂਹ $\Delta$ ਪ੍ਰਾਈਮ ਹੈ। ਫਿਰ $\Delta$ ਲਈ \emph{ਕੈਨੋਨੀਕਲ ਮਾਡਲ} (canonical model) $\mModel{M(\Delta)}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+  \item $W = \Nat^*$, ਭਾਵ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮਾਂ ਦਾ ਸਮੂਹ।
+  \item ਸੰਬੰਧ $R$ ਉਹ ਅੰਸ਼ਕ ਕ੍ਰਮ ਹੈ ਜਿਸ ਵਿੱਚ $R\sigma\sigma'$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਨੁਕ੍ਰਮ $\sigma$, ਅਨੁਕ੍ਰਮ~$\sigma'$ ਦੇ ਸ਼ੁਰੂ ਦਾ ਹਿੱਸਾ ਹੈ (ਭਾਵ, ਅਜਿਹਾ ਅਨੁਕ੍ਰਮ~$\sigma''$ ਹੈ ਜਿਸ ਲਈ $\sigma' =
+    \sigma \concat \sigma''$)।
+  \item $V(p) = \Setabs{\sigma}{p \in \Delta(\sigma)}$।
+  \end{enumerate}
+\end{defn}
+
+ਸੰਬੰਧ $R$ ਸੱਚਮੁੱਚ ਅੰਸ਼ਕ ਕ੍ਰਮ ਹੈ, ਇਹ ਪਰਖਣਾ ਸੌਖਾ ਹੈ। ਮੁੱਲ-ਵੰਡ~$V$ ਨਾ ਘਟਣ ਦੀ ਸ਼ਰਤ ਵੀ ਪੂਰੀ ਕਰਦੀ ਹੈ। ਕਿਉਂਕਿ $\Delta(\sigma)
+\subseteq \Delta(\sigma.n)$, ਇਸ ਲਈ~$\sigma$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ ਕਿ ਜਦੋਂ ਵੀ $R\sigma\sigma'$, ਤਾਂ $\Delta(\sigma)
+\subseteq \Delta(\sigma')$।
+
+\end{document}

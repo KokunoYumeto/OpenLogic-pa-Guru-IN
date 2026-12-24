@@ -1,0 +1,140 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-propositional
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{seq}{ppr}}
+      {\olfileid[pa]{pl}{seq}{ppr}}
+
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕ}
+
+\begin{explain}
+  ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ !![obl]{derivability} ਵਾਲਾ ਸੰਬੰਧ~$\Proves$ ਇੰਨਾ ਤਕੜਾ ਹੈ ਕਿ ਇਸ ਨਾਲ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਬਾਰੇ ਕੁਝ ਬੁਨਿਆਦੀ ਗੱਲਾਂ ਸਿੱਧ ਹੋ ਸਕਣ। ਜਿਵੇਂ, $!A \land !B
+  \Proves !A$ ਅਤੇ $!A, !A \lif !B \Proves !B$ (ਮੋਡਸ ਪੋਨੈਂਸ)। ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਲਈ ਇਹਨਾਂ ਗੱਲਾਂ ਦੀ ਲੋੜ ਹੈ।
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} $!A \land !B \Proves
+    !A$ ਵੀ ਅਤੇ $!A \land !B \Proves !B$ ਵੀ।
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land
+    !B$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਸੀਕਵੈਂਟ $!A \land !B \Sequent !A$ ਅਤੇ $!A \land !B \Sequent
+    !B$ ਦੋਵੇਂ !!{derivable}s ਹਨ:
+\begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\land}}
+      \UnaryInf$!A \land !B \fCenter !A$
+      \DisplayProof\qquad\bottomAlignProof
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\land}}
+      \UnaryInf$!A \land !B \fCenter !B$
+    \end{prooftree}
+    \item ਇਹ ਸੀਕਵੈਂਟ $!A, !B \Sequent !A \land !B$ ਦਾ !!{derivation} ਹੈ:
+\begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\Weakening}}
+      \UnaryInf$!B, !A \fCenter !A$
+      \RightLabel{\LeftR{\Exchange}}
+      \UnaryInf$!A, !B \fCenter !A$
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\Weakening}}
+      \UnaryInf$!A, !B \fCenter !B$
+      \RightLabel{\RightR{\land}}
+      \BinaryInf$!A, !B \fCenter !A \land !B$
+    \end{prooftree}
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item ਵਾਕਾਂ ਦਾ ਸਮੂਹ $!A \lor !B, \lnot !A, \lnot !B$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+  \item $!A \Proves !A \lor !B$ ਵੀ ਅਤੇ $!B \Proves !A \lor !B$ ਵੀ।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਅਸੀਂ ਸੀਕਵੈਂਟ $!A \lor !B, \lnot !A,
+    \lnot !B \Sequent$ ਦਾ ਇੱਕ !!{derivation} ਦਿੰਦੇ ਹਾਂ:
+\begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \doubleLine
+      \UnaryInf$!A, \lnot !A, \lnot !B \fCenter$
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !B, !B \fCenter$
+      \doubleLine
+      \UnaryInf$!B, \lnot !A, \lnot !B \fCenter$
+      \RightLabel{\LeftR{\lor}}
+      \BinaryInf$ !A \lor !B, \lnot !A, \lnot !B \fCenter $
+    \end{prooftree}
+    (ਯਾਦ ਕਰੋ ਕਿ ਦੋਹਰੀ ਲਾਈਨ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ, ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਅਤੇ ਥਾਂ ਬਦਲਣ ਦੇ ਕਈ ਕਦਮਾਂ ਨੂੰ ਦਰਸਾਉਂਦੀ ਹੈ।)
+  \item ਸੀਕਵੈਂਟ $!A \Sequent !A \lor !B$ ਅਤੇ $!B \Sequent !A
+    \lor !B$ ਦੋਹਾਂ ਦੇ !!{derivation}s ਹਨ:
+\begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$!A \fCenter !A \lor !B$
+      \DisplayProof\qquad\bottomAlignProof
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$!B \fCenter !A \lor !B$
+    \end{prooftree}
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left} $!A, !A \lif !B \Proves !B$।
+  \item \ollabel{prop:provability-lif-right}
+    $\lnot !A \Proves !A \lif !B$ ਵੀ ਅਤੇ $!B \Proves !A \lif !B$ ਵੀ।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item ਸੀਕਵੈਂਟ $!A \lif !B, !A \Sequent !B$ !!{derivable} ਹੈ:
+\begin{prooftree}
+        \Axiom$!A \fCenter !A$
+        \Axiom$!B \fCenter !B$
+        \RightLabel{\LeftR{\lif}}
+        \BinaryInf$!A \lif !B, !A  \fCenter !B$
+      \end{prooftree}
+    \item ਸੀਕਵੈਂਟ $\lnot !A \Sequent !A \lif !B$ ਅਤੇ $!B
+      \Sequent !A \lif !B$ ਦੋਵੇਂ !!{derivable}s ਹਨ:
+\begin{prooftree}
+        \Axiom$!A \fCenter !A$
+        \RightLabel{\LeftR{\lnot}}
+        \UnaryInf$\lnot !A, !A \fCenter$
+        \RightLabel{\LeftR{\Exchange}}
+        \UnaryInf$!A, \lnot !A \fCenter$
+        \RightLabel{\RightR{\Weakening}}
+        \UnaryInf$!A, \lnot !A \fCenter !B$
+        \RightLabel{\RightR{\lif}}
+        \UnaryInf$\lnot !A \fCenter !A \lif !B$
+        \DisplayProof\qquad\bottomAlignProof
+        \Axiom$!B \fCenter !B$
+        \RightLabel{\LeftR{\Weakening}}
+        \UnaryInf$!A, !B \fCenter !B$
+        \RightLabel{\RightR{\lif}}
+        \UnaryInf$!B \fCenter !A \lif !B$
+      \end{prooftree}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

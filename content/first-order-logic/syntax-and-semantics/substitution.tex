@@ -1,0 +1,128 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{sub}
+
+\olsection{ਥਾਂ ਰੱਖਣਾ}
+
+\begin{defn}[ਪਦ ਵਿੱਚ ਥਾਂ ਰੱਖਣਾ]
+ਪਦ $s$ ਵਿੱਚ ਚਲ~$x$ ਜਿੱਥੇ ਵੀ ਆਵੇ, ਉਸਦੀ ਥਾਂ ਪਦ $t$ \emph{ਰੱਖਣ} (substitution)
+ਨਾਲ ਜੋ ਮਿਲਦਾ ਹੈ, ਉਸਨੂੰ $\Subst{s}{t}{x}$ ਲਿਖਦੇ ਹਾਂ। ਇਸਦੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{enumerate}
+\item \indcase{s}{c}{$\Subst{\indfrm}{t}{x}$ ਉਹੀ ਪਦ $s$ ਹੈ।}
+
+\item \indcase{s}{y}{ਜੇਕਰ $y$ ਚਲ ਹੈ ਅਤੇ $y \not\ident x$, ਤਾਂ
+  $\Subst{\indfrm}{t}{x}$ ਵੀ ਉਹੀ ਪਦ~$s$ ਹੈ।}
+
+\item \indcase{s}{x}{$\Subst{\indfrm}{t}{x}$ ਪਦ~$t$ ਹੈ।}
+
+\item\indcase{s}{\Atom{f}{t_1, \dots, t_n}}{$\Subst{\indfrmp}{t}{x}$ ਪਦ
+  $\Atom{f}{\Subst{t_1}{t}{x}, \dots, \Subst{t_n}{t}{x}}$ ਹੈ।}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+ਪਦ~$t$, ਫ਼ਾਰਮੂਲੇ $!A$ ਵਿੱਚ ਚਲ $x$ ਦੇ ਲਈ \emph{!!{free for}} (free for) ਹੈ,
+ਜੇਕਰ $!A$ ਵਿੱਚ~$x$ ਦੀ ਕੋਈ ਵੀ ਮੁਕਤ ਥਾਂ ਅਜਿਹੇ ਪਰਿਮਾਣਵਾਚਕ ਦੇ ਘੇਰੇ ਵਿੱਚ ਨਾ ਹੋਵੇ
+ਜਿਹੜਾ ਪਦ~$t$ ਵਿਚਲੇ ਕਿਸੇ ਚਲ ਨੂੰ ਬੰਨ੍ਹਦਾ ਹੋਵੇ।
+\end{defn}
+
+\begin{ex} ~
+\begin{enumerate}
+\item ਪਦ $\Obj v_8$, ਫ਼ਾਰਮੂਲੇ $\lexists[\Obj
+  v_3]\Atom{\Obj A^2_4}{\Obj v_3,\Obj v_1}$ ਵਿੱਚ ਚਲ $\Obj v_1$ ਦੇ ਲਈ ਮੁਕਤ ਹੈ।
+
+\item ਪਦ $\Obj f^2_1(\Obj v_1, \Obj v_2)$, ਫ਼ਾਰਮੂਲੇ
+  $\lforall[\Obj v_2]\Atom{\Obj A^2_4}{\Obj v_0,\Obj v_2}$ ਵਿੱਚ ਚਲ $\Obj
+  v_0$ ਦੇ ਲਈ ਮੁਕਤ \emph{ਨਹੀਂ} ਹੈ।
+\end{enumerate}
+\end{ex}
+
+\begin{defn}[!![obl]{formula} ਵਿੱਚ ਥਾਂ ਰੱਖਣਾ]
+ਜੇਕਰ $!A$ ਇੱਕ !!{formula}, $x$~ਇੱਕ !!{variable}, ਅਤੇ $t$ ਅਜਿਹਾ ਪਦ ਹੈ
+ਜਿਹੜਾ~$!A$ ਵਿੱਚ ਚਲ~$x$ ਦੇ ਲਈ !!{free for} ਹੈ, ਤਾਂ $\Subst{!A}{t}{x}$
+ਉਹ ਹੈ ਜੋ~$!A$ ਵਿੱਚ ਜਿੱਥੇ ਵੀ~$x$ ਮੁਕਤ ਹੈ, ਉੱਥੇ ਉਸਦੀ ਥਾਂ $t$ ਰੱਖਣ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\Subst{\indfrm}{t}{x}$ ਫ਼ਾਰਮੂਲਾ
+    $\lfalse$ ਹੈ।}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\Subst{\indfrm}{t}{x}$ ਫ਼ਾਰਮੂਲਾ
+    $\ltrue$ ਹੈ।}}{}
+
+\item \indcase{!A}{\Atom{P}{t_1,\dots,
+    t_n}}{$\Subst{\indfrm}{t}{x}$ ਫ਼ਾਰਮੂਲਾ $\Atom{P}{\Subst{t_1}{t}{x},
+    \dots, \Subst{t_n}{t}{x}}$ ਹੈ।}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Subst{\indfrmp}{t}{x}$ ਫ਼ਾਰਮੂਲਾ
+  $\Subst{t_1}{t}{x} = \Subst{t_2}{t}{x}$ ਹੈ।}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\Subst{\indfrmp}{t}{x}$ ਫ਼ਾਰਮੂਲਾ
+    $\lnot \Subst{!B}{t}{x}$ ਹੈ।}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land
+    !C)}{$\Subst{\indfrmp}{t}{x}$ ਫ਼ਾਰਮੂਲਾ $(\Subst{!B}{t}{x} \land
+    \Subst{!C}{t}{x})$ ਹੈ।}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor
+    !C)}{$\Subst{\indfrmp}{t}{x}$ ਫ਼ਾਰਮੂਲਾ $(\Subst{!B}{t}{x} \lor
+    \Subst{!C}{t}{x})$ ਹੈ।}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif
+    !C)}{$\Subst{\indfrmp}{t}{x}$ ਫ਼ਾਰਮੂਲਾ $(\Subst{!B}{t}{x} \lif
+    \Subst{!C}{t}{x})$ ਹੈ।}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff
+    !C)}{$\Subst{\indfrmp}{t}{x}$ ਫ਼ਾਰਮੂਲਾ $(\Subst{!B}{t}{x} \liff
+    \Subst{!C}{t}{x})$ ਹੈ।}}{}
+
+\tagitem{prvAll}{
+\indcase{!A}{\lforall[y][!B]}{ਜੇਕਰ $y$, ਚਲ $x$ ਤੋਂ ਵੱਖਰਾ ਚਲ ਹੈ, ਤਾਂ
+    $\Subst{\indfrmp}{t}{x}$ ਫ਼ਾਰਮੂਲਾ $\lforall[y][\Subst{!B}{t}{x}]$
+    ਹੈ; ਨਹੀਂ ਤਾਂ $\Subst{\indfrmp}{t}{x}$ ਉਹੀ ਫ਼ਾਰਮੂਲਾ $\indfrm$ ਹੈ।}}{}
+
+\tagitem{prvEx}{
+\indcase{!A}{\lexists[y][!B]}{ਜੇਕਰ $y$, ਚਲ $x$ ਤੋਂ ਵੱਖਰਾ ਚਲ ਹੈ, ਤਾਂ
+    $\Subst{\indfrmp}{t}{x}$ ਫ਼ਾਰਮੂਲਾ $\lexists[y][\Subst{!B}{t}{x}]$
+    ਹੈ; ਨਹੀਂ ਤਾਂ $\Subst{\indfrmp}{t}{x}$ ਉਹੀ ਫ਼ਾਰਮੂਲਾ $\indfrm$ ਹੈ।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ਧਿਆਨ ਦਿਓ ਕਿ ਥਾਂ ਰੱਖਣ ਨਾਲ ਕਈ ਵਾਰ ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਦਾ: ਜੇ ਚਲ $x$,
+ਫ਼ਾਰਮੂਲੇ $!A$ ਵਿੱਚ ਆਉਂਦਾ ਹੀ ਨਹੀਂ, ਤਾਂ $\Subst{!A}{t}{x}$ ਉਹੀ ਫ਼ਾਰਮੂਲਾ~$!A$ ਹੈ।
+
+ਪਦ $t$, ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਚਲ~$x$ ਦੇ ਲਈ !!{free for} ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।
+ਹੇਠਲੀਆਂ ਵਰਗੀਆਂ ਸਥਿਤੀਆਂ ਨੂੰ ਬਾਹਰ ਰੱਖਣ ਲਈ ਇਹ ਸ਼ਰਤ ਜ਼ਰੂਰੀ ਹੈ।
+ਜੇ $!A \ident \lexists[y][x < y]$ ਅਤੇ $t \ident y$ ਹੋਵੇ, ਤਾਂ
+$\Subst{!A}{t}{x}$ ਫ਼ਾਰਮੂਲਾ $\lexists[y][y <
+  y]$ ਬਣ ਜਾਵੇਗਾ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਪਰਿਮਾਣਵਾਚਕ $\lexists[y]$
+ਮੁਕਤ ਚਲ $y$ ਨੂੰ ``ਫੜ ਲੈਂਦਾ ਹੈ'', ਅਤੇ ਅਸੀਂ ਇਹ ਨਹੀਂ ਚਾਹੁੰਦੇ।
+ਮਿਸਾਲ ਵਜੋਂ, ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਜਦੋਂ ਵੀ $\lforall[x][!B]$ ਸੱਚ ਹੋਵੇ,
+ਉਦੋਂ $\Subst{!B}{t}{x}$ ਵੀ ਸੱਚ ਹੋਵੇ। ਪਰ ਫ਼ਾਰਮੂਲੇ
+$\lforall[x][\lexists[y][x < y]]$ ਨੂੰ ਦੇਖੋ (ਇੱਥੇ $!B$ ਫ਼ਾਰਮੂਲਾ
+$\lexists[y][x <
+  y]$ ਹੈ)। ਇਹ ਵਾਕ, ਮਿਸਾਲ ਵਜੋਂ, ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਬਾਰੇ ਸੱਚ ਹੈ:
+ਹਰੇਕ ਸੰਖਿਆ~$x$ ਲਈ ਉਸ ਤੋਂ ਵੱਡੀ ਇੱਕ ਸੰਖਿਆ~$y$ ਹੈ।
+ਜੇ ਅਸੀਂ ਚਲ~$x$ ਦੀ ਥਾਂ $y$ ਰੱਖਣ ਦੇਈਏ, ਤਾਂ ਸਾਨੂੰ
+$\Subst{!B}{y}{x} \ident \lexists[y][y < y]$ ਮਿਲੇਗਾ, ਜੋ ਝੂਠ ਹੈ।
+ਅਸੀਂ ਇਹ ਰੋਕਣ ਲਈ ਸ਼ਰਤ ਲਾਉਂਦੇ ਹਾਂ ਕਿ ਪਦ~$t$ ਦਾ ਕੋਈ ਵੀ ਮੁਕਤ ਚਲ
+ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਕਿਸੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬੰਨ੍ਹਿਆ ਨਾ ਜਾਵੇ।
+\end{explain}
+
+ਚਿੰਨ੍ਹ ਲਿਖਣ ਦੀ ਉਲਝਣ ਤੋਂ ਬਚਣ ਲਈ ਅਸੀਂ ਅਕਸਰ ਇਹ ਤਰੀਕਾ ਤੈਅ ਕਰ ਲੈਂਦੇ ਹਾਂ:
+ਜੇ $!A$ ਅਜਿਹਾ !!{formula} ਹੈ ਜਿਸ ਵਿੱਚ !!{variable}~$x$ ਮੁਕਤ ਆ ਸਕਦਾ ਹੈ,
+ਤਾਂ ਇਹ ਦੱਸਣ ਲਈ ਅਸੀਂ ਉਸਨੂੰ~$!A(x)$ ਵੀ ਲਿਖਦੇ ਹਾਂ। ਜਦੋਂ ਇਹ ਸਪਸ਼ਟ ਹੋਵੇ ਕਿ
+ਕਿਹੜਾ $!A$ ਅਤੇ ਕਿਹੜਾ~$x$ ਸਾਡੇ ਮਨ ਵਿੱਚ ਹੈ, ਅਤੇ $t$ ਇੱਕ ਪਦ ਹੋਵੇ (ਜਿਸਨੂੰ
+ਅਸੀਂ $!A(x)$ ਵਿੱਚ ਚਲ $x$ ਦੇ ਲਈ ਮੁਕਤ ਮੰਨਦੇ ਹਾਂ), ਤਾਂ $\Subst{!A}{t}{x}$
+ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A(t)$ ਲਿਖਦੇ ਹਾਂ। ਸੋ, ਮਿਸਾਲ ਵਜੋਂ, ਅਸੀਂ ਕਹਿ ਸਕਦੇ ਹਾਂ:
+``ਅਸੀਂ $!A(t)$ ਨੂੰ~$\lforall[x][!A(x)]$ ਦਾ ਇੱਕ ਨਮੂਨਾ (instance)
+ਕਹਿੰਦੇ ਹਾਂ।'' ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜੇ $!A$ ਕੋਈ ਵੀ !!{formula} ਹੈ, $x$~ਇੱਕ
+!!{variable} ਹੈ, ਅਤੇ $t$~ਅਜਿਹਾ ਪਦ ਹੈ ਜਿਹੜਾ~$!A$ ਵਿੱਚ ਚਲ~$x$ ਦੇ ਲਈ
+ਮੁਕਤ ਹੈ, ਤਾਂ $\Subst{!A}{t}{x}$ ਫ਼ਾਰਮੂਲੇ~$\lforall[x][!A]$ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ।
+
+\end{document}

@@ -1,0 +1,63 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{tab}{int}
+
+\olsection{ਜਾਣ-ਪਛਾਣ}
+
+!!{tableau}s ਇੱਕ ਖ਼ਾਸ ਕਿਸਮ ਦੇ ਰੁੱਖ ਹਨ (ਜਿਹਨਾਂ ਦੀਆਂ ਸ਼ਾਖਾਵਾਂ ਹੇਠਾਂ ਵੱਲ
+ਫੁੱਟਦੀਆਂ ਹਨ)। ਇਹ !![obl]{signed formula}s ਦੇ ਬਣੇ ਹੁੰਦੇ ਹਨ, ਭਾਵ ਅਜਿਹੇ ਜੋੜਿਆਂ
+ਦੇ ਜਿਹਨਾਂ ਵਿੱਚ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲ ਦਾ ਇੱਕ ਨਿਸ਼ਾਨ ($\True$ ਜਾਂ $\False$) ਅਤੇ ਇੱਕ
+!!{sentence} ਹੁੰਦਾ ਹੈ:
+\[
+\sFmla{\True}{!A} \text{ ਜਾਂ } \sFmla{\False}{!A}.
+\]
+ਇੱਕ !!{tableau} ਕੁਝ \emph{ਪਰਿਕਲਪਨਾਵਾਂ} (assumptions) ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।
+ਅੱਗੇ ਹਰੇਕ !!{signed formula} ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਕੋਈ ਇੱਕ ਨਿਯਮ ਵਰਤ ਕੇ ਬਣਦਾ ਹੈ।
+ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕੁਝ ਨਿਯਮ ਰੁੱਖ ਦੇ ਇੱਕ ਸਿਰੇ 'ਤੇ ਇੱਕ ਜਾਂ ਵੱਧ !!{signed formula}s
+ਜੋੜਦੇ ਹਨ; ਦੂਜੇ ਨਿਯਮ ਦੋ ਨਵੇਂ ਸਿਰੇ ਜੋੜਦੇ ਹਨ, ਜਿਸ ਨਾਲ ਦੋ ਸ਼ਾਖਾਵਾਂ ਬਣਦੀਆਂ ਹਨ।
+ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਜਿਹੜੇ !!{signed formula}s ਮਿਲਦੇ ਹਨ, ਉਹਨਾਂ ਵਿਚਲਾ !!{formula}
+ਉਸ !![obl]{signed formula} ਵਿਚਲੇ ਫ਼ਾਰਮੂਲੇ ਨਾਲੋਂ ਘੱਟ ਗੁੰਝਲਦਾਰ ਹੁੰਦਾ ਹੈ
+ਜਿਸ 'ਤੇ ਨਿਯਮ ਵਰਤਿਆ ਸੀ। ਜਦੋਂ ਇੱਕ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\True}{!A}$ ਅਤੇ
+$\sFmla{\False}{!A}$ ਦੋਵੇਂ ਹੋਣ, ਤਾਂ ਅਸੀਂ ਉਸ ਸ਼ਾਖਾ ਨੂੰ \emph{ਬੰਦ} (closed)
+ਕਹਿੰਦੇ ਹਾਂ। ਜੇ ਕਿਸੇ !![obl]{tableau} ਦੀ ਹਰੇਕ ਸ਼ਾਖਾ ਬੰਦ ਹੈ, ਤਾਂ ਪੂਰਾ
+!!{tableau} ਬੰਦ ਹੈ। ਇੱਕ ਬੰਦ !!{tableau} ਇੱਕ ਅਜਿਹਾ !!{derivation} ਹੈ
+ਜੋ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਜਿਹਨਾਂ !![obl]{signed formula}s ਨਾਲ !!{tableau} ਸ਼ੁਰੂ
+ਕੀਤਾ ਸੀ, ਉਹਨਾਂ ਦਾ ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਸ ਨਾਲ ਅਸੀਂ ਇੱਕ ਸੰਬੰਧ
+$\Proves$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ: $\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਅਜਿਹਾ ਸੀਮਿਤ ਸਮੂਹ~$\Gamma_0 = \{!B_1,
+\dots, !B_n\} \subseteq \Gamma$ ਹੋਵੇ ਜਿਸ ਲਈ ਇਹਨਾਂ ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਇੱਕ ਬੰਦ
+!!{tableau} ਹੋਵੇ:
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+ਮੋਡੈਲਿਟੀ ਤਰਕਾਂ ਲਈ ਸਾਨੂੰ !![obl]{signed formula} ਦਾ ਮਤਲਬ ਵਿਆਪਕ ਵੀ ਬਣਾਉਣਾ
+ਪਵੇਗਾ ਅਤੇ \iftag{prvBox}{$\Box$\iftag{prvDiamond}{ ਅਤੇ
+    $\Diamond$}{}}{$\Diamond$} ਲਈ ਨਿਯਮ ਵੀ ਜੋੜਨੇ ਪੈਣਗੇ। $\True$ ਜਾਂ
+$\False$ ਦੇ ਨਿਸ਼ਾਨ ਤੋਂ ਇਲਾਵਾ ਮੋਡੈਲਿਟੀ ਵਾਲੇ !![obl]{tableau}s ਦੇ
+!![obl]{formula}s ਦੇ ਅੱਗੇ \emph{ਅਗੇਤਰ} (prefix)~$\sigma$ ਵੀ ਹੁੰਦੇ ਹਨ।
+ਅਗੇਤਰ ਧਨਾਤਮਕ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਦੇ ਗ਼ੈਰ-ਖਾਲੀ ਅਨੁਕ੍ਰਮ ਹਨ, ਭਾਵ $\sigma \in (\PosInt)^* \setminus
+\{\emptyseq\}$। ਅਸੀਂ ਅਜਿਹੇ ਅਗੇਤਰਾਂ ਦੇ ਦੁਆਲੇ $\tuple{\ }$ ਨਹੀਂ ਲਾਉਂਦੇ ਅਤੇ
+ਉਹਨਾਂ ਦੇ !![obl]{element}s ਨੂੰ ਇੱਕ ਦੂਜੇ ਤੋਂ $,$ ਦੀ ਥਾਂ $.$ ਨਾਲ ਵੱਖ ਕਰਦੇ ਹਾਂ।
+ਜੇ $\sigma$ ਇੱਕ ਅਗੇਤਰ ਹੈ, ਤਾਂ $\sigma.n$ ਦਾ ਮਤਲਬ $\sigma
+\concat \tuple{n}$ ਹੈ; ਜਿਵੇਂ ਜੇ $\sigma = 1.2.1$, ਤਾਂ $\sigma.3$ ਦਾ
+ਮਤਲਬ $1.2.1.3$ ਹੈ। ਸੋ, ਮਿਸਾਲ ਵਜੋਂ,
+\[
+\sFmla{\True}{\Box !A \lif !A}[1.2]
+\]
+ਇੱਕ \emph{ਅਗੇਤਰ ਅਤੇ !!{signed formula}} (prefixed signed formula) ਹੈ।
+ਛੋਟਾ ਕਰਕੇ ਇਸਨੂੰ ਸਿਰਫ਼ \emph{ਅਗੇਤਰ ਵਾਲਾ !!{formula}} (prefixed formula) ਵੀ
+ਕਹਿੰਦੇ ਹਾਂ।
+
+ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ, ਅਗੇਤਰ ਅਜਿਹੇ ਮਾਡਲ ਦੀ ਇੱਕ ਦੁਨੀਆ ਦਾ ਨਾਂ ਹੈ ਜੋ ਕਿਸੇ
+!![obl]{tableau} ਦੀ ਇੱਕ ਸ਼ਾਖਾ ਦੇ !![obl]{formula}s ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰ ਸਕਦਾ ਹੋਵੇ।
+ਅਤੇ ਜੇ $\sigma$ ਇੱਕ ਦੁਨੀਆ ਦਾ ਨਾਂ ਹੈ, ਤਾਂ $\sigma.n$ ਅਜਿਹੀ ਦੁਨੀਆ ਦਾ ਨਾਂ ਹੈ
+ਜਿਹੜੀ~$\sigma$ ਤੋਂ (ਭਾਵ ਇਸ ਨਾਂ ਵਾਲੀ ਦੁਨੀਆ ਤੋਂ) ਪਹੁੰਚਯੋਗ ਹੈ।
+
+\end{document}

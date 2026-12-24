@@ -1,0 +1,69 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: eta
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{syn}{eta}
+\olsection{$\eta$-ਰੂਪਾਂਤਰਨ}
+
+$\lambda$-ਪਦਾਂ 'ਤੇ ਇੱਕ ਹੋਰ ਸੰਬੰਧ ਵੀ ਹੈ। \olref[fv]{sec} ਵਿੱਚ ਅਸੀਂ $\lambd[x][(fx)]$ ਦੀ ਉਦਾਹਰਣ ਵਰਤੀ ਸੀ। ਇਹ ਪਦ ਇੱਕ ਇਨਪੁੱਟ ਲੈਂਦਾ ਹੈ ਅਤੇ $f$ ਨੂੰ ਉਸ 'ਤੇ ਲਾਗੂ ਕਰਦਾ ਹੈ। ਭਾਵ, ਇਹ ਉਹੀ ਫਲਨ ਹੈ ਜੋ~$f$ ਹੈ: $\lambd[x][(fx)]N$ ਅਤੇ $fN$ ਦੋਵੇਂ ਰਿਡਕਸ਼ਨ ਨਾਲ~$fN$ ਬਣ ਜਾਂਦੇ ਹਨ। ਇਹ ਗੱਲ ਫੜਨ ਲਈ ਅਸੀਂ $\eta$-ਰਿਡਕਸ਼ਨ ($\eta$-reduction) ਅਤੇ $\eta$-ਵਿਸਤਾਰ ($\eta$-extension) ਵਰਤਦੇ ਹਾਂ।
+
+\begin{defn}[$\eta$-ਕੰਟ੍ਰੈਕਸ਼ਨ, $\eredone$]
+  \ollabel{defn:beredone}
+  \emph{$\eta$-ਕੰਟ੍ਰੈਕਸ਼ਨ} ($\eta$-contraction), ਜਿਸਨੂੰ $\eredone$ ਲਿਖਦੇ ਹਾਂ, ਪਦਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟਾ ਮੇਲ ਖਾਂਦਾ ਸੰਬੰਧ ਹੈ ਜੋ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਕਰਦਾ ਹੈ:
+\[
+    \lambd[x][M x] \eredone M \text{ ਬਸ਼ਰਤੇ ਕਿ } x \notin FV(M)
+  \]
+\end{defn}
+
+\begin{defn}[$\beta\eta$-ਰਿਡਕਸ਼ਨ, $\bered$] \ollabel{defn:bered}
+  \emph{$\beta\eta$-ਰਿਡਕਸ਼ਨ} ($\beta\eta$-reduction), ਜਿਸਨੂੰ $\bered$ ਲਿਖਦੇ ਹਾਂ, ਪਦਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟਾ ਨਿੱਜਵਾਚਕ ਅਤੇ ਸਕਰਮਕ ਸੰਬੰਧ ਹੈ ਜਿਸ ਵਿੱਚ $\bredone$ ਅਤੇ $\eredone$ ਸ਼ਾਮਲ ਹਨ। ਭਾਵ, ਇਸ ਲਈ ਨਿੱਜਵਾਚਕ ਅਤੇ ਸਕਰਮਕ ਹੋਣ ਦੇ ਨਿਯਮਾਂ ਦੇ ਨਾਲ ਇਹ ਦੋ ਨਿਯਮ ਹਨ:
+  \begin{enumerate}
+  \item ਜੇਕਰ $M \bredone N$ ਹੈ, ਤਾਂ $M \bered N$ ਹੈ। \ollabel{defn:bered3}
+  \item ਜੇਕਰ $M \eredone N$ ਹੈ, ਤਾਂ $M \bered N$ ਹੈ। \ollabel{defn:bered4}
+  \end{enumerate}
+    
+\end{defn}
+
+\begin{defn}
+  ਅਸੀਂ ਸਮਤੁੱਲ ਸੰਬੰਧ $\equal$ ਵਿੱਚ $\eta$-ਰੂਪਾਂਤਰਨ ਦਾ ਨਿਯਮ ਜੋੜਦੇ ਹਾਂ:
+\[
+  \lambd[x][f x] \equal f
+  \]
+  ਅਤੇ ਵਧਾਏ ਹੋਏ ਸੰਬੰਧ ਨੂੰ $\equal[\eta]$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+$\eta$-ਸਮਤੁੱਲਤਾ ਅਹਿਮ ਹੈ, ਕਿਉਂਕਿ ਇਸਦਾ ਸੰਬੰਧ ਲੈਮਡਾ ਪਦਾਂ ਦੀ ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ (extensionality) ਨਾਲ ਹੈ:
+
+\begin{defn}[ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ]
+  ਅਸੀਂ ਸਮਤੁੱਲ ਸੰਬੰਧ $\equal$ ਵਿੱਚ (\ext) ਨਿਯਮ ਜੋੜਦੇ ਹਾਂ:
+  \begin{center}
+  ਜੇਕਰ $Mx \equal Nx$ ਹੈ, ਤਾਂ $M \equal N$ ਹੈ, ਬਸ਼ਰਤੇ ਕਿ $x \notin FV(MN)$ ਹੋਵੇ।
+  \end{center}
+  ਅਤੇ ਵਧਾਏ ਹੋਏ ਸੰਬੰਧ ਨੂੰ $\equal[\ext]$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+ਮੋਟੇ ਤੌਰ 'ਤੇ ਨਿਯਮ ਇਹ ਕਹਿੰਦਾ ਹੈ: ਜੇ ਦੋ ਪਦਾਂ ਨੂੰ ਫਲਨ ਮੰਨ ਕੇ ਦੇਖੀਏ ਅਤੇ ਇੱਕੋ ਇਨਪੁੱਟ 'ਤੇ ਉਹ ਇੱਕੋ ਜਿਹਾ ਕੰਮ ਕਰਨ, ਤਾਂ ਦੋਹਾਂ ਨੂੰ ਬਰਾਬਰ ਮੰਨਣਾ ਚਾਹੀਦਾ ਹੈ।
+
+ਹੁਣ ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ $\eta$ ਦੇ ਨਿਯਮ ਤੋਂ ਠੀਕ ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ ਹੀ ਮਿਲਦੀ ਹੈ, ਹੋਰ ਕੁਝ ਨਹੀਂ।
+
+\begin{thm}
+  $M \equal[\ext] N$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $M \equal[\eta] N$ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਪਹਿਲਾਂ ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ $\equal[\eta]$ ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ ਦੇ ਨਿਯਮ ਲਈ ਬੰਦ ਹੈ। ਭਾਵ, $ext$ ਨਿਯਮ $\equal[\eta]$ ਵਿੱਚ ਕੁਝ ਨਹੀਂ ਜੋੜਦਾ। ਇਸ ਲਈ $\equal[\eta]$ ਵਿੱਚ $\equal[\ext]$ ਸ਼ਾਮਲ ਹੈ, ਅਤੇ ਜੇਕਰ $M \equal[\ext] N$ ਹੈ, ਤਾਂ $M \equal[\eta] N$ ਹੈ।
+
+  ਇਹ ਸਿੱਧ ਕਰਨ ਲਈ ਕਿ $\equal[\eta]$, \ext{} ਲਈ ਬੰਦ ਹੈ, ਧਿਆਨ ਦਿਓ ਕਿ \ext{} ਨਿਯਮ ਨਾਲ ਕੱਢੇ ਕਿਸੇ ਵੀ $M
+  \equal N$ ਦਾ ਅਧਾਰ $Mx
+  \equal[\eta] Nx$ ਹੈ। ਫਿਰ $\equal$ ਦੇ ਇੱਕ ਨਿਯਮ ਤੋਂ $\lambd[x][Mx]
+  \equal[\eta] \lambd[x][Nx]$ ਮਿਲਦਾ ਹੈ। ਦੋਹਾਂ ਪਾਸਿਆਂ 'ਤੇ $\eta$ ਵਰਤਣ ਨਾਲ ਸਾਨੂੰ $M \equal[\eta] N$ ਮਿਲਦਾ ਹੈ।
+
+  ਇਸੇ ਤਰ੍ਹਾਂ ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ $\equal[ext]$ ਵਿੱਚ $\eta$ ਦਾ ਨਿਯਮ ਸ਼ਾਮਲ ਹੈ। ਕੋਈ ਵੀ ਪਦ $\lambd[x][Mx]$ ਅਤੇ $M$ ਲਓ ਜਿਹਨਾਂ ਲਈ $x \notin
+  FV(M)$ ਹੈ। ਸਾਨੂੰ $(\lambd[x][Mx])x \equal[\ext] Mx$ ਮਿਲਦਾ ਹੈ। ਇਸ ਤੋਂ \ext{} ਨਿਯਮ ਨਾਲ $\lambd[x][Mx] \equal[\ext] M$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\end{document}

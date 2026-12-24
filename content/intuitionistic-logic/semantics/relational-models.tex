@@ -1,0 +1,59 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sem}{rel}
+
+\olsection{\usetoken{P}{relational model}}
+
+ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਕਥਨ-ਤਰਕ ਲਈ ਪੱਕਾ ਅਰਥ-ਨਿਯਮ ਦੇਣ ਵਾਸਤੇ ਸਾਨੂੰ ਦੱਸਣਾ ਪਵੇਗਾ ਕਿ ਅਸੀਂ ਕਿਸਨੂੰ ਮਾਡਲ ਮੰਨਦੇ ਹਾਂ, ਤਾਂ ਜੋ ਉਸਦੇ ਹਵਾਲੇ ਨਾਲ !![obl]{formula}s ਨੂੰ ਪਰਖ ਸਕੀਏ। ਇਸ ਪਰਿਭਾਸ਼ਾ ਦੇ ਆਸਰੇ ਅਸੀਂ ਅਰਥਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਦੇ ਸਕਦੇ ਹਾਂ, ਜਿਵੇਂ ਵੈਧਤਾ ਅਤੇ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣਾ। ਅਜਿਹਾ ਇੱਕ ਅਰਥ-ਨਿਯਮ !![obl]{relational model}s ਤੋਂ ਮਿਲਦਾ ਹੈ।
+
+\begin{defn}
+  ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਕਥਨ-ਤਰਕ ਦਾ !!{relational model} (relational model) ਇੱਕ ਤਿੱਗੜੀ $\mModel{M} = \tuple{W, R, V}$ ਹੈ। ਇੱਥੇ ਇਹ ਸ਼ਰਤਾਂ ਹਨ:
+  \begin{enumerate}
+  \item $W$ ਇੱਕ ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ ਹੈ,
+  \item $R$, ਸਮੂਹ~$W$ 'ਤੇ ਇੱਕ ਅੰਸ਼ਕ ਕ੍ਰਮ ਹੈ (ਭਾਵ ਇੱਕ ਨਿੱਜਵਾਚਕ, ਪ੍ਰਤਿ-ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ), ਅਤੇ
+  \item $V$ ਅਜਿਹਾ ਫਲਨ ਹੈ ਜੋ ਹਰੇਕ !!{propositional variable}~$p$ ਨੂੰ ਸਮੂਹ~$W$ ਦਾ ਇੱਕ ਉਪ-ਸਮੂਹ ਦਿੰਦਾ ਹੈ। ਇਸਦੀ ਸ਼ਰਤ ਇਹ ਹੈ ਕਿ
+  \item $R$ ਦੇ ਨਾਲ ਅੱਗੇ ਵਧਣ 'ਤੇ $V$ ਕੁਝ ਨਹੀਂ ਗੁਆਉਂਦਾ (monotone), ਭਾਵ ਜੇਕਰ $w
+    \in V(p)$ ਅਤੇ $Rww'$ ਹੋਵੇ, ਤਾਂ $w' \in V(p)$।
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:true-at-w}
+  ਫ਼ਾਰਮੂਲੇ $!A$ ਦੇ \emph{ਮਾਡਲ $\mModel{M}$ ਦੀ ਦੁਨੀਆ $w$ ਵਿੱਚ ਸੱਚ ਹੋਣ} (being true at a world) ਨੂੰ ਅਸੀਂ $\mSat{M}{!A}[w]$ ਲਿਖਦੇ ਹਾਂ ਅਤੇ ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇੰਝ ਦਿੰਦੇ ਹਾਂ:
+  \begin{enumerate}
+  \item \indcase{!A}{p}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $w \in V(p)$।}
+  \item \indcase{!A}{\lfalse}{ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ $\mSat{M}{\indfrm}[w]$}।
+  \item \indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹੀ ਕੋਈ ਦੁਨੀਆ $w'$ ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ $Rww'$ ਅਤੇ $\mSat{M}{!B}[w']$ ਦੋਵੇਂ ਸੱਚ ਹੋਣ}।
+  \item \indcase{!A}{!B \land !C}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat{M}{!C}[w]$ ਦੋਵੇਂ ਸੱਚ ਹਨ}।
+  \item \indcase{!A}{!B \lor !C}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[w]$ ਜਾਂ $\mSat{M}{!C}[w]$ ਸੱਚ ਹੈ (ਜਾਂ ਦੋਵੇਂ)}।
+  \item \indcase{!A}{!B \lif !C}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਅਜਿਹੀ ਦੁਨੀਆ $w'$ ਲਈ, ਜਿਸ ਲਈ $Rww'$ ਹੈ, ਜਾਂ ਤਾਂ ਇਹ ਸੱਚ ਨਹੀਂ ਕਿ $\mSat{M}{!B}[w']$, ਜਾਂ $\mSat{M}{!C}[w']$ ਸੱਚ ਹੈ} (ਜਾਂ ਦੋਵੇਂ)।
+  \end{enumerate}
+  ਜੇਕਰ ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ $\mSat{M}{!A}[w]$, ਤਾਂ ਅਸੀਂ $\mSat/{M}{!A}[w]$ ਲਿਖਦੇ ਹਾਂ। ਜੇਕਰ $\Gamma$ ਫ਼ਾਰਮੂਲਿਆਂ ਦਾ ਸਮੂਹ ਹੈ, ਤਾਂ $\mSat{M}{\Gamma}[w]$ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਹਰੇਕ $!B \in \Gamma$ ਲਈ $\mSat{M}{!B}[w]$।
+\end{defn}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ \olref[int][sem][rel]{defn:true-at-w} ਮੁਤਾਬਕ
+  $\mSat{M}{\lnot !A}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!A \lif \lfalse}[w]$।
+\end{prob}
+
+\begin{prop}\ollabel{prop:true-monotonic}
+  ਸੰਬੰਧ~$R$ ਦੇ ਨਾਲ ਅੱਗੇ ਵਧਣ 'ਤੇ ਦੁਨੀਆਵਾਂ ਵਿੱਚ ਜੋ ਸੱਚ ਹੈ ਉਹ ਸੱਚ ਹੀ ਰਹਿੰਦਾ ਹੈ, ਭਾਵ ਜੇਕਰ
+  $\mSat{M}{!A}[w]$ ਅਤੇ $Rww'$, ਤਾਂ $\mSat{M}{!A}[w']$।
+\end{prop}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  \olref[int][sem][rel]{prop:true-monotonic} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\end{document}

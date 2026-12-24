@@ -1,0 +1,136 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: more-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{fil}{acc}
+
+\olsection{ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਅਤੇ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਦੇ ਗੁਣ}
+
+ਜਿਵੇਂ ਅਸੀਂ ਦੇਖਿਆ ਹੈ, ਸਰਵਵਿਆਪੀ, ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲੇ ਅਤੇ ਨਿੱਜਵਾਚਕ ਮਾਡਲਾਂ ਦੀਆਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ
+ਹਮੇਸ਼ਾ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਸਰਵਵਿਆਪੀ, ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲੀਆਂ ਅਤੇ ਨਿੱਜਵਾਚਕ ਹੁੰਦੀਆਂ ਹਨ। ਪਰ ਇਹ ਸੱਚ
+ਨਹੀਂ ਕਿ ਸਮਮਿਤਈ ਮਾਡਲ ਦੀ ਹਰੇਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਸਮਮਿਤਈ ਹੁੰਦੀ ਹੈ ਜਾਂ ਸਕਰਮਕ ਮਾਡਲ ਦੀ
+ਹਰੇਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਸਕਰਮਕ ਹੁੰਦੀ ਹੈ। ਫਿਰ ਵੀ, ਕੁਝ ਸਥਿਤੀਆਂ ਵਿੱਚ ਅਸੀਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ
+ਦੀ ਪਰਿਭਾਸ਼ਾ ਅਜਿਹੇ ਤਰੀਕੇ ਨਾਲ ਦੇ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹ ਗੱਲ ਸੱਚ ਹੋਵੇ। ਇਸ ਲਈ ਅਸੀਂ
+ਉਵੇਂ ਹੀ ਚੱਲਦੇ ਹਾਂ ਜਿਵੇਂ ਸਭ ਤੋਂ ਮੋਟੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਚੱਲੇ ਸੀ,
+ਪਰ~$R^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਕੁਝ ਹੋਰ ਸ਼ਰਤਾਂ ਜੋੜਦੇ ਹਾਂ। ਮੰਨ ਲਓ ਕਿ $\Gamma$
+ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ। ਮਾਡਲ $\mModel{M} =\tuple{W, R, V}$ ਦੀਆਂ ਦੁਨੀਆਵਾਂ
+$u$ ਅਤੇ $v$ ਵਿਚਕਾਰ \olref{tab:Cn-filtrations} ਵਿੱਚ ਦਿੱਤੇ ਸੰਬੰਧ~$C_i(u,v)$
+ਦੇਖੋ। ਇਹਨਾਂ ਸ਼ਰਤਾਂ ਨੂੰ ਵੱਖ-ਵੱਖ ਢੰਗਾਂ ਨਾਲ ਜੋੜ ਕੇ ਅਸੀਂ $R^*[u][v]$ ਦੀ ਪਰਿਭਾਸ਼ਾ
+ਦੇ ਸਕਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇ ਅਸੀਂ ਤੈਅ ਕਰੀਏ ਕਿ $R^*[u][v]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+ਜੇਕਰ ਸ਼ਰਤ $C_1(u,v)$ ਪੂਰੀ ਹੈ, ਤਾਂ ਸਾਨੂੰ ਬਿਲਕੁਲ ਸਭ ਤੋਂ ਮੋਟੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਮਿਲਦੀ ਹੈ।
+ਜੇ ਅਸੀਂ ਤੈਅ ਕਰੀਏ ਕਿ $R^*[u][v]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $C_1(u,v)$ ਅਤੇ $C_2(u, v)$
+ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹਨ, ਤਾਂ ਸਾਨੂੰ ਇੱਕ ਵੱਖਰੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਮਿਲਦੀ ਹੈ। ਇਹ ਸਭ ਤੋਂ
+ਮੋਟੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਨਾਲੋਂ ``ਵੱਧ ਬਰੀਕ'' ਹੈ, ਕਿਉਂਕਿ ਦੁਨੀਆਵਾਂ ਦੇ ਜਿੰਨੇ ਜੋੜੇ ਇਕੱਲੀ
+ਸ਼ਰਤ $C_1(u,v)$ ਪੂਰੀ ਕਰਦੇ ਹਨ, ਉਹਨਾਂ ਨਾਲੋਂ ਘੱਟ ਜੋੜੇ $C_1(u,v)$ ਅਤੇ $C_2(u,v)$
+ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦੇ ਹਨ।
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|ll|}
+    \hline
+    \multirow{2}{*}{$C_1(u,v)$:}
+    \iftag{prvBox}{&
+      ਜੇਕਰ $\Box!A \in \Gamma$ ਅਤੇ $\mSat{M}{\Box!A}[u]$,
+      ਤਾਂ $\mSat{M}{!A}[v]$;\iftag{prvDiamond}{ ਅਤੇ}{}\\}{}
+    \iftag{prvDiamond}{&
+      ਜੇਕਰ $\Diamond!A \in \Gamma$ ਅਤੇ $\mSat{M}{!A}[v]$,
+      ਤਾਂ $\mSat{M}{\Diamond!A}[u]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_2(u,v)$:}
+    \iftag{prvBox}{&
+      ਜੇਕਰ $\Box!A \in \Gamma$ ਅਤੇ $\mSat{M}{\Box!A}[v]$,
+      ਤਾਂ $\mSat{M}{!A}[u]$;\iftag{prvDiamond}{ ਅਤੇ}{}\\}{}
+    \iftag{prvDiamond}{&
+      ਜੇਕਰ $\Diamond!A \in \Gamma$ ਅਤੇ $\mSat{M}{!A}[u]$,
+      ਤਾਂ $\mSat{M}{\Diamond!A}[v]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_3(u,v)$:}
+    \iftag{prvBox}{&
+      ਜੇਕਰ $\Box!A \in \Gamma$ ਅਤੇ $\mSat{M}{\Box!A}[u]$,
+      ਤਾਂ $\mSat{M}{\Box!A}[v]$;\iftag{prvDiamond}{ ਅਤੇ}{}\\}{}
+    \iftag{prvDiamond}{&
+      ਜੇਕਰ $\Diamond!A \in \Gamma$ ਅਤੇ $\mSat{M}{\Diamond!A}[v]$,
+      ਤਾਂ $\mSat{M}{\Diamond!A}[u]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_4(u,v)$:}
+    \iftag{prvBox}{&
+      ਜੇਕਰ $\Box!A \in \Gamma$ ਅਤੇ $\mSat{M}{\Box!A}[v]$,
+      ਤਾਂ $\mSat{M}{\Box!A}[u]$;\iftag{prvDiamond}{ ਅਤੇ}{}\\}{}
+    \iftag{prvDiamond}{&
+      ਜੇਕਰ $\Diamond!A \in \Gamma$ ਅਤੇ $\mSat{M}{\Diamond!A}[u]$,
+      ਤਾਂ $\mSat{M}{\Diamond!A}[v]$; \\}{}
+    \hline
+    \end{tabular}
+  \caption{ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਲਈ ਸੰਭਵ ਦੁਨੀਆਵਾਂ ਉੱਤੇ ਸ਼ਰਤਾਂ।}
+  \ollabel{tab:Cn-filtrations}
+\end{table}
+
+\begin{thm}\ollabel{thm:more-filtrations}
+  ਮੰਨ ਲਓ ਕਿ $\mModel{M} =\tuple{W,R,V}$ ਇੱਕ ਮਾਡਲ ਹੈ ਅਤੇ $\Gamma$
+  ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ। ਮੰਨ ਲਓ ਕਿ $W^*$ ਅਤੇ $V^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ
+  \olref[fil]{defn:filtration} ਵਾਲੀ ਹੀ ਹੈ। ਤਾਂ:
+  \begin{enumerate}
+  \item ਮੰਨ ਲਓ ਕਿ $R^*[u][v]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $C_1(u, v) \land
+    C_2(u,v)$। ਤਾਂ $R^*$ ਸਮਮਿਤਈ ਹੈ, ਅਤੇ ਜੇਕਰ ਮਾਡਲ $\mModel{M}$ ਸਮਮਿਤਈ
+    ਹੈ, ਤਾਂ $\mModel{M^*} =
+    \tuple{W^*,R^*,V^*}$ ਇੱਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ।
+  \item ਮੰਨ ਲਓ ਕਿ $R^*[u][v]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $C_1(u, v)
+    \land C_3(u,v)$। ਤਾਂ $R^*$ ਸਕਰਮਕ ਹੈ, ਅਤੇ ਜੇਕਰ ਮਾਡਲ $\mModel{M}$
+    ਸਕਰਮਕ ਹੈ, ਤਾਂ $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ ਇੱਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ।
+  \item ਮੰਨ ਲਓ ਕਿ $R^*[u][v]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $C_1(u, v) \land C_2(u,v)
+    \land C_3(u,v) \land C_4(u,v)$। ਤਾਂ $R^*$ ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਹੈ, ਅਤੇ
+    ਜੇਕਰ ਮਾਡਲ $\mModel{M}$ ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਹੈ, ਤਾਂ
+    $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ ਇੱਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ।
+  \item ਮੰਨ ਲਓ ਕਿ $R^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ ਕਿ $R^*[u][v]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $C_1(u,
+    v) \land C_3(u,v) \land C_4(u,v)$। ਤਾਂ $R^*$ ਸਕਰਮਕ ਅਤੇ ਯੂਕਲਿਡੀ ਹੈ, ਅਤੇ
+    ਜੇਕਰ ਮਾਡਲ $\mModel{M}$ ਸਕਰਮਕ ਅਤੇ ਯੂਕਲਿਡੀ ਹੈ, ਤਾਂ
+    $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ ਇੱਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ।
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+    \item ਸਪਸ਼ਟ ਹੈ ਕਿ $R^*$ ਸਮਮਿਤਈ ਹੈ, ਕਿਉਂਕਿ $C_1(u,v)
+      \Leftrightarrow C_2(v,u)$ ਅਤੇ $C_2(u,v) \Leftrightarrow
+      C_1(v,u)$। ਸੋ ਸਿਰਫ਼ ਇਹ ਦਿਖਾਉਣਾ ਬਾਕੀ ਹੈ ਕਿ ਜੇਕਰ ਮਾਡਲ $\mModel{M}$
+      ਸਮਮਿਤਈ ਹੈ, ਤਾਂ $\mModel{M^*}$ ਸਮੂਹ~$\Gamma$ ਰਾਹੀਂ ਇੱਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ।
+      ਸ਼ਰਤ $C_1(u,v)$ ਤੋਂ ਇਹ ਪੱਕਾ ਹੈ ਕਿ
+      \iftag{prvBox}{%
+        \iftag{prvDiamond}{%
+          \olref[fil]{defn:filtration} ਦੀਆਂ
+          \olref[fil]{defn:filtration-R2} ਅਤੇ
+          \olref[fil]{defn:filtration-R3} ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ}{%
+          \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R2} ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ}}{%
+        \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R3} ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ}।
+      ਸੋ ਸਾਨੂੰ ਸਿਰਫ਼
+      \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1} ਦੀ ਸ਼ਰਤ
+      ਪਰਖਣੀ ਹੈ, ਭਾਵ ਇਹ ਕਿ ਜੇਕਰ $Ruv$, ਤਾਂ $R^*[u][v]$।
+
+      ਸੋ ਮੰਨ ਲਓ ਕਿ $Ruv$। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $R^*[u][v]$, ਸਾਨੂੰ ਦਿਖਾਉਣਾ
+      ਪਵੇਗਾ ਕਿ ਸ਼ਰਤਾਂ $C_1(u,v)$ ਅਤੇ $C_2(u,v)$ ਦੋਵੇਂ ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ।
+      ਸ਼ਰਤ $C_1$ ਲਈ: \iftag{prvBox}{ਜੇਕਰ $\Box!A
+        \in\Gamma$ ਅਤੇ $\mSat{M}{\Box!A}[u]$, ਤਾਂ $\mSat{M}{!A}[v]$ ਵੀ ਹੈ
+        (ਕਿਉਂਕਿ $Ruv$)।\iftag{prvDiamond}{ ਇਸੇ ਤਰ੍ਹਾਂ,
+        }{}}{}\iftag{prvDiamond}{ਜੇਕਰ $\Diamond!A \in \Gamma$ ਅਤੇ
+        $\mSat{M}{!A}[v]$, ਤਾਂ ਕਿਉਂਕਿ $Ruv$, ਇਸ ਲਈ $\mSat{M}{\Diamond!A}[u]$।}{}
+      ਸ਼ਰਤ $C_2$ ਲਈ: \iftag{prvBox}{ਜੇਕਰ $\Box!A \in \Gamma$ ਅਤੇ
+        $\mSat{M}{\Box!A}[v]$, ਤਾਂ $Ruv$ ਤੋਂ, ਸਮਮਿਤਈ ਹੋਣ ਕਰਕੇ, $Rvu$
+        ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ $\mSat{M}{!A}[u]$।\iftag{prvDiamond}{ ਇਸੇ ਤਰ੍ਹਾਂ,
+        }{}}{}\iftag{prvDiamond}{ਜੇਕਰ $\Diamond!A \in\Gamma$ ਅਤੇ
+        $\mSat{M}{!A}[u]$, ਤਾਂ $\mSat{M}{\Diamond!A}[v]$ (ਕਿਉਂਕਿ
+        ਸਮਮਿਤਈ ਹੋਣ ਕਰਕੇ $Rvu$ ਹੈ)।}{}
+    \item ਸਵਾਲ।
+    \item ਸਵਾਲ।
+    \item ਸਵਾਲ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[nml][fil][acc]{thm:more-filtrations} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\end{document}

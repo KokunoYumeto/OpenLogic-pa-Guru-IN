@@ -1,0 +1,99 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{inf}{luk}
+
+\olsection{ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ}
+
+\begin{editorial}
+  ਇਹ ਅਨੰਤ ਮੁੱਲਾਂ ਵਾਲੇ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ ਬਾਰੇ ਸੈਕਸ਼ਨ ਦਾ ਛੋਟਾ ਜਿਹਾ ``ਮੁੱਢਲਾ ਖਰੜਾ'' ਹੈ।
+\end{editorial}
+
+\begin{defn}\ollabel{def:lukasiewicz}
+ਅਨੰਤ ਮੁੱਲਾਂ ਵਾਲੇ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ~$\LogLuk[\infty]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਇਹ ਮੈਟ੍ਰਿਕਸ ਵਰਤਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+  \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V_\infty$।
+  \item ਸਿਰਫ਼ $1$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਭਾਵ $V^+ = \{1\}$।
+  \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਇਹ ਹਨ:
+\begin{align*}
+    \tf{\lnot}[\LogLuk](x) & = 1 - x\\
+    \tf{\land}[\LogLuk](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogLuk](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogLuk](x,y) & = \min(1,1-(x-y)) = \begin{cases}
+      1 & \text{ਜੇਕਰ } x \le y\\
+      1-(x-y) & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ।}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+$m$ ਮੁੱਲਾਂ ਵਾਲੇ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹੀ ਹੈ, ਬੱਸ $V = V_m$ ਰੱਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{prop}
+  \olref[thr][luk]{def:lukasiewicz} ਵਿੱਚ ਜਿਸ ਤਰਕ $\LogLuk[3]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਹੈ, ਉਹ ਬਿਲਕੁਲ ਉਹੀ ਤਰਕ $\LogLuk[3]$ ਹੈ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ \olref{def:lukasiewicz} ਵਿੱਚ ਦਿੱਤੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਸੰਯੋਜਕਾਂ ਲਈ \olref[thr][luk]{def:lukasiewicz} ਵਿੱਚ ਦਿੱਤੀਆਂ ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਨੂੰ \olref{def:lukasiewicz} ਦੀਆਂ ਸਮੀਕਰਨਾਂ ਤੋਂ ਬਣਦੀਆਂ ਸਾਰਣੀਆਂ ਨਾਲ ਮਿਲਾ ਕੇ ਇਹ ਦੇਖ ਸਕਦੇ ਹਾਂ:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $1/2$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $1/2$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:luk-infty-m}
+  ਜੇਕਰ $\Gamma \Entails[\LogLuk[\infty]] !B$, ਤਾਂ ਹਰੇਕ~$m \ge 2$ ਲਈ $\Gamma
+  \Entails[\LogLuk[m]] !B$।
+\end{prop}
+
+\begin{proof}
+  ਸਵਾਲ।
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][inf][luk]{prop:luk-infty-m} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+ਅਸਲ ਵਿੱਚ, ਵਿਲੋਮ ਵੀ ਸੱਚ ਹੈ।
+
+ਅਨੰਤ ਮੁੱਲਾਂ ਵਾਲਾ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ ਸਭ ਤੋਂ ਵੱਧ ਪ੍ਰਚਲਿਤ ਫ਼ਜ਼ੀ ਤਰਕ ਹੈ। ਫ਼ਜ਼ੀ ਤਰਕ ਬਾਰੇ ਲਿਖਤਾਂ ਵਿੱਚ ਅਕਸਰ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੀ ਪਰਿਭਾਸ਼ਾ $\lnot !A \lor !B$ ਵਜੋਂ ਦਿੰਦੇ ਹਨ। ਇੰਝ ਕਰਨ ਨਾਲ ਅਨੰਤ ਮੁੱਲਾਂ ਵਾਲਾ ਮਜ਼ਬੂਤ ਕਲੇਨੀ ਤਰਕ ਮਿਲੇਗਾ।
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ $(p \lif q) \lor (q \lif p)$ ਤਰਕ~$\LogLuk[\infty]$ ਦਾ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ।
+\end{prob}
+
+\end{document}

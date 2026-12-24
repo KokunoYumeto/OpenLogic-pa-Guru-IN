@@ -1,0 +1,50 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-axd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sc}{sax}
+
+\olsection{ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ \usetoken{obl p}{derivation} ਦੀ ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{editorial}
+  ਭਰੋਸੇਯੋਗਤਾ ਦਾ ਸਬੂਤ ਇਸ ਗੱਲ 'ਤੇ ਟਿਕਿਆ ਹੈ ਕਿ ਸਾਰੇ ਸਵੈ-ਸਿੱਧ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਵੈਧ ਹਨ; ਇਹ ਅਜੇ ਸਿੱਧ ਕਰਨਾ ਬਾਕੀ ਹੈ, ਜਿਵੇਂ ਅਰਥ-ਵਿਗਿਆਨ ਵਾਲੇ ਅਧਿਆਇ ਵਿੱਚ।
+\end{editorial}
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+  \ollabel{thm:soundness}
+  ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $ \Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof}
+  ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $\Gamma \Entails !A$।
+  ਅਸੀਂ ਸਮੂਹ~$\Gamma$ ਤੋਂ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ !![obl]{derivation} ਵਿੱਚ !![obl]{formula}s ਦੀ ਗਿਣਤੀ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਸਬੂਤ ਦਿੰਦੇ ਹਾਂ। ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਜੇਕਰ $!A_1$,
+  \dots, $!A_n = !A$ ਸਮੂਹ~$\Gamma$ ਤੋਂ ਇੱਕ !!{derivation} ਹੈ, ਤਾਂ $\Gamma
+  \Entails !A_n$। ਧਿਆਨ ਦਿਓ ਕਿ ਜੇਕਰ $!A_1$, \dots, $!A_n$ ਇੱਕ !!{derivation} ਹੈ, ਤਾਂ ਕਿਸੇ ਵੀ $k<n$ ਲਈ $!A_1$, \dots, $!A_k$ ਵੀ ਇੱਕ !!{derivation} ਹੈ।
+
+  ਲੰਬਾਈ~$0$ ਦਾ ਕੋਈ !!{derivation} ਨਹੀਂ ਹੈ, ਇਸ ਲਈ $n=0$ ਲਈ ਦਾਅਵਾ ਖਾਲੀ ਹੋਣ ਕਰਕੇ ਸੱਚ ਹੈ। ਸੋ $<n$ ਲੰਬਾਈ ਵਾਲੇ ਸਾਰੇ !![obl]{derivation}s ਲਈ ਦਾਅਵਾ ਸੱਚ ਹੈ। ਅਸੀਂ ਇਸ ਹਿਸਾਬ ਨਾਲ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ ਕਿ~$!A_n$ ਨੂੰ ਕੀ ਸਹੀ ਠਹਿਰਾਉਂਦਾ ਹੈ।
+
+  \begin{enumerate}
+  \item ਫ਼ਾਰਮੂਲਾ $!A_n$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ। ਸਾਰੇ ਸਵੈ-ਸਿੱਧ ਵੈਧ ਹਨ, ਇਸ ਲਈ ਕਿਸੇ ਵੀ ਸਮੂਹ~$\Gamma$ ਲਈ $\Gamma \Entails
+    !A_n$।
+  \item $!A_n \in \Gamma$। ਫਿਰ ਕਿਸੇ ਵੀ ਮਾਡਲ $\mModel{M}$ ਅਤੇ ਦੁਨੀਆ $w$ ਲਈ, ਜੇਕਰ
+    $\mSat{M}{\Gamma}[w]$, ਤਾਂ ਸਪਸ਼ਟ ਹੈ ਕਿ $\mSat{M}{!A_n}[w]$,
+    ਭਾਵ $\Gamma \Entails !A$।
+  \item ਫ਼ਾਰਮੂਲਾ $!A_n$ ਸਾਨੂੰ $!A_i$ ਅਤੇ $!A_j \ident !A_i \lif
+    !A_n$ ਤੋਂ \MP{} ਨਾਲ ਮਿਲਦਾ ਹੈ। ਅਨੁਕ੍ਰਮ $!A_1$, \dots, $!A_i$ ਅਤੇ ਅਨੁਕ੍ਰਮ $!A_1$, \dots, $!A_j$ ਦੋਵੇਂ ਸਮੂਹ~$\Gamma$ ਤੋਂ !!{derivation}s ਹਨ, ਇਸ ਲਈ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma
+    \Entails !A_i$ ਅਤੇ $\Gamma \Entails !A_i \lif !A_n$।
+
+    ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[w]$। ਕਿਉਂਕਿ $\mSat{M}{\Gamma}[w]$ ਅਤੇ
+    $\Gamma \Entails !A_i \lif !A_n$, ਇਸ ਲਈ $\mSat{M}{!A_i \lif
+      !A_n}[w]$। ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਹਰੇਕ ਅਜਿਹੀ ਦੁਨੀਆ $w'$ ਲਈ, ਜਿਸ ਲਈ
+    $Rww'$ ਹੈ, ਜੇਕਰ $\mSat{M}{!A_i}[w']$, ਤਾਂ $\mSat{M}{!A_n}[w']$। ਕਿਉਂਕਿ
+    $R$ ਨਿੱਜਵਾਚਕ ਹੈ, ਇਸ ਲਈ ਦੁਨੀਆ $w$ ਉਹਨਾਂ ਦੁਨੀਆਵਾਂ $w'$ ਵਿੱਚੋਂ ਇੱਕ ਹੈ ਜਿਹਨਾਂ ਲਈ $Rww'$ ਹੈ। ਭਾਵ, ਜੇਕਰ $\mSat{M}{!A_i}[w]$, ਤਾਂ $\mSat{M}{!A_n}[w]$। ਕਿਉਂਕਿ
+    $\Gamma \Entails !A_i$, ਇਸ ਲਈ $\mSat{M}{!A_i}[w]$। ਸੋ,
+    $\mSat{M}{!A_n}[w]$, ਅਤੇ ਇਹੀ ਅਸੀਂ ਦਿਖਾਉਣਾ ਸੀ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

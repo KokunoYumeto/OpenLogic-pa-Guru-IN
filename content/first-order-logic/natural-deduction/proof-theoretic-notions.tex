@@ -1,0 +1,131 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{ntd}{ptn}}
+      {\olfileid[pa]{pl}{ntd}{ptn}}
+
+\olsection{ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ}
+
+\begin{editorial}
+ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਕੁਦਰਤੀ ਨਿਗਮਨ ਲਈ ਕੱਢੇ ਜਾ ਸਕਣ ਦੇ ਸੰਬੰਧ ਅਤੇ ਅਵਿਰੋਧੀ ਹੋਣ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਇਕੱਠੀਆਂ ਦਿੱਤੀਆਂ ਹਨ।
+\end{editorial}
+
+\begin{explain}
+ਜਿਵੇਂ ਅਸੀਂ ਅਰਥਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਕਈ ਅਹਿਮ ਗੱਲਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਸੀ (ਵੈਧਤਾ, ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣਾ, ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣਾ), ਉਵੇਂ ਹੁਣ ਅਸੀਂ ਉਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ \emph{ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ} (proof-theoretic notions) ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਵਾਂਗੇ। ਇਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ 'ਤੇ ਨਹੀਂ ਟਿਕੀ ਕਿ !!{sentence}s, !![obl]{structure}s ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ ਜਾਂ ਨਹੀਂ। ਇਹ ਇਸ 'ਤੇ ਟਿਕੀ ਹੈ ਕਿ ਕੁਝ ਖ਼ਾਸ !!{sentence}s ਦੂਜੇ ਵਾਕਾਂ ਤੋਂ !!{derivable}s ਹਨ ਜਾਂ ਨਹੀਂ। ਇਹ ਇੱਕ ਅਹਿਮ ਖੋਜ ਸੀ ਕਿ ਦੋਹਾਂ ਤਰੀਕਿਆਂ ਨਾਲ ਇੱਕੋ ਗੱਲ ਤੈਅ ਹੁੰਦੀ ਹੈ। \emph{ਭਰੋਸੇਯੋਗਤਾ} ਅਤੇ \emph{ਪੂਰਨਤਾ} ਦੀਆਂ ਥਿਊਰਮਾਂ (soundness and completeness theorems) ਇਹੀ ਗੱਲ ਕਹਿੰਦੀਆਂ ਹਨ।
+\end{explain}
+
+
+\begin{defn}[ਥਿਊਰਮਾਂ]
+ਜੇਕਰ ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ !![obl]{sentence}~$!A$ ਦਾ ਅਜਿਹਾ !!{derivation} ਹੋਵੇ ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਪਰਿਕਲਪਨਾ !![f]{discharged} ਹੋਵੇ, ਤਾਂ $!A$ ਇੱਕ \emph{ਥਿਊਰਮ} (theorem) ਹੈ। ਜੇਕਰ $!A$ ਥਿਊਰਮ ਹੈ, ਤਾਂ ਅਸੀਂ $\Proves !A$ ਲਿਖਦੇ ਹਾਂ, ਅਤੇ ਜੇਕਰ ਥਿਊਰਮ ਨਹੀਂ ਹੈ, ਤਾਂ $\Proves/ !A$।
+\end{defn}
+
+\begin{defn}[!!{derivability}]
+ਜੇਕਰ ਅਜਿਹਾ !!{derivation} ਹੋਵੇ ਜਿਸਦਾ ਸਿੱਟਾ~$!A$ ਹੈ ਅਤੇ ਜਿਸਦੀ ਹਰੇਕ ਪਰਿਕਲਪਨਾ ਜਾਂ ਤਾਂ !![f]{discharged} ਹੈ ਜਾਂ~$\Gamma$ ਵਿੱਚ ਹੈ, ਤਾਂ !!{sentence} $!A$, !![obl]{sentence}s ਦੇ ਸਮੂਹ~$\Gamma$ \emph{ਤੋਂ !!{derivable} ਹੈ} (derivable)। ਇਸਨੂੰ $\Gamma \Proves !A$ ਲਿਖਦੇ ਹਾਂ। ਜੇਕਰ $!A$ ਨੂੰ $\Gamma$ ਤੋਂ ਨਹੀਂ ਕੱਢਿਆ ਜਾ ਸਕਦਾ, ਤਾਂ ਅਸੀਂ $\Gamma \Proves/ !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}[ਅਵਿਰੋਧੀ ਹੋਣਾ]
+!![obl]{sentence}s ਦਾ ਸਮੂਹ~$\Gamma$ \emph{ਸਵੈ-ਵਿਰੋਧੀ} (inconsistent) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma
+\Proves \lfalse$। ਜੇਕਰ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਨਹੀਂ ਹੈ, ਭਾਵ $\Gamma \Proves/ \lfalse$, ਤਾਂ ਅਸੀਂ ਉਸਨੂੰ \emph{ਅਵਿਰੋਧੀ} (consistent) ਕਹਿੰਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{prop}[ਨਿੱਜਵਾਚਕ ਹੋਣਾ]
+\ollabel{prop:reflexivity}
+ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\Gamma \Proves !A$।
+\end{prop}
+
+\begin{proof}
+ਇਕੱਲੀ ਪਰਿਕਲਪਨਾ $!A$ ਹੀ~$!A$ ਦਾ ਇੱਕ !!{derivation} ਹੈ ਜਿਸਦੀ ਹਰੇਕ !![f]{undischarged} ਪਰਿਕਲਪਨਾ (ਭਾਵ $!A$)~$\Gamma$ ਵਿੱਚ ਹੈ।
+\end{proof}
+  
+
+\begin{prop}[ਨਾ ਘਟਣ ਦਾ ਗੁਣ]
+\ollabel{prop:monotonicity}
+ਜੇਕਰ $\Gamma \subseteq \Delta$ ਅਤੇ $\Gamma \Proves !A$, ਤਾਂ $\Delta
+\Proves !A$।
+\end{prop}
+
+\begin{proof}
+$\Gamma$ ਤੋਂ $!A$ ਦਾ ਕੋਈ ਵੀ !!{derivation},~$\Delta$ ਤੋਂ $!A$ ਦਾ ਵੀ !!{derivation} ਹੈ।
+\end{proof}
+
+\begin{prop}[ਸਕਰਮਕ ਹੋਣਾ]
+\ollabel{prop:transitivity}
+ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\{!A\} \cup \Delta \Proves
+!B$, ਤਾਂ $\Gamma \cup \Delta \Proves !B$।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ~$!A$ ਦਾ ਅਜਿਹਾ !!{derivation}~$\delta_0$ ਹੈ ਜਿਸਦੀਆਂ ਸਾਰੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma$ ਵਿੱਚ ਹਨ। ਜੇਕਰ $\{!A\} \cup
+\Delta \Proves !B$, ਤਾਂ~$!B$ ਦਾ ਅਜਿਹਾ !!{derivation}~$\delta_1$ ਹੈ ਜਿਸਦੀਆਂ ਸਾਰੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\{!A\} \cup \Delta$ ਵਿੱਚ ਹਨ। ਹੁਣ ਇਹ ਦੇਖੋ:
+\begin{prooftree}
+  \AxiomC{$\Delta, \Discharge{!A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lif}}
+  \BinaryInfC{$!B$}
+\end{prooftree}
+ਹੁਣ ਸਾਰੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ $\Gamma \cup
+\Delta$ ਵਿੱਚ ਹਨ। ਸੋ ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma \cup \Delta \Proves !B$।
+\end{proof}
+
+ਜੇਕਰ $\Gamma = \{!A_1, !A_2, \ldots, !A_k\}$ ਇੱਕ ਸੀਮਿਤ ਸਮੂਹ ਹੋਵੇ, ਤਾਂ $\Gamma \Proves !B$ ਨੂੰ ਅਸੀਂ ਸੌਖੇ ਢੰਗ ਨਾਲ $!A_1,!A_2,\ldots,!A_k \Proves !B$ ਲਿਖ ਸਕਦੇ ਹਾਂ। ਖ਼ਾਸ ਕਰਕੇ $!A \Proves !B$ ਦਾ ਮਤਲਬ ਹੈ ਕਿ $\{!A\} \Proves !B$।
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $!A
+\Proves !B$, ਤਾਂ $\Gamma \Proves !B$। ਇਸ ਤੋਂ ਇਹ ਵੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜੇਕਰ $!A_1,
+\dots, !A_n \Proves !B$ ਅਤੇ ਹਰੇਕ~$i$ ਲਈ $\Gamma \Proves !A_i$, ਤਾਂ $\Gamma \Proves !B$।
+
+\begin{prop}
+\ollabel{prop:incons}
+ਹੇਠਲੀਆਂ ਗੱਲਾਂ ਜਾਂ ਤਾਂ ਇਕੱਠੀਆਂ ਸੱਚ ਹਨ ਜਾਂ ਇਕੱਠੀਆਂ ਝੂਠ ਹਨ।
+    \begin{enumerate}
+      \item ਸਮੂਹ \( \Gamma \) ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+      \item ਹਰੇਕ !!{sentence}~\( {!A} \) ਲਈ \( \Gamma \Proves {!A} \)।
+      \item ਘੱਟੋ-ਘੱਟ ਇੱਕ !!{sentence}~\( {!A} \) ਲਈ \( \Gamma \Proves {!A} \) ਅਤੇ \( \Gamma \Proves \lnot {!A} \)।
+    \end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][ntd][ptn]{prop:incons} ਨੂੰ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][ntd][ptn]{prop:incons} ਨੂੰ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{prop}[ਕੰਪੈਕਟਨੈੱਸ]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0
+    \subseteq \Gamma$ ਹੈ ਜਿਸ ਲਈ $\Gamma_0 \Proves !A$।
+  \item ਜੇਕਰ~$\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ~$\Gamma$ ਤੋਂ~$!A$ ਦਾ ਇੱਕ !!{derivation}~$\delta$ ਹੈ। ਮੰਨ ਲਓ $\Gamma_0$,~$\delta$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਸਮੂਹ ਹੈ। ਹਰੇਕ !!{derivation} ਸੀਮਿਤ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ $\Gamma_0$ ਵਿੱਚ ਸਿਰਫ਼ ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ !!{sentence}s ਹੋ ਸਕਦੇ ਹਨ। ਸੋ $\delta$ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Gamma_0 \subseteq \Gamma$ ਤੋਂ~$!A$ ਦਾ ਇੱਕ !!{derivation} ਹੈ।
+    \item ਇਹ ਖ਼ਾਸ ਸਥਿਤੀ $!A
+      \ident \lfalse$ ਲਈ (1) ਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

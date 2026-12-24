@@ -1,0 +1,485 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-topmost
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{cut}{top}
+
+\olsection{ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਕੱਟ ਹਟਾਉਣਾ}
+
+\begin{defn}
+ਇੱਕ ਅਜਿਹਾ !!{proof}~$\pi$ ਦੇਖੋ ਜੋ \CutCS{} ਦੇ ਇੱਕ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਅਤੇ ਜਿਸ ਵਿੱਚ \CutCS{} ਦਾ ਕੋਈ ਹੋਰ ਕਦਮ ਨਹੀਂ ਹੈ। $\pi$ ਦੀ \emph{ਕੱਟ ਦੀ ਉਚਾਈ} (cut height) $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2}$ ਹੈ। $\pi$ ਦਾ \emph{ਕੱਟ ਦਾ ਰੈਂਕ} (cut rank) $\cutrank{\pi} = \depth{!A}$ ਹੈ।
+\end{defn}
+
+\begin{lem}\ollabel{lem:cut-adm-G3c}
+\CutCS{} ਦਾ ਨਿਯਮ \Log{G3c} ਵਿੱਚ ਜਾਇਜ਼ ਹੈ। ਭਾਵ, ਜੇਕਰ $\pi$ ਇੱਕ !!{proof} ਹੈ ਜੋ ਸਿਰਫ਼ ਇੱਕ~\CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਬਾਕੀ ਸਿਰਫ਼~$\Log{G3c}$ ਦੇ ਨਿਯਮ ਵਰਤਦਾ ਹੈ, ਤਾਂ ਉਸੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ \Log{G3c} ਵਿੱਚ ਇੱਕ !!{proof}~$\pi'$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਸਬੂਤ ਕੱਟ ਦੀ !!{height} ਅਤੇ ਰੈਂਕ 'ਤੇ ਦੋਹਰੇ ਆਗਮਨ ਨਾਲ ਹੈ। !!{proof}~$\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+ਪਹਿਲਾ ਕਦਮ: $\cheight{\pi} = 0$ ਅਤੇ $\cutrank{\pi} = 0$। ਕਿਉਂਕਿ $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2} = 0$, ਇਸ ਲਈ $\Gamma
+\Sequent \Delta, !A$ ਅਤੇ $!A, \Gamma \Sequent \Delta$ ਦੋਵੇਂ ਸਵੈ-ਸਿੱਧ ਹਨ। ਦੋ ਸਥਿਤੀਆਂ ਹਨ: (a)~ਜਾਂ ਤਾਂ $!A$ ਦੋਹਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ, ਜਾਂ (b)~$!A$ ਦੋਹਾਂ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਅਸੀਂ ਹੇਠਾਂ ਦੋਹਾਂ ਸਥਿਤੀਆਂ ਵਿੱਚ ਦਿਖਾਵਾਂਗੇ ਕਿ $\Gamma \Sequent \Delta$ ਸਵੈ-ਸਿੱਧ ਹੋਣਾ ਹੀ ਹੈ (ਅਤੇ ਇਸ ਲਈ ਸਾਨੂੰ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ)।
+
+ਹੁਣ ਅਸੀਂ ਕਈ ਸੰਭਵ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਾਂਗੇ: ਕੀ $\pi_1$ ਅਤੇ $\pi_2$ ਸਵੈ-ਸਿੱਧ ਹਨ ਜਾਂ ਕਿਸੇ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ, ਅਤੇ ਕੀ~$!A$ ਉਸ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਸਥਿਤੀਆਂ A ਅਤੇ~B ਵਿੱਚ ਪਹਿਲਾ ਕਦਮ ਆ ਜਾਂਦਾ ਹੈ। ਆਗਮਨ ਕਦਮ ਵਿੱਚ ਅਸੀਂ ਮੰਨਦੇ ਹਾਂ ਕਿ $\cheight{\pi} > 0$ ਜਾਂ $\cutrank{\pi} > 0$ (ਜਾਂ ਦੋਵੇਂ)। ਅਸੀਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਭਾਵ, ਅਸੀਂ ਆਖ਼ਰੀ~\CutCS{} ਨੂੰ ਅਜਿਹੇ ਕਿਸੇ ਵੀ !![obl]{proof} ਵਿੱਚੋਂ ਹਟਾ ਸਕਦੇ ਹਾਂ ਜੋ ਸਿਰਫ਼ ਇੱਕ~\CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਜਿਸਦਾ ਜਾਂ ਤਾਂ ਕੱਟ ਦਾ ਰੈਂਕ $= \cutrank{\pi}$ ਅਤੇ ਕੱਟ ਦੀ !!{height} $< \cheight{\pi}$ ਹੈ, ਜਾਂ ਕੱਟ ਦਾ ਰੈਂਕ~$<
+\cutrank{\pi}$ ਹੈ। $\cheight{\pi} = 0$ ਵਾਲੀ ਸਥਿਤੀ (ਦੋਵੇਂ ਅਧਾਰ ਸਵੈ-ਸਿੱਧ ਹਨ) ਸਥਿਤੀਆਂ~A ਅਤੇ~B ਵਿੱਚ ਆ ਜਾਂਦੀ ਹੈ। $\cheight{\pi} >
+0$ ਵਾਲੀਆਂ ਸਥਿਤੀਆਂ C--D ਵਿੱਚ ਆ ਜਾਂਦੀਆਂ ਹਨ।
+
+\paragraph{ਸਥਿਤੀ A:}
+ਅਜਿਹਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫ਼ਾਰਮੂਲਾ $!B$ ਹੈ ਜੋ $\Gamma$ ਅਤੇ~$\Delta$ ਦੋਹਾਂ ਵਿੱਚ ਆਉਂਦਾ ਹੈ।
+ਤਾਂ $\Gamma \Sequent \Delta$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ (ਜੇਕਰ~$!B$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ), ਜਾਂ \olref[seq][ex]{prop:G3c-axioms} ਤੋਂ \Log{G3c} ਵਿੱਚ \CutCS{} ਤੋਂ ਬਿਨਾਂ ਉਸਦਾ ਇੱਕ !!{proof}~$\pi'$ ਹੈ। ਇਸ ਵਿੱਚ ਪਹਿਲੇ ਕਦਮ ਦੀ ਸਥਿਤੀ~(a) ਆ ਜਾਂਦੀ ਹੈ: ਜੇਕਰ $\Gamma
+\Sequent \Delta, !A$ ਵਿੱਚ ਜਾਂ $!A, \Gamma \Sequent \Delta$ ਵਿੱਚ $!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ ਅਤੇ ਇਹ ਦੋਵੇਂ ਸਵੈ-ਸਿੱਧ ਹਨ, ਤਾਂ $\Gamma$ ਅਤੇ~$\Delta$ ਦੋਹਾਂ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਹੋਰ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ~$!B$ ਹੋਣਾ ਹੀ ਹੈ। ਇਸ ਵਿੱਚ ਆਗਮਨ ਕਦਮ ਦੀ ਉਹ ਸਥਿਤੀ ਵੀ ਆ ਜਾਂਦੀ ਹੈ ਜਿੱਥੇ ਅਧਾਰਾਂ ਵਿੱਚੋਂ ਇੱਕ ਅਜਿਹਾ ਸਵੈ-ਸਿੱਧ ਹੈ ਜਿਸ ਵਿੱਚ $!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ (ਭਾਵੇਂ ਦੂਜਾ ਅਧਾਰ ਕਿਸੇ ਨਿਯਮ ਦਾ ਸਿੱਟਾ ਹੋਵੇ)।
+
+\paragraph{ਸਥਿਤੀ B:} ਦੋਵੇਂ ਅਧਾਰ ਸਵੈ-ਸਿੱਧ ਹਨ ਅਤੇ $!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਖੱਬਾ ਅਧਾਰ $\Gamma \Sequent
+\Delta, !A$ ਦੇਖੋ। ਕਿਉਂਕਿ $!A$ ਮੁੱਖ ਹੈ, ਇਸ ਲਈ ਇਹ $\Gamma$ ਵਿੱਚ ਆਉਣਾ ਹੀ ਹੈ (ਨਹੀਂ ਤਾਂ $\Gamma \Sequent \Delta, !A$ ਸਵੈ-ਸਿੱਧ ਨਾ ਹੁੰਦਾ)। ਇਸੇ ਤਰ੍ਹਾਂ, $!A$, $\Delta$ ਵਿੱਚ ਵੀ ਆਉਣਾ ਹੀ ਹੈ, ਨਹੀਂ ਤਾਂ $!A, \Gamma \Sequent \Delta$ ਸਵੈ-ਸਿੱਧ ਨਾ ਹੁੰਦਾ। ਇਸ ਤਰ੍ਹਾਂ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ $\Gamma$ ਅਤੇ $\Delta$ ਦੋਹਾਂ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਭਾਵ $\Gamma \Sequent \Delta$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ। ਇਹ ਪਹਿਲੇ ਕਦਮ ਦੀ ਸਥਿਤੀ~(b) ਹੈ।
+
+\begin{center}
+ਸਥਿਤੀਆਂ A ਅਤੇ B ਨੂੰ ਦੇਖਣ ਦਾ ਇੱਕ ਹੋਰ ਤਰੀਕਾ
+\end{center}
+
+\paragraph{ਸਥਿਤੀ A:} ਕੱਟ ਦੇ ਅਧਾਰਾਂ ਵਿੱਚੋਂ ਇੱਕ $!C, \Gamma' \Sequent \Delta', !C$ ਦੀ ਸ਼ਕਲ ਦਾ ਸਵੈ-ਸਿੱਧ ਹੈ, ਜਿੱਥੇ~$!C$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਜੇਕਰ $!C$, ਕੱਟ-!!{formula}~$!A$ ਨਹੀਂ ਹੈ, ਤਾਂ $!C$, $\Gamma$ ਅਤੇ~$\Delta$ ਦੋਹਾਂ ਵਿੱਚ ਆਉਣਾ ਹੀ ਹੈ। ਉਸ ਸਥਿਤੀ ਵਿੱਚ $\Gamma \Sequent \Delta$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ ਅਤੇ ਅਸੀਂ ਇਸਨੂੰ~$\pi'$ ਲੈ ਸਕਦੇ ਹਾਂ। ਜੇਕਰ $!C \ident !A$ ਕੱਟ-!!{formula} ਹੈ, ਤਾਂ ਜਾਂ ਤਾਂ (ਜੇਕਰ ਖੱਬਾ ਅਧਾਰ ਸਵੈ-ਸਿੱਧ ਹੈ) $!A \in \Gamma$ ਅਤੇ $\Gamma = \Gamma', !A$, ਜਾਂ (ਜੇਕਰ ਸੱਜਾ ਅਧਾਰ ਸਵੈ-ਸਿੱਧ ਹੈ) $!A \in
+\Delta$ ਅਤੇ $\Delta = \Delta', !A$। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $\pi_2$, $!A, !A, \Gamma' \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof} ਹੈ, ਅਤੇ \LeftR{\Contraction} ਦੇ ਜਾਇਜ਼ ਹੋਣ ਤੋਂ (\olref[seq][inv]{prop:G3c-cont-adm}) $\Gamma \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof} ਹੈ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ $\pi_2$, $\Gamma \Sequent \Delta', !A, !A$ ਦਾ ਇੱਕ !!{proof} ਹੈ, ਅਤੇ \RightR{\Contraction} ਦੇ ਜਾਇਜ਼ ਹੋਣ ਤੋਂ ਸਾਨੂੰ $\Gamma \Sequent
+\Delta$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ।
+
+\paragraph{ਸਥਿਤੀ B:} ਅਧਾਰਾਂ ਵਿੱਚੋਂ ਇੱਕ~$\lfalse, \Gamma' \Sequent \Delta'$ ਦੀ ਸ਼ਕਲ ਦਾ ਸਵੈ-ਸਿੱਧ ਹੈ। ਜੇਕਰ ਖੱਬਾ ਅਧਾਰ ਅਜਿਹਾ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $\lfalse \in \Gamma$ ਅਤੇ $\Gamma \Sequent \Delta$ ਵੀ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ। ਜੇਕਰ ਸੱਜਾ ਅਧਾਰ ਅਜਿਹਾ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ ਜਾਂ ਤਾਂ $\lfalse \in \Gamma$ (ਜਿਸ ਸਥਿਤੀ ਵਿੱਚ $\Gamma \Sequent \Delta$ ਫਿਰ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ), ਜਾਂ $!A \ident \lfalse$। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ $\pi_1$, $\Gamma \Sequent \Delta, \lfalse$ ਦਾ ਇੱਕ !!{proof} ਹੈ। ਅਸੀਂ~$\pi_1$ ਦੇ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੇ ਸੱਜੇ ਹਿੱਸੇ ਵਿੱਚੋਂ~$\lfalse$ ਦੀ ਇੱਕ ਕਾਪੀ ਮਿਟਾ ਕੇ ਇਸਨੂੰ~$\Gamma \Sequent \Delta$ ਦੇ ਇੱਕ !![obl]{proof} ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ। (ਸਵਾਲ:~$\pheight{\pi_1}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਇਸਦੀ ਜਾਂਚ ਕਰੋ।)
+
+ਹੁਣ ਮੰਨ ਲਓ ਨਾ ਸਥਿਤੀ~A ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਨਾ ਸਥਿਤੀ~B। ਬਾਕੀ ਸਥਿਤੀਆਂ ਵਿੱਚ $\cheight{\pi} > 0$ ਹੈ, ਭਾਵ ਅਧਾਰਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕਿਸੇ ਕਦਮ ਦਾ ਸਿੱਟਾ ਹੈ।
+
+\paragraph{ਸਥਿਤੀਆਂ C ਅਤੇ D: ਕੱਟਾਂ ਨੂੰ ਨਿਯਮਾਂ ਦੇ ਪਾਰ ਲੈ ਜਾਣਾ।}
+ਸਥਿਤੀਆਂ~C ਅਤੇ~D ਵਿੱਚ ਜਿਹੜੇ ਵੀ ਮੌਕੇ ਦੇਖਾਂਗੇ, ਉਹਨਾਂ ਦਾ ਪੈਟਰਨ ਇੱਕੋ ਹੈ। ਅਸੀਂ ਅਜਿਹੇ !![obl]{proof} ਤੋਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ ਜੋ~\CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਜਿਸਦਾ ਇੱਕ ਅਧਾਰ ਅਜਿਹੇ ਨਿਯਮ~$R$ ਤੋਂ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਕੱਟ-!!{formula}~$!A$ ਮੁੱਖ ਨਹੀਂ ਹੈ (ਕੋਈ ਹੋਰ !!{formula}~$!D$ ਮੁੱਖ ਹੈ)। ਇਸ !![obl]{proof} ਵਿੱਚ \CutCS{}, ਨਿਯਮ~$R$ ਦੇ ਬਾਅਦ ਆਉਂਦਾ ਹੈ, ਅਤੇ ਇਸਦਾ ਸਾਂਚਾ ਇਉਂ ਦਿਸਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !D, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', \Lambda$
+\RightLabel{$R$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !D$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !D$
+\DisplayProof
+\]
+ਇਸ ਵਿੱਚ ਸਿਰਫ਼ ਉਹ ਸਥਿਤੀ ਆਉਂਦੀ ਹੈ ਜਿੱਥੇ $R$ ਇੱਕ ਅਧਾਰ ਵਾਲਾ ਸੱਜਾ ਨਿਯਮ ਹੈ, $A$,~$R$ ਦਾ ਮੁੱਖ !!{formula} ਨਹੀਂ ਹੈ ਅਤੇ ਜਿਹੜਾ !!{formula}~$!D$ ਮੁੱਖ \emph{ਹੈ}, ਉਹ~\CutCS{} ਦੇ ਸੱਜੇ ਅਧਾਰ ਦੇ ਸੱਜੇ ਹਿੱਸੇ ਵਿੱਚ ਆਉਂਦਾ ਹੈ। ਬੇਸ਼ੱਕ, ਜੇਕਰ $!D$ ਖੱਬੇ ਹਿੱਸੇ ਵਿੱਚ ਆਉਂਦਾ (ਭਾਵ, $R$ ਖੱਬਾ ਨਿਯਮ ਹੁੰਦਾ) ਜਾਂ~\CutCS{} ਦੇ ਖੱਬੇ ਅਧਾਰ ਵਿੱਚ ਆਉਂਦਾ, ਤਾਂ ਸਾਂਚਾ ਵੱਖਰਾ ਦਿਸਦਾ। $\Pi$ ਅਤੇ~$\Lambda$ ਵਿਚਲੇ !!{formula}s ਨਿਯਮ~$R$ ਦੇ ਐਕਟਿਵ !![obl]{formula}s ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ।
+
+ਅਸੀਂ ਇਹ ਕ੍ਰਮ ਉਲਟਾ ਕਰ ਦਿੰਦੇ ਹਾਂ ਅਤੇ ਇੱਕ ਅਜਿਹਾ !!{proof} ਦੇਖਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ $R$,~\CutCS{} ਦੇ ਬਾਅਦ ਆਉਂਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma, \Pi \fCenter \Delta', !D, \Lambda, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{$R$}
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
+\DisplayProof
+\]
+ਅਸੀਂ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜ ਕੇ, $\pi_1$ ਤੋਂ $\pi_1'$ ਅਤੇ $\pi_3$ ਤੋਂ $\pi_3'$ ਬਣਾਉਂਦੇ ਹਾਂ।
+
+ਕਿਉਂਕਿ ਅਸੀਂ \CutCS{} ਅਤੇ~$R$ ਦਾ ਕ੍ਰਮ ਬਦਲਦੇ ਹਾਂ, ਇਸਨੂੰ ``ਕੱਟ ਨੂੰ~$R$ ਦੇ ਪਾਰ ਉੱਪਰ ਲੈ ਜਾਣਾ'' ਕਹਿੰਦੇ ਹਨ। ਇਸ ਤਰ੍ਹਾਂ ਕਰਨ ਨਾਲ~\CutCS{} ਦੇ ਸੱਜੇ ਅਧਾਰ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{proof} ਦੀ ਉਚਾਈ ਘਟ ਜਾਂਦੀ ਹੈ ਅਤੇ ਇਸ ਲਈ ਕੱਟ ਦੀ !!{height} ਵੀ ਘਟ ਜਾਂਦੀ ਹੈ। ਭਾਵ, ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਨਵੇਂ \CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਉਪ-!![obl]{proof}s ਦੀਆਂ !!{height}s, $\pi_1$ ਅਤੇ $\pi_3$ ਵਾਲੀਆਂ ਉਚਾਈਆਂ ਨਾਲੋਂ ਵੱਧ ਨਹੀਂ ਹਨ। ਸੋ ਕੱਟ ਦੀ !!{height} ਘਟ ਗਈ ਹੈ (ਅਸੀਂ ਸੱਜੇ ਪਾਸਿਓਂ ਇੱਕ ਕਦਮ ਹਟਾ ਦਿੱਤਾ ਹੈ)। ਹੁਣ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਜੋ ਸਾਨੂੰ ਦੱਸਦੀ ਹੈ ਕਿ \CutCS{} ਕਦਮ ਨੂੰ ਹਟਾਇਆ ਜਾ ਸਕਦਾ ਹੈ। ਅਖ਼ੀਰ ਵਿੱਚ, $\RightR{\Contraction}$ ਦਾ ਜਾਇਜ਼ ਹੋਣਾ ਵਰਤ ਕੇ ਅਸੀਂ~$!D$ ਦੀ ਵਾਧੂ ਕਾਪੀ ਹਟਾ ਦਿੰਦੇ ਹਾਂ।
+
+\paragraph{ਸਥਿਤੀ C:}
+$\pi_1$ ਅਤੇ $\pi_2$ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ, ਇੱਕ ਅਧਾਰ ਵਾਲੇ ਅਜਿਹੇ ਨਿਯਮ~$R$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ~$!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ। ਕੁੱਲ 18 ਸਥਿਤੀਆਂ ਹਨ। ਇਹ ਇਸ ਗੱਲ 'ਤੇ ਨਿਰਭਰ ਹਨ ਕਿ~$!A$, \CutCS{} ਦੇ ਖੱਬੇ ਅਧਾਰ ਵਿੱਚ ਮੁੱਖ ਨਹੀਂ ਹੈ ਜਾਂ ਸੱਜੇ ਅਧਾਰ ਵਿੱਚ, ਅਤੇ ਇਸ ਗੱਲ 'ਤੇ ਕਿ ਨਿਯਮ~$R$ ਇੱਕ ਅਧਾਰ ਵਾਲੇ ਨੌਂ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਕਿਹੜਾ ਹੈ (\LeftR{\lnot}, \RightR{\lnot}, \RightR{\lor}, \LeftR{\land}, \RightR{\lif}, ਅਤੇ ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਚਾਰ ਨਿਯਮ)। ਅਸੀਂ ਸਿਰਫ਼ ਦੋ ਉਦਾਹਰਣਾਂ ਦੇਖਦੇ ਹਾਂ:~$!A$, $\pi_2$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ, ਅਤੇ ਉਹ ਆਖ਼ਰੀ ਕਦਮ ਜਾਂ ਤਾਂ~$\RightR{\lif}$ ਹੈ ਜਾਂ~\LeftR{\lexists}। ਬਾਕੀ ਸਥਿਤੀਆਂ ਇਹਨਾਂ ਵਰਗੀਆਂ ਹਨ; ਉਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+
+ਮੰਨ ਲਓ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \lif !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !B \lif !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \lif !C$
+\DisplayProof
+\]
+ਇੱਥੇ $\Delta = \Delta', !B \lif !C$ ਹੈ। ਅਸੀਂ $\pi_1$ 'ਤੇ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦਾ ਨਿਯਮ (\olref[seq][adm]{prop:weak-G3c-adm}) ਲਾਗੂ ਕਰਦੇ ਹਾਂ। ਇਸ ਤੋਂ $!B, \Gamma \fCenter \Delta', !B \lif !C, !C,
+!A$ ਦਾ ਇੱਕ !!{proof} $\pi_1'$ ਮਿਲਦਾ ਹੈ (ਅਸੀਂ ਖੱਬੇ ਪਾਸੇ $!B$ ਅਤੇ ਸੱਜੇ ਪਾਸੇ $!C$ ਜੋੜਦੇ ਹਾਂ)। ਇਸੇ ਤਰ੍ਹਾਂ, \olref[seq][adm]{prop:weak-G3c-adm} ਨੂੰ~$\pi_3$ 'ਤੇ ਲਾਗੂ ਕਰਕੇ ਸਾਨੂੰ $!A, !B, \Gamma \fCenter
+\Delta', !B \lif !C, !C$ ਦਾ ਇੱਕ !!{proof}~$\pi_3'$ ਮਿਲਦਾ ਹੈ (ਸੱਜੇ ਪਾਸੇ $!B \lif !C$ ਜੋੜ ਕੇ)। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਸ ਨਿਗਮਨ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\DisplayProof
+\]
+ਇਸਦਾ ਕੱਟ-!!{formula}~$!A$ ਹੈ। ਇਸ !![obl]{proof} ਦੇ ਕੱਟ ਦਾ ਰੈਂਕ~$\pi$ ਵਾਲਾ ਹੀ ਹੈ ਅਤੇ ਕੱਟ ਦੀ !!{height} ਘੱਟ ਹੈ। ਇਸ ਤੋਂ ਸਾਨੂੰ \Log{G3c} ਵਿੱਚ~$!B, \Gamma \fCenter \Delta', !B \lif
+!C, !C$ ਦਾ ਇੱਕ !!{proof}~$\pi_4$ ਮਿਲਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ \CutCS{} ਨਹੀਂ ਹੈ। $\RightR{\lif}$ ਲਾਗੂ ਕਰੋ ਤਾਂ $\Gamma \fCenter
+\Delta', !B \lif !C, !B \lif !C$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$
+\DisplayProof
+\]
+$\Gamma \Sequent \Delta$, ਭਾਵ $\Gamma
+\fCenter \Delta', !B \lif !C$, ਦਾ ਇੱਕ !!{proof}~$\pi'$ ਬਣਾਉਣ ਲਈ \olref[seq][inv]{prop:G3c-cont-adm} (ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦੇ ਨਿਯਮ ਦਾ ਜਾਇਜ਼ ਹੋਣਾ) ਲਾਗੂ ਕਰੋ।
+
+ਹੁਣ ਮੰਨ ਲਓ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lexists[x][!B(x)], \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{$\LeftR{\lexists}$}
+\UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+ਅਸੀਂ ਫਿਰ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇੱਥੇ ਲਾਗੂ ਕਰਦੇ ਹਾਂ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1[!B(c) \Sequent {}]$}
+\Deduce$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\LeftLabel{$\pi_3[\lexists[x][!B(x)] \Sequent {}]$}
+\Deduce$!A, \lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$\lexists[x][!B(x)], \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+ਧਿਆਨ ਦਿਓ ਕਿ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ, ਕਿਉਂਕਿ~$\pi_2$ ਵਿੱਚ~\LeftR{\lexists} ਦੀ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਇਹ ਯਕੀਨੀ ਬਣਾਉਂਦੀ ਹੈ ਕਿ $c$ ਨਾ $\lexists[x][!B(x)]$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ $\Gamma'$ ਵਿੱਚ ਅਤੇ ਨਾ~$\Delta$ ਵਿੱਚ। ਅਖ਼ੀਰ ਵਿੱਚ, \olref[seq][inv]{prop:G3c-cont-adm} ਲਾਗੂ ਕਰੋ।
+
+
+\paragraph{ਸਥਿਤੀ D:}
+$\pi_1$ ਅਤੇ $\pi_2$ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਦੋ ਅਧਾਰਾਂ ਵਾਲੇ ਅਜਿਹੇ ਨਿਯਮ~$R$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ $!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ। 6 ਸਥਿਤੀਆਂ ਹਨ। ਅਸੀਂ ਉਹ ਸਥਿਤੀ ਦੇਖਦੇ ਹਾਂ ਜਿੱਥੇ $!A$,~$\pi_2$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਨਹੀਂ ਹੈ ਅਤੇ ਉਹ ਨਿਗਮਨ~$\RightR{\land}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ; ਬਾਕੀ ਸਥਿਤੀਆਂ ਇਸੇ ਵਰਗੀਆਂ ਹਨ।
+
+ਮੰਨ ਲਓ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B$
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!A, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\land}$}
+\BinaryInf$!A, \Gamma \fCenter \Delta', !B \land !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹਨਾਂ !![obl]{proof}s 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B$
+\DisplayProof
+\]
+ਅਤੇ
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_4'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !C$
+\DisplayProof
+\]
+ਇੱਥੇ \Log{G3c} ਦੇ !!{proof}s $\pi_1'$ ਅਤੇ $\pi_1''$, $\pi_1$ ਤੋਂ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜ ਕੇ ਮਿਲਦੇ ਹਨ (\olref[seq][adm]{prop:weak-G3c-adm})। ਇੱਕ ਵਾਰ ਸੱਜੇ ਪਾਸੇ $!B$ ਜੋੜਦੇ ਹਾਂ ਅਤੇ ਇੱਕ ਵਾਰ $!C$। !!{proof}s $\pi_3'$ ਅਤੇ~$\pi_4'$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\pi_3$ ਅਤੇ~$\pi_4$ ਤੋਂ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜ ਕੇ ਮਿਲਦੇ ਹਨ (ਸੱਜੇ ਪਾਸੇ $!B \land !C$ ਜੋੜ ਕੇ)।
+
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ \Log{G3c} ਵਿੱਚ $\Gamma \fCenter \Delta', !B \land !C, !B$ ਅਤੇ $\Gamma
+\fCenter \Delta', !B \land !C, !C$ ਦੇ !!{proof}s~$\pi_5$ ਅਤੇ~$\pi_6$ ਮਿਲਦੇ ਹਨ। ਅਸੀਂ ਨਿਯਮ~$\RightR{\land}$ ਵਰਤ ਕੇ ਇਹਨਾਂ ਨੂੰ ਜੋੜਦੇ ਹਾਂ, ਜਿਸ ਤੋਂ $\Gamma \Sequent \Delta', !B \land !C, !B \land !C$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_5$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_6$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+$\Gamma \Sequent \Delta$, ਭਾਵ $\Gamma \fCenter
+\Delta', !B \land !C$, ਦਾ ਇੱਕ !!{proof} ਬਣਾਉਣ ਲਈ \olref[seq][inv]{prop:G3c-cont-adm} (ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦੇ ਨਿਯਮ ਦਾ ਜਾਇਜ਼ ਹੋਣਾ) ਲਾਗੂ ਕਰੋ।
+
+\paragraph{ਸਥਿਤੀ E: ਕੱਟਾਂ ਦੀ ਰਿਡਕਸ਼ਨ।}
+ਅਖ਼ੀਰਲੀ ਸਥਿਤੀ ਉਹ ਹੈ ਜਿੱਥੇ $\pi_1$ ਅਤੇ $\pi_2$ ਦੋਵੇਂ ਅਜਿਹੇ ਕਦਮਾਂ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ $!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਛੇ ਸਥਿਤੀਆਂ ਹਨ,~$!A$ ਦੇ ਹਰੇਕ ਸੰਭਵ !![obl]{main operator} ਲਈ ਇੱਕ।
+
+ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਕੱਟ-!![obl]{formula}~$!A$ ਵਾਲੇ ਇੱਕ \CutCS{} ਨੂੰ ਇੱਕ ਜਾਂ ਵੱਧ ਅਜਿਹੇ ਕੱਟਾਂ ਵਿੱਚ ਬਦਲਦੇ ਹਾਂ ਜਿਹਨਾਂ ਦੇ ਕੱਟ-ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਉਪ-!!{formula}s ਹਨ। ਭਾਵ, ਇਹ ਉਹਨਾਂ ਕਦਮਾਂ ਦੇ ਐਕਟਿਵ !!{formula}s ਹਨ ਜਿਹਨਾਂ ਦਾ ਮੁੱਖ !!{formula}~$!A$ ਹੈ। ਇਸੇ ਲਈ ਇਹਨਾਂ ਸਥਿਤੀਆਂ ਨੂੰ ਅਕਸਰ ਕੱਟ ਦੇ ਕਦਮ ਦੀ ``ਰਿਡਕਸ਼ਨ'' ਜਾਂ ਉਸਦਾ ``ਰੂਪਾਂਤਰਨ'' ਕਹਿੰਦੇ ਹਨ।
+
+\begin{enumerate}
+\item ਜੇਕਰ $!A \ident \lnot !B$, ਤਾਂ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\Gamma \fCenter \Delta, \lnot !B$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, \CutCS{} ਨੂੰ ਇਸ ਵਿੱਚੋਂ ਹਟਾਇਆ ਜਾ ਸਕਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+\item
+ਜੇਕਰ $!A \ident (!B \lor !C)$, ਤਾਂ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lor !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B \lor !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਇਹ !!{proof} ਦੇਖੋ,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta, !B$
+\DisplayProof
+\]
+ਜਿੱਥੇ $\pi_2'''$, $\pi_2''$ ਤੋਂ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜ ਕੇ ਮਿਲਦਾ ਹੈ। ਇਸਦੇ ਕੱਟ ਦਾ ਰੈਂਕ $< \cutr{\pi}$ ਹੈ ਕਿਉਂਕਿ $\depth{!C} < \depth{!B \lor !C}$, ਇਸ ਲਈ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ \Log{G3c} ਵਿੱਚ $\Gamma \fCenter \Delta, !B$ ਦਾ ਇੱਕ !!{proof} $\pi_1''$ ਮਿਲਦਾ ਹੈ। \CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{proof}
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਦੇ ਕੱਟ ਦਾ ਰੈਂਕ $= \depth{!B} < \depth{!B \lor !C}$ ਹੈ। ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਫਿਰ ਲਾਗੂ ਹੁੰਦੀ ਹੈ ਅਤੇ $\Gamma
+\fCenter \Delta$ ਦਾ ਇੱਕ !!{proof} $\pi'$ ਦਿੰਦੀ ਹੈ।
+
+\item $!A \ident (!B \land !C)$। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+
+\item ਜੇਕਰ $!A \ident (!B \lif !C)$, ਤਾਂ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{proof}
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਦੇ ਕੱਟ ਦਾ ਰੈਂਕ~$\pi$ ਦੇ ਕੱਟ ਦੇ ਰੈਂਕ ਨਾਲੋਂ ਘੱਟ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $!B, \Gamma \fCenter \Delta$ ਦਾ ਇੱਕ !!{proof}~$\pi_1''$ ਮਿਲਦਾ ਹੈ।
+ਹੁਣ \CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਇਹ !!{proof} ਦੇਖੋ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਇਸਦੇ ਕੱਟ ਦਾ ਰੈਂਕ ਵੀ~$\pi$ ਦੇ ਕੱਟ ਦੇ ਰੈਂਕ ਨਾਲੋਂ ਘੱਟ ਹੈ, ਇਸ ਲਈ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ \Log{G3c} ਵਿੱਚ $\Gamma \fCenter
+\Delta$ ਦਾ ਇੱਕ !!{proof}~$\pi'$ ਮਿਲਦਾ ਹੈ।
+\item ਜੇਕਰ $!A \ident \lforall[x][!B(x)]$, ਤਾਂ $\pi$ ਦਾ ਅਖ਼ੀਰ ਇਉਂ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, \CutCS{} ਨੂੰ ਇਸ ਵਿੱਚੋਂ ਹਟਾਇਆ ਜਾ ਸਕਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B(t), \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਇੱਥੇ $\pi_1''$, $\pi_1$ ਤੋਂ (ਨਾ ਕਿ~$\pi_1'$ ਤੋਂ!) !!{height} ਵਧਾਏ ਬਿਨਾਂ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜ ਕੇ ਮਿਲਦਾ ਹੈ। (ਇਸ !![obl]{proof} ਦੇ ਕੱਟ ਦਾ ਰੈਂਕ ਉਹੀ ਹੈ, ਪਰ ਕੱਟ ਦੀ !!{height} ਘੱਟ ਹੈ।) ਇਸ ਤੋਂ ਸਾਨੂੰ $!B(t), \Gamma \fCenter \Delta$ ਦਾ ਇੱਕ !!{proof}~$\pi_2''$ ਮਿਲਦਾ ਹੈ।
+
+!![obl]{proof}~$\pi_1'$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta,
+!B(c)$ ਹੈ, ਜਿੱਥੇ $c$, ਇੱਕ~$\RightR{\lforall}$ ਕਦਮ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ। ਸੋ $c$ ਨਾ~$!B(x)$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ $\Gamma$ ਵਿੱਚ ਅਤੇ ਨਾ~$\Delta$ ਵਿੱਚ। ਅਸੀਂ ਮੰਨਦੇ ਹਾਂ ਕਿ !!{proof}~$\pi$ ਬਾਕਾਇਦਾ ਹੈ। ਇਸ ਲਈ $c$ ਸਿਰਫ਼ ਉਸਦੇ ਬਾਅਦ ਆਉਣ ਵਾਲੇ~$\RightR{\lforall}$ ਕਦਮ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ, ਅਤੇ ਸਿਰਫ਼ ਉਸ ਕਦਮ ਦੇ ਉੱਪਰ ਆਉਂਦਾ ਹੈ। ਭਾਵ, ਇਹ ਸਿਰਫ਼~$\pi_1'$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ ਅਤੇ~$\pi_1'$ ਦੇ ਕਿਸੇ ਵੀ ਕਦਮ ਦਾ ਆਈਗਨ-ਚਲ ਨਹੀਂ ਹੈ। ਕਿਉਂਕਿ $c$,~$\pi_2$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ ਇਹ~$t$ ਵਿੱਚ ਨਹੀਂ ਆ ਸਕਦਾ। \olref[seq][qua]{lem:subst-regular} ਤੋਂ !!{proof}~$\Subst{\pi_1'}{t}{c}$, $\Gamma \Sequent \Delta,
+!B(t)$ ਦਾ ਇੱਕ !!{proof} ਹੈ। ਹੁਣ ਅਸੀਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਸ !![obl]{proof} 'ਤੇ ਲਾਗੂ ਕਰਦੇ ਹਾਂ:
+\[
+\AxiomC{}
+\RightLabel{$\Subst{\pi_1'}{t}{c}$}
+\Deduce$\Gamma \fCenter \Delta, !B(t)$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+(ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ ਕਿਉਂਕਿ ਕੱਟ-!!{formula}~$!B(t)$ ਹੈ, ਇਸ ਲਈ !![obl]{proof} ਦੇ ਕੱਟ ਦਾ ਰੈਂਕ~$\pi$ ਦੇ ਕੱਟ ਦੇ ਰੈਂਕ ਨਾਲੋਂ ਘੱਟ ਹੈ।)
+\item $!A \ident \lexists[x][!B(x)]$ ਵਾਲੀ ਸਥਿਤੀ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} ਦੇ ਸਬੂਤ ਦੀ ਸਥਿਤੀ~D ਦੀ ਉਸ ਉਪ-ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰੋ ਜਿੱਥੇ $!A$,~$\pi_1$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ ਅਤੇ ਇਹ ਨਿਗਮਨ~$\LeftR{\lif}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। (ਧਿਆਨ ਦਿਓ: ਇਸ ਸਵਾਲ ਦਾ ਇੱਕ ਹਿੱਸਾ ਇਹ ਸਾਫ਼-ਸਾਫ਼ ਦੱਸਣਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕੀ ਸਿੱਧ ਕਰਨਾ ਹੈ, ਭਾਵ ਇਸ ਸਥਿਤੀ ਵਿੱਚ $\pi$ ਦੀ ਸ਼ਕਲ ਕੀ ਹੈ।)
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} ਦੇ ਸਬੂਤ ਦੀ ਸਥਿਤੀ~D ਦੀ ਉਸ ਉਪ-ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰੋ ਜਿੱਥੇ $!A$,~$\pi_1$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ ਅਤੇ ਇਹ ਨਿਗਮਨ~$\LeftR{\lforall}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ।
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} ਦੇ ਸਬੂਤ ਦੀ ਸਥਿਤੀ~E ਦੀ ਉਸ ਉਪ-ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰੋ ਜਿੱਥੇ $!A$, $\pi_1$ ਅਤੇ $\pi_2$ ਦੋਹਾਂ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ $!A \ident (!B \land !C)$।
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} ਦੇ ਸਬੂਤ ਦੀ ਸਥਿਤੀ~E ਦੀ ਉਸ ਉਪ-ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰੋ ਜਿੱਥੇ $!A$, $\pi_1$ ਅਤੇ $\pi_2$ ਦੋਹਾਂ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ $!A \ident \lexists[x][!B(x)]$।
+\end{prob}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਸਥਿਤੀ~E ਵਿੱਚ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਜਿਸ \CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{proof} 'ਤੇ ਲਾਗੂ ਕਰਦੇ ਹਾਂ, ਉਸਦੀ ਕੱਟ ਦੀ !!{height} ਮੂਲ ਨਿਗਮਨ ਦੀ ਕੱਟ ਦੀ !!{height} ਨਾਲੋਂ ਵੱਧ ਹੋ ਸਕਦੀ ਹੈ। ਉਦਾਹਰਣ ਵਜੋਂ, $!A
+\ident (!B \lif !C)$ ਵਾਲੀ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ $\pi$ ਨੂੰ ਅਜਿਹੇ ਇੱਕ !![obl]{proof} ਵਿੱਚ ਬਦਲਿਆ ਜਿਸ ਵਿੱਚ \CutCS{} ਦੇ ਦੋ ਕਦਮ ਸਨ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_1''$}
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+$\pi_1'$ ਅਤੇ $\pi_2''$ ਵਿਚਕਾਰ ਉੱਪਰਲੇ \CutCS{} ਦੇ ਕੱਟ ਦਾ ਰੈਂਕ ਅਤੇ ਕੱਟ ਦੀ !!{height} ਦੋਵੇਂ~$\pi$ ਨਾਲੋਂ ਘੱਟ ਹਨ। ਪਰ !!{proof}~$\pi_1''$ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਕਰਨ ਦਾ ਨਤੀਜਾ ਹੈ, ਅਤੇ ਉਸਦੀ ਕੱਟ ਦੀ !!{height} ਹੁਣ~$\pi$ ਦੀ ਕੱਟ ਦੀ ਉਚਾਈ ਨਾਲੋਂ ਘੱਟ ਨਹੀਂ ਰਹਿੰਦੀ। ਪਰ ਕਿਉਂਕਿ ਹੇਠਲੇ \CutCS{} ਦਾ ਕੱਟ-!!{formula} $!B$ ਹੈ, ਇਸ ਲਈ ਉਸਦੇ ਕੱਟ ਦਾ \emph{ਰੈਂਕ},~$\pi$ ਦੇ ਕੱਟ ਦੇ ਰੈਂਕ ਨਾਲੋਂ ਘੱਟ ਹੈ।
+
+\olref{lem:cut-adm-G3c} ਤੋਂ ਸਿੱਧ ਹੁੰਦਾ ਹੈ ਕਿ ਅਸੀਂ ਇੱਕ !![obl]{proof} ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਉੱਪਰਲਾ ਇੱਕ \CutCS{} ਕਦਮ ਹਟਾ ਸਕਦੇ ਹਾਂ। ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਇੱਕ !![obl]{proof} ਵਿੱਚੋਂ ਕਿੰਨੇ ਵੀ \CutCS{} ਕਦਮ ਹਟਾਏ ਜਾ ਸਕਦੇ ਹਨ: ਇਸ ਲੈਮੇ ਨੂੰ ਵਾਰੀ-ਵਾਰੀ~\CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s 'ਤੇ ਲਾਗੂ ਕਰੋ।
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-topmost}
+$\Log{G3c} + \CutCS$ ਦੇ ਕਿਸੇ ਵੀ !![obl]{proof} $\pi$ ਨੂੰ~\Log{G3c} ਦੇ ਇੱਕ !![obl]{proof} ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  $\pi$ ਵਿੱਚ \CutCS{} ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ। ਜੇਕਰ $n=0$, ਤਾਂ ਕੁਝ ਕਰਨ ਨੂੰ ਨਹੀਂ ਹੈ: $\pi$ ਪਹਿਲਾਂ ਹੀ~\Log{G3c} ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ। ਨਹੀਂ ਤਾਂ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਕਿਸੇ \CutCS{} ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਉਪ-!!{proof}~$\pi'$ ਦੇਖੋ। ਉਸ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ \CutCS{} ਨਿਯਮ ਹੈ, ਜੋ ਆਖ਼ਰੀ ਕਦਮ ਹੈ। \olref{lem:cut-adm-G3c} ਲਾਗੂ ਕਰਕੇ ਇਸਨੂੰ \CutCS{} ਤੋਂ ਬਿਨਾਂ ਨਿਗਮਨ~$\pi''$ ਵਿੱਚ ਬਦਲੋ, ਅਤੇ ਉਪ-!![obl]{proof}~$\pi'$ ਦੀ ਥਾਂ~$\pi''$ ਰੱਖੋ। ਇਸ ਤੋਂ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ \CutCS{} ਦੇ $n-1$ ਕਦਮ ਹਨ, ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+\end{proof}
+
+\end{document}

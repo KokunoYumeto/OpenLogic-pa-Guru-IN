@@ -1,0 +1,115 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: propositional-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{ntd}{prl}}
+      {\olfileid[pa]{pl}{ntd}{prl}}
+
+\olsection{ਕਥਨ-ਤਰਕ ਦੇ ਨਿਯਮ}
+
+
+\subsection{$\land$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\DisplayProof
+\hfill
+\begin{tabular}{r}
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B$}
+\DisplayProof
+\end{tabular}
+\end{defish}
+
+\subsection{$\lor$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\begin{tabular}{r}
+\AxiomC{$!A$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!B$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\end{tabular}
+\hfill
+\AxiomC{$!A \lor !B$}
+\AxiomC{$\Discharge{!A}{n}$}
+\DeduceC{$!C$}
+\AxiomC{$\Discharge{!B}{n}$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lor}}{n}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+\subsection{$\lif$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{$\Discharge{!A}{n}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{n}
+\UnaryInfC{$!A \lif !B$}
+\DisplayProof
+\hfill
+\AxiomC{$!A \lif !B$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\end{defish}
+
+\subsection{$\lnot$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{$\Discharge{!A}{n}$}
+\noLine
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{n}
+\UnaryInfC{$\lnot !A$}
+\DisplayProof
+\hfill
+\AxiomC{$\lnot !A$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DisplayProof
+\end{defish}
+
+\subsection{$\lfalse$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!A$}
+\DisplayProof
+\hfill
+\AxiomC{$\Discharge{\lnot !A}{n}$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\FalseCl}{n}
+\UnaryInfC{$!A$}
+\DisplayProof
+\end{defish}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਨਿਯਮ $\Intro{\lnot}$ ਅਤੇ $\FalseCl$ ਬਹੁਤ ਮਿਲਦੇ-ਜੁਲਦੇ ਹਨ। ਫ਼ਰਕ ਇਹ ਹੈ ਕਿ $\Intro{\lnot}$ ਨਾਲ ਖੰਡਨ ਵਾਲਾ !!{sentence}~$\lnot !A$ ਕੱਢਦੇ ਹਾਂ, ਪਰ $\FalseCl$ ਨਾਲ ਖ਼ੁਦ !!{sentence}~$!A$।
+
+ਜਦੋਂ ਵੀ ਕਿਸੇ ਨਿਯਮ ਵਿੱਚ ਪਰਿਕਲਪਨਾ ਨਿਪਟਾਉਣ ਦੀ ਗੱਲ ਆਵੇ, ਤਾਂ ਇਸਨੂੰ ਇਜਾਜ਼ਤ ਸਮਝੋ, ਲੋੜ ਨਹੀਂ। ਉਦਾਹਰਣ ਵਜੋਂ, $\Intro{\lif}$ ਦੇ ਨਿਯਮ ਵਿੱਚ ਅਸੀਂ ਅਧਾਰ~$!B$ ਦੇ !![obl]{derivation} ਵਿੱਚੋਂ $!A$ ਦੀ ਸ਼ਕਲ ਦੀਆਂ ਜਿੰਨੀਆਂ ਮਰਜ਼ੀ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾ ਸਕਦੇ ਹਾਂ, ਭਾਵੇਂ ਇੱਕ ਵੀ ਨਾ ਨਿਪਟਾਈਏ।
+
+\end{document}

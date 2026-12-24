@@ -1,0 +1,25 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: basic-pr-lambda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{int}{bas}
+\olsection{ਹਰੇਕ ਬੁਨਿਆਦੀ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਫਲਨ \usetoken{S}{lambda definable} ਹੈ}
+
+\begin{lem}
+ਫਲਨ $\Zero$, $\Succ$ ਅਤੇ $\Proj{n}{i}$ !!{lambda definable}s ਹਨ।
+\end{lem}
+
+\begin{proof}
+$\Zero$ ਬੱਸ $\lambd[x][\lambd[y][y]]$ ਹੈ।
+
+ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ~$\Succ$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\fn{Succ}(u) = \lambd[x][\lambd[y][x(uxy)]]$ ਹੈ। ਸੋਚੋ ਕਿ ਇਹ ਕਿਉਂ ਕੰਮ ਕਰਦਾ ਹੈ। ਹਰੇਕ ਸੰਖਿਆ-ਪਦ $\num{n}$ ਨੂੰ ਦੁਹਰਾਉਣ ਵਾਲਾ ਮੰਨੋ। ਹਰੇਕ ਫਲਨ~$f$ ਲਈ, $\fn{Succ}(\num{n},f)$ ਅਜਿਹਾ ਫਲਨ ਹੈ ਜੋ ਇਨਪੁੱਟ~$y$ ਤੋਂ ਸ਼ੁਰੂ ਕਰਕੇ $f$ ਨੂੰ $n$ ਵਾਰ ਲਾਗੂ ਕਰਦਾ ਹੈ ਅਤੇ ਫਿਰ ਇੱਕ ਵਾਰ ਹੋਰ ਲਾਗੂ ਕਰਦਾ ਹੈ।
+
+ਪ੍ਰੋਜੈਕਸ਼ਨਾਂ ਬਾਰੇ ਕੁਝ ਕਹਿਣ ਨੂੰ ਨਹੀਂ: $\fn{Proj}^n_i(x_0, \dots,
+x_{n-1}) = x_i$। ਭਾਵ, ਲਿਖਣ ਦੇ ਸਾਡੇ ਤੈਅ ਤਰੀਕਿਆਂ ਅਨੁਸਾਰ, $\fn{Proj}^n_i$ ਲੈਮਡਾ ਪਦ $\lambd[x_0][\dots \lambd[x_{n-1}][x_i]]$ ਹੈ।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,42 @@
+% Part: model-theory
+% Chapter: basics
+% Section: overspill
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{bas}{ove}
+\olsection{ਛਲਕਣ ਦਾ ਨਿਯਮ}
+
+\begin{thm}
+\ollabel{overspill}
+ਜੇਕਰ ਵਾਕਾਂ ਦੇ ਸਮੂਹ $\Gamma$ ਦੇ ਕਿੰਨੇ ਵੀ ਵੱਡੇ ਸੀਮਿਤ ਮਾਡਲ ਹੋਣ, ਤਾਂ ਉਸਦਾ ਇੱਕ ਅਨੰਤ ਮਾਡਲ ਵੀ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਸਮੂਹ $\Gamma$ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਗਿਣਨਯੋਗ ਗਿਣਤੀ ਦੇ ਨਵੇਂ ਅਚਲ-ਚਿੰਨ੍ਹ $c_0$, $c_1$, \dots\ ਜੋੜ ਕੇ ਉਸਨੂੰ
+ਵਧਾਓ ਅਤੇ ਸਮੂਹ $\Gamma \cup \{c_i \neq c_j :
+i \neq j\}$ ਨੂੰ ਦੇਖੋ। ਇਹ ਕਹਿਣ ਦਾ ਮਤਲਬ ਕਿ $\Gamma$ ਦੇ ਕਿੰਨੇ ਵੀ ਵੱਡੇ ਸੀਮਿਤ ਮਾਡਲ ਹਨ, ਇਹ ਹੈ ਕਿ
+ਹਰੇਕ $m >0$ ਲਈ ਅਜਿਹਾ $n\ge m$ ਹੈ ਕਿ $\Gamma$ ਦਾ ਇੱਕ ਮਾਡਲ ਹੈ ਜਿਸਦਾ ਆਕਾਰ-ਸੂਚਕ~$n$ ਹੈ।
+ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma \cup \{c_i \neq
+c_j : i \neq j\}$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਕੰਪੈਕਟਨੈੱਸ ਤੋਂ,
+$\Gamma
+\cup \{c_i \neq c_j : i \neq j\}$ ਦਾ ਇੱਕ ਮਾਡਲ $\Struct M$ ਹੈ। ਉਸਦੀ ਪ੍ਰਾਂਤ ਅਨੰਤ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ,
+ਕਿਉਂਕਿ ਉਹ ਸਾਰੀਆਂ ਨਾ-ਬਰਾਬਰੀਆਂ $c_i \neq c_j$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{inf-not-fo}
+ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਕਿਸੇ ਵੀ ਭਾਸ਼ਾ ਵਿੱਚ ਅਜਿਹਾ ਕੋਈ ਵਾਕ $!A$ ਨਹੀਂ ਜਿਸ ਲਈ ਇਹ ਗੱਲ ਲਾਗੂ ਹੋਵੇ: ਵਾਕ ਇੱਕ
+!![obl]{structure}~$\Struct M$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸ !![obl]{structure} ਦੀ ਪ੍ਰਾਂਤ $\Domain{M}$
+ਅਨੰਤ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ ਅਜਿਹਾ ਵਾਕ $!A$ ਹੁੰਦਾ, ਤਾਂ ਉਸਦਾ ਖੰਡਨ $\lnot !A$ ਹਰੇਕ ਸੀਮਿਤ !![obl]{structure} ਵਿੱਚ ਸੱਚ ਹੁੰਦਾ
+ਅਤੇ ਸਿਰਫ਼ ਸੀਮਿਤ !![obl]{structure}s ਵਿੱਚ ਹੀ ਸੱਚ ਹੁੰਦਾ। ਇਸ ਲਈ ਉਸਦੇ ਕਿੰਨੇ ਵੀ ਵੱਡੇ ਸੀਮਿਤ ਮਾਡਲ ਹੁੰਦੇ
+ਪਰ ਕੋਈ ਅਨੰਤ ਮਾਡਲ ਨਾ ਹੁੰਦਾ। ਇਹ \olref{overspill} ਦੇ ਉਲਟ ਹੈ।
+\end{proof}
+
+\end{document}

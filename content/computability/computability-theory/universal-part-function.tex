@@ -1,0 +1,39 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: universal-part-function
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{cmp}{thy}{uni}
+\olsection{ਯੂਨੀਵਰਸਲ ਅੰਸ਼ਕ ਕੰਪਿਊਟੇਬਲ ਫਲਨ}
+
+\begin{thm}
+\ollabel{thm:univ-comp}
+ਇੱਕ ਯੂਨੀਵਰਸਲ ਅੰਸ਼ਕ ਕੰਪਿਊਟੇਬਲ ਫਲਨ (universal partial computable function)~$\fn{Un}(e,x)$ ਹੈ।
+ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਅਜਿਹਾ ਇੱਕ ਫਲਨ $\fn{Un}(e,x)$ ਹੈ ਜਿਸ ਲਈ:
+\begin{enumerate}
+\item $\fn{Un}(e,x)$ ਅੰਸ਼ਕ ਕੰਪਿਊਟੇਬਲ ਹੈ।
+\item ਜੇਕਰ $f(x)$ ਕੋਈ ਵੀ ਅੰਸ਼ਕ ਕੰਪਿਊਟੇਬਲ ਫਲਨ ਹੋਵੇ, ਤਾਂ ਅਜਿਹੀ ਇੱਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ $e$ ਹੈ
+ਕਿ ਹਰੇਕ~$x$ ਲਈ $f(x) \simeq \fn{Un}(e,x)$।
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\fn{Un}(e,x) \simeq U(\umin{s}{T(e,x,s)})$। ਇੱਥੇ $U$ ਅਤੇ $T$ ਉਹੀ ਹਨ ਜੋ
+ਕਲੇਨੀ ਦੀ ਨਾਰਮਲ ਰੂਪ ਵਾਲੀ ਥਿਊਰਮ (\olref[nfm]{thm:normal-form}) ਵਿੱਚ ਹਨ।
+\end{proof}
+
+\begin{explain}
+ਇਹ ਬੱਸ ਉਸ ਗੱਲ ਨੂੰ ਪੱਕੇ ਰੂਪ ਵਿੱਚ ਕਹਿਣ ਦਾ ਢੰਗ ਹੈ ਕਿ ਸਾਡੇ ਕੋਲ ਅੰਸ਼ਕ ਕੰਪਿਊਟੇਬਲ ਫਲਨਾਂ ਦੀ ਸੂਚੀ ਬਣਾਉਣ ਦਾ
+ਪੱਕਾ ਤਰੀਕਾ ਹੈ। ਗੱਲ ਇਹ ਹੈ ਕਿ ਜੇ ਅਸੀਂ $f_e(x) = \fn{Un}(e,x)$ ਨਾਲ ਦਿੱਤੇ ਫਲਨ ਨੂੰ $f_e$ ਲਿਖੀਏ,
+ਤਾਂ ਅਨੁਕ੍ਰਮ $f_0$, $f_1$, $f_2$, \dots{} ਵਿੱਚ ਸਾਰੇ ਅੰਸ਼ਕ ਕੰਪਿਊਟੇਬਲ ਫਲਨ ਆ ਜਾਂਦੇ ਹਨ।
+ਇਸ ਵਿੱਚ ਖ਼ਾਸ ਗੱਲ ਇਹ ਹੈ ਕਿ $e$ ਅਤੇ~$x$ ਕੋਈ ਵੀ ਹੋਣ, $f_e(x)$ ਨੂੰ ``ਇੱਕੋ ਤਰੀਕੇ ਨਾਲ'' ਕੰਪਿਊਟ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+ਸੌਖ ਲਈ ਅਸੀਂ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਫਲਨ ਵਰਤ ਰਹੇ ਹਾਂ ਜੋ ਇੱਕ ਥਾਂ ਵਾਲੇ ਫਲਨਾਂ ਲਈ ਯੂਨੀਵਰਸਲ ਹੈ। ਪਰ ਸੰਖਿਆਵਾਂ ਦੇ
+ਅਨੁਕ੍ਰਮਾਂ ਨੂੰ ਕੋਡ ਵਿੱਚ ਬਦਲ ਕੇ ਅਸੀਂ ਇਹ ਗੱਲ ਸੌਖਿਆਂ ਹੀ ਵੱਧ ਇਨਪੁੱਟਾਂ ਵਾਲੇ ਫਲਨਾਂ ਤੱਕ ਵਧਾ ਸਕਦੇ ਹਾਂ।
+ਉਦਾਹਰਣ ਵਜੋਂ, ਧਿਆਨ ਦਿਓ ਕਿ ਜੇ $f(x,y,z)$ ਇੱਕ $3$ ਥਾਵਾਂ ਵਾਲਾ ਅੰਸ਼ਕ ਰਿਕਰਸਿਵ ਫਲਨ ਹੈ, ਤਾਂ
+$g(x) \simeq f((x)_0, (x)_1, (x)_2)$ ਇੱਕ ਥਾਂ ਵਾਲਾ ਰਿਕਰਸਿਵ ਫਲਨ ਹੈ।
+\end{explain}
+
+\end{document}

@@ -1,0 +1,112 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: pairs-and-products
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{set}{pai}
+\olsection{ਜੋੜੇ, ਟਪਲ ਅਤੇ ਕਾਰਟੀਜ਼ੀਅਨ ਗੁਣਨਫਲ}
+
+\begin{explain}
+ਪਛਾਣ ਦੇ ਨਿਯਮ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ ਦੇ ਤੱਤਾਂ ਦਾ ਕੋਈ ਕ੍ਰਮ ਨਹੀਂ ਹੁੰਦਾ। ਇਸ ਲਈ ਜਦੋਂ ਕ੍ਰਮ ਵੀ ਦਿਖਾਉਣਾ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ \emph{ਕ੍ਰਮਬੱਧ
+ਜੋੜੇ} (ordered pair) $\tuple{x, y}$ ਵਰਤਦੇ ਹਾਂ। ਬਿਨਾਂ ਕ੍ਰਮ ਵਾਲੇ ਜੋੜੇ $\{x, y\}$ ਵਿੱਚ ਕ੍ਰਮ ਨਾਲ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ: $\{x, y\} =
+\{y, x\}$। ਕ੍ਰਮਬੱਧ ਜੋੜੇ ਵਿੱਚ ਪੈਂਦਾ ਹੈ: ਜੇ $x \neq y$, ਤਾਂ $\tuple{x, y} \neq \tuple{y, x}$।
+
+ਸਮੂਹ ਸਿਧਾਂਤ ਵਿੱਚ ਕ੍ਰਮਬੱਧ ਜੋੜੇ ਨੂੰ ਅਸੀਂ ਕੀ ਸਮਝੀਏ? ਇੱਕ ਗੱਲ ਤਾਂ ਹਰ ਹਾਲ ਵਿੱਚ ਬਚਾ ਕੇ ਰੱਖਣੀ ਹੈ: ਦੋ ਕ੍ਰਮਬੱਧ ਜੋੜੇ ਇੱਕੋ ਹੁੰਦੇ ਹਨ ਜੇਕਰ
+ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਦੋਹਾਂ ਦਾ ਪਹਿਲਾ !!{element} ਇੱਕੋ ਹੋਵੇ ਅਤੇ ਦੂਜਾ !!{element} ਵੀ ਇੱਕੋ ਹੋਵੇ, ਭਾਵ:
+\[
+  \tuple{a, b}= \tuple{c, d}\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }a = c \text{ ਅਤੇ }b=d.
+\]
+ਸਮੂਹ ਸਿਧਾਂਤ ਵਿੱਚ ਕ੍ਰਮਬੱਧ ਜੋੜੇ ਲਈ ਅਸੀਂ ਵੀਨਰ ਅਤੇ ਕੁਰਾਤੋਵਸਕੀ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ ਵਰਤ ਸਕਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{defn}[ਕ੍ਰਮਬੱਧ ਜੋੜਾ]\ollabel{wienerkuratowski}
+	$\tuple{a, b} = \{\{a\}, \{a, b\}\}$।
+\end{defn}
+
+\begin{prob}
+	\olref[sfr][set][pai]{wienerkuratowski} ਦੀ ਮਦਦ ਨਾਲ ਸਿੱਧ ਕਰੋ ਕਿ $\tuple{a, b}= \tuple{c, d}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $a =
+	c$ ਵੀ ਹੋਵੇ ਅਤੇ $b=d$ ਵੀ।
+\end{prob}
+
+\begin{explain}
+ਕ੍ਰਮਬੱਧ ਜੋੜੇ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੈਅ ਹੋ ਗਈ, ਤਾਂ ਉਸ ਨਾਲ ਅਸੀਂ ਹੋਰ ਸਮੂਹਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਦੇ ਸਕਦੇ ਹਾਂ। ਜਿਵੇਂ, ਕਦੇ-ਕਦੇ ਸਾਨੂੰ ਦੋ ਤੋਂ ਵੱਧ
+ਚੀਜ਼ਾਂ ਵੀ ਕ੍ਰਮ ਵਿੱਚ ਚਾਹੀਦੀਆਂ ਹੁੰਦੀਆਂ ਹਨ: \emph{ਤਿੱਗੜੀਆਂ} (triple) $\tuple{x, y, z}$, \emph{ਚੌਕੜੀਆਂ} (quadruple)
+$\tuple{x, y, z, u}$, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ। ਤਿੱਗੜੀ ਨੂੰ ਅਸੀਂ ਇੱਕ ਖ਼ਾਸ ਕਿਸਮ ਦਾ ਕ੍ਰਮਬੱਧ ਜੋੜਾ ਮੰਨ ਸਕਦੇ ਹਾਂ, ਜਿਸਦਾ ਪਹਿਲਾ !!{element}
+ਖ਼ੁਦ ਇੱਕ ਕ੍ਰਮਬੱਧ ਜੋੜਾ ਹੈ: $\tuple{x, y, z}$ ਦਾ ਮਤਲਬ ਹੈ $\tuple{\tuple{x, y},z}$। ਚੌਕੜੀਆਂ ਨਾਲ ਵੀ ਇਹੀ ਗੱਲ ਹੈ:
+$\tuple{x,y,z,u}$ ਦਾ ਮਤਲਬ ਹੈ $\tuple{\tuple{\tuple{x,y},z},u}$, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ। ਚੀਜ਼ਾਂ ਜਿੰਨੀਆਂ ਵੀ ਹੋਣ, ਅਸੀਂ
+\emph{ਕ੍ਰਮਬੱਧ $n$-ਟਪਲ} (ordered $n$-tuple) $\tuple{x_1, \dots, x_n}$ ਦੀ ਗੱਲ ਕਰਦੇ ਹਾਂ।
+
+ਕ੍ਰਮਬੱਧ ਜੋੜਿਆਂ ਦੇ, ਜਾਂ ਹੋਰ ਕ੍ਰਮਬੱਧ $n$-ਟਪਲਾਂ ਦੇ, ਕੁਝ ਸਮੂਹ ਸਾਡੇ ਕੰਮ ਆਉਣਗੇ।
+\end{explain}
+
+\begin{defn}[ਕਾਰਟੀਜ਼ੀਅਨ ਗੁਣਨਫਲ]
+ਸਮੂਹ $A$ ਅਤੇ $B$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ ਉਹਨਾਂ ਦੇ \emph{ਕਾਰਟੀਜ਼ੀਅਨ ਗੁਣਨਫਲ} (Cartesian product) $A \times B$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+  A \times B = \Setabs{\tuple{x, y}}{x \in A \text{ ਅਤੇ } y \in B}.
+\]
+\end{defn}
+
+\begin{ex}
+ਜੇ $A = \{0, 1\}$ ਅਤੇ $B = \{1, a, b\}$, ਤਾਂ ਉਹਨਾਂ ਦਾ ਗੁਣਨਫਲ ਇਹ ਹੈ:
+\[
+A \times B = \{ \tuple{0, 1}, \tuple{0, a}, \tuple{0, b},
+    \tuple{1, 1}, \tuple{1, a}, \tuple{1, b} \}.
+\]
+\end{ex}
+
+\begin{ex}
+ਜੇ $A$ ਕੋਈ ਸਮੂਹ ਹੋਵੇ, ਤਾਂ $A$ ਦੇ ਆਪਣੇ ਆਪ ਨਾਲ ਗੁਣਨਫਲ $A \times A$ ਨੂੰ~$A^2$ ਵੀ ਲਿਖਦੇ ਹਨ। ਇਹ ਉਹਨਾਂ \emph{ਸਾਰੇ} ਜੋੜਿਆਂ $\tuple{x,
+y}$ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹਨਾਂ ਲਈ $x, y \in A$। ਸਾਰੀਆਂ ਤਿੱਗੜੀਆਂ $\tuple{x, y, z}$ ਦਾ ਸਮੂਹ $A^3$ ਹੈ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ। ਅਸੀਂ ਇਸਦੀ
+ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ (recursive definition) ਵੀ ਦੇ ਸਕਦੇ ਹਾਂ:
+\begin{align*}
+  A^1 & = A\\
+  A^{k+1} & = A^k \times A
+\end{align*}
+\end{ex}
+
+\begin{prob}
+ਸਮੂਹ $\{1, 2, 3\}^3$ ਦੇ ਸਾਰੇ !!{element}s ਲਿਖੋ।
+\end{prob}
+
+\begin{prop}\ollabel{cardnmprod}
+ਜੇਕਰ ਸਮੂਹ $A$ ਦੇ $n$ !!{element}s ਅਤੇ ਸਮੂਹ $B$ ਦੇ $m$ !!{element}s ਹੋਣ, ਤਾਂ $A \times B$ ਦੇ $n\cdot m$ ਤੱਤ ਹਨ।
+\end{prop}
+
+\begin{proof}
+ਸਮੂਹ~$A$ ਦੇ ਹਰੇਕ !!{element}~$x$ ਲਈ $\tuple{x, y} \in A \times B$ ਦੀ ਸ਼ਕਲ ਦੇ $m$ !!{element}s ਹਨ। ਮੰਨ ਲਓ $B_x =
+\Setabs{\tuple{x, y}}{y \in B}$। ਜਦੋਂ ਵੀ $x_1 \neq x_2$ ਹੋਵੇ, ਉਦੋਂ $\tuple{x_1, y} \neq \tuple{x_2, y}$, ਇਸ ਲਈ
+$B_{x_1} \cap B_{x_2} = \emptyset$। ਪਰ ਜੇ $A = \{x_1, \dots, x_n\}$, ਤਾਂ $A \times B = B_{x_1} \cup \dots \cup
+B_{x_n}$, ਅਤੇ ਇਸ ਲਈ ਉਸਦੇ $n\cdot m$ !!{element}s ਹਨ।
+
+ਇਸਨੂੰ ਅੱਖਾਂ ਸਾਹਮਣੇ ਲਿਆਉਣ ਲਈ~$A \times B$ ਦੇ !![obl]{element}s ਨੂੰ ਕਤਾਰਾਂ ਅਤੇ ਕਾਲਮਾਂ ਵਿੱਚ ਰੱਖੋ:
+\[
+\begin{array}{rcccc}
+  B_{x_1} = & \{\tuple{x_1, y_1} & \tuple{x_1, y_2} & \dots & \tuple{x_1, y_m}\}\\
+  B_{x_2} = & \{\tuple{x_2, y_1} & \tuple{x_2, y_2} & \dots & \tuple{x_2, y_m}\}\\
+  \vdots & & \vdots\\
+  B_{x_n} = & \{\tuple{x_n, y_1} & \tuple{x_n, y_2} & \dots & \tuple{x_n, y_m}\}
+\end{array}
+\]
+ਸਾਰੇ $x_i$ ਵੱਖ-ਵੱਖ ਹਨ, ਅਤੇ ਸਾਰੇ $y_j$ ਵੀ ਵੱਖ-ਵੱਖ ਹਨ। ਇਸ ਲਈ ਇੱਥੇ ਕੋਈ ਵੀ ਦੋ ਜੋੜੇ ਇੱਕੋ ਨਹੀਂ ਹਨ, ਅਤੇ ਕੁੱਲ ਜੋੜੇ $n\cdot m$ ਹਨ।
+\end{proof}
+
+\begin{prob}
+$k$ 'ਤੇ ਆਗਮਨ (induction) ਨਾਲ ਦਿਖਾਓ ਕਿ ਹਰੇਕ $k \ge 1$ ਲਈ, ਜੇਕਰ ਸਮੂਹ $A$ ਦੇ $n$ !!{element}s ਹੋਣ, ਤਾਂ $A^k$ ਦੇ $n^k$
+!!{element}s ਹਨ।
+\end{prob}
+
+\begin{ex}
+ਜੇ $A$ ਕੋਈ ਸਮੂਹ ਹੋਵੇ, ਤਾਂ~$A$ ਦੇ !![obl]{element}s ਦੇ ਕਿਸੇ ਵੀ ਅਨੁਕ੍ਰਮ ਨੂੰ~$A$ ਤੋਂ ਬਣਿਆ \emph{ਸ਼ਬਦ} (word) ਕਹਿੰਦੇ ਹਨ। ਅਨੁਕ੍ਰਮ
+ਨੂੰ~$A$ ਦੇ !![obl]{element}s ਦਾ $n$-ਟਪਲ ਮੰਨਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਜਿਵੇਂ, ਜੇ $A = \{a, b, c\}$, ਤਾਂ ਅਨੁਕ੍ਰਮ ``$bac$'' ਨੂੰ ਅਸੀਂ
+ਤਿੱਗੜੀ~$\tuple{b, a, c}$ ਮੰਨ ਸਕਦੇ ਹਾਂ। ਸ਼ਬਦ, ਭਾਵ ਚਿੰਨ੍ਹਾਂ ਦੇ ਅਨੁਕ੍ਰਮ, ਕੰਪਿਊਟਰ ਵਿਗਿਆਨ ਲਈ ਬੇਹੱਦ ਅਹਿਮ ਹਨ। ਅਸੀਂ ਤੈਅ ਕਰ ਲੈਂਦੇ ਹਾਂ
+ਕਿ~$A$ ਦੇ !![obl]{element}s ਨੂੰ ਲੰਬਾਈ~$1$ ਦੇ ਅਨੁਕ੍ਰਮ ਗਿਣਾਂਗੇ, ਅਤੇ $\emptyset$ ਨੂੰ ਲੰਬਾਈ~$0$ ਦਾ ਅਨੁਕ੍ਰਮ। ਤਾਂ~$A$ ਤੋਂ ਬਣੇ
+\emph{ਸਾਰੇ} ਸ਼ਬਦਾਂ ਦਾ ਸਮੂਹ ਇਹ ਹੈ:
+\[
+A^* = \{\emptyset\} \cup A \cup A^2 \cup A^3 \cup \dots
+\]
+\end{ex}
+
+\end{document}

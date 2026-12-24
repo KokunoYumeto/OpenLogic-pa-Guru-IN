@@ -1,0 +1,229 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: examples-of-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{fil}{exf}
+
+\olsection{ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
+
+ਅਜੇ ਅਸੀਂ ਇਹ ਨਹੀਂ ਦਿਖਾਇਆ ਕਿ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਹੁੰਦੀਆਂ ਵੀ ਹਨ। ਪਰ ਅਸਲ ਵਿੱਚ ਕੋਈ ਵੀ
+ਮਾਡਲ $\mModel{M}$ ਲਓ, ਸਮੂਹ $\Gamma$ ਰਾਹੀਂ ਮਾਡਲ $\mModel{M}$ ਦੀਆਂ ਕਈ
+ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਹਨ। ਅਸੀਂ ਖ਼ਾਸ ਕਰਕੇ ਦੋ ਨੂੰ ਚੁਣਦੇ ਹਾਂ: ਸਭ ਤੋਂ ਬਰੀਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ
+ਅਤੇ ਸਭ ਤੋਂ ਮੋਟੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ। ਇੱਕੋ ਮਾਡਲ ਦੀਆਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਵਿੱਚ ਫ਼ਰਕ ਪਹੁੰਚ
+ਦੇ ਸੰਬੰਧ ਦਾ ਹੋਵੇਗਾ (ਕਿਉਂਕਿ \olref[fil]{defn:filtration} ਸਿੱਧਾ ਦੱਸਦੀ ਹੈ
+ਕਿ $W^*$ ਅਤੇ~$V^*$ ਕੀ ਹੋਣਗੇ)। ਸਭ ਤੋਂ ਬਰੀਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਵਿੱਚ ਦੁਨੀਆਵਾਂ ਦੇ
+ਪਹੁੰਚ ਵਾਲੇ ਜੋੜੇ ਜਿੰਨੇ ਘੱਟ ਹੋ ਸਕਣ, ਓਨੇ ਹੋਣਗੇ, ਜਦਕਿ ਸਭ ਤੋਂ ਮੋਟੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ
+ਵਿੱਚ ਜਿੰਨੇ ਵੱਧ ਹੋ ਸਕਣ, ਓਨੇ ਹੋਣਗੇ।
+
+\begin{defn}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ। ਮਾਡਲ $\mModel{M}$ ਦੀ
+  \emph{ਸਭ ਤੋਂ ਬਰੀਕ} ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ (finest filtration) $\mModel{M^*}$ ਦੀ
+  ਪਰਿਭਾਸ਼ਾ ਲਈ ਅਸੀਂ ਇਹ ਸ਼ਰਤ ਲੈਂਦੇ ਹਾਂ:
+\[
+  R^*[u][v] \quad \text{ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ} \quad \exists u'\in [u] \;
+  \exists v' \in [v] : Ru'v'.
+  \]
+\end{defn}
+
+\begin{prop}\ollabel{prop:finest}
+  ਸਭ ਤੋਂ ਬਰੀਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ $\mModel{M^*}$ ਸੱਚਮੁੱਚ ਇੱਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਸਾਨੂੰ ਪਰਖਣਾ ਹੈ ਕਿ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਇਆ ਸੰਬੰਧ $R^*$
+  \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R} ਦੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ
+  ਕਰਦਾ ਹੈ। ਅਸੀਂ ਤਿੰਨੇ ਸ਼ਰਤਾਂ ਵਾਰੀ-ਵਾਰੀ ਪਰਖਦੇ ਹਾਂ।
+
+  ਜੇਕਰ $Ruv$, ਤਾਂ ਕਿਉਂਕਿ $u \in [u]$ ਅਤੇ $v \in [v]$, ਇਸ ਲਈ
+  $R^*[u][v]$ ਵੀ ਹੈ। ਸੋ \olref[fil]{defn:filtration-R1} ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ।
+
+  \iftag{prvBox}{\iftag{probBox}{\olref[fil]{defn:filtration-R2} ਦੀ ਸ਼ਰਤ
+      ਪਰਖਣ ਦਾ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{\olref[fil]{defn:filtration-R2} ਲਈ
+        ਮੰਨ ਲਓ ਕਿ $\Box!A \in \Gamma$, ਕਿ $R^*[u][v]$, ਅਤੇ ਕਿ
+        $\mSat{M}{\Box!A}[u]$। ਸੰਬੰਧ $R^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਅਜਿਹੇ
+        $u' \equiv u$ ਅਤੇ $v' \equiv v$ ਹਨ ਜਿਹਨਾਂ ਲਈ $Ru'v'$।
+        ਕਿਉਂਕਿ $u$ ਅਤੇ $u'$ ਵਿੱਚ $\Gamma$ ਦੇ ਬਿਲਕੁਲ ਉਹੀ ਫ਼ਾਰਮੂਲੇ ਸੱਚ ਹਨ, ਇਸ ਲਈ
+        $\mSat{M}{\Box!A}[u']$ ਵੀ ਹੈ, ਜਿਸ ਤੋਂ $\mSat{M}{!A}[v']$ ਮਿਲਦਾ ਹੈ।
+        ਕਿਉਂਕਿ $\Gamma$ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ, ਇਸ ਲਈ $v$ ਅਤੇ $v'$ ਵਿੱਚ
+        $!A$ ਦਾ ਸੱਚ-ਝੂਠ ਇੱਕੋ ਹੈ। ਸੋ $\mSat{M}{!A}[v]$, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।}}{}
+
+  \iftag{prvDiamond}{\iftag{probDiamond}{\olref[fil]{defn:filtration-R3} ਦੀ ਸ਼ਰਤ
+      ਪਰਖਣ ਦਾ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{\olref[fil]{defn:filtration-R3} ਦੀ ਸ਼ਰਤ ਪਰਖਣ
+        ਲਈ ਮੰਨ ਲਓ ਕਿ $\Diamond!A \in
+        \Gamma$, ਕਿ $R^*[u][v]$, ਅਤੇ ਕਿ $\mSat{M}{!A}[v]$। ਸੰਬੰਧ $R^*$ ਦੀ
+        ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਅਜਿਹੇ $u' \equiv u$ ਅਤੇ $v' \equiv v$ ਹਨ ਜਿਹਨਾਂ ਲਈ
+        $Ru'v'$। ਕਿਉਂਕਿ $v$ ਅਤੇ $v'$ ਵਿੱਚ~$\Gamma$ ਦੇ ਬਿਲਕੁਲ ਉਹੀ ਫ਼ਾਰਮੂਲੇ
+        ਸੱਚ ਹਨ ਅਤੇ $\Gamma$ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ, ਇਸ ਲਈ
+        $\mSat{M}{!A}[v']$ ਵੀ ਹੈ, ਜਿਸ ਤੋਂ $\mSat{M}{\Diamond !A}[u']$ ਮਿਲਦਾ ਹੈ।
+        ਕਿਉਂਕਿ $u$ ਅਤੇ $u'$ ਵਿੱਚ ਵੀ $\Gamma$ ਦੇ ਬਿਲਕੁਲ ਉਹੀ ਫ਼ਾਰਮੂਲੇ ਸੱਚ ਹਨ,
+        ਇਸ ਲਈ $\mSat{M}{\Diamond !A}[u]$।}}{}
+\end{proof}
+
+\begin{probtag}{probBox,probDiamond}
+  \olref[nml][fil][exf]{prop:finest} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{probtag}
+
+\begin{defn}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ। ਮਾਡਲ~$\mModel{M}$ ਦੀ
+  \emph{ਸਭ ਤੋਂ ਮੋਟੀ} ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ (coarsest filtration)~$\mModel{M^*}$ ਦੀ
+  ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ ਕਿ $R^*[u][v]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  \iftag{notprvBox,notprvDiamond}{ਅੱਗੇ ਦਿੱਤੀ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ:}
+    {ਅੱਗੇ ਦਿੱਤੀਆਂ \emph{ਦੋਵੇਂ} ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:}
+  \begin{tagenumerate}{prvBox,prvDiamond}
+  \tagitem{prvBox}{\ollabel{defn:coarsest-Box}ਜੇਕਰ $\Box!A \in \Gamma$
+    ਅਤੇ $\mSat{M}{\Box!A}[u]$, ਤਾਂ
+    $\mSat{M}{!A}[v]$\iftag{prvDiamond}{;}{।}}{}
+  \tagitem{prvDiamond}{\ollabel{defn:coarsest-Diamond}ਜੇਕਰ $\Diamond!A
+    \in \Gamma$ ਅਤੇ $\mSat{M}{!A}[v]$, ਤਾਂ
+    $\mSat{M}{\Diamond!A}[u]$।}{}
+  \end{tagenumerate}
+\end{defn}
+
+\begin{prop}
+  ਸਭ ਤੋਂ ਮੋਟੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ $\mModel{M^*}$ ਸੱਚਮੁੱਚ ਇੱਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਸੰਬੰਧ $R^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਮੁਤਾਬਕ ਹੁਣ ਸਿਰਫ਼ ਇਹ ਸ਼ਰਤ ਪਰਖਣੀ ਬਾਕੀ ਹੈ ਕਿ ਜੇਕਰ
+  $Ruv$, ਤਾਂ $R^*[u][v]$। ਸੋ ਮੰਨ ਲਓ ਕਿ
+  $Ruv$। \iftag{prvBox}{ਮੰਨ ਲਓ ਕਿ $\Box!A \in \Gamma$ ਅਤੇ
+    $\mSat{M}{\Box!A}[u]$; ਤਾਂ ਸਪਸ਼ਟ ਹੈ ਕਿ
+    $\mSat{M}{!A}[v]$\iftag{prvDiamond}{, ਅਤੇ
+      \olref{defn:coarsest-Box} ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ। }{।}}{}\iftag{prvDiamond}{ਮੰਨ ਲਓ ਕਿ $\Diamond!A \in
+    \Gamma$ ਅਤੇ $\mSat{M}{!A}[v]$। ਕਿਉਂਕਿ~$Ruv$, ਇਸ ਲਈ $\mSat{M}{\Diamond!A}[u]$%
+    \iftag{prvBox}{, ਅਤੇ \olref{defn:coarsest-Diamond} ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ}{}।}{}
+\end{proof}
+
+\begin{ex}
+  ਮੰਨ ਲਓ ਕਿ $W = \PosInt$, ਕਿ $Rnm$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $m = n + 1$,
+  ਅਤੇ ਕਿ $V(p) = \Setabs{2n}{n \in
+    \Nat}$। ਮਾਡਲ $\mModel{M} = \tuple{W, R, V}$ ਨੂੰ
+  \olref{fig:ex-filtration} ਵਿੱਚ ਦਿਖਾਇਆ ਹੈ। ਦੁਨੀਆਵਾਂ $1$, $2$, ਆਦਿ ਹਨ।
+  ਹਰੇਕ ਦੁਨੀਆ ਤੋਂ ਇੱਕ ਅਤੇ ਸਿਰਫ਼ ਇੱਕ ਹੋਰ ਦੁਨੀਆ ਤੱਕ ਪਹੁੰਚ ਹੈ---ਉਸ ਤੋਂ ਠੀਕ ਅਗਲੀ
+  ਦੁਨੀਆ ਤੱਕ---ਅਤੇ $p$ ਹਰੇਕ ਜਿਸਤ ਸੰਖਿਆ ਵਿੱਚ ਸੱਚ ਹੈ, ਅਤੇ ਸਿਰਫ਼ ਉਹਨਾਂ ਵਿੱਚ।
+
+  \begin{figure}
+    \centering
+\begin{tikzpicture}[modal]
+      \node[world] (1) [label=below:\mFalse{p}] {$1$};
+      \node[world] (2) [label=below:\mTrue{p}, right=of 1] {$2$};
+      \node[world] (3) [label=below:\mFalse{p}, right=of 2] {$3$};
+      \node[world] (4) [label=below:\mTrue{p}, right=of 3] {$4$};
+      \node[phantom] (5) [right=of 4] {};
+      \draw[->] (1) to (2);
+      \draw[->] (2) to (3);
+      \draw[->] (3) to (4);
+      \draw[dotted] (4) to (5);
+    \end{tikzpicture}
+
+\begin{tikzpicture}[modal]
+      \node[world] (1) [label=below:\mFalse{p}] {$[1]$};
+      \node[world] (2) [label=below:\mTrue{p}, right=of 1] {$[2]$};
+      \draw[->,bend left] (1) to (2);
+      \draw[->,bend left] (2) to (1);
+      
+      \node[world] (3) [label=below:\mFalse{p},right=of 2] {$[1]$};
+      \node[world] (4) [label=below:\mTrue{p}, right=of 3] {$[2]$};
+      \draw[->,bend left] (3) to (4);
+      \draw[->,bend left] (4) to (3);
+      \draw[->,reflexive above] (4) to (4);
+    \end{tikzpicture}
+    \caption{ਇੱਕ ਅਨੰਤ ਮਾਡਲ ਅਤੇ ਉਸਦੀਆਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ।}
+    \ollabel{fig:ex-filtration}
+  \end{figure}
+
+  ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਫ਼ਾਰਮੂਲੇ~$\Box p \lif p$ ਦੇ ਸਾਰੇ !![obl]{subformula}s
+  ਦਾ ਸਮੂਹ ਹੈ, ਭਾਵ $\{p, \Box p, \Box p \lif p\}$। ਫ਼ਾਰਮੂਲਾ $p$ ਹਰੇਕ ਜਿਸਤ
+  ਸੰਖਿਆ ਵਿੱਚ ਸੱਚ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਉਹਨਾਂ ਵਿੱਚ, ਅਤੇ $\Box p$ ਹਰੇਕ ਟਾਂਕ ਸੰਖਿਆ ਵਿੱਚ ਸੱਚ
+  ਹੈ ਅਤੇ ਸਿਰਫ਼ ਉਹਨਾਂ ਵਿੱਚ। ਇਸ ਲਈ $\Box p \lif p$ ਹਰੇਕ ਜਿਸਤ ਸੰਖਿਆ ਵਿੱਚ ਸੱਚ
+  ਹੈ ਅਤੇ ਸਿਰਫ਼ ਉਹਨਾਂ ਵਿੱਚ। ਭਾਵ, ਹਰੇਕ ਟਾਂਕ ਸੰਖਿਆ ਵਿੱਚ ਫ਼ਾਰਮੂਲਾ $\Box p$ ਸੱਚ ਹੈ,
+  ਪਰ $p$ ਅਤੇ~$\Box
+  p \lif p$ ਝੂਠ ਹਨ। ਹਰੇਕ ਜਿਸਤ ਸੰਖਿਆ ਵਿੱਚ $p$ ਅਤੇ $\Box p \lif p$ ਸੱਚ ਹਨ,
+  ਪਰ $\Box p$ ਝੂਠ ਹੈ। ਸੋ $W^* = \{ [1], [2] \}$। ਇੱਥੇ $[1] =
+  \{1, 3, 5, \dots\}$ ਅਤੇ $[2] = \{2, 4, 6, \dots\}$। ਕਿਉਂਕਿ $2 \in
+  V(p)$, ਇਸ ਲਈ $[2] \in V^*(p)$; ਕਿਉਂਕਿ $1 \notin V(p)$, ਇਸ ਲਈ $[1] \notin
+  V^*(p)$। ਸੋ $V^*(p) = \{[2]\}$।
+
+  ਦੁਨੀਆਵਾਂ ਦੇ ਸਮੂਹ $W^*$ ਉੱਤੇ ਬਣੀ ਕਿਸੇ ਵੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਦੇ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਵਿੱਚ
+  ਜੋੜੇ $\tuple{[1], [2]}, \tuple{[2],[1]}$ ਹੋਣੇ ਹੀ ਹਨ। ਕਿਉਂਕਿ $R12$, ਇਸ ਲਈ
+  \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1} ਤੋਂ $R^*[1][2]$
+  ਹੋਣਾ ਹੀ ਹੈ। ਅਤੇ ਕਿਉਂਕਿ $R23$, ਇਸ ਲਈ $R^*[2][3]$ ਹੋਣਾ ਹੀ ਹੈ, ਅਤੇ $[3]=[1]$।
+  ਇਸ ਸੰਬੰਧ ਵਿੱਚ ਜੋੜਾ $\tuple{[1],[1]}$ ਨਹੀਂ ਹੋ ਸਕਦਾ: ਜੇਕਰ ਹੁੰਦਾ, ਤਾਂ
+  $R^*[1][1]$ ਅਤੇ $\mSat{M}{\Box p}[1]$ ਹੁੰਦੇ, ਪਰ $\mSat/{M}{p}[1]$।
+  ਇਹ \olref[fil]{defn:filtration-R2} ਦੀ ਸ਼ਰਤ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ। ਅਜਿਹੀ ਕੋਈ ਸ਼ਰਤ
+  ਨਹੀਂ ਜੋ $R^*[2][2]$ ਨੂੰ ਜ਼ਰੂਰੀ ਬਣਾਵੇ ਜਾਂ ਰੋਕੇ। ਸੋ, ਮਾਡਲ~$\mModel{M}$ ਦੀਆਂ
+  ਦੋ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਸੰਭਵ ਹਨ, ਜਿਹੜੀਆਂ ਪਹੁੰਚ ਦੇ ਇਹਨਾਂ ਦੋ ਸੰਬੰਧਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ:
+\[
+  \{\tuple{[1],[2]}, \tuple{[2],[1]}\} \text{ ਅਤੇ }
+  \{\tuple{[1],[2]}, \tuple{[2],[1]}, \tuple{[2],[2]}\}.
+  \]
+  ਦੋਹਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਵੀ ਸਥਿਤੀ ਵਿੱਚ ਦੁਨੀਆ~$[1]$ ਵਿੱਚ $p$ ਅਤੇ $\Box p \lif p$
+  ਝੂਠ ਹਨ ਅਤੇ $\Box p$ ਸੱਚ ਹੈ। ਦੁਨੀਆ~$[2]$ ਵਿੱਚ $p$ ਅਤੇ $\Box p \lif p$
+  ਸੱਚ ਹਨ ਅਤੇ $\Box p$ ਝੂਠ ਹੈ।
+\end{ex}
+
+
+\begin{prob}
+  ਇਹ ਮਾਡਲ ਦੇਖੋ: $\mModel{M} = \tuple{W, R, V}$। ਇੱਥੇ $W
+  = \Setabs{0\sigma}{\sigma \in \Bin^*}$ ਬਿੱਟਾਂ $0$ ਅਤੇ~$1$ ਦੇ ਉਹਨਾਂ
+  ਅਨੁਕ੍ਰਮਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੇ~$0$ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ। ਸੰਬੰਧ $R\sigma\sigma'$
+  ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\sigma' =
+  \sigma 0$ ਜਾਂ $\sigma' = \sigma 1$। ਅਤੇ $V(p) = \Setabs{\sigma
+    0}{\sigma \in \Bin^*}$ ਅਤੇ $V(q) = \Setabs{\sigma 1}{\sigma \in
+    \Bin^* \setminus \{1\}}$। ਇਸਦਾ ਚਿੱਤਰ ਦੇਖੋ:
+  \begin{center}
+\begin{tikzpicture}[modal,
+        node distance=2cm
+      ]
+
+      \node[world] (0) [label={below:\mTrue{p}\\\mFalse{q}},font=\tiny] {$0$};
+      \node[world] (00) [label={below:\mTrue{p}\\\mFalse{q}},
+        above right=of 0,font=\tiny] {$00$};
+      \node[world] (000) [label={below:\mTrue{p}\\\mFalse{q}},
+        right=of 00, yshift=.8cm, font=\tiny] {$000$};
+      \node[phantom] (0000) [right=of 000, yshift=.5cm] {};
+      \node[phantom] (0001) [right=of 000, yshift=-.5cm] {};
+      \node[world] (001) [label={below:\mFalse{p}\\\mTrue{q}},
+        right=of 00, yshift=-.8cm, font=\tiny] {$001$};
+      \node[phantom](0010) [right=of 001, yshift=.5cm] {};
+      \node[phantom](0011) [right=of 001, yshift=-.5cm] {};
+      \node[world] (01) [label={below:\mFalse{p}\\\mTrue{q}},
+        below right=of 0,font=\tiny] {$01$};
+      \node[world] (010) [label={below:\mTrue{p}\\\mFalse{q}},
+        right=of 01, yshift=.8cm,font=\tiny] {$010$};
+      \node[phantom] (0100) [right=of 010, yshift=.5cm] {};
+      \node[phantom] (0101) [right=of 010, yshift=-.5cm] {};
+      \node[world] (011) [label={below:\mFalse{p}\\\mTrue{q}},
+        right=of 01, yshift=-.8cm,font=\tiny] {$011$};
+      \node[phantom] (0110) [right=of 011, yshift=.5cm] {};
+      \node[phantom] (0111) [right=of 011, yshift=-.5cm] {};
+
+      \draw[->] (0) to (00);
+      \draw[->] (0) to (01);
+      \draw[->] (00) to (000);
+      \draw[dotted] (000) to (0000);
+      \draw[dotted] (000) to (0001);
+      \draw[->] (00) to (001);
+      \draw[dotted] (001) to (0010);
+      \draw[dotted] (001) to (0011);
+      \draw[->] (01) to (010);
+      \draw[dotted] (010) to (0100);
+      \draw[dotted] (010) to (0101);
+      \draw[->] (01) to (011);
+      \draw[dotted] (011) to (0110);
+      \draw[dotted] (011) to (0111);
+    \end{tikzpicture}
+  \end{center}
+  ਹਰੇਕ ਦੁਨੀਆ~$w$ ਲਈ $\mSat/{M}{\Box(p \lor q) \lif (\Box p \lor \Box q)}[w]$।
+
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਫ਼ਾਰਮੂਲੇ~$\Box(p \lor q) \lif
+  (\Box p \lor \Box q)$ ਦੇ !![obl]{subformula}s ਦਾ ਸਮੂਹ ਹੈ। $W^*$ ਅਤੇ~$V^*$
+  ਕੀ ਹਨ? ਮਾਡਲ~$\mModel{M}$ ਦੀ ਸਭ ਤੋਂ ਬਰੀਕ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਵਿੱਚ ਪਹੁੰਚ ਦਾ ਸੰਬੰਧ
+  ਕੀ ਹੈ? ਅਤੇ ਸਭ ਤੋਂ ਮੋਟੀ ਵਿੱਚ?
+\end{prob}
+
+\end{document}

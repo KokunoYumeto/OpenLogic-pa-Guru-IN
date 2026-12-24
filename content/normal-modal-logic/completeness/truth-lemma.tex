@@ -1,0 +1,85 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{com}{tru}
+
+\olsection{ਸੱਚ ਦਾ ਲੈਮਾ}
+
+ਕੈਨੋਨੀਕਲ ਮਾਡਲ~$\mModel{M^\Sigma}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਅਜਿਹੀ ਹੈ ਕਿ $\mSat{M^\Sigma}{!A}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Delta$ ਹੈ। !![obl]{propositional variable}s ਲਈ ਇਹ ਗੱਲ $V^\Sigma$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਸਿੱਧੀ ਮਿਲਦੀ ਹੈ। ਪਰ ਸਾਨੂੰ ਪਰਖਣਾ ਪਵੇਗਾ ਕਿ ਇਹ ਸਮਤੁੱਲਤਾ ਹਰੇਕ !![obl]{formula} ਲਈ ਸੱਚ ਹੈ। ਅਸੀਂ ਇਹ ਆਗਮਨ ਨਾਲ ਕਰਦੇ ਹਾਂ। ਆਗਮਨ ਕਦਮ ਵਿੱਚ ਅਸੀਂ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਵਾਲੇ !![obl]{formula}s ਲਈ (ਜਿੱਥੇ ਸਾਨੂੰ \olref[ccs]{prop:ccs-properties} ਵਰਤਣਾ ਪਵੇਗਾ) ਅਤੇ ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕਾਂ ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ (ਜਿੱਥੇ ਅਸੀਂ \olref[mod]{sec} ਦੇ ਨਤੀਜੇ ਵਰਤਦੇ ਹਾਂ) ਸਮਤੁੱਲਤਾ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+
+\begin{prop}[ਸੱਚ ਦਾ ਲੈਮਾ]
+  \ollabel{prop:truthlemma}
+  ਹਰੇਕ !![obl]{formula}~$!A$ ਲਈ, $\mSat{M^\Sigma}{!A}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Delta$ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{\olref[syn][trw]{defn:mmodels} ਤੋਂ $\mSat/{M^\Sigma}{\lfalse}[\Delta]$, ਅਤੇ \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lfalse} ਤੋਂ $\lfalse \notin \Delta$।}}{}
+
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{\olref[syn][trw]{defn:mmodels} ਤੋਂ $\mSat{M^\Sigma}{\ltrue}[\Delta]$, ਅਤੇ \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-ltrue} ਤੋਂ $\ltrue \in \Delta$।}}{}
+
+    \item \indcase{!A}{p}{\olref[syn][trw]{defn:mmodels} ਤੋਂ $\mSat{M^\Sigma}{p}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Delta \in
+      V^\Sigma(p)$ ਹੈ। ਅਤੇ $V^\Sigma$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\Delta
+      \in V^\Sigma(p)$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $p \in \Delta$ ਹੈ।}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
+        \iftag{probNot}{ਸਵਾਲ।}{$\mSat{M^\Sigma}{\lnot !B}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M^\Sigma}{!B}[\Delta]$ ਹੈ (\olref[syn][trw]{defn:mmodels})। ਇਹ ਦੂਜੀ ਸ਼ਰਤ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \notin \Delta$ ਹੈ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)। ਅਤੇ ਇਹ ਆਖ਼ਰੀ ਸ਼ਰਤ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lnot !B \in \Delta$ ਹੈ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} ਤੋਂ)।}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{!B \land !C}{%
+        \iftag{probAnd}{ਸਵਾਲ।}{$\mSat{M^\Sigma}{!B \land
+            !C}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^\Sigma}{!B}[\Delta]$ ਅਤੇ $\mSat{M^\Sigma}{!C}[\Delta]$ ਦੋਵੇਂ ਸੱਚ ਹਨ (\olref[syn][trw]{defn:mmodels} ਤੋਂ)। ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \in \Delta$ ਅਤੇ $!C
+          \in \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)। ਅਤੇ ਇਹ ਆਖ਼ਰੀ ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \land !C \in
+          \Delta$ ਹੈ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-land} ਤੋਂ)।}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{!B \lor !C}{%
+        \iftag{probOr}{ਸਵਾਲ।}{$\mSat{M^\Sigma}{!B \lor
+            !C}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^\Sigma}{!B}[\Delta]$ ਜਾਂ $\mSat{M^\Sigma}{!C}[\Delta]$ ਹੈ (\olref[syn][trw]{defn:mmodels} ਤੋਂ)। ਇਹ ਦੂਜੀ ਸ਼ਰਤ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \in \Delta$ ਜਾਂ $!C \in \Delta$ ਹੈ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)। ਅਤੇ ਇਹ ਆਖ਼ਰੀ ਸ਼ਰਤ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \lor !C \in
+          \Delta$ ਹੈ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lor} ਤੋਂ)।}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{!B \lif !C}{%
+        \iftag{probIf}{ਸਵਾਲ।}{$\mSat{M^\Sigma}{!B \lif
+            !C}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M^\Sigma}{!B}[\Delta]$ ਜਾਂ $\mSat{M^\Sigma}{!C}[\Delta]$ ਹੈ (\olref[syn][trw]{defn:mmodels} ਤੋਂ)। ਇਹ ਦੂਜੀ ਸ਼ਰਤ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \notin \Delta$ ਜਾਂ $!C \in \Delta$ ਹੈ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)। ਅਤੇ ਇਹ ਆਖ਼ਰੀ ਸ਼ਰਤ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \lif !C \in
+          \Delta$ ਹੈ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lif} ਤੋਂ)।}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{!B \liff !C}{%
+        \iftag{probIff}{ਸਵਾਲ।}{$\mSat{M^\Sigma}{!B \liff
+            !C}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $\mSat{M^\Sigma}{!B}[\Delta]$ ਅਤੇ $\mSat{M^\Sigma}{!C}[\Delta]$ ਦੋਵੇਂ ਸੱਚ ਹਨ, ਜਾਂ $\mSat/{M^\Sigma}{!B}[\Delta]$ ਅਤੇ $\mSat/{M^\Sigma}{!C}[\Delta]$ ਦੋਵੇਂ ਸੱਚ ਹਨ (\olref[syn][trw]{defn:mmodels} ਤੋਂ)। ਇਹ ਸ਼ਰਤ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!B \in \Delta$ ਅਤੇ $!C \in \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ, ਜਾਂ $!B \notin \Delta$ ਅਤੇ $!C \notin
+          \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)। ਅਤੇ ਇਹ ਆਖ਼ਰੀ ਸ਼ਰਤ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!B \liff !C \in
+          \Delta$ ਹੈ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-liff} ਤੋਂ)।}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}{%
+        \iftag{probBox}{ਸਵਾਲ।}{ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਕਿ $\mSat{M^\Sigma}{\Box !B}[\Delta]$। \olref[syn][trw]{defn:mmodels} ਤੋਂ $R^\Sigma \Delta\Delta'$ ਵਾਲੇ ਹਰੇਕ $\Delta'$ ਲਈ $\mSat{M^\Sigma}{!B}[\Delta']$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $R^\Sigma \Delta\Delta'$ ਵਾਲੇ ਹਰੇਕ $\Delta'$ ਲਈ $!B \in
+          \Delta'$ ਹੈ। $R^\Sigma$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\Box^{-1} \Delta \subseteq \Delta'$ ਵਾਲੇ ਹਰੇਕ $\Delta'$ ਲਈ $!B \in
+          \Delta'$ ਹੈ। \olref[mod]{prop:box} ਤੋਂ $\Box !B \in
+          \Delta$ ਹੈ।
+
+          ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Box !B \in \Delta$। ਅਜਿਹਾ $\Delta' \in W^\Sigma$ ਲਓ ਜਿਸ ਲਈ $R^\Sigma \Delta\Delta'$, ਭਾਵ $\Box^{-1}\Delta
+          \subseteq \Delta'$। ਕਿਉਂਕਿ $\Box !B \in \Delta$, ਇਸ ਲਈ $!B \in
+          \Box^{-1} \Delta$। ਇਸ ਕਰਕੇ $!B \in \Delta'$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\mSat{M^\Sigma}{!B}[\Delta']$। ਕਿਉਂਕਿ $R^\Sigma \Delta\Delta'$ ਦੀ ਸ਼ਰਤ ਵਾਲਾ $\Delta'$ ਕੋਈ ਵੀ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ $R^\Sigma
+          \Delta\Delta'$ ਵਾਲੇ ਹਰੇਕ $\Delta' \in W^\Sigma$ ਲਈ $\mSat{M^\Sigma}{!B}[\Delta']$ ਹੈ। \olref[syn][trw]{defn:mmodels} ਤੋਂ $\mSat{M^\Sigma}{\Box
+            !B}[\Delta]$।}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{%
+        \iftag{probDiamond}{ਸਵਾਲ।}{ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਕਿ $\mSat{M^\Sigma}{\Diamond !B}[\Delta]$। \olref[syn][trw]{defn:mmodels} ਤੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ $\Delta'$ ਹੈ ਜਿਸ ਲਈ $R^\Sigma \Delta\Delta'$ ਅਤੇ $\mSat{M^\Sigma}{!B}[\Delta']$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ $\Delta'$ ਹੈ ਜਿਸ ਲਈ $R^\Sigma \Delta\Delta'$ ਅਤੇ $!B \in \Delta'$। $R^\Sigma$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ,\iftag{prvBox}{ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ $\Delta'$ ਹੈ ਜਿਸ ਲਈ $\Box^{-1} \Delta \subseteq \Delta'$ ਅਤੇ $!B \in \Delta'$। \olref[mod]{lem:box-iff-diamond} ਤੋਂ,}{} ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ $\Delta'$ ਹੈ ਜਿਸ ਲਈ $\Diamond \Delta' \subseteq \Delta$ ਅਤੇ $!B \in
+          \Delta'$। ਕਿਉਂਕਿ $!B \in \Delta'$, ਇਸ ਲਈ $\Diamond !B \in \Diamond
+          \Delta'$, ਸੋ $\Diamond !B \in \Delta$।
+
+          ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Diamond !B \in \Delta$। \olref[mod]{prop:diamond} ਤੋਂ ਅਜਿਹਾ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ $\Delta' \in W^\Sigma$ ਹੈ ਜਿਸ ਲਈ $\Diamond \Delta' \subseteq \Delta$ ਅਤੇ $!B \in
+          \Delta'$।\iftag{prvBox}{ \olref[mod]{lem:box-iff-diamond} ਤੋਂ ਅਜਿਹਾ $\Delta' \in W^\Sigma$ ਹੈ ਜਿਸ ਲਈ $\Box^{-1}
+            \Delta \subseteq \Delta'$ ਅਤੇ $!B \in \Delta'$।}{} $R^\Sigma$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $R^\Sigma \Delta\Delta'$, ਇਸ ਲਈ ਅਜਿਹਾ $\Delta' \in W^\Sigma$ ਹੈ ਜਿਸ ਲਈ $R^\Sigma
+          \Delta\Delta'$ ਅਤੇ $!B \in \Delta'$। \olref[syn][trw]{defn:mmodels} ਤੋਂ $\mSat{M^\Sigma}{\Diamond
+            !B}[\Delta]$।}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond}
+  \olref[nml][com][tru]{prop:truthlemma} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{probtag}
+
+\end{document}

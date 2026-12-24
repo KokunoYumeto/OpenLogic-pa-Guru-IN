@@ -1,0 +1,74 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: equinumerous-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{siz}{equ}
+
+\olsection{ਬਰਾਬਰ ਆਕਾਰ ਵਾਲੇ ਸਮੂਹ}
+
+ਸਮੂਹਾਂ ਦੇ ``ਆਕਾਰ'' ਬਾਰੇ ਸਾਡੀ ਸਹਿਜ ਸੋਚ ਸੀਮਿਤ ਸਮੂਹਾਂ ਲਈ ਠੀਕ ਕੰਮ ਕਰਦੀ ਹੈ। ਪਰ ਅਨੰਤ ਸਮੂਹਾਂ ਦਾ ਕੀ ਕਰੀਏ? ਜੇ ਅਸੀਂ ਕਿਸੇ \emph{ਵੀ} ਆਕਾਰ ਦੇ ਦੋ ਸਮੂਹਾਂ ਦੇ ਆਕਾਰਾਂ ਦੀ ਤੁਲਨਾ ਕਰਨ ਦਾ ਪੱਕਾ ਤਰੀਕਾ ਚਾਹੁੰਦੇ ਹਾਂ, ਤਾਂ ਪਹਿਲਾਂ ਇਹ ਤੈਅ ਕਰਨਾ ਚੰਗਾ ਹੈ ਕਿ ਸਮੂਹ ਬਰਾਬਰ ਆਕਾਰ ਦੇ ਕਦੋਂ ਹੁੰਦੇ ਹਨ। ਫ੍ਰੇਗੇ ਦੀ ਗੱਲ ਸੁਣੋ:
+\begin{quote}
+  ਮੰਨ ਲਓ ਇੱਕ ਵੇਟਰ ਪੱਕਾ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਕਿ ਉਸਨੇ ਮੇਜ਼ 'ਤੇ ਪਲੇਟਾਂ ਜਿੰਨੀਆਂ ਹੀ ਛੁਰੀਆਂ ਰੱਖੀਆਂ ਹਨ। ਉਹ ਬੱਸ ਹਰੇਕ ਪਲੇਟ ਦੇ ਸੱਜੇ ਪਾਸੇ ਇੱਕ ਛੁਰੀ ਰੱਖ ਦੇਵੇ, ਇਸ ਤਰ੍ਹਾਂ ਕਿ ਮੇਜ਼ 'ਤੇ ਹਰੇਕ ਛੁਰੀ ਕਿਸੇ ਪਲੇਟ ਦੇ ਸੱਜੇ ਪਾਸੇ ਪਈ ਹੋਵੇ। ਫਿਰ ਉਸਨੂੰ ਨਾ ਪਲੇਟਾਂ ਗਿਣਨ ਦੀ ਲੋੜ ਹੈ, ਨਾ ਛੁਰੀਆਂ। ਇਸ ਤਰ੍ਹਾਂ ਹਰੇਕ ਪਲੇਟ ਦਾ ਇੱਕੋ ਇੱਕ ਛੁਰੀ ਨਾਲ ਮੇਲ ਹੈ ਅਤੇ ਹਰੇਕ ਛੁਰੀ ਦਾ ਇੱਕੋ ਇੱਕ ਪਲੇਟ ਨਾਲ, ਅਤੇ ਇਹ ਮੇਲ ਥਾਂ ਦੇ ਉਸੇ ਸੰਬੰਧ ਰਾਹੀਂ ਬਣਦਾ ਹੈ। \citep[\S70]{Frege1884}
+\end{quote}
+ਇਸ ਟੂਕ ਦੀ ਮੁੱਖ ਗੱਲ ਅਸੀਂ ਇੱਕ ਪੱਕੀ ਪਰਿਭਾਸ਼ਾ ਰਾਹੀਂ ਸਾਫ਼ ਕਰ ਸਕਦੇ ਹਾਂ:
+
+\begin{defn}\ollabel{comparisondef}
+  ਸਮੂਹ $A$, ਸਮੂਹ $B$ ਦੇ \emph{ਬਰਾਬਰ ਆਕਾਰ ਵਾਲਾ} (equinumerous) ਹੈ, ਜਿਸਨੂੰ ਅਸੀਂ $\cardeq{A}{B}$ ਲਿਖਦੇ ਹਾਂ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇੱਕ !!{bijection} $f \colon A \to B$ ਹੋਵੇ।
+\end{defn}
+
+\begin{prop}\ollabel{equinumerosityisequi}
+ਬਰਾਬਰ ਆਕਾਰ ਵਾਲਾ ਹੋਣਾ ਇੱਕ ਸਮਤੁੱਲ ਸੰਬੰਧ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਬਰਾਬਰ ਆਕਾਰ ਵਾਲਾ ਹੋਣ ਦਾ ਸੰਬੰਧ ਨਿੱਜਵਾਚਕ, ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਹੈ। ਮੰਨ ਲਓ $A, B$ ਅਤੇ $C$ ਸਮੂਹ ਹਨ।
+
+\emph{ਨਿੱਜਵਾਚਕ ਹੋਣਾ} (reflexivity)। ਤਤਸਮਕ ਫਲਨ $\Id{A} \colon A \to A$, ਜਿਸ ਲਈ ਹਰੇਕ $x \in A$ 'ਤੇ $\Id{A} (x) = x$ ਹੈ, ਇੱਕ !!{bijection} ਹੈ। ਸੋ $\cardeq{A}{A}$।
+
+\emph{ਸਮਮਿਤਈ ਹੋਣਾ} (symmetry)। ਮੰਨ ਲਓ $\cardeq{A}{B}$, ਭਾਵ ਇੱਕ !!{bijection} $f\colon A \to B$ ਹੈ। ਕਿਉਂਕਿ $f$ !!{bijective} ਹੈ, ਇਸ ਲਈ ਇਸਦਾ ਉਲਟ ਫਲਨ $f^{-1}$ ਹੈ ਅਤੇ ਉਹ ਵੀ !!{bijective} ਹੈ। ਇਸ ਲਈ $f^{-1}\colon B \to A$ ਇੱਕ !!{bijection} ਹੈ, ਸੋ $\cardeq{B}{A}$।
+
+\emph{ਸਕਰਮਕ ਹੋਣਾ} (transitivity)। ਮੰਨ ਲਓ ਕਿ $\cardeq{A}{B}$ ਅਤੇ $\cardeq{B}{C}$, ਭਾਵ !!{bijection}s $f\colon A \to B$ ਅਤੇ $g\colon B \to
+C$ ਹਨ। ਤਾਂ ਇਹਨਾਂ ਫਲਨਾਂ ਦਾ ਸੰਯੋਜਨ $\comp{f}{g}\colon A \to C$ !!{bijective} ਹੈ, ਇਸ ਲਈ $\cardeq{A}{C}$।
+\end{proof}
+
+\begin{prop}
+ਜੇਕਰ $\cardeq{A}{B}$ ਹੈ, ਤਾਂ $A$ !!{enumerable} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $B$ ਗਿਣਨਯੋਗ ਹੈ।
+\end{prop}
+
+\begin{editorial}
+ਜੇ \olref[enm]{sec} ਸ਼ਾਮਲ ਹੈ, ਤਾਂ ਹੇਠਲੇ ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ \olref[enm]{defn:enumerable} ਵਰਤਦੇ ਹਾਂ; ਨਹੀਂ ਤਾਂ \olref[enm-alt]{defn:enumerable}।
+\end{editorial}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\cardeq{A}{B}$, ਸੋ ਇੱਕ !!{bijection} $f \colon A
+\to B$ ਹੈ। ਨਾਲ ਹੀ ਮੰਨ ਲਓ ਕਿ $A$ !!{enumerable} ਹੈ।
+\oliflabeldef{sfr:siz:enm:defn:enumerable}{
+  ਤਾਂ ਜਾਂ $A = \emptyset$ ਹੈ ਜਾਂ ਇੱਕ !!{surjective} ਫਲਨ $g\colon \PosInt \to A$ ਹੈ। ਜੇਕਰ $A = \emptyset$ ਹੈ, ਤਾਂ $B = \emptyset$ ਵੀ ਹੈ (ਨਹੀਂ ਤਾਂ ਇੱਕ !!{element}~$y \in B$ ਹੁੰਦਾ, ਪਰ ਅਜਿਹਾ ਕੋਈ $x \in
+  A$ ਨਾ ਹੁੰਦਾ ਜਿਸ ਲਈ $g(x) = y$)। ਦੂਜੇ ਪਾਸੇ, ਜੇਕਰ $g\colon \PosInt \to A$ !!{surjective} ਹੈ, ਤਾਂ $\comp{g}{f} \colon \PosInt \to B$ ਵੀ !!{surjective} ਹੈ। ਇਹ ਦੇਖਣ ਲਈ ਕੋਈ ਵੀ $y \in B$ ਲਓ। ਕਿਉਂਕਿ $f$ !!{surjective} ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਇੱਕ $x \in A$ ਹੈ ਜਿਸ ਲਈ $f(x) = y$। ਕਿਉਂਕਿ $g$ !!{surjective} ਹੈ, ਇਸ ਲਈ ਅਜਿਹੀ ਇੱਕ $n \in \PosInt$ ਹੈ ਜਿਸ ਲਈ $g(n) =
+  x$। ਇਸ ਲਈ
+\[
+(\comp{g}{f})(n) = f(g(n)) = f(x) = y
+\]
+ਅਤੇ ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\comp{g}{f}$ !!{surjective} ਹੈ। ਸੋ $\comp{g}{f}$ ਸਮੂਹ~$B$ ਦੀ ਸੂਚੀ ਹੈ ਅਤੇ $B$~!!{enumerable} ਹੈ।}
+{
+  ਤਾਂ ਜਾਂ $A  = \emptyset$ ਹੈ ਜਾਂ ਇੱਕ !!{bijection}~$g$ ਹੈ ਜਿਸਦਾ ਵਿਸਥਾਰ $A$ ਹੈ ਅਤੇ ਜਿਸਦੀ ਪ੍ਰਾਂਤ ਜਾਂ ਤਾਂ $\Nat$ ਹੈ ਜਾਂ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦਾ ਇੱਕ ਸ਼ੁਰੂਆਤੀ ਅਨੁਕ੍ਰਮ ਹੈ। ਜੇਕਰ $A = \emptyset$, ਤਾਂ $B =
+  \emptyset$ ਵੀ ਹੈ (ਨਹੀਂ ਤਾਂ ਅਜਿਹਾ ਇੱਕ~$y \in B$ ਹੁੰਦਾ ਜਿਸ ਲਈ ਕੋਈ $x
+  \in A$ ਨਾ ਹੁੰਦਾ ਜੋ $g(x) = y$ ਕਰੇ)। ਸੋ ਮੰਨ ਲਓ ਕਿ ਸਾਨੂੰ ਆਪਣਾ !!{bijection}~$g$ ਮਿਲ ਗਿਆ ਹੈ। ਤਾਂ $\comp{g}{f}$ ਇੱਕ !!{bijection} ਹੈ ਜਿਸਦਾ ਵਿਸਥਾਰ~$B$ ਹੈ ਅਤੇ ਜਿਸਦੀ ਪ੍ਰਾਂਤ ਉਹੀ ਹੈ ਜੋ~$g$ ਦੀ ਹੈ (ਭਾਵ ਜਾਂ ਤਾਂ $\Nat$ ਜਾਂ ਉਸਦਾ ਸ਼ੁਰੂ ਦਾ ਹਿੱਸਾ)। ਸੋ $B$ !!{enumerable} ਹੈ।}
+
+ਜੇਕਰ $B$ !!{enumerable} ਹੈ, ਤਾਂ~$f$ ਦੀ ਥਾਂ !![obl]{bijection} $f^{-1}\colon B \to A$ ਨਾਲ ਉਹੀ ਦਲੀਲ ਦੁਹਰਾਉਣ 'ਤੇ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ ਕਿ $A$ !!{enumerable} ਹੈ।
+\end{proof}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਜੇਕਰ $\cardeq{A}{C}$ ਅਤੇ $\cardeq{B}{D}$ ਹਨ, ਅਤੇ $A \cap B =
+C \cap D = \emptyset$ ਹੈ, ਤਾਂ $\cardeq{A \cup B}{C \cup D}$।
+\end{prob}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਜੇਕਰ $A$ ਅਨੰਤ ਅਤੇ !!{enumerable} ਹੈ, ਤਾਂ $\cardeq{A}{\Nat}$।
+\end{prob}
+
+\end{document}

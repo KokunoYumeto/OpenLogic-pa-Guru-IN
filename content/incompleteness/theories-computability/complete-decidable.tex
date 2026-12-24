@@ -1,0 +1,31 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: complete-decidable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{tcp}{cdc}
+
+\olsection{ਜਿਹੜਾ ਪੂਰਨ ਸਿਧਾਂਤ \printtoken{S}{axiomatizable} ਹੈ, ਉਹ ਫ਼ੈਸਲਾਯੋਗ ਹੈ}
+
+ਜੇਕਰ ਹਰੇਕ ਵਾਕ $!A$ ਲਈ ਜਾਂ ਤਾਂ $!A$ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ ਜਾਂ $\lnot !A$, ਤਾਂ ਸਿਧਾਂਤ ਨੂੰ {\em ਪੂਰਨ} (complete) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{lem}
+ਮੰਨ ਲਓ ਕਿ ਸਿਧਾਂਤ $\Th{T}$ ਪੂਰਨ ਹੈ ਅਤੇ !!{axiomatizable} ਹੈ। ਤਾਂ $\Th{T}$ ਫ਼ੈਸਲਾਯੋਗ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ ਸਿਧਾਂਤ $\Th{T}$ ਪੂਰਨ ਹੈ ਅਤੇ $A$ ਸਵੈ-ਸਿੱਧਾਂ ਦਾ ਇੱਕ ਕੰਪਿਊਟੇਬਲ ਸਮੂਹ ਹੈ।
+ਜੇਕਰ $\Th{T}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਕੰਪਿਊਟੇਬਲ ਹੈ। (ਐਲਗੋਰਿਦਮ: ``ਬੱਸ ਹਾਂ ਕਹੋ।'')
+ਸੋ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ $\Th{T}$ ਅਵਿਰੋਧੀ ਵੀ ਹੈ।
+
+ਇਹ ਫ਼ੈਸਲਾ ਕਰਨ ਲਈ ਕਿ ਵਾਕ $!A$, ਸਿਧਾਂਤ~$\Th{T}$ ਵਿੱਚ ਹੈ ਜਾਂ ਨਹੀਂ, ਸਿਧਾਂਤ~$\Th{T}$ ਤੋਂ $!A$ ਦਾ !!{derivation} ਅਤੇ $\lnot !A$ ਦਾ !!{derivation} ਇੱਕੋ ਵੇਲੇ ਲੱਭੋ। ਕਿਉਂਕਿ $\Th{T}$ ਪੂਰਨ ਹੈ, ਇਸ ਲਈ ਦੋਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਨਾ ਇੱਕ ਜ਼ਰੂਰ ਮਿਲੇਗਾ। ਅਤੇ ਕਿਉਂਕਿ $\Th{T}$ ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ ਜੇਕਰ $\lnot !A$ ਦਾ !!{derivation} ਮਿਲਦਾ ਹੈ, ਤਾਂ $!A$ ਦਾ ਕੋਈ !!{derivation} ਨਹੀਂ ਹੈ।
+
+ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਜਾਣਦੇ ਹਾਂ ਕਿ $\Th{T}$, !!{c.e.} ਹੈ। ਅਸੀਂ ਪਹਿਲਾਂ ਇੱਕ ਥਿਊਰਮ ਸਿੱਧ ਕੀਤੀ ਸੀ; ਇਸ ਲਈ ਉਸ ਤੋਂ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $\Th{T}$ ਦਾ ਪੂਰਕ ਵੀ !!{c.e.} ਹੈ। ਪਰ !!{formula}~$!A$, ਸਮੂਹ~$\Th{\bar
+T}$ ਵਿੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lnot !A$, ਸਿਧਾਂਤ~$\Th{T}$ ਵਿੱਚ ਹੈ। ਸੋ $\Th{\bar T} \leq_m
+\Th{T}$।
+\end{proof}
+
+\end{document}

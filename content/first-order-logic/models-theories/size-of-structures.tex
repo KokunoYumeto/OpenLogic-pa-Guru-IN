@@ -1,0 +1,59 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: size-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{mat}{siz}
+
+\olsection{\printtoken{P}{structure} ਦਾ ਆਕਾਰ ਦੱਸਣਾ}
+
+\begin{explain}
+ਬਣਤਰਾਂ ਦੇ ਕੁਝ ਗੁਣ ਅਸੀਂ ਭਾਸ਼ਾ ਦੇ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ ਵਰਤੇ ਬਿਨਾਂ ਵੀ ਦੱਸ ਸਕਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, ਅਜਿਹੇ !!{sentence}s ਹਨ ਜੋ ਕਿਸੇ !![obl]{structure} ਵਿੱਚ ਸੱਚ ਹੁੰਦੇ ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸ !![obl]{structure} ਦੀ !![obl]{domain} ਵਿੱਚ ਘੱਟੋ-ਘੱਟ, ਵੱਧ ਤੋਂ ਵੱਧ, ਜਾਂ ਪੂਰੇ $n$ !!{element}s ਹੋਣ, ਜਿੱਥੇ $n$ ਇੱਕ ਤੈਅ ਸੰਖਿਆ ਹੈ।
+\end{explain}
+
+\begin{prop}
+!!{sentence}
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+!![obl]{structure}~$\Struct M$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਪ੍ਰਾਂਤ $\Domain M$ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ $n$ !!{element}s ਹੋਣ। ਇਸ ਲਈ $\Sat{M}{\lnot !A_{\ge n+1}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਪ੍ਰਾਂਤ $\Domain M$ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ~$n$ !!{element}s ਹੋਣ।
+
+\end{prop}
+
+\begin{prop}
+!!{sentence}
+\begin{multline*}
+!A_{= n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]] \\
+\begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n] \land {} \\
+\lforall[y][(\eq[y][x_1] \lor \dots \lor \eq[y][x_n]]))
+\end{aligned}
+\end{multline*}
+!![obl]{structure}~$\Struct M$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਪ੍ਰਾਂਤ $\Domain M$ ਵਿੱਚ ਪੂਰੇ $n$ !!{element}s ਹੋਣ।
+\end{prop}
+
+\begin{prop}
+ਇੱਕ !!{structure} ਅਨੰਤ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ ਹੇਠਲੇ ਸਮੂਹ ਦਾ ਮਾਡਲ ਹੋਵੇ:
+\[
+\{!A_{\ge 1}, !A_{\ge 2}, !A_{\ge 3}, \dots \}.
+\]
+\end{prop}
+
+ਅਜਿਹਾ ਕੋਈ ਇੱਕ ਨਿਰੋਲ ਤਾਰਕਿਕ ਵਾਕ ਨਹੀਂ ਹੈ ਜੋ ਬਣਤਰ~$\Struct
+M$ ਵਿੱਚ ਸੱਚ ਹੋਵੇ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਪ੍ਰਾਂਤ $\Domain M$ ਅਨੰਤ ਹੋਵੇ। ਪਰ ਗ਼ੈਰ-ਤਾਰਕਿਕ !![obl]{predicate}s ਵਾਲੇ ਅਜਿਹੇ !!{sentence}s ਦਿੱਤੇ ਜਾ ਸਕਦੇ ਹਨ ਜਿਹਨਾਂ ਦੇ ਸਿਰਫ਼ ਅਨੰਤ ਮਾਡਲ ਹਨ (ਭਾਵੇਂ ਇਹ ਸੱਚ ਨਹੀਂ ਕਿ ਹਰੇਕ ਅਨੰਤ !!{structure} ਇਹਨਾਂ ਵਾਕਾਂ ਦਾ ਮਾਡਲ ਹੈ)। ਕਿਸੇ ਬਣਤਰ ਦਾ ਸੀਮਿਤ ਹੋਣਾ ਜਾਂ ਉਸਦਾ !!{nonenumerable} ਹੋਣਾ ਅਜਿਹੇ ਗੁਣ ਹਨ ਜੋ !![obl]{sentence}s ਦੇ ਅਨੰਤ ਸਮੂਹ ਨਾਲ ਵੀ ਨਹੀਂ ਦੱਸੇ ਜਾ ਸਕਦੇ। ਇਹ ਗੱਲਾਂ ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਅਤੇ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਦੀਆਂ ਥਿਊਰਮਾਂ ਤੋਂ ਮਿਲਦੀਆਂ ਹਨ।
+
+\end{document}

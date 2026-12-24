@@ -1,0 +1,69 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{tab}{der}}
+      {\olfileid[pa]{pl}{tab}{der}}
+
+\olsection{\usetoken{P}{tableau}}
+
+\begin{explain}
+ਅਸੀਂ ਦੱਸ ਚੁੱਕੇ ਹਾਂ ਕਿ ਪਰਿਕਲਪਨਾ ਕੀ ਹੈ ਅਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਵੀ ਦੇ ਚੁੱਕੇ ਹਾਂ। ਇਹਨਾਂ ਤੋਂ ਆਗਮਨ ਰਾਹੀਂ !!{tableau} ਬਣਦੇ ਹਨ: ਹਰੇਕ !!{tableau} ਜਾਂ ਤਾਂ ਇੱਕੋ ਸ਼ਾਖਾ ਹੈ ਜਿਸ ਵਿੱਚ ਇੱਕ ਜਾਂ ਵੱਧ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ, ਜਾਂ ਕਿਸੇ !![obl]{tableau} ਦੀ ਇੱਕ ਸ਼ਾਖਾ 'ਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ ਲਾਉਣ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+\end{explain}
+
+\begin{defn}[!!{tableau}]
+ਪਰਿਕਲਪਨਾਵਾਂ $\sFmla{S_1}{!A_1}$, \dots,
+$\sFmla{S_n}{!A_n}$ ਲਈ ਇੱਕ !!{tableau} (tableau) !![obl]{signed formula}s ਦਾ ਸੀਮਿਤ ਰੁੱਖ ਹੈ ਜੋ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ। ਇੱਥੇ ਹਰੇਕ $S_i$ ਜਾਂ ਤਾਂ $\True$ ਹੈ ਜਾਂ~$\False$।
+\begin{enumerate}
+\item ਰੁੱਖ ਦੇ ਸਭ ਤੋਂ ਉੱਪਰਲੇ $n$ !!{signed formula}s, $\sFmla{S_i}{!A_i}$ ਹਨ, ਇੱਕ ਦੇ ਹੇਠਾਂ ਇੱਕ।
+\item ਰੁੱਖ ਦਾ ਜਿਹੜਾ ਵੀ !!{signed formula} ਪਰਿਕਲਪਨਾ ਨਹੀਂ ਹੈ, ਉਹ ਆਪਣੇ ਤੋਂ ਉੱਪਰਲੀ ਸ਼ਾਖਾ ਵਿੱਚ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਦੀ ਠੀਕ ਵਰਤੋਂ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ ਨਿਯਮ ਨਾਲ ਸ਼ਾਖਾ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਰੁੱਖ ਵਿੱਚ ਉਸ ਤੋਂ ਬਣੀਆਂ ਦੋਵੇਂ ਸ਼ਾਖਾਵਾਂ ਹਨ।
+\end{enumerate}
+!![obl]{tableau} ਦੀ ਸ਼ਾਖਾ \emph{ਬੰਦ} (closed) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸ ਵਿੱਚ $\sFmla{\True}{!A}$ ਅਤੇ~$\sFmla{\False}{!A}$ ਦੋਵੇਂ ਹੋਣ\iftag{prvTrue}{, ਜਾਂ $\sFmla{\False}{\ltrue}$ ਹੋਵੇ}{}\iftag{prvFalse}{, ਜਾਂ $\sFmla{\True}{\lfalse}$ ਹੋਵੇ}{}। ਨਹੀਂ ਤਾਂ ਉਹ \emph{ਖੁੱਲ੍ਹੀ} (open) ਹੈ। ਜਿਸ !![obl]{tableau} ਦੀ ਹਰੇਕ ਸ਼ਾਖਾ ਬੰਦ ਹੋਵੇ, ਉਹ (ਆਪਣੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਦੇ ਸਮੂਹ ਲਈ) \emph{ਬੰਦ !!{tableau}} (closed tableau) ਹੈ। ਜੇਕਰ !!{tableau} ਬੰਦ ਨਹੀਂ ਹੈ, ਭਾਵ ਜੇਕਰ ਉਸ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਹੈ, ਤਾਂ ਉਹ \emph{ਖੁੱਲ੍ਹਾ} ਹੈ।
+\end{defn}
+
+\begin{ex}
+ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਹਰੇਕ ਸਮੂਹ ਆਪਣੇ ਆਪ ਵਿੱਚ ਇੱਕ !!{tableau} ਹੈ, ਪਰ ਆਮ ਤੌਰ 'ਤੇ ਉਹ ਬੰਦ ਨਹੀਂ ਹੋਵੇਗਾ। (ਸਪਸ਼ਟ ਹੈ ਕਿ ਉਹ ਕੇਵਲ ਤਾਂ ਹੀ ਬੰਦ ਹੈ ਜੇਕਰ ਪਰਿਕਲਪਨਾਵਾਂ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ !![obl]{signed formula}s ਦਾ ਜੋੜਾ $\sFmla{\True}{!A}$ ਅਤੇ~$\sFmla{\False}{!A}$ ਹੋਵੇ\iftag{prvTrue}{, ਜਾਂ $\sFmla{\False}{\ltrue}$ ਹੋਵੇ}{}\iftag{prvFalse}{, ਜਾਂ $\sFmla{\True}{\lfalse}$ ਹੋਵੇ}{}।)
+
+ਇੱਕ !![obl]{tableau} ਤੋਂ, ਭਾਵੇਂ ਉਹ ਖੁੱਲ੍ਹਾ ਹੋਵੇ ਜਾਂ ਬੰਦ, ਅਸੀਂ ਨਵਾਂ, ਵੱਡਾ ਟੈਬਲੋ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਉਸ ਵਿਚਲੇ ਕਿਸੇ !![obl]{signed formula}~$\sFmla{S}{!A}$ 'ਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਲਾਉਂਦੇ ਹਾਂ। ਜਿਸ ਥਾਂ ਵਾਲੇ~$\sFmla{S}{!A}$ 'ਤੇ ਅਸੀਂ ਨਿਯਮ ਲਾਉਂਦੇ ਹਾਂ, ਉਹ ਥਾਂ ਜਿਹੜੀ ਵੀ ਸ਼ਾਖਾ ਵਿੱਚ ਹੈ, ਨਿਯਮ ਉਸਦੇ ਸਿਰੇ 'ਤੇ ਇੱਕ ਜਾਂ ਵੱਧ !!{signed formula}s ਜੋੜ ਦੇਵੇਗਾ।
+
+ਉਦਾਹਰਣ ਵਜੋਂ, ਪਰਿਕਲਪਨਾ $\sFmla{\True}{!A \land \lnot
+    !A}$ ਨੂੰ ਦੇਖੋ। ਸਿਰਫ਼ ਉਸ ਪਰਿਕਲਪਨਾ ਤੋਂ ਬਣਿਆ (ਖੁੱਲ੍ਹਾ) !!{tableau} ਇਹ ਹੈ:
+  \begin{center}
+\begin{tableau}{}
+      [\sFmla{\True}{\formula{A} \land \lnot \formula{A}}, just=\TAss]
+    \end{tableau}
+{}
+  \end{center}
+ਪਰਿਕਲਪਨਾ 'ਤੇ $\TRule{\True}{\land}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸਾਨੂੰ ਇਸ ਤੋਂ ਨਵਾਂ !!{tableau} ਮਿਲਦਾ ਹੈ। ਇਸ ਨਿਯਮ ਨਾਲ ਅਸੀਂ !![obl]{tableau} ਵਿੱਚ ਦੋ ਨਵੀਆਂ ਲਾਈਨਾਂ ਜੋੜ ਸਕਦੇ ਹਾਂ: $\sFmla{\True}{!A}$ ਅਤੇ $\sFmla{\True}{\lnot !A}$।
+  \begin{center}
+\begin{tableau}{}
+      [\sFmla{\True}{\formula{A} \land \lnot \formula{A}}, just=\TAss
+        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[1]},
+          [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\land}[1]}
+          ]
+        ]
+      ]
+    \end{tableau}
+{}
+  \end{center}
+!!{tableau}s ਲਿਖਦਿਆਂ ਅਸੀਂ ਸੱਜੇ ਪਾਸੇ ਲਿਖਦੇ ਹਾਂ ਕਿ ਕਿਹੜੇ ਨਿਯਮ ਵਰਤੇ ਹਨ। (ਜਿਵੇਂ, $\TRule{\True}{\land} 1$ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਉਸ ਲਾਈਨ ਦਾ !!{signed formula}, ਲਾਈਨ~$1$ ਦੇ !![obl]{signed formula} 'ਤੇ $\TRule{\True}{\land}$ ਨਿਯਮ ਲਾਉਣ ਨਾਲ ਮਿਲਿਆ ਹੈ।) ਹੁਣ ਇਸ ਨਵੇਂ !![obl]{tableau} ਵਿੱਚ ਹੋਰ !!{signed formula}s ਹਨ, ਪਰ ਸਿਰਫ਼ ਇੱਕ 'ਤੇ ($\sFmla{\True}{\lnot !A}$) ਅਸੀਂ ਕੋਈ ਨਿਯਮ ਲਾ ਸਕਦੇ ਹਾਂ (ਇਸ ਸਥਿਤੀ ਵਿੱਚ, $\TRule{\True}{\lnot}$ ਨਿਯਮ)। ਇਸ ਤੋਂ ਸਾਨੂੰ ਇਹ ਬੰਦ !!{tableau} ਮਿਲਦਾ ਹੈ:
+  \begin{center}
+\begin{tableau}{}
+      [\sFmla{\True}{\formula{A} \land \lnot \formula{A}}, just=\TAss
+        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[1]}
+          [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\land}[1]}
+            [\sFmla{\False}{\formula{A}}, just={\TRule{\True}{\lnot}[3]}, close]
+          ]
+        ]
+      ]
+    \end{tableau}
+{}
+  \end{center}
+\end{ex}
+
+\end{document}

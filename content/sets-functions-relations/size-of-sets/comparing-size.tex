@@ -1,0 +1,86 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: comparing-sizes
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{siz}{car}
+
+\olsection{ਵੱਖ-ਵੱਖ ਆਕਾਰਾਂ ਦੇ ਸਮੂਹ ਅਤੇ ਕਾਂਟੋਰ ਦੀ ਥਿਊਰਮ}
+
+\begin{explain}
+ਅਸੀਂ ਠੀਕ-ਠੀਕ ਕਿਹਾ ਹੈ ਕਿ ਦੋ ਸਮੂਹਾਂ ਦੇ ਬਰਾਬਰ ਆਕਾਰ ਵਾਲੇ ਹੋਣ ਦਾ ਕੀ ਮਤਲਬ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ ਅਸੀਂ ਠੀਕ-ਠੀਕ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ ਇੱਕ ਸਮੂਹ ਦੂਜੇ ਤੋਂ ਛੋਟਾ ਕਦੋਂ ਹੈ। ਜਦੋਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ``ਤੋਂ ਛੋਟਾ ਹੈ (ਜਾਂ ਬਰਾਬਰ ਆਕਾਰ ਵਾਲਾ ਹੈ)'', ਤਾਂ ਸਾਡੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਦੋਹਾਂ ਸਮੂਹਾਂ ਵਿਚਕਾਰ ਇੱਕ !![obl]{bijection} ਦੀ ਥਾਂ ਪਹਿਲੇ ਤੋਂ ਦੂਜੇ ਵਿੱਚ ਜਾਣ ਵਾਲੇ ਕਿਸੇ !![obl]{injection} ਦੀ ਲੋੜ ਹੋਵੇਗੀ। ਜੇ ਅਜਿਹਾ ਫਲਨ ਹੋਵੇ, ਤਾਂ ਪਹਿਲੇ ਸਮੂਹ ਦਾ ਆਕਾਰ ਦੂਜੇ ਦੇ ਆਕਾਰ ਤੋਂ ਛੋਟਾ ਜਾਂ ਉਸਦੇ ਬਰਾਬਰ ਹੈ। ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ, ਇੱਕ ਸਮੂਹ ਤੋਂ ਦੂਜੇ ਵਿੱਚ ਕੋਈ !!{injection} ਹੋਵੇ, ਤਾਂ ਫਲਨ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਪ੍ਰਾਂਤ ਜਿੰਨੇ !!{element}s ਜ਼ਰੂਰ ਹਨ। ਕਿਉਂਕਿ ਪ੍ਰਾਂਤ ਦੇ ਕੋਈ ਵੀ ਦੋ !!{element}s ਵਿਸਥਾਰ ਦੇ ਇੱਕੋ !![obl]{element} 'ਤੇ ਨਹੀਂ ਜਾਂਦੇ।
+\end{explain}
+
+\begin{defn}
+ਸਮੂਹ $A$, ਸਮੂਹ~$B$ \emph{ਤੋਂ ਵੱਡਾ ਨਹੀਂ} (no larger than), ਜਿਸਨੂੰ ਅਸੀਂ $\cardle{A}{B}$ ਲਿਖਦੇ ਹਾਂ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਕੋਈ !!{injection} $f \colon A \to B$ ਹੋਵੇ।
+\end{defn}
+
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਸੰਬੰਧ ਨਿੱਜਵਾਚਕ ਅਤੇ ਸਕਰਮਕ ਹੈ, ਪਰ ਸਮਮਿਤਈ ਨਹੀਂ (ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ)। ਅਸੀਂ ਇੱਕ ਹੋਰ ਖ਼ਿਆਲ ਵੀ ਲਿਆ ਸਕਦੇ ਹਾਂ, ਜਿਸ ਮੁਤਾਬਕ ਇੱਕ ਸਮੂਹ ਦੂਜੇ ਤੋਂ (ਬਰਾਬਰੀ ਤੋਂ ਬਿਨਾਂ) ਛੋਟਾ ਹੈ।
+
+\begin{defn}
+ਸਮੂਹ $A$, ਸਮੂਹ~$B$ \emph{ਤੋਂ ਛੋਟਾ} (smaller than) ਹੈ, ਜਿਸਨੂੰ ਅਸੀਂ $\cardless{A}{B}$ ਲਿਖਦੇ ਹਾਂ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਕੋਈ !!{injection}~$f\colon A \to B$ ਹੋਵੇ ਪਰ ਕੋਈ !!{bijection}~$g\colon A
+\to B$ ਨਾ ਹੋਵੇ, ਭਾਵ $\cardle{A}{B}$ ਅਤੇ $\cardneq{A}{B}$।
+\end{defn}
+
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਸੰਬੰਧ ਅ-ਨਿੱਜਵਾਚਕ ਅਤੇ ਸਕਰਮਕ ਹੈ। (ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।) ਇਹਨਾਂ ਚਿੰਨ੍ਹਾਂ ਨਾਲ ਅਸੀਂ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ ਸਮੂਹ $A$ !!{enumerable} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\cardle{A}{\Nat}$, ਅਤੇ $A$ !!{nonenumerable} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\cardless{\Nat}{A}$। ਇਸ ਤਰ੍ਹਾਂ ਅਸੀਂ ਇਹ ਨਤੀਜਾ ਹੋਰ ਢੰਗ ਨਾਲ ਕਹਿ ਸਕਦੇ ਹਾਂ:
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{%
+\olref[sfr][siz][nen-alt]{thm:nonenum-pownat}
+ਵਿਚਲੀ ਗੱਲ ਇਹ ਹੈ ਕਿ
+$\cardless{\Nat}{\Pow{\Nat}}$}{%
+\olref[sfr][siz][nen]{thm:nonenum-pownat}
+ਵਿਚਲੀ ਗੱਲ ਇਹ ਹੈ ਕਿ $\cardless{\PosInt}{\Pow{\PosInt}}$}। ਸਗੋਂ \citet{Cantor1892} ਨੇ ਸਿੱਧ ਕੀਤਾ ਕਿ ਇਹ ਪਿਛਲੀ ਗੱਲ \emph{ਹਰੇਕ ਸਮੂਹ ਲਈ} ਸੱਚ ਹੈ:
+
+\begin{thm}[ਕਾਂਟੋਰ]\ollabel{thm:cantor}
+ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਲਈ $\cardless{A}{\Pow{A}}$।
+\end{thm}
+
+\begin{proof}
+ਮੈਪਿੰਗ $f(x) = \{x\}$ ਇੱਕ !!{injection} $f \colon A \to \Pow{A}$ ਹੈ। ਕਿਉਂਕਿ ਜੇਕਰ $x \neq y$ ਹੈ, ਤਾਂ ਤੱਤਾਂ ਤੋਂ ਪਛਾਣ ਦੇ ਨਿਯਮ (extensionality) ਮੁਤਾਬਕ $\{x\} \neq \{y\}$ ਵੀ ਹੈ, ਅਤੇ ਇਸ ਲਈ $f(x) \neq f(y)$। ਸੋ $\cardle{A}{\Pow{A}}$।
+
+\begin{editorial}
+ਜੇ \olref[nen]{sec} ਸ਼ਾਮਲ ਹੈ, ਤਾਂ ਅਸੀਂ ਹੌਲੀ-ਹੌਲੀ ਚੱਲਣ ਵਾਲਾ ਸਬੂਤ ਦਿੰਦੇ ਹਾਂ। ਨਹੀਂ ਤਾਂ \olref[nen-alt]{sec} ਨਾਲ ਮੇਲ ਖਾਂਦਾ, ਛੇਤੀ ਮੁੱਕਣ ਵਾਲਾ ਸਬੂਤ ਦਿੰਦੇ ਹਾਂ।
+\end{editorial}
+
+\oliflabeldef{sfr:siz:nen:sec}{%
+  ਹੁਣ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਕੋਈ !!{surjective} ਫਲਨ~$g\colon A \to
+  \Pow{A}$ ਹੀ ਨਹੀਂ ਹੋ ਸਕਦਾ, !!{bijective} ਫਲਨ ਦੀ ਤਾਂ ਗੱਲ ਹੀ ਛੱਡੋ। ਇਸ ਲਈ $\cardneq{A}{\Pow{A}}$। ਮੰਨ ਲਓ ਕਿ $g\colon A \to \Pow{A}$। ਕਿਉਂਕਿ $g$ ਪੂਰਾ ਫਲਨ ਹੈ, ਇਸ ਲਈ ਹਰੇਕ $x \in A$ ਕਿਸੇ ਉਪ-ਸਮੂਹ $g(x)
+  \subseteq A$ 'ਤੇ ਜਾਂਦਾ ਹੈ। ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ $g$ ਔਨਟੂ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਸ ਲਈ ਅਸੀਂ ਅਜਿਹੇ ਉਪ-ਸਮੂਹ~$\overline{A} \subseteq A$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ ਜੋ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਹੀ~$g$ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ ਹੋ ਨਹੀਂ ਸਕਦਾ। ਮੰਨ ਲਓ:
+\[
+  \overline{A} = \Setabs{x \in A}{x \notin g(x)}.
+  \]
+  ਕਿਉਂਕਿ ਹਰੇਕ $x \in A$ ਲਈ $g(x)$ ਦਾ ਮੁੱਲ ਹੈ, ਇਸ ਲਈ ਸਪਸ਼ਟ ਹੈ ਕਿ $\overline{A}$, ਸਮੂਹ~$A$ ਦਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਪਰਿਭਾਸ਼ਿਤ ਉਪ-ਸਮੂਹ ਹੈ। ਪਰ ਇਹ~$g$ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਕੋਈ ਵੀ $x \in A$ ਲਓ। ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ $\overline{A} \neq
+  g(x)$। ਜੇਕਰ $x \in g(x)$ ਹੈ, ਤਾਂ $x \notin g(x)$ ਵਾਲੀ ਸ਼ਰਤ ਪੂਰੀ ਨਹੀਂ ਹੁੰਦੀ। ਸੋ~$\overline{A}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $x \notin
+  \overline{A}$। ਜੇਕਰ $x \in \overline{A}$ ਹੈ, ਤਾਂ ਉਸ ਵਿੱਚ~$\overline{A}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਾਲਾ ਗੁਣ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਭਾਵ $x \in A$ ਅਤੇ $x \notin
+  g(x)$। ਕਿਉਂਕਿ ਅਸੀਂ ਕੋਈ ਵੀ $x$ ਲਿਆ ਸੀ, ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਹਰੇਕ $x \in
+  \overline{A}$ ਲਈ $x \in g(x)$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x \notin \overline{A}$, ਅਤੇ ਇਸ ਲਈ $g(x) \neq \overline{A}$। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, $\overline{A}$ ਫਲਨ~$g$ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਪਰ ਇਹ ਉਸ ਗੱਲ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ ਜੋ ਅਸੀਂ ਮੰਨੀ ਸੀ, ਕਿ~$g$ ਔਨਟੂ ਹੈ।}{ਇਹ ਦਿਖਾਉਣਾ ਬਾਕੀ ਹੈ ਕਿ $\cardneq{A}{\Pow{A}}$। ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ $\cardeq{A}{\Pow{A}}$, ਭਾਵ ਇੱਕ !!{bijection} $g \colon A \to \Pow{A}$ ਹੈ। ਹੁਣ ਇਹ ਦੇਖੋ:
+\[
+    D = \Setabs{x \in A}{x \notin g(x)}
+  \]
+  ਧਿਆਨ ਦਿਓ ਕਿ $D \subseteq A$, ਸੋ $D \in \Pow{A}$। ਕਿਉਂਕਿ $g$ ਇੱਕ !!{bijection} ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਇੱਕ $y \in A$ ਹੈ ਜਿਸ ਲਈ $g(y) = D$। ਪਰ ਹੁਣ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[
+    y \in g(y) \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } y \in D \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } y \notin g(y).
+  \]
+  ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਸੋ $\cardneq{A}{\Pow{A}}$।}{}
+\end{proof}
+
+\begin{explain}
+\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{\olref{thm:cantor} ਦੇ ਸਬੂਤ ਦੀ ਤੁਲਨਾ \olref[nen]{thm:nonenum-pownat} ਦੇ ਸਬੂਤ ਨਾਲ ਕਰਨੀ ਕੰਮ ਦੀ ਗੱਲ ਹੈ। ਉੱਥੇ ਅਸੀਂ ਦਿਖਾਇਆ ਸੀ ਕਿ~$\PosInt$ ਦੇ ਉਪ-ਸਮੂਹਾਂ ਦੀ ਕੋਈ ਵੀ ਸੂਚੀ $Z_1$, $Z_2$, \dots\ ਲਓ, ਸੰਖਿਆਵਾਂ ਦਾ ਅਜਿਹਾ ਸਮੂਹ~$\overline{Z}$ ਬਣਾਇਆ ਜਾ ਸਕਦਾ ਹੈ ਜੋ ਪੱਕਾ ਉਸ ਸੂਚੀ ਵਿੱਚ ਨਾ ਹੋਵੇ। ਉਹ ਸੂਚੀ ਵਿੱਚ ਹੋ ਨਹੀਂ ਸਕਦਾ ਸੀ, ਕਿਉਂਕਿ ਹਰੇਕ $n \in
+  \PosInt$ ਲਈ $n \in Z_n$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $n \notin \overline{Z}$। ਇਸ ਤਰ੍ਹਾਂ ਹਮੇਸ਼ਾ ਅਜਿਹੀ ਇੱਕ ਸੰਖਿਆ ਹੈ ਜੋ $Z_n$ ਅਤੇ $\overline{Z}$ ਵਿੱਚੋਂ ਇੱਕ ਦੀ !!{element} ਹੈ ਪਰ ਦੂਜੇ ਦੀ ਨਹੀਂ। ਇੱਥੇ ਅਸੀਂ ਉਸੇ ਖ਼ਿਆਲ 'ਤੇ ਚੱਲਦੇ ਹਾਂ, ਬੱਸ ਇੰਨਾ ਫ਼ਰਕ ਹੈ ਕਿ ਹੁਣ ਇੰਡੈਕਸ~$n$, ਸਮੂਹ~$\PosInt$ ਦੇ ਨਹੀਂ, ਸਗੋਂ ਸਮੂਹ~$A$ ਦੇ !!{element}s ਹਨ। ਅਸੀਂ ਸਮੂਹ $\overline{A}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿੰਦੇ ਹਾਂ ਕਿ ਹਰੇਕ $x \in A$ ਲਈ ਇਹ~$g(x)$ ਤੋਂ ਵੱਖਰਾ ਹੋਵੇ, ਕਿਉਂਕਿ $x \in g(x)$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x \notin \overline{A}$। ਇੱਥੇ ਵੀ~$A$ ਦਾ ਇੱਕ ਅਜਿਹਾ !!{element} ਹਮੇਸ਼ਾ ਹੈ ਜੋ $g(x)$ ਅਤੇ $\overline{A}$ ਵਿੱਚੋਂ ਇੱਕ ਦਾ !!{element} ਹੈ ਪਰ ਦੂਜੇ ਦਾ ਨਹੀਂ। ਅਤੇ ਜਿਵੇਂ ਇਸੇ ਕਰਕੇ $\overline{Z}$ ਸੂਚੀ $Z_1$, $Z_2$, \dots\ ਵਿੱਚ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਉਵੇਂ ਹੀ $\overline{A}$ ਫਲਨ~$g$ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ ਨਹੀਂ ਹੋ ਸਕਦਾ।}{}
+
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{\olref{thm:cantor} ਦੇ ਸਬੂਤ ਦੀ ਤੁਲਨਾ \olref[nen-alt]{thm:nonenum-pownat} ਦੇ ਸਬੂਤ ਨਾਲ ਕਰਨੀ ਕੰਮ ਦੀ ਗੱਲ ਹੈ। ਉੱਥੇ ਅਸੀਂ ਦਿਖਾਇਆ ਸੀ ਕਿ~$\Nat$ ਦੇ ਉਪ-ਸਮੂਹਾਂ ਦੀ ਕੋਈ ਵੀ ਸੂਚੀ $N_0$, $N_1$, $N_2$, \dots\ ਲਓ, ਸੰਖਿਆਵਾਂ ਦਾ ਅਜਿਹਾ ਸਮੂਹ~$D$ ਬਣਾਇਆ ਜਾ ਸਕਦਾ ਹੈ ਜੋ ਪੱਕਾ ਉਸ ਸੂਚੀ ਵਿੱਚ ਨਾ ਹੋਵੇ। ਉਹ ਸੂਚੀ ਵਿੱਚ ਹੋ ਨਹੀਂ ਸਕਦਾ ਸੀ, ਕਿਉਂਕਿ ਹਰੇਕ $n \in \Nat$ ਲਈ $n \in N_n$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $n \notin
+  D$। ਇੱਥੇ ਅਸੀਂ ਉਸੇ ਖ਼ਿਆਲ 'ਤੇ ਚੱਲਦੇ ਹਾਂ, ਬੱਸ ਇੰਨਾ ਫ਼ਰਕ ਹੈ ਕਿ ਹੁਣ ਇੰਡੈਕਸ~$n$, ਸਮੂਹ~$\Nat$ ਦੇ ਨਹੀਂ, ਸਗੋਂ ਸਮੂਹ~$A$ ਦੇ !!{element}s ਹਨ। ਅਸੀਂ ਸਮੂਹ $D$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿੰਦੇ ਹਾਂ ਕਿ ਹਰੇਕ $x$ ਲਈ, ਜਿੱਥੇ $x
+  \in A$, ਇਹ~$g(x)$ ਤੋਂ ਵੱਖਰਾ ਹੋਵੇ, ਕਿਉਂਕਿ $x \in g(x)$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x \notin D$।}{}
+
+ਇਸ ਸਬੂਤ ਦੀ ਤੁਲਨਾ ਰਸਲ ਦੇ ਵਿਰੋਧਾਭਾਸ ਦੇ ਸਬੂਤ, \olref[sfr][set][rus]{thm:russells-paradox}, ਨਾਲ ਵੀ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ। ਸਗੋਂ ਰਸਲ ਨੂੰ ਆਪਣਾ ਵਿਰੋਧਾਭਾਸ ਕਾਂਟੋਰ ਦੀ ਥਿਊਰਮ ਤੋਂ ਹੀ ਸੁੱਝਿਆ ਸੀ।
+\end{explain}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ ਕਿਸੇ ਵੀ ਸਮੂਹ~$A$ ਲਈ ਕੋਈ !!{injection} $g\colon \Pow{A} \to
+  A$ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਸ਼ਾਰਾ: ਮੰਨ ਲਓ $g\colon \Pow{A} \to A$ ਇੱਕ !!{injective} ਫਲਨ ਹੈ। ਸਮੂਹ $D = \Setabs{g(B)}{B \subseteq A \text{ ਅਤੇ
+  } g(B) \notin B}$ ਦੇਖੋ। ਮੰਨ ਲਓ $x = g(D)$। ਇਸ ਗੱਲ ਦੀ ਵਰਤੋਂ ਕਰੋ ਕਿ $g$ !!{injective} ਹੈ, ਅਤੇ ਸਵੈ-ਵਿਰੋਧ ਤੱਕ ਪਹੁੰਚੋ।
+\end{prob}
+
+\end{document}

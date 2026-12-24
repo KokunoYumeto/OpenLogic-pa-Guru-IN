@@ -1,0 +1,102 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: true-false
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{con}{min}{tf}
+
+\olsection{ਤੱਥ-ਉਲਟ ਕਥਨਾਂ ਦਾ ਸੱਚ ਅਤੇ ਝੂਠ}
+
+ਜੇ ਹਰੇਕ ਸਭ ਤੋਂ ਨੇੜਲੀ $!A$-ਦੁਨੀਆ, $!B$-ਦੁਨੀਆ ਹੈ, ਤਾਂ ਤੱਥ-ਉਲਟ ਕਥਨ $!A \cif !B$ ਸੱਚ ਹੈ (ਪਰ ਖਾਲੀ ਹੋਣ ਕਰਕੇ ਨਹੀਂ), ਜਿਵੇਂ \olref{fig:true} ਵਿੱਚ ਦਿਖਾਇਆ ਹੈ।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{ਤੱਥ-ਉਲਟ ਕਥਨ ਜੋ ਸੱਚ ਹੈ, ਪਰ ਖਾਲੀ ਹੋਣ ਕਰਕੇ ਨਹੀਂ}
+\ollabel{fig:true}
+\end{center}
+\end{figure}
+ਜੇ ਦੁਨੀਆ $w$ ਦੇ ਦੁਆਲੇ ਗੋਲਿਆਂ ਦੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚ~$w$ ਲਈ ਕੋਈ ਵੀ $!A$ ਵਾਲਾ ਗੋਲਾ ਹੈ ਹੀ ਨਹੀਂ, ਤਾਂ ਵੀ ਤੱਥ-ਉਲਟ ਕਥਨ ਉੱਥੇ ਸੱਚ ਹੈ। ਉਸ ਸਥਿਤੀ ਵਿੱਚ ਇਹ \emph{ਖਾਲੀ ਹੋਣ ਕਰਕੇ} (vacuously) ਸੱਚ ਹੈ, ਜਿਵੇਂ \olref{fig:vacuous} ਵਿੱਚ ਦੇਖ ਸਕਦੇ ਹੋ।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \proposition{0}{6.5}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.2,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \spherepos{0}{7}{node {$\formula{A}$}}
+\end{tikzpicture}
+\caption{ਖਾਲੀ ਹੋਣ ਕਰਕੇ ਸੱਚਾ ਤੱਥ-ਉਲਟ ਕਥਨ}
+\ollabel{fig:vacuous}
+\end{center}
+\end{figure}
+
+ਇਹ ਦੋ ਤਰੀਕਿਆਂ ਨਾਲ ਝੂਠ ਹੋ ਸਕਦਾ ਹੈ। ਇੱਕ ਤਰੀਕਾ ਇਹ ਹੈ ਕਿ ਸਭ ਤੋਂ ਨੇੜਲੀਆਂ $!A$-ਦੁਨੀਆਵਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $!B$-ਦੁਨੀਆ ਹੈ, ਪਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੀ ਨਹੀਂ ਹੈ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ $!A \cif
+\lnot !B$ ਵੀ ਝੂਠ ਹੈ (\olref{fig:false} ਦੇਖੋ)।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,0)}]{90}{1}{30}{3}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{ਤੱਥ-ਉਲਟ ਕਥਨ ਝੂਠ, ਉਲਟ ਕਥਨ ਵੀ ਝੂਠ}
+\ollabel{fig:false}
+\end{center}
+\end{figure}
+ਜੇ ਸਭ ਤੋਂ ਨੇੜਲੀਆਂ $!A$-ਦੁਨੀਆਵਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ $!B$-ਦੁਨੀਆ ਨਹੀਂ ਹੈ, ਤਾਂ $!A \cif !B$ ਝੂਠ ਹੈ। ਪਰ ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਹਰੇਕ ਸਭ ਤੋਂ ਨੇੜਲੀ $!A$-ਦੁਨੀਆ, $\lnot !B$-ਦੁਨੀਆ ਹੈ, ਇਸ ਲਈ $!A \cif \lnot !B$ ਸੱਚ ਹੈ (\olref{fig:false-opposite} ਦੇਖੋ)।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(-1,0)}]{90}{1}{30}{3}}
+  \path (-1,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{ਤੱਥ-ਉਲਟ ਕਥਨ ਝੂਠ, ਉਲਟ ਕਥਨ ਸੱਚ}
+\ollabel{fig:false-opposite}
+\end{center}
+\end{figure}
+
+ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੇ ਉਲਟ, ਤੱਥ-ਉਲਟ ਕਥਨ ਸਥਿਤੀ 'ਤੇ ਨਿਰਭਰ ਹੋ ਸਕਦੇ ਹਨ। \olref{fig:contingent} ਵਿੱਚ ਗੋਲਿਆਂ ਵਾਲਾ ਮਾਡਲ ਦੇਖੋ। ਦੁਨੀਆ~$u$ ਦੇ ਸਭ ਤੋਂ ਨੇੜੇ ਜਿਹੜੀਆਂ $!A$-ਦੁਨੀਆਵਾਂ ਹਨ, ਉਹ ਸਾਰੀਆਂ $!B$-ਦੁਨੀਆਵਾਂ ਹਨ, ਇਸ ਲਈ $\mSat{M}{!A \cif
+  !B}[u]$। ਪਰ ਦੁਨੀਆ~$v$ ਦੇ ਸਭ ਤੋਂ ਨੇੜੇ ਦੀਆਂ $!A$-ਦੁਨੀਆਵਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੀ ਹੈ ਜੋ $!B$-ਦੁਨੀਆ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ $\mSat/{M}{!A \cif !B}[v]$।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6]\small
+  \spheresystem{7}
+  \spheresystem[shift={(0:3.1)},dashed]{4}
+  \propositionintersect{45}{4}{40}{4.5}
+  \begin{scope}
+    \clip \propositionplot{45}{4}{40}{4.5} ;
+    \spherelayer[shift={(0:3.1)}]{3}
+  \end{scope}
+  \proposition[shift={(1.4,-.5)}]{90}{1}{35}{5}
+  \path (0,0) node {$u$};
+  \path (0:3.1) node {$v$};
+  \spherepos{35}{9}{node {$\formula{A}$}}
+  \spherepos{80}{9}{node {$\formula{B}$}}
+\end{tikzpicture}
+\end{center}
+\caption{ਸਥਿਤੀ 'ਤੇ ਨਿਰਭਰ ਤੱਥ-ਉਲਟ ਕਥਨ}
+\ollabel{fig:contingent}
+\end{figure}
+\end{document}

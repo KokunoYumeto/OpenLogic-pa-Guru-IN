@@ -1,0 +1,268 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{tab}{sou}
+
+\olsection{\Log{K} ਲਈ ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{editorial}
+  ਭਰੋਸੇਯੋਗਤਾ ਦਾ ਇਹ ਸਬੂਤ ਕਲਾਸੀਕਲ ਕਥਨ-ਤਰਕ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਵਾਲਾ ਸਬੂਤ ਮੁੜ
+  ਵਰਤਦਾ ਹੈ, ਭਾਵ ਹਰ ਗੱਲ ਮੁੱਢ ਤੋਂ ਸਿੱਧ ਕਰਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਭਰੋਸੇਯੋਗਤਾ ਦਾ
+  ਅਜਿਹਾ ਸਬੂਤ ਚਾਹੁੰਦੇ ਹੋ ਜੋ ਆਪਣੇ ਆਪ ਵਿੱਚ ਪੂਰਾ ਹੋਵੇ, ਤਾਂ ਇਹ ਠੀਕ ਹੈ। ਜੇ ਤੁਸੀਂ
+  ਆਮ ਟੈਬਲੋਆਂ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਪਹਿਲਾਂ ਹੀ ਦੇਖ ਚੁੱਕੇ ਹੋ, ਤਾਂ ਇਹ ਦੁਹਰਾਅ ਲੱਗੇਗਾ।
+  ਇਰਾਦਾ ਇਹ ਹੈ ਕਿ ਦੋ ਰੂਪਾਂ ਵਿੱਚੋਂ ਚੋਣ ਕੀਤੀ ਜਾ ਸਕੇ: ਇੱਕ ਆਪਣੇ ਆਪ ਵਿੱਚ ਪੂਰਾ ਅਤੇ
+  ਦੂਜਾ ਗ਼ੈਰ-ਮੋਡੈਲਿਟੀ ਵਾਲੀ ਸਥਿਤੀ ਦੇ ਸਬੂਤ 'ਤੇ ਟਿਕਿਆ ਹੋਇਆ।
+\end{editorial}
+
+\begin{explain}
+  ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਅਗੇਤਰ ਵਾਲੇ !!{tableau}s ਭਰੋਸੇਯੋਗ ਹਨ, ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ
+  ਕਿ ਜੇਕਰ
+\[
+  \sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1], \sFmla{\False}{!A}[1]
+  \]
+  ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ, ਤਾਂ $!B_1, \dots, !B_n \Entails !A$।
+  ਇਸਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਨਾ ਵੱਧ ਸੌਖਾ ਹੈ: ਜੇਕਰ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$
+  ਅਤੇ ਅਜਿਹੀ ਦੁਨੀਆ~$w$ ਹੋਣ ਜਿਹਨਾਂ ਲਈ ਸਾਰੇ $i=1$, \dots,~$n$ ਵਾਸਤੇ
+  $\mSat{M}{!B_i}[w]$, ਪਰ $\mSat/{M}{!A}[w]$, ਤਾਂ ਕੋਈ ਵੀ !!{tableau} ਬੰਦ
+  ਨਹੀਂ ਹੋ ਸਕਦਾ। ਅਜਿਹਾ ਪ੍ਰਤਿ-ਮਾਡਲ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ !![obl]{tableau} ਦੀਆਂ ਸ਼ੁਰੂ
+  ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਸਬੂਤ ਦੀ ਰਣਨੀਤੀ ਇਹ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜਦੋਂ ਵੀ
+  ਕਿਸੇ !![obl]{tableau} ਦੀ ਇੱਕ ਸ਼ਾਖਾ ਦੇ ਅਗੇਤਰ ਵਾਲੇ ਸਾਰੇ !!{formula}s ਸੰਤੁਸ਼ਟ
+  ਹੋ ਸਕਣ, ਤਾਂ ਕੋਈ ਵੀ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਧਾਈ ਹੋਈ ਸ਼ਾਖਾ ਮਿਲਦੀ ਹੈ ਜੋ ਆਪ ਵੀ
+  ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਕਿਉਂਕਿ ਬੰਦ ਸ਼ਾਖਾਵਾਂ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ, ਇਸ ਲਈ ਅਗੇਤਰ
+  ਵਾਲੇ !![obl]{formula}s ਦੇ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਸਮੂਹ ਲਈ ਬਣੇ
+  !![obl]{tableau} ਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸ਼ਾਖਾ ਖੁੱਲ੍ਹੀ ਹੋਣੀ ਹੀ ਹੈ।
+
+  ਮੋਡੈਲਿਟੀ ਵਾਲੀ ਸਥਿਤੀ ਵਿੱਚ ਇਹ ਰਣਨੀਤੀ ਵਰਤਣ ਲਈ ਸਾਨੂੰ ``ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ'' ਦੀ
+  ਪਰਿਭਾਸ਼ਾ ਵਿਆਪਕ ਬਣਾਉਣੀ ਪਵੇਗੀ, ਤਾਂ ਜੋ ਉਹ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਮਾਡਲਾਂ ਅਤੇ ਅਗੇਤਰਾਂ
+  ਉੱਤੇ ਵੀ ਲਾਗੂ ਹੋਵੇ। ਪਰ ਇਹ ਕਰ ਲਈਏ, ਤਾਂ ਸਬੂਤ ਸਿੱਧਾ ਹੈ।
+\end{explain}
+
+\begin{defn}
+  ਮੰਨ ਲਓ ਕਿ $P$ ਅਗੇਤਰਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ, ਭਾਵ $P \subseteq (\PosInt)^*
+  \setminus \{\emptyseq\}$, ਅਤੇ $\mModel{M}$ ਇੱਕ ਮਾਡਲ ਹੈ। ਅਸੀਂ ਫਲਨ~$f\colon P \to W$
+  ਨੂੰ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸਮੂਹ~$P$ ਦਾ \emph{ਅਰਥ} (interpretation) ਕਹਾਂਗੇ
+  ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਜਦੋਂ ਵੀ $\sigma$ ਅਤੇ $\sigma.n$ ਦੋਵੇਂ~$P$ ਵਿੱਚ ਹੋਣ,
+  ਤਾਂ $Rf(\sigma)f(\sigma.n)$।
+
+  ਅਗੇਤਰਾਂ ਦੇ ਸਮੂਹ~$P$ ਲਈ ਲਏ ਅਰਥ ਦੇ ਹਵਾਲੇ ਨਾਲ ਅਸੀਂ ਇਹ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦੇ ਸਕਦੇ ਹਾਂ:
+  \begin{enumerate}
+  \item ਮਾਡਲ $\mModel{M}$, $\sFmla{\True}{!A}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ
+    ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!A}[f(\sigma)]$।
+  \item ਮਾਡਲ $\mModel{M}$, $\sFmla{\False}{!A}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ
+    ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M}{!A}[f(\sigma)]$।
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ ਅਤੇ $P(\Gamma)$
+  ਉਹਨਾਂ ਅਗੇਤਰਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੇ ਉਸ ਵਿੱਚ ਆਉਂਦੇ ਹਨ। ਮੰਨ ਲਓ ਕਿ $f$,
+  ਮਾਡਲ $\mModel{M}$ ਵਿੱਚ~$P(\Gamma)$ ਦਾ ਅਰਥ ਹੈ। ਜੇਕਰ ਮਾਡਲ $\mModel{M}$,
+  ਅਰਥ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸਮੂਹ~$\Gamma$ ਦੇ ਹਰੇਕ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula} ਨੂੰ
+  ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $\mModel{M}$, ਅਰਥ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ
+  $\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਅਤੇ ਇਸਨੂੰ $\mSat{M}{\Gamma}[f]$ ਲਿਖਦੇ ਹਾਂ।
+  ਸਮੂਹ $\Gamma$ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ} (satisfiable) ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  ਅਜਿਹਾ ਮਾਡਲ~$\mModel{M}$ ਅਤੇ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਅਰਥ~$f$ ਹੋਵੇ ਜਿਸ ਲਈ
+  $\mSat{M}{\Gamma}[f]$।
+\end{defn}
+
+\begin{prop}
+  ਜੇਕਰ ਕਿਸੇ !![obl]{formula}~$!A$ ਅਤੇ ਕਿਸੇ ਅਗੇਤਰ~$\sigma$ ਲਈ ਸਮੂਹ $\Gamma$
+  ਵਿੱਚ $\sFmla{\True}{!A}[\sigma]$ ਅਤੇ $\sFmla{\False}{!A}[\sigma]$ ਦੋਵੇਂ ਹਨ,
+  ਤਾਂ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{prop}
+
+\begin{proof}
+  ਅਜਿਹਾ ਕੋਈ ਮਾਡਲ~$\mModel{M}$ ਅਤੇ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਕੋਈ ਅਰਥ~$f$ ਨਹੀਂ
+  ਹੋ ਸਕਦਾ ਜਿਸ ਲਈ $\mSat{M}{!A}[f(\sigma)]$ ਅਤੇ
+  $\mSat/{M}{!A}[f(\sigma)]$ ਦੋਵੇਂ ਹੋਣ।
+\end{proof}
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+  \ollabel{thm:tableau-soundness}
+  ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ, ਤਾਂ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ
+  ਹੋ ਸਕਦਾ।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ ਕਿਸੇ !![obl]{tableau} ਦੀ ਸ਼ਾਖਾ ਨੂੰ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੀ ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ
+ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸ ਉੱਤੇ ਪਏ !![obl]{signed formula}s ਦਾ ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ।
+ਅਤੇ ਜੇਕਰ ਕਿਸੇ !![obl]{tableau} ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੀ ਸ਼ਾਖਾ
+ਹੋਵੇ, ਤਾਂ ਉਸ !![obl]{tableau} ਨੂੰ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ ਕਹੀਏ।
+
+ਅਸੀਂ ਇਹ ਦਿਖਾਉਂਦੇ ਹਾਂ: ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਕੋਈ ਵੀ ਨਿਯਮ ਵਰਤ ਕੇ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ
+ਵਾਲਾ !!{tableau} ਵਧਾਈਏ, ਤਾਂ ਸਾਨੂੰ ਹਮੇਸ਼ਾ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ !!{tableau}
+ਮਿਲਦਾ ਹੈ। ਇਸ ਨਾਲ ਥਿਊਰਮ ਸਿੱਧ ਹੋ ਜਾਵੇਗੀ: ਕੋਈ ਵੀ ਬੰਦ !!{tableau} ਉਸ
+!![obl]{tableau} ਉੱਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਵਰਤ ਕੇ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼
+ਸਮੂਹ~$\Gamma$ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ। ਸੋ ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੁੰਦਾ,
+ਤਾਂ ਉਸ ਲਈ ਹਰੇਕ !!{tableau} ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੁੰਦਾ। ਪਰ ਸਪਸ਼ਟ ਹੈ ਕਿ ਇੱਕ ਬੰਦ
+!!{tableau} ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਕਿਉਂਕਿ ਉਸਦੀਆਂ ਸਾਰੀਆਂ ਸ਼ਾਖਾਵਾਂ ਬੰਦ ਹਨ ਅਤੇ
+ਬੰਦ ਸ਼ਾਖਾਵਾਂ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ।
+
+ਮੰਨ ਲਓ ਕਿ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ !!{tableau} ਹੈ, ਭਾਵ ਇੱਕ ਅਜਿਹਾ !!{tableau}
+ਜਿਸਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ ਵਰਤਣ ਨਾਲ
+ਜਾਂ ਤਾਂ ਇੱਕ ਸ਼ਾਖਾ ਵਿੱਚ !!{signed formula}s ਜੁੜਦੇ ਹਨ ਜਾਂ ਇੱਕ ਸ਼ਾਖਾ ਦੋ
+ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ। ਜੇਕਰ !![obl]{tableau} ਵਿੱਚ ਅਜਿਹੀ ਕੋਈ ਸੰਤੁਸ਼ਟ ਹੋ
+ਸਕਣ ਵਾਲੀ ਸ਼ਾਖਾ ਹੈ ਜਿਸਨੂੰ ਇਸ ਵਾਰ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਨਹੀਂ ਵਧਾਇਆ ਜਾਂਦਾ, ਤਾਂ ਉਹ ਵਧਾਏ
+ਹੋਏ !![obl]{tableau} ਵਿੱਚ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਇਸ ਲਈ ਵਧਾਇਆ ਹੋਇਆ ਟੈਬਲੋ
+ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਸੋ ਸਾਨੂੰ ਸਿਰਫ਼ ਉਹ ਸਥਿਤੀ ਦੇਖਣੀ ਪਵੇਗੀ ਜਿਸ ਵਿੱਚ ਅਸੀਂ
+ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੀ ਸ਼ਾਖਾ 'ਤੇ ਨਿਯਮ ਵਰਤਦੇ ਹਾਂ।
+
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਉਸ ਸ਼ਾਖਾ ਉੱਤੇ ਪਏ !![obl]{signed formula}s ਦਾ ਸਮੂਹ ਹੈ
+ਅਤੇ $\sFmla{S}{!A}[\sigma] \in \Gamma$ ਉਹ !!{signed formula} ਹੈ ਜਿਸ 'ਤੇ
+ਅਸੀਂ ਨਿਯਮ ਵਰਤਦੇ ਹਾਂ। ਜੇਕਰ ਨਿਯਮ ਨਾਲ ਸ਼ਾਖਾ ਨਹੀਂ ਵੰਡੀ ਜਾਂਦੀ, ਤਾਂ ਅਸੀਂ ਦਿਖਾਉਣਾ
+ਹੈ ਕਿ ਵਧਾਈ ਹੋਈ ਸ਼ਾਖਾ, ਭਾਵ ਸਮੂਹ $\Gamma$ ਅਤੇ ਨਿਯਮ ਦੇ ਸਿੱਟੇ ਇਕੱਠੇ, ਹਾਲੇ ਵੀ
+ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਜੇਕਰ ਨਿਯਮ ਨਾਲ ਸ਼ਾਖਾ ਵੰਡੀ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ
+ਕਿ ਇਸ ਤਰ੍ਹਾਂ ਬਣੀਆਂ ਦੋ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ।
+\tagfalse{prvDiamond}
+ਪਹਿਲਾਂ ਅਸੀਂ ਸਿਰਫ਼ ਇੱਕ ਅਧਾਰ ਵਾਲੇ ਸੰਭਵ ਕਦਮ ਦੇਖਦੇ ਹਾਂ।
+\begin{enumerate}
+\item ਅਸੀਂ $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\True}{\lnot}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ। ਤਾਂ ਵਧਾਈ ਹੋਈ ਸ਼ਾਖਾ
+  ਵਿੱਚ !!{signed formula}s $\Gamma \cup
+  \{\sFmla{\False}{!B}[\sigma]\}$ ਹਨ। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$।
+  ਖ਼ਾਸ ਕਰਕੇ, $\mSat{M}{\lnot !B}[f(\sigma)]$। ਇਸ ਲਈ
+  $\mSat/{M}{!B}[f(\sigma)]$, ਭਾਵ ਮਾਡਲ $\mModel{M}$ ਅਰਥ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ
+  $\sFmla{\False}{!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
+\item ਅਸੀਂ $\sFmla{\False}{\lnot !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\False}{\lnot}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ: ਸਵਾਲ।
+\item ਅਸੀਂ $\sFmla{\True}{!B \land !C}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\True}{\land}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ, ਜਿਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ
+  ਦੋ ਨਵੇਂ !!{signed formula}s ਮਿਲਦੇ ਹਨ: $\sFmla{\True}{!B}[\sigma]$ ਅਤੇ
+  $\sFmla{\True}{!C}[\sigma]$। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ
+  $\mSat{M}{!B \land
+    !C}[f(\sigma)]$। ਤਾਂ $\mSat{M}{!B}[f(\sigma)]$ ਅਤੇ
+  $\mSat{M}{!C}[f(\sigma)]$। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਮਾਡਲ $\mModel{M}$,
+  ਅਰਥ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ $\sFmla{\True}{!B}[\sigma]$ ਅਤੇ
+  $\sFmla{\True}{!C}[\sigma]$ ਦੋਹਾਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
+\item ਅਸੀਂ $\sFmla{\False}{!B \lor !C} \in \Gamma$ ਉੱਤੇ
+  $\TRule{\False}{\lor}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ: ਸਵਾਲ।
+\item ਅਸੀਂ $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\False}{\lif}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ
+  ਦੋ ਨਵੇਂ !!{signed formula}s ਮਿਲਦੇ ਹਨ: $\sFmla{\True}{!B}[\sigma]$ ਅਤੇ
+  $\sFmla{\False}{!C}[\sigma]$। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ
+  $\mSat/{M}{!B \lif !C}[f(\sigma)]$। ਤਾਂ $\mSat{M}{!B}[f(\sigma)]$ ਅਤੇ
+  $\mSat/{M}{!C}[f(\sigma)]$। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜੋੜਾ $\mModel{M}, f$,
+  $\sFmla{\True}{!B}[\sigma]$ ਅਤੇ $\sFmla{\False}{!C}[\sigma]$ ਦੋਹਾਂ ਨੂੰ
+  ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
+
+\iftag{prvBox}{%
+\item ਅਸੀਂ $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\True}{\Box}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probBox}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\True}{!B}[\sigma.n]$ ਮਿਲਦਾ ਹੈ, ਜਿੱਥੇ
+    $\sigma.n \in P(\Gamma)$ (ਕਿਉਂਕਿ $\sigma.n$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੋਣਾ ਜ਼ਰੂਰੀ
+    ਹੈ)। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat{M}{\Box
+      !B}[f(\sigma)]$। ਕਿਉਂਕਿ $f$ ਅਗੇਤਰਾਂ ਦਾ ਅਰਥ ਹੈ ਅਤੇ ਦੋਵੇਂ
+    $\sigma$, $\sigma.n \in P(\Gamma)$ ਹਨ, ਇਸ ਲਈ $Rf(\sigma)f(\sigma.n)$।
+    ਇਸ ਲਈ $\mSat{M}{!B}[f(\sigma.n)]$, ਭਾਵ ਜੋੜਾ $\mModel{M}, f$,
+    $\sFmla{\True}{!B}[\sigma.n]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}
+
+\item ਅਸੀਂ $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\False}{\Box}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probBox}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\False}{!A}[\sigma.n]$ ਮਿਲਦਾ ਹੈ, ਜਿੱਥੇ
+    $\sigma.n$ ਸ਼ਾਖਾ 'ਤੇ ਨਵਾਂ ਅਗੇਤਰ ਹੈ, ਭਾਵ $\sigma.n \notin P(\Gamma)$।
+    ਕਿਉਂਕਿ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$
+    ਅਤੇ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਅਰਥ~$f$ ਹੈ ਜਿਸ ਲਈ $\mSat{M}{\Gamma}[f]$,
+    ਖ਼ਾਸ ਕਰਕੇ $\mSat/{M}{\Box !B}[f(\sigma)]$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ
+    $\Gamma \cup \{\sFmla{\False}{!B}[\sigma.n]\}$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+    ਇਸ ਲਈ ਅਸੀਂ $P(\Gamma)
+    \cup \{\sigma.n\}$ ਦਾ ਅਰਥ ਇਸ ਤਰ੍ਹਾਂ ਤੈਅ ਕਰਦੇ ਹਾਂ:
+
+  ਕਿਉਂਕਿ $\mSat/{M}{\Box !B}[f(\sigma)]$, ਇਸ ਲਈ ਅਜਿਹੀ ਦੁਨੀਆ $w \in W$
+  ਹੈ ਜਿਸ ਲਈ $Rf(\sigma)w$ ਅਤੇ $\mSat/{M}{!B}[w]$। ਮੰਨ ਲਓ ਕਿ $f'$,
+  $f$ ਵਰਗਾ ਹੀ ਹੈ, ਬੱਸ $f'(\sigma.n) = w$ ਹੈ। ਕਿਉਂਕਿ
+  $f'(\sigma) = f(\sigma)$ ਅਤੇ $Rf(\sigma)w$, ਇਸ ਲਈ
+  $Rf'(\sigma)f'(\sigma.n)$। ਸੋ $f'$, ਸਮੂਹ $P(\Gamma) \cup \{\sigma.n\}$
+  ਦਾ ਅਰਥ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ $\mSat/{M}{!B}[f'(\sigma.n)]$। ਕਿਉਂਕਿ ਹਰੇਕ
+  ਅਗੇਤਰ $\sigma' \in P(\Gamma)$ ਲਈ $f(\sigma') = f'(\sigma')$, ਇਸ ਲਈ
+  $\mSat{M}{\Gamma}[f']$। ਸੋ ਜੋੜਾ $\mModel{M}, f'$ ਸਮੂਹ $\Gamma \cup
+  \{\sFmla{\False}{!B}[\sigma.n]\}$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}
+  }{}
+
+\iftag{prvDiamond}{%
+\item ਅਸੀਂ $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\True}{\Diamond}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probDiamond}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\True}{!A}[\sigma.n]$ ਮਿਲਦਾ ਹੈ, ਜਿੱਥੇ
+    $\sigma.n$ ਸ਼ਾਖਾ 'ਤੇ ਨਵਾਂ ਅਗੇਤਰ ਹੈ, ਭਾਵ $\sigma.n \notin P(\Gamma)$।
+    ਕਿਉਂਕਿ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$
+    ਅਤੇ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਅਰਥ~$f$ ਹੈ ਜਿਸ ਲਈ $\mSat{M}{\Gamma}[f]$,
+    ਖ਼ਾਸ ਕਰਕੇ $\mSat{M}{\Diamond !B}[f(\sigma)]$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ
+    $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n]\}$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+    ਇਸ ਲਈ ਅਸੀਂ $P(\Gamma)
+    \cup \{\sigma.n\}$ ਦਾ ਅਰਥ ਇਸ ਤਰ੍ਹਾਂ ਤੈਅ ਕਰਦੇ ਹਾਂ:
+
+  ਕਿਉਂਕਿ $\mSat{M}{\Diamond !B}[f(\sigma)]$, ਇਸ ਲਈ ਅਜਿਹੀ ਦੁਨੀਆ $w \in W$
+  ਹੈ ਜਿਸ ਲਈ $Rf(\sigma)w$ ਅਤੇ $\mSat{M}{!B}[w]$। ਮੰਨ ਲਓ ਕਿ $f'$,
+  $f$ ਵਰਗਾ ਹੀ ਹੈ, ਬੱਸ $f'(\sigma.n) = w$ ਹੈ। ਕਿਉਂਕਿ
+  $f'(\sigma) = f(\sigma)$ ਅਤੇ $Rf(\sigma)w$, ਇਸ ਲਈ
+  $Rf'(\sigma)f'(\sigma.n)$। ਸੋ $f'$ ਸਮੂਹ $P(\Gamma) \cup \{\sigma.n\}$
+  ਦਾ ਅਰਥ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ $\mSat{M}{!B}[f'(\sigma.n)]$। ਕਿਉਂਕਿ ਹਰੇਕ
+  ਅਗੇਤਰ $\sigma' \in P(\Gamma)$ ਲਈ $f(\sigma') = f'(\sigma')$, ਇਸ ਲਈ
+  $\mSat{M}{\Gamma}[f']$। ਸੋ ਜੋੜਾ $\mModel{M}, f'$ ਸਮੂਹ $\Gamma \cup
+  \{\sFmla{\True}{!B}[\sigma.n]\}$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}
+\item ਅਸੀਂ $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\False}{\Diamond}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
+  \iftag{probDiamond}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ ਨਵਾਂ
+    !!{signed formula}~$\sFmla{\False}{!B}[\sigma.n]$ ਮਿਲਦਾ ਹੈ, ਜਿੱਥੇ
+    $\sigma.n \in P(\Gamma)$ (ਕਿਉਂਕਿ $\sigma.n$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੋਣਾ ਜ਼ਰੂਰੀ
+    ਹੈ)। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$। ਕਿਉਂਕਿ $f$ ਅਗੇਤਰਾਂ ਦਾ ਅਰਥ ਹੈ ਅਤੇ ਦੋਵੇਂ
+    $\sigma$, $\sigma.n \in P(\Gamma)$ ਹਨ, ਇਸ ਲਈ $Rf(\sigma)f(\sigma.n)$।
+    ਇਸ ਲਈ $\mSat/{M}{!B}[f(\sigma.n)]$, ਭਾਵ ਜੋੜਾ $\mModel{M}, f$,
+    $\sFmla{\False}{!B}[\sigma.n]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}
+  }{}
+\end{enumerate}
+ਹੁਣ ਅਸੀਂ ਦੋ ਅਧਾਰਾਂ ਵਾਲੇ ਸੰਭਵ ਕਦਮ ਦੇਖੀਏ।
+\begin{enumerate}
+\item ਅਸੀਂ $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ ਉੱਤੇ
+  $\TRule{\False}{\land}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਦੋ ਸ਼ਾਖਾਵਾਂ
+  ਬਣਦੀਆਂ ਹਨ: ਖੱਬੀ $\sFmla{\False}{!B}[\sigma]$ ਰਾਹੀਂ ਅੱਗੇ ਵਧਦੀ ਹੈ ਅਤੇ ਸੱਜੀ
+  $\sFmla{\False}{!C}[\sigma]$ ਰਾਹੀਂ। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$,
+  ਖ਼ਾਸ ਕਰਕੇ $\mSat/{M}{!B \land !C}[f(\sigma)]$। ਤਾਂ $\mSat/{M}{!B}[f(\sigma)]$
+  ਜਾਂ $\mSat/{M}{!C}[f(\sigma)]$। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਜੋੜਾ $\mModel{M}, f$,
+  $\sFmla{\False}{!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਭਾਵ ਖੱਬੀ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ
+  ਸਕਦੀ ਹੈ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਜੋੜਾ $\mModel{M}, f$, $\sFmla{\False}{!C}[\sigma]$
+  ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਭਾਵ ਸੱਜੀ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ।
+\item ਅਸੀਂ $\sFmla{\True}{!B \lor !C}[\sigma] \in \Gamma$ ਉੱਤੇ
+    $\TRule{\True}{\lor}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ: ਸਵਾਲ।
+\item ਅਸੀਂ $\sFmla{\True}{!B \lif !C}[\sigma] \in \Gamma$ ਉੱਤੇ
+    $\TRule{\True}{\lif}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ: ਸਵਾਲ।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[nml][tab][sou]{thm:tableau-soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $\Gamma \Entails !A$।
+\end{cor}
+
+\begin{proof}
+  ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹੇ ਫ਼ਾਰਮੂਲੇ $!B_1$, \dots, $!B_n \in
+  \Gamma$ ਹਨ ਜਿਹਨਾਂ ਲਈ ਸਮੂਹ $\Delta = \{\sFmla{\False}{!A}[1], \sFmla{\True}{!B_1}[1],
+  \dots, \sFmla{\True}{!B_n}[1]\}$ ਦਾ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ। ਅਸੀਂ ਦਿਖਾਉਣਾ
+  ਹੈ ਕਿ $\Gamma \Entails !A$। ਮੰਨ ਲਓ ਕਿ ਅਜਿਹਾ ਨਹੀਂ ਹੈ। ਤਾਂ ਅਜਿਹਾ ਮਾਡਲ
+  $\mModel{M}$ ਅਤੇ ਅਜਿਹੀ ਦੁਨੀਆ $w$ ਹਨ ਜਿਹਨਾਂ ਲਈ $\mSat{M}{!B_i}[w]$,
+  ਸਾਰੇ $i=1$, \dots,~$n$ ਵਾਸਤੇ, ਪਰ $\mSat/{M}{!A}[w]$। ਮੰਨ ਲਓ ਕਿ
+  $f(1) = w$। ਤਾਂ $f$, ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ~$P(\Delta)$ ਦਾ ਅਰਥ ਹੈ
+  ਅਤੇ ਮਾਡਲ $\mModel{M}$, ਅਰਥ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ~$\Delta$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
+  ਪਰ \olref{thm:tableau-soundness} ਤੋਂ ਸਮੂਹ $\Delta$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ,
+  ਕਿਉਂਕਿ ਉਸਦਾ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਸੋ ਆਖ਼ਰ
+  $\Gamma \Proves !A$ ਹੀ ਹੋਣਾ ਹੈ।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+ਜੇਕਰ $\Proves !A$, ਤਾਂ $!A$ ਹਰੇਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੈ।
+\end{cor}
+
+\end{document}

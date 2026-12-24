@@ -1,0 +1,98 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-eta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{cr}{pbe}
+
+\olsection{ਇਕੱਠੀ $\beta\eta$-ਰਿਡਕਸ਼ਨ}
+
+ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਅਸੀਂ ਇਕੱਠੀ $\beta\eta$-ਰਿਡਕਸ਼ਨ ਲਈ ਚਰਚ–ਰੌਸਰ ਗੁਣ ਸਿੱਧ ਕਰਾਂਗੇ।
+ਇਹ ਉਹ ਇਕੱਠੀ ਰਿਡਕਸ਼ਨ ਹੈ ਜੋ $\beta\eta$-ਰਿਡਕਸ਼ਨ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ।
+
+\begin{defn}[ਇਕੱਠੀ $\beta\eta$-ਰਿਡਕਸ਼ਨ, $\beredpar$] \ollabel{defn:beredpar}
+  ਪਦਾਂ 'ਤੇ \emph{ਇਕੱਠੀ $\beta\eta$-ਰਿਡਕਸ਼ਨ} (parallel beta-eta reduction)
+  ($\beredpar$) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+    \item \ollabel{defn:beredpar1} $x \beredpar x$।
+    \item \ollabel{defn:beredpar2} ਜੇਕਰ $N \xrightarrow{\beta} N'$ ਹੈ, ਤਾਂ $\lambd[x][N] \beredpar
+      \lambd[x][N']$ ਹੈ।
+    \item \ollabel{defn:beredpar3} ਜੇਕਰ $P \beredpar P'$ ਅਤੇ $Q \beredpar Q'$ ਹਨ, ਤਾਂ $PQ \beredpar
+      P'Q'$ ਹੈ।
+    \item \ollabel{defn:beredpar4} ਜੇਕਰ $N \beredpar N'$ ਅਤੇ $Q \beredpar Q'$ ਹਨ, ਤਾਂ
+      $(\lambd[x][N])Q \beredpar \Subst{N'}{Q'}{x}$ ਹੈ।
+    \item \ollabel{defn:beredpar5} ਜੇਕਰ $N \beredpar N'$ ਹੈ, ਤਾਂ $\lambd[x][Nx]
+      \beredpar N'$ ਹੈ, ਬਸ਼ਰਤੇ ਕਿ $x \notin FV(N)$ ਹੋਵੇ।
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:refl}
+  $M \beredpar M$।
+\end{thm}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pbe]{thm:refl} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{defn}[ਪੂਰਾ $\beta\eta$-ਫੈਲਾਅ]\ollabel{defn:becd}
+  ਪਦ~$M$ ਦੇ \emph{ਪੂਰੇ $\beta\eta$-ਫੈਲਾਅ} (beta-eta-complete development)~$\becd{M}$ ਦੀ
+  ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{align}
+    \becd{x} &= x \ollabel{defn:becd1} \\
+    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}] \ollabel{defn:becd2}\\
+    \becd{(PQ)} &= \becd{P}\becd{Q} && \text{ਜੇਕਰ $P$ ਇੱਕ $\lambd$-ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਨਹੀਂ ਹੈ} 
+    \ollabel{defn:becd3} \\
+    \becd{((\lambd[x][N])Q)} &= \Subst{\becd{N}}{\becd{Q}}{x}
+                             \ollabel{defn:becd4} \\
+    \becd{(\lambd[x][Nx])} &= \becd{N} \ollabel{defn:becd5} & \text{ਜੇਕਰ $x \notin FV(N)$ ਹੈ}
+  \end{align}
+\end{defn}
+
+\begin{lem}\ollabel{lem:comp}
+  ਜੇਕਰ $M \beredpar M'$ ਅਤੇ $R \beredpar R'$ ਹਨ, ਤਾਂ $\Subst{M}{R}{y}
+  \beredpar \Subst{M'}{R'}{y}$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  $M \beredpar M'$ ਦੇ !![obl]{derivation} 'ਤੇ ਆਗਮਨ ਨਾਲ।
+
+  ਪਹਿਲੀਆਂ ਚਾਰ ਸਥਿਤੀਆਂ ਬਿਲਕੁਲ \olref[pb]{lem:comp} ਵਾਲੀਆਂ ਹਨ।
+  ਜੇਕਰ ਆਖ਼ਰੀ ਨਿਯਮ \olref{defn:beredpar5} ਹੈ, ਤਾਂ ਅਜਿਹੇ $x$ ਅਤੇ~$N'$ ਹਨ ਕਿ
+  $M$ ਪਦ $\lambd[x][Nx]$ ਹੈ ਅਤੇ $M'$ ਪਦ $N'$ ਹੈ, ਜਿੱਥੇ $x \notin
+  FV(N)$ ਅਤੇ $N \beredpar N'$ ਹਨ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ
+  $\Subst{(\lambd[x][Nx])}{R}{y} \beredpar \Subst{N'}{R'}{y}$ ਹੈ, ਭਾਵ
+  $\lambd[x][\Subst{N}{R}{y} x] \beredpar \Subst{N'}{R'}{y}$ ਹੈ।
+  ਇਹ \olref{defn:beredpar}\olref{defn:beredpar5} ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{lem}\ollabel{lem:cont}
+  ਜੇਕਰ $M \beredpar M'$ ਹੈ, ਤਾਂ $M' \beredpar \becd{M}$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  $M \beredpar M'$ ਦੇ !![obl]{derivation} 'ਤੇ ਆਗਮਨ ਨਾਲ।
+
+  ਪਹਿਲੀਆਂ ਚਾਰ ਸਥਿਤੀਆਂ \olref[pb]{lem:cont} ਵਾਲੀਆਂ ਹੀ ਹਨ।
+  ਜੇਕਰ ਆਖ਼ਰੀ ਨਿਯਮ \olref{defn:beredpar5} ਹੈ, ਤਾਂ ਅਜਿਹੇ $x$, $N$ ਅਤੇ $N'$ ਹਨ ਕਿ
+  $M$ ਪਦ $\lambd[x][Nx]$ ਹੈ ਅਤੇ $M'$ ਪਦ $N'$ ਹੈ, ਜਿੱਥੇ $x \notin FV(N)$ ਅਤੇ
+  $N
+  \beredpar N'$ ਹਨ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $N' \beredpar
+  \becd{(\lambd[x][Nx])}$ ਹੈ, ਭਾਵ $N' \beredpar \becd{N}$ ਹੈ। ਇਹ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਿੱਧਾ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{thm}\ollabel{thm:cr}
+  ਸੰਬੰਧ $\beredpar$ ਵਿੱਚ ਚਰਚ–ਰੌਸਰ ਗੁਣ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  \olref{lem:cont} ਤੋਂ ਸਿੱਧਾ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\end{document}

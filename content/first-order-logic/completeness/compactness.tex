@@ -1,0 +1,182 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{com}{com}}
+      {\olfileid[pa]{pl}{com}{com}}
+
+\olsection{ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ}
+
+ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦਾ ਇੱਕ ਅਹਿਮ ਨਤੀਜਾ ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਹੈ। ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਕਹਿੰਦੀ ਹੈ ਕਿ ਜੇ
+!![obl]{sentence}s ਦੇ ਕਿਸੇ ਸਮੂਹ ਦਾ ਹਰੇਕ \emph{ਸੀਮਿਤ} ਉਪ-ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਪੂਰਾ ਸਮੂਹ ਵੀ
+ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਭਾਵੇਂ ਉਹ ਖ਼ੁਦ ਅਨੰਤ ਹੋਵੇ। ਇਹ ਗੱਲ ਬਿਲਕੁਲ ਵੀ ਸਪਸ਼ਟ ਨਹੀਂ। ਘੱਟੋ-ਘੱਟ ਪਹਿਲੀ
+ਨਜ਼ਰੇ ਤਾਂ ਇਹ ਸੰਭਵ ਜਾਪਦਾ ਹੈ ਕਿ !![obl]{sentence}s ਦਾ ਕੋਈ ਅਨੰਤ ਸਮੂਹ ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇ, ਪਰ ਸਵੈ-ਵਿਰੋਧ,
+ਇਉਂ ਕਹਿ ਲਓ, ਵਾਕਾਂ ਦੀ ਅਨੰਤ ਗਿਣਤੀ ਤੋਂ ਹੀ ਪੈਦਾ ਹੋਵੇ। ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਕਹਿੰਦੀ ਹੈ ਕਿ ਅਜਿਹਾ ਨਹੀਂ
+ਹੋ ਸਕਦਾ: !![obl]{sentence}s ਦਾ ਅਜਿਹਾ ਕੋਈ ਅਨੰਤ ਸਮੂਹ ਨਹੀਂ ਜੋ ਖ਼ੁਦ ਸੰਤੁਸ਼ਟ ਨਾ ਹੋ ਸਕੇ ਪਰ ਜਿਸਦਾ ਹਰੇਕ
+ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ। ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਵਾਂਗ ਇਸਦਾ ਵੀ ਇੱਕ ਰੂਪ ਤਾਰਕਿਕ ਨਤੀਜੇ ਬਾਰੇ ਹੈ: ਜੇ
+ਕੋਈ ਗੱਲ !![obl]{sentence}s ਦੇ ਕਿਸੇ ਅਨੰਤ ਸਮੂਹ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ, ਤਾਂ ਉਹ ਉਸਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਦਾ ਵੀ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ।
+
+\begin{defn}
+  !![obl]{formula}s ਦਾ ਸਮੂਹ $\Gamma$ \emph{ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ} (finitely satisfiable)
+  ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ।
+\end{defn}
+
+\begin{thm}[ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ]
+\ollabel{thm:compactness}
+ਵਾਕਾਂ ਦੇ ਕਿਸੇ ਵੀ ਸਮੂਹ $\Gamma$ ਅਤੇ ਕਿਸੇ ਵੀ ਵਾਕ $!A$ ਲਈ ਹੇਠਲੀਆਂ ਗੱਲਾਂ ਸੱਚ ਹਨ:
+\begin{enumerate}
+  \item $\Gamma \Entails !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0
+    \subseteq \Gamma$ ਹੋਵੇ ਜਿਸ ਲਈ $\Gamma_0 \Entails !A$।
+  \item ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ।
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ (2) ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ
+\iftag{FOL}{ਅਜਿਹੀ ਇੱਕ !!{structure}~$\Struct{M}$}{ਅਜਿਹੀ ਇੱਕ !!{valuation}~$\pAssign{v}$}
+ਹੈ ਕਿ ਹਰੇਕ $!A \in
+\Gamma$ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹੋ
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਸਮੂਹ~$\Gamma$ ਦੇ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+ਇਸ ਲਈ $\Gamma$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਤਾਂ ਹਰੇਕ ਸੀਮਿਤ
+ਉਪ-ਸਮੂਹ~$\Gamma_0 \subseteq \Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਭਰੋਸੇਯੋਗਤਾ ਤੋਂ
+(\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+    prfSC/{fol:seq:sou:cor:consistency-soundness},
+    prfND/{fol:ntd:sou:cor:consistency-soundness},
+    prfTab/{fol:tab:sou:cor:consistency-soundness}}}{%
+  \tagrefs{prfAX/{pl:axd:sou:cor:consistency-soundness},
+    prfSC/{pl:seq:sou:cor:consistency-soundness},
+    prfND/{pl:ntd:sou:cor:consistency-soundness},
+    prfTab/{pl:tab:sou:cor:consistency-soundness}}})
+ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਅਵਿਰੋਧੀ ਹੈ। ਫਿਰ
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{%
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}}
+ਤੋਂ $\Gamma$ ਖ਼ੁਦ ਵੀ ਜ਼ਰੂਰ ਅਵਿਰੋਧੀ ਹੈ। ਕਿਉਂਕਿ $\Gamma$~ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ ਪੂਰਨਤਾ ਤੋਂ (\olref[cth]{thm:completeness}) ਇਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][com]{thm:compactness} ਦਾ (1) ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][com]{thm:compactness} ਦਾ (1) ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{%
+\begin{ex}
+ਸਿਧਾਂਤ~$\Gamma$ ਦੇ ਹਰੇਕ ਮਾਡਲ~$\Struct{M}$ ਵਿੱਚ ਹਰੇਕ ਪਦ~$t$, ਪ੍ਰਾਂਤ~$\Domain{M}$ ਦੇ ਇੱਕ
+!![obl]{element} ਦਾ ਨਾਂ ਹੈ। ਇਹ ਤਾਂ ਸਪਸ਼ਟ ਹੈ। ਕੀ ਅਸੀਂ ਇਸਦੀ ਵੀ ਗਾਰੰਟੀ ਦੇ ਸਕਦੇ ਹਾਂ ਕਿ ਪ੍ਰਾਂਤ~$\Domain{M}$
+ਦੇ ਹਰੇਕ !![obl]{element} ਦਾ ਨਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਦ ਹੋਵੇ? ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਕੀ ਅਜਿਹੇ ਸਿਧਾਂਤ~$\Gamma$ ਹਨ
+ਜਿਹਨਾਂ ਦੇ ਸਾਰੇ ਮਾਡਲ ਨਾਵਾਂ ਵਾਲੇ ਹਨ? ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ ਜੇ ਸਿਧਾਂਤ $\Gamma$ ਦਾ
+ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਨੰਤ ਮਾਡਲ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਨਹੀਂ ਹੁੰਦਾ। ਇਹ ਇਸ ਤਰ੍ਹਾਂ ਦੇਖ ਸਕਦੇ ਹਾਂ: ਮੰਨ ਲਓ $\Struct{M}$,
+ਸਿਧਾਂਤ~$\Gamma$ ਦਾ ਇੱਕ ਅਨੰਤ ਮਾਡਲ ਹੈ, ਅਤੇ $c$ ਇੱਕ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ ਸਿਧਾਂਤ~$\Gamma$ ਦੀ
+ਭਾਸ਼ਾ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਭਾਸ਼ਾ~$\Lang{L}$, ਸਿਧਾਂਤ~$\Gamma$ ਦੀ ਭਾਸ਼ਾ ਹੈ। ਉਸ ਭਾਸ਼ਾ ਦੇ ਹਰੇਕ ਪਦ $t$ ਲਈ
+ਵਾਕ $\eq/[c][t]$ ਲਓ ਅਤੇ ਇਹਨਾਂ ਸਾਰੇ ਵਾਕਾਂ ਦੇ ਸਮੂਹ ਨੂੰ $\Delta$ ਕਹੋ, ਭਾਵ:
+\[
+  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]}.
+  \]
+ਸਮੂਹ $\Gamma \cup \Delta$ ਦੇ ਕਿਸੇ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਨੂੰ $\Gamma'
+\cup \Delta'$ ਲਿਖ ਸਕਦੇ ਹਾਂ, ਜਿੱਥੇ $\Gamma' \subseteq \Gamma$ ਅਤੇ $\Delta' \subseteq
+\Delta$ ਹਨ। ਕਿਉਂਕਿ $\Delta'$ ਸੀਮਿਤ ਹੈ, ਇਸ ਵਿੱਚ ਸਿਰਫ਼ ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ ਪਦ ਹੋ ਸਕਦੇ ਹਨ। ਮੰਨ ਲਓ
+$a \in \Domain{M}$, ਪ੍ਰਾਂਤ $\Domain{M}$ ਦਾ ਇੱਕ ਅਜਿਹਾ !!{element} ਹੈ ਜਿਸਦਾ ਨਾਂ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਪਦ
+ਨਹੀਂ ਹੈ। ਬਣਤਰ $\Struct{M'}$ ਉਹ !!{structure} ਹੈ ਜੋ ਬਣਤਰ $\Struct{M}$ ਵਰਗੀ ਹੀ ਹੈ, ਪਰ ਇਸ ਵਿੱਚ
+$\Assign{c}{M'} = a$ ਵੀ ਹੈ। ਕਿਉਂਕਿ ਸਮੂਹ~$\Delta'$ ਵਿੱਚ ਆਉਣ ਵਾਲੇ ਹਰੇਕ ਪਦ~$t$ ਲਈ
+$a \neq \Value{t}{M}$, ਇਸ ਲਈ $\Sat{M'}{\Delta'}$। ਕਿਉਂਕਿ $\Sat{M}{\Gamma}$ ਅਤੇ
+$\Gamma' \subseteq
+\Gamma$ ਹਨ, ਅਤੇ $c$ ਸਮੂਹ~$\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ $\Sat{M'}{\Gamma'}$ ਵੀ।
+ਦੋਹਾਂ ਗੱਲਾਂ ਨੂੰ ਇਕੱਠਾ ਕਰੀਏ, ਤਾਂ $\Gamma \cup \Delta$ ਦੇ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ
+$\Gamma' \cup \Delta'$ ਲਈ $\Sat{M'}{\Gamma' \cup \Delta'}$। ਸੋ $\Gamma \cup \Delta$ ਦਾ
+ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਕੰਪੈਕਟਨੈੱਸ ਤੋਂ, ਸਮੂਹ $\Gamma \cup \Delta$ ਖ਼ੁਦ ਵੀ ਸੰਤੁਸ਼ਟ
+ਹੋ ਸਕਦਾ ਹੈ। ਸੋ ਅਜਿਹੇ ਮਾਡਲ ਹਨ ਜਿਹਨਾਂ ਲਈ $\Sat{M}{\Gamma \cup \Delta}$। ਅਜਿਹੀ ਹਰੇਕ ਬਣਤਰ
+$\Struct{M}$ ਸਮੂਹ~$\Gamma$ ਦਾ ਮਾਡਲ ਹੈ ਪਰ ਨਾਵਾਂ ਵਾਲੀ ਨਹੀਂ, ਕਿਉਂਕਿ ਭਾਸ਼ਾ~$\Lang{L}$ ਦੇ ਹਰੇਕ ਪਦ~$t$ ਲਈ
+$\Value{c}{M} \neq
+\Value{t}{M}$।
+\end{ex}
+
+\begin{ex}
+ਇੱਕ !!{language} $\Lang{L}$ ਲਓ ਜਿਸ ਵਿੱਚ !!{predicate}~$<$, !!{constant}s $\Obj{0}$ ਅਤੇ $\Obj{1}$,
+ਅਤੇ !!{function}s $+$, $\times$ ਅਤੇ $-$ ਹਨ। ਮੰਨ ਲਓ $\Gamma$ ਇਸ !![obl]{language} ਦੇ ਉਹਨਾਂ ਸਾਰੇ
+!![obl]{sentence}s ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੇ !!{structure}~$\Struct{Q}$ ਵਿੱਚ ਸੱਚ ਹਨ। ਇਸ ਬਣਤਰ ਦੀ ਪ੍ਰਾਂਤ~$\Rat$
+ਹੈ ਅਤੇ ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਉਹੀ ਅਰਥ ਦਿੱਤੇ ਹਨ ਜਿਹੜੇ ਸਾਫ਼ ਸੁੱਝਦੇ ਹਨ। ਸਮੂਹ $\Gamma$~ਵਿੱਚ ਭਾਸ਼ਾ~$\Lang{L}$ ਦੇ ਉਹ
+ਸਾਰੇ !!{sentence}s ਹਨ ਜਿਹੜੇ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਬਾਰੇ ਸੱਚ ਹਨ। ਸਪਸ਼ਟ ਹੈ ਕਿ~$\Rat$ ਵਿੱਚ (ਅਤੇ~$\Real$ ਵਿੱਚ
+ਵੀ) ਕੋਈ ਅਜਿਹੀ ਸੰਖਿਆ~$r$ ਨਹੀਂ ਜੋ~$0$ ਤੋਂ ਵੱਡੀ ਪਰ ਹਰੇਕ $k \in \PosInt$ ਲਈ $1/k$ ਤੋਂ ਛੋਟੀ ਹੋਵੇ।
+ਜੇ ਅਜਿਹੀ ਸੰਖਿਆ ਹੁੰਦੀ, ਤਾਂ ਉਸਨੂੰ \emph{ਬੇਅੰਤ ਛੋਟੀ ਸੰਖਿਆ} (infinitesimal) ਕਹਿੰਦੇ: ਉਹ ਸਿਫ਼ਰ ਨਾ ਹੁੰਦੀ,
+ਪਰ ਬੇਅੰਤ ਛੋਟੀ ਹੁੰਦੀ। ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਨਾਲ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਸਮੂਹ~$\Gamma$ ਦੇ ਅਜਿਹੇ ਮਾਡਲ
+ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਬੇਅੰਤ ਛੋਟੀਆਂ ਸੰਖਿਆਵਾਂ ਹਨ। ਸਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਭਾਗ ਲਈ ਕੋਈ !!{function} ਨਹੀਂ ਹੈ
+(ਸਿਫ਼ਰ ਨਾਲ ਭਾਗ ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ, ਅਤੇ !![obl]{function}s ਨੂੰ ਅਰਥ ਦੇਣ ਲਈ ਪੂਰੇ ਫਲਨ ਚਾਹੀਦੇ ਹਨ)।
+ਫਿਰ ਵੀ ਅਸੀਂ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ $r < 1/k$, ਕਿਉਂਕਿ ਇਹ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $r \cdot k < 1$।
+ਹੁਣ ਮੰਨ ਲਓ $c$ ਇੱਕ ਨਵਾਂ !!{constant} ਹੈ ਅਤੇ $\Delta$ ਇਹ ਸਮੂਹ ਹੈ:
+\[
+\{\Obj{0} < c\}
+\cup \Setabs{ c \times \num k < \Obj{1} }{k \in \PosInt}
+\]
+(ਇੱਥੇ $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} +
+\Obj{1})\dots))$ ਵਿੱਚ $k$ ਵਾਰ~$\Obj{1}$ ਆਉਂਦਾ ਹੈ)। ਸਮੂਹ~$\Delta$ ਦਾ ਕੋਈ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Delta_0$
+ਲਓ। ਅਜਿਹਾ ਇੱਕ~$K$ ਹੈ ਕਿ~$\Delta_0$ ਵਿੱਚ ਆਉਂਦੇ ਹਰੇਕ !![obl]{sentence} $c \times \num{k} < \Obj{1}$ ਲਈ
+$k < K$ ਹੈ। ਜੇ ਅਸੀਂ $\Assign{c}{Q'} = 1/K$ ਰੱਖ ਕੇ ਬਣਤਰ $\Struct{Q}$ ਦਾ ਚਿੰਨ੍ਹ-ਵਾਧਾ~$\Struct{Q'}$
+ਬਣਾਈਏ, ਤਾਂ ਕਿਸੇ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਲਈ $\Sat{Q'}{\Gamma_0 \cup \Delta_0}$।
+ਇਸ ਲਈ ਸਮੂਹ $\Gamma \cup \Delta$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ (ਸਵਾਲ: ਇਸਦਾ ਪੂਰਾ ਸਬੂਤ ਦਿਓ)।
+ਕੰਪੈਕਟਨੈੱਸ ਤੋਂ, $\Gamma
+\cup \Delta$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਸਮੂਹ $\Gamma \cup
+\Delta$ ਦੇ ਕਿਸੇ ਵੀ ਮਾਡਲ~$\Struct{S}$ ਵਿੱਚ ਇੱਕ ਬੇਅੰਤ ਛੋਟੀ ਸੰਖਿਆ ਹੈ, ਭਾਵ~$\Assign{c}{S}$।
+\end{ex}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+ਅੰਕਗਣਿਤ ਦੇ ਮਿਆਰੀ ਮਾਡਲ~$\Struct{N}$ ਵਿੱਚ ਕੋਈ ਅਜਿਹਾ !!{element}~$k \in \Domain{N}$ ਨਹੀਂ ਹੈ
+ਜੋ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ~$\num{n}
+< x$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰੇ (ਇੱਥੇ $\num{n}$ ਉਹ ਪਦ $\Obj{0}^{\prime\dots\prime}$ ਹੈ ਜਿਸ ਵਿੱਚ $n$ ਵਾਰ
+$\prime$ ਆਉਂਦਾ ਹੈ)। ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਵਰਤ ਕੇ ਦਿਖਾਓ ਕਿ ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ ਦੇ ਜਿਹੜੇ !!{sentence}s
+ਅੰਕਗਣਿਤ ਦੇ ਮਿਆਰੀ ਮਾਡਲ $\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹਨ, ਉਹ ਇੱਕ ਅਜਿਹੀ !![obl]{structure}~$\Struct{N'}$
+ਵਿੱਚ ਵੀ ਸੱਚ ਹਨ ਜਿਸ ਵਿੱਚ ਇੱਕ ਅਜਿਹਾ !!{element} ਹੈ ਜੋ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ $\num{n} < x$ ਨੂੰ ਸੰਤੁਸ਼ਟ
+\emph{ਕਰਦਾ ਹੈ}।
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{ex}
+ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ !![obl]{identity} ਵਾਲੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਅਸੀਂ !![obl]{domain} ਦੇ ਆਕਾਰ ਲਈ
+ਘੱਟੋ-ਘੱਟ ਹੱਦ ਦੱਸ ਸਕਦੇ ਹਾਂ। ਵਾਕ~$!A_{\ge n}$ (ਜੋ ਕਹਿੰਦਾ ਹੈ ਕਿ ``ਘੱਟੋ-ਘੱਟ $n$ ਵੱਖ-ਵੱਖ ਚੀਜ਼ਾਂ ਹਨ'')
+ਸਿਰਫ਼ ਉਹਨਾਂ ਬਣਤਰਾਂ ਵਿੱਚ ਸੱਚ ਹੈ ਜਿਹਨਾਂ ਦੀ ਪ੍ਰਾਂਤ $\Domain{M}$ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ~$n$ ਚੀਜ਼ਾਂ ਹਨ। ਸੋ ਜੇ ਅਸੀਂ
+ਇਹ ਸਮੂਹ ਲਈਏ:
+\[
+  \Delta = \Setabs{!A_{\ge n}}{n \ge 1}
+  \]
+ਤਾਂ ਸਮੂਹ $\Delta$ ਦਾ ਹਰੇਕ ਮਾਡਲ ਜ਼ਰੂਰ ਅਨੰਤ ਹੋਵੇਗਾ। ਇਸ ਤਰ੍ਹਾਂ ਕਿਸੇ ਸਿਧਾਂਤ ਵਿੱਚ~$\Delta$ ਜੋੜ ਕੇ ਅਸੀਂ
+ਇਹ ਗਾਰੰਟੀ ਦੇ ਸਕਦੇ ਹਾਂ ਕਿ ਉਸਦੇ ਸਿਰਫ਼ ਅਨੰਤ ਮਾਡਲ ਹੋਣ: $\Gamma \cup \Delta$ ਦੇ ਮਾਡਲ ਠੀਕ ਉਹੀ ਹਨ ਜੋ
+ਸਮੂਹ~$\Gamma$ ਦੇ ਅਨੰਤ ਮਾਡਲ ਹਨ।
+
+ਸੋ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਅਸੀਂ ਅਨੰਤ ਹੋਣ ਦੀ ਗੱਲ ਕਹਿ ਸਕਦੇ ਹਾਂ। ਪਰ ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਦਿਖਾਉਂਦੀ ਹੈ
+ਕਿ ਸੀਮਿਤ ਹੋਣ ਦੀ ਗੱਲ ਨਹੀਂ ਕਹਿ ਸਕਦੇ। ਮੰਨ ਲਓ ਵਾਕਾਂ ਦਾ ਅਜਿਹਾ ਸਮੂਹ $\Lambda$ ਹੈ ਜੋ ਹਰੇਕ ਸੀਮਿਤ
+!![obl]{structure} ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਸਿਰਫ਼ ਸੀਮਿਤ !![obl]{structure}s ਵਿੱਚ ਹੀ। ਤਾਂ $\Delta \cup \Lambda$
+ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਕਿਉਂ? ਮੰਨ ਲਓ $\Delta' \cup \Lambda' \subseteq \Delta \cup
+\Lambda$ ਸੀਮਿਤ ਹੈ, ਜਿੱਥੇ $\Delta' \subseteq \Delta$ ਅਤੇ $\Lambda'
+\subseteq \Lambda$ ਹਨ। ਮੰਨ ਲਓ $n$ ਸਭ ਤੋਂ ਵੱਡੀ ਅਜਿਹੀ ਸੰਖਿਆ ਹੈ ਜਿਸ ਲਈ $!A_{\ge n}
+\in \Delta'$। ਕਿਉਂਕਿ $\Lambda$ ਹਰੇਕ ਸੀਮਿਤ ਬਣਤਰ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ ਅਜਿਹਾ ਮਾਡਲ~$\Struct{M}$
+ਹੈ ਜਿਸ ਵਿੱਚ ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ, ਪਰ $\ge n$ !!{element}s ਹਨ। ਪਰ ਫਿਰ $\Sat{M}{\Delta' \cup \Lambda'}$।
+ਕੰਪੈਕਟਨੈੱਸ ਤੋਂ, $\Delta \cup
+\Lambda$ ਦਾ ਇੱਕ ਅਨੰਤ ਮਾਡਲ ਹੈ। ਇਹ ਉਸ ਪਰਿਕਲਪਨਾ ਦੇ ਉਲਟ ਹੈ ਕਿ $\Lambda$ ਸਿਰਫ਼ ਸੀਮਿਤ !![obl]{structure}s
+ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ।
+\end{ex}
+}{}
+
+\end{document}

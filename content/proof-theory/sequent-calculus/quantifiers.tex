@@ -1,0 +1,107 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{seq}{qua}
+
+\olsection{ਬਾਕਾਇਦਾ ਨਿਗਮਨ ਅਤੇ ਥਾਂ ਰੱਖਣਾ}
+
+ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਕੁਝ ਔਕੜਾਂ ਆਉਂਦੀਆਂ ਹਨ, ਕਿਉਂਕਿ \LeftR{\lexists} ਅਤੇ~\RightR{\lforall} ਨਿਯਮਾਂ 'ਤੇ ``ਆਈਗਨ-ਚਲ ਦੀਆਂ ਸ਼ਰਤਾਂ'' ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਬਹੁਤੀਆਂ ਔਕੜਾਂ ਤੋਂ ਇਉਂ ਬਚਿਆ ਜਾ ਸਕਦਾ ਹੈ ਕਿ ਇਹਨਾਂ ਕਦਮਾਂ ਵਿੱਚ ਵਰਤਿਆ !!{constant}~$a$ ਮੁੜ ਕਦੇ ਨਾ ਵਰਤਿਆ ਜਾਵੇ। ਆਓ ਇਹ ਪਰਿਭਾਸ਼ਾ ਦੇਈਏ।
+
+\begin{defn}
+\Log{G1c} ਜਾਂ \Log{G3c} ਵਿੱਚ ਇੱਕ !!{proof}~$\pi$ ਨੂੰ \emph{ਬਾਕਾਇਦਾ} (regular) ਕਹਿੰਦੇ ਹਨ ਜੇਕਰ
+\begin{enumerate}
+  \item ਕੋਈ ਵੀ ਆਈਗਨ-ਚਲ~$a$ ਇੱਕ ਤੋਂ ਵੱਧ \LeftR{\lexists} ਜਾਂ~\RightR{\lforall} ਕਦਮਾਂ ਦੇ ਆਈਗਨ-ਚਲ ਵਜੋਂ ਨਹੀਂ ਵਰਤਿਆ ਜਾਂਦਾ, ਅਤੇ
+  \item ਜੇਕਰ $a$ ਕਿਸੇ \LeftR{\lexists} ਜਾਂ~\RightR{\lforall} ਕਦਮ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ, ਤਾਂ ਉਹ~$\pi$ ਵਿੱਚ ਸਿਰਫ਼ ਉਸ ਕਦਮ ਦੇ ਉੱਪਰ ਆਉਂਦਾ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular}
+ਮੰਨ ਲਓ $\pi$ ਬਾਕਾਇਦਾ ਹੈ ਅਤੇ $\Gamma \Sequent \Delta$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, $c$ ਇੱਕ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ~$\pi$ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਜੋਂ ਨਹੀਂ ਵਰਤਿਆ ਗਿਆ, ਅਤੇ $t$ ਇੱਕ ਅਜਿਹਾ ਪਦ ਹੈ ਜਿਸ ਵਿੱਚ~$\pi$ ਦਾ ਕੋਈ ਵੀ ਆਈਗਨ-ਚਲ ਨਹੀਂ ਹੈ। ਜੇਕਰ ਅਸੀਂ~$\pi$ ਵਿੱਚ ਜਿੱਥੇ-ਜਿੱਥੇ~$c$ ਆਉਂਦਾ ਹੈ ਉੱਥੇ ਉਸਦੀ ਥਾਂ~$t$ ਰੱਖੀਏ, ਤਾਂ ਇਸ ਤਰ੍ਹਾਂ ਮਿਲਿਆ $\Subst{\pi}{t}{c}$ ਇੱਕ ਬਾਕਾਇਦਾ !!{proof} ਹੈ। $\Subst{\pi}{t}{c}$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Subst{\Gamma}{t}{c}
+\Sequent \Subst{\Delta}{t}{c}$ ਹੈ। ਇੱਥੇ $\Subst{\Gamma}{t}{c} =
+\Setabs{!A(t)}{!A(c) \in \Gamma}$।
+\end{lem}
+
+\begin{proof}
+  $\pheight{\pi}$ 'ਤੇ ਆਗਮਨ ਨਾਲ। ਜੇਕਰ $\pheight{\pi} = 0$, ਤਾਂ ਨਿਗਮਨ ਸਿਰਫ਼ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਤੋਂ ਬਣਿਆ ਹੈ। ਫਿਰ $\Subst{\pi}{t}{c}$ ਵੀ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ, ਕਿਉਂਕਿ ਉਸ ਵਿੱਚ ਹਰੇਕ !!{formula}~$!A(c)$ ਬਦਲ ਕੇ $!A(t)$ ਬਣ ਜਾਂਦਾ ਹੈ।
+
+  ਜੇਕਰ $\pheight{\pi} > 0$, ਤਾਂ ਅਸੀਂ~$\pi$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ। ਢਾਂਚੇ ਵਾਲੇ ਨਿਯਮਾਂ (\Log{G1c} ਵਿੱਚ) ਅਤੇ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਲਈ ਤਰਕ ਵਾਲੇ ਨਿਯਮਾਂ ਦੀਆਂ ਸਥਿਤੀਆਂ ਸੌਖੀਆਂ ਹਨ; ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ। ਅਸੀਂ ਉਹ ਸਥਿਤੀਆਂ ਦੇਖਦੇ ਹਾਂ ਜਿਹਨਾਂ ਵਿੱਚ $\pi$ ਪਰਿਮਾਣਵਾਚਕ ਵਾਲੇ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ।
+  \begin{enumerate}
+    \item ਜੇਕਰ ਆਖ਼ਰੀ ਕਦਮ $\RightR{\lforall}$ ਹੈ, ਤਾਂ $\pi$ ਇਸ ਸ਼ਕਲ ਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$\Gamma(c) \fCenter \Delta'(c), !A(a,c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(c) \fCenter \Delta'(c), \lforall[x][!A(x,c)]$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\Subst{\pi'}{t}{c}$, $\Gamma(t) \fCenter \Delta'(t), !A(a,t)$ ਦਾ ਇੱਕ ਬਾਕਾਇਦਾ !!{proof} ਹੈ। ਕਿਉਂਕਿ $a$, $\pi$ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ, ਇਸ ਲਈ $a$,~$t$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਇਸ ਲਈ $\Subst{\pi}{t}{c}$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ,
+\[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$\Gamma(t) \fCenter \Delta'(t), !A(a,t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(t) \fCenter \Delta'(t), \lforall[x][!A(x,t)]$
+    \DisplayProof
+    \]
+    ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੈ: ਸਿੱਟੇ ਵਿੱਚ~$a$ ਨਹੀਂ ਹੈ।
+    \item ਜੇਕਰ \Log{G3c} ਵਿੱਚ ਆਖ਼ਰੀ ਕਦਮ $\LeftR{\lforall}$ ਹੈ, ਤਾਂ $\pi$ ਇਸ ਸ਼ਕਲ ਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\Subst{\pi'}{t}{c}$, $!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter
+    \Delta'(t)$ ਦਾ ਇੱਕ ਬਾਕਾਇਦਾ !!{proof} ਹੈ। $\Subst{\pi}{t}{c}$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ,
+\[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \DisplayProof
+    \]
+    ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੈ। \Log{G1c} ਵਿੱਚ \LeftR{\lforall} ਵਾਲੀ ਸਥਿਤੀ ਇਸੇ ਤਰ੍ਹਾਂ ਦੀ ਹੈ, ਪਰ ਥੋੜ੍ਹੀ ਘੱਟ ਗੁੰਝਲਦਾਰ ਹੈ।
+    \item ਆਖ਼ਰੀ ਕਦਮ \RightR{\lexists} ਜਾਂ \LeftR{\lexists} ਹੈ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+  \end{enumerate}
+  ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਇੱਕ ਬਾਕਾਇਦਾ !![obl]{proof} ਦੇ ਅਖ਼ੀਰ 'ਤੇ ਇੱਕ ਸੀਕਵੈਂਟ ਜੋੜਿਆ (ਦੋ ਅਧਾਰਾਂ ਵਾਲੇ ਨਿਯਮਾਂ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਦੋ ਬਾਕਾਇਦਾ !![obl]{proof}s ਦੇ ਅਖ਼ੀਰ 'ਤੇ)। ਨਵੇਂ ਸੀਕਵੈਂਟ ਅਤੇ $\pi$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਵਿੱਚ ਸਿਰਫ਼ ਇੰਨਾ ਫ਼ਰਕ ਹੈ ਕਿ $c$ ਦੀ ਥਾਂ ਪਦ~$t$ ਰੱਖਿਆ ਗਿਆ ਹੈ। ਇਸ ਤੋਂ ਇਲਾਵਾ, $\pi$ ਅਤੇ $\Subst{\pi}{t}{c}$ ਦੇ ਆਈਗਨ-ਚਲ ਉਹੀ ਹਨ। ਕਿਉਂਕਿ ਅਸੀਂ ਮੰਨਿਆ ਸੀ ਕਿ $t$ ਵਿੱਚ~$\pi$ ਦਾ ਕੋਈ ਆਈਗਨ-ਚਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਨਵੇਂ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਵਿੱਚ $\Subst{\pi}{t}{c}$ ਦਾ ਕੋਈ ਆਈਗਨ-ਚਲ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ $\Subst{\pi}{t}{c}$ ਬਾਕਾਇਦਾ ਹੈ।
+\end{proof}
+
+\begin{prop}
+ਜੇਕਰ $\pi$, \Log{G1c} ਜਾਂ \Log{G3c} ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ ਇੱਕ ਅਜਿਹਾ ਬਾਕਾਇਦਾ !!{proof}~$\pi'$ ਹੈ ਜਿਸਦੀ ਬਣਾਵਟ ਉਹੀ ਹੈ (ਖ਼ਾਸ ਕਰਕੇ !!{height} ਉਹੀ ਹੈ), ਅਤੇ ਜੋ $\pi$ ਤੋਂ ਸਿਰਫ਼ ਆਈਗਨ-ਚਲ ਬਦਲਣ ਕਰਕੇ ਵੱਖਰਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਸਿਰਫ਼ ਇਸ ਸਬੂਤ ਲਈ, ਅਸੀਂ~$\pi$ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਕਿਸੇ ਕਦਮ ਨੂੰ \emph{ਸਾਫ਼} (clean) ਕਹਾਂਗੇ ਜੇਕਰ ਉਸਦਾ ਆਈਗਨ-ਚਲ ਨਾ ਕਿਸੇ ਹੋਰ ਕਦਮ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ ਅਤੇ ਨਾ ਹੀ ਉਸ ਕਦਮ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof} ਤੋਂ ਬਾਹਰ~$\pi$ ਵਿੱਚ ਕਿਤੇ ਆਉਂਦਾ ਹੈ। ਨਹੀਂ ਤਾਂ ਉਸਨੂੰ \emph{ਮੈਲਾ} (dirty) ਕਹਾਂਗੇ। ਮੰਨ ਲਓ $n$, $\pi$ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਮੈਲੇ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ ਹੈ। ਅਸੀਂ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਵਾਂਗੇ ਕਿ $\pi$ ਨੂੰ ਲੋੜੀਂਦੇ ਬਾਕਾਇਦਾ !![obl]{proof}~$\pi'$ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਜੇਕਰ $n=0$, ਤਾਂ~$\pi$ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਸਾਰੇ ਕਦਮ ਸਾਫ਼ ਹਨ। ਇਸ ਲਈ $\pi$ ਬਾਕਾਇਦਾ ਹੈ, ਅਤੇ ਸਿੱਧ ਕਰਨ ਨੂੰ ਕੁਝ ਨਹੀਂ ਹੈ। ਨਹੀਂ ਤਾਂ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਕਦਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਲਓ, ਮੰਨ ਲਓ \RightR{\lforall}। $\pi$ ਦਾ ਉਪ-!!{proof}~$\pi_1$, ਜੋ ਇਸ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਇਸ ਸ਼ਕਲ ਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !A(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+ਧਿਆਨ ਦਿਓ ਕਿ ਕਿਉਂਕਿ $c$ ਆਈਗਨ-ਚਲ ਹੈ, ਇਸ ਲਈ ਉਹ~$\Gamma$, $\Delta$ ਜਾਂ $\lforall[x][!A(x)]$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਨਿਗਮਨ $\pi_2$ ਬਾਕਾਇਦਾ ਹੈ, ਕਿਉਂਕਿ ਉਸ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲਾ ਕੋਈ ਵੀ ਕਦਮ ਨਹੀਂ ਹੈ। ਮੰਨ ਲਓ $a$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ~$\pi$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। \olref{lem:subst-regular} ਤੋਂ, $\Subst{\pi_2}{a}{c}$, $\Gamma \fCenter \Delta,
+!A(a)$ ਦਾ ਇੱਕ ਬਾਕਾਇਦਾ ਨਿਗਮਨ ਹੈ, ਜਿਸ 'ਤੇ ਅਸੀਂ~$\RightR{\lforall}$ ਨਿਯਮ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਜੇਕਰ ਅਸੀਂ~$\pi$ ਵਿੱਚ $\pi_1$ ਦੀ ਥਾਂ ਨਿਗਮਨ $\pi_1'$ ਰੱਖੀਏ,
+\[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi_2}{a}{c}$}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+ਤਾਂ ਅਸੀਂ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਇੱਕ ਮੈਲੇ ਕਦਮ ਦੀ ਥਾਂ ਇੱਕ ਸਾਫ਼ ਕਦਮ ਰੱਖ ਦਿੱਤਾ ਹੈ। ਸਿਰਫ਼ ਇਹੋ ਫ਼ਰਕ ਹੈ ਕਿ ਆਈਗਨ-ਚਲ $c$ ਦੀ ਥਾਂ~$a$ ਆ ਗਿਆ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਮਿਲੇ ਨਿਗਮਨ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲੇ $n-1$ ਮੈਲੇ ਕਦਮ ਹਨ, ਅਤੇ ਨਤੀਜਾ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+ਅਸੀਂ ਹੁਣੇ ਸਿੱਧ ਕੀਤੇ ਸਾਧਯ ਨੂੰ ਸਿੱਧੇ ਤੌਰ 'ਤੇ ਨਹੀਂ ਵਰਤਾਂਗੇ, ਪਰ ਮੰਨਾਂਗੇ ਕਿ ਜਿਹੜੇ ਵੀ !!{proof}s ਅਸੀਂ ਦੇਖਦੇ ਹਾਂ, ਉਹ ਬਾਕਾਇਦਾ ਹਨ---ਜੇ ਨਹੀਂ ਹਨ, ਤਾਂ ਆਈਗਨ-ਚਲ ਬਦਲ ਕੇ ਅਸੀਂ ਹਮੇਸ਼ਾ ਉਹਨਾਂ ਨੂੰ ਬਾਕਾਇਦਾ ਬਣਾ ਸਕਦੇ ਹਾਂ।
+
+\end{document}

@@ -1,0 +1,64 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: comparing-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{set}{cmp}
+
+\olsection{ਸਮੂਹਾਂ ਦੀ ਤੁਲਨਾ}
+
+\begin{prop}
+!!{formula} $\lforall[x][(X(x) \lif Y(x))]$ ਉਪ-ਸਮੂਹ ਹੋਣ ਦੇ ਸੰਬੰਧ (subset relation) ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ। ਭਾਵ, $\Sat{M}{\lforall[x][(X(x) \lif Y(x))]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $s(X)
+\subseteq s(Y)$।
+\end{prop}
+
+\begin{prop}
+!!{formula} $\lforall[x][(X(x) \liff Y(x))]$ ਸਮੂਹਾਂ ਲਈ ਬਰਾਬਰੀ ਦੇ ਸੰਬੰਧ (identity relation) ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ। ਭਾਵ, $\Sat{M}{\lforall[x][(X(x) \liff Y(x))]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $s(X) = s(Y)$।
+\end{prop}
+
+\begin{prop}
+!!{formula} $\lexists[x][X(x)]$ ਗ਼ੈਰ-ਖਾਲੀ (non-empty) ਹੋਣ ਦੇ ਗੁਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ। ਭਾਵ, $\Sat{M}{\lexists[x][X(x)]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $s(X) \neq
+\emptyset$।
+\end{prop}
+
+ਸਮੂਹ~$X$, ਸਮੂਹ~$Y$ ਤੋਂ ਵੱਡਾ ਨਹੀਂ ਹੈ (no larger than), ਭਾਵ $\cardle{X}{Y}$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇੱਕ !!{injective} ਫਲਨ $f\colon X \to Y$ ਹੈ। ਕਿਉਂਕਿ ਅਸੀਂ ਇਹ ਗੱਲ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ (ਸਮੂਹ~$X$ ਵਿਚਲੇ ਇਨਪੁੱਟਾਂ ਲਈ) ਇੱਕ ਫਲਨ ਦੇ ਮੁੱਲ ਸਮੂਹ~$Y$ ਵਿੱਚ ਹਨ ਅਤੇ ਫਲਨ ਇੱਕ-ਇੱਕ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਪ੍ਰਾਂਤ ਦੇ ਉਪ-ਸਮੂਹਾਂ ਲਈ ਵੀ ਵੱਡਾ ਨਾ ਹੋਣ ਦੇ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ।
+
+\begin{prop}
+ਫ਼ਾਰਮੂਲਾ
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+\lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif
+      \eq[x][y])]])]
+\end{multline*}
+ਵੱਡਾ ਨਾ ਹੋਣ ਦੇ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ।
+\end{prop}
+
+ਦੋ ਸਮੂਹ ਇੱਕੋ ਆਕਾਰ ਦੇ ਜਾਂ ``ਬਰਾਬਰ ਆਕਾਰ ਵਾਲੇ'' (equinumerous) ਹਨ, ਭਾਵ $\cardeq{X}{Y}$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇੱਕ !!{bijective} ਫਲਨ~$f\colon X \to Y$ ਹੈ।
+
+\begin{prop}
+ਫ਼ਾਰਮੂਲਾ
+\begin{multline*}
+  \lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+    \lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif \eq[x][y])]]
+  \land {} \\\lforall[y][(Y(y) \lif \lexists[x][(X(x)
+      \land \eq[y][u(x)])])])]
+\end{multline*}
+ਬਰਾਬਰ ਆਕਾਰ ਵਾਲੇ ਹੋਣ ਦੇ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ।
+\end{prop}
+
+ਇਹਨਾਂ !![obl]{formula}s ਨੂੰ ਛੋਟਾ ਕਰਕੇ ਅਸੀਂ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $X \subseteq Y$, $X = Y$, $X \neq \emptyset$, $\cardle{X}{Y}$ ਅਤੇ $\cardeq{X}{Y}$ ਲਿਖਾਂਗੇ। (ਇਸ ਨਾਲ ਥੋੜ੍ਹਾ ਭੁਲੇਖਾ ਪੈ ਸਕਦਾ ਹੈ, ਕਿਉਂਕਿ ਸਮੂਹਾਂ $X$ ਅਤੇ $Y$ ਬਾਰੇ ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਗੱਲ ਕਰਦਿਆਂ ਵੀ ਅਸੀਂ ਇਸੇ ਤਰ੍ਹਾਂ ਲਿਖਦੇ ਹਾਂ---ਪਰ ਇੱਥੇ ਇਹ ਲਿਖਤ ਉਹਨਾਂ !![obl]{formula}s ਦਾ ਛੋਟਾ ਰੂਪ ਹੈ ਜਿਹੜੇ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਹਨ ਅਤੇ ਜਿਹਨਾਂ ਵਿੱਚ ਇੱਕ ਥਾਂ ਵਾਲੇ ਸੰਬੰਧ-ਚਲ $X$ ਅਤੇ~$Y$ ਆਉਂਦੇ ਹਨ।)
+
+\begin{prop}
+!!{sentence} $\lforall[X][\lforall[Y][((\cardle{X}{Y} \land
+    \cardle{Y}{X}) \lif \cardeq{X}{Y})]]$ ਵੈਧ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ ਉਪ-ਸਮੂਹਾਂ ਦੀ ਹਰੇਕ ਜੋੜੀ $X \subseteq \Domain{M}$ ਅਤੇ $Y \subseteq \Domain{M}$ ਲਈ ``ਜੇਕਰ $\cardle{X}{Y}$ ਅਤੇ $\cardle{Y}{X}$, ਤਾਂ $\cardeq{X}{Y}$'' ਸੱਚ ਹੋਵੇ, ਤਾਂ ਇਹ !!{sentence} !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ। ਪਰ ਇਹ ਗੱਲ \emph{ਕਿਸੇ ਵੀ} ਦੋ ਸਮੂਹਾਂ $X$ ਅਤੇ $Y$ ਲਈ ਸੱਚ ਹੈ---ਇਹ ਸ਼੍ਰੋਡਰ–ਬਰਨਸਟਾਈਨ ਥਿਊਰਮ ਹੈ।
+\end{proof}
+
+
+\end{document}

@@ -1,0 +1,36 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{axd}{prq}
+
+\olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ \usetoken{P}{derivation}}
+
+\begin{ex}
+ਆਓ, $(\lforall[x][!A(x)] \land
+\lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$ ਦਾ !!{derivation} ਦੇਈਏ।
+
+ਪਹਿਲਾਂ ਧਿਆਨ ਦਿਓ ਕਿ
+\begin{align*}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][!A(x)]\\
+  \intertext{\olref[prp]{ax:land1} ਦਾ ਨਮੂਨਾ ਹੈ, ਅਤੇ}
+  \lforall[x][!A(x)] & \lif !A(a) \\
+  \intertext{\olref[qua]{ax:q1} ਦਾ ਨਮੂਨਾ ਹੈ। ਸੋ \olref[pro]{prop:chain} ਤੋਂ ਸਾਨੂੰ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !A(a) \\
+  \intertext{!!{derivable} ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ, ਕਿਉਂਕਿ}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[y][!B(y)] \qquad\text{ਅਤੇ}\\
+    \lforall[y][!B(y)] & \lif !B(a)\\
+    \intertext{ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ \olref[prp]{ax:land2} ਅਤੇ \olref[qua]{ax:q1} ਦੇ ਨਮੂਨੇ ਹਨ, ਇਸ ਲਈ}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
+    \intertext{\olref[pro]{prop:chain} ਤੋਂ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ। \olref[prp]{ax:land3} ਦਾ ਢੁਕਵਾਂ ਨਮੂਨਾ ਲੈ ਕੇ ਅਤੇ~\MP{} ਦੋ ਵਾਰ ਵਰਤ ਕੇ ਅਸੀਂ ਦੇਖਦੇ ਹਾਂ ਕਿ}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
+    \intertext{ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਹੁਣ \QR{} ਵਰਤਣ ਨਾਲ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:}
+(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].
+\end{align*}
+\end{ex}
+
+\end{document}

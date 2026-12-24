@@ -1,0 +1,200 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nat}{rp}
+
+\olsection{ਨਿਯਮ ਅਤੇ \usetoken{P}{proof}}
+
+ਅਸੀਂ ਕੁਝ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦੇ ਕੇ ਅਤੇ ਕੁਝ ਸ਼ਬਦ ਤੈਅ ਕਰ ਕੇ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ।
+
+\Log{N1c} ਅਤੇ~\Log{N1i} ਵਿੱਚ ਉਹ ਦੋ ਨਿਯਮ ਦੇਖੋ ਜਿਹਨਾਂ ਵਿੱਚ $!A
+\lif !B$ ਆਉਂਦਾ ਹੈ।
+\[
+\bottomAlignProof
+\AxiomC{$\Discharge{!A}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$!A \lif !B$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+\Elim{\lif} ਦਾ ਨਿਯਮ ਕਾਫ਼ੀ ਸੌਖਾ ਹੈ। ਲਕੀਰ ਤੋਂ ਉੱਪਰਲੇ !![obl]{formula}s ਨੂੰ \emph{ਅਧਾਰ} (premises) ਕਹਿੰਦੇ ਹਨ। ਖੱਬੇ ਪਾਸੇ ਦਾ !!{formula}, \emph{ਮੁੱਖ} !!{formula} (principal formula)~$!A \lif !B$ ਹੈ। ਸਾਰੇ !!{elimination}s ਨਿਯਮਾਂ ਦਾ ਇੱਕ ਅਜਿਹਾ ਅਧਾਰ ਹੁੰਦਾ ਹੈ, ਹਮੇਸ਼ਾ ਸਭ ਤੋਂ ਖੱਬੇ ਪਾਸੇ। ਇਸਨੂੰ ਉਸ ਕਦਮ ਦਾ \emph{ਮੁੱਖ} ਅਧਾਰ (major premise) ਕਹਿੰਦੇ ਹਨ। ਜੇ ਇਸ ਸਥਿਤੀ ਵਾਂਗ ਹੋਰ ਅਧਾਰ ਵੀ ਹੋਣ, ਤਾਂ ਉਹਨਾਂ ਨੂੰ \emph{ਸਹਾਇਕ} ਅਧਾਰ (minor premises) ਕਹਿੰਦੇ ਹਨ। !!{introduction}s ਨਿਯਮਾਂ ਦੇ ਅਧਾਰਾਂ ਨੂੰ ਵੀ ਮੁੱਖ ਅਧਾਰ ਕਹਿੰਦੇ ਹਨ। ਲਕੀਰ ਦੇ ਹੇਠਲੇ !![obl]{formula} ਨੂੰ \emph{ਸਿੱਟਾ} (conclusion) ਕਹਿੰਦੇ ਹਨ।
+
+\Intro{\lif} ਨਿਯਮ ਦਾ ਸਿਰਫ਼ ਇੱਕ ਅਧਾਰ ਹੈ, ਅਤੇ ਇੱਥੇ ਸਿੱਟਾ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ~$!A \lif !B$ ਹੈ। ਸਾਰੇ !!{introduction}s ਨਿਯਮ ਇਹੋ ਜਿਹੇ ਹਨ: ਸਿੱਟਾ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੁੰਦਾ ਹੈ; ਉਸਦਾ ਮੁੱਖ ਸੰਯੋਜਕ ਉਹੀ ਹੁੰਦਾ ਹੈ ਜਿਹੜਾ ``ਲਿਆਂਦਾ'' ਜਾ ਰਿਹਾ ਹੈ।
+
+ਚਿੰਨ੍ਹ $\Discharge{!A}{x}$ ਦਾ ਮਤਲਬ ਇਹ ਹੈ। ਕਿਸੇ !![obl]{proof} ਵਿੱਚ \Intro{\lif} ਦਾ ਕਦਮ !![obl]{formula}~$!B$ ਨੂੰ ਅਧਾਰ ਵਜੋਂ ਲੈ ਕੇ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਫ਼ਾਰਮੂਲੇ~$!B$ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਉਪ-!![obl]{proof} ਵਿੱਚ ਕੁਝ ਸ਼ੁਰੂਆਤੀ !!{formula}s ਹਨ। ਇਹਨਾਂ ਨੂੰ \emph{ਪਰਿਕਲਪਨਾਵਾਂ} (assumptions) ਕਹਿੰਦੇ ਹਨ। ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੀ ਸ਼ਕਲ ਦੀਆਂ ਇੱਕ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ~$!B$ ਦਾ ਇੱਕ !!{proof} ਇਸ ਗੱਲ ਦਾ !!{proof} ਹੈ ਕਿ~$!B$, ਫ਼ਾਰਮੂਲੇ $!A$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਜਦੋਂ ਅਸੀਂ \Intro{\lif} ਦਾ ਨਿਯਮ ਵਰਤਦੇ ਹਾਂ, ਤਾਂ ਸਿੱਟਾ~$!A
+\lif !B$ ਕੱਢਦੇ ਹਾਂ ਅਤੇ ਇਹ ਸਿੱਟਾ ਹੁਣ ਪਰਿਕਲਪਨਾ~$!A$ 'ਤੇ ਨਹੀਂ ਟਿਕਦਾ। ਇਹ ਦੱਸਣ ਲਈ,~\Intro{\lif} ਦੇ ਕਦਮ ਸਮੇਤ ਪੂਰੇ !![obl]{proof} ਵਿੱਚ~$!A$ ਦੀ ਸ਼ਕਲ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨੂੰ \emph{ਨਿਪਟਾਈਆਂ ਹੋਈਆਂ} (discharged) ਕਹਿੰਦੇ ਹਾਂ। ਇਹਨਾਂ ਨੂੰ \emph{ਬੰਦ} (closed) ਵੀ ਕਹਿੰਦੇ ਹਾਂ। ਨਿਯਮ ਦੱਸਦਾ ਹੈ ਕਿ ਕਿਹੜੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਜਦੋਂ \Intro{\lif} ਦਾ ਸਿੱਟਾ $!A \lif !B$ ਹੈ, ਤਾਂ ਉਹ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ ਜੋ~$!A$ ਦੀ ਸ਼ਕਲ ਦੀਆਂ ਹਨ, ਭਾਵ ਜੋ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੇ ਪਹਿਲੇ ਹਿੱਸੇ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ। ਕਈ ਵਾਰ ਇਹ ਦੱਸਣਾ ਅਹਿਮ ਹੁੰਦਾ ਹੈ ਕਿ ਕਿਹੜੇ ਨਿਯਮ 'ਤੇ ਕਿਹੜੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਇਹ ਕੰਮ ਨਿਪਟਾਉਣ ਦੇ ਲੇਬਲ~$x$ ਨਾਲ ਹੁੰਦਾ ਹੈ। ਅਹਿਮ ਗੱਲ ਇਹ ਹੈ ਕਿ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਉਣ ਵਾਲੇ ਨਿਯਮਾਂ ਲਈ ਲੋੜੀਂਦੀ ਸ਼ਕਲ ਦੀਆਂ \emph{ਸਾਰੀਆਂ} ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਉਣੀਆਂ \emph{ਜ਼ਰੂਰੀ} ਨਹੀਂ। ਸਗੋਂ ਇੱਕ ਵੀ ਪਰਿਕਲਪਨਾ ਨਿਪਟਾਉਣੀ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਮਿਸਾਲ ਵਜੋਂ, ਇਹ ਨਿਗਮਨ ਠੀਕ ਹੈ, ਭਾਵੇਂ ਪਹਿਲਾ \Intro{\lif} ਕੋਈ ਵੀ ਪਰਿਕਲਪਨਾ ਨਹੀਂ ਨਿਪਟਾਉਂਦਾ:
+\[
+\AxiomC{$\Discharge{!A}{y}$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!B \lif !A)$}
+\DisplayProof
+\]
+ਜਦੋਂ ਕੋਈ ਨਿਯਮ ਕਿਸੇ ਵੀ ਪਰਿਕਲਪਨਾ ਨੂੰ ਨਹੀਂ ਨਿਪਟਾਉਂਦਾ, ਤਾਂ ਅਸੀਂ ਨਿਪਟਾਉਣ ਦਾ ਲੇਬਲ ਲਿਖਦੇ ਹੀ ਨਹੀਂ (ਜਿਵੇਂ ਇੱਥੇ ਕੀਤਾ ਹੈ)।
+
+ਇਸ !![obl]{proof} ਵਿੱਚ
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\AxiomC{$\Discharge{!A}{y}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !A$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!A \lif !A)$}
+\DisplayProof
+\]
+ਪਹਿਲਾ \Intro{\lif} ਕਦਮ ਖੱਬੀ ਪਰਿਕਲਪਨਾ $!A^x$ ਨੂੰ ਨਿਪਟਾਉਂਦਾ ਹੈ, ਅਤੇ ਦੂਜਾ ਸੱਜੀ ਪਰਿਕਲਪਨਾ~$!A^y$ ਨੂੰ। ਭਾਵ~$x$ ਲੇਬਲ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ~$x$ ਲੇਬਲ ਵਾਲੇ \Intro{\lif} ਨਾਲ ਨਿਪਟਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਅਤੇ~$y$ ਲੇਬਲ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ~$y$ ਲੇਬਲ ਵਾਲੇ ਕਦਮ ਨਾਲ। ਇਹ ਤਰੀਕਾ ਚੱਲੇ, ਇਸ ਲਈ ਜਿਹਨਾਂ ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਲੇਬਲ ਇੱਕੋ ਹੈ, ਉਹਨਾਂ ਦਾ !!{formula} ਵੀ ਇੱਕੋ ਹੋਣਾ ਅਹਿਮ ਹੈ।
+
+ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਨਿਯਮ ਥੋੜ੍ਹੇ ਵੱਧ ਗੁੰਝਲਦਾਰ ਹਨ। ਉਦਾਹਰਣ ਵਜੋਂ, \Log{N1i} ਵਿੱਚ $\lexists$ ਦੇ ਨਿਯਮ ਇਹ ਹਨ:
+\[
+\bottomAlignProof
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$\lexists[x][!A(x)]$} 
+\AxiomC{$\Discharge{!A(c)}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!B$} \DisplayProof 
+\bottomAlignProof
+\]
+\Intro{\lexists} ਨਿਯਮ ਦਾ ਅਧਾਰ~$!A(t)$ ਹੈ। ਇੱਥੇ $t$ ਬੰਦ ਪਦ (closed term) ਹੈ, ਭਾਵ ਅਜਿਹਾ ਪਦ ਜਿਸ ਵਿੱਚ ਕੋਈ ਵੀ ਚਲ ਨਹੀਂ ਹੈ। ਅਜਿਹਾ ਕਦਮ ਠੀਕ ਹੈ---ਭਾਵ ਇਹ \Intro{\lexists} ਨਿਯਮ ਦੇ ਸਾਂਚੇ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ---ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!A$, ਇੱਕ ਚਲ~$x$ ਅਤੇ ਇੱਕ ਬੰਦ ਪਦ~$t$ ਹੈ ਜਿਸ ਲਈ ਸਿੱਟਾ $\lexists[x][!A]$ ਅਤੇ ਅਧਾਰ~$\Subst{!A}{t}{x}$ ਹੈ। \Elim{\lexists} ਨਾਲ ਅਸੀਂ~$!A(c)$ ਦੀ ਸ਼ਕਲ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾ ਸਕਦੇ ਹਾਂ, ਭਾਵ ਹਰੇਕ ਕਦਮ ਲਈ ਇੱਕ !!{constant}~$c$ ਹੁੰਦਾ ਹੈ ਅਤੇ $\Subst{!A}{c}{x}$ ਦੀ ਸ਼ਕਲ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਕਿਸੇ ਇੱਕ ਕਦਮ ਵਿੱਚ ਜਿੰਨੀਆਂ ਵੀ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਈਆਂ ਗਈਆਂ ਹਨ, ਉਹਨਾਂ ਸਾਰੀਆਂ ਵਿੱਚ ਇੱਕੋ~$c$ ਵਰਤਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਇਸ ਅਚਲ-ਚਿੰਨ੍ਹ ਨੂੰ \Elim{\lexists} ਦੇ ਕਦਮ ਦਾ \emph{ਆਈਗਨ-ਚਲ} (eigenvariable) ਕਹਿੰਦੇ ਹਨ। ਇਹ ਕਦਮ ਕੇਵਲ ਤਾਂ ਹੀ ਠੀਕ ਹੈ ਜੇਕਰ $c$ ਨਾ ਤਾਂ ਨਿਪਟਾਈ ਹੋਈ ਪਰਿਕਲਪਨਾ~$!A(c)$ ਤੋਂ ਬਿਨਾਂ ਕਿਸੇ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ~$!B$ ਵਿੱਚ, ਅਤੇ ਨਾ~$!A$ ਵਿੱਚ। ਇਸਨੂੰ \emph{ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ} (eigenvariable condition) ਕਹਿੰਦੇ ਹਨ।
+
+\Log{N1c} ਅਤੇ~\Log{N1i} ਵਿੱਚ !!{proof}s ਸੀਕਵੈਂਟਾਂ ਦੇ ਸੀਮਿਤ ਰੁੱਖ ਹਨ, ਜਿਹੜੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਆਗਮਨ ਰਾਹੀਂ ਬਣਦੇ ਹਨ। ਹਰੇਕ ਪੱਤਾ ਇੱਕ ਪਰਿਕਲਪਨਾ ਹੈ ਜਿਸ 'ਤੇ ਨਿਪਟਾਉਣ ਦਾ ਲੇਬਲ ਲੱਗਾ ਹੋ ਵੀ ਸਕਦਾ ਹੈ ਅਤੇ ਨਹੀਂ ਵੀ। ਹਰੇਕ ਹੋਰ !!{formula} ਆਪਣੇ ਠੀਕ ਉੱਪਰਲੇ !![obl]{formula}s ਤੋਂ ਪ੍ਰਣਾਲੀ ਦੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ ਰੁੱਖ ਵਿੱਚ ਕਿਸੇ ਕਦਮ ਤੋਂ ਉੱਪਰ ਕੋਈ !!{formula} ਪਰਿਕਲਪਨਾ ਵਜੋਂ ਆਉਂਦਾ ਹੈ ਅਤੇ ਉਸ ਕਦਮ ਤੋਂ ਉੱਪਰਲੇ ਕਿਸੇ ਵੀ ਕਦਮ ਨੇ ਉਸ ਥਾਂ 'ਤੇ ਉਹ ਪਰਿਕਲਪਨਾ ਨਹੀਂ ਨਿਪਟਾਈ, ਤਾਂ ਉਸਨੂੰ (ਉਸ ਕਦਮ 'ਤੇ) \emph{ਚਾਲੂ} (open) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{defn}\ollabel{defn:proof}
+\Log{N1c} ਅਤੇ~\Log{N1i} ਵਿੱਚ \emph{!!{proof}s} (proofs) !![obl]{formula}s ਦੇ ਸੀਮਿਤ ਰੁੱਖ ਹਨ। ਇਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+  \item\ollabel{defn:prf:assumption} ਨਿਪਟਾਉਣ ਦੇ $x$ ਜਾਂ $y$ ਵਰਗੇ ਲੇਬਲ ਵਾਲਾ ਹਰੇਕ !!{formula} ਆਪਣੇ ਆਪ ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ। ਸਿਰਫ਼ ਇੱਕ !![obl]{formula} ਤੋਂ ਬਣੇ !![obl]{proof} ਵਿੱਚ ਉਹ !!{formula} ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ।
+  \item\ollabel{defn:prf:one-prem} ਜੇਕਰ ਨਿਯਮ $R$ ਦੇ ਇੱਕ, ਦੋ ਜਾਂ ਤਿੰਨ ਅਧਾਰ $!A_1$, $!A_2$, $!A_3$ ਹਨ ਅਤੇ ਸਿੱਟਾ~$!A$ ਹੈ, ਅਤੇ $\delta_1$, $\delta_2$, $\delta_3$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $!A_1$, $!A_2$, $!A_3$ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !!{proof}s ਹਨ, ਤਾਂ
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \TrinaryInfC{$!A$}
+  \DisplayProof
+  \]
+  ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਦਿੱਤਾ ਰੁੱਖ ਇੱਕ !!{proof} ਹੈ, ਬਸ਼ਰਤੇ ਕਿ !![obl]{proof}s ਵਿੱਚ ਪਰਿਕਲਪਨਾਵਾਂ ਦੇ ਲੇਬਲ ਆਪਸ ਵਿੱਚ ਮੇਲ ਖਾਂਦੇ ਹੋਣ (ਕਿਸੇ ਵੀ ਦੋ ਵੱਖ-ਵੱਖ !![obl]{formula}s ਦਾ ਨਿਪਟਾਉਣ ਦਾ ਲੇਬਲ ਇੱਕੋ ਨਾ ਹੋਵੇ) ਅਤੇ ਹਰੇਕ ਕਦਮ ਨਿਯਮ~$R$ ਦੀ ਠੀਕ ਵਰਤੋਂ ਹੋਵੇ।
+  \item ਨਵੇਂ !![obl]{proof} ਵਿੱਚ ਸਭ ਤੋਂ ਉੱਪਰ ਜਿੱਥੇ-ਜਿੱਥੇ !!{formula}s ਆਉਂਦੇ ਹਨ, ਉਹ ਉਸ !![obl]{proof} ਦੀਆਂ \emph{ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ} ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜੇਕਰ ਉਹ $\delta_1$, $\delta_2$ ਜਾਂ~$\delta_3$ ਦੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ, ਉਹਨਾਂ ਨੂੰ ਛੱਡ ਕੇ ਜਿਹਨਾਂ ਨੂੰ ਇਹ ਨਿਯਮ ਨਿਪਟਾਉਂਦਾ ਹੈ। ਜੇਕਰ ਨਿਯਮ ਨਾਲ~$x$ (ਜਾਂ $x\, y$) ਲੇਬਲ ਲੱਗਾ ਹੈ, ਤਾਂ \Intro{\lif} ਅਤੇ~\Intro{\lnot} ਲਈ ਇਹ~$\delta_1$ ਦੀਆਂ~$x$ ਲੇਬਲ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ; \Elim{\lexists} ਲਈ ਇਹ~$\delta_2$ ਦੀਆਂ~$x$ ਲੇਬਲ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ; \Elim{\lor} ਲਈ ਇਹ~$\delta_2$ ਦੀਆਂ~$x$ ਲੇਬਲ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਅਤੇ~$\delta_3$ ਦੀਆਂ~$y$ ਲੇਬਲ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ।
+\end{enumerate}
+\end{defn}
+
+ਕਿਸੇ !![obl]{proof} ਨੂੰ ਆਗਮਨ ਨਾਲ ਬਣਾਉਣ ਵੇਲੇ ਜਿਹੜੇ !!{proof}s ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਉਹਨਾਂ ਨੂੰ ਉਸਦੇ \emph{ਉਪ-!!{proof}s} (sub-proofs) ਕਹਿੰਦੇ ਹਨ। ਜਿਹੜੇ ਉਪ-!!{proof}s ਕਿਸੇ ਕਦਮ ਦੇ ਅਧਾਰਾਂ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ, ਉਹਨਾਂ ਨੂੰ ਉਸ ਕਦਮ ਦੇ \emph{ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!!{proof}s} (immediate sub-proofs) ਕਹਿੰਦੇ ਹਨ। \Log{N2c} ਅਤੇ \Log{N2i} ਦੇ ਨਿਯਮ \olref{tab:N1} ਵਿੱਚ ਦਿੱਤੇ ਹਨ।
+
+\subfile{rules-N1}
+
+\begin{defn}
+!![obl]{proof}~$\delta$ ਦੀ \emph{!!{height}} (height)~$\pheight{\delta}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ।
+\begin{enumerate}
+  \item ਜੇਕਰ $\delta$ ਸਿਰਫ਼ ਇੱਕ ਪਰਿਕਲਪਨਾ ਤੋਂ ਬਣਿਆ ਹੈ, ਤਾਂ $\pheight{\delta} = 0$ ਹੈ।
+  \item ਜੇਕਰ $\delta$ ਅਜਿਹੇ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਜਿਸਦਾ ਇੱਕ ਅਧਾਰ ਹੈ ਅਤੇ ਠੀਕ ਉੱਪਰਲਾ ਉਪ-!!{proof}~$\delta_1$ ਹੈ, ਤਾਂ $\pheight{\delta} = \pheight{\delta_1} + 1$ ਹੈ।
+  \item ਜੇਕਰ $\delta$ ਅਜਿਹੇ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਜਿਸਦੇ ਦੋ ਅਧਾਰ ਹਨ ਅਤੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!!{proof}s~$\delta_1$ ਅਤੇ~$\delta_2$ ਹਨ, ਤਾਂ $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}) + 1$ ਹੈ।
+  \item ਜੇਕਰ $\delta$, \Elim{\lor} 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!!{proof}s~$\delta_1$, $\delta_2$ ਅਤੇ~$\delta_3$ ਹਨ, ਤਾਂ $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}, \pheight{\delta_3}) + 1$ ਹੈ।
+\end{enumerate}
+ਜੇਕਰ ਸੀਕਵੈਂਟ~$S$ ਦਾ ਇੱਕ !!{proof} ਹੈ ਜਿਸਦੀ ਉਚਾਈ $\le n$ ਹੈ, ਤਾਂ ਅਸੀਂ $\Proves[n] S$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{ex}
+\Log{N1i} ਵਿੱਚ ਕੋਈ ਵੀ !!{formula} ਆਪ ਹੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਬਣ ਕੇ ਆਪਣਾ !!{proof} ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ। ਸੋ
+\[
+!A \land !B^x
+\]
+ਇੱਕ !!{proof}~$\delta_1$ ਹੈ। ਇਸਦੀ ਉਚਾਈ~$0$ ਹੈ।
+ਨਿਗਮਨ $\delta_1$ ਤੋਂ ਅਸੀਂ~\Elim{\land} ਦੇ ਦੋ ਰੂਪਾਂ ਵਿੱਚੋਂ ਇੱਕ ਵਰਤ ਕੇ ਦੋ !!{proof}s~$\delta_2$ ਅਤੇ~$\delta_3$ ਲੈ ਸਕਦੇ ਹਾਂ:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\qquad
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\DisplayProof
+\]
+ਨਿਗਮਨਾਂ~$\delta_2$ ਅਤੇ~$\delta_3$ ਵਿੱਚ ਆਖ਼ਰੀ ਕਦਮ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!!{proof}s ਇੱਕੋ ਹੀ ਹਨ: $!A \land !B$। ਦੋਹਾਂ !![obl]{proof}s ਵਿੱਚ $!A\land !B$ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਜੋਂ ਆਉਂਦਾ ਹੈ। ਇੱਥੇ $\pheight{\delta_1} = \pheight{\delta_2} = 1$ ਹੈ।
+
+\Intro{\land} ਦੇ ਨਿਯਮ ਵਿੱਚ~$!B \land !A$ ਦੀ ਸ਼ਕਲ ਦੇ ਸਿੱਟੇ ਨੂੰ ਸਹੀ ਠਹਿਰਾਉਣ ਲਈ $!B$ ਅਤੇ $!A$ ਦੀ ਸ਼ਕਲ ਦੇ ਦੋ ਅਧਾਰ ਚਾਹੀਦੇ ਹਨ। ਇਸ ਲਈ ਹੇਠਲਾ ਰੁੱਖ ਇੱਕ !!{proof}~$\delta_4$ ਹੈ:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DisplayProof
+\]
+ਇਸਦੀ ਉਚਾਈ $\pheight{\delta_4} = \max(\pheight{\delta_2},
+\pheight{\delta_3})+1 = \max(1,1) + 1 = 2$ ਹੈ। ਇਸ ਵਿੱਚ $!A \land !B$ ਦੋ ਥਾਵਾਂ 'ਤੇ ਪਰਿਕਲਪਨਾ ਵਜੋਂ ਆਉਂਦਾ ਹੈ, ਅਤੇ ਦੋਵੇਂ ਚਾਲੂ ਹਨ।
+
+ਅਖ਼ੀਰ ਵਿੱਚ ਅਸੀਂ \Intro{\lif} ਵਰਤ ਕੇ $\delta_5$ ਲੈ ਸਕਦੇ ਹਾਂ:
+\[
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+\DisplayProof
+\]
+ਇਸਦੀ ਉਚਾਈ $\pheight{\delta_4} + 1 = 3$ ਹੈ। \Intro{\lif} ਦਾ ਕਦਮ $!A \land !B$ ਦੀ ਸ਼ਕਲ ਦੀਆਂ~$x$ ਲੇਬਲ ਵਾਲੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨੂੰ ਜਿੱਥੇ ਵੀ ਉਹ ਆਉਂਦੀਆਂ ਹਨ, ਨਿਪਟਾ ਦਿੰਦਾ ਹੈ। ਭਾਵ, ਇਹ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-ਨਿਗਮਨ ਦੀਆਂ ਪਹਿਲਾਂ ਚਾਲੂ ਦੋਵੇਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨੂੰ ਨਿਪਟਾਉਂਦਾ ਹੈ। ਕਿਉਂਕਿ $\delta_5$ ਦੀਆਂ ਸਿਰਫ਼ ਇਹੀ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ, ਇਸ ਲਈ ਉਸਦੀ ਕੋਈ ਵੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਨਹੀਂ ਹੈ, ਅਤੇ ਇਹ ਆਪਣੇ ਆਖ਼ਰੀ !![obl]{formula} $(!A \land !B) \lif (!B \land !A)$ \emph{ਦਾ} !!{proof} ਹੈ।
+\end{ex}
+
+\end{document}

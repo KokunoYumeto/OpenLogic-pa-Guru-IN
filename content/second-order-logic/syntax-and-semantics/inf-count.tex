@@ -1,0 +1,89 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: size-of-domain
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{syn}{siz}
+
+\olsection{ਅਨੰਤ ਅਤੇ \usetoken{S}{enumerable} \usetoken{obl p}{domain} ਨੂੰ ਬਿਆਨ ਕਰਨਾ}
+
+ਸਮੂਹ~$M$ ਅਨੰਤ (ਡੇਡੇਕਿੰਡ-ਅਨੰਤ) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ !!{injective} ਫਲਨ~$f\colon M
+\to M$ ਹੈ ਜੋ !!{surjective} ਨਹੀਂ ਹੈ, ਭਾਵ ਜਿਸ ਲਈ $\ran{f} \neq M$। ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਅਸੀਂ ਇੱਕ ਥਾਂ ਵਾਲਾ !!{function}~$f$ ਲੈ ਸਕਦੇ ਹਾਂ। ਫਿਰ ਅਸੀਂ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ ਕਿਸੇ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ਉਸਨੂੰ ਦਿੱਤਾ ਫਲਨ~$\Assign{f}{M}$ ਇੱਕ !!{injective} ਫਲਨ ਹੈ ਅਤੇ $\ran{f} \neq
+\Domain{M}$:
+\[
+\lforall[x][\lforall[y][(\eq[f(x)][f(y)] \to \eq[x][y])]] \land
+\lexists[y][\lforall[x][\eq/[y][f(x)]]].
+\]
+ਜੇ ਬਣਤਰ $\Struct{M}$ ਇਸ !![obl]{sentence} ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਤਾਂ $\Assign{f}{M}:
+\Domain{M} \to \Domain{M}$ ਇੱਕ !!{injective} ਫਲਨ ਹੈ ਅਤੇ ਇਸ ਲਈ $\Domain{M}$ ਅਨੰਤ ਜ਼ਰੂਰ ਹੈ। ਜੇ $\Domain{M}$ ਅਨੰਤ ਹੈ, ਅਤੇ ਇਸ ਲਈ ਅਜਿਹਾ ਫਲਨ ਹੈ, ਤਾਂ ਅਸੀਂ $\Assign{f}{M}$ ਨੂੰ ਉਹ ਫਲਨ ਲੈ ਸਕਦੇ ਹਾਂ ਅਤੇ $\Struct{M}$ ਇਸ !![obl]{sentence} ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰੇਗੀ। ਪਰ ਇਸ ਲਈ ਸਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ~$f$ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਜੋ ਅਸੀਂ ਇਸ ਕੰਮ ਲਈ ਵਰਤਦੇ ਹਾਂ। ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਅਸੀਂ ਸਿੱਧਾ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ ਅਜਿਹਾ ਫਲਨ \emph{ਹੈ}। ਇਸ ਲਈ ਹੁਣ~$f$ ਦੀ ਲੋੜ ਨਹੀਂ ਰਹਿੰਦੀ, ਅਤੇ ਨਿਰੇ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਸਾਨੂੰ ਇਹ !!{sentence} ਮਿਲਦਾ ਹੈ:
+\[
+\fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+      \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])].
+\]
+$\Sat{M}{\fn{Inf}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਪ੍ਰਾਂਤ $\Domain{M}$ ਅਨੰਤ ਹੈ। ਫਿਰ ਅਸੀਂ $\fn{Fin} \ident \lnot \fn{Inf}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ; $\Sat{M}{\fn{Fin}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Domain{M}$ ਸੀਮਿਤ ਹੈ। ਨਿਰੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦਾ ਕੋਈ ਇੱਕ !!{sentence} ਇਹ ਨਹੀਂ ਕਹਿ ਸਕਦਾ ਕਿ !!{domain} ਅਨੰਤ ਹੈ, ਭਾਵੇਂ ਅਜਿਹੇ ਵਾਕਾਂ ਦਾ ਇੱਕ ਅਨੰਤ ਸਮੂਹ ਇਹ ਕਹਿ ਸਕਦਾ ਹੈ। ਨਿਰੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੇ !![obl]{sentence}s ਦਾ ਅਜਿਹਾ ਕੋਈ ਸਮੂਹ ਨਹੀਂ ਹੈ ਜੋ ਕਿਸੇ !![obl]{structure} ਵਿੱਚ ਉਦੋਂ ਹੀ ਸੰਤੁਸ਼ਟ ਹੋਵੇ ਜਦੋਂ ਉਸਦੀ ਪ੍ਰਾਂਤ ਸੀਮਿਤ ਹੋਵੇ, ਅਤੇ ਸੀਮਿਤ ਹੋਣ 'ਤੇ ਹਮੇਸ਼ਾ ਸੰਤੁਸ਼ਟ ਹੋਵੇ।
+
+\begin{prop}
+$\Sat{M}{\fn{Inf}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਪ੍ਰਾਂਤ $\Domain{M}$ ਅਨੰਤ ਹੈ।
+\end{prop}
+
+\begin{proof}
+$\Sat{M}{\fn{Inf}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ
+$\Sat{M}{\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]]
+    \land \lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s]$।
+ਜੇਕਰ ਇਹ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ, ਤਾਂ $s(u)$ ਇੱਕ !!{injective} ਫਲਨ ਹੈ ਅਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ $y
+  \in \Domain{M}$, ਫਲਨ~$s(u)$ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ ਇੱਕ !!{injective} ਫਲਨ $f\colon \Domain{M} \to \Domain{M}$ ਹੈ ਜਿਸ ਲਈ $\ran{f}
+  \neq \Domain{M}$, ਤਾਂ $s(u) = f$ ਰੱਖਣ ਨਾਲ ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ ਮਿਲ ਜਾਂਦੀ ਹੈ।
+\end{proof}
+
+ਜੇ ਸਮੂਹ $M$ ਦੇ !![obl]{element}s ਦੀ ਅਜਿਹੀ ਸੂਚੀ ਹੈ
+\[
+m_0, m_1, m_2, \dots
+\]
+ਜਿਸ ਵਿੱਚ ਕੋਈ ਤੱਤ ਦੁਹਰਾਇਆ ਨਹੀਂ ਜਾਂਦਾ ਪਰ ਜੋ ਸੀਮਿਤ ਹੋ ਸਕਦੀ ਹੈ, ਤਾਂ $M$, !!{enumerable} ਹੈ। ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ~$M$ ਦੀ ਅਜਿਹੀ ਸੂਚੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ !!{element} $z \in M$ ਅਤੇ ਅਜਿਹਾ ਇੱਕ ਫਲਨ $f\colon M \to M$ ਹੈ ਕਿ $z$, $f(z)$, $f(f(z))$, \dots{} ਮਿਲ ਕੇ~$M$ ਦੇ ਸਾਰੇ !!{element}s ਹਨ। ਕਿਉਂਕਿ ਜੇ ਸੂਚੀ ਹੈ, ਤਾਂ $z = m_0$ ਅਤੇ $f(m_k) = m_{k+1}$ ਲੈ ਕੇ ਸਾਨੂੰ ਲੋੜੀਂਦਾ !!{element} ਅਤੇ ਫਲਨ ਮਿਲ ਜਾਂਦੇ ਹਨ (ਜਾਂ $f(m_k) = m_k$ ਜੇ $m_k$ ਸੂਚੀ ਦਾ ਆਖ਼ਰੀ !!{element} ਹੈ)। ਦੂਜੇ ਪਾਸੇ, ਜੇ ਅਜਿਹਾ $z$ ਅਤੇ $f$ ਹੈ, ਤਾਂ $z$, $f(z)$, $f(f(z))$, \dots{} ਵਿੱਚੋਂ ਦੁਹਰਾਏ ਤੱਤ ਹਟਾ ਕੇ~$M$ ਦੀ ਸੂਚੀ ਮਿਲਦੀ ਹੈ, ਅਤੇ $M$, !!{enumerable} ਹੈ। ਅਸੀਂ $z$ ਅਤੇ~$f$ ਦੇ ਹੋਣ ਦੀ ਗੱਲ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਕਹਿ ਸਕਦੇ ਹਾਂ। ਇਸ ਤਰ੍ਹਾਂ ਸਾਨੂੰ ਅਜਿਹਾ !!{sentence} ਮਿਲਦਾ ਹੈ ਜੋ ਕਿਸੇ !![obl]{structure} ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ !!{structure} !!{enumerable} ਹੈ:
+\[
+\fn{Count} \ident
+\lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+
+\begin{prop}
+$\Sat{M}{\fn{Count}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਪ੍ਰਾਂਤ $\Domain{M}$ !!{enumerable} ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਪ੍ਰਾਂਤ $\Domain{M}$ !!{enumerable} ਹੈ, ਅਤੇ $m_0$, $m_1$, \dots{} ਉਸਦੀ ਸੂਚੀ ਹੈ। ਦੁਹਰਾਏ ਤੱਤ ਹਟਾ ਕੇ ਅਸੀਂ ਪੱਕਾ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ ਕੋਈ ਵੀ $m_k$ ਦੋ ਵਾਰ ਨਹੀਂ ਆਉਂਦਾ। ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ $f(m_k) = m_{k+1}$ ਲਓ (ਜਾਂ $f(m_k) = m_k$ ਜੇਕਰ $m_k$ ਸੂਚੀ ਦਾ ਆਖ਼ਰੀ !!{element} ਹੈ), ਅਤੇ $s(z) = m_0$ ਅਤੇ $s(u) = f$ ਲਓ। ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ
+\[
+\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)])]}[s]
+\]
+ਕੋਈ ਵੀ ਉਪ-ਸਮੂਹ $M \subseteq \Domain{M}$ ਲਓ। ਇਹ ਵੀ ਮੰਨ ਲਓ ਕਿ
+$\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif
+X(u(x)))])}[\Subst{s}{M}{X}]$। ਤਾਂ $\Subst{s}{M}{X}(z) \in M$ ਅਤੇ ਜਦੋਂ ਵੀ $x \in M$, ਤਾਂ $(\Subst{s}{M}{X}(u))(x) \in M$ ਵੀ ਹੈ। ਭਾਵ, ਕਿਉਂਕਿ $\varAssign{\Subst{s}{M}{X}}{s}{X}$, ਇਸ ਲਈ $m_0 \in M$ ਅਤੇ ਜੇਕਰ $x \in M$, ਤਾਂ $f(x) \in M$। ਸੋ $m_0 \in M$, $m_1 = f(m_0) \in M$, $m_2 = f(f(m_0)) \in M$, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ। ਇਸ ਲਈ $M = \Domain{M}$, ਅਤੇ ਸੋ $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$। ਕਿਉਂਕਿ ਅਸੀਂ ਕੋਈ ਵੀ $M \subseteq
+\Domain{M}$ ਲਿਆ ਸੀ, ਇਸ ਲਈ ਸਾਡਾ ਕੰਮ ਹੋ ਗਿਆ: $\Sat{M}{\fn{Count}}$।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Sat{M}{\fn{Count}}$, ਭਾਵ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ
+\[
+\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)])]}[s]
+\]
+ਮੰਨ ਲਓ $m = s(z)$ ਅਤੇ $f = s(u)$, ਅਤੇ ਸਮੂਹ $M = \{m,
+f(m), f(f(m)), \dots\}$ ਨੂੰ ਦੇਖੋ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਉਂ ਬਣਾਇਆ $M$, !!{enumerable} ਹੈ। ਤਾਂ, ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ,
+\[
+\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}]
+\]
+ਨਾਲੇ $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$, ਕਿਉਂਕਿ $M \ni m =
+\Subst{s}{M}{X}(z)$। ਅਤੇ $\Sat{M}{\lforall[x][(X(x) \lif
+X(u(x)))]}[\Subst{s}{M}{X}]$ ਵੀ, ਕਿਉਂਕਿ ਜਦੋਂ ਵੀ $x \in M$, ਤਾਂ $f(x) \in
+M$ ਵੀ। ਸੋ ਕਿਉਂਕਿ ਪਹਿਲਾ ਹਿੱਸਾ ਅਤੇ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੋਵੇਂ ਸੰਤੁਸ਼ਟ ਹਨ, ਇਸ ਲਈ ਦੂਜਾ ਹਿੱਸਾ ਵੀ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਸੰਤੁਸ਼ਟ ਹੈ: $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$। ਪਰ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $M = \Domain{M}$, ਅਤੇ ਸੋ $\Domain{M}$, !!{enumerable} ਹੈ, ਕਿਉਂਕਿ ਜਿਵੇਂ ਅਸੀਂ $M$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਹੈ, ਉਹ !!{enumerable} ਹੈ।
+\end{proof}
+
+\begin{prob}
+!!{sentence} $\fn{Inf} \land \fn{Count}$ ਹਰੇਕ !!{denumerable} ਪ੍ਰਾਂਤ ਵਿੱਚ ਸੱਚ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਅਜਿਹੀਆਂ ਪ੍ਰਾਂਤਾਂ ਵਿੱਚ ਹੀ ਸੱਚ ਹੈ। $\fn{Count}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਨੂੰ ਇਉਂ ਬਦਲੋ ਕਿ ਨਵਾਂ !!{sentence} ਸਿੱਧਾ ਇਹ ਕਹੇ ਕਿ ਪ੍ਰਾਂਤ !!{denumerable} ਹੈ। ਸਿੱਧ ਕਰੋ ਕਿ ਉਹ ਇਹੀ ਕਹਿੰਦਾ ਹੈ।
+\end{prob}
+
+\end{document}
+

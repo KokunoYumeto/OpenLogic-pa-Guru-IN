@@ -1,0 +1,151 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: primitive-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{ldf}{prf}
+\olsection{ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨ \usetoken{P}{lambda definable} ਹਨ}
+
+ਯਾਦ ਕਰੋ ਕਿ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨ ਉਹ ਹਨ ਜਿਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਬੁਨਿਆਦੀ ਫਲਨਾਂ $\Zero$,
+$\Succ$ ਅਤੇ $\Proj{n}{i}$ ਤੋਂ ਸੰਯੋਜਨ ਅਤੇ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਨਾਲ ਦੇ ਸਕਦੇ ਹਾਂ।
+
+\begin{lem}
+  \ollabel{lem:basic}
+  ਬੁਨਿਆਦੀ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨ $\Zero$, $\Succ$ ਅਤੇ ਪ੍ਰੋਜੈਕਸ਼ਨਾਂ~$\Proj{n}{i}$
+  !!{lambda definable}s ਹਨ।
+\end{lem}
+
+\begin{proof}
+ਇਹ ਫਲਨ ਹੇਠਲੇ ਪਦਾਂ ਨਾਲ !!{lambda defined}s ਜਾਂਦੇ ਹਨ:
+\begin{align*}
+  \fn{Zero} & \ident \lambd[a][\lambd[fx][x]]\\
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f (a f x)]] \\
+  \fn{Proj}^n_i & \ident \lambd[x_0\dots x_{n-1}][x_i]
+\end{align*}
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:comp}
+  ਮੰਨ ਲਓ ਕਿ $k$ ਥਾਵਾਂ ਵਾਲਾ ਫਲਨ~$f$ ਅਤੇ $n$ ਥਾਵਾਂ ਵਾਲੇ ਫਲਨ
+  $g_0$, \dots,~$g_{k-1}$ ਪਦਾਂ $F$, $G_0$, \dots, $G_{k-1}$ ਨਾਲ
+  !!{lambda definable}s ਹਨ, ਅਤੇ ਫਲਨ $h$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹਨਾਂ ਫਲਨਾਂ ਦੇ ਸੰਯੋਜਨ ਨਾਲ ਮਿਲਦੀ ਹੈ।
+  ਤਾਂ ਫਲਨ $h$ ਵੀ !!{lambda definable} ਹੈ।
+\end{lem}
+
+\begin{proof}
+  ਫਲਨ $h$ ਨੂੰ ਇਸ ਪਦ ਨਾਲ ਲੈਮਡਾ ਵਿੱਚ ਲਿਖ ਸਕਦੇ ਹਾਂ:
+\[
+  H \ident \lambd[x_0 \dots x_{n-1}][F\, (G_0 x_0 \dots
+    x_{n-1}) \dots (G_{k-1} x_0 \dots x_{n-1})]
+  \]
+  ਇਸ ਗੱਲ ਦੀ ਜਾਂਚ ਤੁਸੀਂ ਆਪ ਕਰੋ।
+\end{proof}
+
+\begin{prob}
+  ਇਹ ਦਿਖਾ ਕੇ \olref[lam][ldf][prf]{lem:comp} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ ਕਿ
+  $H\num{n_0}\dots\num{n_{n-1}} \red \num{h(n_0, \dots,
+    n_{n-1})}$ ਹੈ।
+\end{prob}
+
+ਧਿਆਨ ਦਿਓ ਕਿ \olref{lem:comp} ਲਈ ਇਹ ਜ਼ਰੂਰੀ ਨਹੀਂ ਸੀ ਕਿ ਫਲਨ $f$ ਅਤੇ
+$g_0$, \dots,~$g_{k-1}$ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹੋਣ।
+ਸਿਰਫ਼ ਇਹ ਜ਼ਰੂਰੀ ਸੀ ਕਿ ਉਹ ਪੂਰੇ ਫਲਨ ਹੋਣ ਅਤੇ !!{lambda definable}s ਹੋਣ।
+
+\begin{lem}\ollabel{lem:prim}
+  ਮੰਨ ਲਓ $f$ ਇੱਕ $n$ ਥਾਵਾਂ ਵਾਲਾ ਫਲਨ ਹੈ ਅਤੇ~$g$ ਇੱਕ $n+2$ ਥਾਵਾਂ ਵਾਲਾ ਫਲਨ ਹੈ।
+  ਇਹ ਪਦਾਂ $F$ ਅਤੇ~$G$ ਨਾਲ !!{lambda definable}s ਹਨ, ਅਤੇ ਫਲਨ~$h$ ਦੀ ਪਰਿਭਾਸ਼ਾ
+  ਫਲਨਾਂ $f$ ਅਤੇ $g$ ਤੋਂ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਨਾਲ ਮਿਲਦੀ ਹੈ। ਤਾਂ ਫਲਨ $h$ ਵੀ
+  !!{lambda definable} ਹੈ।
+\end{lem}
+
+\begin{proof}
+  ਯਾਦ ਕਰੋ ਕਿ ਫਲਨ $h$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{align*}
+    h(x_1, \dots, x_n, 0) &= f(x_1, \dots, x_n)\\
+    h(x_1, \dots, x_n, y+1) & = g(x_1, \dots, x_n, y, h(x_1, \dots, x_n, y)).
+  \end{align*}
+  ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਕਹੀਏ ਤਾਂ ਮੁੱਢਲੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਅਸੀਂ ਫਲਨ
+  $g$ ਨੂੰ ਲਾਗੂ ਕਰਨ ਦਾ ਕੰਮ $y$ ਵਾਰ ਦੁਹਰਾਉਂਦੇ ਹਾਂ ਅਤੇ ਇਸਨੂੰ $f(x_1,
+  \dots, x_n)$ 'ਤੇ ਲਾਗੂ ਕਰਦੇ ਹਾਂ। ਇਸ ਤੋਂ ਚਰਚ ਸੰਖਿਆ-ਪਦਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਚੇਤੇ ਆਉਂਦੀ ਹੈ:
+  ਉਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਦੁਹਰਾਉਣ ਵਾਲੇ ਫਲਨਾਂ ਵਜੋਂ ਹੈ।
+
+  ਗੱਲ ਸੌਖੀ ਰੱਖਣ ਲਈ ਅਸੀਂ ਸਿਰਫ਼ ਇੱਕ ਵਾਧੂ ਇਨਪੁੱਟ~$x$ ਲਈ ਪਰਿਭਾਸ਼ਾ ਅਤੇ ਸਬੂਤ ਦਿੰਦੇ ਹਾਂ।
+  ਫਲਨ $h$ ਇਸ ਪਦ ਨਾਲ !!{lambda defined} ਜਾਂਦਾ ਹੈ:
+\begin{align*}
+    H \ident & \lambd[x][\lambd[y][\fn{Snd} (y
+        D \tuple{\num{0}, F x})]]
+    \intertext{ਇੱਥੇ }
+    D \ident & \lambd[p][\tuple{\fn{Succ} (\fn{Fst}\, p), (G x
+          (\fn{Fst}\, p) (\fn{Snd}\, p))}]
+  \end{align*}
+  ਦੁਹਰਾਈ ਦੌਰਾਨ ਅਸੀਂ ਇੱਕ ਜੋੜਾ ਸੰਭਾਲ ਕੇ ਰੱਖਦੇ ਹਾਂ। ਉਸਦਾ ਪਹਿਲਾ ਹਿੱਸਾ ਉਸ ਵੇਲੇ ਦਾ
+  $y$ ਹੈ ਅਤੇ ਦੂਜਾ ਹਿੱਸਾ ਫਲਨ~$h$ ਦਾ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਮੁੱਲ ਹੈ।
+  ਦੁਹਰਾਈ ਦੇ ਹਰੇਕ ਕਦਮ ਵਿੱਚ ਅਸੀਂ $y$ ਅਤੇ $h$ ਦੇ ਨਵੇਂ ਮੁੱਲਾਂ ਦਾ ਜੋੜਾ ਬਣਾਉਂਦੇ ਹਾਂ।
+  ਦੁਹਰਾਈ ਮੁੱਕਣ 'ਤੇ ਅਸੀਂ ਜੋੜੇ ਦਾ ਦੂਜਾ ਹਿੱਸਾ ਦਿੰਦੇ ਹਾਂ, ਅਤੇ ਉਹੀ $h$ ਦਾ ਆਖ਼ਰੀ ਮੁੱਲ ਹੈ।
+  ਹੁਣ ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ ਇਹ ਸੱਚਮੁੱਚ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।
+
+  ਅਸੀਂ ਸਿੱਧ ਕਰਨਾ ਹੈ ਕਿ ਕਿਸੇ ਵੀ $n$ ਅਤੇ $m$ ਲਈ $H\,\num{n}\,\num{m} \red
+  \num{h(n,m)}$ ਹੈ। ਇਸ ਲਈ ਪਹਿਲਾਂ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $D_n \ident
+  \Subst{D}{\num{n}}{x}$ ਹੈ, ਤਾਂ $D_n^m \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m}, \num{h(n, m)}}$ ਹੈ। ਅਸੀਂ~$m$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਚੱਲਦੇ ਹਾਂ।
+
+  ਜੇਕਰ $m=0$ ਹੈ, ਤਾਂ ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $D_n^0 \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{0}, \num{h(n, 0)}}$ ਹੈ। ਪਰ ਪਦ $D_n^0 \tuple{\num{0}, F\,
+    \num{n}}$ ਤਾਂ $\tuple{\num{0}, F\, \num{n}}$ ਹੀ ਹੈ। ਪਦ $F$ ਨਾਲ ਫਲਨ~$f$
+  !!{lambda defined} ਜਾਂਦਾ ਹੈ, ਇਸ ਲਈ ਇਸ ਜੋੜੇ ਦੀ ਰਿਡਕਸ਼ਨ ਨਾਲ $\tuple{\num{0},
+    \num{f(n)}}$ ਮਿਲਦਾ ਹੈ। ਅਤੇ ਕਿਉਂਕਿ $f(n) = h(n, 0)$ ਹੈ, ਇਹ
+  $\tuple{\num{0},
+    \num{h(n,0)}}$ ਹੀ ਹੈ।
+
+  ਹੁਣ ਮੰਨ ਲਓ ਕਿ $D_n^m \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m}, \num{h(n, m)}}$ ਹੈ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ
+  $D_n^{m+1} \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m+1}, \num{h(n, m+1)}}$ ਹੈ।
+\begin{align*}
+    D_n^{m+1} \tuple{\num{0}, F\, \num{n}}
+    & \ident D_n(D_n^{m} \tuple{\num{0}, F\, \num{n}})\\
+    & \red D_n\,\tuple{\num{m}, \num{h(n, m)}} \text{\qquad (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ)}\\
+    & \ident (\lambd[p][
+      \tuple{
+        \fn{Succ} (\fn{Fst}\, p), (G \, \num{n} (\fn{Fst}\, p) (\fn{Snd}\, p))
+    }]) \tuple{\num{m}, \num{h(n,m)}}\\
+    & \redone
+    \tuple{\fn{Succ} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}),\\
+      & \qquad (G \, \num{n} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}) (\fn{Snd}\, \tuple{\num{m}, \num{h(n,m)}}))}\\
+    & \red 
+    \tuple{\fn{Succ}\, \num{m}, (G \, \num{n} \,\num{m} \, \num{h(n,m)})}\\
+    & \red \tuple{\num{m+1}, \num{g(n, m, h(n, m))}}
+  \end{align*}
+  ਕਿਉਂਕਿ $g(n, m, h(n, m)) = h(n, m+1)$ ਹੈ, ਸੋ ਇਹ ਗੱਲ ਸਿੱਧ ਹੋ ਗਈ।
+
+  ਆਖ਼ਰ ਵਿੱਚ ਇਹ ਦੇਖੋ:
+\begin{align*}
+    H\,\num n\,\num m &\ident \lambd[x][\lambd[y][\fn{Snd} (y
+        (\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G\, x\,
+          (\fn{Fst}\, p)\, (\fn{Snd}\, p))}) \tuple{\num{0}, F x})]]\\
+    & \qquad\,\num n\, \num m\\
+    & \red \fn{Snd} (\num m \,
+    \underbrace{(\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G \,\num n\,
+      (\fn{Fst}\, p) (\fn{Snd}\, p))})}_{D_n} \tuple{\num{0}, F \num n})\\
+    & \ident \fn{Snd} (\num m \, D_n\, \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,(D_n^m  \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,\tuple{\num{m}, \num{h(n, m)}} \\
+    & \red \num{h(n,m)}. 
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  ਹਰੇਕ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਫਲਨ !!{lambda definable} ਹੈ।
+\end{prop}
+
+\begin{proof}
+  \olref{lem:basic} ਤੋਂ ਹਰੇਕ ਬੁਨਿਆਦੀ ਫਲਨ !!{lambda definable} ਹੈ।
+  ਅਤੇ \olref{lem:comp} ਅਤੇ \olref{lem:prim} ਤੋਂ !!{lambda definable}s ਫਲਨ
+  ਸੰਯੋਜਨ ਅਤੇ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਲਈ ਬੰਦ ਹਨ।
+\end{proof}
+
+\end{document}
+

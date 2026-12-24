@@ -1,0 +1,193 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: kleene
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{thr}{skl}
+
+\olsection{ਕਲੇਨੀ ਤਰਕ}
+
+ਸਟੀਫ਼ਨ ਕਲੇਨੀ ਨੇ ਤਿੰਨ ਮੁੱਲਾਂ ਵਾਲੇ ਦੋ ਤਰਕ ਪੇਸ਼ ਕੀਤੇ। ਇਹਨਾਂ ਪਿੱਛੇ ਅਜਿਹੇ ਤਰਕ ਦੀ ਸੋਚ ਸੀ
+ਜਿਸ ਵਿੱਚ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲ ਹਿਸਾਬ ਕਰਨ ਦੇ ਤਰੀਕਿਆਂ ਦੇ ਨਤੀਜੇ ਸਮਝੇ ਜਾਂਦੇ ਹਨ।
+ਹਿਸਾਬ ਕਰਨ ਦਾ ਤਰੀਕਾ ਮੁੱਲ $\True$ ਜਾਂ $\False$ ਦੇ ਸਕਦਾ ਹੈ, ਪਰ ਇਹ ਵੀ ਹੋ ਸਕਦਾ
+ਹੈ ਕਿ ਹਿਸਾਬ ਮੁੱਕੇ ਹੀ ਨਾ। ਉਸ ਸਥਿਤੀ ਵਿੱਚ ਸੱਚ-ਝੂਠ ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਅਸੀਂ
+ਇਸ ਗੱਲ ਨੂੰ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲ~$\Undef$ ਨਾਲ ਦਰਸਾਉਂਦੇ ਹਾਂ।
+
+ਕਥਨ~$!A$ ਦੇ ਖੰਡਨ ਦਾ ਹਿਸਾਬ ਲਾਉਣ ਲਈ ਤੁਸੀਂ ਪਹਿਲਾਂ~$!A$ ਦਾ ਮੁੱਲ ਕੰਪਿਊਟ ਕਰੋਗੇ
+ਅਤੇ ਫਿਰ ਨਤੀਜੇ ਦੇ ਉਲਟ ਮੁੱਲ ਦਿਓਗੇ। ਜੇ ਫ਼ਾਰਮੂਲੇ $!A$ ਦਾ ਹਿਸਾਬ ਨਹੀਂ ਮੁੱਕਦਾ,
+ਤਾਂ ਪੂਰਾ ਹਿਸਾਬ ਵੀ ਨਹੀਂ ਮੁੱਕਦਾ। ਸੋ ਮੁੱਲ $\Undef$ ਦਾ ਖੰਡਨ $\Undef$ ਹੈ।
+
+``ਅਤੇ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ $!A \land !B$ ਦਾ ਮੁੱਲ ਕੰਪਿਊਟ ਕਰਨ ਦੇ ਦੋ ਤਰੀਕੇ ਹਨ।
+ਇੱਕ ਤਰੀਕਾ ਇਹ ਹੈ ਕਿ ਪਹਿਲਾਂ~$!A$ ਦਾ ਮੁੱਲ ਕੰਪਿਊਟ ਕਰੋ ਅਤੇ ਫਿਰ $!B$ ਦਾ।
+ਫਿਰ ਜੇ ਦੋਹਾਂ ਦਾ ਨਤੀਜਾ~$\True$ ਹੈ ਤਾਂ ਨਤੀਜਾ $\True$ ਹੋਵੇਗਾ, ਨਹੀਂ ਤਾਂ $\False$।
+ਜੇ ਦੋਹਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਹਿਸਾਬ ਨਹੀਂ ਰੁਕਦਾ, ਤਾਂ ਪੂਰਾ ਹਿਸਾਬ ਵੀ ਨਹੀਂ ਰੁਕਦਾ।
+ਸੋ ਇਸ ਸਥਿਤੀ ਵਿੱਚ, ਜੇ ``ਅਤੇ'' ਵਾਲੇ ਇੱਕ ਹਿੱਸੇ ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ, ਤਾਂ ``ਅਤੇ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਦਾ ਵੀ ਮੁੱਲ ਨਹੀਂ ਹੈ। ਇਹੀ ਗੱਲ ``ਜਾਂ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਲਈ ਹੈ।
+
+ਪਰ ਜੇ ਅਸੀਂ $!A$ ਅਤੇ $!B$ ਦੇ ਮੁੱਲਾਂ ਦਾ ਹਿਸਾਬ ਨਾਲ-ਨਾਲ ਲਾ ਸਕੀਏ, ਤਾਂ ਗੱਲ ਹੋਰ
+ਚੰਗੀ ਬਣ ਸਕਦੀ ਹੈ। ਫਿਰ ਜੇ ਹਿਸਾਬ ਕਰਨ ਦੇ ਦੋਹਾਂ ਤਰੀਕਿਆਂ ਵਿੱਚੋਂ ਇੱਕ ਰੁਕ ਜਾਵੇ
+ਅਤੇ ਮੁੱਲ $\False$ ਦੇਵੇ, ਤਾਂ ਅਸੀਂ ਰੁਕ ਸਕਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਜਵਾਬ ਝੂਠ ਹੀ ਹੋਣਾ ਹੈ।
+ਇਸ ਤਰ੍ਹਾਂ ਜੇ ``ਅਤੇ'' ਵਾਲਾ ਇੱਕ ਹਿੱਸਾ ਝੂਠਾ ਹੈ, ਤਾਂ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਝੂਠ ਹੈ,
+ਭਾਵੇਂ ਦੂਜੇ ਹਿੱਸੇ ਦਾ ਮੁੱਲ ਨਾ ਹੋਵੇ। ਇਸੇ ਤਰ੍ਹਾਂ, ``ਜਾਂ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਦਾ ਹਿਸਾਬ
+ਨਾਲ-ਨਾਲ ਕਰਦਿਆਂ ਅਸੀਂ ਉਦੋਂ ਹੀ ਰੁਕ ਸਕਦੇ ਹਾਂ ਜਦੋਂ ਦੋਹਾਂ ``ਜਾਂ'' ਵਾਲੇ ਹਿੱਸਿਆਂ ਵਿੱਚੋਂ
+ਇੱਕ ਦਾ ਹਿਸਾਬ ਮੁੱਲ ਸੱਚ ਦੇ ਚੁੱਕਾ ਹੋਵੇ। ਫਿਰ ``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਸੱਚ ਹੀ ਹੋਵੇਗਾ।
+ਸੋ ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਜੁੜੇ ਹੋਏ ਦਾਅਵੇ ਦਾ ਨਤੀਜਾ ਸਾਨੂੰ ਪਤਾ ਲੱਗ ਸਕਦਾ ਹੈ, ਭਾਵੇਂ ਉਸਦੇ ਇੱਕ
+ਹਿੱਸੇ ਦਾ ਮੁੱਲ ਨਾ ਹੋਵੇ। ਇਸ ਅਰਥ ਮੁਤਾਬਕ, ਮੁੱਲ $\Undef$ ਨੂੰ ``ਮੁੱਲ ਨਹੀਂ ਹੈ'' ਦੀ ਥਾਂ
+``ਮੁੱਲ ਦਾ ਪਤਾ ਨਹੀਂ'' ਪੜ੍ਹ ਸਕਦੇ ਹਾਂ।
+
+ਇਹਨਾਂ ਦੋ ਅਰਥਾਂ ਤੋਂ ਮਜ਼ਬੂਤ ਅਤੇ ਕਮਜ਼ੋਰ ਕਲੇਨੀ ਤਰਕ ਬਣਦੇ ਹਨ।
+ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਅਸੀਂ ਇਉਂ ਦਿੰਦੇ ਹਾਂ ਕਿ ਉਹ $\lnot !A \lor !B$ ਦੇ ਸਮਤੁੱਲ ਹੋਵੇ।
+
+\begin{defn}
+\emph{ਮਜ਼ਬੂਤ ਕਲੇਨੀ ਤਰਕ} (Strong Kleene logic)~$\LogKs$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਮੈਟ੍ਰਿਕਸ ਨਾਲ ਦਿੰਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ ਸੰਯੋਜਕ
+  $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+  \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
+  \item ਸੱਚ ਗਿਣਿਆ ਜਾਣ ਵਾਲਾ ਇੱਕੋ ਇੱਕ ਮੁੱਲ $\True$ ਹੈ, ਭਾਵ $V^+ = \{\True\}$ ਹੈ।
+  \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਇਹਨਾਂ ਸਾਰਣੀਆਂ ਤੋਂ ਮਿਲਦੇ ਹਨ:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+\emph{ਕਮਜ਼ੋਰ ਕਲੇਨੀ ਤਰਕ} (Weak Kleene logic)~$\LogKw$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਮੈਟ੍ਰਿਕਸ ਨਾਲ ਦਿੰਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ ਸੰਯੋਜਕ
+  $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+  \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
+  \item ਸੱਚ ਗਿਣਿਆ ਜਾਣ ਵਾਲਾ ਇੱਕੋ ਇੱਕ ਮੁੱਲ $\True$ ਹੈ, ਭਾਵ $V^+ = \{\True\}$ ਹੈ।
+  \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਇਹਨਾਂ ਸਾਰਣੀਆਂ ਤੋਂ ਮਿਲਦੇ ਹਨ:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$\\ 
+      $\False$ & $\False$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\True$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\Undef$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+  ਤਰਕ $\LogKs$ ਅਤੇ $\LogKw$ ਵਿੱਚ ਕੋਈ ਵੀ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਜੇਕਰ ਹਰੇਕ !![obl]{propositional variable}~$p$ ਲਈ $\pAssign v(p) = \Undef$ ਹੈ,
+  ਤਾਂ ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦਾ ਸੱਚ-ਝੂਠ ਦਾ ਮੁੱਲ~$\pValue v(!A) =
+  \Undef$ ਹੋਵੇਗਾ, ਕਿਉਂਕਿ ਦੋਹਾਂ ਤਰਕਾਂ ਵਿੱਚ
+\[
+    \tf{\lnot}(\Undef) = \tf{\lor}(\Undef, \Undef) = \tf{\land}(\Undef,
+  \Undef) = \tf{\lif}(\Undef, \Undef) = \Undef
+  \]
+  ਹੈ। ਤਰਕ $\LogKs$ ਅਤੇ $\LogKw$ ਦੋਹਾਂ ਵਿੱਚ $\Undef \notin V^+$ ਹੈ। ਇਸ ਲਈ ਇਸ !![obl]{valuation} ਵਿੱਚ ਫ਼ਾਰਮੂਲੇ $!A$ ਦਾ ਮੁੱਲ ਸੱਚ ਨਹੀਂ ਗਿਣਿਆ ਜਾਵੇਗਾ।
+\end{proof}
+
+ਭਾਵੇਂ ਕਮਜ਼ੋਰ ਅਤੇ ਮਜ਼ਬੂਤ ਕਲੇਨੀ ਤਰਕ ਦੋਹਾਂ ਵਿੱਚ ਕੋਈ ਵੀ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ,
+ਫਿਰ ਵੀ ਉਹਨਾਂ ਵਿੱਚ ਤਾਰਕਿਕ ਨਤੀਜੇ ਦੇ ਅਜਿਹੇ ਸੰਬੰਧ ਹਨ ਜੋ ਤੁੱਛ ਨਹੀਂ ਹਨ।
+
+\begin{prob}
+  ਹੇਠਲੇ ਸੰਬੰਧਾਂ ਵਿੱਚੋਂ ਕਿਹੜੇ (a) ਮਜ਼ਬੂਤ ਕਲੇਨੀ ਤਰਕ ਵਿੱਚ ਅਤੇ (b) ਕਮਜ਼ੋਰ
+  ਕਲੇਨੀ ਤਰਕ ਵਿੱਚ ਲਾਗੂ ਹੁੰਦੇ ਹਨ? ਹਰੇਕ ਲਈ ਸੱਚ-ਝੂਠ ਦੀ ਇੱਕ ਸਾਰਣੀ ਦਿਓ।
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+ਦਮਿਤਰੀ ਬੋਚਵਾਰ ਨੇ ਮੁੱਲ $\Undef$ ਦਾ ਅਰਥ ``ਬੇਮਤਲਬ'' ਲਿਆ ਅਤੇ ਇਸਨੂੰ ਝੂਠੇ ਦੇ
+ਵਿਰੋਧਾਭਾਸ ਵਰਗੇ ਵਿਰੋਧਾਭਾਸ ਹੱਲ ਕਰਨ ਲਈ ਵਰਤਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ। ਉਹਨਾਂ ਨੇ ਤੈਅ ਕੀਤਾ
+ਕਿ ਵਿਰੋਧਾਭਾਸ ਵਾਲੇ ਵਾਕਾਂ ਨੂੰ ਮੁੱਲ~$\Undef$ ਮਿਲੇ। ਉਹਨਾਂ ਨੇ ਇੱਕ ਤਰਕ ਪੇਸ਼ ਕੀਤਾ ਜੋ
+ਅਸਲ ਵਿੱਚ ਕਮਜ਼ੋਰ ਕਲੇਨੀ ਤਰਕ ਹੀ ਹੈ, ਜਿਸ ਵਿੱਚ ਕੁਝ ਹੋਰ ਸੰਯੋਜਕ ਜੋੜੇ ਹਨ। ਇਹਨਾਂ ਵਿੱਚੋਂ
+ਦੋ ਹਨ ``ਬਾਹਰਲਾ ਖੰਡਨ'' ਅਤੇ ``ਮੁੱਲ ਨਹੀਂ ਹੈ'' ਵਾਲਾ ਸੰਯੋਜਕ:
+\begin{center}
+\begin{tabular}{c|c} 
+    $\tf{\sim}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\True$ 
+  \end{tabular}
+\quad
+\begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+
+\begin{prob}
+  ਕੀ ਤੁਸੀਂ ਬੋਚਵਾਰ ਦੇ ਤਰਕ ਵਿੱਚ ਸੰਯੋਜਕ $\sim$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\lnot$ ਅਤੇ~$+$ ਨਾਲ
+  ਦੇ ਸਕਦੇ ਹੋ? ਭਾਵ ਕੀ ਤੁਸੀਂ ਅਜਿਹਾ !!{formula} ਲੱਭ ਸਕਦੇ ਹੋ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼
+  !!{propositional variable}~$p$ ਹੋਵੇ, ਸੰਯੋਜਕ $\sim$ ਨਾ ਆਵੇ, ਅਤੇ ਜਿਸਨੂੰ
+  ਹਮੇਸ਼ਾ ਉਹੀ ਸੱਚ-ਝੂਠ ਦਾ ਮੁੱਲ ਮਿਲੇ ਜੋ~$\mathord{\sim}p$ ਨੂੰ ਮਿਲਦਾ ਹੈ?
+  ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਤੁਹਾਡਾ ਜਵਾਬ ਠੀਕ ਹੈ, ਸੱਚ-ਝੂਠ ਦੀ ਇੱਕ ਸਾਰਣੀ ਦਿਓ।
+\end{prob}
+
+
+\end{document}

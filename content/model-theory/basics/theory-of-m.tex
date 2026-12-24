@@ -1,0 +1,61 @@
+% Part: model-theory
+% Chapter: basics
+% Section: theory-of-m
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{bas}{thm}
+
+\section{\printtoken{S}{structure} ਦਾ ਸਿਧਾਂਤ}
+
+ਹਰੇਕ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ਸੱਚੇ !!{sentence}s ਵੀ ਹੁੰਦੇ ਹਨ ਅਤੇ ਝੂਠੇ ਵੀ। ਇਸ ਵਿੱਚ ਜਿਹੜੇ ਵੀ
+!!{sentence}s ਸੱਚ ਹਨ, ਉਹਨਾਂ ਦੇ ਸਮੂਹ ਨੂੰ ਇਸ ਬਣਤਰ ਦਾ \emph{ਸਿਧਾਂਤ} (theory) ਕਹਿੰਦੇ ਹਨ। ਇਹ ਸਮੂਹ
+ਅਸਲ ਵਿੱਚ ਸਿਧਾਂਤ ਹੈ, ਕਿਉਂਕਿ ਇਸਦਾ ਹਰੇਕ ਤਾਰਕਿਕ ਨਤੀਜਾ ਇਸਦੇ ਹਰੇਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ,
+ਅਤੇ ਬਣਤਰ~$\Struct{M}$ ਵੀ ਇਸਦਾ ਇੱਕ ਮਾਡਲ ਹੈ।
+
+\begin{defn}
+  ਕੋਈ !!{structure}~$\Struct M$ ਦਿੱਤੀ ਹੋਵੇ, ਤਾਂ ਬਣਤਰ $\Struct{M}$ ਦਾ \emph{ਸਿਧਾਂਤ} ਉਹਨਾਂ ਸਾਰੇ
+  !![obl]{sentence}s ਦਾ ਸਮੂਹ $\Theory{M}$ ਹੈ ਜਿਹੜੇ ਬਣਤਰ $\Struct{M}$ ਵਿੱਚ ਸੱਚ ਹਨ, ਭਾਵ
+  $\Theory{M} =
+  \Setabs{!A}{\Sat{M}{!A}}$।
+\end{defn}
+
+ਅਸੀਂ ``ਸਿਧਾਂਤ'' ਸ਼ਬਦ ਗ਼ੈਰ-ਰਸਮੀ ਤੌਰ 'ਤੇ ਵੀ ਵਰਤਦੇ ਹਾਂ। ਜਿਹਨਾਂ !![obl]{sentence}s ਲਈ ਕੋਈ ਖ਼ਾਸ
+ਅਰਥ-ਨਿਯੁਕਤੀ ਮਨ ਵਿੱਚ ਹੋਵੇ, ਉਹਨਾਂ ਦੇ ਸਮੂਹ ਨੂੰ ਅਸੀਂ ਸਿਧਾਂਤ ਕਹਿ ਦਿੰਦੇ ਹਾਂ, ਭਾਵੇਂ ਉਹ ਨਿਗਮਨ ਲਈ ਬੰਦ
+ਹੋਵੇ ਜਾਂ ਨਾ।
+
+\begin{prop}
+ਕਿਸੇ ਵੀ ਬਣਤਰ $\Struct{M}$ ਲਈ $\Theory{M}$ ਪੂਰਨ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਕੋਈ ਵੀ !!{sentence}~$!A$ ਲਓ। ਜਾਂ ਤਾਂ $\Sat{M}{!A}$ ਜਾਂ $\Sat{M}{\lnot !A}$, ਇਸ ਲਈ ਜਾਂ ਤਾਂ
+$!A \in \Theory{M}$ ਜਾਂ $\lnot !A \in \Theory{M}$।
+\end{proof}
+
+\begin{prop}\ollabel{prop:equiv}
+  ਜੇਕਰ ਹਰੇਕ $!A \in \Theory{M}$ ਲਈ $\Struct{N} \models !A$, ਤਾਂ
+  $\Struct{M} \elemequiv \Struct{N}$।
+\end{prop}
+
+\begin{proof}
+ਕਿਉਂਕਿ ਹਰੇਕ $!A \in \Theory{M}$ ਲਈ $\Sat{N}{!A}$, ਇਸ ਲਈ $\Theory{M} \subseteq
+\Theory{N}$। ਜੇਕਰ $\Sat{N}{!A}$, ਤਾਂ $\Sat/{N}{\lnot !A}$, ਇਸ ਲਈ $\lnot !A
+\notin \Theory{M}$। ਕਿਉਂਕਿ $\Theory{M}$ ਪੂਰਨ ਹੈ, ਇਸ ਲਈ $!A \in
+\Theory{M}$। ਸੋ $\Theory{N} \subseteq \Theory{M}$, ਅਤੇ ਸਾਨੂੰ $\Struct{M} \elemequiv \Struct{N}$
+ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{rem}\ollabel{remark:R}
+  ਬਣਤਰ $\Struct{R} = \langle\Real, <\rangle$ ਨੂੰ ਦੇਖੋ। ਇਸ !![obl]{structure} ਦੀ ਪ੍ਰਾਂਤ ਵਾਸਤਵਿਕ
+  ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ $\Real$ ਹੈ। ਇਸਦੀ !![obl]{language} ਵਿੱਚ ਸਿਰਫ਼ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕ !!{predicate} ਹੈ,
+  ਜਿਸਦਾ ਅਰਥ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ ਉੱਤੇ ਸੰਬੰਧ $<$ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ $\Struct{R}$ !!{nonenumerable} ਹੈ।
+  ਪਰ $\Theory{R}$ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਥਿਊਰਮ ਤੋਂ ਇਸਦਾ ਇੱਕ
+  !!{enumerable} ਮਾਡਲ ਹੈ। ਉਸਨੂੰ $\Struct{S}$ ਕਹੀਏ। \olref{prop:equiv} ਤੋਂ $\Struct{R}
+  \equiv \Struct{S}$। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਕਿਉਂਕਿ ਬਣਤਰਾਂ $\Struct{R}$ ਅਤੇ $\Struct{S}$ ਆਈਸੋਮੌਰਫ਼ਿਕ ਨਹੀਂ
+  ਹਨ, ਇਸ ਲਈ ਇਹ ਉਦਾਹਰਣ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ \olref[iso]{thm:isom} ਦਾ ਵਿਲੋਮ ਆਮ ਨਿਯਮ ਵਜੋਂ ਸੱਚ ਨਹੀਂ ਹੈ।
+\end{rem}
+
+\end{document}

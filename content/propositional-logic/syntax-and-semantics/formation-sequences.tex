@@ -1,0 +1,99 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pl}{syn}{fseq}
+
+\olsection{ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ}
+
+!![obl]{formula}s ਨੂੰ ਆਗਮਨ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ ਰਾਹੀਂ ਤੈਅ ਕਰਨਾ ਅਤੇ, ਇਸਦੇ ਨਾਲ ਹੀ, ਆਗਮਨ ਰਾਹੀਂ !![obl]{formula}s ਦੇ ਗੁਣ ਸਿੱਧ ਕਰਨਾ ਇੱਕ ਸੋਹਣਾ ਅਤੇ ਕਾਰਗਰ ਢੰਗ ਹੈ। ਪਰ ਇਹ ਦੇਖਣਾ ਵੀ ਕੰਮ ਆ ਸਕਦਾ ਹੈ ਕਿ !!{formula}s ਹੇਠੋਂ ਉੱਪਰ ਵੱਲ, ਕਦਮ-ਦਰ-ਕਦਮ ਕਿਵੇਂ ਬਣਦੇ ਹਨ। ਇੱਥੇ ਅਸੀਂ ਇਹ ਕੰਮ \emph{ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ} (formation sequence) ਰਾਹੀਂ ਕਰਾਂਗੇ।
+
+\begin{defn}[ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ]
+\ollabel{defn:fseq-frm}
+ਮੰਨ ਲਓ $\tuple{!A_0,\dotsc,!A_n}$ ਭਾਸ਼ਾ~$\Lang L_0$ ਦੇ ਚਿੰਨ੍ਹਾਂ ਦੀਆਂ ਲੜੀਆਂ ਦਾ ਇੱਕ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਹੈ। ਇਸਨੂੰ $!A$ ਦੇ \emph{ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ} ਤਾਂ ਕਹਾਂਗੇ ਜੇਕਰ $!A \ident !A_n$ ਹੋਵੇ ਅਤੇ ਹਰੇਕ $i \leq n$ ਲਈ ਜਾਂ ਤਾਂ $!A_i$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੋਵੇ, ਜਾਂ ਅਜਿਹੇ $j,k < i$ ਹੋਣ ਜਿਹਨਾਂ ਲਈ ਹੇਠਲੀਆਂ ਗੱਲਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਗੂ ਹੋਵੇ:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$।}{}%
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$।}{}%
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$।}{}%
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$।}{}%
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$।}{}%
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    (\Obj p_1 \land \Obj p_0),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}
+\]
+ਫ਼ਾਰਮੂਲੇ $\lnot (\Obj p_1 \land \Obj p_0)$ ਦੇ ਬਣਨ ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਹੈ, ਅਤੇ ਇਹ ਵੀ ਉਸਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ:
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    \Obj p_0,
+    (\Obj p_1 \land \Obj p_0),
+    (\Obj p_0 \lif \Obj p_1),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}.
+\]
+ਦੂਜੀ ਉਦਾਹਰਣ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਵਿੱਚ `ਫ਼ਾਲਤੂ ਸਮਾਨ' ਵੀ ਹੋ ਸਕਦਾ ਹੈ: ਅਜਿਹੇ ਫ਼ਾਰਮੂਲੇ ਜੋ ਦੁਹਰਾਏ ਗਏ ਹੋਣ ਜਾਂ ਫ਼ਾਰਮੂਲਾ ਬਣਾਉਣ ਦੇ ਕੰਮ ਨਾ ਆਉਣ।
+\end{ex}
+
+\begin{prop}
+\ollabel{prop:formed}
+ਸਮੂਹ~$\Frm[L_0]$ ਦੇ ਹਰੇਕ !![obl]{formula}~$!A$ ਲਈ ਉਸਦੇ ਬਣਨ ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਤਾਂ ਅਨੁਕ੍ਰਮ~$\tuple{!A}$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $!B$ ਅਤੇ~$!C$ ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\tuple{!B_0,\dotsc,!B_n}$ ਅਤੇ $\tuple{!C_0,\dotsc,!C_m}$ ਹਨ।
+\begin{enumerate}
+  \tagitem{prvNot}{ਜੇਕਰ $!A \ident \lnot !B$, ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvAnd}{ਜੇਕਰ $!A \ident (!B \land !C)$, ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvOr}{ਜੇਕਰ $!A \ident (!B \lor !C)$, ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvIf}{ਜੇਕਰ $!A \ident (!B \lif !C)$, ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvIff}{ਜੇਕਰ $!A \ident (!B \liff !C)$, ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+\end{enumerate}
+!![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਦੇ ਅਸੂਲ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਹਰੇਕ !![obl]{formula} ਲਈ ਉਸਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{proof}
+
+ਅਸੀਂ ਇਸਦਾ ਵਿਲੋਮ ਵੀ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ। ਇਹ ਅਹਿਮ ਹੈ, ਕਿਉਂਕਿ ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦੇ ਸਾਡੇ ਦੋਵੇਂ ਤਰੀਕੇ ਸਮਤੁੱਲ ਹਨ: ਦੋਹਾਂ ਤੋਂ ਇੱਕੋ ਨਤੀਜੇ ਮਿਲਦੇ ਹਨ। ਇਸਦਾ ਮਤਲਬ ਇਹ ਵੀ ਹੈ ਕਿ ਫ਼ਾਰਮੂਲਿਆਂ ਬਾਰੇ ਥਿਊਰਮਾਂ ਸਿੱਧ ਕਰਨ ਲਈ ਅਸੀਂ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਦੀ ਲੰਬਾਈ 'ਤੇ ਸਾਦਾ ਆਗਮਨ ਵਰਤ ਸਕਦੇ ਹਾਂ।
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+ਮੰਨ ਲਓ ਕਿ $\tuple{!A_0,\dotsc,!A_n}$ ਫ਼ਾਰਮੂਲੇ~$!A_n$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ ਅਤੇ $k \leq n$ ਹੈ। ਤਾਂ $\tuple{!A_0,\dotsc,!A_k}$ ਫ਼ਾਰਮੂਲੇ~$!A_k$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\end{proof}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+ਸਮੂਹ $\Frm[L_0]$ ਭਾਸ਼ਾ~$\Lang L_0$ ਦੇ ਚਿੰਨ੍ਹਾਂ ਦੀਆਂ ਉਹਨਾਂ ਸਾਰੀਆਂ ਲੜੀਆਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹਨਾਂ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $F$ ਭਾਸ਼ਾ~$\Lang L_0$ ਦੇ ਚਿੰਨ੍ਹਾਂ ਦੀਆਂ ਉਹਨਾਂ ਸਾਰੀਆਂ ਲੜੀਆਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹਨਾਂ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ। ਅਸੀਂ \olref[pl][syn][fseq]{prop:formed} ਵਿੱਚ ਦੇਖਿਆ ਹੈ ਕਿ $\Frm[L_0] \subseteq F$, ਸੋ ਹੁਣ ਅਸੀਂ ਵਿਲੋਮ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+
+ਮੰਨ ਲਓ $!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ $\tuple{!A_0,\dotsc,!A_n}$ ਹੈ। ਅਸੀਂ~$n$ 'ਤੇ ਮਜ਼ਬੂਤ ਆਗਮਨ (strong induction) ਨਾਲ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ $!A \in \Frm[L_0]$। ਸਾਡੀ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਹੈ ਕਿ ਚਿੰਨ੍ਹਾਂ ਦੀ ਹਰੇਕ ਲੜੀ ਜਿਸਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਦੀ ਲੰਬਾਈ $m < n$ ਹੈ, ਸਮੂਹ~$\Frm[L_0]$ ਵਿੱਚ ਹੈ। ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ, ਜਾਂ ਤਾਂ $!A_n$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਜਾਂ ਅਜਿਹੇ $j,k < n$ ਜ਼ਰੂਰ ਹਨ ਜਿਹਨਾਂ ਲਈ ਹੇਠਲੀਆਂ ਗੱਲਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਗੂ ਹੁੰਦੀ ਹੈ:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_n \ident \lnot !A_j$।}{}%
+    \tagitem{prvAnd}{$!A_n \ident (!A_j \land !A_k)$।}{}%
+    \tagitem{prvOr}{$!A_n \ident (!A_j \lor !A_k)$।}{}%
+    \tagitem{prvIf}{$!A_n \ident (!A_j \lif !A_k)$।}{}%
+    \tagitem{prvIff}{$!A_n \ident (!A_j \liff !A_k)$।}{}%
+\end{enumerate}
+ਹੁਣ ਅਸੀਂ ਵੱਖ-ਵੱਖ ਸਥਿਤੀਆਂ ਦੇਖਦੇ ਹਾਂ। ਜੇਕਰ $!A_n$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ $!A_n \in \Frm[L_0]$। ਇਸਦੀ ਥਾਂ ਮੰਨ ਲਓ ਕਿ $!A \equiv
+(!A_j \land !A_k)$। \olref[pl][syn][fseq]{lem:fseq-init} ਤੋਂ $\tuple{!A_0,\dotsc,!A_j}$ ਫ਼ਾਰਮੂਲੇ $!A_j$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ ਅਤੇ $\tuple{!A_0,\dotsc,!A_k}$ ਫ਼ਾਰਮੂਲੇ~$!A_k$ ਦੇ ਬਣਨ ਦਾ। ਇਹ ਦੋਵੇਂ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਦੇ ਸ਼ੁਰੂ ਦੇ ਉਚਿਤ ਉਪ-ਅਨੁਕ੍ਰਮ ਹਨ, ਇਸ ਲਈ ਦੋਹਾਂ ਦੀ ਲੰਬਾਈ~$n$ ਤੋਂ ਘੱਟ ਹੈ। ਇਸ ਲਈ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $!A_j$ ਅਤੇ~$!A_k$ ਦੋਵੇਂ ਸਮੂਹ~$\Frm[L_0]$ ਵਿੱਚ ਹਨ। ਸੋ !![obl]{formula} ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $(!A_j \land !A_k)$ ਵੀ ਉਸ ਸਮੂਹ ਵਿੱਚ ਹੈ। ਬਾਕੀ ਸਥਿਤੀਆਂ ਵਿੱਚ ਵੀ ਇਹੀ ਦਲੀਲ ਚੱਲਦੀ ਹੈ।
+\end{proof}
+
+\end{document}

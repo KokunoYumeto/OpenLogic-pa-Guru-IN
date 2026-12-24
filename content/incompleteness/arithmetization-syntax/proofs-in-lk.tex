@@ -1,0 +1,200 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-lk
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{art}{plk}
+\olsection{$\Log{LK}$ ਵਿੱਚ \usetoken{P}{derivation}}
+
+\begin{explain}
+!![obl]{derivation}s ਨੂੰ ਸੰਖਿਆਵਾਂ ਵਿੱਚ ਬਦਲਣ ਲਈ ਸਾਨੂੰ ਉਹਨਾਂ ਨੂੰ ਸੰਖਿਆਵਾਂ ਵਜੋਂ ਦਰਸਾਉਣਾ ਪਵੇਗਾ। !!{derivation}s ਸੀਕਵੈਂਟਾਂ ਦੇ ਰੁੱਖ ਹਨ ਅਤੇ ਹਰੇਕ ਕਦਮ ਦਾ ਇੱਕ ਲੇਬਲ ਵੀ ਹੈ। ਇਸ ਲਈ ਸਭ ਤੋਂ ਸਿੱਧਾ ਤਰੀਕਾ ਉਹਨਾਂ ਨੂੰ ਰਿਕਰਸਿਵ ਢੰਗ ਨਾਲ ਦਰਸਾਉਣ ਦਾ ਹੈ। ਅਸੀਂ ਇੱਕ !![obl]{derivation} ਨੂੰ ਇੱਕ ਟਪਲ ਵਜੋਂ ਦਰਸਾਉਂਦੇ ਹਾਂ, ਜਿਸਦੇ ਹਿੱਸੇ ਹਨ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ, ਲੇਬਲ, ਅਤੇ ਉਹਨਾਂ ਉਪ-!![obl]{derivation}s ਦੇ ਕੋਡ ਜੋ ਆਖ਼ਰੀ ਕਦਮ ਦੇ ਅਧਾਰਾਂ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ।
+\end{explain}
+
+\begin{defn}
+ਜੇਕਰ $\Gamma$, !![obl]{sentence}s ਦਾ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਹੈ, ਭਾਵ $\Gamma =
+\tuple{!A_1, \dots, !A_n}$ ਹੈ, ਤਾਂ $\Gn{\Gamma} = \tuple{\Gn{!A_1},
+  \dots, \Gn{!A_n}}$ ਹੈ।
+
+ਜੇਕਰ $\Gamma \Sequent \Delta$ ਇੱਕ ਸੀਕਵੈਂਟ ਹੈ, ਤਾਂ $\Gamma \Sequent \Delta$ ਦੀ ਇੱਕ ਗੋਡਲ ਸੰਖਿਆ ਇਹ ਹੈ:
+\[
+\Gn{\Gamma \Sequent \Delta} = \tuple{\Gn{\Gamma}, \Gn{\Delta}}
+\]
+
+ਜੇਕਰ $\pi$, ਪ੍ਰਣਾਲੀ $\Log{LK}$ ਵਿੱਚ ਇੱਕ !!{derivation} ਹੈ, ਤਾਂ $\Gn{\pi}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{enumerate}
+\item ਜੇਕਰ $\pi$ ਵਿੱਚ ਸਿਰਫ਼ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਹੈ, ਤਾਂ $\Gn{\pi}$ ਇਹ ਹੈ:
+\[
+    \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
+  \]
+\item ਮੰਨ ਲਓ ਕਿ $\pi$ ਇੱਕ ਜਾਂ ਦੋ ਅਧਾਰਾਂ ਵਾਲੇ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਜਿਸਦਾ ਸਿੱਟਾ $\Gamma \Sequent \Delta$ ਹੈ। ਜੇਕਰ $\pi_1$ ਅਤੇ $\pi_2$ ਆਖ਼ਰੀ ਕਦਮ ਦੇ ਅਧਾਰ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-ਨਿਗਮਨ ਹਨ, ਤਾਂ $\Gn{\pi}$ ਇਹ ਹੈ:
+\begin{align*}
+    & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ ਜਾਂ}\\ 
+    & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k}, 
+  \end{align*}
+ਇੱਕ ਅਧਾਰ ਹੋਵੇ ਤਾਂ ਪਹਿਲਾ ਰੂਪ, ਦੋ ਹੋਣ ਤਾਂ ਦੂਜਾ। ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਜਿਹੜਾ ਨਿਯਮ ਵਰਤਿਆ ਗਿਆ ਹੈ, ਉਸ ਅਨੁਸਾਰ $k$ ਦਾ ਮੁੱਲ ਹੇਠਲੀ ਸਾਰਣੀ ਤੋਂ ਮਿਲਦਾ ਹੈ:
+
+\begin{tabular}{lccccccc}
+    \text{ਨਿਯਮ:} & \LeftR{\Weakening} & \RightR{\Weakening} &
+    \LeftR{\Contraction} & \RightR{\Contraction} &
+    \LeftR{\Exchange} & \RightR{\Exchange} \\
+    $k$: & 1 & 2 & 3 & 4 & 5 & 6 \\[2ex]
+    \text{ਨਿਯਮ:} & \LeftR{\lnot} & \RightR{\lnot} &
+    \LeftR{\land} & \RightR{\land} & 
+    \LeftR{\lor} & \RightR{\lor} \\
+    $k$: & 7 & 8 & 9 & 10 & 11 & 12 \\[2ex]
+    \text{ਨਿਯਮ:} & \LeftR{\lif} & \RightR{\lif} &
+    \LeftR{\lforall} & \RightR{\lforall} &
+    \LeftR{\lexists} & \RightR{\lexists} \\
+    $k$: & 13 & 14 & 15 & 16 & 17 & 18 \\[2ex]
+    \text{ਨਿਯਮ:} & \Cut & = \\
+    $k$: & 19 & 20
+  \end{tabular}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+ਇਹ ਬਹੁਤ ਸਾਦਾ !!{derivation} ਦੇਖੋ:
+\begin{prooftree}
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B \fCenter !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\fCenter (!A \land !B) \lif !A$
+  \end{prooftree}
+ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਦੀ ਗੋਡਲ ਸੰਖਿਆ $p_0 = \tuple{0,
+    \Gn{!A \Sequent !A}}$ ਹੋਵੇਗੀ। ਜਿਹੜਾ !!{derivation} ਨਿਯਮ~$\LeftR{\land}$ ਦੇ ਸਿੱਟੇ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਉਸਦੀ ਗੋਡਲ ਸੰਖਿਆ $p_1 =
+    \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$ ਹੋਵੇਗੀ। ਇੱਥੇ $1$ ਇਸ ਲਈ ਹੈ ਕਿ ਨਿਯਮ $\LeftR{\land}$ ਦਾ ਇੱਕ ਅਧਾਰ ਹੈ, ਸਿੱਟੇ~$!A \land !B \Sequent !A$ ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ, ਅਤੇ $9$ ਉਹ ਸੰਖਿਆ ਹੈ ਜੋ $\LeftR{\land}$ ਦਾ ਕੋਡ ਹੈ। ਇਸ ਲਈ ਸਾਰੇ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A}, 14}$ ਹੈ, ਭਾਵ:
+\[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{!A \Sequent !A}}, \Gn{!A \land !B \Sequent !A}, 9},
+    \Gn{\Sequent (!A \land !B) \lif !A}, 14}.
+  \]
+\end{ex}
+
+\begin{explain}
+!![obl]{derivation}s ਨੂੰ ਦਰਸਾਉਣ ਦਾ ਢੰਗ ਚੁਣਨ ਤੋਂ ਬਾਅਦ ਅਸੀਂ ਇਹ ਵੀ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਅਜਿਹੇ !![obl]{derivation}s ਨਾਲ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਢੰਗ ਨਾਲ ਕੰਮ ਕਰ ਸਕਦੇ ਹਾਂ ਅਤੇ ਉਹਨਾਂ ਦੇ ਅਹਿਮ ਗੁਣ ਅਤੇ ਸੰਬੰਧ ਵੀ ਇਸੇ ਢੰਗ ਨਾਲ ਕਹਿ ਸਕਦੇ ਹਾਂ। ਕੁਝ ਸੰਕਿਰਿਆਵਾਂ ਸਾਦੀਆਂ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇਕਰ ਸਾਨੂੰ ਕਿਸੇ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ~$p$ ਦਿੱਤੀ ਹੋਵੇ, ਤਾਂ $\fn{EndSeq}(p) = (p)_{(p)_0+1}$ ਤੋਂ ਉਸਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਮਿਲਦੀ ਹੈ ਅਤੇ $\fn{LastRule}(p) = (p)_{(p)_0+2}$ ਤੋਂ ਉਸਦੇ ਆਖ਼ਰੀ ਨਿਯਮ ਦਾ ਕੋਡ। ਗੁਣ $\fn{Sequent}(s)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+\]
+ਇਹ ਗੁਣ $s$ ਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $s$, !![obl]{sentence}s ਤੋਂ ਬਣੇ ਕਿਸੇ ਸੀਕਵੈਂਟ ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ। ਕੁਝ ਕੰਮ ਇਸ ਤੋਂ ਕਿਤੇ ਔਖੇ ਹਨ। ਅਸੀਂ ਘੱਟੋ-ਘੱਟ ਇਹਨਾਂ ਨੂੰ ਕਰਨ ਦਾ ਖਾਕਾ ਦੇਵਾਂਗੇ। ਟੀਚਾ ਇਹ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸੰਬੰਧ ``$\pi$, $\Gamma$ ਤੋਂ~$!A$ ਦਾ ਇੱਕ !!{derivation} ਹੈ'', $\pi$ ਅਤੇ~$!A$ ਦੀਆਂ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਦਾ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਸੰਬੰਧ ਹੈ।
+\end{explain}
+
+\begin{prop}\ollabel{prop:followsby}
+ਗੁਣ $\fn{Correct}(p)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ। ਇਹ ਗੁਣ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਗੋਡਲ ਸੰਖਿਆ~$p$ ਵਾਲੇ !![obl]{derivation}~$\pi$ ਦਾ ਆਖ਼ਰੀ ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ !!{sentence}~$!A$ ਹੈ ਕਿ $\Gamma \Sequent \Delta$ ਅਸਲ ਵਿੱਚ $!A
+  \Sequent !A$ ਹੈ, ਜਾਂ ਅਜਿਹਾ ਇੱਕ ਪਦ~$t$ ਹੈ ਕਿ $\Gamma \Sequent
+  \Delta$ ਅਸਲ ਵਿੱਚ $\emptyset \Sequent \eq[t][t]$ ਹੈ, ਤਾਂ $\Gamma \Sequent \Delta$ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੈ। ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਵਿੱਚ, $\fn{InitSeq}(s)$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+\begin{align*}
+  \bexists{x < s}{} (\fn{Sent}(x) & \land
+  s = \tuple{\tuple{x},\tuple{x}})
+  \lor {}\\
+  \bexists{t<s}{} (\fn{Term}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
+  \end{align*}
+
+ਸਾਨੂੰ ਇਹ ਵੀ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਹਰੇਕ ਨਿਯਮ~$R$ ਲਈ ਸੰਬੰਧ $\fn{FollowsBy}_R(p)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ। ਇਹ ਸੰਬੰਧ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $p$, !![obl]{derivation}~$\pi$ ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ ਅਤੇ~$\pi$ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{derivation}s ਤੋਂ~$\pi$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਨਿਯਮ~$R$ ਦੀ ਠੀਕ ਵਰਤੋਂ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+
+ਇੱਕ ਸੌਖੀ ਸਥਿਤੀ \RightR{\land} ਨਿਯਮ ਦੀ ਹੈ। ਜੇਕਰ $\pi$ ਅਜਿਹੇ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ $\RightR{\land}$ ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੈ, ਤਾਂ ਇਹ ਇਸ ਤਰ੍ਹਾਂ ਦਿੱਸਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+
+    \RightLabel{\RightR\land}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+ਸੋ !![obl]{derivation} $\pi$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ $\RightR{\land}$ ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ !![obl]{sentence}s ਦੇ ਅਜਿਹੇ ਅਨੁਕ੍ਰਮ $\Gamma$ ਅਤੇ $\Delta$ ਅਤੇ ਅਜਿਹੇ ਦੋ !!{sentence}s $!A$ ਅਤੇ~$!B$ ਹਨ ਕਿ $\pi_1$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, !A$ ਹੈ, $\pi_2$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, !B$ ਹੈ ਅਤੇ $\pi$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, !A \land !B$ ਹੈ। ਹੁਣ ਅਸੀਂ ਸਿਰਫ਼ ਇਹ ਗੱਲ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਵਿੱਚ ਕਹਿਣੀ ਹੈ। ਜੇਕਰ $s = \Gn{\Gamma \Sequent \Delta}$ ਹੈ, ਤਾਂ $(s)_0 =
+  \Gn{\Gamma}$ ਅਤੇ $(s)_1 = \Gn{\Delta}$ ਹਨ। ਸੋ $\fn{FollowsBy}_{\RightR{\land}}(p)$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+\begin{align*}
+& \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
+& \qquad \fn{EndSequent}(p) = 
+  \tuple{g, d \concat 
+    \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
+& \qquad \fn{EndSequent}((p)_1) = \tuple{g, d \concat \tuple{a}} \land {}\\
+& \qquad \fn{EndSequent}((p)_2) = \tuple{g, d \concat \tuple{b}} \land {}\\
+& \qquad (p)_0 = 2 \land \fn{LastRule}(p) = 10.
+\end{align*}
+ਵੱਖ-ਵੱਖ ਲਾਈਨਾਂ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਇਹ ਕਹਿੰਦੀਆਂ ਹਨ: ``ਅਜਿਹਾ ਇੱਕ ਅਨੁਕ੍ਰਮ~($\Gamma$) ਹੈ ਜਿਸਦੀ ਗੋਡਲ ਸੰਖਿਆ~$g$ ਹੈ, ਇੱਕ ਅਨੁਕ੍ਰਮ~($\Delta$) ਹੈ ਜਿਸਦੀ ਗੋਡਲ ਸੰਖਿਆ~$d$ ਹੈ, ਇੱਕ !!{formula}~($!A$) ਹੈ ਜਿਸਦੀ ਗੋਡਲ ਸੰਖਿਆ~$a$ ਹੈ, ਅਤੇ ਇੱਕ !!{formula}~($!B$) ਹੈ ਜਿਸਦੀ ਗੋਡਲ ਸੰਖਿਆ~$b$ ਹੈ।'' ਇਹਨਾਂ ਲਈ ``$\pi$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, !A
+\land !B$ ਹੈ'', ``$\pi_1$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta,
+!A$ ਹੈ'', ``$\pi_2$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, !B$ ਹੈ'', ਅਤੇ ``$\pi$ ਦੇ ਦੋ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-ਨਿਗਮਨ ਹਨ ਅਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਆਖ਼ਰੀ ਨਿਯਮ $\RightR\land$ ਹੈ, ਜਿਸਦਾ ਨੰਬਰ~$10$ ਹੈ।''
+
+ਨਿਗਮਨ~$\pi$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ $\RightR\lexists$ ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹੇ ਅਨੁਕ੍ਰਮ $\Gamma$ ਅਤੇ $\Delta$, ਅਜਿਹਾ !!{formula}~$!A$, ਅਜਿਹਾ ਚਲ~$x$ ਅਤੇ ਅਜਿਹਾ ਪਦ~$t$ ਹਨ ਕਿ $\pi$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, \lexists[x][!A]$ ਹੈ ਅਤੇ $\pi_1$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta,
+\Subst{!A}{t}{x}$ ਹੈ। ਸੋ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਵਿੱਚ, $\fn{FollowsBy}_{\RightR\lexists}(p)$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+\begin{align*}
+  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
+  & \qquad \fn{EndSequent}(p) = 
+  \tuple{
+    g,
+    d \concat \tuple{\Gn{\lexists} \concat x \concat a}
+  } \land {}\\
+  & \qquad \fn{EndSequent}((p)_1) = 
+  \tuple{
+    g,
+    d \concat \tuple{\fn{Subst}(a, t, x)}
+  } \land {}\\
+  & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
+\end{align*}
+ਫਿਰ ਅਸੀਂ $\fn{Correct}(p)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+\begin{multline*}
+  \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\ 
+  [(\fn{LastRule}(p) = 1 \land 
+  \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
+  (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
+  (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
+\end{multline*}
+ਪਹਿਲੀ ਲਾਈਨ ਇਹ ਪੱਕਾ ਕਰਦੀ ਹੈ ਕਿ~$d$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਅਸਲ ਵਿੱਚ !![obl]{sentence}s ਤੋਂ ਬਣਿਆ ਸੀਕਵੈਂਟ ਹੈ। ਆਖ਼ਰੀ ਲਾਈਨ ਉਸ ਸਥਿਤੀ ਲਈ ਹੈ ਜਿੱਥੇ $p$ ਸਿਰਫ਼ ਇੱਕ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[inc][art][plk]{prop:followsby} ਵਾਂਗ ਹੇਠਲੇ ਗੁਣਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿਓ:
+\begin{enumerate}
+\item $\fn{FollowsBy}_{\Cut}(p)$,
+\item $\fn{FollowsBy}_{\LeftR\lif}(p)$,
+\item $\fn{FollowsBy}_{\eq}(p)$,
+\item $\fn{FollowsBy}_{\RightR{\lforall}}(p)$।
+\end{enumerate}
+ਆਖ਼ਰੀ ਗੁਣ ਲਈ ਤੁਹਾਨੂੰ ਇਹ ਵੀ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਤੁਸੀਂ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਢੰਗ ਨਾਲ ਜਾਂਚ ਸਕਦੇ ਹੋ ਕਿ ਗੋਡਲ ਸੰਖਿਆ~$p$ ਵਾਲੇ !![obl]{derivation} ਦਾ ਆਖ਼ਰੀ ਕਦਮ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਇਹ ਸ਼ਰਤ ਕਹਿੰਦੀ ਹੈ ਕਿ ਨਿਯਮ $\RightR{\lforall}$ ਦਾ ਆਈਗਨ-ਚਲ~$a$ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।
+\end{prob}
+
+
+\begin{prop}
+\ollabel{prop:deriv}
+ਸੰਬੰਧ $\fn{Deriv}(p)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ। ਇਹ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ $p$ ਕਿਸੇ ਸਹੀ !![obl]{derivation}~$\pi$ ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ !![obl]{derivation}~$\pi$ ਦੇ ਹਰੇਕ ਕਦਮ ਵਿੱਚ ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੈ, ਭਾਵ ਜੇਕਰ ਉਸਦੇ ਹਰੇਕ ਉਪ-!![obl]{derivation} ਵਿੱਚ ਆਖ਼ਰੀ ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਹੈ, ਤਾਂ ਉਹ ਸਹੀ ਹੈ। ਸੋ $\fn{Deriv}(d)$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+\[
+  \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
+  \]
+\end{proof}
+
+
+\begin{prop}
+ਮੰਨ ਲਓ $\Gamma$, !![obl]{sentence}s ਦਾ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਸਮੂਹ ਹੈ। ਤਾਂ ਸੰਬੰਧ $\Prf[\Gamma](x, y)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ, ਜੋ ਇਹ ਕਹਿੰਦਾ ਹੈ: ``$x$ ਅਜਿਹੇ !![obl]{derivation}~$\pi$ ਦਾ ਕੋਡ ਹੈ ਜੋ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ $\Gamma_0 \subseteq \Gamma$ ਲਈ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ ਕੱਢਦਾ ਹੈ, ਅਤੇ $y$, ਵਾਕ~$!A$ ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ।''
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਵਿਧੇਅ~$R_\Gamma(y)$ ਇਹ ਕਹਿੰਦਾ ਹੈ ਕਿ ``$y \in \Gamma$''। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Prf[\Gamma](x, y)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ। ਇਹ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $y$ ਇੱਕ ਵਾਕ~$!A$ ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ ਅਤੇ $x$, ਪ੍ਰਣਾਲੀ $\Log{LK}$ ਦੇ ਇੱਕ ਅਜਿਹੇ !![obl]{derivation} ਦਾ ਕੋਡ ਹੈ ਜਿਸਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ ਹੈ।
+
+ਪਿਛਲੇ ਸਾਧਯ ਤੋਂ ਗੁਣ $\fn{Deriv}(x)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ। ਇਹ ਗੁਣ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x$, ਪ੍ਰਣਾਲੀ $\Log{LK}$ ਵਿੱਚ ਸਹੀ !![obl]{derivation}~$\pi$ ਦਾ ਕੋਡ ਹੈ। ਜੇਕਰ $x$ ਅਜਿਹਾ ਕੋਡ ਹੈ, ਤਾਂ $\fn{EndSequent}(x)$, ਨਿਗਮਨ~$\pi$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ ਕੋਡ ਹੈ। ਇਸ ਲਈ $(\fn{EndSequent}(x))_0$ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੇ ਖੱਬੇ ਹਿੱਸੇ ਦਾ ਕੋਡ ਹੈ ਅਤੇ $(\fn{EndSequent}(x))_1$ ਸੱਜੇ ਹਿੱਸੇ ਦਾ। ਸੋ ``ਨਿਗਮਨ~$\pi$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ ਸੱਜਾ ਹਿੱਸਾ~$!A$ ਹੈ'' ਨੂੰ ਅਸੀਂ $\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 =
+x$ ਵਜੋਂ ਕਹਿ ਸਕਦੇ ਹਾਂ। ਸਪਸ਼ਟ ਹੈ ਕਿ $\pi$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ ਖੱਬਾ ਹਿੱਸਾ ਆਪਣੇ ਆਪ ਸੀਮਿਤ ਹੈ। ਅਸੀਂ ਸਿਰਫ਼ ਇਹ ਕਹਿਣਾ ਹੈ ਕਿ ਉਸਦਾ ਹਰੇਕ ਵਾਕ~$\Gamma$ ਵਿੱਚ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਅਸੀਂ $\Prf[\Gamma](x, y)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਦੇ ਸਕਦੇ ਹਾਂ:
+\begin{align*}
+&
+\fn{Deriv}(x) \land {} \\
+& \bforall{i <
+  \len{(\fn{EndSequent}(x))_0}}{R_\Gamma(((\fn{EndSequent}(x))_0)_i)} \land {}\\
+& \len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = y.
+\end{align*}
+\end{proof}
+
+\end{document}

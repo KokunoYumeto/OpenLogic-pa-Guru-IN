@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: tableaux
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{tab}{ਟੈਬਲੋ}}
+      {\olchapter{pl}{tab}{ਟੈਬਲੋ}}
+
+\begin{editorial}
+ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਨਿਸ਼ਾਨ ਵਾਲੇ ਐਨਾਲਿਟਿਕ ਟੈਬਲੋਆਂ ਦੀ ਇੱਕ ਪ੍ਰਣਾਲੀ ਪੇਸ਼ ਕਰਦੇ ਹਾਂ।
+
+ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ ਵਜੋਂ ਟੈਬਲੋਆਂ ਨਾਲ ਜੁੜੀ ਸਮੱਗਰੀ ਸ਼ਾਮਲ ਕਰਨ ਜਾਂ ਛੱਡਣ ਲਈ ``prfTab'' ਟੈਗ ਵਰਤੋ।
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{%
+  \olimport{quantifier-rules}
+}{}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{%
+  \olimport{identity}
+  \olimport{soundness-identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

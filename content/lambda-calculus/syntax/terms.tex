@@ -1,0 +1,32 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{syn}{trm}
+\olsection{ਪਦ}
+
+ਲੈਮਡਾ ਕੈਲਕੁਲਸ ਦੇ ਪਦ ਅਸੀਂ ਅਨੰਤ ਚਲਾਂ $\Obj{v_0}$, $\Obj{v_1}$, \dots, ਚਿੰਨ੍ਹ~``$\lambd$'' ਅਤੇ ਬਰੈਕਟਾਂ ਤੋਂ ਆਗਮਨ ਨਾਲ ਬਣਾਉਂਦੇ ਹਾਂ। ਅਸੀਂ $x$, $y$, $z$, \dots{} ਚਲਾਂ ਲਈ, ਅਤੇ $M$, $N$, $P$, \dots{} ਪਦਾਂ ਲਈ ਵਰਤਾਂਗੇ।
+
+\begin{defn}[ਪਦ] \ollabel{defn:term}
+ਲੈਮਡਾ ਕੈਲਕੁਲਸ ਦੇ \emph{ਪਦਾਂ} (terms) ਦੇ ਸਮੂਹ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+  \item \ollabel{defn:term-var} ਜੇਕਰ $x$ ਇੱਕ ਚਲ ਹੈ, ਤਾਂ $x$ ਇੱਕ ਪਦ ਹੈ।
+  \item \ollabel{defn:term-abs} ਜੇਕਰ $x$ ਇੱਕ ਚਲ ਹੈ ਅਤੇ $M$ ਇੱਕ ਪਦ ਹੈ, ਤਾਂ $(\lambd[x][M])$ ਇੱਕ ਪਦ ਹੈ।
+  \item \ollabel{defn:term-app} ਜੇਕਰ $M$ ਅਤੇ $N$ ਦੋਵੇਂ ਪਦ ਹਨ, ਤਾਂ $(MN)$ ਇੱਕ ਪਦ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+ਜੇਕਰ ਪਦ $(\lambd[x][M])$ ਨੂੰ \olref{defn:term-abs} ਅਨੁਸਾਰ ਬਣਾਈਏ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਉਹ \emph{ਐਬਸਟ੍ਰੈਕਸ਼ਨ} (abstraction) ਨਾਲ ਬਣਿਆ ਹੈ। ਲਿਖਤ $\lambd[x]$ ਵਿੱਚ $x$ ਨੂੰ \emph{!!{parameter}} (parameter) ਕਹਿੰਦੇ ਹਨ। \olref{defn:term-app} ਅਨੁਸਾਰ ਬਣਿਆ ਪਦ $(MN)$ ਇੱਕ \emph{ਐਪਲੀਕੇਸ਼ਨ} (application) ਦਾ ਨਤੀਜਾ ਹੈ।
+
+ਉੱਪਰ ਜਿਹਨਾਂ ਪਦਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਹੈ, ਉਹਨਾਂ ਵਿੱਚ ਬਰੈਕਟਾਂ ਪੂਰੀਆਂ ਲੱਗੀਆਂ ਹਨ। ਇਸ ਨਾਲ ਲਿਖਣਾ ਕਾਫ਼ੀ ਔਖਾ ਹੋ ਸਕਦਾ ਹੈ, ਜਿਵੇਂ ਪਦ $(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ। ਅਸੀਂ ਬਰੈਕਟਾਂ ਤੋਂ ਬਚਣ ਲਈ ਲਿਖਣ ਦੇ ਕੁਝ ਤੈਅ ਤਰੀਕੇ ਵਰਤਾਂਗੇ। ਪਰ ਰਸਮੀ ਪਰਿਭਾਸ਼ਾ ਨਾਲ ਇਹ ਪਤਾ ਕਰਨਾ ਸੌਖਾ ਹੈ ਕਿ ਕੋਈ ਪਦ \olref{defn:term} ਅਨੁਸਾਰ ਕਿਵੇਂ ਬਣਦਾ ਹੈ। ਉਦਾਹਰਣ ਵਜੋਂ, ਪਦ $(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$ ਬਣਾਉਣ ਦਾ ਆਖ਼ਰੀ ਕਦਮ ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਹੀ ਹੋ ਸਕਦਾ ਹੈ, ਜਿਸਦਾ !!{parameter}~$x$ ਹੈ। ਇਹ ਪਦ $((\lambd[x][x])(\lambd[x][(xx)]))$ ਤੋਂ ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਨਾਲ ਬਣਦਾ ਹੈ, ਅਤੇ ਉਹ ਪਦ ਦੋ ਪਦਾਂ ਦੀ ਐਪਲੀਕੇਸ਼ਨ ਹੈ। ਉਹਨਾਂ ਦੋਹਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਪਦ ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਨਾਲ ਬਣਿਆ ਹੈ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ।
+
+\begin{prob}
+ਦੱਸੋ ਕਿ ਪਦ $(\lambd[g][((\lambd[x][(g (x x))])
+  (\lambd[x][(g (x x))]))])$ ਕਿਵੇਂ ਬਣਦਾ ਹੈ।
+\end{prob}
+
+\end{document}

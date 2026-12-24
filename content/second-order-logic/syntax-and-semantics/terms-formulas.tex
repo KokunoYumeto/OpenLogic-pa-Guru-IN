@@ -1,0 +1,56 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: terms-formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{syn}{frm}
+
+\olsection{ਪਦ ਅਤੇ \printtoken{P}{formula}}
+
+ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਾਂਗ, ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੇ ਵਿਅੰਜਕ ਵੀ ਇੱਕ ਬੁਨਿਆਦੀ ਚਿੰਨ੍ਹ-ਭੰਡਾਰ ਤੋਂ ਬਣਦੇ ਹਨ। ਇਸ ਚਿੰਨ੍ਹ-ਭੰਡਾਰ ਵਿੱਚ \emph{!!{variable}s}, \emph{!!{constant}s}, \emph{!!{predicate}s} ਅਤੇ ਕਦੇ-ਕਦੇ \emph{!!{function}s} ਹੁੰਦੇ ਹਨ। ਇਹਨਾਂ ਦੇ ਨਾਲ ਤਾਰਕਿਕ ਸੰਯੋਜਕ, ਪਰਿਮਾਣਵਾਚਕ ਅਤੇ ਬਰੈਕਟਾਂ ਤੇ ਕਾਮਿਆਂ ਵਰਗੇ ਵਿਰਾਮ-ਚਿੰਨ੍ਹ ਲੈ ਕੇ ਅਸੀਂ \emph{ਪਦ} ਅਤੇ \emph{!!{formula}s} ਬਣਾਉਂਦੇ ਹਾਂ। ਫ਼ਰਕ ਇਹ ਹੈ ਕਿ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਚੀਜ਼ਾਂ ਵਾਲੇ ਚਲਾਂ ਤੋਂ ਇਲਾਵਾ ਸੰਬੰਧ-ਚਲ ਅਤੇ ਫਲਨ-ਚਲ ਵੀ ਹੁੰਦੇ ਹਨ, ਅਤੇ ਇਹਨਾਂ 'ਤੇ ਪਰਿਮਾਣਵਾਚਕ ਲਾ ਸਕਦੇ ਹਾਂ। ਸੋ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਸਾਰੇ ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ ਹਨ, ਅਤੇ ਨਾਲ ਇਹ ਵੀ ਹਨ:
+
+\begin{enumerate}
+\item ਥਾਵਾਂ ਦੀ ਹਰੇਕ ਗਿਣਤੀ~$n$ ਲਈ ਦੂਜੇ ਦਰਜੇ ਦੇ ਸੰਬੰਧ-!![obl]{variable}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ: $\Obj V_0^n$, $\Obj V_1^n$, $\Obj V_2^n$, \dots
+\item ਦੂਜੇ ਦਰਜੇ ਦੇ ਫਲਨ-!![obl]{variable}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ:
+  $\Obj u_0^n$, $\Obj u_1^n$, $\Obj u_2^n$, \dots
+\end{enumerate}
+
+ਜਿਵੇਂ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਚਲਾਂ $\Obj v_i$ ਲਈ ਅਸੀਂ $x$, $y$, $z$ ਨੂੰ ਮੈਟਾ-ਚਲ ਵਜੋਂ ਵਰਤਦੇ ਹਾਂ, ਉਵੇਂ ਹੀ $\Obj V_i^n$ ਲਈ $X$, $Y$, $Z$, ਆਦਿ ਮੈਟਾ-ਚਲ ਵਰਤਾਂਗੇ ਅਤੇ~$\Obj u_i^n$ ਲਈ $u$, $v$, ਆਦਿ।
+
+\begin{explain}
+ਦੂਜੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ ਦੇ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ ਅਸੀਂ ਉਵੇਂ ਹੀ ਦੱਸਦੇ ਹਾਂ ਜਿਵੇਂ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ ਦੇ: ਉਸਦੇ !!{constant}s, !!{function}s ਅਤੇ !!{predicate}s ਇੱਕ-ਇੱਕ ਕਰਕੇ ਲਿਖ ਦਿੰਦੇ ਹਾਂ।
+
+ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ !!{identity}~$\eq$ ਸ਼ਾਮਲ ਹੁੰਦੀ ਹੈ। ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਜੇ ਕੋਈ ਦਿਲਚਸਪ ਗੱਲ ਕਹਿਣੀ ਹੈ, ਤਾਂ ਭਾਸ਼ਾ~$\Lang{L}$ ਦੇ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹਨ। ਬੇਸ਼ੱਕ, ਅਜਿਹੇ !!{sentence}s ਵੀ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਕੋਈ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ ਨਹੀਂ ਵਰਤਿਆ ਜਾਂਦਾ, ਪਰ ਸਿਰਫ਼~$\eq$ ਨਾਲ ਕੋਈ ਦਿਲਚਸਪ ਗੱਲ ਕਹਿਣੀ ਔਖੀ ਹੈ। ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਸਾਡੇ ਕੋਲ ਸੰਬੰਧ-ਚਲਾਂ ਅਤੇ ਫਲਨ-ਚਲਾਂ ਦੀ ਕੋਈ ਹੱਦ ਨਹੀਂ। ਇਸ ਲਈ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹਾਂ ਦਾ ਕੋਈ ਖ਼ਾਸ ਭੰਡਾਰ ਲਏ ਬਿਨਾਂ ਵੀ ਅਸੀਂ ਉਹ ਹਰ ਗੱਲ ਕਹਿ ਸਕਦੇ ਹਾਂ ਜੋ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਕਹਿ ਸਕਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{defn}[ਦੂਜੇ ਦਰਜੇ ਦੇ ਪਦ]
+ਭਾਸ਼ਾ~$\Lang L$ ਦੇ \emph{ਦੂਜੇ ਦਰਜੇ ਦੇ ਪਦਾਂ} (second-order terms) ਦੇ ਸਮੂਹ $\TrmSOL[L]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ \olref[fol][syn][frm]{defn:terms} ਵਿੱਚ ਇਹ ਮੱਦ ਜੋੜਦੇ ਹਾਂ:
+\begin{enumerate}
+\item ਜੇਕਰ $u$, $n$ ਥਾਵਾਂ ਵਾਲਾ ਫਲਨ-ਚਲ ਹੈ ਅਤੇ $t_1$, \dots, $t_n$ ਪਦ ਹਨ, ਤਾਂ $\Atom{u}{t_1, \ldots, t_n}$ ਇੱਕ ਪਦ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ਸੋ ਦੂਜੇ ਦਰਜੇ ਦਾ ਪਦ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਪਦ ਵਰਗਾ ਹੀ ਦਿਸਦਾ ਹੈ। ਫ਼ਰਕ ਸਿਰਫ਼ ਇਹ ਹੈ ਕਿ ਜਿੱਥੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਪਦ ਵਿੱਚ !!{function}~$\Obj{f^n_i}$ ਹੈ, ਉੱਥੇ ਦੂਜੇ ਦਰਜੇ ਦੇ ਪਦ ਵਿੱਚ ਉਸਦੀ ਥਾਂ ਫਲਨ-ਚਲ~$\Obj{u^n_i}$ ਹੋ ਸਕਦਾ ਹੈ।
+\end{explain}
+
+\begin{defn}[ਦੂਜੇ ਦਰਜੇ ਦੇ \usetoken{s}{formula}]
+ਭਾਸ਼ਾ~$\Lang L$ ਦੇ \emph{ਦੂਜੇ ਦਰਜੇ ਦੇ !![obl]{formula}s} (second-order formulas) ਦੇ ਸਮੂਹ~$\FrmSOL[L]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ \olref[fol][syn][frm]{defn:formulas} ਵਿੱਚ ਇਹ ਮੱਦਾਂ ਜੋੜਦੇ ਹਾਂ:
+\begin{enumerate}
+\item ਜੇਕਰ $X$, $n$ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ-ਚਲ ਹੈ ਅਤੇ $t_1$, \dots,
+  $t_n$ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਦੂਜੇ ਦਰਜੇ ਦੇ ਪਦ ਹਨ, ਤਾਂ $\Atom{X}{t_1,\ldots, t_n}$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।
+
+\tagitem{prvAll}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ ਅਤੇ $u$ ਫਲਨ-ਚਲ ਹੈ, ਤਾਂ $\lforall[u][!A]$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvAll}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ ਅਤੇ $X$ ਸੰਬੰਧ-ਚਲ ਹੈ, ਤਾਂ $\lforall[X][!A]$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvEx}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ ਅਤੇ $u$ ਫਲਨ-ਚਲ ਹੈ, ਤਾਂ $\lexists[u][!A]$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvEx}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ ਅਤੇ $X$ ਸੰਬੰਧ-ਚਲ ਹੈ, ਤਾਂ $\lexists[X][!A]$ ਇੱਕ !!{formula} ਹੈ।}{}
+\end{enumerate}
+\end{defn}
+
+\end{document}

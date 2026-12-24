@@ -1,0 +1,104 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-N2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nat}{tni}
+
+\olsection{\Log{N2} ਤੋਂ \Log{G2} ਵਿੱਚ ਅਨੁਵਾਦ}
+
+\begin{prop}\ollabel{prop:N2-to-G2}
+ਜੇਕਰ $\Log{N2c}\ (\Log{N2i}) \Proves
+\Gamma \Sequent !A$, ਤਾਂ $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+\Sequent \Delta$ ਹੈ। ਇੱਥੇ $\Gamma'$ ਉਹਨਾਂ !![obl]{formula}s ਦਾ ਬਹੁ-ਸਮੂਹ ਹੈ ਜਿਹੜਾ $\Gamma$ ਤੋਂ ਲੇਬਲ ਹਟਾ ਕੇ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ $!A$,~$\lfalse$ ਨਹੀਂ ਹੈ, ਤਾਂ $\Delta = \{!A\}$ ਹੈ, ਅਤੇ ਜੇਕਰ ਹੈ, ਤਾਂ $\Delta = \emptyset$ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਸਬੂਤ ਫਿਰ $\Gamma \Sequent !A$ ਦੇ !![obl]{proof}~$\delta$ ਦੀ ਉਚਾਈ 'ਤੇ ਆਗਮਨ ਨਾਲ ਹੈ। ਜੇਕਰ $\delta$ ਸਵੈ-ਸਿੱਧ $x:!A \Sequent !A$ ਹੈ, ਤਾਂ $\pi$ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਸਵੈ-ਸਿੱਧ $!A \Sequent !A$ ਹੈ, ਜਾਂ ਜੇਕਰ $!A \ident \lfalse$ ਹੈ, ਤਾਂ $\lfalse \Sequent \ $ ਹੈ।
+
+ਜੇਕਰ $\delta$ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਸਥਿਤੀਆਂ ਵੰਡਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਜੇਕਰ $R$, \Intro{\lif} ਹੈ, ਉਸਦਾ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ $!B \lif !C$ ਹੈ, ਅਤੇ $x:!B$ ਅਧਾਰ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਹੈ ਪਰ ਸਿੱਟੇ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਨਹੀਂ, ਤਾਂ $\delta$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $!B, \Gamma'
+  \Sequent !C$ ਦਾ ਇੱਕ !!{proof}~$\pi_1$ ਮਿਲਦਾ ਹੈ (ਜਾਂ ਜੇਕਰ $!C \ident \lfalse$ ਹੈ, ਤਾਂ $!B, \Gamma'
+  \Sequent \ $ ਦਾ)। ਇਸ ਤੋਂ~\RightR{\lif} ਵਰਤ ਕੇ ਸਾਨੂੰ $\pi$ ਮਿਲਦਾ ਹੈ (ਜੇਕਰ $!C \ident \lfalse$ ਹੈ, ਤਾਂ ਪਹਿਲਾਂ \RightR{\Weakening} ਵਰਤਦੇ ਹਾਂ)।
+  \item ਜੇਕਰ $R$, \Intro{\lif} ਹੈ, ਪਰ $x:!B$ ਅਧਾਰ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਤਾਂ $\delta$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma'
+  \Sequent !C$ ਦਾ ਇੱਕ !!{proof}~$\pi_1$ ਮਿਲਦਾ ਹੈ। ਇਸ ਤੋਂ~$!B$ ਨਾਲ \LeftR{\Weakening} ਅਤੇ ਫਿਰ~\RightR{\lif} ਵਰਤ ਕੇ ਸਾਨੂੰ $\pi$ ਮਿਲਦਾ ਹੈ।
+  \item ਜੇਕਰ $R$, \Elim{\lif} ਹੈ, ਤਾਂ $\delta$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$\Gamma_2 \fCenter !B$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  ਇੱਥੇ $\Gamma = \Gamma_1 \cup \Gamma_2$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma_1' \Sequent !B \lif !A$ ਦਾ !!{proof} $\pi_1$ ਅਤੇ $\Gamma_2' \Sequent !B$ ਦਾ !!{proof} $\pi_2$ ਮਿਲਦਾ ਹੈ। ਸਾਨੂੰ !!{proof}~$\pi$ ਇਉਂ ਮਿਲਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter !B$
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter !A$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਬਹੁ-ਸਮੂਹ $\Gamma_1' \cup \Gamma_2'$, ਬਹੁ-ਸਮੂਹ $\Gamma' =
+  (\Gamma_1 \cup \Gamma_2)'$ ਦੇ ਬਰਾਬਰ ਨਾ ਹੋਵੇ: ਮਿਸਾਲ ਵਜੋਂ, ਜੇਕਰ $\Gamma_1$ ਅਤੇ $\Gamma_2$ ਦੋਹਾਂ ਵਿੱਚ $x:!C$ ਹੈ, ਤਾਂ $\Gamma_1' \cup \Gamma_2'$ ਵਿੱਚ $!C$ ਦੀਆਂ ਦੋ ਕਾਪੀਆਂ ਹਨ, ਪਰ $(\Gamma_1 \cup \Gamma_2)'$ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ ਕਾਪੀ ਹੈ। ਅਸੀਂ ਢੁਕਵੇਂ \LeftR{\Contraction} ਕਦਮ ਜੋੜ ਕੇ ਇਹ ਠੀਕ ਕਰ ਸਕਦੇ ਹਾਂ।
+
+  ਜੇਕਰ $!A \ident \lfalse$ ਹੈ, ਤਾਂ $\delta_2$ 'ਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਵਰਤਣ ਨਾਲ $\Gamma_2' \Sequent \ $ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ। ਇਸ ਤੋਂ ਢੁਕਵੇਂ \LeftR{\Weakening} ਕਦਮ ਅਤੇ~$!A$ ਨਾਲ ਇੱਕ \RightR{\Weakening} ਕਦਮ ਜੋੜ ਕੇ ਸਾਨੂੰ !!{proof}~$\pi$ ਮਿਲ ਸਕਦਾ ਹੈ।
+\item ਜੇਕਰ $R$, \FalseCl{} ਹੈ, ਤਾਂ $\delta$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x: \lnot !A, \Gamma \fCenter \lfalse$
+  \RightLabel{\FalseCl}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof
+  \]
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\lnot !A,
+  \Gamma' \Sequent \ $ ਦਾ ਇੱਕ !!{proof} $\pi_1$ ਹੈ। ਅਸੀਂ !!{proof}~$\pi$ ਨੂੰ ਇਉਂ ਲੈਂਦੇ ਹਾਂ:
+\[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$x: \lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]
+\end{enumerate}
+ਧਿਆਨ ਦਿਓ ਕਿ ਸਿਰਫ਼ \FalseCl{} ਦੇ ਅਨੁਵਾਦ ਨਾਲ ਹੀ ਅਜਿਹਾ !!{proof}~$\pi$ ਮਿਲਦਾ ਹੈ ਜਿਸਦੇ ਸੱਜੇ ਪਾਸੇ ਇੱਕ ਤੋਂ ਵੱਧ !!{formula}s ਹਨ। ਭਾਵ~\Log{N2i} ਦੇ ਇੱਕ !![obl]{proof} ਦਾ ਅਨੁਵਾਦ \Log{G2i}-!!{proof} ਹੈ।
+\end{proof}
+
+\end{document}

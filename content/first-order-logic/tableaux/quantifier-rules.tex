@@ -1,0 +1,81 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{tab}{qrl}
+
+\olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਨਿਯਮ}
+
+\subsection{$\lforall$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\forall}}
+\UnaryInfC{\sFmla{\True}{!A(t)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lforall}}
+\UnaryInfC{\sFmla{\False}{!A(a)}}
+\DisplayProof
+\end{defish}
+
+\TRule{\True}{\lforall} ਵਿੱਚ $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ (ਭਾਵ ਅਜਿਹਾ ਪਦ ਜਿਸ ਵਿੱਚ ਕੋਈ ਵੀ ਚਲ ਨਹੀਂ)। \TRule{\False}{\lforall} ਵਿੱਚ~$a$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ \TRule{\False}{\lforall} ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਸ਼ਾਖਾ ਵਿੱਚ ਕਿਤੇ ਵੀ ਨਹੀਂ ਆਉਣਾ ਚਾਹੀਦਾ। ਅਸੀਂ $a$ ਨੂੰ \TRule{\False}{\forall} ਕਦਮ ਦਾ \emph{ਆਈਗਨ-ਚਲ} (eigenvariable) ਕਹਿੰਦੇ ਹਾਂ।\footnote{ਉੱਪਰਲੇ ਨਿਯਮ ਵਿੱਚ $a$ ਇੱਕ !!{constant} ਹੈ, ਫਿਰ ਵੀ ਅਸੀਂ ``ਆਈਗਨ-ਚਲ'' ਸ਼ਬਦ ਵਰਤਦੇ ਹਾਂ। ਇਸਦੇ ਇਤਿਹਾਸਕ ਕਾਰਨ ਹਨ।}
+
+\subsection{$\lexists$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\lexists}}
+\UnaryInfC{\sFmla{\True}{!A(a)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lexists}}
+\UnaryInfC{\sFmla{\False}{!A(t)}}
+\DisplayProof
+\end{defish}
+
+ਇੱਥੇ ਵੀ~$t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ ਅਤੇ~$a$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ~\TRule{\True}{\lexists} ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਸ਼ਾਖਾ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਅਸੀਂ $a$ ਨੂੰ \TRule{\True}{\lexists} ਕਦਮ ਦਾ \emph{ਆਈਗਨ-ਚਲ} ਕਹਿੰਦੇ ਹਾਂ।
+
+ਆਈਗਨ-ਚਲ \TRule{\False}{\lforall} ਜਾਂ \TRule{\True}{\lexists} ਕਦਮ ਤੋਂ ਉੱਪਰ ਸ਼ਾਖਾ ਵਿੱਚ ਨਹੀਂ ਆਉਣਾ ਚਾਹੀਦਾ। ਇਸ ਸ਼ਰਤ ਨੂੰ \emph{ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ} (eigenvariable condition) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{explain}
+ਲਿਖਣ ਦਾ ਤੈਅ ਤਰੀਕਾ ਯਾਦ ਕਰੋ: ਜੇਕਰ $!A$ ਅਜਿਹਾ !!{formula} ਹੋਵੇ ਜਿਸ ਵਿੱਚ !!{variable}~$x$ ਮੁਕਤ ਹੈ, ਤਾਂ ਇਹ ਗੱਲ ਦਿਖਾਉਣ ਲਈ ਅਸੀਂ~$!A(x)$ ਲਿਖਦੇ ਹਾਂ। ਇਸੇ ਸੰਦਰਭ ਵਿੱਚ~$\Subst{!A}{t}{x}$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A(t)$ ਲਿਖਦੇ ਹਾਂ। ਸੋ \TRule{\False}{\lexists} ਨਿਯਮ ਨੂੰ ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਵੀ ਲਿਖ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+  \AxiomC{\sFmla{\False}{\lexists[x][!A]}}
+  \RightLabel{\TRule{\False}{\lexists}}
+  \UnaryInfC{\sFmla{\False}{\Subst{!A}{t}{x}}}
+\end{prooftree}
+ਧਿਆਨ ਦਿਓ ਕਿ $t$ ਪਹਿਲਾਂ ਹੀ~$!A$ ਵਿੱਚ ਆ ਸਕਦਾ ਹੈ। ਜਿਵੇਂ, $!A$ ਦੀ ਸ਼ਕਲ~$\Atom{\Obj P}{t,x}$ ਹੋ ਸਕਦੀ ਹੈ। ਇਸ ਲਈ~$ \sFmla{\False}{\lexists[x][\Atom{\Obj P}{t,x}]}$ ਤੋਂ $\sFmla{\False}{\Atom{\Obj
+P}{t,t}}$ ਕੱਢਣਾ~\TRule{\False}{\lexists} ਨਿਯਮ ਦੀ ਠੀਕ ਵਰਤੋਂ ਹੈ। ਪਰ \TRule{\False}{\lforall} ਅਤੇ~\TRule{\True}{\lexists} ਦੀਆਂ ਆਈਗਨ-ਚਲ ਦੀਆਂ ਸ਼ਰਤਾਂ ਮੁਤਾਬਕ !!{constant}~$a$,~$!A$ ਵਿੱਚ ਨਹੀਂ ਆਉਣਾ ਚਾਹੀਦਾ। ਸੋ~$\TRule{\False}{\lforall}$ ਨਾਲ $\sFmla{\False}{\lforall[x][\Atom{\Obj P}{a,x}]}$ ਤੋਂ $\sFmla{\False}{\Atom{\Obj P}{a,a}}$ ਕੱਢਣਾ ਨਿਯਮ ਮੁਤਾਬਕ ਨਹੀਂ ਹੈ।
+\end{explain}
+
+\begin{explain}
+\TRule{\True}{\lforall} ਅਤੇ \TRule{\False}{\lexists} ਵਿੱਚ ਪਦ~$t$ 'ਤੇ ਕੋਈ ਬੰਦਿਸ਼ ਨਹੀਂ। ਦੂਜੇ ਪਾਸੇ, \TRule{\True}{\lexists} ਅਤੇ \TRule{\False}{\lforall} ਨਿਯਮਾਂ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਇਹ ਹੈ ਕਿ !!{constant}~$a$ ਉਸ ਕਦਮ ਤੋਂ ਉੱਪਰ ਦੀਆਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਕਿਤੇ ਵੀ ਨਾ ਆਵੇ। ਪ੍ਰਣਾਲੀ ਦੇ ਭਰੋਸੇਯੋਗ ਹੋਣ ਲਈ ਇਹ ਸ਼ਰਤ ਜ਼ਰੂਰੀ ਹੈ। ਇਸ ਸ਼ਰਤ ਤੋਂ ਬਿਨਾਂ ਹੇਠਲਾ ਰੁੱਖ $\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$ ਲਈ ਬੰਦ !!{tableau} ਹੁੰਦਾ:
+\begin{center}
+\begin{tableau}{}
+  [\sFmla{\False}{\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]}, just=\TAss
+    [\sFmla{\True}{\lexists[x][\formula{A}(x)]},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{\lforall[x][\formula{A}(x)]},
+        just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\formula{A}(a)},
+          just={\TRule{\True}{\lexists}[2]}
+          [\sFmla{\False}{\formula{A}(a)},
+            just={\TRule{\False}{\lforall}[3]}, close]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{center}
+ਪਰ $\lexists[x][\formula{A}(x)] \lif
+\lforall[x][\formula{A}(x)]$ ਵੈਧ ਨਹੀਂ ਹੈ।
+\end{explain}
+
+\end{document}

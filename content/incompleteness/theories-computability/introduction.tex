@@ -1,0 +1,31 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{tcp}{int}
+
+\olsection{ਜਾਣ-ਪਛਾਣ}
+
+\begin{editorial}
+ਇਹ ਸੈਕਸ਼ਨ ਮੁੜ ਲਿਖਣਾ ਚਾਹੀਦਾ ਹੈ।
+\end{editorial}
+
+ਹੁਣ ਤੱਕ ਸਾਨੂੰ ਇਹ ਮਿਲਿਆ ਹੈ:
+\begin{enumerate}
+\item ਇਸ ਗੱਲ ਦੀ ਪਰਿਭਾਸ਼ਾ ਕਿ ਕਿਸੇ ਫਲਨ ਦਾ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਣਾ ਕੀ ਹੈ
+  (\olref[req][int]{defn:representable-fn})
+\item ਇਸ ਗੱਲ ਦੀ ਪਰਿਭਾਸ਼ਾ ਕਿ ਕਿਸੇ ਸੰਬੰਧ ਦਾ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਣਾ ਕੀ ਹੈ
+  (\olref[req][rel]{defn:representing-relations})
+\item ਇੱਕ ਥਿਊਰਮ ਜੋ ਕਹਿੰਦੀ ਹੈ ਕਿ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਏ ਜਾ ਸਕਣ ਵਾਲੇ ਫਲਨ ਠੀਕ ਉਹੀ ਹਨ ਜੋ ਕੰਪਿਊਟੇਬਲ ਹਨ
+  (\olref[req][int]{thm:representable-iff-comp})
+\item ਇੱਕ ਥਿਊਰਮ ਜੋ ਕਹਿੰਦੀ ਹੈ ਕਿ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਏ ਜਾ ਸਕਣ ਵਾਲੇ ਸੰਬੰਧ ਠੀਕ ਉਹੀ ਹਨ ਜੋ ਕੰਪਿਊਟੇਬਲ ਹਨ
+  (\olref[req][rel]{thm:representing-rels})
+\end{enumerate}
+
+ਵਾਕਾਂ ਦੇ ਅਜਿਹੇ ਸਮੂਹ ਨੂੰ {\em ਸਿਧਾਂਤ} (theory) ਕਹਿੰਦੇ ਹਨ ਜੋ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਵੇ। ਨਿਗਮਨ ਲਈ ਬੰਦ (deductively closed) ਹੋਣ ਦਾ ਭਾਵ ਇਹ ਹੈ ਕਿ ਜਦੋਂ ਵੀ $T$ ਵਾਕ $!A$ ਕੱਢਦਾ ਹੈ, ਤਾਂ $!A$ ਸਮੂਹ $T$ ਵਿੱਚ ਹੁੰਦਾ ਹੈ। ਕਿਸੇ ਸਿਧਾਂਤ ਨੂੰ ਸਮਝਣ ਦਾ ਸ਼ਾਇਦ ਸਭ ਤੋਂ ਚੰਗਾ ਢੰਗ ਇਹ ਹੈ: ਵਾਕਾਂ ਦਾ ਇੱਕ ਇਕੱਠ, ਅਤੇ ਨਾਲ ਉਹ ਹਰੇਕ ਗੱਲ ਜੋ ਇਹਨਾਂ ਵਾਕਾਂ ਤੋਂ ਨਿਕਲਦੀ ਹੈ। ਹੁਣ ਤੋਂ ਅਸੀਂ $\Th{Q}$ ਉਸ {\em ਸਿਧਾਂਤ} ਲਈ ਵਰਤਾਂਗੇ ਜਿਸ ਵਿੱਚ \olref[req][int]{sec} ਦੇ ਅੱਠ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਕੱਢੇ ਜਾ ਸਕਣ ਵਾਲੇ ਵਾਕਾਂ ਦਾ ਸਮੂਹ ਹੈ। ਯਾਦ ਕਰੋ ਕਿ ਅਸੀਂ $\Th{Q}$ ਦੇ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਸੰਖਿਆਵਾਂ ਦੇ ਕੋਡ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਜੇ $!A$ ਅਜਿਹਾ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ $!A$ ਦਾ ਕੋਡ ਬਣਨ ਵਾਲੀ ਸੰਖਿਆ ਨੂੰ ਅਸੀਂ $\Gn{!A}$ ਲਿਖਦੇ ਹਾਂ। ਕੋਡ ਬਣਾਉਣ ਦਾ ਇਹ ਤਰੀਕਾ ਧਿਆਨ ਵਿੱਚ ਰੱਖ ਕੇ ਹੁਣ ਅਸੀਂ ਪੁੱਛ ਸਕਦੇ ਹਾਂ ਕਿ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਵੱਖੋ-ਵੱਖਰੇ ਸਮੂਹ ਕੰਪਿਊਟੇਬਲ ਹਨ ਜਾਂ ਨਹੀਂ।
+
+\end{document}

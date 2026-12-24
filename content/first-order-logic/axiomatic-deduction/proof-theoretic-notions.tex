@@ -1,0 +1,107 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{axd}{ptn}}
+      {\olfileid[pa]{pl}{axd}{ptn}}
+
+\olsection{ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ}
+
+\begin{explain}
+ਜਿਵੇਂ ਅਸੀਂ ਅਰਥਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਕਈ ਅਹਿਮ ਗੱਲਾਂ (\iftag{FOL}{ਵੈਧਤਾ}{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ}, ਤਾਰਕਿਕ ਨਤੀਜਾ ਅਤੇ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣਾ) ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਸੀ, ਉਵੇਂ ਹੁਣ ਅਸੀਂ ਉਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ \emph{ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ} (proof-theoretic notions) ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ। ਇਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਗੱਲ ਤੋਂ ਨਹੀਂ ਮਿਲਦੀ ਕਿ !!{sentence}s ਕਿਹੜੀਆਂ !![obl]{structure}s ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ, ਸਗੋਂ ਇਸ ਤੋਂ ਕਿ ਖ਼ਾਸ ਫ਼ਾਰਮੂਲੇ !![obl]{derivability} ਵਾਲੇ ਹਨ ਜਾਂ !![obl]{nonderivability} ਵਾਲੇ। ਇਹ ਇੱਕ ਅਹਿਮ ਖੋਜ ਸੀ ਕਿ ਦੋਹਾਂ ਤਰ੍ਹਾਂ ਦੀਆਂ ਗੱਲਾਂ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ। \emph{ਭਰੋਸੇਯੋਗਤਾ} ਅਤੇ \emph{ਪੂਰਨਤਾ ਦੀਆਂ ਥਿਊਰਮਾਂ} (soundness and completeness theorems) ਇਹੀ ਕਹਿੰਦੀਆਂ ਹਨ।
+\end{explain}
+
+\begin{defn}[!!{derivability}]
+ਜੇਕਰ~$\Gamma$ ਤੋਂ ਅਜਿਹਾ !!{derivation} ਹੈ ਜੋ~$!A$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਤਾਂ !!{formula}~$!A$, $\Gamma$ ਤੋਂ \emph{!!{derivable}} (derivable) ਹੈ। ਇਸਨੂੰ ਅਸੀਂ $\Gamma \Proves !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}[ਥਿਊਰਮਾਂ]
+ਜੇਕਰ ਖਾਲੀ ਸਮੂਹ ਤੋਂ $!A$ ਦਾ !!{derivation} ਹੈ, ਤਾਂ !![obl]{formula}~$!A$ ਨੂੰ \emph{ਥਿਊਰਮ} (theorem) ਕਹਿੰਦੇ ਹਨ। ਜੇਕਰ $!A$ ਥਿਊਰਮ ਹੈ, ਤਾਂ ਅਸੀਂ $\Proves !A$ ਲਿਖਦੇ ਹਾਂ; ਜੇਕਰ ਨਹੀਂ, ਤਾਂ $\Proves/ !A$।
+\end{defn}
+
+\begin{defn}[ਅਵਿਰੋਧੀ ਹੋਣਾ]
+!![obl]{formula}s ਦਾ ਸਮੂਹ $\Gamma$ \emph{ਅਵਿਰੋਧੀ} (consistent) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma\Proves/ \lfalse$ ਹੋਵੇ। ਨਹੀਂ ਤਾਂ ਉਹ \emph{ਸਵੈ-ਵਿਰੋਧੀ} (inconsistent) ਹੈ।
+\end{defn}
+
+\begin{prop}[ਨਿੱਜਵਾਚਕ ਹੋਣਾ]
+\ollabel{prop:reflexivity}
+ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\Gamma \Proves !A$।
+\end{prop}
+
+\begin{proof}
+  ਇਕੱਲਾ !!{formula}~$!A$ ਹੀ~$\Gamma$ ਤੋਂ~$!A$ ਦਾ !!{derivation} ਹੈ।
+\end{proof}
+
+\begin{prop}[ਨਾ ਘਟਣ ਦਾ ਗੁਣ]
+\ollabel{prop:monotonicity}
+ਜੇਕਰ $\Gamma \subseteq \Delta$ ਅਤੇ $\Gamma \Proves !A$, ਤਾਂ $\Delta
+\Proves !A$।
+\end{prop}
+
+\begin{proof}
+$\Gamma$ ਤੋਂ $!A$ ਦਾ ਕੋਈ ਵੀ !!{derivation} ਸਮੂਹ~$\Delta$ ਤੋਂ $!A$ ਦਾ ਵੀ !!{derivation} ਹੈ।
+\end{proof}
+
+\begin{prop}[ਸਕਰਮਕ ਹੋਣਾ]
+\ollabel{prop:transitivity}
+ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\{!A\} \cup \Delta \Proves
+!B$, ਤਾਂ $\Gamma \cup \Delta \Proves !B$।
+\end{prop}
+
+\begin{proof}
+  ਮੰਨ ਲਓ $\{!A\} \cup \Delta \Proves !B$। ਫਿਰ~$\{!A\} \cup
+  \Delta$ ਤੋਂ ਇੱਕ !!{derivation} ਹੈ: $!B_1$, \dots, $!B_l = !B$। ਉਸ !![obl]{derivation} ਦੇ ਕੁਝ ਕਦਮ ਅਜਿਹੇ ਨਿਯਮ ਮੁਤਾਬਕ ਹੋਣਗੇ ਜੋ ਪਹਿਲਾਂ ਆਈ ਲਾਈਨ~$!B_i = !A$ ਨੂੰ ਵਰਤਦਾ ਹੈ। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ,~$\Gamma$ ਤੋਂ~$!A$ ਦਾ !!{derivation} ਹੈ। ਭਾਵ, ਅਜਿਹਾ !!{derivation} ਹੈ:~$!A_1$, \dots, $!A_k = !A$। ਇਸ ਵਿੱਚ ਹਰੇਕ $!A_i$ ਜਾਂ ਤਾਂ ਸਵੈ-ਸਿੱਧ ਹੈ, ਜਾਂ~$\Gamma$ ਦਾ !!{element} ਹੈ, ਜਾਂ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਮੁਤਾਬਕ ਹੈ। ਹੁਣ ਇਹ ਅਨੁਕ੍ਰਮ ਦੇਖੋ:
+\[
+  !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
+  \]
+  ਇਹ $\Gamma \cup \Delta$ ਤੋਂ~$!B$ ਦਾ ਠੀਕ !!{derivation} ਹੈ, ਕਿਉਂਕਿ ਹਰੇਕ $B_i = !A$ ਨੂੰ ਹੁਣ ਉਸੇ ਨਿਯਮ ਨਾਲ ਸਹੀ ਠਹਿਰਾ ਸਕਦੇ ਹਾਂ ਜਿਸ ਨਾਲ~$!A_k = !A$ ਨੂੰ ਸਹੀ ਠਹਿਰਾਇਆ ਸੀ।
+\end{proof}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਇਸਦਾ ਮਤਲਬ ਖ਼ਾਸ ਕਰਕੇ ਇਹ ਹੈ ਕਿ ਜੇ $\Gamma \Proves !A$ ਅਤੇ $!A
+\Proves !B$, ਤਾਂ $\Gamma \Proves !B$। ਇਸ ਤੋਂ ਇਹ ਵੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜੇ $!A_1,
+\dots, !A_n \Proves !B$ ਅਤੇ ਹਰੇਕ~$i$ ਲਈ $\Gamma \Proves !A_i$, ਤਾਂ $\Gamma \Proves !B$।
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ~$!A$ ਲਈ $\Gamma \Proves !A$।
+\end{prop}
+
+\begin{proof}
+ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][axd][ptn]{prop:incons} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][axd][ptn]{prop:incons} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{prop}[ਕੰਪੈਕਟਨੈੱਸ]
+\ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0
+    \subseteq \Gamma$ ਹੈ ਜਿਸ ਲਈ $\Gamma_0 \Proves !A$।
+  \item ਜੇਕਰ~$\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ !![obl]{formula}s ਦਾ ਅਜਿਹਾ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ $!A_1$, \dots,~$!A_n$ ਹੈ ਜਿਸ ਵਿੱਚ $!A \ident !A_n$ ਹੈ। ਇਸ ਵਿੱਚ ਹਰੇਕ $!A_i$ ਜਾਂ ਤਾਂ ਤਾਰਕਿਕ ਸਵੈ-ਸਿੱਧ ਹੈ, ਜਾਂ~$\Gamma$ ਦਾ !!{element} ਹੈ, ਜਾਂ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ ਪਹਿਲੇ !![obl]{formula}s ਤੋਂ ਮਿਲਦਾ ਹੈ। ਉਹਨਾਂ ਸਾਰੇ $!A_i$ ਦਾ ਸਮੂਹ ਲਓ ਜੋ~$\Gamma$ ਵਿੱਚ ਹਨ, ਅਤੇ ਉਸਨੂੰ $\Gamma_0$ ਕਹੋ। ਫਿਰ ਇਹ !!{derivation} ਉਸੇ ਤਰ੍ਹਾਂ~$\Gamma_0$ ਤੋਂ ਵੀ !!{derivation} ਹੈ, ਇਸ ਲਈ $\Gamma_0 \Proves !A$।
+    \item ਇਹ ਖ਼ਾਸ ਸਥਿਤੀ $!A
+      \ident \lfalse$ ਲਈ (1) ਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਹੈ।
+\end{enumerate}
+\end{proof}
+
+\end{document}

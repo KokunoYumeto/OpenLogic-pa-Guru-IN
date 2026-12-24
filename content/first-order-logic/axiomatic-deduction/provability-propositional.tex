@@ -1,0 +1,75 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-propositional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{axd}{ppr}}
+      {\olfileid[pa]{pl}{axd}{ppr}}
+
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕ}
+
+\begin{explain}
+  ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਨਿਗਮਨ ਵਿੱਚ !![obl]{derivability} ਦਾ ਸੰਬੰਧ~$\Proves$ ਇੰਨਾ ਤਾਕਤਵਰ ਹੈ ਕਿ ਇਸ ਨਾਲ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਬਾਰੇ ਕੁਝ ਬੁਨਿਆਦੀ ਗੱਲਾਂ ਸਿੱਧ ਹੋ ਜਾਂਦੀਆਂ ਹਨ, ਜਿਵੇਂ ਕਿ $!A \land !B
+  \Proves !A$ ਅਤੇ $!A, !A \lif !B \Proves !B$ (ਮੋਡਸ ਪੋਨੈਂਸ)। ਇਹਨਾਂ ਗੱਲਾਂ ਦੀ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਿੱਚ ਲੋੜ ਪਵੇਗੀ।
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} ਦੋਵੇਂ ਸੱਚ ਹਨ: $!A \land !B \Proves
+    !A$ ਅਤੇ $!A \land !B \Proves !B$।
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item \olref[prp]{ax:land1} ਅਤੇ \olref[prp]{ax:land2} ਤੋਂ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ।
+  \item \olref[prp]{ax:land3} ਤੋਂ ਮੋਡਸ ਪੋਨੈਂਸ ਦੋ ਵਾਰ ਵਰਤ ਕੇ।
+  \end{enumerate}
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item $!A \lor !B, \lnot !A, \lnot !B$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+  \item ਦੋਵੇਂ ਸੱਚ ਹਨ: $!A \Proves !A \lor !B$ ਅਤੇ $!B \Proves !A \lor !B$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item \olref[prp]{ax:lnot2} ਤੋਂ ਸਾਨੂੰ $\Proves \lnot !A \lif (!A
+    \lif \lfalse)$ ਅਤੇ $\Proves \lnot !B \lif (!B \lif \lfalse)$ ਮਿਲਦੇ ਹਨ। ਸੋ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਤੋਂ $\{\lnot !A\} \Proves !A \lif
+    \lfalse$ ਅਤੇ $\{\lnot !B\} \Proves !B \lif \lfalse$। \olref[prp]{ax:lor3} ਤੋਂ ਸਾਨੂੰ $\{\lnot !A, \lnot !B\} \Proves (!A
+    \lor !B) \lif \lfalse$ ਮਿਲਦਾ ਹੈ। ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਤੋਂ $\{!A \lor !B,
+    \lnot !A, \lnot !B\} \Proves \lfalse$।
+  \item \olref[prp]{ax:lor1} ਅਤੇ \olref[prp]{ax:lor2} ਤੋਂ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left} $!A, !A \lif !B \Proves !B$।
+  \item \ollabel{prop:provability-lif-right}
+    ਦੋਵੇਂ ਸੱਚ ਹਨ: $\lnot !A \Proves !A \lif !B$ ਅਤੇ $!B \Proves !A \lif !B$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{derivation}
+      1. & $!A$ & \Hyp\\
+      2. & $!A \lif !B$ & \Hyp\\
+      3. & $!B$ & 1, 2, \MP
+    \end{derivation}
+
+  \item ਪਹਿਲਾ \olref[prp]{ax:lnot2} ਤੋਂ ਅਤੇ ਦੂਜਾ \olref[prp]{ax:lif1} ਤੋਂ, ਦੋਵੇਂ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਵਰਤ ਕੇ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

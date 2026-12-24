@@ -1,0 +1,57 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: axiomatic-derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{int}{axd}
+
+\olsection{ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ \usetoken{P}{derivation}}
+
+ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਕਥਨ-ਤਰਕ ਲਈ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ !!{derivation}s, ਸੰਕਲਪਾਂ ਪੱਖੋਂ ਸਭ ਤੋਂ ਸੌਖੀਆਂ ਅਤੇ ਇਤਿਹਾਸ ਵਿੱਚ ਸਭ ਤੋਂ ਪਹਿਲੀਆਂ !!{derivation} ਪ੍ਰਣਾਲੀਆਂ ਹਨ। ਇਹ ਬਿਲਕੁਲ ਉਵੇਂ ਕੰਮ ਕਰਦੀਆਂ ਹਨ ਜਿਵੇਂ ਕਲਾਸੀਕਲ ਕਥਨ-ਤਰਕ ਵਿੱਚ।
+
+\begin{defn}[!!{derivability}]
+ਜੇਕਰ $\Gamma$ ਭਾਸ਼ਾ $\Lang L$ ਦੇ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ, ਤਾਂ $\Gamma$ ਤੋਂ ਇੱਕ \emph{!!{derivation}} (derivation) !![obl]{formula}s ਦਾ ਅਜਿਹਾ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ $!A_1$,
+\dots,~$!A_n$ ਹੈ ਜਿਸ ਵਿੱਚ ਹਰੇਕ $i \le n$ ਲਈ ਇਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਗੱਲ ਸੱਚ ਹੈ:
+\begin{enumerate}
+\item $!A_i \in \Gamma$; ਜਾਂ
+\item ਫ਼ਾਰਮੂਲਾ $!A_i$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ; ਜਾਂ
+\item ਫ਼ਾਰਮੂਲਾ $!A_i$ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੇ ਜੋੜੇ $!A_j$ ਅਤੇ $!A_k$ ਤੋਂ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ ਮਿਲਦਾ ਹੈ ਜਿਸ ਲਈ $j < i$ ਅਤੇ $k <
+  i$ ਹਨ, ਭਾਵ $!A_k \ident !A_j \lif !A_i$।
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[ਸਵੈ-ਸਿੱਧ]
+ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਕਥਨ-ਤਰਕ ਦੇ \emph{ਸਵੈ-ਸਿੱਧਾਂ} (axioms) ਦੇ ਸਮੂਹ $\PAx$ ਵਿੱਚ ਇਹਨਾਂ ਸ਼ਕਲਾਂ ਦੇ ਸਾਰੇ !!{formula}s ਹਨ:
+\begin{align}
+  & (!A \land !B) \lif !A \ollabel{ax:land1}\\
+  & (!A \land !B) \lif !B \ollabel{ax:land2}\\
+  & !A \lif (!B \lif (!A \land !B)) \ollabel{ax:land3}\\
+  & !A \lif (!A \lor !B) \ollabel{ax:lor1}\\
+  & !A \lif (!B \lor !A) \ollabel{ax:lor2}\\
+  & (!A \lif !C) \lif ((!B \lif !C) \lif ((!A \lor !B) \lif !C)) \ollabel{ax:lor3}\\
+  & !A \lif (!B \lif !A) \ollabel{ax:lif1}\\
+  & (!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C)) \ollabel{ax:lif2}\\
+  & \lfalse \lif !A \ollabel{ax:lfalse1}
+\end{align}
+\end{defn}
+
+\begin{defn}[!!{derivability}]
+ਜੇਕਰ $\Gamma$ ਤੋਂ ਫ਼ਾਰਮੂਲੇ $!A$ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਇੱਕ !!{derivation} ਹੈ, ਤਾਂ !![obl]{formula}~$!A$ ਨੂੰ $\Gamma$ ਤੋਂ \emph{!!{derivable}} (derivable) ਕਹਿੰਦੇ ਹਾਂ ਅਤੇ $\Gamma \Proves !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}[ਥਿਊਰਮਾਂ]
+ਜੇਕਰ ਖਾਲੀ ਸਮੂਹ ਤੋਂ~$!A$ ਦਾ ਇੱਕ !!{derivation} ਹੈ, ਤਾਂ !!{formula}~$!A$ ਇੱਕ \emph{ਥਿਊਰਮ} (theorem) ਹੈ। ਜੇਕਰ $!A$ ਥਿਊਰਮ ਹੈ, ਤਾਂ ਅਸੀਂ $\Proves !A$ ਲਿਖਦੇ ਹਾਂ, ਅਤੇ ਜੇਕਰ ਇਹ ਥਿਊਰਮ ਨਹੀਂ ਹੈ, ਤਾਂ $\Proves/ !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{prop}
+  ਜੇਕਰ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦੀ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ !!{derivation} ਦੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚ $\Gamma \Proves !A$, ਤਾਂ ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਵੀ $\Gamma \Proves !A$। ਖ਼ਾਸ ਕਰਕੇ, ਜੇਕਰ $!A$ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦੀ ਥਿਊਰਮ ਹੈ, ਤਾਂ ਇਹ ਕਲਾਸੀਕਲ ਤਰਕ ਦੀ ਵੀ ਥਿਊਰਮ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦਾ ਹਰੇਕ ਸਵੈ-ਸਿੱਧ ਕਲਾਸੀਕਲ ਤਰਕ ਦਾ ਵੀ ਸਵੈ-ਸਿੱਧ ਹੈ, ਇਸ ਲਈ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦਾ ਹਰੇਕ !!{derivation} ਕਲਾਸੀਕਲ ਤਰਕ ਦਾ ਵੀ ਇੱਕ !!{derivation} ਹੈ।
+\end{proof}
+
+\end{document}

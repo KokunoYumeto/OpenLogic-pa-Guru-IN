@@ -1,0 +1,54 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: logics-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{prf}{prf}
+
+\olsection{\usetoken{P}{derivation} ਅਤੇ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀਆਂ ਪ੍ਰਣਾਲੀਆਂ}
+
+ਅਸੀਂ ਪਹਿਲਾਂ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ ਕਿ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕਾਂ ਲਈ ਇੱਕ !!{derivation} ਕੀ ਹੈ। ਮੋਟੇ ਤੌਰ 'ਤੇ, ਇੱਕ !!{derivation}, !![obl]{formula}s ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਹੈ, ਜਿਸਦਾ ਹਰੇਕ !!{element} ਜਾਂ ਤਾਂ ਕੁਝ \emph{ਸਵੈ-ਸਿੱਧਾਂ} (axioms) ਵਿੱਚੋਂ ਇੱਕ ਹੈ (ਜਾਂ ਉਸ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣਿਆ ਨਮੂਨਾ ਹੈ), ਜਾਂ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਥੋੜ੍ਹੇ ਜਿਹੇ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਰਾਹੀਂ ਪਿਛਲੇ !![obl]{element}s ਤੋਂ ਮਿਲਦਾ ਹੈ। ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕਾਂ ਲਈ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਿਆਂ\iftag{prvDiamond}{, \Ax{K} ਅਤੇ~\Dual{}}{ ਅਤੇ~\Ax{K}} ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਸਵੈ-ਸਿੱਧ ਗਿਣੇ ਜਾਂਦੇ ਹਨ। ਇਸ ਤੋਂ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਪ੍ਰਣਾਲੀ~$\Log{K}$ ਮਿਲਦੀ ਹੈ, ਜੋ ਸਭ ਤੋਂ ਛੋਟਾ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਹੈ। ਪਰ ਹੋਰ ਪ੍ਰਣਾਲੀਆਂ ਲੈਣ ਲਈ ਹੋ ਸਕਦਾ ਹੈ ਅਸੀਂ ਕੁਝ ਹੋਰ ਸਵੈ-ਸਿੱਧ ਜੋੜਨਾ ਚਾਹੀਏ। ਨਿਯਮ ਹਮੇਸ਼ਾ ਮੋਡਸ ਪੋਨੈਂਸ~\MP{} ਅਤੇ ਲਾਜ਼ਮੀ ਬਣਾਉਣ ਦਾ ਨਿਯਮ~\Nec{} ਹੀ ਹਨ।
+
+\begin{defn}
+  ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਪ੍ਰਣਾਲੀ $\Log{K} !A_1 \dots !A_n$ ਅਤੇ ਇੱਕ !!{formula}~$!B$ ਲਓ। ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $!B$, ਪ੍ਰਣਾਲੀ $\Log{K} !A_1 \dots
+  !A_n$ ਵਿੱਚ \emph{!!{derivable} ਹੈ} (derivable) ਅਤੇ ਇਸਨੂੰ $\Log{K} !A_1 \dots !A_n \Proves !B$ ਲਿਖਦੇ ਹਾਂ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਅਜਿਹੇ !!{formula}s $!C_1$, \dots, $!C_k$ ਹੋਣ ਕਿ $!C_k = !B$ ਹੋਵੇ ਅਤੇ ਹਰੇਕ $!C_i$ ਜਾਂ ਤਾਂ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ ਹੋਵੇ, ਜਾਂ $\Ax{K}$,\iftag{prvDiamond}{ $\Dual$,}{} $!A_1$,
+  \dots, $!A_n$ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਦਾ ਨਮੂਨਾ ਹੋਵੇ, ਜਾਂ ਪਿਛਲੇ !![obl]{formula}s ਤੋਂ ਨਿਯਮ \MP{} ਜਾਂ~\Nec{} ਰਾਹੀਂ ਮਿਲਦਾ ਹੋਵੇ।
+\end{defn}
+
+ਹੇਠਲੇ ਸਾਧਯ ਦੀ ਮਦਦ ਨਾਲ ਅਸੀਂ $!B \in \Sigma$ ਹੋਣਾ ਦਿਖਾਉਣ ਲਈ~$!B$ ਦਾ ਇੱਕ $\Sigma$-!!{derivation} ਪੇਸ਼ ਕਰ ਸਕਦੇ ਹਾਂ।
+
+\begin{prop}
+  $\Log{K} !A_1 \dots !A_n = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B}$।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ !![obl]{derivation}s ਦੀ ਲੰਬਾਈ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ
+  $\Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B} \subseteq
+  \Log{K} !A_1 \dots !A_n$ ਹੈ।
+
+  ਜੇਕਰ $!B$ ਦੇ !![obl]{derivation} ਦੀ ਲੰਬਾਈ~$1$ ਹੈ, ਤਾਂ ਉਸ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ !!{formula} ਹੈ। ਉਹ !!{formula} ਪਿਛਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਤੋਂ \MP{} ਜਾਂ \Nec{} ਰਾਹੀਂ ਨਹੀਂ ਮਿਲ ਸਕਦਾ, ਇਸ ਲਈ ਇਹ ਜਾਂ ਤਾਂ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ ਹੈ, ਜਾਂ \Ax{K},\iftag{prvDiamond}{ $\Dual$,}{} ਜਾਂ $!A_1$, \dots,~$!A_n$ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਦਾ ਨਮੂਨਾ ਹੈ। ਪਰ $\Log{K}!A_1\dots!A_n$ ਵਿੱਚ ਇਹ ਨਮੂਨੇ ਵੀ ਹਨ, ਇਸ ਲਈ $!B \in \Log{K}!A_1 \dots !A_n$ ਹੈ।
+
+  ਜੇਕਰ $!B$ ਦੇ !![obl]{derivation} ਦੀ ਲੰਬਾਈ~$> 1$ ਹੈ, ਤਾਂ ਇੱਕ ਹੋਰ ਸੂਰਤ ਵੀ ਹੈ: $!B$, \MP{} ਜਾਂ \Nec{} ਰਾਹੀਂ ਉਹਨਾਂ !![obl]{formula}s ਤੋਂ ਮਿਲ ਸਕਦਾ ਹੈ ਜੋ !![obl]{derivation} ਦੀ ਆਖ਼ਰੀ ਲਾਈਨ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦੇ। ਜੇਕਰ $!B$ ਫ਼ਾਰਮੂਲਿਆਂ $!C$ ਅਤੇ $!C \lif !B$ ਤੋਂ (\MP{} ਰਾਹੀਂ) ਮਿਲਦਾ ਹੈ, ਤਾਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $!C$ ਅਤੇ $!C \lif !B \in
+  \Log{K}!A_1 \dots !A_n$ ਹਨ। ਪਰ ਹਰੇਕ ਮੋਡੈਲਿਟੀ ਤਰਕ ਮੋਡਸ ਪੋਨੈਂਸ ਲਈ ਬੰਦ ਹੈ, ਇਸ ਲਈ $!B \in \Log{K}!A_1 \dots
+  !A_n$ ਹੈ। ਜੇਕਰ $!B \equiv \Box !C$, ਫ਼ਾਰਮੂਲੇ $!C$ ਤੋਂ \Nec{} ਰਾਹੀਂ ਮਿਲਦਾ ਹੈ, ਤਾਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $!C
+  \in \Log{K}!A_1 \dots !A_n$ ਹੈ। ਪਰ ਹਰੇਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ $\Nec$ ਲਈ ਬੰਦ ਹੈ, ਇਸ ਲਈ $!B \in
+  \Log{K}!A_1\dots!A_n$ ਹੈ।
+
+  ਉਲਟੀ ਦਿਸ਼ਾ ਵਿੱਚ ਉਪ-ਸਮੂਹ ਵਾਲੀ ਗੱਲ ਇਹ ਦਿਖਾਉਣ ਤੋਂ ਮਿਲਦੀ ਹੈ ਕਿ $\Sigma = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B }$ ਇੱਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਹੈ ਜਿਸ ਵਿੱਚ $!A_1$, \dots, $!A_n$ ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹਨ। ਨਾਲ ਇਹ ਧਿਆਨ ਵਿੱਚ ਰੱਖੋ ਕਿ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\Log{K} !A_1 \dots !A_n$ ਅਜਿਹਾ ਸਭ ਤੋਂ ਛੋਟਾ ਤਰਕ ਹੈ।
+  \begin{enumerate}
+    \item ਹਰੇਕ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ~$!B$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ ਹੈ, ਇਸ ਲਈ
+      $\Log{K}!A_1\dots!A_n \Proves !B$ ਹੈ। ਸੋ $\Sigma$ ਵਿੱਚ ਸਾਰੇ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਹਨ।
+    \item ਜੇਕਰ $\Log{K}!A_1\dots!A_n \Proves !C$ ਹੈ ਅਤੇ
+      $\Log{K}!A_1\dots!A_n \Proves !C \lif !B$ ਹੈ, ਤਾਂ
+      $\Log{K}!A_1\dots!A_n \Proves !B$ ਹੈ: $!C$ ਦੇ !![obl]{derivation} ਨੂੰ $!C \lif !B$ ਦੇ ਨਿਗਮਨ ਨਾਲ ਜੋੜੋ ਅਤੇ ਲਾਈਨ~$!B$ ਲਾ ਦਿਓ। \MP{} ਤੋਂ ਆਖ਼ਰੀ ਲਾਈਨ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਹੈ। ਸੋ $\Sigma$ ਮੋਡਸ ਪੋਨੈਂਸ ਲਈ ਬੰਦ ਹੈ।
+    \item ਜੇਕਰ $!B$ ਦਾ ਇੱਕ !!{derivation} ਹੈ, ਤਾਂ $!B$ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣੇ ਹਰੇਕ ਨਮੂਨੇ ਦਾ ਵੀ ਇੱਕ !!{derivation} ਹੈ: !![obl]{derivation} ਦੇ ਹਰੇਕ !![obl]{formula} ਵਿੱਚ ਉਸੇ ਤਰ੍ਹਾਂ ਥਾਂ ਰੱਖੋ। (ਸਵਾਲ: !![obl]{derivation}s ਦੀ ਲੰਬਾਈ 'ਤੇ ਆਗਮਨ ਨਾਲ ਸਿੱਧ ਕਰੋ ਕਿ ਜੋ ਮਿਲਦਾ ਹੈ ਉਹ ਵੀ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਇੱਕ !!{derivation} ਹੈ।) ਸੋ $\Sigma$ ਇੱਕਸਾਰ ਥਾਂ ਰੱਖਣ ਲਈ ਬੰਦ ਹੈ। (ਅਸੀਂ ਹੁਣ ਸਿੱਧ ਕਰ ਲਿਆ ਹੈ ਕਿ $\Sigma$ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀਆਂ ਸਾਰੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ।)
+    \item $\Log{K}!A_1\dots!A_n \Proves \Ax{K}$ ਹੈ, ਇਸ ਲਈ $K \in \Sigma$ ਹੈ।
+    \tagitem{prvDiamond}{$\Log{K}!A_1\dots!A_n \Proves \Dual$ ਹੈ, ਇਸ ਲਈ $\Dual \in \Sigma$ ਹੈ।}{}
+    \item ਜੇਕਰ $\Log{K}!A_1\dots!A_n \Proves !C$ ਹੈ, ਤਾਂ ਵਾਧੂ ਲਾਈਨ~$\Box !C$, ਨਿਯਮ~\Nec{} ਮੁਤਾਬਕ ਹੈ। ਇਸ ਲਈ $\Sigma$, ਨਿਯਮ~\Nec{} ਲਈ ਬੰਦ ਹੈ। ਸੋ $\Sigma$ ਨਾਰਮਲ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

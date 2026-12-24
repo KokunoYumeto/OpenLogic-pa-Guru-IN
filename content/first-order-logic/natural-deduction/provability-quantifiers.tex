@@ -1,0 +1,58 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-quantifiers
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{ntd}{qpr}
+
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਪਰਿਮਾਣਵਾਚਕ}
+
+\begin{explain}
+ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਲਈ ਇਹ ਵੀ ਜ਼ਰੂਰੀ ਹੈ ਕਿ~$\Proves$ ਬਾਰੇ ਜਿਹੜੀਆਂ ਗੱਲਾਂ ਅਸੀਂ ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਸਿੱਧ ਕਰਦੇ ਹਾਂ, ਉਹ ਕੁਦਰਤੀ ਨਿਗਮਨ ਦੇ ਨਿਯਮਾਂ ਤੋਂ ਮਿਲਣ।
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} ਜੇਕਰ $c$ ਅਜਿਹਾ ਅਚਲ-ਚਿੰਨ੍ਹ ਹੈ ਜੋ ਨਾ $\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ ਅਤੇ ਨਾ $!A(x)$ ਵਿੱਚ, ਅਤੇ $\Gamma \Proves !A(c)$, ਤਾਂ $\Gamma
+\Proves \lforall[x][!A(x)]$।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\delta$, $\Gamma$ ਤੋਂ $!A(c)$ ਦਾ ਇੱਕ !!{derivation} ਹੈ। ਇੱਕ \Intro{\lforall} ਕਦਮ ਜੋੜਨ ਨਾਲ ਸਾਨੂੰ $\lforall[x][!A(x)]$ ਦਾ !!{derivation} ਮਿਲਦਾ ਹੈ। ਕਿਉਂਕਿ $c$ ਨਾ $\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ ਅਤੇ ਨਾ $!A(x)$ ਵਿੱਚ, ਇਸ ਲਈ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$।}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{ਇਹ~$!A(t)$ ਤੋਂ~$\lexists[x][!A(x)]$ ਦਾ !!{derivation} ਹੈ:
+\begin{prooftree}
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\end{prooftree}
+}{}
+
+\tagitem{prvAll}{ਇਹ~$\lforall[x][!A(x)]$ ਤੋਂ~$!A(t)$ ਦਾ !!{derivation} ਹੈ:
+\begin{prooftree}
+\AxiomC{$\lforall[x][!A(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\end{prooftree}
+}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

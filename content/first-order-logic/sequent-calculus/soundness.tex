@@ -1,0 +1,224 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{seq}{sou}}
+      {\olfileid[pa]{pl}{seq}{sou}}
+
+\olsection{ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{explain}
+ਜੇ ਕੋਈ !!{derivation} ਪ੍ਰਣਾਲੀ, ਜਿਵੇਂ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ, ਅਜਿਹੀ ਗੱਲ ਨਹੀਂ ਕੱਢ ਸਕਦੀ ਜੋ ਅਸਲ ਵਿੱਚ ਸੱਚ ਨਾ ਹੋਵੇ, ਤਾਂ ਉਹ \emph{ਭਰੋਸੇਯੋਗ} (sound) ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਭਰੋਸੇਯੋਗਤਾ !!{derivation} ਪ੍ਰਣਾਲੀਆਂ ਲਈ ਇੱਕ ਕਿਸਮ ਦੀ ਸੁਰੱਖਿਆ ਦੀ ਗਾਰੰਟੀ ਹੈ। ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੇ ਜਿਸ ਗੁਣ ਦੀ ਗੱਲ ਕਰ ਰਹੇ ਹੋਈਏ, ਉਸ ਮੁਤਾਬਕ ਅਸੀਂ ਮਿਸਾਲ ਵਜੋਂ ਇਹ ਜਾਣਨਾ ਚਾਹਾਂਗੇ ਕਿ:
+\begin{enumerate}
+\item ਹਰੇਕ !!{derivable} ਵਾਕ~$!A$ \iftag{FOL}{ਵੈਧ ਹੈ}{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ}।
+\item ਜੇਕਰ ਕੋਈ !!{sentence} ਹੋਰ ਵਾਕਾਂ ਤੋਂ !!{derivable} ਹੈ, ਤਾਂ ਉਹ ਉਹਨਾਂ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਵੀ ਹੈ।
+\item ਜੇਕਰ !![obl]{sentence}s ਦਾ ਸਮੂਹ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਉਹ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{enumerate}
+ਇਹ !!{derivation} ਪ੍ਰਣਾਲੀ ਦੇ ਅਹਿਮ ਗੁਣ ਹਨ। ਜੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਗੁਣ ਦੀ ਵੀ ਘਾਟ ਹੋਵੇ, ਤਾਂ !!{derivation} ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਨੁਕਸ ਹੈ: ਉਹ ਲੋੜ ਤੋਂ ਵੱਧ ਕੱਢੇਗੀ। ਇਸ ਲਈ !!{derivation} ਪ੍ਰਣਾਲੀ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਸਿੱਧ ਕਰਨੀ ਬੇਹੱਦ ਅਹਿਮ ਹੈ।
+
+ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੇ ਇਹਨਾਂ ਸਾਰੇ ਗੁਣਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ ਖ਼ਾਸ ਸੀਕਵੈਂਟਾਂ ਦੇ !![obl]{derivability} ਰਾਹੀਂ ਦਿੱਤੀ ਗਈ ਹੈ। ਇਸ ਲਈ ਉੱਪਰਲੀਆਂ ਗੱਲਾਂ (1)--(3) ਸਿੱਧ ਕਰਨ ਵਾਸਤੇ ਸਾਨੂੰ !!{derivable}s ਸੀਕਵੈਂਟਾਂ ਦੇ ਅਰਥ ਨਾਲ ਜੁੜੇ ਗੁਣਾਂ ਬਾਰੇ ਕੁਝ ਸਿੱਧ ਕਰਨਾ ਪਵੇਗਾ। ਪਹਿਲਾਂ ਅਸੀਂ ਦੱਸਾਂਗੇ ਕਿ ਸੀਕਵੈਂਟ ਦੇ \emph{ਵੈਧ} (valid) ਹੋਣ ਦਾ ਕੀ ਮਤਲਬ ਹੈ। ਫਿਰ ਦਿਖਾਵਾਂਗੇ ਕਿ ਹਰੇਕ !!{derivable} ਸੀਕਵੈਂਟ ਵੈਧ ਹੈ। ਇਸ ਨਤੀਜੇ ਤੋਂ (1)--(3) ਕੋਰੋਲਰੀਆਂ ਵਜੋਂ ਮਿਲ ਜਾਂਦੀਆਂ ਹਨ।
+\end{explain}
+
+\begin{defn}
+\iftag{FOL}{ਇੱਕ !!{structure}~$\Struct
+  M$}{ਇੱਕ !!{valuation}~$\pAssign{v}$} ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਨੂੰ \emph{ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ} (satisfies) ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹੇਠਲੀਆਂ ਦੋ ਗੱਲਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੱਚ ਹੋਵੇ: ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!A \in \Gamma$ ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, ਜਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!A \in \Delta$ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$।
+
+ਸੀਕਵੈਂਟ \emph{ਵੈਧ} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ \iftag{FOL}{!!{structure}~$\Struct
+  M$}{!!{valuation}~$\pAssign{v}$} ਉਸਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+\end{defn}
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+\ollabel{thm:sequent-soundness} ਜੇਕਰ $\Log{LK}$ ਸੀਕਵੈਂਟ $\Theta
+\Sequent \Xi$ !!{derive}s, ਤਾਂ $\Theta \Sequent \Xi$ ਵੈਧ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $\pi$, ਸੀਕਵੈਂਟ $\Theta \Sequent \Xi$ ਦਾ ਇੱਕ !!{derivation} ਹੈ। ਅਸੀਂ~$\pi$ ਵਿੱਚ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅੱਗੇ ਵਧਦੇ ਹਾਂ।
+
+ਜੇਕਰ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ~$0$ ਹੈ, ਤਾਂ $\pi$ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਹਰੇਕ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ $!A \Sequent !A$ ਵੈਧ ਹੈ, ਕਿਉਂਕਿ ਹਰੇਕ \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} ਲਈ ਜਾਂ ਤਾਂ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ ਜਾਂ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$।
+
+ਜੇਕਰ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ~0 ਤੋਂ ਵੱਧ ਹੈ, ਤਾਂ ਅਸੀਂ ਸਭ ਤੋਂ ਹੇਠਲੇ ਕਦਮ ਦੀ ਕਿਸਮ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਉਸ ਕਦਮ ਦੇ ਅਧਾਰ ਵੈਧ ਹਨ, ਕਿਉਂਕਿ ਕਿਸੇ ਵੀ ਅਧਾਰ ਦੇ !![obl]{derivation} ਵਿੱਚ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ~$n$ ਤੋਂ ਘੱਟ ਹੈ।
+
+ਪਹਿਲਾਂ ਅਸੀਂ ਉਹ ਸੰਭਵ ਕਦਮ ਦੇਖਦੇ ਹਾਂ ਜਿਹਨਾਂ ਦਾ ਸਿਰਫ਼ ਇੱਕ ਅਧਾਰ ਹੈ।
+\begin{enumerate}
+\item ਆਖ਼ਰੀ ਕਦਮ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦਾ ਹੈ। ਤਾਂ ਸੀਕਵੈਂਟ $\Theta \Sequent \Xi$ ਜਾਂ ਤਾਂ $!A, \Gamma \Sequent \Delta$ ਹੈ (ਜੇਕਰ ਆਖ਼ਰੀ ਕਦਮ \LeftR{\Weakening} ਹੈ), ਜਾਂ $\Gamma \Sequent \Delta, !A$ ਹੈ (ਜੇਕਰ ਉਹ \RightR{\Weakening} ਹੈ)। !!{derivation} ਹੇਠਲਿਆਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof\qquad\bottomAlignProof
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A$
+  \end{prooftree}
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਵੈਧ ਹੈ। ਭਾਵ, ਹਰੇਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਈ ਜਾਂ ਤਾਂ ਅਜਿਹਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Gamma$ ਹੈ ਕਿ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਜਾਂ ਅਜਿਹਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in
+  \Delta$ ਹੈ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$।
+  
+  ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Gamma$ ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਤਾਂ $!C \in \Theta$ ਵੀ ਹੈ, ਕਿਉਂਕਿ ਖੱਬੇ ਪਾਸੇ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਵੇਲੇ $\Theta = !A, \Gamma$, ਅਤੇ ਸੱਜੇ ਪਾਸੇ ਜੋੜਨ ਵੇਲੇ $\Theta = \Gamma$। ਸੋ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Theta$ ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। ਇਸੇ ਤਰ੍ਹਾਂ, ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in
+  \Delta$ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, ਤਾਂ ਕਿਉਂਕਿ $!C \in \Xi$, ਇਸ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Xi$ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। ਇਸ ਲਈ ਸੀਕਵੈਂਟ $\Theta \Sequent \Xi$ ਵੈਧ ਹੈ।
+\item ਆਖ਼ਰੀ ਕਦਮ \LeftR{\lnot} ਹੈ। ਤਾਂ ਆਖ਼ਰੀ ਕਦਮ ਦਾ ਅਧਾਰ $\Gamma \Sequent \Delta, !A$ ਹੈ ਅਤੇ ਸਿੱਟਾ $\lnot !A, \Gamma \Sequent \Delta$ ਹੈ। ਭਾਵ, !!{derivation} ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  ਅਤੇ $\Theta = \lnot !A, \Gamma$ ਹੈ, ਜਦਕਿ $\Xi = \Delta$ ਹੈ।
+
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, !A$ ਵੈਧ ਹੈ। ਭਾਵ, ਹਰੇਕ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਲਈ ਜਾਂ ਤਾਂ (a) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Gamma$ ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਜਾਂ (b) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in
+  \Delta$ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, ਜਾਂ (c) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸੀਕਵੈਂਟ $\Theta
+  \Sequent \Xi$ ਵੀ ਵੈਧ ਹੈ। \iftag{FOL}{ਕੋਈ ਵੀ !!{structure} $\Struct{M}$}{ਕੋਈ ਵੀ !!{valuation} $\pAssign{v}$} ਲਓ। ਜੇਕਰ (a) ਸੱਚ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਵਾਕ $!C \in \Gamma$ ਹੈ ਕਿ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਪਰ $!C \in \Theta$ ਵੀ ਹੈ। ਜੇਕਰ (b) ਸੱਚ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਵਾਕ $!C \in \Delta$ ਹੈ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, ਪਰ $!C \in \Xi$ ਵੀ ਹੈ। ਅਖ਼ੀਰ ਵਿੱਚ, ਜੇਕਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, ਤਾਂ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$। ਕਿਉਂਕਿ $\lnot !A \in
+  \Theta$, ਇਸ ਲਈ ਅਜਿਹਾ ਵਾਕ $!C \in \Theta$ ਹੈ ਕਿ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। ਸੋ ਸੀਕਵੈਂਟ $\Theta
+  \Sequent \Xi$ ਵੈਧ ਹੈ।
+\item ਆਖ਼ਰੀ ਕਦਮ \RightR{\lnot} ਹੈ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\item ਆਖ਼ਰੀ ਕਦਮ \LeftR{\land} ਹੈ। ਇਸਦੇ ਦੋ ਰੂਪ ਹਨ: ਖੱਬੇ ਪਾਸੇ ਵਾਕ $!A
+  \land !B$ ਕੱਢਣ ਲਈ ਅਧਾਰ ਦੇ ਖੱਬੇ ਹਿੱਸੇ ਵਿੱਚ ਵਾਕ $!A$ ਜਾਂ ਵਾਕ $!B$ ਹੋ ਸਕਦਾ ਹੈ। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਨਿਗਮਨ $\pi$ ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  ਅਤੇ $\Theta = !A \land !B, \Gamma$ ਹੈ, ਜਦਕਿ $\Xi = \Delta$ ਹੈ। \iftag{FOL}{ਕੋਈ ਵੀ !!{structure}~$\Struct
+    M$}{ਕੋਈ ਵੀ !!{valuation}~$\pAssign{v}$} ਲਓ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸੀਕਵੈਂਟ $!A, \Gamma \Sequent \Delta$ ਵੈਧ ਹੈ, ਇਸ ਲਈ ਜਾਂ ਤਾਂ (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, ਜਾਂ (b) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Gamma$ ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਜਾਂ (c) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Delta$ ਲਈ~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। ਸਥਿਤੀ (a) ਵਿੱਚ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \land !B}$। ਸੋ ਅਜਿਹਾ ਵਾਕ $!C \in \Theta$ ਹੈ (ਭਾਵ, $!A \land !B$) ਕਿ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। ਸਥਿਤੀ (b) ਵਿੱਚ ਅਜਿਹਾ ਵਾਕ $!C
+  \in \Gamma$ ਹੈ ਕਿ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਅਤੇ $!C \in \Theta$ ਵੀ ਹੈ। ਸਥਿਤੀ (c) ਵਿੱਚ ਅਜਿਹਾ ਵਾਕ $!C \in \Delta$ ਹੈ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, ਅਤੇ ਕਿਉਂਕਿ $\Xi = \Delta$, ਇਸ ਲਈ $!C \in \Xi$ ਵੀ ਹੈ। ਸੋ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ \iftag{FOL}{$\Struct
+    M$}{$\pAssign{v}$} ਸੀਕਵੈਂਟ $!A \land !B, \Gamma \Sequent
+  \Delta$, ਭਾਵ $\Theta \Sequent \Xi$, ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਅਸੀਂ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਕੋਈ ਵੀ ਲਈ ਸੀ, ਇਸ ਲਈ $\Theta \Sequent \Xi$ ਵੈਧ ਹੈ। ਜੇਕਰ ਵਾਕ $!A
+  \land !B$, ਵਾਕ $!B$ ਤੋਂ ਕੱਢਿਆ ਜਾਵੇ, ਤਾਂ ਇਹੀ ਤਰੀਕਾ ਵਰਤਦੇ ਹਾਂ, ਬੱਸ $!A$ ਦੀ ਥਾਂ~$!B$ ਲੈਂਦੇ ਹਾਂ।
+\item ਆਖ਼ਰੀ ਕਦਮ \RightR{\lor} ਹੈ। ਇਸਦੇ ਦੋ ਰੂਪ ਹਨ: ਸੱਜੇ ਪਾਸੇ ਵਾਕ $!A
+  \lor !B$ ਕੱਢਣ ਲਈ ਅਧਾਰ ਦੇ ਸੱਜੇ ਹਿੱਸੇ ਵਿੱਚ ਵਾਕ $!A$ ਜਾਂ ਵਾਕ $!B$ ਹੋ ਸਕਦਾ ਹੈ। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਨਿਗਮਨ $\pi$ ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+  \end{prooftree}
+  ਹੁਣ $\Theta = \Gamma$ ਅਤੇ $\Xi = \Delta, !A \lor !B$ ਹਨ। \iftag{FOL}{ਕੋਈ ਵੀ !!{structure}~$\Struct{M}$}{ਕੋਈ ਵੀ !!{valuation}~$\pAssign{v}$} ਲਓ। ਕਿਉਂਕਿ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, !A$ ਵੈਧ ਹੈ, ਇਸ ਲਈ ਜਾਂ ਤਾਂ (a) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, ਜਾਂ (b) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Gamma$ ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਜਾਂ (c) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Delta$ ਲਈ~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। ਸਥਿਤੀ (a) ਵਿੱਚ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$। ਸਥਿਤੀ (b) ਵਿੱਚ ਅਜਿਹਾ ਵਾਕ $!C \in \Gamma$ ਹੈ ਕਿ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। ਸਥਿਤੀ (c) ਵਿੱਚ ਅਜਿਹਾ ਵਾਕ $!C
+  \in \Delta$ ਹੈ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। ਸੋ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta, !A \lor !B$, ਭਾਵ $\Theta \Sequent \Xi$, ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਅਸੀਂ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਕੋਈ ਵੀ ਲਈ ਸੀ, ਇਸ ਲਈ ਸੀਕਵੈਂਟ $\Theta \Sequent \Xi$ ਵੈਧ ਹੈ। ਜੇਕਰ ਵਾਕ $!A \lor !B$, ਵਾਕ $!B$ ਤੋਂ ਕੱਢਿਆ ਜਾਵੇ, ਤਾਂ ਇਹੀ ਤਰੀਕਾ ਵਰਤਦੇ ਹਾਂ, ਬੱਸ $!A$ ਦੀ ਥਾਂ~$!B$ ਲੈਂਦੇ ਹਾਂ।
+\item ਆਖ਼ਰੀ ਕਦਮ \RightR{\lif} ਹੈ। ਤਾਂ ਨਿਗਮਨ $\pi$ ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
+  \end{prooftree}
+  ਇੱਥੇ ਵੀ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਕਹਿੰਦੀ ਹੈ ਕਿ ਅਧਾਰ ਵੈਧ ਹੈ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਿੱਟਾ ਵੀ ਵੈਧ ਹੈ। ਕੋਈ ਵੀ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਲਓ। ਕਿਉਂਕਿ ਸੀਕਵੈਂਟ $!A,
+  \Gamma \Sequent \Delta, !B$ ਵੈਧ ਹੈ, ਇਸ ਲਈ ਹੇਠਲੀਆਂ ਸਥਿਤੀਆਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਗੂ ਹੁੰਦੀ ਹੈ: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ~$~!C \in \Gamma$ ਲਈ~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਜਾਂ (d) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Delta$ ਲਈ~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। ਸਥਿਤੀਆਂ (a) ਅਤੇ~(b) ਦੋਹਾਂ ਵਿੱਚ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$, ਇਸ ਲਈ ਅਜਿਹਾ ਵਾਕ $!C \in \Delta, !A \lif !B$ ਹੈ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। ਸਥਿਤੀ~(c) ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in
+  \Gamma$ ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। ਸਥਿਤੀ~(d) ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Delta$ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸੀਕਵੈਂਟ $\Gamma
+  \Sequent \Delta, !A \lif !B$, ਭਾਵ $\Theta \Sequent
+  \Xi$, ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਅਸੀਂ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਕੋਈ ਵੀ ਲਈ ਸੀ, ਇਸ ਲਈ ਸੀਕਵੈਂਟ $\Theta
+  \Sequent \Xi$ ਵੈਧ ਹੈ। \iftag{FOL}{%
+\item ਆਖ਼ਰੀ ਕਦਮ \LeftR{\lforall} ਹੈ। ਤਾਂ ਅਜਿਹਾ !!{formula}~$!A(x)$ ਅਤੇ ਅਜਿਹਾ ਬੰਦ ਪਦ~$t$ ਹੈ ਕਿ ਨਿਗਮਨ $\pi$ ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A(t), \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)], \Gamma \fCenter \Delta$
+  \end{prooftree}
+  ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਿੱਟਾ $\lforall[x][!A(x)], \Gamma
+  \Sequent \Delta$ ਵੈਧ ਹੈ। ਕੋਈ ਵੀ !!{structure}~$\Struct M$ ਲਓ। ਅਧਾਰ $!A(t), \Gamma \Sequent \Delta$ ਵੈਧ ਹੈ, ਇਸ ਲਈ ਜਾਂ ਤਾਂ (a)~$\Sat/{M}{!A(t)}$, ਜਾਂ (b) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Gamma$ ਲਈ~$\Sat/{M}{!C}$, ਜਾਂ (c) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Delta$ ਲਈ~$\Sat{M}{!C}$। ਸਥਿਤੀ~(a) ਵਿੱਚ \olref[syn][sem]{prop:quant-terms} ਤੋਂ, ਜੇਕਰ $\Sat{M}{\lforall[x][!A(x)]}$, ਤਾਂ $\Sat{M}{!A(t)}$। ਕਿਉਂਕਿ $\Sat/{M}{!A(t)}$, ਇਸ ਲਈ $\Sat/{M}{\lforall[x][!A(x)]}$। ਸਥਿਤੀਆਂ (b) ਅਤੇ~(c) ਵਿੱਚ ਵੀ ਬਣਤਰ $\Struct{M}$ ਸੀਕਵੈਂਟ $\lforall[x][!A(x)], \Gamma
+  \Sequent \Delta$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਅਸੀਂ $\Struct M$ ਕੋਈ ਵੀ ਬਣਤਰ ਲਈ ਸੀ। ਇਸ ਲਈ ਸੀਕਵੈਂਟ $\lforall[x][!A(x)], \Gamma \Sequent \Delta$, ਭਾਵ $\Theta \Sequent
+  \Xi$, ਵੈਧ ਹੈ।
+\item ਆਖ਼ਰੀ ਕਦਮ \RightR{\lexists} ਹੈ: ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\item ਆਖ਼ਰੀ ਕਦਮ \RightR{\lforall} ਹੈ। ਤਾਂ ਅਜਿਹਾ !!{formula}~$!A(x)$ ਅਤੇ ਅਜਿਹਾ !!{constant}~$a$ ਹੈ ਕਿ ਨਿਗਮਨ $\pi$ ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+  \end{prooftree}
+  ਇੱਥੇ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ, ਭਾਵ $a$ ਨਾ ਫ਼ਾਰਮੂਲੇ $!A(x)$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ ਅਨੁਕ੍ਰਮ $\Gamma$ ਵਿੱਚ, ਨਾ ਅਨੁਕ੍ਰਮ $\Delta$ ਵਿੱਚ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਆਖ਼ਰੀ ਕਦਮ ਦਾ ਅਧਾਰ ਵੈਧ ਹੈ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਿੱਟਾ ਵੀ ਵੈਧ ਹੈ। ਭਾਵ, ਕਿਸੇ ਵੀ !![obl]{structure}~$\Struct M$ ਲਈ ਜਾਂ ਤਾਂ (a)~$\Sat{M}{\lforall[x][!A(x)]}$, ਜਾਂ (b) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Gamma$ ਲਈ~$\Sat/{M}{!C}$, ਜਾਂ (c) ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!C \in \Delta$ ਲਈ~$\Sat{M}{!C}$।
+
+  ਮੰਨ ਲਓ ਕਿ $\Struct{M}$ ਕੋਈ ਵੀ !!{structure} ਹੈ। ਜੇਕਰ (b) ਜਾਂ~(c) ਸੱਚ ਹੈ, ਤਾਂ ਸਾਡਾ ਕੰਮ ਹੋ ਗਿਆ। ਸੋ ਮੰਨ ਲਓ ਕਿ ਦੋਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਸੱਚ ਨਹੀਂ ਹੈ: ਹਰੇਕ ਵਾਕ $!C \in
+  \Gamma$ ਲਈ $\Sat{M}{!C}$, ਅਤੇ ਹਰੇਕ ਵਾਕ $!C \in \Delta$ ਲਈ $\Sat/{M}{!C}$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ (a) ਸੱਚ ਹੈ, ਭਾਵ $\Sat{M}{\lforall[x][!A(x)]}$। \olref[syn][ass]{prop:sat-quant} ਤੋਂ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $\Sat{M}{!A(x)}[s]$। ਸੋ ਮੰਨ ਲਓ $s$ ਕੋਈ ਵੀ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ। ਉਹ ਬਣਤਰ~$\Struct{M'}$ ਦੇਖੋ ਜੋ ਬਣਤਰ~$\Struct{M}$ ਵਰਗੀ ਹੀ ਹੈ, ਬੱਸ ਇਸ ਵਿੱਚ $\Assign{a}{M'} = s(x)$ ਹੈ। \olref[syn][ext]{cor:extensionality-sent} ਤੋਂ, ਕਿਸੇ ਵੀ ਵਾਕ $!C \in \Gamma$ ਲਈ $\Sat{M'}{!C}$, ਕਿਉਂਕਿ $a$ ਅਨੁਕ੍ਰਮ~$\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਅਤੇ ਕਿਸੇ ਵੀ ਵਾਕ $!C \in \Delta$ ਲਈ $\Sat/{M'}{!C}$। ਪਰ ਅਧਾਰ ਵੈਧ ਹੈ, ਇਸ ਲਈ $\Sat{M'}{!A(a)}$। \olref[syn][ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M'}{!A(a)}[s]$, ਕਿਉਂਕਿ $!A(a)$ ਵਾਕ ਹੈ। ਹੁਣ $\varAssign{s}{s}{x}$ ਹੈ ਅਤੇ $s(x) = \Value{a}{M'}[s]$ ਹੈ, ਕਿਉਂਕਿ ਅਸੀਂ ਬਣਤਰ $\Struct{M'}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸੇ ਤਰ੍ਹਾਂ ਦਿੱਤੀ ਹੈ। ਸੋ \olref[syn][ext]{prop:ext-formulas} ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਸਾਨੂੰ $\Sat{M'}{!A(x)}[s]$ ਮਿਲਦਾ ਹੈ। ਕਿਉਂਕਿ $a$ ਫ਼ਾਰਮੂਲੇ~$!A(x)$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ \olref[syn][ext]{prop:extensionality} ਤੋਂ $\Sat{M}{!A(x)}[s]$। ਅਸੀਂ $s$ ਕੋਈ ਵੀ ਚਲ-ਨਿਯੁਕਤੀ ਲਈ ਸੀ। ਸੋ ਇਹ ਸਿੱਧ ਹੋ ਗਿਆ ਕਿ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ ਲਈ $\Sat{M}{!A(x)}[s]$।
+\item ਆਖ਼ਰੀ ਕਦਮ \LeftR{\lexists} ਹੈ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+}{}
+\end{enumerate}
+ਹੁਣ ਉਹ ਸੰਭਵ ਕਦਮ ਦੇਖੀਏ ਜਿਹਨਾਂ ਦੇ ਦੋ ਅਧਾਰ ਹਨ।
+\begin{enumerate}
+\item ਆਖ਼ਰੀ ਕਦਮ ਕੱਟ ਦਾ ਹੈ। ਤਾਂ ਨਿਗਮਨ $\pi$ ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!A, \Pi \fCenter \Lambda$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  \iftag{FOL}{ਕੋਈ ਵੀ !!{structure} $\Struct{M}$}{ਕੋਈ ਵੀ !!{valuation} $\pAssign{v}$} ਲਓ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਅਧਾਰ ਵੈਧ ਹਨ, ਇਸ ਲਈ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਦੋਹਾਂ ਅਧਾਰਾਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਅਸੀਂ ਦੋ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ ਅਤੇ (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਸਥਿਤੀ~(a) ਵਿੱਚ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਖੱਬੇ ਅਧਾਰ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਇਸ ਲਈ ਉਸਨੂੰ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਨਾ ਪਵੇਗਾ। ਪਰ ਫਿਰ ਉਹ ਸਿੱਟੇ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਸਥਿਤੀ~(b) ਵਿੱਚ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸੱਜੇ ਅਧਾਰ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਇਸ ਲਈ ਉਸਨੂੰ ਸੀਕਵੈਂਟ $\Pi \Sequent \Lambda$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਨਾ ਪਵੇਗਾ। ਇਸ ਵਾਰੀ ਵੀ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸਿੱਟੇ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+\item ਆਖ਼ਰੀ ਕਦਮ \RightR{\land} ਹੈ। ਤਾਂ ਨਿਗਮਨ $\pi$ ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  \iftag{FOL}{ਕੋਈ ਵੀ !!{structure}~$\Struct
+    M$}{ਕੋਈ ਵੀ !!{valuation}~$\pAssign{v}$} ਲਓ। ਜੇਕਰ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸੀਕਵੈਂਟ $\Gamma \Sequent
+  \Delta$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਤਾਂ ਸਾਡਾ ਕੰਮ ਹੋ ਗਿਆ। ਸੋ ਮੰਨ ਲਓ ਕਿ ਉਹ ਉਸਨੂੰ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰਦੀ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸੀਕਵੈਂਟ $\Gamma \Sequent
+  \Delta, !A$ ਵੈਧ ਹੈ, ਇਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਇਸੇ ਤਰ੍ਹਾਂ, ਕਿਉਂਕਿ ਸੀਕਵੈਂਟ $\Gamma
+  \Sequent \Delta, !B$ ਵੈਧ ਹੈ, ਇਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। ਪਰ ਫਿਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$।
+\item ਆਖ਼ਰੀ ਕਦਮ \LeftR{\lor} ਹੈ: ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\item ਆਖ਼ਰੀ ਕਦਮ \LeftR{\lif} ਹੈ। ਤਾਂ ਨਿਗਮਨ $\pi$ ਇੱਥੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!B, \Pi \fCenter \Lambda$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  ਇਸ ਵਾਰੀ ਵੀ \iftag{FOL}{ਕੋਈ ਵੀ !!{structure}~$\Struct{M}$}{ਕੋਈ ਵੀ !!{valuation}~$\pAssign{v}$} ਲਓ ਅਤੇ ਮੰਨ ਲਓ ਕਿ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸੀਕਵੈਂਟ $\Gamma, \Pi \Sequent \Delta, \Lambda$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰਦੀ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$। ਜੇਕਰ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸੀਕਵੈਂਟ $\Gamma,
+  \Pi \Sequent \Delta, \Lambda$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰਦੀ, ਤਾਂ ਉਹ ਨਾ ਸੀਕਵੈਂਟ $\Gamma \Sequent
+  \Delta$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਨਾ ਸੀਕਵੈਂਟ $\Pi \Sequent \Lambda$ ਨੂੰ। ਕਿਉਂਕਿ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta,
+  !A$ ਵੈਧ ਹੈ, ਇਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਕਿਉਂਕਿ ਸੀਕਵੈਂਟ $!B, \Pi \Sequent \Lambda$ ਵੈਧ ਹੈ, ਇਸ ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$। ਪਰ ਫਿਰ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, ਅਤੇ ਅਸੀਂ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][seq][sou]{thm:sequent-soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][seq][sou]{thm:sequent-soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+ਜੇਕਰ $\Proves !A$, ਤਾਂ ਵਾਕ $!A$ \iftag{FOL}{ਵੈਧ ਹੈ}{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ}।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $\Gamma \Entails !A$।
+\end{cor}
+
+\begin{proof}
+ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq
+\Gamma$ ਲਈ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ ਦਾ !!{derivation} ਹੈ। \olref{thm:sequent-soundness} ਤੋਂ ਹਰੇਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਵਿੱਚ ਜਾਂ ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ $!B \in \Gamma_0$ ਝੂਠ ਹੈ, ਜਾਂ ਵਾਕ $!A$ ਸੱਚ ਹੈ। ਇਸ ਲਈ ਜੇਕਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, ਤਾਂ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ਵੀ।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਉਹ ਅਵਿਰੋਧੀ ਹੈ।
+\end{cor}
+
+\begin{proof}
+ਅਸੀਂ ਇਸਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਮੰਨ ਲਓ ਕਿ ਸਮੂਹ $\Gamma$ ਅਵਿਰੋਧੀ ਨਹੀਂ ਹੈ। ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਹੈ ਕਿ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent \quad$ ਦਾ !!{derivation} ਹੈ। \olref{thm:sequent-soundness} ਤੋਂ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent \quad$ ਵੈਧ ਹੈ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਹਰੇਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਈ ਅਜਿਹਾ ਵਾਕ $!C \in \Gamma_0$ ਹੈ ਕਿ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ਅਤੇ ਕਿਉਂਕਿ $\Gamma_0
+\subseteq \Gamma$, ਇਸ ਲਈ ਉਹ ਵਾਕ $!C$ ਸਮੂਹ~$\Gamma$ ਵਿੱਚ ਵੀ ਹੈ। ਸੋ ਕੋਈ ਵੀ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸਮੂਹ~$\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰਦੀ, ਅਤੇ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{proof}
+
+\end{document}

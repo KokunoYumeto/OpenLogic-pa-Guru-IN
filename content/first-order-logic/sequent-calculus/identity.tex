@@ -1,0 +1,74 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: equality
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{seq}{ide}
+
+\olsection{\usetoken{S}{identity} ਵਾਲੇ \usetoken{P}{derivation}}
+
+!![obl]{identity} ਵਾਲੇ !![obl]{derivation}s ਲਈ ਵਾਧੂ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟਾਂ ਅਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਵਾਧੂ ਨਿਯਮਾਂ ਦੀ ਲੋੜ ਹੈ।
+
+\begin{defn}[$\eq$ ਲਈ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ]
+ਜੇਕਰ $t$ ਬੰਦ ਪਦ ਹੈ, ਤਾਂ ${} \Sequent \eq[t][t]$ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੈ।
+\end{defn}
+
+ਚਿੰਨ੍ਹ $\eq$ ਦੇ ਨਿਯਮ ਇਹ ਹਨ (ਪਦ $t_1$ ਅਤੇ ਪਦ $t_2$ ਬੰਦ ਹਨ):
+
+\begin{defish}
+\Axiom$ \eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_1) $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2)$
+\DisplayProof
+\hfill
+\Axiom$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2) $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_1][t_2], \Gamma  \fCenter \Delta, !A(t_1)$
+\DisplayProof
+\end{defish}
+
+\begin{ex}
+ਜੇ ਪਦ $s$ ਅਤੇ $t$ ਬੰਦ ਹਨ, ਤਾਂ $\eq[s][t], !A(s)
+\Proves !A(t)$:
+\begin{prooftree}
+\Axiom$ !A(s) \fCenter !A(s)$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(s)$
+\RightLabel{$\eq$}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(t)$
+\end{prooftree}
+ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਇਸਨੂੰ ਬਰਾਬਰ ਚੀਜ਼ਾਂ ਨੂੰ ਇੱਕ-ਦੂਜੇ ਦੀ ਥਾਂ ਰੱਖ ਸਕਣ ਦੇ ਨਿਯਮ ਜਾਂ ਲਾਈਬਨਿਤਸ ਦੇ ਨਿਯਮ ਵਜੋਂ ਜਾਣਦੇ ਹੋਵੋ।
+
+$\Log{LK}$ ਵਿੱਚ ਅਸੀਂ ਇਹ ਕੱਢ ਸਕਦੇ ਹਾਂ ਕਿ ਬਰਾਬਰੀ $\eq$ ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਹੈ:
+\begin{prooftree}
+\Axiom$ \fCenter \eq[t_1][t_1] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_1][t_1] $
+\RightLabel{$\eq$}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_2][t_1]$
+\DisplayProof\qquad\bottomAlignProof
+\Axiom$ \eq[t_1][t_2] \fCenter \eq[t_1][t_2] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_2] $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_3]$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\eq[t_1][t_2], \eq[t_2][t_3]  \fCenter \eq[t_1][t_3]$
+\end{prooftree}
+ਖੱਬੇ ਪਾਸੇ ਦੇ !![obl]{derivation} ਵਿੱਚ ਅਸੀਂ !![obl]{formula}~$\eq[x][t_1]$ ਨੂੰ ਆਪਣਾ $!A(x)$ ਲੈਂਦੇ ਹਾਂ। ਸੱਜੇ ਪਾਸੇ ਅਸੀਂ $!A(x)$ ਵਜੋਂ ਫ਼ਾਰਮੂਲਾ~$\eq[t_1][x]$ ਲੈਂਦੇ ਹਾਂ।
+\end{ex}
+
+\begin{prob}
+ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{derivation}s ਦਿਓ:
+\begin{enumerate}
+\item $\Sequent \lforall[x][\lforall[y][((x = y \land !A(x)) \lif !A(y))]]$।
+\item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+    !A(z)) \lif y = z)]] \Sequent 
+\lexists[x][(!A(x) \land \lforall[y][(!A(y) \lif y = x)])]$।
+\end{enumerate}
+\end{prob}
+
+\end{document}

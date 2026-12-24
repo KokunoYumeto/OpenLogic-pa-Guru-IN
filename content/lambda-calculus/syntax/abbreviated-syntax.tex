@@ -1,0 +1,34 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: abbreviated-syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{syn}{abb}
+\olsection{ਸੰਖੇਪ ਪਦ-ਬਣਤਰ}
+
+\olref[trm]{defn:term} ਵਿੱਚ ਦਿੱਤੀ ਪਰਿਭਾਸ਼ਾ ਅਨੁਸਾਰ ਪਦ ਲਿਖਣੇ ਕਦੇ-ਕਦੇ ਔਖੇ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ ਹੋਰ ਸੰਖੇਪ ਪਦ-ਬਣਤਰ ਕੰਮ ਆਉਂਦੀ ਹੈ। ਬੇਸ਼ੱਕ ਸਾਨੂੰ ਖ਼ਿਆਲ ਰੱਖਣਾ ਪਵੇਗਾ ਕਿ ਸੰਖੇਪ ਲਿਖਤ ਵਿੱਚ ਵੀ ਪਦ ਇੱਕੋ ਤਰ੍ਹਾਂ ਪੜ੍ਹੇ ਜਾ ਸਕਣ। ਇੱਕ ਬਹੁਤ ਵਰਤਿਆ ਜਾਂਦਾ ਰੂਪ ਹੈ, ਜਿਸਨੂੰ \emph{ਸੰਖੇਪ ਪਦ} (abbreviated terms) ਕਹਿੰਦੇ ਹਨ। ਉਹ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+
+\begin{enumerate}
+\item ਜਦੋਂ ਬਰੈਕਟਾਂ ਨਹੀਂ ਲਿਖੀਆਂ ਹੁੰਦੀਆਂ, ਤਾਂ ਐਪਲੀਕੇਸ਼ਨ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵੱਲ ਹੁੰਦੀ ਹੈ। ਉਦਾਹਰਣ ਵਜੋਂ, ਜੇਕਰ $M$, $N$, $P$ ਅਤੇ~$Q$ ਪਦ ਹਨ, ਤਾਂ $(((MN)P)Q)$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $MNPQ$ ਲਿਖਦੇ ਹਾਂ।
+\item ਇਸੇ ਤਰ੍ਹਾਂ, ਜਦੋਂ ਬਰੈਕਟਾਂ ਨਹੀਂ ਲਿਖੀਆਂ ਹੁੰਦੀਆਂ, ਤਾਂ ਲੈਮਡਾ ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਦਾ ਘੇਰਾ ਜਿੰਨਾ ਹੋ ਸਕੇ, ਓਨਾ ਵੱਡਾ ਲੈਂਦੇ ਹਾਂ। ਉਦਾਹਰਣ ਵਜੋਂ, $\lambd[x][MNP]$ ਨੂੰ $(\lambd[x][MNP])$ ਪੜ੍ਹਦੇ ਹਾਂ।
+\item ਇੱਕੋ ਲੈਮਡਾ ਨਾਲ ਕਈ ਚਲਾਂ ਦੀ ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਲਿਖ ਸਕਦੇ ਹਾਂ। ਉਦਾਹਰਣ ਵਜੋਂ, $\lambd[x][\lambd[y][\lambd[z][M]]]$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\lambd[xyz][M]$ ਲਿਖਦੇ ਹਾਂ।
+\end{enumerate}
+
+ਉਦਾਹਰਣ ਵਜੋਂ, ਅਸੀਂ
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+ਨੂੰ ਇਸਦਾ ਛੋਟਾ ਰੂਪ ਮੰਨਦੇ ਹਾਂ:
+\[
+(\lambd[x][(\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))])]).
+\]
+
+\begin{prob}
+ਸੰਖੇਪ ਪਦ $\lambd[g][(\lambd[x][g (x x)])
+  \lambd[x][g (x x)]]$ ਨੂੰ ਪੂਰਾ ਲਿਖੋ।
+\end{prob}
+
+\end{document}

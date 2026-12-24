@@ -1,0 +1,242 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: models-of-pa
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{mar}{mpa}
+\section{ਸਿਧਾਂਤ $\Th{PA}$ ਦੇ ਮਾਡਲ}
+
+\begin{explain}
+ਸਿਧਾਂਤ~$\Th{TA}$ ਦਾ ਹਰੇਕ ਗ਼ੈਰ-ਮਿਆਰੀ ਮਾਡਲ ਸਿਧਾਂਤ~$\Th{PA}$ ਦਾ ਵੀ ਮਾਡਲ ਹੈ। ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ
+ਸਿਧਾਂਤ~$\Th{TA}$ ਦੇ ਗ਼ੈਰ-ਮਿਆਰੀ ਮਾਡਲ ਹਨ, ਅਤੇ ਇਸ ਲਈ ਸਿਧਾਂਤ~$\Th{PA}$ ਦੇ ਵੀ ਹਨ। ਅਸੀਂ ਇਹ ਵੀ ਜਾਣਦੇ
+ਹਾਂ ਕਿ ਅਜਿਹੇ ਗ਼ੈਰ-ਮਿਆਰੀ ਮਾਡਲਾਂ ਵਿੱਚ ਗ਼ੈਰ-ਮਿਆਰੀ ``ਸੰਖਿਆਵਾਂ'' ਹਨ, ਭਾਵ ਪ੍ਰਾਂਤ ਦੇ ਅਜਿਹੇ !!{element}s
+ਜੋ ਸਾਰੀਆਂ ਮਿਆਰੀ ``ਸੰਖਿਆਵਾਂ'' ਤੋਂ ``ਪਾਰ'' ਹਨ। ਪਰ ਉਹ ਕਿਸ ਕ੍ਰਮ ਵਿੱਚ ਹਨ? ਉਹ ਕਿੰਨੀਆਂ ਹਨ? ਅਸੀਂ
+ਦੇਖਿਆ ਹੈ ਕਿ ਇਸ ਨਾਲੋਂ ਕਮਜ਼ੋਰ ਸਿਧਾਂਤ~$\Th{Q}$ ਦੇ ਮਾਡਲ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕੋ ਗ਼ੈਰ-ਮਿਆਰੀ ਸੰਖਿਆ ਵੀ ਹੋ ਸਕਦੀ ਹੈ। ਪਰ ਇਹ ਸਾਦੀਆਂ !!{structure}s ਸਿਧਾਂਤ $\Th{PA}$ ਜਾਂ ਸਿਧਾਂਤ $\Th{TA}$ ਦੇ ਮਾਡਲ ਨਹੀਂ ਹਨ।
+
+ਸਿਧਾਂਤ $\Th{PA}$ ਜਾਂ $\Th{TA}$ ਦੇ ਮਾਡਲਾਂ ਦੀ ਬਣਤਰ ਸਮਝਣ ਲਈ ਮੁੱਖ ਗੱਲ ਇਹ ਦੇਖਣੀ ਹੈ ਕਿ ਇਹਨਾਂ ਸਿਧਾਂਤਾਂ
+ਵਿੱਚੋਂ ਕਿਹੜੇ ਤੱਥ !!{derivable}s ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਸਿਧਾਂਤ $\Th{PA}$ ਤੋਂ ਹੀ
+$\lforall[x][\eq/[x][x']]$ ਅਤੇ $\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ।
+ਇਸ ਲਈ ਸਾਦੀਆਂ ਬਣਤਰਾਂ (ਜਿਹਨਾਂ ਵਿੱਚ ਇਹ !!{sentence}s ਝੂਠ ਹਨ) ਸਿਧਾਂਤ~$\Th{PA}$ ਦੇ ਮਾਡਲ ਨਹੀਂ ਹੋ
+ਸਕਦੀਆਂ।
+
+ਮੰਨ ਲਓ~$\Struct{M}$ ਸਿਧਾਂਤ~$\Th{PA}$ ਦਾ ਮਾਡਲ ਹੈ। ਤਾਂ ਜੇਕਰ $\Th{PA} \Proves
+!A$, ਤਾਂ $\Sat{M}{!A}$। ਆਓ ਮੁੜ $\Assign{\Obj{0}}{M}$ ਲਈ $\nszero$, $\Assign{\prime}{M}$ ਲਈ
+$\nssucc$, $\Assign{+}{M}$ ਲਈ $\nsplus$, $\Assign{\times}{M}$ ਲਈ $\nstimes$, ਅਤੇ
+$\Assign{<}{M}$ ਲਈ $\nsless$ ਵਰਤੀਏ। ਫਿਰ ਹਰੇਕ !!{sentence}~$!A$ ਇੱਕ ਸ਼ਰਤ ਦੱਸਦਾ ਹੈ, ਜੋ $\nszero$, $\nssucc$, $\nsplus$, $\nstimes$ ਅਤੇ $\nsless$ ਬਾਰੇ ਹੈ। ਜੇਕਰ $\Sat{M}{!A}$, ਤਾਂ ਉਸ ਸ਼ਰਤ ਦਾ ਪੂਰਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇਕਰ $\Sat{M}{!Q_1}$, ਭਾਵ
+$\Sat{M}{\lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]}$, ਤਾਂ ਫਲਨ $\nssucc$ ਦਾ
+!!{injective} ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ।
+\end{explain}
+
+\begin{prop}
+ਬਣਤਰ $\Struct{M}$ ਵਿੱਚ $\nsless$ ਇੱਕ ਸਖ਼ਤ ਰੇਖੀ ਕ੍ਰਮ ਹੈ, ਭਾਵ ਇਹ ਹੇਠਲੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+\begin{enumerate}
+\item ਕਿਸੇ ਵੀ $x \in \Domain{M}$ ਲਈ $x \nsless x$ ਨਹੀਂ।
+\item ਜੇਕਰ $x \nsless y$ ਅਤੇ $y \nsless z$, ਤਾਂ $x \nsless z$।
+\item ਕਿਸੇ ਵੀ $x \neq y$ ਲਈ $x \nsless y$ ਜਾਂ $y \nsless x$।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਸਿਧਾਂਤ $\Th{PA}$ ਤੋਂ ਇਹ ਵਾਕ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ:
+\begin{enumerate}
+\item $\lforall[x][\lnot x < x]$।
+\item $\lforall[x][\lforall[y][\lforall[z][((x < y \land y < z) \lif x < z)]]]$।
+\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y])]]$।
+\end{enumerate}
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:M-discrete}
+ਕ੍ਰਮ $\nsless$ ਵਿੱਚ $\nszero$, ਪ੍ਰਾਂਤ~$\Domain{M}$ ਦਾ ਸਭ ਤੋਂ ਛੋਟਾ !!{element} ਹੈ। ਕਿਸੇ ਵੀ $x$
+ਲਈ $x \nsless
+x^\nssucc$, ਅਤੇ ਇਸ ਗੁਣ ਵਾਲਾ $\nsless$ ਦੇ ਹਿਸਾਬ ਨਾਲ ਸਭ ਤੋਂ ਛੋਟਾ !!{element} ਉਹੀ $x^\nssucc$ ਹੈ।
+ਹਰੇਕ $x$ ਲਈ ਇੱਕੋ ਇੱਕ $y$ ਹੈ ਜਿਸ ਲਈ $y^\nssucc = x$। (ਬਣਤਰ~$\Struct{M}$ ਵਿੱਚ $y$ ਨੂੰ~$x$ ਦਾ
+``ਠੀਕ ਪਿਛਲਾ'' (predecessor) ਤੱਤ ਕਹਿੰਦੇ ਹਾਂ ਅਤੇ ਉਸਨੂੰ~$^\nssucc x$ ਲਿਖਦੇ ਹਾਂ।)
+\end{prop}
+
+\begin{proof}
+ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\end{proof}
+
+\begin{prob}
+ਭਾਸ਼ਾ~$\Lang{L_A}$ ਦੇ ਅਜਿਹੇ !!{sentence}s ਲੱਭੋ ਜੋ ਸਿਧਾਂਤ~$\Th{PA}$ ਤੋਂ !!{derivable}s ਹਨ (ਅਤੇ
+ਇਸ ਲਈ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹਨ) ਅਤੇ ਜੋ $\nszero$, $\nssucc$ ਅਤੇ $\nsless$ ਦੇ ਉਹਨਾਂ ਗੁਣਾਂ ਦੀ
+ਗਾਰੰਟੀ ਦਿੰਦੇ ਹਨ ਜਿਹੜੇ \olref[mod][mar][mpa]{prop:M-discrete} ਵਿੱਚ ਦਿੱਤੇ ਹਨ।
+\end{prob}
+
+\begin{prop}
+ਬਣਤਰ~$\Struct{M}$ ਦਾ ਹਰੇਕ ਮਿਆਰੀ !!{element}, ਹਰੇਕ ਗ਼ੈਰ-ਮਿਆਰੀ !![obl]{element} ਤੋਂ ਛੋਟਾ ਹੈ
+(ਕ੍ਰਮ~$\nsless$ ਦੇ ਹਿਸਾਬ ਨਾਲ)।
+\end{prop}
+
+\begin{proof}
+ਬਣਤਰ~$\Struct{M}$ ਦੇ ਮਿਆਰੀ !![obl]{element} $\Value{\num{n}}{M}$ ਨੂੰ ਅਸੀਂ ਛੋਟਾ ਕਰ ਕੇ $n$ ਲਿਖਾਂਗੇ।
+ਸਿਧਾਂਤ $\Th{Q}$ ਤੋਂ ਹੀ, ਕਿਸੇ ਵੀ~$n
+\in \Nat$ ਲਈ, $\lforall[x][(x < \num{n}' \lif (\eq[x][\num{0}] \lor
+  \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n}]))]$ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕੋਈ ਵੀ !!{element}
+ਅਜਿਹਾ ਨਹੀਂ ਜਿਸ ਲਈ $\nsless \nszero$ ਲਾਗੂ ਹੋਵੇ। ਸੋ ਜੇਕਰ $n$ ਮਿਆਰੀ ਹੈ ਅਤੇ $x$ ਗ਼ੈਰ-ਮਿਆਰੀ, ਤਾਂ
+$x \nsless n$ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਪਰਿਭਾਸ਼ਾ ਤੋਂ, ਗ਼ੈਰ-ਮਿਆਰੀ ਤੱਤ ਕਿਸੇ ਵੀ $n
+\in \Nat$ ਲਈ $\Value{\num{n}}{M}$ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ $x \neq n$ ਵੀ ਹੈ। ਕਿਉਂਕਿ $\nsless$ ਰੇਖੀ
+ਕ੍ਰਮ ਹੈ, ਇਸ ਲਈ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ $n \nsless x$।
+\end{proof}
+
+\begin{prop}
+ਪ੍ਰਾਂਤ~$\Domain{M}$ ਦਾ ਹਰੇਕ ਗ਼ੈਰ-ਮਿਆਰੀ !!{element}~$x$ ਹੇਠਲੇ ਉਪ-ਸਮੂਹ ਦਾ ਤੱਤ ਹੈ:
+\[
+\dots ^{\nssucc\nssucc\nssucc}x \nsless ^{\nssucc\nssucc}x \nsless
+^{\nssucc}x \nsless x \nsless x^{\nssucc} \nsless x^{\nssucc\nssucc}
+\nsless x^{\nssucc\nssucc\nssucc} \nsless \dots
+\]
+ਇਸ ਉਪ-ਸਮੂਹ ਨੂੰ ਅਸੀਂ \emph{$x$ ਦਾ ਬਲਾਕ} (block) ਕਹਿੰਦੇ ਹਾਂ ਅਤੇ $[x]$ ਲਿਖਦੇ ਹਾਂ। ਇਸਦਾ ਨਾ ਕੋਈ
+ਸਭ ਤੋਂ ਛੋਟਾ !!{element} ਹੈ, ਨਾ ਕੋਈ ਸਭ ਤੋਂ ਵੱਡਾ। ਇਸਨੂੰ ਅਸੀਂ ਉਹਨਾਂ ਸਾਰੇ $y \in \Domain{M}$ ਦਾ
+ਸਮੂਹ ਵੀ ਕਹਿ ਸਕਦੇ ਹਾਂ ਜਿਹਨਾਂ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮਿਆਰੀ~$n$ ਅਜਿਹਾ ਹੈ ਕਿ $x \nsplus n = y$ ਜਾਂ
+$y \nsplus n = x$।
+\end{prop}
+
+\begin{proof}
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਅਜਿਹਾ ਸਮੂਹ~$[x]$ ਹਮੇਸ਼ਾ ਹੁੰਦਾ ਹੈ, ਕਿਉਂਕਿ ਪ੍ਰਾਂਤ $\Domain{M}$ ਦੇ ਹਰੇਕ !![obl]{element}~$y$
+ਦਾ ਇੱਕੋ ਇੱਕ ਠੀਕ ਅਗਲਾ ਤੱਤ~$y^\nssucc$ ਹੈ ਅਤੇ ਇੱਕੋ ਇੱਕ ਠੀਕ ਪਿਛਲਾ ਤੱਤ~$^\nssucc y$। ਇੱਕ ਦੂਜੇ
+ਤੋਂ ਠੀਕ ਅਗਲੇ !![obl]{element}s $y$ ਅਤੇ $y^\nssucc$ ਲਈ $y \nsless y^\nssucc$ ਹੈ। ਅਤੇ ਪ੍ਰਾਂਤ~$\Domain{M}$
+ਦੇ ਜਿਹਨਾਂ !![obl]{element}s ਤੋਂ $y$, ਕ੍ਰਮ $\nsless$ ਮੁਤਾਬਕ ਛੋਟਾ ਹੈ, ਉਹਨਾਂ ਵਿੱਚੋਂ $y^\nssucc$ ਉਸੇ ਕ੍ਰਮ
+$\nsless$ ਮੁਤਾਬਕ ਸਭ ਤੋਂ ਛੋਟਾ ਤੱਤ ਹੈ। ਕਿਉਂਕਿ ਹਮੇਸ਼ਾ $^\nssucc y \nsless y$ ਅਤੇ $y \nsless y^\nssucc$,
+ਇਸ ਲਈ ਬਲਾਕ $[x]$ ਦਾ ਨਾ ਕੋਈ ਸਭ ਤੋਂ ਛੋਟਾ !!{element} ਹੈ, ਨਾ ਕੋਈ ਸਭ ਤੋਂ ਵੱਡਾ। ਜੇਕਰ $y \in [x]$,
+ਤਾਂ $x \in [y]$, ਕਿਉਂਕਿ ਫਿਰ ਜਾਂ ਤਾਂ $y^{\nssucc\dots\nssucc} = x$ ਜਾਂ
+$x^{\nssucc\dots\nssucc} = y$। ਜੇਕਰ $y^{\nssucc\dots\nssucc} = x$ ($n$ ਵਾਰ $\nssucc$ ਨਾਲ),
+ਤਾਂ $y \nsplus n = x$; ਅਤੇ ਜੇਕਰ ਦੂਜੀ ਬਰਾਬਰੀ ਹੋਵੇ, ਤਾਂ ਪਹਿਲੀ ਵੀ। ਇਹ ਇਸ ਲਈ ਹੈ ਕਿ
+$\Th{PA} \Proves \lforall[x][\eq[x^{\prime\dots\prime}][(x +
+    \num{n})]]$ (ਜੇਕਰ $n$,~$\prime$ ਚਿੰਨ੍ਹਾਂ ਦੀ ਗਿਣਤੀ ਹੈ)।
+\end{proof}
+
+\begin{prop}
+ਜੇਕਰ $[x] \neq [y]$ ਅਤੇ $x \nsless y$, ਤਾਂ ਕਿਸੇ ਵੀ $u \in [x]$ ਅਤੇ ਕਿਸੇ ਵੀ $v \in [y]$ ਲਈ
+$u \nsless v$।
+\end{prop}
+
+\begin{proof}
+ਧਿਆਨ ਦਿਓ ਕਿ $\Th{PA} \Proves \lforall[x][\lforall[y][(x < y \lif (x' < y
+    \lor x' = y))]]$। ਇਸ ਲਈ ਜੇਕਰ $u \nsless v$ ਅਤੇ $[u] \neq [v]$, ਤਾਂ ਕਿਸੇ ਵੀ~$n$ ਲਈ
+$u \nsplus
+n^\nssucc \nsless v$ ਵੀ ਹੈ।
+
+ਕੋਈ ਵੀ $u \in [x]$ ਲਓ, ਉਹ $\nsless y$ ਹੈ। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $x \nsless y$। ਜੇਕਰ
+$u
+\nsless x$, ਤਾਂ ਕ੍ਰਮ ਦੇ ਸਕਰਮਕ ਹੋਣ ਤੋਂ $u \nsless y$। ਅਤੇ ਜੇਕਰ $x \nsless u$ ਪਰ $u
+\in [x]$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$ ਲਈ $u = x\nsplus n^\nssucc$। ਇਸ ਲਈ ਹੁਣੇ ਸਿੱਧ ਕੀਤੀ ਗੱਲ ਤੋਂ
+$u
+\nsless y$।
+  
+ਹੁਣ ਮੰਨ ਲਓ $v \in [y]$ ਅਤੇ ਉਹ $\nsless y$ ਹੈ, ਭਾਵ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮਿਆਰੀ~$m$ ਲਈ $v \nsplus
+m^\nssucc = y$। ਇਸ ਕਰਕੇ $v \nsless x$ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਨਹੀਂ ਤਾਂ $y = v \nsplus m^\nssucc \nsless x$।
+ਇਹ ਵੀ ਸਪਸ਼ਟ ਹੈ ਕਿ $x \neq
+v$, ਨਹੀਂ ਤਾਂ $x \nsplus m^\nssucc = v \nsplus m^\nssucc = y$ ਹੁੰਦਾ ਅਤੇ $[x] = [y]$ ਹੋ ਜਾਂਦਾ।
+ਸੋ $x \nsless v$। ਪਰ ਫਿਰ ਕਿਸੇ ਵੀ~$n$ ਲਈ $x \nsplus
+n^\nssucc \nsless v$ ਵੀ ਹੈ। ਇਸ ਲਈ ਜੇਕਰ $x \nsless u$ ਅਤੇ $u \in
+[x]$, ਤਾਂ $u \nsless v$। ਜੇਕਰ $u \nsless x$, ਤਾਂ ਕ੍ਰਮ ਦੇ ਸਕਰਮਕ ਹੋਣ ਤੋਂ $u \nsless v$।
+
+ਅਖ਼ੀਰ ਵਿੱਚ, ਜੇਕਰ $y \nsless v$, ਤਾਂ $u \nsless v$, ਕਿਉਂਕਿ ਜਿਵੇਂ ਅਸੀਂ ਦਿਖਾਇਆ ਹੈ, $u
+\nsless y$ ਹੈ ਅਤੇ $y \nsless v$ ਹੈ।
+\end{proof}
+
+\begin{cor}
+ਜੇਕਰ $[x] \neq [y]$, ਤਾਂ $[x] \cap [y] = \emptyset$।
+\end{cor}
+
+\begin{proof}
+ਮੰਨ ਲਓ $z \in [x]$ ਅਤੇ $x \nsless y$। ਤਾਂ ਹਰੇਕ $u
+\in [y]$ ਲਈ $z \nsless u$। ਜੇਕਰ $z \in [y]$ ਹੁੰਦਾ, ਤਾਂ $z \nsless z$ ਹੁੰਦਾ। ਇਸੇ ਤਰ੍ਹਾਂ ਜੇਕਰ
+$y
+\nsless x$ ਹੋਵੇ।
+\end{proof}
+
+\begin{explain}
+ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਅਸੀਂ ਬਲਾਕਾਂ ਨੂੰ ਵੀ ਅਜਿਹੇ ਕ੍ਰਮ ਵਿੱਚ ਰੱਖ ਸਕਦੇ ਹਾਂ ਜੋ $\nsless$ ਨਾਲ ਮੇਲ ਖਾਵੇ:
+$[x] \nsless [y]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x \nsless y$, ਜਾਂ, ਇਹੀ ਗੱਲ ਦੂਜੇ ਢੰਗ ਨਾਲ, ਕਿਸੇ ਵੀ
+$u \in [x]$ ਅਤੇ $v \in [y]$ ਲਈ $u \nsless v$। ਸਪਸ਼ਟ ਹੈ ਕਿ ਮਿਆਰੀ ਬਲਾਕ $[0]$ ਸਭ ਤੋਂ ਛੋਟਾ ਬਲਾਕ
+ਹੈ। ਇਸਦਾ ਕਿਸੇ ਗ਼ੈਰ-ਮਿਆਰੀ ਬਲਾਕ ਨਾਲ ਕੋਈ ਤੱਤ ਸਾਂਝਾ ਨਹੀਂ, ਅਤੇ ਕਿਸੇ ਵੀ ਦੋ ਵੱਖਰੇ ਗ਼ੈਰ-ਮਿਆਰੀ ਬਲਾਕਾਂ
+ਦਾ ਵੀ ਕੋਈ ਤੱਤ ਸਾਂਝਾ ਨਹੀਂ। ਖ਼ਾਸ ਕਰਕੇ, ਠੀਕ ਅਗਲੇ ਜਾਂ ਠੀਕ ਪਿਛਲੇ ਤੱਤ ਵੱਲ ਵਾਰ-ਵਾਰ ਜਾਣ ਨਾਲ
+ਤੁਸੀਂ ਕਿਸੇ ਹੋਰ ਬਲਾਕ ਤੱਕ ``ਪਹੁੰਚ'' ਨਹੀਂ ਸਕਦੇ।
+\end{explain}
+
+\begin{prop}
+ਜੇਕਰ $x$ ਅਤੇ $y$ ਗ਼ੈਰ-ਮਿਆਰੀ ਹਨ, ਤਾਂ $x \nsless x \nsplus y$ ਅਤੇ $x
+\nsplus y \notin [x]$।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ $y$ ਗ਼ੈਰ-ਮਿਆਰੀ ਹੈ, ਤਾਂ $y \neq \nszero$। ਸਿਧਾਂਤ $\Th{PA} \Proves
+\lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$। ਹੁਣ ਮੰਨ ਲਓ $x
+\nsplus y \in [x]$। ਕਿਉਂਕਿ $x \nsless x \nsplus y$, ਇਸ ਲਈ $x
+\nsplus n^\nssucc = x \nsplus y$ ਹੁੰਦਾ। ਪਰ $\Th{PA} \Proves
+\lforall[x][\lforall[y][\lforall[z][(\eq[(x+y)][(x+z)] \lif y = z)]]]$
+(ਜੋੜ ਲਈ ਦੋਵੇਂ ਪਾਸਿਓਂ ਕੱਟਣ ਦਾ ਨਿਯਮ)। ਇਸਦਾ ਮਤਲਬ ਹੁੰਦਾ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮਿਆਰੀ~$n$ ਲਈ
+$y = n^\nssucc$। ਪਰ ਅਸੀਂ $y$ ਨੂੰ ਗ਼ੈਰ-ਮਿਆਰੀ ਮੰਨਿਆ ਹੈ।
+\end{proof}
+
+\begin{prop}
+ਅਜਿਹਾ ਕੋਈ ਗ਼ੈਰ-ਮਿਆਰੀ ਬਲਾਕ ਨਹੀਂ ਜੋ ਗ਼ੈਰ-ਮਿਆਰੀ ਬਲਾਕਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਹੋਵੇ।
+\end{prop}
+
+\begin{proof}
+$\Th{PA} \Proves \lforall[x][\lexists[y][(\eq[(y+y)][x] \lor
+      \eq[(y+y)'][x])]]$, ਭਾਵ ਹਰੇਕ $x$ ਨੂੰ~$2$ ਨਾਲ ਵੰਡਿਆ ਜਾ ਸਕਦਾ ਹੈ (ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਬਾਕੀ~$1$ ਰਹੇ)।
+  ਜੇਕਰ $x$ ਗ਼ੈਰ-ਮਿਆਰੀ ਹੈ, ਤਾਂ $y$ ਵੀ ਗ਼ੈਰ-ਮਿਆਰੀ ਹੈ। ਪਿਛਲੇ ਸਾਧਯ ਤੋਂ $y \nsless y \nsplus y$
+  ਅਤੇ $y \nsplus y
+  \notin [y]$। ਫਿਰ $y \nsless (y \nsplus y)^\nssucc$ ਅਤੇ $(y
+  \nsplus y)^\nssucc \notin [y]$ ਵੀ ਹਨ। ਪਰ $x = y \nsplus y$ ਜਾਂ $x = (y
+  \nsplus y)^\nssucc$, ਇਸ ਲਈ $y \nsless x$ ਅਤੇ $y \notin [x]$।
+\end{proof}
+
+\begin{prop}
+ਅਜਿਹਾ ਕੋਈ ਬਲਾਕ ਨਹੀਂ ਜੋ ਸਭ ਤੋਂ ਵੱਡਾ ਹੋਵੇ।
+\end{prop}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਸਿਧਾਂਤ~$\Th{PA}$ ਦੇ ਕਿਸੇ ਵੀ ਗ਼ੈਰ-ਮਿਆਰੀ ਮਾਡਲ ਵਿੱਚ ਅਜਿਹਾ ਕੋਈ ਬਲਾਕ ਨਹੀਂ ਜੋ ਸਭ ਤੋਂ ਵੱਡਾ ਹੋਵੇ।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:blocks-dense}
+ਬਲਾਕਾਂ ਦਾ ਕ੍ਰਮ ਸੰਘਣਾ ਹੈ। ਭਾਵ ਜੇਕਰ $x \nsless y$ ਅਤੇ $[x] \neq [y]$, ਤਾਂ ਦੋਹਾਂ ਤੋਂ ਵੱਖਰਾ ਇੱਕ ਬਲਾਕ
+$[z]$ ਹੈ ਜੋ ਉਹਨਾਂ ਦੇ ਵਿਚਕਾਰ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ $x \nsless y$। ਪਹਿਲਾਂ ਵਾਂਗ, $x \nsplus y$ ਨੂੰ ਦੋ ਨਾਲ ਵੰਡ ਸਕਦੇ ਹਾਂ (ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਬਾਕੀ ਬਚੇ)।
+ਭਾਵ ਅਜਿਹਾ $z \in \Domain{M}$ ਹੈ ਕਿ ਜਾਂ ਤਾਂ $x \oplus y = z \oplus z$ ਜਾਂ $x \oplus y = (z \oplus
+z)^\nssucc$। ਤੱਤ $z$, ਤੱਤਾਂ $x$ ਅਤੇ~$y$ ਦੀ ``ਔਸਤ'' ਹੈ, ਅਤੇ $x
+\nsless z$ ਅਤੇ $z \nsless y$ ਹਨ।
+\end{proof}
+
+\begin{prob}
+\olref[mod][mar][mpa]{prop:blocks-dense} ਦਾ ਪੂਰੇ ਵੇਰਵੇ ਵਾਲਾ ਸਬੂਤ ਲਿਖੋ। ਇਸ ਗੱਲ ਦੀ ਗਾਰੰਟੀ ਲਈ ਕਿ~$z$ ਹੈ,
+ਸਿਧਾਂਤ $\Th{PA}$ ਤੋਂ ਕਿਹੜਾ !!{sentence} !!{derive} ਜ਼ਰੂਰੀ ਹੈ? $x \nsless z$ ਅਤੇ $z \nsless y$
+ਕਿਉਂ ਹਨ, ਅਤੇ $[x] \neq [z]$ ਅਤੇ $[z]
+\neq [y]$ ਕਿਉਂ ਹਨ?
+\end{prob}
+
+\begin{explain}
+ਇਸ ਲਈ ਗ਼ੈਰ-ਮਿਆਰੀ ਬਲਾਕਾਂ ਦਾ ਕ੍ਰਮ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਦੇ ਕ੍ਰਮ ਵਰਗਾ ਹੈ: ਇਹ ਬਿਨਾਂ ਸਿਰਿਆਂ ਵਾਲਾ ਇੱਕ
+!!{denumerable} ਸੰਘਣਾ ਰੇਖੀ ਕ੍ਰਮ ਬਣਾਉਂਦੇ ਹਨ। ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਅਜਿਹੇ ਕੋਈ ਵੀ ਦੋ !!{denumerable}
+ਕ੍ਰਮ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸੱਚੇ ਅੰਕਗਣਿਤ ਦੇ ਕਿਸੇ ਵੀ ਦੋ !!{enumerable} ਗ਼ੈਰ-ਮਿਆਰੀ
+ਮਾਡਲਾਂ $\Struct{M}_1$ ਅਤੇ $\Struct{M_2}$ ਦੇ, ਸਿਰਫ਼ $<$ ਅਤੇ $=$ ਵਾਲੀ ਭਾਸ਼ਾ ਤੱਕ, ਚਿੰਨ੍ਹ-ਘਟਾਅ
+ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ। ਸੱਚਮੁੱਚ, ਅਸੀਂ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ $h$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦੇ ਸਕਦੇ ਹਾਂ। ਮਾਡਲਾਂ
+$\Struct{M_1}$ ਅਤੇ $\Struct{M_2}$ ਦੇ ਮਿਆਰੀ ਹਿੱਸੇ ਮਿਆਰੀ ਮਾਡਲ $\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ ਅਤੇ
+ਇਸ ਲਈ ਇੱਕ ਦੂਜੇ ਨਾਲ ਵੀ। ਗ਼ੈਰ-ਮਿਆਰੀ ਹਿੱਸੇ ਨੂੰ ਬਣਾਉਣ ਵਾਲੇ ਬਲਾਕਾਂ ਦਾ ਆਪਣਾ ਕ੍ਰਮ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਦੇ
+ਕ੍ਰਮ ਵਰਗਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਕ੍ਰਮ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ। ਬਲਾਕਾਂ ਵਿਚਕਾਰ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਨੂੰ ਅਸੀਂ ਵਧਾ ਕੇ ਬਲਾਕਾਂ
+ਦੇ \emph{ਅੰਦਰਲੇ} ਤੱਤਾਂ ਵਿਚਕਾਰ ਵੀ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਦੋਹਾਂ ਬਲਾਕਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ
+ਇੱਕ-ਇੱਕ ਤੱਤ ਲੈ ਕੇ ਉਹਨਾਂ ਦਾ ਜੋੜਾ ਬਣਾਓ। ਫਿਰ ਬਣਤਰ $\Struct{M_1}$ ਵਿੱਚ $x$ ਦੇ ਠੀਕ ਅਗਲੇ ਤੱਤ ਦਾ
+ਪ੍ਰਤੀਬਿੰਬ ਉਹ ਤੱਤ ਲਓ ਜੋ ਬਣਤਰ $\Struct{M_2}$ ਵਿੱਚ $x$ ਦੇ ਪ੍ਰਤੀਬਿੰਬ ਤੋਂ ਠੀਕ ਅਗਲਾ ਹੈ। ਧਿਆਨ ਦਿਓ
+ਕਿ ਇਸ ਤੋਂ ਇਹ ਪਤਾ \emph{ਨਹੀਂ} ਲੱਗਦਾ ਕਿ $\mathfrak{M}_1$ ਅਤੇ $\mathfrak{M}_2$ ਅੰਕਗਣਿਤ ਦੀ ਪੂਰੀ
+ਭਾਸ਼ਾ ਵਿੱਚ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ (ਅਸਲ ਵਿੱਚ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹਮੇਸ਼ਾ ਕਿਸੇ !![obl]{language} ਦੇ ਹਵਾਲੇ ਨਾਲ
+ਹੁੰਦਾ ਹੈ)। ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਪ੍ਰਾਂਤਾਂ $\Domain{M_1}$ ਅਤੇ $\Domain{M_2}$ ਉੱਤੇ ਜੋੜ ਅਤੇ ਗੁਣਾ ਦੀ
+ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦੇ ਅਜਿਹੇ ਤਰੀਕੇ ਹਨ ਜੋ ਆਈਸੋਮੌਰਫ਼ਿਕ ਬਣਤਰਾਂ ਨਹੀਂ ਦਿੰਦੇ। (ਇਹ ਵੌਟ ਦੀ ਇੱਕ ਮਸ਼ਹੂਰ ਥਿਊਰਮ
+ਤੋਂ ਵੀ ਪਤਾ ਲੱਗਦਾ ਹੈ: ਕਿਸੇ ਪੂਰਨ ਸਿਧਾਂਤ ਦੇ ਗਿਣਨਯੋਗ ਮਾਡਲਾਂ ਦੀ ਗਿਣਤੀ~$2$ ਨਹੀਂ ਹੋ ਸਕਦੀ।)
+\end{explain}
+\end{document}

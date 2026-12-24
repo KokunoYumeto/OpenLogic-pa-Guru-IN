@@ -1,0 +1,71 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: main-operator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{mai}
+
+\olsection{ਫ਼ਾਰਮੂਲੇ ਦਾ \printtoken{S}{main operator}}
+
+\begin{explain}
+ਅਕਸਰ ਉਸ ਸੰਯੋਜਕ ਦੀ ਗੱਲ ਕਰਨੀ ਕੰਮ ਆਉਂਦੀ ਹੈ ਜਿਹੜਾ !!{formula}~$!A$ ਬਣਾਉਂਦਿਆਂ ਸਭ ਤੋਂ ਅਖ਼ੀਰ ਵਿੱਚ ਲੱਗਿਆ ਸੀ। ਉਸ ਸੰਯੋਜਕ ਨੂੰ~$!A$ ਦਾ \emph{ਮੁੱਖ ਸੰਯੋਜਕ} (main operator) ਕਹਿੰਦੇ ਹਨ। ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਇਹ $!A$ ਦਾ ``ਸਭ ਤੋਂ ਬਾਹਰਲਾ'' ਸੰਯੋਜਕ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, $\lnot !A$ ਦਾ ਮੁੱਖ ਸੰਯੋਜਕ $\lnot$ ਹੈ, $(!A \lor !B)$ ਦਾ ਮੁੱਖ ਸੰਯੋਜਕ $\lor$ ਹੈ, ਆਦਿ।
+\end{explain}
+
+
+\begin{defn}[!!{main operator}]
+\ollabel{def:main-op}
+ਕਿਸੇ !![obl]{formula}~$!A$ ਦੇ \emph{!![obl]{main operator}} ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{enumerate}
+\item \indcase*{!A}{!A}{$\indfrm$ ਦਾ ਕੋਈ !!{main operator} ਨਹੀਂ ਹੈ।}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ ਦਾ !!{main operator}~$\lnot$ ਹੈ।}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\indfrm$ ਦਾ !!{main operator}~$\land$ ਹੈ।}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\indfrm$ ਦਾ !!{main operator}~$\lor$ ਹੈ।}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\indfrm$ ਦਾ !!{main operator}~$\lif$ ਹੈ।}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\indfrm$ ਦਾ !!{main operator}~$\liff$ ਹੈ।}}{}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ ਦਾ !!{main operator}~$\lforall$ ਹੈ।}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ ਦਾ !!{main operator}~$\lexists$ ਹੈ।}}{}
+\end{enumerate}
+\end{defn}
+
+ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਸਾਡਾ ਮਤਲਬ ਫ਼ਾਰਮੂਲੇ ਵਿੱਚ !![obl]{main operator} ਦੀ ਦਿਖਾਈ ਗਈ ਖ਼ਾਸ \emph{ਥਾਂ} ਤੋਂ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਫ਼ਾਰਮੂਲਾ $((!D \lif !E) \lif (!E \lif !D))$ ਸ਼ਕਲ $(!B \lif !C)$ ਦਾ ਹੈ, ਜਿੱਥੇ $!B$ ਦੀ ਥਾਂ $(!D \lif !E)$ ਹੈ ਅਤੇ $!C$ ਦੀ ਥਾਂ $(!E \lif !D)$। ਇਸ ਲਈ $\lif$ ਦੀ ਦੂਜੀ ਥਾਂ !!{main operator} ਹੈ।
+
+\begin{explain}
+ਇਹ ਅਜਿਹੇ ਫਲਨ ਦੀ \emph{ਰਿਕਰਸਿਵ} ਪਰਿਭਾਸ਼ਾ ਹੈ ਜੋ ਹਰੇਕ ਗ਼ੈਰ-ਪਰਮਾਣੂ !![obl]{formula} ਨੂੰ ਉਸਦੇ !![obl]{main operator} ਦੀ ਥਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ। !![obl]{formula}s ਦੀ ਆਗਮਨ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ ਜਿਸ ਢੰਗ ਨਾਲ ਦਿੱਤੀ ਗਈ ਹੈ, ਉਸ ਕਰਕੇ ਹਰੇਕ !!{formula}~$!A$, \olref{def:main-op} ਦੀਆਂ ਸਥਿਤੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਵਿੱਚ ਆਉਂਦਾ ਹੈ। ਇਸ ਨਾਲ ਪੱਕਾ ਹੁੰਦਾ ਹੈ ਕਿ ਹਰੇਕ ਗ਼ੈਰ-ਪਰਮਾਣੂ !![obl]{formula}~$!A$ ਦਾ ਇੱਕ !!{main operator} ਹੈ। ਹਰੇਕ !!{formula} ਇਹਨਾਂ ਸ਼ਰਤਾਂ ਵਿੱਚੋਂ ਸਿਰਫ਼ ਇੱਕ ਪੂਰੀ ਕਰਦਾ ਹੈ ਅਤੇ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਉਹ ਛੋਟੇ !!{formula}s ਇੱਕੋ ਤਰ੍ਹਾਂ ਤੈਅ ਹੁੰਦੇ ਹਨ ਜਿਹਨਾਂ ਤੋਂ $!A$ ਬਣਿਆ ਹੈ। ਇਸ ਲਈ~$!A$ ਵਿੱਚ !![obl]{main operator} ਦੀ ਥਾਂ ਇੱਕੋ ਇੱਕ ਹੈ, ਅਤੇ ਇਸ ਤਰ੍ਹਾਂ ਅਸੀਂ ਇੱਕ ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਦਿੱਤੀ ਹੈ।
+\end{explain}
+
+ਅਸੀਂ !![obl]{formula}s ਨੂੰ \olref{tab:main-op} ਵਿੱਚ ਦਿੱਤੇ ਨਾਂ ਦਿੰਦੇ ਹਾਂ। ਨਾਂ ਇਸ ਗੱਲ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਕਿ ਫ਼ਾਰਮੂਲੇ ਦਾ !!{main operator} ਕਿਹੜਾ ਚਿੰਨ੍ਹ ਹੈ।\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+{ ਪਰ ਯਾਦ ਕਰੋ ਕਿ ਪਰਿਭਾਸ਼ਿਤ ਸੰਯੋਜਕ ਰਸਮੀ ਤੌਰ 'ਤੇ !![obl]{formula}s ਵਿੱਚ ਨਹੀਂ ਆਉਂਦੇ। ਉਹ ਸਿਰਫ਼ ਛੋਟੇ ਰੂਪ ਹਨ, ਸੋ ਰਸਮੀ ਤੌਰ 'ਤੇ ਉਹ ਕਿਸੇ ਫ਼ਾਰਮੂਲੇ ਦਾ ਮੁੱਖ ਸੰਯੋਜਕ ਨਹੀਂ ਹੋ ਸਕਦੇ। ਇਸ ਲਈ ਹਰੇਕ !![obl]{formula} ਬਾਰੇ ਸਬੂਤਾਂ ਵਿੱਚ ਉਹਨਾਂ ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਦੇਖਣ ਦੀ ਲੋੜ ਨਹੀਂ ਪੈਂਦੀ।}
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{c | c | c}
+!!{main operator} & !![obl]{formula} ਦੀ ਕਿਸਮ & ਉਦਾਹਰਣ\\
+\hline
+ਕੋਈ ਨਹੀਂ & ਪਰਮਾਣੂ !!{formula} &
+\iftag{prvFalse}{$\lfalse$,}{}
+\iftag{prvTrue}{$\ltrue$,}{}
+$\Atom{R}{t_1, \dots, t_n}$,
+$\eq[t_1][t_2]$\\
+$\lnot$ & ਖੰਡਨ & $\lnot !A$ \\
+$\land$ & ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ & $(!A \land !B$) \\
+$\lor$ & ``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ & $(!A \lor !B$) \\
+$\lif$ & !!{conditional} & $(!A \lif !B$) \\
+$\liff$ & !!{biconditional} & $(!A \liff !B)$ \\
+$\lforall[][]$ & ਹਰੇਕ ਵਾਲਾ !!{formula} & $\lforall[x][!A]$ \\
+$\lexists[][]$ & ਹੋਂਦ ਵਾਲਾ !!{formula} & $\lexists[x][!A]$
+\end{tabular}
+\caption{ਮੁੱਖ ਸੰਯੋਜਕ ਅਤੇ !![obl]{formula}s ਦੇ ਨਾਂ}
+\ollabel{tab:main-op}
+\end{table}
+
+\end{document}

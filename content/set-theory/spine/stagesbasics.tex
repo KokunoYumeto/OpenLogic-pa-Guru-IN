@@ -1,0 +1,109 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{spine}{Valphabasic}
+\olsection{ਪੜਾਵਾਂ ਦੇ ਬੁਨਿਆਦੀ ਗੁਣ}
+
+ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਸਮੂਹਾਂ $V_\alpha$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੀ ਕਿੰਨੀ ਬੁਨਿਆਦੀ ਅਹਿਮੀਅਤ ਹੈ, ਅਸੀਂ
+ਇਹਨਾਂ ਬਾਰੇ ਕੁਝ ਬੁਨਿਆਦੀ ਨਤੀਜੇ ਦੇਵਾਂਗੇ। ਪਹਿਲਾਂ ਇੱਕ
+ਪਰਿਭਾਸ਼ਾ:\footnote{``ਦਮਦਾਰ'' ਲਈ ਕੋਈ ਮਿਆਰੀ ਸ਼ਬਦ ਨਹੀਂ ਹੈ; \citet{ButtonLT1} ਨੇ ਇਹ ਨਾਂ ਵਰਤਿਆ ਹੈ।}
+\begin{defn}
+	ਸਮੂਹ $A$ \emph{ਦਮਦਾਰ} (potent) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\forall x((\exists y \in A)x \subseteq y \lif x \in A)$।
+\end{defn}
+\begin{lem}\ollabel{Valphabasicprops}
+ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ:
+\begin{enumerate}
+	\item\ollabel{Valphatrans} ਹਰੇਕ $V_\alpha$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ।
+	\item\ollabel{Valphapotent} ਹਰੇਕ $V_\alpha$ ਦਮਦਾਰ ਹੈ।
+	\item\ollabel{Valphacum} ਜੇਕਰ $\gamma \in \alpha$, ਤਾਂ $V_\gamma
+	\in V_\alpha$ (ਅਤੇ ਇਸ ਲਈ \olref{Valphatrans} ਤੋਂ $V_\gamma \subseteq V_\alpha$ ਵੀ)।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਇਹ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਨਾਲ (ਤਿੰਨੇ ਗੱਲਾਂ ਇਕੱਠੀਆਂ ਲੈ ਕੇ)
+ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਆਗਮਨ ਲਈ ਮੰਨ ਲਓ ਕਿ ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ $\beta < \alpha$ ਲਈ
+\olref{Valphatrans}--\olref{Valphacum} ਦੀਆਂ ਗੱਲਾਂ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ।
+
+$\alpha = \emptyset$ ਵਾਲੀ ਸਥਿਤੀ ਬਿਲਕੁਲ ਸੌਖੀ ਹੈ।
+
+ਮੰਨ ਲਓ ਕਿ $\alpha = \ordsucc{\beta}$। \olref{Valphacum} ਦਿਖਾਉਣ ਲਈ
+ਦੇਖੋ ਕਿ ਜੇਕਰ $\gamma \in \alpha$, ਤਾਂ ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ,
+$V_\gamma \subseteq V_\beta$, ਇਸ ਲਈ $V_\gamma \in \Pow{V_\beta} = V_\alpha$।
+\olref{Valphapotent} ਦਿਖਾਉਣ ਲਈ ਮੰਨ ਲਓ ਕਿ $A \subseteq B \in V_\alpha$,
+ਭਾਵ $A
+\subseteq B \subseteq V_\beta$। ਤਾਂ $A \subseteq V_\beta$, ਇਸ ਲਈ
+$A \in
+V_\alpha$। \olref{Valphatrans} ਦਿਖਾਉਣ ਲਈ ਧਿਆਨ ਦਿਓ ਕਿ ਜੇਕਰ $x \in A \in
+V_\alpha$, ਤਾਂ $A \subseteq V_\beta$। ਇਸ ਲਈ $x \in V_\beta$, ਅਤੇ ਇਸ ਤੋਂ
+$x
+\subseteq V_\beta$, ਕਿਉਂਕਿ ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, ਸਮੂਹ $V_\beta$ ਤੱਤ
+ਲੈਣ ਲਈ ਬੰਦ ਹੈ। ਸੋ $x
+\in V_\alpha$।
+
+ਮੰਨ ਲਓ ਕਿ $\alpha$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ। \olref{Valphacum} ਦਿਖਾਉਣ
+ਲਈ ਦੇਖੋ ਕਿ ਜੇਕਰ $\gamma \in \alpha$, ਤਾਂ $\gamma \in \ordsucc{\gamma} \in \alpha$।
+ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $V_\gamma \in V_{\ordsucc{\gamma}}$, ਇਸ ਲਈ
+$V_\gamma \in \bigcup_{\beta \in \alpha} V_\beta = V_\alpha$।
+\olref{Valphatrans} ਅਤੇ \olref{Valphapotent} ਦਿਖਾਉਣ ਲਈ ਬੱਸ ਇਹ ਦੇਖੋ:
+ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹਾਂ ਦੀ ਸੰਘ ਵੀ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੁੰਦੀ ਹੈ, ਅਤੇ ਦਮਦਾਰ
+ਸਮੂਹਾਂ ਦੀ ਸੰਘ ਵੀ ਦਮਦਾਰ ਹੁੰਦੀ ਹੈ।
+\end{proof}
+
+\begin{lem}\ollabel{Valphanotref}
+ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ, $V_\alpha \notin V_\alpha$।
+\end{lem}
+
+\begin{proof}
+ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਨਾਲ। ਸਪਸ਼ਟ ਹੈ ਕਿ $V_\emptyset \notin V_\emptyset$।
+
+ਜੇਕਰ $V_{\ordsucc{\alpha}} \in V_{\ordsucc{\alpha}} = \Pow{V_\alpha}$,
+ਤਾਂ $V_{\ordsucc{\alpha}} \subseteq V_\alpha$। ਅਤੇ ਕਿਉਂਕਿ
+\olref{Valphabasicprops} ਤੋਂ $V_\alpha
+\in V_{\ordsucc{\alpha}}$ ਹੈ, ਇਸ ਲਈ $V_\alpha \in V_\alpha$।
+ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ $V_\alpha \notin V_\alpha$, ਤਾਂ
+$V_{\ordsucc{\alpha}} \notin V_{\ordsucc{\alpha}}$।
+
+ਜੇਕਰ $\alpha$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ ਅਤੇ $V_\alpha \in V_\alpha = \bigcup_{\beta \in
+\alpha}V_\beta$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $\beta \in
+\alpha$ ਲਈ $V_\alpha \in V_\beta$। ਪਰ ਫਿਰ $V_\beta \in V_\alpha$
+ਵੀ ਹੈ, ਇਸ ਲਈ \olref{Valphabasicprops} ਨੂੰ ਦੋ ਵਾਰ ਵਰਤਣ ਨਾਲ
+$V_\beta \in
+V_\beta$ ਮਿਲਦਾ ਹੈ। ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ ਹਰੇਕ $\beta \in \alpha$ ਲਈ
+$V_\beta
+\notin V_\beta$, ਤਾਂ $V_\alpha \notin
+V_\alpha$।
+\end{proof}
+
+\begin{cor}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha, \beta$ ਲਈ: $\alpha \in \beta$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $V_\alpha \in V_\beta$।
+\end{cor}
+
+\begin{proof}
+\Olref{Valphabasicprops} ਤੋਂ ਇੱਕ ਦਿਸ਼ਾ ਮਿਲਦੀ ਹੈ। ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ:
+ਮੰਨ ਲਓ ਕਿ $V_\alpha \in V_\beta$। ਤਾਂ \olref{Valphanotref} ਤੋਂ
+$\alpha \neq \beta$ ਹੈ। ਨਾਲੇ $\beta \notin \alpha$, ਕਿਉਂਕਿ ਨਹੀਂ ਤਾਂ
+$V_\beta \in V_\alpha$ ਹੁੰਦਾ ਅਤੇ \olref{Valphabasicprops} ਨੂੰ ਦੋ
+ਵਾਰ ਵਰਤਣ ਨਾਲ $V_\beta \in V_\beta$ ਮਿਲਦਾ, ਜੋ \olref{Valphanotref}
+ਦੇ ਉਲਟ ਹੈ। ਸੋ ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦੇ ਅਸੂਲ ਤੋਂ $\alpha \in \beta$।
+\end{proof}
+\noindent
+ਇਸ ਸਭ ਤੋਂ ਅਸੀਂ ਹਰੇਕ $V_\alpha$ ਨੂੰ ਦਰਜਾਬੰਦੀ ਦਾ $\alpha$ਵਾਂ ਪੜਾਅ
+ਸਮਝ ਸਕਦੇ ਹਾਂ। ਕਾਰਨ ਇਹ ਹੈ।
+
+ਬੇਸ਼ੱਕ, ਅਸੀਂ ਸਮੂਹਾਂ $V_\alpha$ ਨੂੰ ਇੱਕ \emph{ਦੁਹਰਾਅ ਵਾਲੀ} (iterative)
+ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਬਣਦੇ ਸਮਝ ਸਕਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਰਾਹੀਂ ਅਸੀਂ ਦੁਹਰਾਅ
+ਦਾ ਹਿਸਾਬ ਰੱਖਦੇ ਹਾਂ। ਇਸ ਤੋਂ ਇਲਾਵਾ, ਜੇ ਇੱਕ ਪੜਾਅ ਦੂਜੇ ਤੋਂ ਪਹਿਲਾਂ ਬਣਦਾ ਹੈ,
+ਭਾਵ $V_\beta \in V_\alpha$, ਭਾਵ $\beta \in \alpha$, ਤਾਂ ਪੜਾਅ ਬਣਾਉਣ ਦੀ
+ਇਸ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਸਮੂਹ \emph{ਜਮ੍ਹਾਂ ਹੁੰਦੇ ਜਾਂਦੇ ਹਨ}, ਕਿਉਂਕਿ
+$V_\beta \subseteq V_\alpha$। ਅਖ਼ੀਰ ਵਿੱਚ, ਕਿਸੇ ਵੀ ਪਹਿਲੇ ਪੜਾਅ 'ਤੇ ਹੱਥ
+ਵਿੱਚ ਰਹੇ ਸਮੂਹਾਂ ਦੇ \emph{ਹਰੇਕ} ਸੰਭਵ ਇਕੱਠ ਨੂੰ ਅਸੀਂ ਸੱਚਮੁੱਚ ਬਣਾ ਰਹੇ ਹਾਂ।
+ਆਖ਼ਰ, ਹਰੇਕ ਠੀਕ ਅਗਲਾ ਪੜਾਅ $V_{\ordsucc{\alpha}}$ ਆਪਣੇ ਠੀਕ ਪਿਛਲੇ ਪੜਾਅ
+$V_\alpha$ ਦਾ ਘਾਤ ਸਮੂਹ ਹੈ।
+
+ਮੁੱਕਦੀ ਗੱਲ: $\ZFminus$ ਨਾਲ ਅਸੀਂ ਇਹ ਗੱਲ ਪੱਕੇ ਰੂਪ ਵਿੱਚ ਕਹਿਣ ਦਾ ਕੰਮ
+\emph{ਲਗਭਗ} ਮੁਕਾ ਲਿਆ ਹੈ ਕਿ ਸਾਡੀ ਦਰਜਾਬੰਦੀ ਵਿੱਚ ਸਮੂਹ ਪੜਾਅ-ਦਰ-ਪੜਾਅ
+ਜਮ੍ਹਾਂ ਹੁੰਦੇ ਹਨ। (ਬੇਸ਼ੱਕ, ਬਦਲਣ ਦੇ ਸਾਂਚੇ ਨੂੰ ਸਹੀ ਠਹਿਰਾਉਣਾ ਅਜੇ ਬਾਕੀ ਹੈ।)
+
+\end{document}

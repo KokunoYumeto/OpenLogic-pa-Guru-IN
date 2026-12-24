@@ -1,0 +1,81 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-symbols
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{art}{cod}
+\olsection{ਚਿੰਨ੍ਹਾਂ ਦੇ ਕੋਡ}
+
+ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੀ ਬੁਨਿਆਦੀ ਭਾਸ਼ਾ~$\Lang L$ ਵਿੱਚ ਇਹ ਚਿੰਨ੍ਹ ਵਰਤੇ ਜਾਂਦੇ ਹਨ:
+\[
+\lfalse \quad \lnot \quad \lor \quad \land \quad \lif \quad \lforall
+\quad \lexists \quad \eq \quad ( \quad ) \quad ,
+\]
+ਇਹਨਾਂ ਦੇ ਨਾਲ ਚਲਾਂ ਅਤੇ !![obl]{constant}s ਦੇ !!{enumerable} ਸਮੂਹ, ਅਤੇ ਕਿੰਨੀਆਂ ਵੀ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function}s ਅਤੇ !![obl]{predicate}s ਦੇ !!{enumerable} ਸਮੂਹ ਵੀ ਵਰਤੇ ਜਾਂਦੇ ਹਨ। ਅਸੀਂ ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਚਿੰਨ੍ਹ ਨੂੰ ਇਸ ਤਰ੍ਹਾਂ ਇੱਕ \emph{ਕੋਡ} (code) ਦੇ ਸਕਦੇ ਹਾਂ ਕਿ ਹਰੇਕ ਚਿੰਨ੍ਹ ਦੇ ਕੋਡ ਵਜੋਂ ਇੱਕੋ ਇੱਕ ਸੰਖਿਆ ਹੋਵੇ, ਅਤੇ ਕਿਸੇ ਵੀ ਦੋ ਵੱਖ-ਵੱਖ ਚਿੰਨ੍ਹਾਂ ਦਾ ਕੋਡ ਇੱਕੋ ਸੰਖਿਆ ਨਾ ਹੋਵੇ। ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਇਹ ਹੋ ਸਕਦਾ ਹੈ ਕਿਉਂਕਿ ਸਾਰੇ ਚਿੰਨ੍ਹਾਂ ਦਾ ਸਮੂਹ !!{enumerable} ਹੈ। ਇਸ ਲਈ ਉਸ ਸਮੂਹ ਅਤੇ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਸਮੂਹ ਵਿਚਕਾਰ ਇੱਕ !!{bijection} ਹੈ। ਪਰ ਅਸੀਂ ਇਹ ਪੱਕਾ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਕੋਡ ਤੋਂ ਚਿੰਨ੍ਹ, ਅਤੇ ਚਿੰਨ੍ਹ ਬਾਰੇ ਕੁਝ ਜਾਣਕਾਰੀ ਵੀ, ਕੰਪਿਊਟੇਬਲ ਢੰਗ ਨਾਲ ਮੁੜ ਮਿਲ ਸਕੇ। ਮਿਸਾਲ ਵਜੋਂ, ਕਿਸੇ !![obl]{function} ਦੀਆਂ ਥਾਵਾਂ ਦੀ ਗਿਣਤੀ। ਬੇਸ਼ੱਕ, ਇਹ ਕੰਮ ਕਰਨ ਦੇ ਕਈ ਤਰੀਕੇ ਹਨ। ਇੱਥੇ ਇੱਕ ਅਜਿਹਾ ਤਰੀਕਾ ਹੈ ਜੋ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨ ਵਰਤਦਾ ਹੈ। (ਯਾਦ ਕਰੋ ਕਿ $\tuple{n_0, \dots, n_k}$ ਉਹ ਸੰਖਿਆ ਹੈ ਜੋ ਸੰਖਿਆਵਾਂ $n_0$, \dots, $n_k$ ਦੇ ਅਨੁਕ੍ਰਮ ਦਾ ਕੋਡ ਹੈ।)
+
+\begin{defn}
+ਜੇਕਰ $s$, ਭਾਸ਼ਾ~$\Lang L$ ਦਾ ਚਿੰਨ੍ਹ ਹੈ, ਤਾਂ ਉਸਦੇ \emph{ਚਿੰਨ੍ਹ ਦੇ ਕੋਡ} (symbol code)~$\scode s$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{enumerate}
+\item ਜੇਕਰ $s$ ਤਾਰਕਿਕ ਚਿੰਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ, ਤਾਂ $\scode s$ ਹੇਠਲੀ ਸਾਰਣੀ ਤੋਂ ਮਿਲਦਾ ਹੈ:
+\[
+\begin{array}{cccccccccc}
+  \lfalse & \lnot & \lor & \land & \lif & \lforall \\
+\tuple{0, 0} & \tuple{0, 1} & \tuple{0, 2} & \tuple{0, 3} &
+\tuple{0, 4} & \tuple{0, 5} \\
+\lexists & \eq & ( & ) & ,\\
+\tuple{0, 6} & \tuple{0, 7} &
+\tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}
+\end{array}
+\]
+\item ਜੇਕਰ $s$, $i$ਵਾਂ ਚਲ $\Obj v_i$ ਹੈ, ਤਾਂ $\scode s = \tuple{1, i}$ ਹੈ।
+\item ਜੇਕਰ $s$, $i$ਵਾਂ !!{constant}~$\Obj c_i$ ਹੈ, ਤਾਂ $\scode s = \tuple{2, i}$ ਹੈ।
+\item ਜੇਕਰ $n$ ਥਾਵਾਂ ਵਾਲਾ $i$ਵਾਂ !!{function}~$\Obj f_i^n$ ਹੀ $s$ ਹੈ, ਤਾਂ $\scode s = \tuple{3, n, i}$ ਹੈ।
+\item ਜੇਕਰ $n$ ਥਾਵਾਂ ਵਾਲਾ $i$ਵਾਂ !!{predicate}~$\Obj P_i^n$ ਹੀ $s$ ਹੈ, ਤਾਂ $\scode s = \tuple{4, n, i}$ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+ਹੇਠਲੇ ਸੰਬੰਧ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ:
+\begin{enumerate}
+\item $\fn{Fn}(x, n)$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x$, ਘੱਟੋ-ਘੱਟ ਇੱਕ ਇੰਡੈਕਸ~$i$ ਲਈ $\Obj f^n_i$ ਦਾ ਕੋਡ ਹੈ। ਭਾਵ, $x$ ਅਜਿਹੇ !![obl]{function} ਦਾ ਕੋਡ ਹੈ ਜਿਸਦੀਆਂ $n$ ਥਾਵਾਂ ਹਨ।
+\item $\fn{Pred}(x, n)$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $x$, ਘੱਟੋ-ਘੱਟ ਇੱਕ ਇੰਡੈਕਸ~$i$ ਲਈ $\Obj P^n_i$ ਦਾ ਕੋਡ ਹੈ, ਜਾਂ $x$, ਚਿੰਨ੍ਹ $\eq$ ਦਾ ਕੋਡ ਹੈ ਅਤੇ $n = 2$ ਹੈ। ਭਾਵ, $x$ ਅਜਿਹੇ !![obl]{predicate} ਦਾ ਕੋਡ ਹੈ ਜਿਸਦੀਆਂ $n$ ਥਾਵਾਂ ਹਨ।
+\end{enumerate}
+\end{prop}
+
+\begin{defn}
+ਜੇਕਰ $s_0, \dots, s_{n-1}$ ਚਿੰਨ੍ਹਾਂ ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਹੈ, ਤਾਂ ਉਸਦੀ \emph{ਗੋਡਲ ਸੰਖਿਆ} (Gödel number) $\tuple{\scode{s_0}, \dots, \scode{s_{n-1}}}$ ਹੈ।
+\end{defn}
+
+\begin{explain}
+ਧਿਆਨ ਦਿਓ ਕਿ \emph{ਕੋਡ} ਅਤੇ \emph{ਗੋਡਲ ਸੰਖਿਆਵਾਂ} ਵੱਖਰੀਆਂ ਚੀਜ਼ਾਂ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਚਲ~$\Obj v_5$ ਦਾ ਕੋਡ~$\scode{\Obj
+  v_5} = \tuple{1, 5} = 2^2\cdot 3^6$ ਹੈ। ਪਰ ਜੇ ਚਲ~$\Obj v_5$ ਨੂੰ ਪਦ ਵਜੋਂ ਦੇਖੀਏ, ਤਾਂ ਇਹ ਚਿੰਨ੍ਹਾਂ ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਵੀ ਹੈ, ਜਿਸਦੀ ਲੰਬਾਈ~$1$ ਹੈ। \emph{ਪਦ}~$\Obj v_5$ ਦੀ \emph{ਗੋਡਲ ਸੰਖਿਆ}~$\Gn{\Obj v_5}$, $\tuple{\scode{\Obj v_5}} = 2^{\scode{\Obj
+    v_5} + 1} = 2^{2^2\cdot 3^6 + 1}$ ਹੈ।
+\end{explain}
+
+\begin{ex}
+ਯਾਦ ਕਰੋ ਕਿ ਜੇਕਰ $k_0$, \dots, $k_{n-1}$ ਸੰਖਿਆਵਾਂ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ, ਤਾਂ ਅਭਾਜ ਸੰਖਿਆਵਾਂ ਦੀਆਂ ਘਾਤਾਂ ਵਾਲੇ ਤਰੀਕੇ ਵਿੱਚ ਅਨੁਕ੍ਰਮ ਦਾ ਕੋਡ $\tuple{k_0, \dots, k_{n-1}}$ ਇਹ ਹੈ:
+\[
+2^{k_0+1}\cdot3^{k_1+1}\cdot \dots \cdot p_{n-1}^{k_{n-1}+1},
+\]
+ਇੱਥੇ $p_i$, $i$ਵੀਂ ਅਭਾਜ ਸੰਖਿਆ ਹੈ, ਅਤੇ ਅਸੀਂ $p_0 = 2$ ਤੋਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ। ਸੋ ਮਿਸਾਲ ਵਜੋਂ, ਫ਼ਾਰਮੂਲੇ $\eq[\Obj v_0][\Obj 0]$, ਜਾਂ ਹੋਰ ਖੋਲ੍ਹ ਕੇ ਲਿਖੀਏ ਤਾਂ ${\eq}(\Obj v_0,\Obj c_0)$, ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਇਹ ਹੈ:
+\[
+\tuple{\scode{\eq},\scode{(},\scode{\Obj v_0},\scode{,}, \scode{\Obj
+    c_0},\scode{)}}.
+\]
+ਇੱਥੇ $\scode{\eq}$ ਦਾ ਮੁੱਲ $\tuple{0,7} = 2^{0+1}\cdot
+3^{7+1}$ ਹੈ, $\scode{\Obj v_0}$ ਦਾ ਮੁੱਲ $\tuple{1,0} = 2^{1+1}\cdot3^{0+1}$ ਹੈ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ। ਸੋ $\Gn{=(\Obj v_0,\Obj c_0)}$ ਦਾ ਮੁੱਲ ਇਹ ਹੈ:
+\begin{multline*}
+2^{\scode{=} + 1}\cdot 3^{\scode{(}+1}\cdot 5^{\scode{\Obj v_0}+1}
+\cdot 7^{\scode{,} + 1} \cdot 11^{\scode{\Obj c_0}+1} \cdot
+13^{\scode{)}+1} = \\
+2^{2^1\cdot 3^8 + 1}\cdot 3^{2^1\cdot 3^9+1}\cdot 5^{2^2\cdot 3^1+1}
+\cdot 7^{2^1\cdot 3^{11} + 1} \cdot 11^{2^3\cdot3^1+1} \cdot
+13^{2^1\cdot3^{10}+1} = \\
+2^{13\,123}\cdot 3^{39\,367}\cdot 5^{13}\cdot 7^{354\,295}\cdot11^{25}\cdot13^{118\,099}.
+\end{multline*}
+\end{ex}
+
+\end{document}

@@ -1,0 +1,150 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: modalities-ccs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{com}{mod}
+
+\olsection{ਮੋਡੈਲਿਟੀਆਂ ਅਤੇ ਪੂਰਨ ਅਵਿਰੋਧੀ ਸਮੂਹ}
+
+\begin{explain}
+ਜਦੋਂ ਅਸੀਂ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ~$\Sigma$ ਦੇ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹਾਂ~$\Delta$ ਨੂੰ ਦੁਨੀਆਵਾਂ ਦਾ ਸਮੂਹ ਲੈ ਕੇ ਮਾਡਲ~$\mModel{M^\Sigma}$ ਬਣਾਵਾਂਗੇ, ਤਾਂ ਸਾਨੂੰ ਅਜਿਹੀਆਂ ``ਦੁਨੀਆਵਾਂ'' ਵਿਚਕਾਰ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ~$R^\Sigma$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਦੇਣੀ ਪਵੇਗੀ। ਅਸੀਂ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ (ਅਤੇ ਮੁੱਲ-ਵੰਡ $V^\Sigma$) ਦੀਆਂ ਅਜਿਹੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਜਿਹਨਾਂ ਤੋਂ $\mSat{M^\Sigma}{!A}[\Delta]$ ਹੋਵੇ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in
+\Delta$ ਹੋਵੇ। ਇਹ ਕਿਵੇਂ ਕਰੀਏ?
+
+ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਮਗਰੋਂ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਗੱਲ ਪੱਕੀ ਕਰਦੀ ਹੈ: \iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $R^\Sigma\Delta\Delta'$ ਵਾਲੇ ਹਰੇਕ $\Delta'$ ਲਈ $\mSat{M^\Sigma}{!A}[\Delta']$ ਹੈ}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $R^\Sigma\Delta\Delta'$ ਵਾਲਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ $\Delta'$ ਹੈ ਜਿਸ ਲਈ $\mSat{M^\Sigma}{!A}[\Delta']$ ਹੈ}। ਇਹ ਸਿੱਧ ਕਰਨ ਲਈ ਕਿ $\mSat{M^\Sigma}{!A}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Delta$ ਹੈ, ਸਾਨੂੰ ਖ਼ਾਸ ਕਰਕੇ ਉਹਨਾਂ !![obl]{formula}s ਲਈ ਇਹ ਗੱਲ ਸਿੱਧ ਕਰਨੀ ਪਵੇਗੀ ਜਿਹੜੇ ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ। ਭਾਵ, \iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Box !A
+  \in \Delta$ ਹੈ}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Diamond !A
+  \in \Delta$ ਹੈ}। ਇਸ ਲੋੜ ਨੂੰ \iftag{prvBox}{$\Box !A$}{$\Diamond !A$} ਦੇ ਇੱਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਨਾਲ ਮਿਲਾਈਏ, ਤਾਂ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[
+\iftag{prvBox}{%
+  \Box!A \in \Delta \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } R^\Sigma\Delta\Delta'
+  \text{ ਵਾਲੇ ਹਰੇਕ $\Delta'$ ਲਈ } !A \in \Delta'}{%
+  \Diamond!A \in \Delta \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } R^\Sigma\Delta\Delta'
+  \text{ ਵਾਲਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ } \Delta' \text{ ਹੈ ਜਿਸ ਲਈ } !A \in \Delta'}
+\text{।}
+\]
+\iftag{prvBox}{ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵਾਲੀ ਦਿਸ਼ਾ ਦੇਖੋ: ਕਿਸੇ ਵੀ $!A$ ਲਈ ਅਤੇ $R^\Sigma\Delta\Delta'$ ਵਾਲੇ ਕਿਸੇ ਵੀ $\Delta'$ ਲਈ, ਜੇਕਰ $\Box !A \in \Delta$, ਤਾਂ $!A \in \Delta'$। ਜੇਕਰ ਅਸੀਂ ਇਹ ਸ਼ਰਤ ਰੱਖੀਏ ਕਿ $R^\Sigma\Delta\Delta'$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Box!A \in
+  \Delta$ ਵਾਲੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ $!A \in \Delta'$ ਹੈ, ਤਾਂ ਇਹ ਗੱਲ ਸੱਚ ਹੋਵੇਗੀ। ਅਸੀਂ ``ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ'' ਦੇ ਸੱਜੇ ਪਾਸੇ ਦੀ ਸ਼ਰਤ ਹੋਰ ਛੋਟੀ ਕਰਕੇ ਇਉਂ ਲਿਖ ਸਕਦੇ ਹਾਂ: $\Setabs{!A}{\Box!A \in \Delta}
+  \subseteq \Delta'$।}{ਸੱਜੇ ਤੋਂ ਖੱਬੇ ਵਾਲੀ ਦਿਸ਼ਾ ਦੇਖੋ: ਕਿਸੇ ਵੀ $!A$ ਲਈ ਅਤੇ $R^\Sigma\Delta\Delta'$ ਵਾਲੇ ਕਿਸੇ ਵੀ $\Delta'$ ਲਈ, ਜੇਕਰ $!A \in \Delta'$, ਤਾਂ $\Diamond!A \in \Delta$। ਜੇਕਰ ਅਸੀਂ ਇਹ ਸ਼ਰਤ ਰੱਖੀਏ ਕਿ ਜਦੋਂ ਵੀ ਹਰੇਕ $!A \in \Delta'$ ਲਈ $\Diamond!A \in \Delta$ ਹੈ, ਤਾਂ $R^\Sigma\Delta\Delta'$ ਲਾਗੂ ਹੈ, ਇਸ ਤਰ੍ਹਾਂ ਇਹ ਗੱਲ ਸੱਚ ਹੋਵੇਗੀ। ਅਸੀਂ ``ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ'' ਦੇ ਸੱਜੇ ਪਾਸੇ ਦੀ ਸ਼ਰਤ ਹੋਰ ਛੋਟੀ ਕਰਕੇ ਇਉਂ ਲਿਖ ਸਕਦੇ ਹਾਂ: $\Setabs{\Diamond!A}{!A \in \Delta'} \subseteq \Delta$।}
+
+ਸੋ ਸਵਾਲ ਇਹ ਹੈ: ਕੀ $R^\Sigma$ ਦੀ ਇਹ ਪਰਿਭਾਸ਼ਾ ਸੱਚਮੁੱਚ ਇਹ ਗੱਲ ਪੱਕੀ ਕਰਦੀ ਹੈ ਕਿ \iftag{prvBox}{$\Box !A \in \Delta$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^\Sigma}{\Box !A}[\Delta]$ ਹੈ? \iftag{prvDiamond}{ਕੀ ਇਸ ਤੋਂ ਇਹ ਗੱਲ ਵੀ ਪੱਕੀ ਹੁੰਦੀ ਹੈ ਕਿ }{}}{}\iftag{prvDiamond}{$\Diamond !A \in \Delta$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^\Sigma}{\Diamond !A}[\Delta]$ ਹੈ?}{} ਅਗਲੇ ਕੁਝ ਨਤੀਜੇ ਇਹੀ ਸਿੱਧ ਕਰਨਗੇ।
+\end{explain}
+
+\begin{defn}
+  ਜੇਕਰ $\Gamma$, !![obl]{formula}s ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ, ਤਾਂ ਅਸੀਂ ਇਉਂ ਲਿਖਦੇ ਹਾਂ:
+\begin{align*}
+    \Box\Gamma & = \Setabs{\Box !B}{!B \in \Gamma}\\
+    \Diamond\Gamma & = \Setabs{\Diamond !B}{!B \in \Gamma}\\
+    \intertext{ਅਤੇ}
+    \Box^{-1}\Gamma & = \Setabs{!B}{\Box !B \in \Gamma}\\
+    \Diamond^{-1}\Gamma & = \Setabs{!B}{\Diamond !B \in \Gamma}\\
+  \end{align*}
+\end{defn}
+
+ਭਾਵ, $\Box\Gamma$ ਸਾਨੂੰ $\Gamma$ ਨੂੰ ਇਉਂ ਬਦਲਣ ਨਾਲ ਮਿਲਦਾ ਹੈ ਕਿ ਅਸੀਂ~$\Gamma$ ਦੇ ਹਰੇਕ !![obl]{formula} ਅੱਗੇ $\Box$ ਲਾ ਦਿੰਦੇ ਹਾਂ। $\Box^{-1}\Gamma$ ਸਾਨੂੰ~$\Gamma$ ਦੇ $\Box$ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੇ ਸਾਰੇ !![obl]{formula}s ਦੇ ਮੁੱਢਲੇ $\Box$ ਹਟਾਉਣ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਇਸ ਪਰਿਭਾਸ਼ਾ ਦੀ ਆਪਣੇ ਆਪ ਵਿੱਚ ਬਹੁਤੀ ਅਹਿਮੀਅਤ ਨਹੀਂ, ਪਰ ਇਸ ਨਾਲ ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ ਲਿਖਣਾ ਕਾਫ਼ੀ ਸੌਖਾ ਹੋ ਜਾਵੇਗਾ।
+
+ਧਿਆਨ ਦਿਓ ਕਿ $\Box\Box^{-1}\Gamma \subseteq \Gamma$:
+\[
+\Box\Box^{-1}\Gamma = \Setabs{\Box!B}{\Box!B \in \Gamma}
+\]
+ਭਾਵ, ਇਹ ਬੱਸ~$\Gamma$ ਦੇ ਉਹਨਾਂ ਸਾਰੇ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ ਜੋ~$\Box$ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।
+
+\begin{lem}\ollabel{lem:box1}
+  ਜੇਕਰ $\Gamma \Proves[\Sigma] !A$, ਤਾਂ $\Box\Gamma \Proves[\Sigma] \Box
+  !A$।
+\end{lem}
+
+\begin{proof}
+  ਜੇਕਰ $\Gamma \Proves[\Sigma] !A$, ਤਾਂ ਅਜਿਹੇ $!B_1$, \dots, $!B_k
+  \in \Gamma$ ਹਨ ਜਿਹਨਾਂ ਲਈ $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
+  (!B_n \lif !A)\cdots)$। ਕਿਉਂਕਿ $\Sigma$ ਨਾਰਮਲ ਹੈ, ਇਸ ਲਈ ਨਿਯਮ \RK{} ਤੋਂ $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
+  \Box!A)\cdots)$, ਜਿੱਥੇ ਸਪਸ਼ਟ ਹੈ ਕਿ $\Box!B_1$, \dots, $\Box!B_k \in
+  \Box\Gamma$। ਇਸ ਲਈ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\Box\Gamma \Proves[\Sigma] \Box
+  !A$।
+\end{proof}
+
+\begin{lem}\ollabel{lem:box2}
+  ਜੇਕਰ $\Box^{-1} \Gamma \Proves[\Sigma] !A$, ਤਾਂ $\Gamma
+  \Proves[\Sigma] \Box!A$।
+\end{lem}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\Box^{-1}\Gamma \Proves[\Sigma] !A$। ਤਾਂ \olref{lem:box1} ਤੋਂ $\Box\Box^{-1}\Gamma \Proves \Box!A$। ਪਰ ਕਿਉਂਕਿ $\Box\Box^{-1}\Gamma \subseteq \Gamma$, ਇਸ ਲਈ ਨਾ ਘਟਣ ਦੇ ਗੁਣ ਤੋਂ $\Gamma \Proves[\Sigma]
+  \Box!A$ ਵੀ ਹੈ।
+\end{proof}
+
+\iftag{prvBox}{%
+
+\begin{prop}\ollabel{prop:box}
+  ਜੇਕਰ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Box !A \in
+  \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Box^{-1} \Gamma \subseteq \Delta$ ਵਾਲੇ ਹਰੇਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਲਈ $!A \in \Delta$ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ``ਕੇਵਲ ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ ਸੌਖੀ ਹੈ: ਮੰਨ ਲਓ ਕਿ $\Box !A \in \Gamma$ ਅਤੇ $\Box^{-1}\Gamma \subseteq \Delta$। ਕਿਉਂਕਿ $\Box!A \in \Gamma$, ਇਸ ਲਈ $!A
+  \in \Box^{-1}\Gamma \subseteq \Delta$, ਸੋ $!A \in \Delta$।
+
+  ``ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ ਲਈ ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ $\Box!A \notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ ਇਹ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੈ, ਅਤੇ ਇਸ ਕਰਕੇ $\Gamma
+  \Proves/[\Sigma] \Box !A$। \olref{lem:box2} ਤੋਂ $\Box^{-1}\Gamma \Proves/[\Sigma] !A$। \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b} ਤੋਂ $\Box^{-1}\Gamma \cup \{ \lnot!A \}$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਲਿੰਡਨਬਾਊਮ ਦੇ ਲੈਮੇ ਤੋਂ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Delta$ ਹੈ ਜਿਸ ਲਈ $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq
+  \Delta$। ਅਵਿਰੋਧੀ ਹੋਣ ਤੋਂ $!A \notin \Delta$।
+\end{proof}
+}{%
+
+\begin{prop}\ollabel{prop:diamond}
+  ਜੇਕਰ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Diamond !A \in
+  \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਹੈ ਜਿਸ ਲਈ $\Diamond\Delta \subseteq
+  \Gamma$ ਅਤੇ $!A \in \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ।
+\end{prop}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਸੱਜੇ ਤੋਂ ਖੱਬੇ ਵਾਲੀ ਦਿਸ਼ਾ ਸੌਖੀ ਹੈ: ਅਜਿਹਾ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਲਓ ਜਿਸ ਲਈ $\Diamond\Delta \subseteq \Gamma$ ਅਤੇ $!A \in \Delta$। ਤਾਂ $\Diamond!A \in \Diamond\Delta \subseteq \Gamma$, ਭਾਵ $\Diamond!A
+  \in \Gamma$।
+
+  ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵਾਲੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Diamond !A \in \Gamma$। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਹੈ ਜਿਸ ਲਈ $!A \in \Delta$ ਅਤੇ $\Diamond\Delta \subseteq \Gamma$। ਕਿਉਂਕਿ $\Diamond !A \in \Gamma$ ਅਤੇ $\Gamma$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $\Box\lnot !A \notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ ਇਹ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੈ, ਸੋ $\Gamma
+  \Proves/[\Sigma] \Box\lnot !A$। \olref{lem:box2} ਤੋਂ $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$। \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b} ਤੋਂ $\Box^{-1}\Gamma \cup \{ !A \}$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਲਿੰਡਨਬਾਊਮ ਦੇ ਲੈਮੇ ਤੋਂ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Delta$ ਹੈ ਜਿਸ ਲਈ $\Box^{-1}\Gamma \cup \{ !A \} \subseteq
+  \Delta$। ਸਪਸ਼ਟ ਹੈ ਕਿ $!A \in \Delta$। ਇਹ ਦੇਖਣ ਲਈ ਕਿ $\Diamond\Delta
+  \subseteq \Gamma$, ਮੰਨ ਲਓ ਕਿ ਅਜਿਹਾ ਨਾ ਹੁੰਦਾ: ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ $!B \in \Delta$ ਹੁੰਦਾ ਜਿਸ ਲਈ $\Diamond !B \notin \Gamma$। ਤਾਂ, ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, $\Box\lnot !B \in \Gamma$ ਹੁੰਦਾ। ਪਰ ਫਿਰ $\lnot
+  !B \in \Box^{-1}\Gamma \subseteq \Delta$ ਵੀ ਹੁੰਦਾ, ਜਿਸ ਨਾਲ $\Delta$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋ ਜਾਂਦਾ।
+\end{proof}
+}
+
+\begin{lem}\ollabel{lem:box-iff-diamond}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਅਤੇ $\Delta$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹਨ। ਤਾਂ $\Box^{-1}\Gamma \subseteq \Delta$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Diamond\Delta \subseteq \Gamma$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  ``ਕੇਵਲ ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ: ਮੰਨ ਲਓ ਕਿ $\Box^{-1}\Gamma \subseteq \Delta$ ਅਤੇ $\Diamond!A \in \Diamond\Delta$ (ਭਾਵ $!A \in \Delta$)। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\Diamond!A \in \Gamma$, ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $\Box\lnot!A \notin \Gamma$, ਕਿਉਂਕਿ ਫਿਰ ਮੈਕਸੀਮਲ ਹੋਣ ਤੋਂ $\lnot\Box\lnot
+  !A \in \Gamma$। ਹੁਣ, ਜੇਕਰ $\Box\lnot!A \in \Gamma$, ਤਾਂ ਪਰਿਕਲਪਨਾ ਤੋਂ $\lnot!A \in \Delta$। ਇਹ $\Delta$ ਦੇ ਅਵਿਰੋਧੀ ਹੋਣ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ (ਕਿਉਂਕਿ $!A
+  \in \Delta$)। ਇਸ ਲਈ $\Box\lnot!A \notin \Gamma$, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+  ``ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ: ਮੰਨ ਲਓ ਕਿ $\Diamond\Delta
+  \subseteq \Gamma$। ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਰਾਹੀਂ ਦਲੀਲ ਦਿੰਦੇ ਹਾਂ: $\Box!A \notin \Gamma$ ਦਿਖਾਉਣ ਲਈ ਮੰਨ ਲਓ ਕਿ $!A
+  \notin \Delta$। ਜੇਕਰ $!A \notin \Delta$, ਤਾਂ ਮੈਕਸੀਮਲ ਹੋਣ ਤੋਂ $\lnot!A \in \Delta$, ਅਤੇ ਇਸ ਲਈ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Diamond\lnot!A \in \Gamma$। ਪਰ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਿੱਚ $\Diamond\lnot!A$, $\lnot\Box !A$ ਦੇ ਸਮਤੁੱਲ ਹੈ। ਜੇਕਰ ਇਹ ਦੂਜਾ ਫ਼ਾਰਮੂਲਾ $\Gamma$ ਵਿੱਚ ਹੈ, ਤਾਂ ਅਵਿਰੋਧੀ ਹੋਣ ਤੋਂ $\Box!A \notin\Gamma$, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+\end{proof}
+
+\iftag{prvBox}{%
+  \iftag{prvDiamond}{%
+
+\begin{prop}\ollabel{prop:diamond}
+  ਜੇਕਰ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Diamond !A \in
+  \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਹੈ ਜਿਸ ਲਈ $\Diamond\Delta \subseteq
+  \Gamma$ ਅਤੇ $!A \in \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। \Dual{} ਅਤੇ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ $\Diamond!A \in
+\Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lnot\Box\lnot !A \in \Gamma$ ਹੈ।
+ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} ਤੋਂ $\lnot\Box\lnot !A \in \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Box\lnot !A \notin \Gamma$ ਹੈ। \olref{prop:box} ਤੋਂ $\Box\lnot !A \notin \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਹੈ ਜਿਸ ਲਈ $\Box^{-1}\Gamma \subseteq \Delta$ ਅਤੇ $\lnot!A \notin \Delta$। ਹੁਣ ਅਜਿਹਾ ਕੋਈ ਵੀ~$\Delta$ ਦੇਖੋ। \olref{lem:box-iff-diamond} ਤੋਂ $\Box^{-1}\Gamma \subseteq \Delta$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Diamond\Delta \subseteq \Gamma$। ਅਤੇ \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} ਤੋਂ $\lnot !A \notin \Delta$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Delta$। ਇਸ ਲਈ $\Diamond!A \in \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਹੈ ਜਿਸ ਲਈ $\Diamond\Delta \subseteq \Gamma$ ਅਤੇ $!A \in \Delta$।
+\end{proof}
+
+}{}}{}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ ਜੇਕਰ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ \iftag{prvBox}{$\Diamond !A \in \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਹੈ ਜਿਸ ਲਈ $\Box^{-1}\Gamma
+    \subseteq \Delta$ ਅਤੇ $!A \in \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ।}{$\Box !A \in
+    \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Box^{-1} \Gamma \subseteq \Delta$ ਵਾਲੇ ਹਰੇਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਲਈ $!A \in \Delta$ ਹੈ।} \emph{ਇਹ \olref[nml][com][mod]{lem:box-iff-diamond} ਵਰਤੇ ਬਿਨਾਂ ਕਰੋ}।
+\end{prob}
+
+\end{document}

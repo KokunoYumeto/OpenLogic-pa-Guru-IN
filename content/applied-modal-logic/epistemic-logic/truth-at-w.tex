@@ -1,0 +1,101 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{aml}{el}{trw}
+
+\olsection{ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੋਣਾ}
+
+ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਾਂਗ, ਇੱਥੇ ਵੀ ਗਿਆਨ ਦੇ ਤਰਕ ਦਾ ਹਰੇਕ ਮਾਡਲ ਤੈਅ ਕਰਦਾ ਹੈ ਕਿ ਉਸਦੀਆਂ ਕਿਹੜੀਆਂ ਦੁਨੀਆਵਾਂ ਵਿੱਚ ਕਿਹੜੇ !!{formula}s ਸੱਚ ਹਨ।
+ਸੰਬੰਧ-ਮਾਡਲਾਂ ਦੇ ਅਰਥ-ਨਿਯਮਾਂ ਦੀ ਇਸ ਬੁਨਿਆਦੀ ਗੱਲ ਲਈ ਅਸੀਂ ਉਹੀ ਲਿਖਤ ਵਰਤਦੇ ਹਾਂ:
+``ਮਾਡਲ $\mModel{M}$ ਦੀ ਦੁਨੀਆ~$w$ ਵਿੱਚ !!{formula}~$!A$ ਸੱਚ ਹੈ''।
+ਇਸ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਦਿੰਦੇ ਹਾਂ। ਜਿਹੜੇ ਸੰਯੋਜਕ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਨਹੀਂ ਹਨ, ਉਹਨਾਂ ਸਾਰਿਆਂ ਲਈ ਇਹ ਪਰਿਭਾਸ਼ਾ ਬਿਲਕੁਲ ਉਹੀ ਹੈ ਜੋ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਿੱਚ ਹੈ।
+
+\begin{defn}\ollabel{defn:mmodels}
+  ਮਾਡਲ~$\mModel M$ ਦੀ \emph{ਦੁਨੀਆ~$w$ ਵਿੱਚ !![obl]{formula}~$!A$ ਦੇ ਸੱਚ ਹੋਣ} (truth at a world) ਨੂੰ
+  ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ $\mSat{M}{!A}[w]$ ਲਿਖਦੇ ਹਾਂ। ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{ਕਦੇ ਵੀ $\mSat{M}{\lfalse}[w]$ ਨਹੀਂ ਹੁੰਦਾ}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{ਹਮੇਸ਼ਾ $\mSat{M}{\ltrue}[w]$ ਹੁੰਦਾ ਹੈ}।}{}
+  \item $\mSat{M}{p}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $w \in V(p)$।
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat/{M}{!B}[w]$}।}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat{M}{!C}[w]$}।}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[w]$ ਜਾਂ $\mSat{M}{!C}[w]$} (ਜਾਂ ਦੋਵੇਂ)।}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat/{M}{!B}[w]$ ਜਾਂ $\mSat{M}{!C}[w]$}।}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    ਜਾਂ ਤਾਂ $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat{M}{!C}[w]$ ਦੋਵੇਂ ਸੱਚ ਹਨ,
+    ਜਾਂ ਨਾ $\mSat{M}{!B}[w]$ ਸੱਚ ਹੈ, ਨਾ $\mSat{M}{!C}[w]$}।}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $R_a ww'$ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ ਵਾਲੀ ਹਰੇਕ ਦੁਨੀਆ $w' \in W$ ਲਈ $\mSat{M}{!B}[w']$ ਹੈ}।
+  \end{enumerate}
+\end{defn}
+
+ਪਰ ਇੱਥੇ ਸਾਨੂੰ ਸੋਚਣਾ ਪੈਂਦਾ ਹੈ ਕਿ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧਾਂ 'ਤੇ ਕਿਹੜੀਆਂ ਬੰਦਸ਼ਾਂ ਲਾਈਏ।
+ਆਖ਼ਰ, \olref{defn:sub:mmodels-box} ਮੁਤਾਬਕ ਜਦੋਂ ਵੀ ਅਜਿਹੀ ਕੋਈ ਦੁਨੀਆ~$w'$ ਨਹੀਂ ਹੁੰਦੀ ਜਿਸ ਲਈ $R_a ww'$ ਹੋਵੇ, ਤਾਂ ਦੁਨੀਆ~$w$ ਵਿੱਚ !!{formula}~$\Knows_a !B$ ਸੱਚ ਹੁੰਦਾ ਹੈ।
+ਇਹ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਾਲੀ ਹੀ ਮੱਦ ਹੈ; ਜਦੋਂ ਕਿਸੇ ਦੁਨੀਆ ਦੀ ਕੋਈ ਵੀ ਠੀਕ ਅਗਲੀ ਦੁਨੀਆ ਨਹੀਂ ਹੁੰਦੀ, ਤਾਂ ਉੱਥੇ ਸਾਰੇ $\Box$ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਖਾਲੀ ਹੋਣ ਕਰਕੇ ਸੱਚ ਹਨ।
+ਜੇ $\Knows$ ਨੂੰ \emph{ਗਿਆਨ} (knowledge) ਦਰਸਾਉਣ ਵਾਲਾ ਮੰਨੀਏ, ਤਾਂ ਇਹ ਗੱਲ ਸਹਿਜ ਸੋਚ ਦੇ ਬਿਲਕੁਲ ਉਲਟ ਜਾਪਦੀ ਹੈ।
+ਆਖ਼ਰ, ਸਾਨੂੰ ਆਮ ਤੌਰ 'ਤੇ ਇਹੀ ਲੱਗਦਾ ਹੈ ਕਿ ਅਜਿਹੀ \emph{ਕੋਈ ਵੀ} ਸਥਿਤੀ ਨਹੀਂ ਜਿਸ ਵਿੱਚ ਕਿਸੇ ਵਿਅਕਤੀ ਨੂੰ $!A$ ਅਤੇ $\lnot !A$ ਦੋਵੇਂ ਇੱਕੋ ਵੇਲੇ ਪਤਾ ਹੋ ਸਕਣ।
+
+ਇਸਦਾ ਇੱਕ ਹੱਲ ਇਹ ਪੱਕਾ ਕਰਨਾ ਹੈ ਕਿ ਗਿਆਨ ਦੇ ਤਰਕ ਵਿੱਚ ਪਹੁੰਚ ਦਾ ਸੰਬੰਧ ਹਮੇਸ਼ਾ \emph{ਨਿੱਜਵਾਚਕ} (reflexive) ਹੋਵੇ।
+ਇਹ ਮੋਟੇ ਤੌਰ 'ਤੇ ਇਸ ਖ਼ਿਆਲ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ ਕਿ ਅਸਲ ਦੁਨੀਆ ਵਿਅਕਤੀ ਦੀ ਜਾਣਕਾਰੀ ਨਾਲ ਟਕਰਾਉਂਦੀ ਨਹੀਂ।
+ਅਸਲ ਵਿੱਚ, ਗਿਆਨ ਦੇ ਤਰਕਾਂ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ S5 ਵਰਤਦੇ ਹਨ, ਪਰ ਸੰਬੰਧ $\Knows_a$ ਨਾਲ ਉਹ ਠੀਕ ਕੀ ਦਰਸਾਉਣਾ ਚਾਹੁੰਦੇ ਹਨ, ਉਸਦੇ ਹਿਸਾਬ ਨਾਲ ਕੁਝ ਲੋਕ ਇਸ ਤੋਂ ਕਮਜ਼ੋਰ ਪ੍ਰਣਾਲੀਆਂ ਵੀ ਵਰਤ ਸਕਦੇ ਹਨ।
+
+\begin{figure}
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}}]{$w_1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mTrue{q}},
+        above right=of w1]{$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}},
+        below right=of w1] {$w_3$};
+      \draw[<->] (w1) to node {$a$} (w2);
+      \draw[->,loop left] (w1) to node {$a,b$} (w1);
+      \draw[<->] (w1) to [swap] node {$b$} (w3);
+      \draw[->,loop above] (w2) to node {$a,b$} (w2) ;
+      \draw[->,loop below] (w3) to node {$a,b$} (w3) ;
+    \end{tikzpicture}
+  \end{center}
+  \caption{ਗਿਆਨ ਦੇ ਤਰਕ ਦਾ ਇੱਕ ਸਾਦਾ ਮਾਡਲ।}
+  \ollabel{fig:simple}
+\end{figure}
+
+\begin{prob}
+  ਦੇਖੋ ਕਿ \olref[aml][el][trw]{fig:simple} ਵਿੱਚ ਹੇਠਲੀਆਂ ਗੱਲਾਂ ਵਿੱਚੋਂ ਕਿਹੜੀਆਂ ਸੱਚ ਹਨ:
+  \begin{enumerate}
+    \item $\mSat{M}{\lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_a \lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_b \lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_b q \lor \Knows_b \lnot q}[w_2]$;
+    \item $\mSat{M}{\Knows_a( \Knows_b q \lor \Knows_b \lnot q)}[w_2]$;
+    \item $\mSat{M}{\EKnows_{\{a,b\}} \lnot q}[w_3]$;
+    \end{enumerate}
+\end{prob}
+
+ਹੁਣ ਜਦੋਂ ਅਸੀਂ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੋਣ ਦੀ ਬੁਨਿਆਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਦਿੱਤੀ ਹੈ, ਤਾਂ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੇ ਅਰਥਾਂ ਨਾਲ ਜੁੜੇ ਹੋਰ ਖ਼ਿਆਲ, ਜਿਵੇਂ ਮੋਡੈਲਿਟੀ ਵਾਲੀ ਵੈਧਤਾ ਅਤੇ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣਾ, ਸਿੱਧੇ ਇੱਥੇ ਵੀ ਵਰਤ ਸਕਦੇ ਹਾਂ, ਬੱਸ ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕਾਂ ਦੇ ਅਰਥ ਸਮਝਣ ਦੇ ਇਸ ਨਵੇਂ ਢੰਗ ਨਾਲ।
+
+ਹੁਣ ਅਸੀਂ ਸਾਂਝੇ ਗਿਆਨ ਦੇ ਸੰਯੋਜਕ~$\CKnows_G$ ਲਈ ਸੱਚ ਹੋਣ ਦੀਆਂ ਸ਼ਰਤਾਂ ਵੀ ਦੱਸ ਸਕਦੇ ਹਾਂ।
+ਯਾਦ ਕਰੋ ਕਿ \olref[sfr][rel][ops]{sec} ਵਿੱਚ ਸੰਬੰਧ~$R$ ਦੇ \emph{ਸਕਰਮਕ ਕਲੋਜ਼ਰ} (transitive closure)~$R^+$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{align*}
+  R^+ &= \bigcup_{ n \in \mathbb{N}} R^n, 
+\intertext{ਇੱਥੇ}
+  R^0 & = R \text{ ਅਤੇ}\\ 
+  R^{n+1} & = \Setabs{\tuple{x, z}}{\exists y (R^n xy \land Ryz)}.
+\end{align*}
+ਫਿਰ ਜੇ $G$ ਵਿਅਕਤੀਆਂ ਦਾ ਇੱਕ ਗਰੁੱਪ ਹੈ, ਤਾਂ $R_G = ( \bigcup_{b
+\in G} R_b )^+$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਅਸੀਂ ਗਰੁੱਪ ਵਿੱਚ ਪਹੁੰਚ ਦੇ ਸਾਰੇ ਸੰਬੰਧਾਂ ਦੀ ਸੰਘ ਦਾ ਸਕਰਮਕ ਕਲੋਜ਼ਰ ਲੈਂਦੇ ਹਾਂ।
+
+\begin{defn}
+ਜੇਕਰ $G' \subseteq G$ ਹੈ, ਤਾਂ ਅਸੀਂ $\mSat{M}{\CKnows_{G'} !A}[ w]$ ਲਿਖਦੇ ਹਾਂ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$R_{G'} w w'$ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ ਵਾਲੀ ਹਰੇਕ ਦੁਨੀਆ $w'$ ਲਈ $\mSat{M}{!A}[w']$ ਹੈ।
+\end{defn}
+
+\end{document}

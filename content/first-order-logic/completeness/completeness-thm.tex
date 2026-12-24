@@ -1,0 +1,113 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: completeness-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{com}{cth}}
+      {\olfileid[pa]{pl}{com}{cth}}
+
+\olsection{ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ}
+
+\begin{explain}
+ਆਓ, ਆਪਣੇ ਨਤੀਜੇ ਇਕੱਠੇ ਕਰੀਏ: ਇਸ ਤਰ੍ਹਾਂ ਅਸੀਂ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਤੱਕ ਪਹੁੰਚਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{thm}[ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ]
+\ollabel{thm:completeness}
+ਮੰਨ ਲਓ $\Gamma$, !![obl]{sentence}s ਦਾ ਸਮੂਹ ਹੈ। ਜੇਕਰ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਇਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ।\iftag{FOL}{ \olref[hen]{lem:henkin} ਤੋਂ ਸਾਨੂੰ ਇੱਕ ਗਵਾਹਾਂ ਵਾਲਾ ਅਵਿਰੋਧੀ
+  ਸਮੂਹ $\Gamma' \supseteq \Gamma$ ਮਿਲਦਾ ਹੈ।}{} \olref[lin]{lem:lindenbaum} ਤੋਂ ਸਾਨੂੰ ਇੱਕ ਅਜਿਹਾ ਸਮੂਹ
+$\Gamma^* \supseteq \iftag{FOL}{\Gamma'}{\Gamma}$ ਮਿਲਦਾ ਹੈ ਜੋ ਅਵਿਰੋਧੀ ਵੀ ਹੈ ਅਤੇ !!{complete} ਵੀ।
+\iftag{FOL}{
+  ਕਿਉਂਕਿ $\Gamma' \subseteq \Gamma^*$ ਹੈ, ਇਸ ਲਈ ਹਰੇਕ !![obl]{formula}~$!A(x)$ ਲਈ $\Gamma^*$ ਵਿੱਚ
+  ਇਸ ਸ਼ਕਲ ਦਾ ਇੱਕ !!{sentence} ਹੈ:
+  \iftag{prvEx}
+        {$\lexists[x][!A(x)] \lif !A(c)$}
+        {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}।
+  ਸੋ $\Gamma^*$ ਗਵਾਹਾਂ ਵਾਲਾ ਸਮੂਹ ਹੈ। ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਵਿੱਚ~$\eq$ ਨਹੀਂ ਹੈ, ਤਾਂ}{}
+\olref[mod]{lem:truth} ਤੋਂ ਮਿਲਦਾ ਹੈ ਕਿ
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in
+\Gamma^*$। ਇਸ ਤੋਂ ਖ਼ਾਸ ਕਰਕੇ ਇਹ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਹਰੇਕ $!A \in
+\Gamma$ ਲਈ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$, ਇਸ ਲਈ
+$\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।\iftag{FOL}{
+  ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਵਿੱਚ~$\eq$ ਹੈ, ਤਾਂ \olref[ide]{lem:truth} ਤੋਂ, ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ,
+  $\Sat{\equivclass{M}{\approx}}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma^*$।
+  ਖ਼ਾਸ ਕਰਕੇ, ਹਰੇਕ $!A \in
+  \Gamma$ ਲਈ $\Sat{\equivclass{M}{\approx}}{!A}$, ਇਸ ਲਈ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।}{}
+\end{proof}
+
+\begin{cor}[ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ, ਦੂਜਾ ਰੂਪ]
+\ollabel{cor:completeness}
+ਹਰੇਕ ਸਮੂਹ $\Gamma$ ਅਤੇ ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ: ਜੇਕਰ $\Gamma \Entails !A$, ਤਾਂ
+$\Gamma \Proves !A$।
+\end{cor}
+
+\begin{proof}
+ਧਿਆਨ ਦਿਓ ਕਿ \olref{cor:completeness} ਅਤੇ \olref{thm:completeness} ਦੋਹਾਂ ਵਿੱਚ
+$\Gamma$ 'ਤੇ ``ਹਰੇਕ'' ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ ਲੱਗਿਆ ਹੈ। ਕਿਤੇ ਸਾਨੂੰ ਭੁਲੇਖਾ ਨਾ ਪੈ ਜਾਵੇ, ਇਸ ਲਈ ਆਓ
+\olref{thm:completeness} ਨੂੰ ਕਿਸੇ ਹੋਰ ਚਲ ਨਾਲ ਮੁੜ ਕਹੀਏ: !![obl]{sentence}s ਦਾ ਕੋਈ ਵੀ ਸਮੂਹ~$\Delta$ ਲਓ;
+ਜੇਕਰ $\Delta$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਇਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਪ੍ਰਤਿਧਨਾਤਮਕ ਦੇ ਨਿਯਮ ਤੋਂ, ਜੇਕਰ
+$\Delta$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਤਾਂ $\Delta$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਕੋਰੋਲਰੀ ਨੂੰ ਸਿੱਧ ਕਰਨ ਲਈ ਅਸੀਂ ਇਹ ਗੱਲ ਵਰਤਾਂਗੇ।
+
+ਮੰਨ ਲਓ ਕਿ $\Gamma \Entails !A$। ਤਾਂ \olref[syn][sem]{prop:entails-unsat} ਤੋਂ
+$\Gamma \cup \{\lnot !A\}$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਜੇਕਰ ਅਸੀਂ ਸਮੂਹ $\Gamma
+\cup \{\lnot !A\}$ ਨੂੰ ਆਪਣਾ $\Delta$ ਲੈ ਲਈਏ, ਤਾਂ \olref{thm:completeness} ਦੇ ਪਹਿਲੇ ਰੂਪ ਤੋਂ
+ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},
+    prfSC/{fol:seq:prv:prop:prov-incons},
+    prfND/{fol:ntd:prv:prop:prov-incons},
+    prfTab/{fol:tab:prv:prop:prov-incons}}}{%
+  \tagrefs{prfAX/{pl:axd:prv:prop:prov-incons},
+    prfSC/{pl:seq:prv:prop:prov-incons},
+    prfND/{pl:ntd:prv:prop:prov-incons},
+    prfTab/{pl:tab:prv:prop:prov-incons}}}
+ਤੋਂ ਮਿਲਦਾ ਹੈ ਕਿ $\Gamma \Proves !A$।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cth]{cor:completeness} ਦੀ ਮਦਦ ਨਾਲ \olref[fol][com][cth]{thm:completeness}
+ਸਿੱਧ ਕਰੋ। ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਾਓ ਕਿ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਦੋਵੇਂ ਰੂਪ ਸਮਤੁੱਲ ਹਨ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][cth]{cor:completeness} ਦੀ ਮਦਦ ਨਾਲ \olref[pl][com][cth]{thm:completeness}
+ਸਿੱਧ ਕਰੋ। ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਾਓ ਕਿ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਦੋਵੇਂ ਰੂਪ ਸਮਤੁੱਲ ਹਨ।
+\end{prob}
+\tagendprob
+
+\tagprob{FOL}
+\begin{prob}
+ਇੱਕ !!{derivation} ਪ੍ਰਣਾਲੀ ਦੀ ਪੂਰਨਤਾ ਲਈ ਉਸਦੇ ਨਿਯਮ ਇੰਨੇ ਮਜ਼ਬੂਤ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ ਕਿ ਜਿਹੜਾ ਵੀ ਸਮੂਹ
+ਸੰਤੁਸ਼ਟ ਨਾ ਹੋ ਸਕੇ, ਉਸਨੂੰ ਸਵੈ-ਵਿਰੋਧੀ ਸਿੱਧ ਕੀਤਾ ਜਾ ਸਕੇ। ਪੂਰਨਤਾ ਸਿੱਧ ਕਰਨ ਲਈ !![obl]{derivation} ਦੇ
+ਕਿਹੜੇ ਨਿਯਮ ਜ਼ਰੂਰੀ ਸਨ? ਕੀ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਅਜਿਹਾ ਨਿਯਮ ਹੈ ਜੋ ਸਬੂਤ ਵਿੱਚ ਕਿਤੇ ਵੀ ਨਹੀਂ ਵਰਤਿਆ ਗਿਆ?
+ਇਹਨਾਂ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਲਈ ਇੱਕ ਸੂਚੀ ਜਾਂ ਚਿੱਤਰ ਬਣਾਓ। ਉਸ ਵਿੱਚ ਦਿਖਾਓ ਕਿ
+\olref[fol][com][cth]{thm:completeness} ਦੇ ਸਬੂਤ ਤੱਕ ਲੈ ਜਾਣ ਵਾਲੇ ਕਿਹੜੇ ਨਤੀਜੇ ਵਿੱਚ
+!![obl]{derivation} ਦੇ ਕਿਹੜੇ ਨਿਯਮ ਵਰਤੇ ਗਏ। ਇਹਨਾਂ ਸਬੂਤਾਂ ਵਿੱਚ ਜਿੱਥੇ ਕੋਈ ਨਿਯਮ ਬਿਨਾਂ ਦੱਸੇ ਵਰਤਿਆ ਗਿਆ ਹੈ,
+ਉਹ ਵੀ ਜ਼ਰੂਰ ਲਿਖੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+ਇੱਕ !!{derivation} ਪ੍ਰਣਾਲੀ ਦੀ ਪੂਰਨਤਾ ਲਈ ਉਸਦੇ ਨਿਯਮ ਇੰਨੇ ਮਜ਼ਬੂਤ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ ਕਿ ਜਿਹੜਾ ਵੀ ਸਮੂਹ
+ਸੰਤੁਸ਼ਟ ਨਾ ਹੋ ਸਕੇ, ਉਸਨੂੰ ਸਵੈ-ਵਿਰੋਧੀ ਸਿੱਧ ਕੀਤਾ ਜਾ ਸਕੇ। ਪੂਰਨਤਾ ਸਿੱਧ ਕਰਨ ਲਈ !![obl]{derivation} ਦੇ
+ਕਿਹੜੇ ਨਿਯਮ ਜ਼ਰੂਰੀ ਸਨ? ਕੀ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਅਜਿਹਾ ਨਿਯਮ ਹੈ ਜੋ ਸਬੂਤ ਵਿੱਚ ਕਿਤੇ ਵੀ ਨਹੀਂ ਵਰਤਿਆ ਗਿਆ?
+ਇਹਨਾਂ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਲਈ ਇੱਕ ਸੂਚੀ ਜਾਂ ਚਿੱਤਰ ਬਣਾਓ। ਉਸ ਵਿੱਚ ਦਿਖਾਓ ਕਿ
+\olref[pl][com][cth]{thm:completeness} ਦੇ ਸਬੂਤ ਤੱਕ ਲੈ ਜਾਣ ਵਾਲੇ ਕਿਹੜੇ ਨਤੀਜੇ ਵਿੱਚ
+!![obl]{derivation} ਦੇ ਕਿਹੜੇ ਨਿਯਮ ਵਰਤੇ ਗਏ। ਇਹਨਾਂ ਸਬੂਤਾਂ ਵਿੱਚ ਜਿੱਥੇ ਕੋਈ ਨਿਯਮ ਬਿਨਾਂ ਦੱਸੇ ਵਰਤਿਆ ਗਿਆ ਹੈ,
+ਉਹ ਵੀ ਜ਼ਰੂਰ ਲਿਖੋ।
+\end{prob}
+\tagendprob
+
+\end{document}

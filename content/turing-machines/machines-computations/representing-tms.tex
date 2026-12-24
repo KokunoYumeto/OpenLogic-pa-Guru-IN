@@ -1,0 +1,262 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: representing-tms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{tur}{mac}{rep}
+\olsection{ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਨੂੰ ਚਿੱਤਰਾਂ ਅਤੇ ਸਾਰਣੀਆਂ ਵਿੱਚ ਦਿਖਾਉਣਾ}
+
+\begin{explain}
+ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਨੂੰ ਤਸਵੀਰ ਵਿੱਚ ਦਿਖਾਉਣ ਲਈ ਅਸੀਂ \emph{ਅਵਸਥਾਵਾਂ ਦੇ ਚਿੱਤਰ} (state diagrams)
+ਵਰਤ ਸਕਦੇ ਹਾਂ। ਇਹ ਚਿੱਤਰ ਅਵਸਥਾਵਾਂ ਦੇ ਚੱਕਰਾਂ ਤੋਂ ਬਣਦੇ ਹਨ, ਜਿਹੜੇ ਤੀਰਾਂ ਨਾਲ ਜੁੜੇ ਹੁੰਦੇ ਹਨ।
+ਜਿਵੇਂ ਨਾਂ ਤੋਂ ਹੀ ਪਤਾ ਲੱਗਦਾ ਹੈ, ਹਰੇਕ ਚੱਕਰ ਮਸ਼ੀਨ ਦੀ ਇੱਕ ਅਵਸਥਾ ਦਿਖਾਉਂਦਾ ਹੈ। ਹਰੇਕ ਤੀਰ ਇੱਕ ਹਦਾਇਤ
+ਦਿਖਾਉਂਦਾ ਹੈ ਜੋ ਉਸ ਅਵਸਥਾ ਤੋਂ ਚਲਾਈ ਜਾ ਸਕਦੀ ਹੈ। ਹਦਾਇਤ ਦਾ ਵੇਰਵਾ ਉਸੇ ਤੀਰ ਦੇ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਲਿਖਿਆ
+ਹੁੰਦਾ ਹੈ। ਹੇਠਲੀ ਮਸ਼ੀਨ ਦੇਖੋ। ਇਸਦੀਆਂ ਸਿਰਫ਼ ਦੋ ਅੰਦਰਲੀਆਂ ਅਵਸਥਾਵਾਂ ਹਨ, $q_0$ ਅਤੇ $q_1$, ਅਤੇ ਇੱਕ ਹਦਾਇਤ ਹੈ:
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]   (A)              {$q_0$};
+  \node[state]   (B) [right of=A] {$q_1$};
+
+  \path (A) edge  node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (B);
+\end{tikzpicture}
+\]
+ਯਾਦ ਕਰੋ ਕਿ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਦਾ ਇੱਕ ਪੜ੍ਹਨ-ਲਿਖਣ ਵਾਲਾ ਹੈੱਡ ਹੈ ਅਤੇ ਇੱਕ ਟੇਪ ਹੈ ਜਿਸ 'ਤੇ ਇਨਪੁੱਟ ਲਿਖਿਆ ਹੈ।
+ਹਦਾਇਤ ਇਉਂ ਪੜ੍ਹ ਸਕਦੇ ਹਾਂ: \emph{ਜੇ ਅਵਸਥਾ $q_0$ ਵਿੱਚ ਚਿੰਨ੍ਹ~$\TMblank$ ਪੜ੍ਹ ਰਹੇ ਹੋ, ਤਾਂ~$\TMstroke$
+ਲਿਖੋ, ਸੱਜੇ ਵੱਲ ਖਿਸਕੋ ਅਤੇ ਅਵਸਥਾ $q_1$ ਵਿੱਚ ਚਲੇ ਜਾਓ}। ਇਹ ਉਹੀ ਗੱਲ ਹੈ ਜੋ ਅਗਲਾ ਕਦਮ ਦੱਸਣ ਵਾਲੇ ਫਲਨ
+ਦਾ $\tuple{q_0, \TMblank}$ ਨੂੰ $\tuple{q_1, \TMstroke,
+\TMright}$ 'ਤੇ ਲੈ ਜਾਣਾ ਹੈ।
+\end{explain}
+
+\begin{ex}
+\emph{ਜਿਸਤ ਜਾਂਚਣ ਵਾਲੀ ਮਸ਼ੀਨ} (even machine): ਹੇਠਲੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਰੁਕਦੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਟੇਪ 'ਤੇ ਚਿੰਨ੍ਹ $\TMstroke$ ਦੀ ਗਿਣਤੀ ਜਿਸਤ ਹੋਵੇ (ਅਸੀਂ ਮੰਨਦੇ ਹਾਂ ਕਿ ਸਾਰੇ $\TMstroke$ ਟੇਪ 'ਤੇ ਪਹਿਲੇ
+$\TMblank$ ਤੋਂ ਪਹਿਲਾਂ ਆਉਂਦੇ ਹਨ)।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+
+ਅਵਸਥਾਵਾਂ ਦੇ ਇਸ ਚਿੱਤਰ ਨਾਲ ਅਗਲਾ ਕਦਮ ਦੱਸਣ ਵਾਲਾ ਇਹ ਫਲਨ ਮੇਲ ਖਾਂਦਾ ਹੈ:
+\begin{align*}
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}
+\end{align*}
+\end{ex}
+
+\begin{explain}
+ਉੱਪਰਲੀ ਮਸ਼ੀਨ ਸਿਰਫ਼ ਉਦੋਂ ਰੁਕਦੀ ਹੈ ਜਦੋਂ ਇਨਪੁੱਟ ਵਿੱਚ ਲਕੀਰਾਂ ਦੀ ਗਿਣਤੀ ਜਿਸਤ ਹੋਵੇ। ਨਹੀਂ ਤਾਂ ਮਸ਼ੀਨ
+(ਸਿਧਾਂਤਕ ਤੌਰ 'ਤੇ) ਚੱਲਦੀ ਹੀ ਰਹਿੰਦੀ ਹੈ। ਕਿਸੇ ਵੀ ਮਸ਼ੀਨ ਅਤੇ ਇਨਪੁੱਟ ਲਈ ਆਊਟਪੁੱਟ ਦਾ ਪਤਾ ਲਾਉਣ ਵਾਸਤੇ
+ਅਸੀਂ ਮਸ਼ੀਨ ਦੀਆਂ \emph{ਪੂਰੀਆਂ ਹਾਲਤਾਂ} (configuration) ਨੂੰ ਕਦਮ-ਕਦਮ ਦੇਖ ਸਕਦੇ ਹਾਂ। ਪੂਰੀ ਹਾਲਤ ਦੀ ਰਸਮੀ
+ਪਰਿਭਾਸ਼ਾ ਅਸੀਂ ਅੱਗੇ ਦੇਵਾਂਗੇ। ਫਿਲਹਾਲ ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਅਸੀਂ ਇਹਨਾਂ ਹਾਲਤਾਂ ਨੂੰ ਚਿੱਤਰਾਂ ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਮੰਨ ਸਕਦੇ
+ਹਾਂ ਜੋ ਚੱਲਦੀ ਮਸ਼ੀਨ ਦੀ ਹਰੇਕ ਪਲ ਦੀ ਅਵਸਥਾ ਦਿਖਾਉਂਦਾ ਹੈ। ਪੂਰੀ ਹਾਲਤ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ ਟੇਪ ਉੱਤੇ ਕੀ ਲਿਖਿਆ
+ਹੈ, ਮਸ਼ੀਨ ਕਿਹੜੀ ਅਵਸਥਾ ਵਿੱਚ ਹੈ ਅਤੇ ਪੜ੍ਹਨ-ਲਿਖਣ ਵਾਲਾ ਹੈੱਡ ਕਿੱਥੇ ਹੈ।
+
+ਆਓ ਦੇਖੀਏ ਕਿ ਜਦੋਂ ਜਿਸਤ ਜਾਂਚਣ ਵਾਲੀ ਮਸ਼ੀਨ ਚਾਰ $\TMstroke$ ਚਿੰਨ੍ਹਾਂ ਦੇ ਇਨਪੁੱਟ ਨਾਲ ਚੱਲਦੀ ਹੈ, ਤਾਂ
+ਉਸਦੀਆਂ ਪੂਰੀਆਂ ਹਾਲਤਾਂ ਕਿਵੇਂ ਬਦਲਦੀਆਂ ਹਨ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਸਾਨੂੰ ਉਮੀਦ ਹੈ ਕਿ ਮਸ਼ੀਨ ਰੁਕ ਜਾਵੇਗੀ।
+ਫਿਰ ਅਸੀਂ ਮਸ਼ੀਨ ਨੂੰ ਤਿੰਨ $\TMstroke$ ਚਿੰਨ੍ਹਾਂ ਦੇ ਇਨਪੁੱਟ 'ਤੇ ਚਲਾਵਾਂਗੇ, ਜਿਸ 'ਤੇ ਇਹ ਚੱਲਦੀ ਹੀ ਰਹੇਗੀ।
+
+ਮਸ਼ੀਨ ਅਵਸਥਾ~$q_0$ ਵਿੱਚ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ ਅਤੇ ਸਭ ਤੋਂ ਖੱਬਾ~$\TMstroke$ ਪੜ੍ਹਦੀ ਹੈ। ਮਸ਼ੀਨ ਦੀ ਸ਼ੁਰੂਆਤੀ
+ਅਵਸਥਾ ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ:
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
+\]
+ਉੱਪਰਲੀ ਪੂਰੀ ਹਾਲਤ ਸਮਝਣੀ ਸਿੱਧੀ ਹੈ। ਜਿਵੇਂ ਦਿੱਸਦਾ ਹੈ, ਮਸ਼ੀਨ ਅਵਸਥਾ 1 ਵਿੱਚ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ ਅਤੇ ਸਭ ਤੋਂ
+ਖੱਬਾ~$\TMstroke$ ਪੜ੍ਹਦੀ ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਪਹਿਲੇ~$\TMstroke$ ਦੇ ਹੇਠਲੇ ਇੰਡੈਕਸ ਵਿੱਚ ਅਵਸਥਾ ਦਾ ਨਾਂ
+ਲਿਖਿਆ ਹੈ। ਇਸ ਵੇਲੇ ਲਾਗੂ ਹਦਾਇਤ $\delta(q_0, \TMstroke) = \tuple{q_1, \TMstroke, \TMright}$
+ਹੈ, ਇਸ ਲਈ ਮਸ਼ੀਨ ਟੇਪ 'ਤੇ ਸੱਜੇ ਪਾਸੇ ਖਿਸਕਦੀ ਹੈ ਅਤੇ ਅਵਸਥਾ~$q_1$ ਵਿੱਚ ਚਲੀ ਜਾਂਦੀ ਹੈ।
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMstroke \TMblank \ldots
+\]
+ਹੁਣ ਮਸ਼ੀਨ ਅਵਸਥਾ~$q_1$ ਵਿੱਚ ਇੱਕ~$\TMstroke$ ਪੜ੍ਹ ਰਹੀ ਹੈ, ਇਸ ਲਈ ਸਾਨੂੰ ਹਦਾਇਤ
+$\delta(q_1, \TMstroke) = \tuple{q_0,
+  \TMstroke, \TMright}$ ਦੀ ``ਪਾਲਣਾ'' ਕਰਨੀ ਪਵੇਗੀ। ਇਸ ਨਾਲ ਇਹ ਪੂਰੀ ਹਾਲਤ ਮਿਲਦੀ ਹੈ:
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMstroke \TMblank \ldots
+\]
+ਮਸ਼ੀਨ ਅੱਗੇ ਚੱਲਦੀ ਹੈ, ਤਾਂ ਨਿਯਮ ਫਿਰ ਉਸੇ ਕ੍ਰਮ ਵਿੱਚ ਵਰਤੇ ਜਾਂਦੇ ਹਨ। ਇਸ ਨਾਲ ਹੇਠਲੀਆਂ ਦੋ ਪੂਰੀਆਂ ਹਾਲਤਾਂ ਮਿਲਦੀਆਂ ਹਨ:
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke_1 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke \TMblank_0 \ldots
+\]
+ਮਸ਼ੀਨ ਹੁਣ ਅਵਸਥਾ~$q_0$ ਵਿੱਚ ਇੱਕ~$\TMblank$ ਪੜ੍ਹ ਰਹੀ ਹੈ। ਚਿੱਤਰ ਤੋਂ ਇਹ ਦੇਖਣਾ ਸੌਖਾ ਹੈ ਕਿ ਇਸ
+ਵੇਲੇ ਚਲਾਉਣ ਲਈ ਕੋਈ ਹਦਾਇਤ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ ਮਸ਼ੀਨ ਰੁਕ ਗਈ ਹੈ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਇਨਪੁੱਟ ਮਨਜ਼ੂਰ ਹੋ ਗਿਆ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਅਸੀਂ ਮਸ਼ੀਨ ਨੂੰ ਤਿੰਨ $\TMstroke$ ਚਿੰਨ੍ਹਾਂ ਦੇ ਇਨਪੁੱਟ ਨਾਲ ਚਲਾਉਂਦੇ ਹਾਂ। ਪਹਿਲੀਆਂ ਕੁਝ ਪੂਰੀਆਂ
+ਹਾਲਤਾਂ ਮਿਲਦੀਆਂ-ਜੁਲਦੀਆਂ ਹਨ, ਕਿਉਂਕਿ ਹਦਾਇਤਾਂ ਉਹੀ ਚੱਲਦੀਆਂ ਹਨ। ਟੇਪ 'ਤੇ ਲਿਖੇ ਇਨਪੁੱਟ ਵਿੱਚ ਹੀ ਥੋੜ੍ਹਾ
+ਫ਼ਰਕ ਹੈ:
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMblank_1 \ldots
+\]
+ਮਸ਼ੀਨ ਹੁਣ ਸਾਰੇ $\TMstroke$ ਚਿੰਨ੍ਹਾਂ ਤੋਂ ਅੱਗੇ ਲੰਘ ਗਈ ਹੈ ਅਤੇ ਅਵਸਥਾ~$q_1$ ਵਿੱਚ ਇੱਕ~$\TMblank$
+ਪੜ੍ਹ ਰਹੀ ਹੈ। ਜਿਵੇਂ ਚਿੱਤਰ ਵਿੱਚ ਦਿਖਾਇਆ ਹੈ, $\delta(q_1, \TMblank) =\tuple{q_1,
+\TMblank, \TMright}$ ਦੀ ਸ਼ਕਲ ਦੀ ਇੱਕ ਹਦਾਇਤ ਹੈ। ਟੇਪ 'ਤੇ ਸੱਜੇ ਵੱਲ ਅੱਗੇ ਹਰੇਕ ਖ਼ਾਨੇ ਵਿੱਚ
+$\TMblank$ ਹੀ ਹੈ। ਇਸ ਲਈ ਮਸ਼ੀਨ \emph{ਹਮੇਸ਼ਾ} ਇਹੀ ਹਦਾਇਤ ਚਲਾਉਂਦੀ ਰਹੇਗੀ, ਅਵਸਥਾ~$q_1$ ਵਿੱਚ
+ਰਹੇਗੀ ਅਤੇ ਸੱਜੇ ਵੱਲ ਹੋਰ ਅੱਗੇ ਖਿਸਕਦੀ ਜਾਵੇਗੀ। ਮਸ਼ੀਨ ਕਦੇ ਨਹੀਂ ਰੁਕੇਗੀ ਅਤੇ ਇਨਪੁੱਟ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕਰੇਗੀ।
+\end{explain}
+
+\begin{explain}
+ਇਹ ਧਿਆਨ ਦੇਣ ਵਾਲੀ ਗੱਲ ਹੈ ਕਿ ਇਹ ਸੱਚ ਨਹੀਂ ਕਿ ਹਰੇਕ ਮਸ਼ੀਨ ਰੁਕਦੀ ਹੈ। ਜੇ ਰੁਕਣ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਮਸ਼ੀਨ
+ਕੋਲ ਚਲਾਉਣ ਲਈ ਹਦਾਇਤਾਂ ਮੁੱਕ ਜਾਣ, ਤਾਂ ਕਦੇ ਨਾ ਰੁਕਣ ਵਾਲੀ ਮਸ਼ੀਨ ਬਣਾਉਣ ਲਈ ਬੱਸ ਇੰਨਾ ਕਰਨਾ ਹੈ:
+ਹਰੇਕ ਅਵਸਥਾ ਤੋਂ ਹਰੇਕ ਚਿੰਨ੍ਹ ਲਈ ਇੱਕ ਤੀਰ ਨਿਕਲੇ। ਜਿਸਤ ਜਾਂਚਣ ਵਾਲੀ ਮਸ਼ੀਨ ਵਿੱਚ ਅਵਸਥਾ~$q_0$ ਵਿੱਚ
+$\TMblank$ ਪੜ੍ਹਨ ਲਈ ਹਦਾਇਤ ਜੋੜ ਦੇਈਏ, ਤਾਂ ਇਹ ਚੱਲਦੀ ਹੀ ਰਹੇਗੀ।
+\end{explain}
+
+\begin{ex}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path
+  (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+      edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (A)
+  (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+      edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+ਮਸ਼ੀਨ ਦੀ ਸਾਰਣੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਨੂੰ ਦਿਖਾਉਣ ਦਾ ਇੱਕ ਹੋਰ ਢੰਗ ਹੈ। ਮਸ਼ੀਨ ਦੀ ਸਾਰਣੀ ਵਿੱਚ $x$-ਧੁਰੇ 'ਤੇ
+ਟੇਪ ਦੀ ਵਰਣਮਾਲਾ ਲਿਖੀ ਹੁੰਦੀ ਹੈ, ਅਤੇ $y$-ਧੁਰੇ 'ਤੇ ਮਸ਼ੀਨ ਦੀਆਂ ਅਵਸਥਾਵਾਂ ਦਾ ਸਮੂਹ। ਸਾਰਣੀ ਦੇ ਅੰਦਰ,
+ਜਿੱਥੇ ਹਰੇਕ ਅਵਸਥਾ ਦੀ ਕਤਾਰ ਅਤੇ ਚਿੰਨ੍ਹ ਦਾ ਕਾਲਮ ਮਿਲਦੇ ਹਨ, ਉੱਥੇ ਬਾਕੀ ਹਦਾਇਤ ਲਿਖੀ ਹੁੰਦੀ ਹੈ---ਨਵੀਂ
+ਅਵਸਥਾ, ਨਵਾਂ ਚਿੰਨ੍ਹ ਅਤੇ ਖਿਸਕਣ ਦੀ ਦਿਸ਼ਾ। ਮਸ਼ੀਨ ਦੀ ਸਾਰਣੀ ਤੋਂ ਸੌਖਿਆਂ ਪਤਾ ਲੱਗ ਜਾਂਦਾ ਹੈ ਕਿ ਮਸ਼ੀਨ
+ਕਿਹੜੀ ਅਵਸਥਾ ਵਿੱਚ ਕਿਹੜਾ ਚਿੰਨ੍ਹ ਪੜ੍ਹ ਕੇ ਰੁਕਦੀ ਹੈ। ਜਿੱਥੇ ਵੀ ਸਾਰਣੀ ਵਿੱਚ ਖਾਲੀ ਥਾਂ ਹੈ, ਉੱਥੇ ਮਸ਼ੀਨ ਰੁਕ
+ਸਕਦੀ ਹੈ। ਅਵਸਥਾਵਾਂ ਦੇ ਚਿੱਤਰਾਂ ਅਤੇ ਹਦਾਇਤਾਂ ਦੇ ਸਮੂਹਾਂ ਵਿੱਚ ਮਸ਼ੀਨ ਦੇ ਰੁਕਣ ਦੀਆਂ ਥਾਵਾਂ ਹਮੇਸ਼ਾ ਝੱਟ ਨਹੀਂ
+ਦਿੱਸਦੀਆਂ। ਪਰ ਮਸ਼ੀਨ ਦੀ ਸਾਰਣੀ ਵਿੱਚ ਖਾਲੀ ਥਾਵਾਂ ਲੱਭ ਕੇ ਉਹ ਝੱਟ ਪਛਾਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
+\end{explain}
+
+\begin{ex}
+ਜਿਸਤ ਜਾਂਚਣ ਵਾਲੀ ਮਸ਼ੀਨ ਦੀ ਸਾਰਣੀ ਇਹ ਹੈ:
+\[
+\centering
+\begin{tabular}{lllll}
+\cline{2-4}
+\multicolumn{1}{l|}{}      & \multicolumn{1}{c|}{$\TMblank$}                
+& \multicolumn{1}{c|}{$\TMstroke$}     & \multicolumn{1}{c|}{$\TMendtape$}   &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_0$} & \multicolumn{1}{l|}{}                          
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_1}{\TMright}} & 
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_1$} & \multicolumn{1}{l|}{\TMtrans{\TMblank}{q_1}{\TMright}} 
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_0}{\TMright}} & 
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\end{tabular}
+\]
+ਜਿਵੇਂ ਅਸੀਂ ਦੇਖ ਸਕਦੇ ਹਾਂ, ਅਵਸਥਾ~$q_0$ ਵਿੱਚ~$\TMblank$ ਪੜ੍ਹਨ ਵੇਲੇ ਮਸ਼ੀਨ ਰੁਕ ਜਾਂਦੀ ਹੈ।
+\end{ex}
+
+\begin{explain}
+ਹੁਣ ਤੱਕ ਅਸੀਂ ਸਿਰਫ਼ ਉਹ ਮਸ਼ੀਨਾਂ ਦੇਖੀਆਂ ਹਨ ਜੋ ਇਨਪੁੱਟ ਪੜ੍ਹਦੀਆਂ ਅਤੇ ਮਨਜ਼ੂਰ ਕਰਦੀਆਂ ਹਨ। ਪਰ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ
+ਪੜ੍ਹ ਵੀ ਸਕਦੀਆਂ ਹਨ ਅਤੇ ਲਿਖ ਵੀ ਸਕਦੀਆਂ ਹਨ। ਅਜਿਹੀ ਇੱਕ ਉਦਾਹਰਣ (ਭਾਵੇਂ ਅਜਿਹੀਆਂ ਉਦਾਹਰਣਾਂ ਬਹੁਤ ਹਨ,
+ਬਹੁਤ ਹੀ) \emph{ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ} (doubler) ਹੈ। ਜਦੋਂ ਇਸ ਮਸ਼ੀਨ ਨੂੰ ਟੇਪ 'ਤੇ ਲਗਾਤਾਰ~$n$
+ਚਿੰਨ੍ਹ $\TMstroke$ ਦੇ ਕੇ ਚਲਾਈਏ, ਤਾਂ ਇਹ ਆਊਟਪੁੱਟ ਵਿੱਚ ਲਗਾਤਾਰ~$2n$ ਚਿੰਨ੍ਹ $\TMstroke$ ਦਿੰਦੀ ਹੈ।
+\end{explain}
+
+\begin{ex}
+  \ollabel{ex:doubler} ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਬਣਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਸਵਾਲ ਹੱਲ ਕਰਨ ਦੀ ਇੱਕ \emph{ਰਣਨੀਤੀ}
+  (strategy) ਸੋਚਣੀ ਜ਼ਰੂਰੀ ਹੈ। ਮਸ਼ੀਨ (ਜਿਵੇਂ ਅਸੀਂ ਇਸਨੂੰ ਬਿਆਨ ਕੀਤਾ ਹੈ) ਯਾਦ ਨਹੀਂ ਰੱਖ ਸਕਦੀ ਕਿ ਉਸਨੇ
+  ਕਿੰਨੇ $\TMstroke$ ਪੜ੍ਹੇ ਹਨ। ਇਸ ਲਈ ਸਾਨੂੰ ਟੇਪ 'ਤੇ ਸਾਰੇ $\TMstroke$ ਦਾ ਧਿਆਨ ਰੱਖਣ ਦਾ ਕੋਈ ਤਰੀਕਾ
+  ਲੱਭਣਾ ਪਵੇਗਾ। ਇੱਕ ਤਰੀਕਾ ਹੈ ਕਿ ਇਨਪੁੱਟ ਅਤੇ ਆਊਟਪੁੱਟ ਨੂੰ ਇੱਕ~$\TMblank$ ਨਾਲ ਵੱਖ ਰੱਖਿਆ ਜਾਵੇ।
+  ਫਿਰ ਮਸ਼ੀਨ ਇਨਪੁੱਟ ਦਾ ਪਹਿਲਾ $\TMstroke$ ਮਿਟਾ ਸਕਦੀ ਹੈ, ਬਾਕੀ ਇਨਪੁੱਟ ਤੋਂ ਅੱਗੇ ਲੰਘ ਸਕਦੀ ਹੈ, ਇੱਕ
+  $\TMblank$ ਛੱਡ ਸਕਦੀ ਹੈ ਅਤੇ ਦੋ ਨਵੇਂ $\TMstroke$ ਲਿਖ ਸਕਦੀ ਹੈ। ਫਿਰ ਮਸ਼ੀਨ ਪਿੱਛੇ ਜਾ ਕੇ ਇਨਪੁੱਟ ਦਾ
+  ਦੂਜਾ $\TMstroke$ ਲੱਭੇਗੀ ਅਤੇ ਉਸਨੂੰ ਵੀ ਦੁੱਗਣਾ ਕਰੇਗੀ। ਇਨਪੁੱਟ ਦੇ ਹਰੇਕ $\TMstroke$ ਬਦਲੇ ਇਹ
+  ਆਊਟਪੁੱਟ ਵਿੱਚ ਦੋ $\TMstroke$ ਲਿਖੇਗੀ। ਨਾਲੋ-ਨਾਲ ਇਨਪੁੱਟ ਮਿਟਾ ਕੇ ਅਸੀਂ ਇਹ ਗੱਲ ਪੱਕੀ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ ਨਾ
+  ਕੋਈ $\TMstroke$ ਖੁੰਝੇ ਅਤੇ ਨਾ ਕੋਈ ਦੋ ਵਾਰ ਦੁੱਗਣਾ ਹੋਵੇ। ਜਦੋਂ ਪੂਰਾ ਇਨਪੁੱਟ ਮਿਟ ਜਾਵੇਗਾ, ਤਾਂ ਟੇਪ 'ਤੇ
+  $2n$ ਚਿੰਨ੍ਹ $\TMstroke$ ਰਹਿ ਜਾਣਗੇ। \olref{fig:doubler} ਇਸ ਤਰ੍ਹਾਂ ਬਣੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਦੀਆਂ
+  ਅਵਸਥਾਵਾਂ ਦਾ ਚਿੱਤਰ ਹੈ।
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (1)              {$q_0$};
+  \node[state]         (2) [right of=1] {$q_1$};
+  \node[state]         (3) [right of=2] {$q_2$};
+  \node[state]         (4) [below of=3] {$q_3$};
+  \node[state]         (5) [left of=4]  {$q_4$};
+  \node[state]         (6) [left of=5]  {$q_5$};
+
+  \path (1) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (1);
+\end{tikzpicture}
+\]
+\caption{ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ}
+\ollabel{fig:doubler}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+ਕੋਈ ਵੀ ਇਨਪੁੱਟ ਲਓ ਅਤੇ \olref[tur][mac][rep]{ex:doubler} ਵਿੱਚ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਦੀਆਂ ਪੂਰੀਆਂ
+ਹਾਲਤਾਂ ਨੂੰ ਕਦਮ-ਕਦਮ ਦੇਖੋ।
+\end{prob}
+
+\begin{prob}
+ਵਰਣਮਾਲਾ $\{\TMendtape,\TMblank, A, B\}$ ਵਾਲੀ ਅਜਿਹੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਬਣਾਓ ਜੋ $A$ ਅਤੇ $B$ ਦੀ
+ਹਰੇਕ ਅਜਿਹੀ ਲੜੀ ਨੂੰ ਮਨਜ਼ੂਰ ਕਰੇ, ਭਾਵ ਉਸ 'ਤੇ ਰੁਕੇ, ਜਿਸ ਵਿੱਚ $A$ ਚਿੰਨ੍ਹਾਂ ਦੀ ਗਿਣਤੀ $B$ ਚਿੰਨ੍ਹਾਂ ਦੀ
+ਗਿਣਤੀ ਦੇ ਬਰਾਬਰ ਹੋਵੇ \emph{ਅਤੇ} ਹਰੇਕ $A$ ਹਰੇਕ $B$ ਤੋਂ ਪਹਿਲਾਂ ਆਵੇ। ਮਸ਼ੀਨ ਹਰੇਕ ਅਜਿਹੀ ਲੜੀ ਨੂੰ
+ਨਾਮਨਜ਼ੂਰ ਕਰੇ, ਭਾਵ ਉਸ 'ਤੇ ਨਾ ਰੁਕੇ, ਜਿਸ ਵਿੱਚ $A$ ਚਿੰਨ੍ਹਾਂ ਦੀ ਗਿਣਤੀ~$B$ ਚਿੰਨ੍ਹਾਂ ਦੀ ਗਿਣਤੀ ਦੇ ਬਰਾਬਰ ਨਾ
+ਹੋਵੇ, ਜਾਂ ਇਹ ਸੱਚ ਨਾ ਹੋਵੇ ਕਿ ਹਰੇਕ $A$ ਹਰੇਕ~$B$ ਤੋਂ ਪਹਿਲਾਂ ਆਉਂਦਾ ਹੈ। (ਮਿਸਾਲ ਵਜੋਂ, ਮਸ਼ੀਨ ਨੂੰ $AABB$
+ਅਤੇ $AAABBB$ ਮਨਜ਼ੂਰ ਕਰਨੇ ਚਾਹੀਦੇ ਹਨ, ਪਰ $AAB$ ਅਤੇ $AABBAABB$ ਦੋਹਾਂ ਨੂੰ ਨਾਮਨਜ਼ੂਰ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।)
+\end{prob}
+
+\begin{prob}
+ਵਰਣਮਾਲਾ $\{\TMendtape,\TMblank, A, B\}$ ਵਾਲੀ ਅਜਿਹੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਬਣਾਓ ਜੋ $A$ ਅਤੇ $B$ ਦੀ
+ਕੋਈ ਵੀ ਲੜੀ $\alpha$ ਇਨਪੁੱਟ ਵਜੋਂ ਲਵੇ ਅਤੇ ਉਸਨੂੰ ਦੁਹਰਾ ਕੇ $\alpha\alpha$ ਦੀ ਸ਼ਕਲ ਦਾ ਆਊਟਪੁੱਟ ਦੇਵੇ।
+(ਮਿਸਾਲ ਵਜੋਂ, ਇਨਪੁੱਟ $ABBA$ ਤੋਂ ਆਊਟਪੁੱਟ $ABBAABBA$ ਮਿਲਣਾ ਚਾਹੀਦਾ ਹੈ।)
+\end{prob}
+
+\begin{prob}
+\emph{ਕੀ ਵਰਣਮਾਲਾ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਹੈ?} ਵਰਣਮਾਲਾ $\{\TMendtape,\TMblank, A, B\}$ ਵਾਲੀ ਅਜਿਹੀ ਟਿਊਰਿੰਗ
+ਮਸ਼ੀਨ ਬਣਾਓ ਜੋ ਇਨਪੁੱਟ ਵਜੋਂ $A$ ਅਤੇ $B$ ਦਾ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਲੈ ਕੇ ਪਰਖੇ ਕਿ ਹਰੇਕ $A$ ਹਰੇਕ $B$ ਦੇ ਖੱਬੇ
+ਪਾਸੇ ਆਉਂਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਮਸ਼ੀਨ ਇਨਪੁੱਟ ਲੜੀ ਨੂੰ ਟੇਪ 'ਤੇ ਛੱਡ ਦੇਵੇ। ਜੇਕਰ ਲੜੀ ``ਵਰਣਮਾਲਾ ਦੇ ਕ੍ਰਮ ਵਿੱਚ''
+ਹੈ, ਤਾਂ ਮਸ਼ੀਨ ਰੁਕੇ, ਅਤੇ ਨਹੀਂ ਤਾਂ ਅਨੰਤ ਚੱਕਰ ਵਿੱਚ ਚੱਲਦੀ ਰਹੇ।
+\end{prob}
+
+\begin{prob}
+\emph{ਵਰਣਮਾਲਾ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਣ ਵਾਲੀ ਮਸ਼ੀਨ:} ਵਰਣਮਾਲਾ $\{\TMendtape,\TMblank, A, B\}$ ਵਾਲੀ ਅਜਿਹੀ
+ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਬਣਾਓ ਜੋ $A$ ਅਤੇ $B$ ਦਾ ਇੱਕ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਇਨਪੁੱਟ ਵਜੋਂ ਲਵੇ ਅਤੇ ਉਸਦਾ ਕ੍ਰਮ ਇਉਂ ਬਦਲੇ
+ਕਿ ਹਰੇਕ $A$ ਹਰੇਕ~$B$ ਦੇ ਖੱਬੇ ਪਾਸੇ ਆ ਜਾਵੇ। (ਮਿਸਾਲ ਵਜੋਂ, ਅਨੁਕ੍ਰਮ $BABAA$ ਤੋਂ ਅਨੁਕ੍ਰਮ $AAABB$
+ਬਣਨਾ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ ਅਨੁਕ੍ਰਮ $ABBABB$ ਤੋਂ ਅਨੁਕ੍ਰਮ $AABBBB$।)
+\end{prob}
+
+\end{document}

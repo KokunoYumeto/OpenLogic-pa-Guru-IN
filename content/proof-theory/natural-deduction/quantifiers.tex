@@ -1,0 +1,129 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nat}{qua}
+
+\olsection{ਬਾਕਾਇਦਾ \usetoken{P}{proof} ਅਤੇ ਥਾਂ ਰੱਖਣਾ}
+
+ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਕੁਝ ਪੇਚ ਪੈਂਦੇ ਹਨ, ਕਿਉਂਕਿ \Elim{\lexists} ਅਤੇ~\Intro{\lforall} ਦੇ ਨਿਯਮਾਂ 'ਤੇ ``ਆਈਗਨ-ਚਲ ਦੀਆਂ ਸ਼ਰਤਾਂ'' ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ। ਬਹੁਤੇ ਪੇਚ ਇਹ ਯਕੀਨੀ ਬਣਾ ਕੇ ਸੁਲਝਾ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹਨਾਂ ਕਦਮਾਂ ਵਿੱਚ ਆਉਂਦਾ !!{constant}~$c$ ਕਦੇ ਦੁਬਾਰਾ ਨਾ ਵਰਤਿਆ ਜਾਵੇ। ਆਓ, ਇਹ ਪਰਿਭਾਸ਼ਾ ਦੇਈਏ।
+
+\begin{defn}
+ਕੁਦਰਤੀ ਨਿਗਮਨ ਦਾ ਇੱਕ !!{proof}~$\delta$ \emph{ਬਾਕਾਇਦਾ} (regular) ਹੈ ਜੇਕਰ
+\begin{enumerate}
+  \item ਕੋਈ ਵੀ ਆਈਗਨ-ਚਲ~$a$, \Elim{\lexists} ਜਾਂ~\Intro{\lforall} ਦੇ ਇੱਕ ਤੋਂ ਵੱਧ ਕਦਮਾਂ ਦੇ ਆਈਗਨ-ਚਲ ਵਜੋਂ ਨਹੀਂ ਵਰਤਿਆ ਜਾਂਦਾ, ਅਤੇ
+  \item ਜੇਕਰ $a$, \Elim{\lexists} ਜਾਂ~\Intro{\lforall} ਦੇ ਕਿਸੇ ਕਦਮ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ, ਤਾਂ ਇਹ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਸਹਾਇਕ ਅਧਾਰ ਜਾਂ ਅਧਾਰ ਤੱਕ ਲੈ ਜਾਣ ਵਾਲੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof} ਵਿੱਚ ਹੀ ਆਉਂਦਾ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular}
+ਜੇਕਰ $\delta$ ਬਾਕਾਇਦਾ ਹੈ ਅਤੇ~$!C$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, $c$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ~$\delta$ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਜੋਂ ਨਹੀਂ ਵਰਤਿਆ ਗਿਆ, ਅਤੇ $t$ ਅਜਿਹਾ ਪਦ ਹੈ ਜਿਸ ਵਿੱਚ~$\delta$ ਦਾ ਕੋਈ ਵੀ ਆਈਗਨ-ਚਲ ਨਹੀਂ ਹੈ, ਤਾਂ~$\delta$ ਵਿੱਚ ਜਿੱਥੇ ਵੀ~$c$ ਆਉਂਦਾ ਹੈ ਉੱਥੇ~$t$ ਰੱਖਣ ਨਾਲ ਮਿਲਿਆ $\Subst{\delta}{t}{c}$ ਇੱਕ ਬਾਕਾਇਦਾ !!{proof} ਹੈ। ਨਿਗਮਨ $\Subst{\delta}{t}{c}$ ਦਾ ਆਖ਼ਰੀ !!{formula}, $\Subst{!C}{t}{c}$ ਹੈ। ਜੇਕਰ $!A^x$,~$\delta$ ਦੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਹੈ, ਤਾਂ $\Subst{!A}{t}{c}^x$,~$\Subst{\delta}{t}{c}$ ਦੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  ਸਬੂਤ $\pheight{\delta}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਹੈ। ਜੇਕਰ $\pheight{\delta} = 0$, ਤਾਂ ਨਿਗਮਨ ਸਿਰਫ਼ ਪਰਿਕਲਪਨਾ~$!A^x$ ਤੋਂ ਬਣਿਆ ਹੈ। ਤਾਂ $\Subst{\delta}{t}{c}$,~$\Subst{!A}{t}{c}^x$ ਹੈ।
+
+  ਜੇਕਰ $\pheight{\delta} > 0$, ਤਾਂ ਅਸੀਂ~$\delta$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡਦੇ ਹਾਂ। ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਵਾਲੇ ਨਿਯਮਾਂ ਦੀਆਂ ਸਥਿਤੀਆਂ ਸੌਖੀਆਂ ਹਨ ਅਤੇ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹਨ। ਅਸੀਂ ਉਹ ਸਥਿਤੀਆਂ ਦੇਖਦੇ ਹਾਂ ਜਿਹਨਾਂ ਵਿੱਚ $\delta$ ਪਰਿਮਾਣਵਾਚਕ ਦੇ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ।
+  \begin{enumerate}
+    \item ਜੇਕਰ ਆਖ਼ਰੀ ਕਦਮ $\Intro{\lforall}$ ਹੈ, ਤਾਂ $\delta$ ਇਸ ਸ਼ਕਲ ਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$!A(a,c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,c)]$}
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Subst{\delta'}{t}{c}$, ਫ਼ਾਰਮੂਲੇ $!A(a,t)$ ਦਾ ਇੱਕ ਬਾਕਾਇਦਾ !!{proof} ਹੈ। ਕਿਉਂਕਿ $a$,~$\delta$ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ, ਇਸ ਲਈ $a$,~$t$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਇਸ ਲਈ $\Subst{\delta}{t}{c}$ ਵਿੱਚ ਆਖ਼ਰੀ ਕਦਮ
+\[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    ਠੀਕ ਹੈ: ਕਿਉਂਕਿ $t$ ਵਿੱਚ~$a$ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਨਾ ਤਾਂ ਸਿੱਟੇ ਵਿੱਚ~$a$ ਹੈ, ਨਾ ਕਿਸੇ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਿੱਚ।
+    \item ਜੇਕਰ ਆਖ਼ਰੀ ਕਦਮ $\Elim{\lforall}$ ਹੈ, ਤਾਂ $\delta$ ਇਸ ਸ਼ਕਲ ਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$\lforall[x][!A(x,c)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(c),c)$}
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Subst{\delta'}{t}{c}$, ਫ਼ਾਰਮੂਲੇ $\lforall[x][!A(x,t)]$ ਦਾ ਇੱਕ ਬਾਕਾਇਦਾ !!{proof} ਹੈ। (ਸਿੱਟੇ ਵਿੱਚ ਪਦ~$s(c)$ ਦੇ ਅੰਦਰ~$c$ ਹੋ ਵੀ ਸਕਦਾ ਹੈ ਅਤੇ ਨਹੀਂ ਵੀ।) ਨਿਗਮਨ $\Subst{\delta}{t}{c}$ ਵਿੱਚ ਆਖ਼ਰੀ ਕਦਮ
+\[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$\lforall[x][!A(x,t)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(t),t)$}
+    \DisplayProof
+    \]
+    ਠੀਕ ਹੈ, ਅਤੇ $!A(s(t),t) \ident \Subst{!A(s(c),c)}{t}{c}$ ਹੈ। \Intro{\lexists} ਵਾਲੀ ਸਥਿਤੀ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਦੀ ਹੈ।
+  \item ਜੇਕਰ ਆਖ਼ਰੀ ਕਦਮ $\Elim{\lexists}$ ਹੈ, ਤਾਂ $\delta$ ਇਸ ਸ਼ਕਲ ਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\delta_1'$}
+    \DeduceC{$\lexists[x][!A(x,c)]$}
+    \AxiomC{$\Discharge{!A(a,c)}{x}$}
+    \RightLabel{$\delta_2'$}
+    \DeduceC{$!C$}
+    \DischargeRule{\Elim{\lexists}}{x}
+    \BinaryInfC{$!C$}
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Subst{\delta_1'}{t}{c}$ ਅਤੇ $\Subst{\delta_2'}{t}{c}$ ਬਾਕਾਇਦਾ !!{proof}s ਹਨ: ਪਹਿਲਾ $\lexists[x][!A(x,c)]$ ਦਾ ਅਤੇ ਦੂਜਾ ਚਾਲੂ ਪਰਿਕਲਪਨਾ~$!A(a,t)$ ਤੋਂ $!C$ ਦਾ। ਕਿਉਂਕਿ $a$,~$\delta$ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ, ਇਸ ਲਈ $a$,~$t$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਇਸ ਲਈ $\Subst{\delta}{t}{c}$ ਵਿੱਚ ਆਖ਼ਰੀ ਕਦਮ
+\[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    ਠੀਕ ਹੈ: $\Subst{!A(x,t)}{a}{x} \ident \Subst{!A(a,c)}{t}{c}$ ਹੈ, ਅਤੇ ਨਾ ਸਿੱਟੇ~$!C$ ਵਿੱਚ~$a$ ਆਉਂਦਾ ਹੈ, ਨਾ ਕਿਸੇ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਿੱਚ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:regular}
+ਜੇਕਰ $\delta$, \Log{N1c} ਜਾਂ \Log{N1i} ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ ਉਸੇ ਬਣਾਵਟ ਵਾਲਾ ਇੱਕ ਬਾਕਾਇਦਾ !!{proof}~$\delta'$ ਹੈ (ਖ਼ਾਸ ਕਰਕੇ, ਉਸਦੀ !!{height} ਉਹੀ ਹੈ), ਜੋ $\delta$ ਤੋਂ ਸਿਰਫ਼ ਆਈਗਨ-ਚਲ ਬਦਲਣ ਨਾਲ ਵੱਖਰਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਸਿਰਫ਼ ਇਸ ਸਬੂਤ ਲਈ,~$\delta$ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਉਸ ਕਦਮ ਨੂੰ \emph{ਸਾਫ਼} (clean) ਕਹਾਂਗੇ ਜਿਸਦਾ ਆਈਗਨ-ਚਲ ਨਾ ਤਾਂ ਕਿਸੇ ਹੋਰ ਕਦਮ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ, ਨਾ ਉਸ ਕਦਮ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof} ਤੋਂ ਬਿਨਾਂ~$\delta$ ਵਿੱਚ ਕਿਤੇ ਆਉਂਦਾ ਹੈ। ਨਹੀਂ ਤਾਂ ਉਸਨੂੰ \emph{ਮੈਲਾ} (dirty) ਕਹਾਂਗੇ। ਮੰਨ ਲਓ ਕਿ $n$,~$\delta$ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਮੈਲੇ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ ਹੈ। ਅਸੀਂ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ $\delta$ ਨੂੰ ਲੋੜੀਂਦੇ ਬਾਕਾਇਦਾ !![obl]{proof}~$\delta'$ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਜੇਕਰ $n=0$, ਤਾਂ~$\delta$ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਸਾਰੇ ਕਦਮ ਸਾਫ਼ ਹਨ, ਇਸ ਲਈ $\delta$ ਬਾਕਾਇਦਾ ਹੈ ਅਤੇ ਸਿੱਧ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ। ਨਹੀਂ ਤਾਂ ਆਈਗਨ-ਚਲ ਵਾਲਾ ਸਭ ਤੋਂ ਉੱਪਰਲਾ ਕੋਈ ਇੱਕ ਕਦਮ ਲਓ, ਮੰਨ ਲਓ \Intro{\lforall}। ਨਿਗਮਨ~$\delta$ ਦਾ ਉਸ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਉਪ-!!{proof}~$\delta_1$ ਇਸ ਸ਼ਕਲ ਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A(c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+ਧਿਆਨ ਦਿਓ ਕਿ ਕਿਉਂਕਿ $c$ ਆਈਗਨ-ਚਲ ਹੈ, ਇਸ ਲਈ ਇਹ ਨਾ~$\lforall[x][!A(x)]$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ ਕਿਸੇ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਿੱਚ। ਨਿਗਮਨ $\delta_2$ ਬਾਕਾਇਦਾ ਹੈ, ਕਿਉਂਕਿ ਉਸ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲਾ ਕੋਈ ਕਦਮ ਹੈ ਹੀ ਨਹੀਂ। ਮੰਨ ਲਓ ਕਿ $a$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ~$\delta$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। \olref{lem:subst-regular} ਤੋਂ $\Subst{\delta_2}{a}{c}$, ਫ਼ਾਰਮੂਲੇ $!A(a)$ ਦਾ ਬਾਕਾਇਦਾ ਨਿਗਮਨ ਹੈ। ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਤੋਂ~$\delta_2$ ਦੀ ਕਿਸੇ ਵੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਿੱਚ~$c$ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ~$\Subst{\delta_2}{a}{c}$ ਦੀ ਕਿਸੇ ਵੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਿੱਚ~$a$ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ~$\Intro{\lforall}$ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਜੇਕਰ ਅਸੀਂ~$\delta$ ਵਿੱਚ $\delta_1$ ਦੀ ਥਾਂ ਨਿਗਮਨ $\delta_1'$,
+\[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta_2}{a}{c}$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+ਰੱਖੀਏ, ਤਾਂ ਅਸੀਂ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਇੱਕ ਮੈਲੇ ਕਦਮ ਦੀ ਥਾਂ ਸਾਫ਼ ਕਦਮ ਰੱਖ ਦਿੱਤਾ ਹੈ, ਅਤੇ ਫ਼ਰਕ ਸਿਰਫ਼ ਆਈਗਨ-ਚਲ $c$ ਦੀ ਥਾਂ~$a$ ਰੱਖਣ ਦਾ ਹੈ। ਮਿਲੇ ਨਿਗਮਨ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲੇ ਮੈਲੇ ਕਦਮ $n$ ਤੋਂ ਘੱਟ ਹਨ, ਅਤੇ ਨਤੀਜਾ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref{prop:regular} ਦੇ ਸਬੂਤ ਵਿੱਚ ਉਹ ਸਥਿਤੀ ਦੱਸੋ ਜਿਸ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਾਲਾ ਸਭ ਤੋਂ ਉੱਪਰਲਾ ਕਦਮ~\Elim{\lexists} ਹੈ।
+\end{prob}
+
+ਜਿਹੜਾ ਸਾਧਯ ਅਸੀਂ ਹੁਣੇ ਸਿੱਧ ਕੀਤਾ ਹੈ, ਉਸਦਾ ਸਿੱਧਾ ਸਹਾਰਾ ਨਹੀਂ ਲਵਾਂਗੇ, ਪਰ ਅਸੀਂ ਮੰਨਾਂਗੇ ਕਿ ਜਿਹੜੇ ਵੀ !!{proof}s ਅਸੀਂ ਦੇਖਦੇ ਹਾਂ, ਉਹ ਬਾਕਾਇਦਾ ਹਨ---ਜੇ ਉਹ ਬਾਕਾਇਦਾ ਨਹੀਂ, ਤਾਂ ਆਈਗਨ-ਚਲ ਬਦਲ ਕੇ ਅਸੀਂ ਹਮੇਸ਼ਾ ਉਹਨਾਂ ਨੂੰ ਬਾਕਾਇਦਾ ਬਣਾ ਸਕਦੇ ਹਾਂ।
+
+\Olref{lem:subst-regular} ਅਤੇ \olref{prop:regular}, \Log{N2c} ਅਤੇ~\Log{N2i} ਲਈ ਵੀ ਲਾਗੂ ਹੁੰਦੇ ਹਨ। ਇਹਨਾਂ ਦੇ ਸਬੂਤ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹਨ।
+
+\end{document}

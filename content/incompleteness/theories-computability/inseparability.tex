@@ -1,0 +1,42 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: inseparability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{tcp}{ins}
+
+\olsection{$\Th{Q}$ ਵਿੱਚ ਕੱਢੇ ਜਾ ਸਕਣ ਵਾਲੇ ਅਤੇ ਝੁਠਲਾਏ ਜਾ ਸਕਣ ਵਾਲੇ ਵਾਕਾਂ ਨੂੰ ਕੰਪਿਊਟੇਬਲ ਢੰਗ ਨਾਲ ਵੱਖ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ}
+
+ਮੰਨ ਲਓ $\Th{\bar Q}$ ਉਹਨਾਂ ਵਾਕਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹਨਾਂ ਦੇ {\em ਖੰਡਨ} (negations) ਸਿਧਾਂਤ $\Th{Q}$ ਵਿੱਚ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ, ਭਾਵ $\Th{\bar Q} = \Setabs{!A}{\Th{Q} \Proves
+  \lnot !A}$। ਯਾਦ ਕਰੋ ਕਿ ਨਾ-ਜੁੜੇ ਸਮੂਹਾਂ $A$ ਅਤੇ $B$ ਨੂੰ ਕੰਪਿਊਟੇਬਲ ਢੰਗ ਨਾਲ ਵੱਖ ਨਾ ਕੀਤੇ ਜਾ ਸਕਣ ਵਾਲੇ (computably inseparable) ਉਦੋਂ ਕਹਿੰਦੇ ਹਨ ਜਦੋਂ ਅਜਿਹਾ ਕੋਈ ਕੰਪਿਊਟੇਬਲ ਸਮੂਹ $C$ ਨਾ ਹੋਵੇ ਜਿਸ ਲਈ $A
+\subseteq C$ ਅਤੇ $B \subseteq \Complement{C}$।
+
+\begin{lem}
+$\Th{Q}$ ਅਤੇ $\Th{\bar Q}$ ਨੂੰ ਕੰਪਿਊਟੇਬਲ ਢੰਗ ਨਾਲ ਵੱਖ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।
+\end{lem}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $C$ ਅਜਿਹਾ ਕੰਪਿਊਟੇਬਲ ਸਮੂਹ ਹੈ ਜਿਸ ਲਈ $\Th{Q} \subseteq C$ ਅਤੇ $\Th{\bar Q} \subseteq \Complement{C}$। ਮੰਨ ਲਓ $R(x,y)$ ਇਹ ਸੰਬੰਧ ਹੈ:
+\begin{quote}
+$x$ ਫ਼ਾਰਮੂਲੇ $!D(u)$ ਦਾ ਕੋਡ ਹੈ ਅਤੇ $!D(\num y)$ ਸਮੂਹ $C$ ਵਿੱਚ ਹੈ।
+\end{quote}
+ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ $R(x,y)$ ਇੱਕ ਯੂਨੀਵਰਸਲ ਕੰਪਿਊਟੇਬਲ ਸੰਬੰਧ ਹੈ, ਜਿਸ ਤੋਂ ਸਵੈ-ਵਿਰੋਧ ਮਿਲੇਗਾ।
+
+ਮੰਨ ਲਓ ਸੰਬੰਧ $S(y)$ ਕੰਪਿਊਟੇਬਲ ਹੈ ਅਤੇ ਸਿਧਾਂਤ $\Th{Q}$ ਵਿੱਚ ਫ਼ਾਰਮੂਲਾ $!D_S(u)$ ਉਸਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਤਾਂ
+\begin{eqnarray*}
+S(\num n) & \lif & \Th{Q} \Proves !D_S(\num n) \\
+& \lif & !D_S(\num n) \in C
+\end{eqnarray*}
+ਅਤੇ
+\begin{eqnarray*}
+\lnot S(\num n) & \lif & \Th{Q} \Proves \lnot !D_S(\num n) \\
+& \lif & !D_S(\num n) \in \Th{\bar Q} \\
+& \lif & !D_S(\num n) \not\in C
+\end{eqnarray*}
+ਸੋ $S(y)$, ਸੰਬੰਧ $R(\#(!D_S(\num u)),y)$ ਦੇ ਸਮਤੁੱਲ ਹੈ।
+\end{proof}
+
+\end{document}

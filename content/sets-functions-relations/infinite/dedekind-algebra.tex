@@ -1,0 +1,92 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekind
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{infinite}{dedekind}
+\olsection{ਡੇਡੇਕਿੰਡ ਬੀਜਗਣਿਤ}
+
+ਅਸੀਂ ਸਿਰਫ਼ ਇਹ ਨਹੀਂ ਚਾਹੁੰਦੇ ਕਿ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਅਨੰਤ ਹੋਣ; ਅਸੀਂ ਇਹ ਵੀ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਉਹਨਾਂ ਵਿੱਚ ਕੁਝ (ਬੀਜਗਣਿਤ ਵਾਲੇ) ਗੁਣ ਹੋਣ: ਜੋੜ, ਗੁਣਾ ਆਦਿ ਕਰਨ 'ਤੇ ਉਹ ਠੀਕ ਤਰ੍ਹਾਂ ਕੰਮ ਕਰਨ।
+
+ਡੇਡੇਕਿੰਡ ਦੀ ਸੋਚ ਇਹ ਸੀ ਕਿ ਅਸੀਂ \emph{ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ} (successor function) ਨੂੰ ਬੁਨਿਆਦੀ ਮੰਨੀਏ, ਅਤੇ ਫਿਰ ਸੰਖਿਆਵਾਂ ਦੀ ਪਛਾਣ ਹੇਠਲੇ ਗੁਣਾਂ ਤੋਂ ਕਰੀਏ:
+\begin{enumerate}
+	\item ਇੱਕ ਅਜਿਹੀ ਸੰਖਿਆ ਹੈ, $0$, ਜਿਹੜੀ ਕਿਸੇ ਵੀ ਸੰਖਿਆ ਤੋਂ ਠੀਕ ਅਗਲੀ ਸੰਖਿਆ ਨਹੀਂ ਹੈ,
+	\\ਭਾਵ, $0 \notin \ran{s}$,
+	\\ਭਾਵ, $\forall x\ s(x) \neq 0$।
+	\item ਵੱਖ-ਵੱਖ ਸੰਖਿਆਵਾਂ ਦੀਆਂ ਠੀਕ ਅਗਲੀਆਂ ਸੰਖਿਆਵਾਂ ਵੀ ਵੱਖ-ਵੱਖ ਹੁੰਦੀਆਂ ਹਨ,
+	\\ਭਾਵ, ਫਲਨ $s$ !!{injection} ਹੈ,
+	\\ਭਾਵ, $\forall x \forall y (s(x) = s(y) \lif x = y)$।
+	\item\ollabel{repeatedapplication} ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ ਵਾਰ-ਵਾਰ ਲਾਗੂ ਕਰਨ ਨਾਲ ਸੰਖਿਆ $0$ ਤੋਂ ਹਰੇਕ ਸੰਖਿਆ ਮਿਲਦੀ ਹੈ।
+\end{enumerate}
+ਪਹਿਲੀਆਂ ਦੋ ਸ਼ਰਤਾਂ ਨੂੰ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਨਾਲ ਲਿਖਣਾ ਸੌਖਾ ਹੈ (ਉੱਪਰ ਦੇਖੋ)। ਪਰ ਸ਼ਰਤ \olref{repeatedapplication} ਲਈ ਸਿਰਫ਼ ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਤਰਕ ਕਾਫ਼ੀ ਨਹੀਂ ਹੈ। ਡੇਡੇਕਿੰਡ ਦੀ ਵੱਡੀ ਸੂਝ ਇਹ ਸੀ ਕਿ ਅਸੀਂ ਸ਼ਰਤ \olref{repeatedapplication} ਨੂੰ ਸਮੂਹ ਸਿਧਾਂਤ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਸ ਤਰ੍ਹਾਂ ਮੁੜ ਕਹਿ ਸਕਦੇ ਹਾਂ:
+\begin{enumerate}
+	\item[3$'$.] ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ ਸਭ ਤੋਂ ਛੋਟਾ ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜੋ \emph{ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲੇ ਫਲਨ ਲਈ ਬੰਦ} (closed under the successor function) ਹੈ: ਭਾਵ, ਜੇਕਰ ਸਮੂਹ ਦੇ ਕਿਸੇ ਵੀ !![obl]{element} 'ਤੇ ਫਲਨ $s$ ਲਾਗੂ ਕਰੀਏ, ਤਾਂ ਸਾਨੂੰ ਉਸੇ ਸਮੂਹ ਦਾ ਇੱਕ ਹੋਰ !!{element} ਮਿਲਦਾ ਹੈ।
+\end{enumerate}
+ਪਰ ਸਾਨੂੰ ਇਹ ਗੱਲ ਹੌਲੀ-ਹੌਲੀ ਖੋਲ੍ਹ ਕੇ ਦੱਸਣੀ ਪਵੇਗੀ।
+
+\begin{defn}\ollabel{Closure}
+ਕੋਈ ਵੀ ਫਲਨ $f$ ਲਓ। ਸਮੂਹ $X$ ਨੂੰ ਫਲਨ $f$ ਲਈ \emph{ਬੰਦ} ਕਹਿੰਦੇ ਹਾਂ {ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ} $(\forall x \in X)f(x) \in X$। ਹੁਣ ਕਿਸੇ ਵੀ $o$ ਲਈ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ ਅਤੇ }X
+\text{ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ}}\text{।}$$
+\end{defn}
+
+ਸੋ $\closureofunder{f}{o}$ ਉਹਨਾਂ ਸਾਰੇ ਸਮੂਹਾਂ ਦੀ ਕਾਟ ਹੈ ਜਿਹੜੇ $f$ ਲਈ ਬੰਦ ਹਨ ਅਤੇ ਜਿਹਨਾਂ ਵਿੱਚ $o$ ਇੱਕ !!{element} ਹੈ। ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਤਾਂ $\closureofunder{f}{o}$ ਉਹ \emph{ਸਭ ਤੋਂ ਛੋਟਾ} ਸਮੂਹ ਹੈ ਜੋ $f$ ਲਈ ਬੰਦ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ $o$ ਇੱਕ !!{element} ਹੈ। ਅਗਲਾ ਨਤੀਜਾ ਇਸ ਸਹਿਜ ਸੋਚ ਨੂੰ ਪੱਕੇ ਰੂਪ ਵਿੱਚ ਕਹਿੰਦਾ ਹੈ:
+\begin{lem}\ollabel{closureproperties}
+	ਕਿਸੇ ਵੀ ਫਲਨ $f$ ਅਤੇ ਕਿਸੇ ਵੀ ਤੱਤ $o \in A$ ਲਈ:
+	\begin{enumerate}
+		\item\ollabel{closurehaselem} $o \in \closureofunder{f}{o}$; ਅਤੇ
+		\item\ollabel{closureclosed} ਸਮੂਹ $\closureofunder{f}{o}$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ; ਅਤੇ
+		\item\ollabel{closuresmallest} ਜੇਕਰ ਸਮੂਹ $X$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ ਅਤੇ $o \in
+		X$, ਤਾਂ $\closureofunder{f}{o} \subseteq X$।
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਧਿਆਨ ਦਿਓ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜੋ $f$ ਲਈ ਬੰਦ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ $o$ ਇੱਕ !!{element} ਹੈ: ਸਮੂਹ $\ran{f}\cup
+\{o\}$। ਸੋ ਅਜਿਹੇ \emph{ਸਾਰੇ} ਸਮੂਹਾਂ ਦੀ ਕਾਟ $\closureofunder{f}{o}$ ਹੁੰਦੀ ਹੈ। ਹੁਣ ਸਾਨੂੰ \olref{closurehaselem}--\olref{closuresmallest} ਦੀ ਜਾਂਚ ਕਰਨੀ ਹੈ।
+
+ਮੱਦ \olref{closurehaselem}: ਕਾਟ ਜਿਹਨਾਂ ਸਮੂਹਾਂ ਦੀ ਹੈ, ਉਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਵਿੱਚ $o$ ਇੱਕ !!{element} ਹੈ, ਇਸ ਲਈ $o \in \closureofunder{f}{o}$।
+
+ਮੱਦ \olref{closureclosed}: ਮੰਨ ਲਓ ਕਿ $x \in \closureofunder{f}{o}$। ਸੋ ਜੇਕਰ $o \in X$ ਅਤੇ ਸਮੂਹ $X$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ, ਤਾਂ $x \in X$; ਅਤੇ ਹੁਣ $f(x) \in X$ ਵੀ ਹੈ, ਕਿਉਂਕਿ ਸਮੂਹ $X$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ। ਇਸ ਲਈ $f(x) \in \closureofunder{f}{o}$।
+
+ਮੱਦ \olref{closuresmallest}: ਇਹ ਤਾਂ ਹਰ ਹਾਲ ਵਿੱਚ ਸੱਚ ਹੈ ਕਿ ਜੇਕਰ $X
+\in C$, ਤਾਂ $\bigcap C \subseteq X$।
+\end{proof}
+
+ਇਸਦੀ ਮਦਦ ਨਾਲ ਅਸੀਂ ਕਹਿ ਸਕਦੇ ਹਾਂ:
+
+\begin{defn}
+ਕਿਸੇ ਸਮੂਹ $A$ ਨੂੰ ਫਲਨ $f
+\colon A \to A$ ਅਤੇ ਤੱਤ $o \in A$ ਸਮੇਤ \emph{ਡੇਡੇਕਿੰਡ ਬੀਜਗਣਿਤ} (Dedekind algebra) ਕਹਿੰਦੇ ਹਨ, ਜੇਕਰ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:
+	\begin{enumerate}
+		\item \ollabel{ded:proper} $o \notin \ran{f}$।
+		\item \ollabel{ded:injection} ਫਲਨ $f$ !!{injection} ਹੈ।
+		\item \ollabel{ded:closure} $A = \closureofunder{f}{o}$।
+	\end{enumerate}
+\end{defn}
+
+ਕਿਉਂਕਿ $A = \closureofunder{f}{o}$, ਇਸ ਲਈ ਪਿਛਲੇ ਨਤੀਜੇ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ $A$ ਸਭ ਤੋਂ ਛੋਟਾ ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜੋ $f$ ਲਈ ਬੰਦ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ $o$ ਇੱਕ !!{element} ਹੈ। ਸਾਫ਼ ਹੈ ਕਿ ਡੇਡੇਕਿੰਡ ਬੀਜਗਣਿਤ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਹੁੰਦਾ ਹੈ; ਪਰਿਭਾਸ਼ਾ ਦੀਆਂ ਮੱਦਾਂ \olref{ded:proper} ਅਤੇ \olref{ded:injection} ਹੀ ਦੇਖ ਲਓ। ਪਰ ਇਸ ਤੋਂ ਵੀ ਦਿਲਚਸਪ ਗੱਲ ਇਹ ਹੈ ਕਿ ਕਿਸੇ ਵੀ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਸਮੂਹ ਨੂੰ ਡੇਡੇਕਿੰਡ ਬੀਜਗਣਿਤ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+
+\begin{thm}\ollabel{thm:DedekindInfiniteAlgebra}
+ਜੇਕਰ ਇੱਕ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਸਮੂਹ ਹੈ, ਤਾਂ ਇੱਕ ਡੇਡੇਕਿੰਡ ਬੀਜਗਣਿਤ ਵੀ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ ਸਮੂਹ $D$ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਹੈ। ਸੋ ਕੋਈ ਇੱਕ-ਇੱਕ ਫਲਨ $g \colon D \to
+D$ ਅਤੇ ਇੱਕ ਤੱਤ $o  \in D \setminus \ran{g}$ ਹਨ। ਹੁਣ ਮੰਨ ਲਓ $A =
+\closureofunder{g}{o}$; \olref{closureproperties} ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ $A$ ਹੁੰਦਾ ਹੈ ਅਤੇ $o \in A$ ਹੈ। ਮੰਨ ਲਓ $f =
+\funrestrictionto{g}{A}$। ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ $A, f, o$ ਰਲ ਕੇ ਡੇਡੇਕਿੰਡ ਬੀਜਗਣਿਤ ਬਣਾਉਂਦੇ ਹਨ।
+
+ਮੱਦ \olref{ded:proper}: $o \notin \ran{g}$ ਅਤੇ $\ran{f}
+\subseteq \ran{g}$, ਇਸ ਲਈ $o\notin \ran{f}$।
+
+ਮੱਦ \olref{ded:injection}: ਫਲਨ $g$ ਸਮੂਹ $D$ 'ਤੇ ਇੱਕ-ਇੱਕ ਫਲਨ ਹੈ; ਇਸ ਲਈ ਫਲਨ $f$ ਵੀ ਇੱਕ-ਇੱਕ ਫਲਨ ਹੋਣਾ ਹੀ ਹੈ, ਕਿਉਂਕਿ $f
+\subseteq g$।
+
+ਮੱਦ \olref{ded:closure}: \olref{closureproperties} ਤੋਂ ਸਮੂਹ $A$ ਫਲਨ $g$ ਲਈ ਬੰਦ ਹੈ; ਇਸ ਲਈ ਸਮੂਹ $A$ ਫਲਨ $f$ ਲਈ ਤਾਂ ਬੰਦ ਹੈ ਹੀ। ਸੋ \olref{closureproperties} ਤੋਂ $\closureofunder{f}{o} \subseteq A$। ਅਤੇ ਕਿਉਂਕਿ ਸਮੂਹ $\closureofunder{f}{o}$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ ਅਤੇ $f = \funrestrictionto{g}{A}$, ਇਸ ਲਈ ਸਮੂਹ $\closureofunder{f}{o}$ ਫਲਨ $g$ ਲਈ ਬੰਦ ਹੈ। ਸੋ \olref{closureproperties} ਤੋਂ $A \subseteq \closureofunder{f}{o}$।
+\end{proof}
+
+\end{document}

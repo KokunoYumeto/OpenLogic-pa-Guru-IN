@@ -1,0 +1,124 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ord-arithmetic}{using-addition}
+\olsection{ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਜੋੜ ਦੀ ਵਰਤੋਂ}
+
+ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਜੋੜ ਨਾਲ ਅਸੀਂ ਵੱਖ-ਵੱਖ ਸਮੂਹਾਂ ਦੇ ਰੈਂਕਾਂ ਦਾ ਸਿੱਧਾ
+ਹਿਸਾਬ ਲਾ ਸਕਦੇ ਹਾਂ, ਰੈਂਕ ਦੇ ਉਸ ਮਤਲਬ ਵਿੱਚ ਜੋ
+\olref[spine][rank]{defnsetrank} ਵਿੱਚ ਦਿੱਤਾ ਹੈ:
+
+\begin{lem}\ollabel{rankcomputation}
+ਜੇਕਰ $\setrank{A} = \alpha$ ਅਤੇ $\setrank{B} = \beta$, ਤਾਂ:
+\begin{enumerate}
+	\item\ollabel{exrankpow} $\setrank{\Pow{A}} = \alpha\ordplus 1$।
+	\item\ollabel{exrankpair} $\setrank{\{A, B\}} = \max(\alpha,
+	\beta) \ordplus 1$।
+	\item\ollabel{exrankcup} $\setrank{A \cup B} = \max(\alpha,
+	\beta)$।
+	\item\ollabel{exranktuple} $\setrank{\tuple{A,B}} = \max(\alpha,
+	\beta) \ordplus  2$।
+	\item\ollabel{exranktimes} $\setrank{A \times B} \leq \max(\alpha,
+	\beta) \ordplus  2$।
+	\item\ollabel{exrankunion} ਜਦੋਂ $\alpha$ ਖਾਲੀ ਹੈ ਜਾਂ ਸੀਮਾ
+	ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, ਤਾਂ $\setrank{\bigcup A} = \alpha$। ਜਦੋਂ
+	$\alpha = \gamma\ordplus 1$, ਤਾਂ $\setrank{\bigcup A} = \gamma$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਸਾਰੇ ਸਬੂਤ ਵਿੱਚ \olref[spine][rank]{ranksupstrict} ਨੂੰ ਵਾਰ-ਵਾਰ ਵਰਤਦੇ ਹਾਂ।
+
+\emph{\olref{exrankpow}।} ਜੇਕਰ $x \subseteq A$, ਤਾਂ
+$\setrank{x} \leq
+\setrank{A}$। ਸੋ $\setrank{\Pow{A}} \leq \alpha \ordplus  1$।
+ਖ਼ਾਸ ਕਰਕੇ $A
+\in \Pow{A}$, ਇਸ ਲਈ $\setrank{\Pow{A}} = \alpha \ordplus  1$।
+
+\emph{\olref{exrankpair}।} \olref[spine][rank]{ranksupstrict} ਤੋਂ।
+
+\emph{\olref{exrankcup}।} \olref[spine][rank]{ranksupstrict} ਤੋਂ।
+
+\emph{\olref{exranktuple}।} \olref{exrankpair} ਨੂੰ ਦੋ ਵਾਰ ਵਰਤੋ।
+
+\emph{\olref{exranktimes}।} ਧਿਆਨ ਦਿਓ ਕਿ $A \times B \subseteq
+\Pow{\Pow{A \cup B}}$, ਅਤੇ \olref{exranktuple} ਵਰਤੋ।
+
+\emph{\olref{exrankunion}।} ਜੇਕਰ $\alpha = \gamma\ordplus 1$, ਤਾਂ
+ਅਜਿਹਾ ਇੱਕ $c \in A$ ਹੈ ਜਿਸ ਲਈ $\setrank{c} = \gamma$, ਅਤੇ ਸਮੂਹ
+$A$ ਦੇ ਕਿਸੇ ਵੀ !!{element} ਦਾ ਰੈਂਕ ਇਸ ਤੋਂ ਵੱਡਾ ਨਹੀਂ ਹੈ। ਸੋ
+$\setrank{\bigcup A} = \gamma$। ਜੇਕਰ $\alpha$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ
+ਹੈ, ਤਾਂ ਸਮੂਹ $A$ ਵਿੱਚ ਅਜਿਹੇ !!{element}s ਹਨ ਜਿਹਨਾਂ ਦੇ ਰੈਂਕ
+$\alpha$ ਦੇ ਜਿੰਨਾ ਚਾਹੋ ਓਨਾ ਨੇੜੇ ਹਨ (ਪਰ ਉਸ ਤੋਂ ਸਖ਼ਤ ਅਰਥ ਵਿੱਚ ਛੋਟੇ ਹਨ)।
+ਇਸ ਲਈ $\bigcup A$ ਵਿੱਚ ਵੀ ਅਜਿਹੇ !!{element}s ਹਨ ਜਿਹਨਾਂ ਦੇ ਰੈਂਕ
+$\alpha$ ਦੇ ਜਿੰਨਾ ਚਾਹੋ ਓਨਾ ਨੇੜੇ ਹਨ (ਪਰ ਉਸ ਤੋਂ ਸਖ਼ਤ ਅਰਥ ਵਿੱਚ ਛੋਟੇ ਹਨ)। ਸੋ
+$\setrank{\bigcup A} = \alpha$।
+\end{proof}
+\noindent
+ਇਹ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹੈ ਕਿ \olref{exranktimes} ਵਿੱਚ ਬਰਾਬਰੀ ਦੀ ਥਾਂ
+\emph{ਅ}ਬਰਾਬਰੀ ਕਿਉਂ ਹੈ।
+
+\begin{prob}
+ਅਜਿਹੇ ਸਮੂਹ $A$ ਅਤੇ $B$ ਲੱਭੋ ਜਿਹਨਾਂ ਲਈ $\setrank{A \times B}=
+\max(\setrank{A}, \setrank{B})$। ਅਜਿਹੇ ਸਮੂਹ $A$ ਅਤੇ $B$ ਲੱਭੋ
+ਜਿਹਨਾਂ ਲਈ $\setrank{A \times B} = \max(\setrank{A}, \setrank{B}) \ordplus  2$।
+ਕੀ ਕੋਈ ਹੋਰ ਰੈਂਕ ਵੀ ਸੰਭਵ ਹਨ?
+\end{prob}
+
+ਹੁਣ ਅਸੀਂ ਇਹ ਵੀ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਕਿਸੇ ਕ੍ਰਮ-ਸੂਚਕ ਨੂੰ ``ਸੀਮਿਤ''
+ਜਾਂ ``ਅਨੰਤ'' ਕਹਿਣ ਦੇ ਕਈ ਵਾਜਬ ਮਤਲਬ ਇੱਕੋ ਹਨ:
+
+\begin{lem}\ollabel{ordinfinitycharacter}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ ਇਹ ਸਾਰੀਆਂ ਗੱਲਾਂ ਜਾਂ ਤਾਂ ਇਕੱਠੀਆਂ
+ਸੱਚ ਹਨ ਜਾਂ ਇਕੱਠੀਆਂ ਝੂਠ:
+\begin{enumerate}
+	\item\ollabel{ord:notinomega} $\alpha\notin \omega$, ਭਾਵ
+	$\alpha$ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ ਨਹੀਂ ਹੈ।
+	\item\ollabel{ord:omegaplus} $\omega \leq \alpha$।
+	\item\ollabel{ord:oneplus} $1 \ordplus  \alpha = \alpha$।
+	\item\ollabel{ord:plusone} $\alpha \approx \alpha\ordplus 1$,
+	ਭਾਵ $\alpha$ ਅਤੇ $\alpha\ordplus 1$ ਬਰਾਬਰ ਆਕਾਰ ਵਾਲੇ ਹਨ।
+	\item\ollabel{ord:infinite} $\alpha$ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਹੈ।
+\end{enumerate}
+\end{lem}
+\noindent
+ਸੋ ਕਿਸੇ ਕ੍ਰਮ-ਸੂਚਕ ਦੇ ਸੀਮਿਤ ਜਾਂ ਅਨੰਤ ਹੋਣ ਦਾ ਮਤਲਬ ਸਮਝਣ ਦੇ ਸਾਡੇ
+ਕੋਲ ਪੰਜ ਤਰੀਕੇ ਹਨ, ਜਿਹਨਾਂ ਦਾ ਸਮਤੁੱਲ ਹੋਣਾ ਸਿੱਧ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+
+\begin{proof}
+\emph{\olref{ord:notinomega} $\Rightarrow$ \olref{ord:omegaplus}।}
+ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦੇ ਅਸੂਲ ਤੋਂ।
+
+\emph{\olref{ord:omegaplus} $\Rightarrow$ \olref{ord:oneplus}।}
+$\alpha \geq \omega$ ਲਓ। ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਤੋਂ ਅਜਿਹਾ ਇੱਕ
+ਸਭ ਤੋਂ ਛੋਟਾ ਕ੍ਰਮ-ਸੂਚਕ $\gamma$ ਹੈ (ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਉਹ $0$ ਹੋਵੇ)
+ਜਿਸ ਲਈ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ $\beta$ ਹੈ ਅਤੇ $\alpha = \beta \ordplus \gamma$।
+ਹੁਣ:
+\[
+	1 \ordplus \alpha =  
+	1 \ordplus (\beta \ordplus \gamma) = 
+	(1 \ordplus \beta) \ordplus \gamma =  
+	\supstrict_{\delta < \beta} (1 \ordplus  \delta) \ordplus  \gamma = 
+	\beta \ordplus  \gamma = 
+	\alpha.
+\]
+\emph{\olref{ord:oneplus} $\Rightarrow$ \olref{ord:plusone}।}
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਇੱਕ !!{bijection} $f \colon (\alpha \disjointsum 1) \to (1
+\disjointsum \alpha)$ ਹੈ। ਜੇਕਰ $1 \ordplus \alpha = \alpha$,
+ਤਾਂ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ $g \colon (1 \disjointsum \alpha) \to \alpha$
+ਹੈ। ਹੁਣ $\comp{f}{g}$ ਨੂੰ ਦੇਖੋ।
+
+\emph{\olref{ord:plusone} $\Rightarrow$ \olref{ord:infinite}।}
+ਜੇਕਰ $\alpha \approx \alpha \ordplus 1$, ਤਾਂ ਇੱਕ !!{bijection}
+$f \colon
+(\alpha \disjointsum 1) \to \alpha$ ਹੈ। ਹਰੇਕ $\gamma < \alpha$
+ਲਈ $g(\gamma) = f(\gamma, 0)$ ਲਓ। ਇਹ !!{injection} ਇਸ ਗੱਲ ਦਾ
+ਗਵਾਹ ਹੈ ਕਿ $\alpha$ ਡੇਡੇਕਿੰਡ-ਅਨੰਤ ਹੈ, ਕਿਉਂਕਿ
+$f(0,1) \in \alpha \setminus \ran{g}$।
+
+\emph{\olref{ord:infinite} $\Rightarrow$ \olref{ord:notinomega}।}
+ਇਹ \olref[z][infinity-again]{naturalnumbersarentinfinite} ਹੈ।
+\end{proof}
+
+\end{document}

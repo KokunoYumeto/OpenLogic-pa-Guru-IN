@@ -1,0 +1,60 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{int}{syn}
+
+\olsection{ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦੀ ਵਾਕ-ਰਚਨਾ}
+
+ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦੀ ਵਾਕ-ਰਚਨਾ ਬਿਲਕੁਲ ਉਹੀ ਹੈ ਜੋ ਕਥਨ-ਤਰਕ ਦੀ ਹੈ। ਕਲਾਸੀਕਲ ਕਥਨ-ਤਰਕ ਵਿੱਚ ਸੰਯੋਜਕਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਹੋਰ ਸੰਯੋਜਕਾਂ ਨਾਲ ਦੇ ਸਕਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, $!A \lif !B$ ਦੀ ਪਰਿਭਾਸ਼ਾ
+$\lnot !A \lor !B$ ਨਾਲ, ਜਾਂ $!A \lor !B$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\lnot(\lnot !A \land \lnot
+!B)$ ਨਾਲ ਦੇ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਕਲਾਸੀਕਲ ਤਰਕ ਨੂੰ ਪੇਸ਼ ਕਰਦਿਆਂ ਅਕਸਰ ਕੁਝ ਸੰਯੋਜਕਾਂ ਨੂੰ ਇਹਨਾਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦੇ ਛੋਟੇ ਰੂਪਾਂ ਵਜੋਂ ਲਿਆਉਂਦੇ ਹਾਂ। ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਇੰਝ ਨਹੀਂ ਚੱਲਦਾ, ਦੋ ਛੋਟਾਂ ਤੋਂ ਬਿਨਾਂ: $\lnot !A$ ਨੂੰ $!A \lif \lfalse$ ਦਾ ਛੋਟਾ ਰੂਪ ਮੰਨ ਸਕਦੇ ਹਾਂ---ਅਤੇ ਅਕਸਰ ਮੰਨਦੇ ਵੀ ਹਾਂ। ਫਿਰ ਸਪਸ਼ਟ ਹੈ ਕਿ $\lfalse$ ਦੀ ਆਪਣੀ ਪਰਿਭਾਸ਼ਾ ਨਹੀਂ ਦੇ ਸਕਦੇ!{} ਇਸ ਤੋਂ ਇਲਾਵਾ, ਕਲਾਸੀਕਲ ਤਰਕ ਵਾਂਗ ਹੀ $!A \liff !B$ ਦੀ ਪਰਿਭਾਸ਼ਾ $(!A \lif !B) \land (!B \lif
+!A)$ ਨਾਲ ਦੇ ਸਕਦੇ ਹਾਂ।
+
+ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਕਥਨ-ਤਰਕ ਦੇ !!{formula}s \emph{!!{propositional variable}s} (propositional variables) ਅਤੇ ਕਥਨ-ਤਰਕ ਦੇ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$ ਤੋਂ ਬਣਦੇ ਹਨ। ਇਹਨਾਂ ਨੂੰ ਬਣਾਉਣ ਲਈ \emph{ਤਾਰਕਿਕ ਸੰਯੋਜਕ} (logical connectives) ਵਰਤਦੇ ਹਾਂ। ਸਾਨੂੰ ਇਹ ਚਾਹੀਦੇ ਹਨ:
+
+\begin{enumerate}
+\item ਇੱਕ !!{denumerable} ਸਮੂਹ~$\PVar$ ਜਿਸ ਵਿੱਚ !!{propositional variable}s $\Obj p_0$,
+  $\Obj p_1$, \dots{} ਹਨ।
+\item !![obl]{falsity} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$।
+\item ਤਾਰਕਿਕ ਸੰਯੋਜਕ: $\land$
+  (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ), $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ), $\lif$ (ਸ਼ਰਤਬੱਧ ਕਥਨ)।
+\item ਵਿਸ਼ਰਾਮ ਚਿੰਨ੍ਹ: (, ), ਅਤੇ ਕਾਮਾ।
+\end{enumerate}
+
+\begin{defn}[ਫ਼ਾਰਮੂਲਾ]
+\ollabel{defn:formulas} ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਕਥਨ-ਤਰਕ ਦੇ \emph{!![obl]{formula}s} (formulas) ਦੇ ਸਮੂਹ~$\Frm[L_0]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਅਸੀਂ ਆਗਮਨ ਨਾਲ ਇੰਝ ਦਿੰਦੇ ਹਾਂ:
+\begin{enumerate}
+\item $\lfalse$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।
+
+\item ਹਰੇਕ !!{propositional variable}~$\Obj p_i$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।
+
+\item ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \land
+  !B)$ ਇੱਕ !!{formula} ਹੈ।
+
+\item ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \lor !B)$
+  ਇੱਕ !!{formula} ਹੈ।
+
+\item ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \lif !B)$
+  ਇੱਕ !!{formula} ਹੈ।
+
+\tagitem{limitClause}{ਇਹਨਾਂ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਕੋਈ !!{formula} ਨਹੀਂ ਹੈ।}{}
+\end{enumerate}
+\end{defn}
+
+ਪਹਿਲਾਂ ਦਿੱਤੇ ਮੁੱਢਲੇ ਸੰਯੋਜਕਾਂ ਤੋਂ ਇਲਾਵਾ, ਅਸੀਂ ਇਹ \emph{ਪਰਿਭਾਸ਼ਿਤ} ਚਿੰਨ੍ਹ (defined symbols) ਵੀ ਵਰਤਦੇ ਹਾਂ: $\lnot$ (ਖੰਡਨ) ਅਤੇ $\liff$
+(!!{biconditional})। ਪਰਿਭਾਸ਼ਿਤ ਸੰਯੋਜਕਾਂ ਨਾਲ ਬਣੇ ਫ਼ਾਰਮੂਲੇ ਇੰਝ ਸਮਝਣੇ ਹਨ:
+\begin{enumerate}
+\item $!A \lif \lfalse$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\lnot !A$ ਲਿਖਦੇ ਹਾਂ।
+
+\item $(!A \lif !B) \land (!B
+  \lif !A)$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \liff !B$ ਲਿਖਦੇ ਹਾਂ।
+\end{enumerate}
+
+ਭਾਵੇਂ ਰਸਮੀ ਤੌਰ 'ਤੇ $\lnot$ ਨੂੰ ਇੱਕ ਛੋਟਾ ਰੂਪ ਹੀ ਮੰਨਦੇ ਹਾਂ, ਕਦੇ-ਕਦੇ ਅਸੀਂ~$\lnot$ ਲਈ ਸਿੱਧੇ ਤੌਰ 'ਤੇ ਨਿਯਮ ਅਤੇ ਪਰਿਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਮੱਦਾਂ ਵੀ ਦਿਆਂਗੇ, ਜਿਵੇਂ ਇਹ ਮੁੱਢਲਾ ਸੰਯੋਜਕ ਹੋਵੇ। ਇਹ ਮੁੱਖ ਤੌਰ 'ਤੇ ਇਸ ਲਈ ਹੈ ਕਿ ਅਸੀਂ ਅਭਿਆਸ ਦੇ ਸਵਾਲ ਦੇ ਸਕੀਏ।
+
+\end{document}

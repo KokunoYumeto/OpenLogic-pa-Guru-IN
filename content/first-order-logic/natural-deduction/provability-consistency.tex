@@ -1,0 +1,110 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{ntd}{prv}}
+      {\olfileid[pa]{pl}{ntd}{prv}}
+      
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਅਵਿਰੋਧੀ ਹੋਣਾ}
+
+ਹੁਣ ਅਸੀਂ !![obl]{derivability} ਦੇ ਸੰਬੰਧ ਦੇ ਕਈ ਗੁਣ ਸਿੱਧ ਕਰਾਂਗੇ। ਇਹ ਗੁਣ ਆਪਣੇ ਆਪ ਵਿੱਚ ਦਿਲਚਸਪ ਹਨ, ਪਰ ਹਰੇਕ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਿੱਚ ਵੀ ਕੰਮ ਆਵੇਗਾ।
+
+\begin{prop}\ollabel{prop:provability-contr}
+ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\Gamma \cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ~$\Gamma$ ਤੋਂ~$!A$ ਦਾ !!{derivation}~$\delta_1$ ਹੈ ਅਤੇ $\Gamma \cup \{!A\}$ ਤੋਂ~$\lfalse$ ਦਾ !!{derivation}~$\delta_2$ ਹੈ। ਫਿਰ ਅਸੀਂ ਇੰਝ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\AxiomC{$\Gamma$}
+\RightLabel{$\delta_1$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+ਨਵੇਂ !![obl]{derivation} ਵਿੱਚ ਪਰਿਕਲਪਨਾ~$!A$ !![f]{discharged} ਹੈ, ਇਸ ਲਈ ਇਹ~$\Gamma$ ਤੋਂ ਇੱਕ !!{derivation} ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$, ਭਾਵ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma$ ਤੋਂ~$!A$ ਦਾ ਇੱਕ !!{derivation}~$\delta_0$ ਹੈ। ਸਾਨੂੰ $\Gamma \cup \{\lnot !A\}$ ਤੋਂ $\lfalse$ ਦਾ !!{derivation} ਇਸ ਤਰ੍ਹਾਂ ਮਿਲਦਾ ਹੈ:
+\begin{prooftree}
+  \AxiomC{$\lnot !A$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਮੰਨ ਲਓ $\delta_1$ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ !!{derivation} ਹੈ, ਜਿਸ ਨਾਲ~$\Gamma \cup \{\lnot !A\}$ ਵਿਚਲੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ~$\lfalse$ ਮਿਲਦਾ ਹੈ। ਸਿਰਫ਼~$\Gamma$ ਤੋਂ~$!A$ ਦਾ !!{derivation} ਸਾਨੂੰ~$\FalseCl$ ਵਰਤ ਕੇ ਮਿਲਦਾ ਹੈ:
+\begin{prooftree}
+  \AxiomC{$\Gamma, \Discharge{\lnot !A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{\FalseCl}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A$}
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+ਸਿੱਧ ਕਰੋ ਕਿ $\Gamma \Proves \lnot !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\lnot !A \in \Gamma$, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$ ਅਤੇ $\lnot !A \in \Gamma$। ਤਾਂ~$\Gamma$ ਤੋਂ~$!A$ ਦਾ ਇੱਕ !!{derivation}~$\delta$ ਹੈ। $\Elim{\lnot}$ ਨਿਯਮ ਦੀ ਇਹ ਸੌਖੀ ਵਰਤੋਂ ਦੇਖੋ:
+\begin{prooftree}
+    \AxiomC{$\lnot !A$}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lnot}}
+    \BinaryInfC{$\lfalse$}
+  \end{prooftree}
+ਕਿਉਂਕਿ $\lnot !A \in \Gamma$, ਇਸ ਲਈ ਸਾਰੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma$ ਵਿੱਚ ਹਨ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma \Proves \lfalse$।
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+ਜੇਕਰ $\Gamma \cup \{!A\}$ ਅਤੇ $\Gamma \cup \{\lnot !A\}$ ਦੋਵੇਂ ਸਵੈ-ਵਿਰੋਧੀ ਹਨ, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਦੋ !!{derivation}s $\delta_1$ ਅਤੇ $\delta_2$ ਹਨ: ਪਹਿਲਾ $\Gamma \cup \{ !A \}$ ਤੋਂ~$\lfalse$ ਦਾ ਅਤੇ ਦੂਜਾ $\Gamma \cup \{ \lnot !A
+  \}$ ਤੋਂ $\lfalse$ ਦਾ। ਫਿਰ ਅਸੀਂ ਇੰਝ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{\lnot !A}{2}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{2}
+\UnaryInfC{$\lnot \lnot !A$}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_1$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+ਪਰਿਕਲਪਨਾਵਾਂ $!A$ ਅਤੇ $\lnot !A$ !![f]{discharged}s ਹਨ, ਇਸ ਲਈ ਇਹ ਸਿਰਫ਼~$\Gamma$ ਤੋਂ~$\lfalse$ ਦਾ !!{derivation} ਹੈ। ਇਸ ਲਈ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{proof}
+
+\end{document}

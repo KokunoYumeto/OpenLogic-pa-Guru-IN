@@ -1,0 +1,192 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{replacement}{refproofs}
+\olsection{ਅੰਤਿਕਾ: ਬਦਲਣ ਦੇ ਸਾਂਚੇ ਨਾਲ ਜੁੜੇ ਨਤੀਜੇ}
+
+ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਅਸੀਂ $\ZF$ ਦੇ ਅੰਦਰ ਝਲਕ ਦਾ ਸਾਂਚਾ ਸਿੱਧ ਕਰਾਂਗੇ। ਅਸੀਂ
+ਇਹ ਵੀ ਸਿੱਧ ਕਰਾਂਗੇ ਕਿ ਕਿਸ ਮਤਲਬ ਵਿੱਚ ਝਲਕ ਦਾ ਸਾਂਚਾ ਬਦਲਣ ਦੇ ਸਾਂਚੇ ਦੇ ਸਮਤੁੱਲ
+ਹੈ। ਅਤੇ ਇਸ ਸਭ ਦਾ ਇੱਕ ਦਿਲਚਸਪ ਨਤੀਜਾ ਸਿੱਧ ਕਰਾਂਗੇ, ਜੋ ਝਲਕ ਦੇ ਸਾਂਚੇ
+ਅਤੇ ਬਦਲਣ ਦੇ ਸਾਂਚੇ ਦੀ ਤਾਕਤ ਬਾਰੇ ਹੈ। \emph{ਖ਼ਬਰਦਾਰ: ਗਣਿਤ ਪੱਖੋਂ ਇਹ ਇਸ ਪਾਠ-ਪੁਸਤਕ
+ਦਾ ਬਿਨਾਂ ਸ਼ੱਕ ਸਭ ਤੋਂ ਔਖਾ ਹਿੱਸਾ ਹੈ।}
+
+ਅਸੀਂ ਇੱਕ ਲੈਮੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰਾਂਗੇ। ਇਸ ਵਿੱਚ, ਛੋਟਾ ਕਰਕੇ ਲਿਖਣ ਲਈ,
+ਚਲਾਂ ਜਾਂ ਚੀਜ਼ਾਂ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਨੂੰ \emph{ਉੱਪਰ ਲਕੀਰ ਲਾ ਕੇ} (overlining)
+ਲਿਖਾਂਗੇ। ਸੋ ``$a_{k_1}$, \dots,
+$a_{k_n}$'' ਨੂੰ ਛੋਟਾ ਕਰਕੇ ``$\overline{a}_k$'' ਲਿਖਦੇ ਹਾਂ। ਇੱਥੇ
+ਸੰਦਰਭ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $n$ ਕੀ ਹੈ।
+
+\begin{lem}\ollabel{lemreflection}
+ਹਰੇਕ $1 \leq i \leq k$ ਲਈ, ਮੰਨ ਲਓ $\phi_i(\overline{v}_i, x)$
+ਇੱਕ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਫਿਰ ਹਰੇਕ $\alpha$ ਲਈ ਅਜਿਹਾ ਇੱਕ $\beta > \alpha$
+ਹੈ ਕਿ ਕਿਸੇ ਵੀ $\overline{a}_1,
+\ldots, \overline{a}_k \in V_\beta$ ਅਤੇ ਹਰੇਕ $1 \leq i \leq k$ ਲਈ:
+\[
+	\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V_\beta) \phi_i(\overline{a}_i, x)
+\]
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਪਦ $\mu$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿੰਦੇ ਹਾਂ:
+$\mu(\overline{a}_1, \ldots,
+\overline{a}_k)$ ਉਹ ਸਭ ਤੋਂ ਛੋਟਾ ਪੜਾਅ $V$ ਹੈ ਜੋ $1 \leq i \leq k$
+ਲਈ ਹੇਠਲੇ ਹਰੇਕ ਸ਼ਰਤਬੱਧ ਕਥਨ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ:
+\[
+\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V) \phi_i(\overline{a}_i, x)
+\]
+ਇਹ ਪੱਕਾ ਕਰਨਾ ਸੌਖਾ ਹੈ ਕਿ ਸਾਰੇ $\overline{a}_1, \ldots, \overline{a}_k$ ਲਈ $\mu(\overline{a}_1, \ldots, \overline{a}_k)$ ਹੁੰਦਾ ਹੈ। ਹੁਣ ਬਦਲਣ ਦਾ ਸਾਂਚਾ
+ਅਤੇ ਸਾਡੀ ਰਿਕਰਸ਼ਨ ਦੀ ਥਿਊਰਮ ਵਰਤ ਕੇ ਇਹ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦਿੰਦੇ ਹਾਂ:
+\begin{align*}
+	S_0 & = V_{\alpha+1}\\
+	S_{n+1} & = S_n \cup \bigcup
+	\Setabs{\mu(\overline{a}_1, \ldots, \overline{a}_k)}
+	{\overline{a}_1, \ldots, \overline{a}_k \in S_n} \\
+	S &= \bigcup_{m < \omega} S_n.
+\end{align*}
+ਹਰੇਕ $S_n$, ਅਤੇ ਇਸ ਲਈ $S$ ਆਪ ਵੀ, ਪੜਾਅ $V_\alpha$ ਤੋਂ ਬਾਅਦ ਦਾ
+ਪੜਾਅ ਹੈ। ਹੁਣ $\overline{a}_1$, \dots,~$\overline{a}_k \in S$ ਲਓ।
+ਸੋ ਅਜਿਹਾ ਇੱਕ $n <
+\omega$ ਹੈ ਜਿਸ ਲਈ $\overline{a}_1$, \dots, $\overline{a}_k \in S_n$।
+ਕੋਈ ਇੱਕ $1 \leq i \leq k$ ਲਓ ਅਤੇ ਮੰਨ ਲਓ ਕਿ $\exists x
+\phi_i(\overline{a}_i,x)$। ਸੋ ਜਿਵੇਂ ਅਸੀਂ ਪਦ ਬਣਾਇਆ ਹੈ,
+$(\exists x \in \mu(\overline{a}_1,
+\ldots, \overline{a}_k))\phi_i(\overline{a}_i, x)$। ਇਸ ਲਈ
+$(\exists x \in S_{n+1})\phi_i(\overline{a}_i, x)$, ਅਤੇ ਇਸ ਤੋਂ
+$(\exists x \in S)\phi_i(\overline{a}_i, x)$। ਸੋ $S$ ਹੀ ਸਾਡਾ
+$V_\beta$ ਹੈ।
+\end{proof}
+\noindent
+ਹੁਣ ਅਸੀਂ \olref[sth][replacement][ref]{reflectionschema} ਨੂੰ ਕਾਫ਼ੀ
+ਸਿੱਧੇ ਢੰਗ ਨਾਲ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ:
+
+\begin{proof}[ਸਬੂਤ]
+$\alpha$ ਲਓ। ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਫ਼ਾਰਮੂਲੇ $\phi$ ਵਿੱਚ ਸਿਰਫ਼ $\exists$, $\lnot$ ਅਤੇ $\land$ ਹੀ ਸੰਯੋਜਕ ਹਨ; ਇਸ ਨਾਲ ਗੱਲ ਘੱਟ ਵਿਆਪਕ ਨਹੀਂ ਹੁੰਦੀ (ਕਿਉਂਕਿ ਕਹਿਣ ਦੀ ਤਾਕਤ ਪੱਖੋਂ ਇਹ ਕਾਫ਼ੀ ਹਨ)। ਮੰਨ ਲਓ ਕਿ $\psi_1, \ldots, \psi_k$ ਫ਼ਾਰਮੂਲੇ $\phi$
+ਦੇ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਸੂਚੀ ਹੈ, ਜਿਸ ਵਿੱਚ ਉਹਨਾਂ ਨੂੰ ਉਹਨਾਂ ਦੀ ਬਣਾਵਟ
+ਦੀ ਗੁੰਝਲ ਮੁਤਾਬਕ ਲਾਇਆ ਗਿਆ ਹੈ, ਤਾਂ ਜੋ $\psi_k = \phi$ ਹੋਵੇ।
+\olref{lemreflection} ਤੋਂ ਅਜਿਹਾ ਇੱਕ $\beta > \alpha$ ਹੈ ਕਿ ਕਿਸੇ
+ਵੀ $\overline{a}_i \in V_\beta$ ਅਤੇ ਹਰੇਕ $1 \leq i \leq k$ ਲਈ:
+\begin{align}\label{reflectionnicelybehaved}
+	\exists x\psi_i(\overline{a}_i, x) \rightarrow 
+	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
+\end{align}
+ਫ਼ਾਰਮੂਲੇ $\psi_i$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਕਿਸੇ
+ਵੀ $\overline{a}_i \in
+V_\beta$ ਲਈ $\psi_i(\overline{a}_i) \leftrightarrow
+\psi_i^{V_\beta}(\overline{a}_i)$। ਜੇਕਰ $\psi_i$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ
+ਹੈ, ਤਾਂ ਇਹ ਬਿਲਕੁਲ ਸੌਖਾ ਹੈ। ਇਸ ਦੋ-ਤਰਫ਼ਾ ਸ਼ਰਤਬੱਧ ਕਥਨ ਤੋਂ ਇਹ
+ਵੀ ਸਿੱਧ ਹੁੰਦਾ ਹੈ ਕਿ ਜਦੋਂ $\psi_i$ ਇਹ ਗੁਣ ਰੱਖਦੇ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ
+ਦਾ ਖੰਡਨ ਜਾਂ ਉਹਨਾਂ ਤੋਂ ਬਣਿਆ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੋਵੇ, ਤਾਂ
+ਫ਼ਾਰਮੂਲੇ $\psi_i$ ਵਿੱਚ ਆਪ ਵੀ ਇਹ ਗੁਣ ਹੁੰਦਾ ਹੈ। ਸੋ ਇੱਕੋ ਇੱਕ ਦਿਲਚਸਪ ਸਥਿਤੀ ਪਰਿਮਾਣਵਾਚਕ ਵਾਲੀ ਹੈ। $\overline{a}_i \in V_\beta$ ਲਓ। ਫਿਰ:
+\begin{align*}
+	(\exists x \psi_i(\overline{a}_i, x))^{V_\beta}
+	&\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }
+	(\exists x \in V_\beta)\psi_i^{V_\beta}(\overline{a}_i, x)
+	&&\text{ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+	&\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }
+	(\exists x \in V_\beta)\psi_i(\overline{a}_i,  x)
+	&&\text{ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ}\\
+	&\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }
+	\exists x \psi_i(\overline{a}_i, x)
+	&&\text{\eqref{reflectionnicelybehaved} ਤੋਂ।}
+\end{align*}
+ਇਸ ਨਾਲ ਆਗਮਨ ਪੂਰਾ ਹੋਇਆ। ਕਿਉਂਕਿ $\psi_k = \phi$, ਇਸ ਲਈ ਨਤੀਜਾ
+ਮਿਲ ਜਾਂਦਾ ਹੈ।
+\end{proof}
+
+ਅਸੀਂ $\ZF$ ਵਿੱਚ ਝਲਕ ਦਾ ਸਾਂਚਾ ਸਿੱਧ ਕਰ ਲਿਆ ਹੈ। ਸਾਡਾ ਸਬੂਤ ਮੂਲ ਰੂਪ
+ਵਿੱਚ \citet{Montague1961} ਦੇ ਤਰੀਕੇ 'ਤੇ ਚੱਲਿਆ। ਹੁਣ ਅਸੀਂ $\Z$
+ਵਿੱਚ ਸਿੱਧ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਬਦਲਣ ਦਾ ਸਾਂਚਾ, ਝਲਕ ਦੇ ਸਾਂਚੇ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ
+ਹੈ। ਸਬੂਤ \citet{Levy1960} ਦੇ ਤਰੀਕੇ 'ਤੇ ਚੱਲਦਾ ਹੈ, ਪਰ ਇੱਕ ਥਾਂ
+ਅਸੀਂ ਇਸਨੂੰ ਸਾਦਾ ਬਣਾਵਾਂਗੇ।
+
+ਕਿਉਂਕਿ ਅਸੀਂ $\Z$ ਵਿੱਚ ਕੰਮ ਕਰ ਰਹੇ ਹਾਂ, ਇਸ ਲਈ ਝਲਕ ਦਾ ਸਾਂਚਾ ਠੀਕ
+ਉਸੇ ਰੂਪ ਵਿੱਚ ਪੇਸ਼ ਨਹੀਂ ਕਰ ਸਕਦੇ ਜੋ ਉੱਪਰ ਦਿੱਤਾ ਸੀ। ਆਖ਼ਰ ਅਸੀਂ ਝਲਕ
+ਦੇ ਸਾਂਚੇ ਨੂੰ ``$V_\alpha$'' ਵਾਲੀ ਲਿਖਤ ਨਾਲ ਪੇਸ਼ ਕੀਤਾ ਸੀ, ਅਤੇ
+$\Z$ ਵਿੱਚ ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਨਹੀਂ ਦੇ ਸਕਦੇ (\olref[sth][spine][zf]{sec}
+ਦੇਖੋ)। ਸੋ ਅਸੀਂ ਇਸਦੀ ਥਾਂ ਬਦਲਣ ਦੇ ਸਾਂਚੇ ਦਾ ਇੱਕ ਅਜਿਹਾ ਰੂਪ ਦੇਵਾਂਗੇ ਜੋ ਦੇਖਣ
+ਨੂੰ ਕਮਜ਼ੋਰ ਹੈ:
+
+\begin{defish}
+\emph{ਝਲਕ ਦਾ ਕਮਜ਼ੋਰ ਸਾਂਚਾ} (Weak-Reflection)। ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ
+$\phi$ ਲਈ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਅਜਿਹਾ ਇੱਕ ਸਮੂਹ $S$ ਹੈ ਕਿ $0$, $1$ ਅਤੇ
+ਫ਼ਾਰਮੂਲੇ $\phi$ ਦੇ ਜਿਹੜੇ ਵੀ ਪੈਰਾਮੀਟਰ ਹੋਣ, ਉਹ ਸਭ ਸਮੂਹ $S$ ਦੇ
+!!{element}s ਹਨ, ਅਤੇ $(\forall \overline{x} \in S)(\phi \liff
+\phi^S)$।
+\end{defish}
+
+ਇਸ ਨਾਲ ਬਦਲਣ ਦਾ ਸਾਂਚਾ ਸਿੱਧ ਕਰਨ ਲਈ ਅਸੀਂ ਪਹਿਲਾਂ
+\citet[ਥਿਊਰਮ 2 ਦਾ ਪਹਿਲਾ ਹਿੱਸਾ]{Levy1960} ਦੇ ਤਰੀਕੇ 'ਤੇ ਚੱਲਦਿਆਂ
+ਦਿਖਾਵਾਂਗੇ ਕਿ ਅਸੀਂ ਇੱਕੋ ਵਾਰ ਦੋ ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ``ਝਲਕ'' ਲੈ ਸਕਦੇ ਹਾਂ:
+
+\begin{lem}[$\Z + \text{ਝਲਕ ਦਾ ਕਮਜ਼ੋਰ ਸਾਂਚਾ}$ ਵਿੱਚ।]\ollabel{lem:reflect}
+ਕਿਸੇ ਵੀ ਦੋ ਫ਼ਾਰਮੂਲਿਆਂ $\psi, \chi$ ਲਈ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਅਜਿਹਾ ਇੱਕ ਸਮੂਹ $S$ ਹੈ ਕਿ $0$ ਅਤੇ $1$ (ਅਤੇ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਜਿਹੜੇ ਵੀ ਪੈਰਾਮੀਟਰ ਹੋਣ)
+ਸਮੂਹ $S$ ਦੇ !!{element}s ਹਨ, ਅਤੇ
+$(\forall \overline{x} \in S)((\psi \liff \psi^S) \land (\chi
+\liff \chi^S))$।
+\end{lem}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\phi$ ਫ਼ਾਰਮੂਲਾ $(z = 0 \land \psi) \lor (z = 1 \land \chi)$ ਹੈ।
+
+ਇੱਥੇ ਅਸੀਂ ਛੋਟਾ ਕਰਕੇ ਲਿਖਿਆ ਹੈ। ਸਾਨੂੰ ``$z = 0$'' ਨੂੰ ਖੋਲ੍ਹ ਕੇ
+``$\forall t\, t \notin z$'' ਅਤੇ ``$z =1$'' ਨੂੰ ਖੋਲ੍ਹ ਕੇ
+``$\forall s(s \in z
+\liff \forall t\, t \notin s)$'' ਲਿਖਣਾ ਚਾਹੀਦਾ ਹੈ। ਪਰ ਕਿਉਂਕਿ
+$0, 1 \in S$ ਅਤੇ $S$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ, ਇਸ ਲਈ ਇਹ ਫ਼ਾਰਮੂਲੇ
+ਸਮੂਹ $S$ ਲਈ \emph{ਅਟੱਲ} (absolute) ਹਨ। ਭਾਵ, ਭਾਵੇਂ ਅਸੀਂ ਇਹਨਾਂ ਦੇ
+ਪਰਿਮਾਣਵਾਚਕ ਸਮੂਹ $S$ ਤੱਕ ਰੱਖੀਏ ਜਾਂ ਨਾ, ਇਹ ਫ਼ਾਰਮੂਲੇ ਉਸੇ ਚੀਜ਼ 'ਤੇ
+ਲਾਗੂ ਹੋਣਗੇ।\footnote{ਹੋਰ ਰਸਮੀ ਢੰਗ ਨਾਲ ਕਹੀਏ: ਇਹਨਾਂ ਦੋਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਫ਼ਾਰਮੂਲਾ $\xi$ ਲਓ, ਤਾਂ $\xi(z) \liff \xi^S(z)$।}
+
+ਝਲਕ ਦੇ ਕਮਜ਼ੋਰ ਸਾਂਚੇ ਤੋਂ ਸਾਨੂੰ ਅਜਿਹਾ ਢੁਕਵਾਂ $S$ ਮਿਲਦਾ ਹੈ ਕਿ:
+\begin{align*}
+	(\forall z, \overline{x} \in S)(&\phi \liff \phi^S)\\
+	\text{ਭਾਵ }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi)) \liff {}\\
+	&\phantom{(}((z = 0 \land \psi) \lor (z = 1 \land \chi))^S)\\
+	\text{ਭਾਵ }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi))\liff {}\\
+	&\phantom{(}((z = 0 \land \psi^S) \lor (z = 1 \land \chi^S)))\\
+	\text{ਭਾਵ }(\forall \overline{x} \in S)(&(\psi \liff \psi^S) \land (\chi \liff \chi^S))\text{।}
+\end{align*}
+ਤੀਜਾ ਦਾਅਵਾ ਦੂਜੇ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ, ਕਿਉਂਕਿ ``$z = 0$'' ਅਤੇ
+``$z=1$'' ਸਮੂਹ $S$ ਲਈ ਅਟੱਲ ਹਨ। ਚੌਥਾ ਦਾਅਵਾ ਇਸ ਲਈ ਮਿਲਦਾ ਹੈ
+ਕਿ $0 \neq 1$।
+\end{proof}\noindent
+ਹੁਣ ਅਸੀਂ \citet[ਥਿਊਰਮ 6]{Levy1960} ਦੇ ਤਰੀਕੇ 'ਤੇ ਚੱਲ ਕੇ ਅਤੇ
+ਉਸਨੂੰ ਸਾਦਾ ਬਣਾ ਕੇ ਬਦਲਣ ਦਾ ਸਾਂਚਾ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+
+\begin{thm}[$\Z$ + ਝਲਕ ਦੇ ਕਮਜ਼ੋਰ ਸਾਂਚੇ ਵਿੱਚ]\label{thm:replacement}
+ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ $\phi(v,w)$ ਅਤੇ ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਲਈ, ਜੇਕਰ
+$(\forall x \in A)\lexists![y][\phi(x,y)]$, ਤਾਂ
+$\Setabs{y}{(\exists x \in A)\phi(x,y)}$ ਹੁੰਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਅਜਿਹਾ ਸਮੂਹ $A$ ਲਓ ਜਿਸ ਲਈ $(\forall x \in A)\lexists![y][\phi(x,y)]$,
+ਅਤੇ ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿਓ:
+\begin{align*}
+	\psi &\text{ ਦਾ ਮਤਲਬ ਹੈ: } (\phi(x, z) \land A = A)\\
+	\chi &\text{ ਦਾ ਮਤਲਬ ਹੈ: } \lexists[y][\phi(x, y)]
+\end{align*}
+ਕਿਉਂਕਿ $A$, ਫ਼ਾਰਮੂਲੇ $\psi$ ਦਾ ਪੈਰਾਮੀਟਰ ਹੈ, ਇਸ ਲਈ
+\olref{lem:reflect} ਤੋਂ, ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਅਜਿਹਾ ਇੱਕ ਸਮੂਹ~$S$ ਹੈ ਜਿਸ ਲਈ $0, 1, A \in S$ (ਬਾਕੀ ਜਿਹੜੇ ਵੀ ਪੈਰਾਮੀਟਰ ਹੋਣ, ਉਹਨਾਂ
+ਸਮੇਤ), ਅਤੇ ਜਿਸ ਲਈ:
+\[
+	(\forall x,z \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\]
+ਸੋ ਖ਼ਾਸ ਕਰਕੇ:
+\begin{align*}
+	(\forall  x, z \in S)(&\phi(x, z) \liff \phi^S(x, z))\\
+	(\forall x \in S)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi^S(x, y)) 
+\end{align*}
+ਇਹਨਾਂ ਨੂੰ ਮਿਲਾ ਕੇ, ਅਤੇ ਇਹ ਦੇਖ ਕੇ ਕਿ $A \subseteq S$, ਕਿਉਂਕਿ
+$A \in S$ ਅਤੇ $S$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ:
+\begin{align*}
+	(\forall x \in A)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi(x, y))
+\end{align*}
+ਹੁਣ $(\forall x \in A)(\lexists![y \in S])\phi(x, y)$, ਕਿਉਂਕਿ
+$(\forall x \in A)\lexists![y][\phi(x, y)]$। ਹੁਣ ਛਾਂਟਣ ਦੇ ਸਾਂਚੇ
+ਤੋਂ ਸਾਨੂੰ $\Setabs{y \in S}{(\exists x \in A) \phi(x, y)} = \Setabs{y}{(\exists
+x \in A) \phi(x, y)}$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{his}{set}{hilbertcurve}
+
+\olsection{ਅੰਤਿਕਾ: ਹਿਲਬਰਟ ਦੇ ਥਾਂ ਭਰਨ ਵਾਲੇ ਵਕਰ}
+
+\olref[pathology]{sec} ਵਿੱਚ ਅਸੀਂ ਜ਼ਿਕਰ ਕੀਤਾ ਸੀ ਕਿ ਕਾਂਟੋਰ ਨੇ ਸਿੱਧ ਕੀਤਾ ਕਿ ਰੇਖਾ ਅਤੇ ਚੌਰਸ ਵਿੱਚ ਬਿੰਦੂਆਂ ਦੀ ਗਿਣਤੀ ਬਿਲਕੁਲ ਬਰਾਬਰ ਹੈ
+(\olref[his][set][cantorplane]{thm:cantorplane})। ਇਸ ਸਬੂਤ ਤੋਂ ਪੇਆਨੋ ਨੂੰ ਇਹ ਪੁੱਛਣ ਦੀ ਪ੍ਰੇਰਨਾ ਮਿਲੀ ਸੀ ਕਿ ਕੀ ਥਾਂ ਭਰਨ ਵਾਲਾ ਕੋਈ \emph{ਵਕਰ} (curve) ਹੋ ਸਕਦਾ ਹੈ। 1890 ਵਿੱਚ ਉਸਨੂੰ ਜਵਾਬ ਹਾਂ ਵਿੱਚ ਮਿਲਿਆ। ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਅਸੀਂ ਸਮਝਾਵਾਂਗੇ (ਬਾਰੀਕੀਆਂ ਵਿੱਚ ਪਏ ਬਿਨਾਂ) ਕਿ ਹਿਲਬਰਟ ਦਾ ਥਾਂ ਭਰਨ ਵਾਲਾ ਵਕਰ (ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਤਬਦੀਲੀ ਨਾਲ) ਕਿਵੇਂ ਬਣਾਉਣਾ ਹੈ।\footnote{ਵੱਧ ਪਕਿਆਈ ਵਾਲੀ ਵਿਆਖਿਆ ਲਈ
+\cite{Rose2010} ਦੇਖੋ। ਤਬਦੀਲੀ ਬੱਸ ਇੰਨੀ ਹੈ ਕਿ ਹੇਠਾਂ ਦਿੱਤੇ ਵਕਰਾਂ ਦੇ ਲਾਲ ਹਿੱਸੇ ਵੀ ਸ਼ਾਮਲ ਕਰਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਇਹ ਪਰਖਣਾ ਥੋੜ੍ਹਾ ਸੌਖਾ ਹੋ ਜਾਂਦਾ ਹੈ ਕਿ ਵਕਰ ਨਿਰੰਤਰ ਹੈ।}
+
+ਅਸੀਂ ਫਲਨ $h$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਫਲਨਾਂ ਦੇ ਅਨੁਕ੍ਰਮ $h_1$, $h_2$, $h_3$, \dots\@ ਦੀ ਸੀਮਾ ਵਜੋਂ ਦੇਣੀ ਹੈ। ਪਹਿਲਾਂ ਅਸੀਂ ਦੱਸਾਂਗੇ ਕਿ ਇਹ ਕਿਵੇਂ ਬਣਦਾ ਹੈ। ਫਿਰ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਇਹ ਥਾਂ ਭਰਦਾ ਹੈ। ਫਿਰ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਇਹ ਇੱਕ ਵਕਰ ਹੈ।
+
+ਅਸੀਂ ਫਲਨ $h$ ਦਾ ਵਿਸਥਾਰ ਇਕਾਈ ਚੌਰਸ $\unitsquare$ ਲਵਾਂਗੇ। ਇਹ ਰਿਹਾ $h$ ਦਾ ਪਹਿਲਾ ਅੰਦਾਜ਼ਾ, ਭਾਵ $h_1$:
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 40pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (20pt, 0)--(20pt, 20pt);
+	\draw[oldiagcolorC, thick] (60pt, 0)--(60pt, 20pt);		
+	\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [black, thick, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+ਇਹ ਪਤਾ ਰੱਖਣ ਲਈ ਕਿ ਕੀ ਕਿੱਥੇ ਹੈ, ਅਸੀਂ ਚੌਰਸ 'ਤੇ $2 \times 2$ ਦੀ ਜਾਲੀ ਪਾ ਦਿੱਤੀ ਹੈ। ਅਸੀਂ ਸੋਚ ਸਕਦੇ ਹਾਂ ਕਿ ਵਕਰ ਹੇਠਲੇ ਖੱਬੇ ਚੌਥਾਈ ਹਿੱਸੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਉੱਪਰਲੇ ਖੱਬੇ ਵੱਲ ਜਾਂਦਾ ਹੈ, ਫਿਰ ਉੱਪਰਲੇ ਸੱਜੇ ਵੱਲ ਅਤੇ ਅਖ਼ੀਰ ਹੇਠਲੇ ਸੱਜੇ ਵੱਲ। ਵਕਰ ਬਣਾਉਣ ਦਾ ਦੂਜਾ ਪੜਾਅ, ਭਾਵ $h_2$, ਇਹ ਹੈ:
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 20pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (0pt, 10pt)--(10pt, 10pt);
+	\draw[oldiagcolorC, thick] (70pt, 10pt)--(80pt, 10pt);
+	\draw[thick, oldiagcolorE] (10pt, 30pt)--(10pt, 50pt); 
+	\draw[thick, oldiagcolorE] (30pt, 50pt)--(50pt, 50pt); 
+	\draw[thick, oldiagcolorE] (70pt, 50pt)--(70pt, 30pt); \begin{scope}[xshift=10pt, yshift=30pt]
+	\draw [thick, rotate=270,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=10pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=50pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=70pt, yshift=10pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+ਵੱਖ-ਵੱਖ ਰੰਗਾਂ ਨਾਲ ਇਹ ਸਮਝਣਾ ਸੌਖਾ ਹੋਵੇਗਾ ਕਿ $h_2$ ਕਿਵੇਂ ਬਣਾਇਆ ਹੈ। ਪਹਿਲਾਂ ਅਸੀਂ $h_1$ ਦਾ !!{colorC} ਹਿੱਸਾ ਛੱਡ ਕੇ ਬਾਕੀ ਹਿੱਸੇ ਦੀਆਂ ਕਾਪੀਆਂ ਛੋਟੇ ਪੈਮਾਨੇ 'ਤੇ ਬਣਾਉਂਦੇ ਹਾਂ ਅਤੇ ਇਹਨਾਂ ਨੂੰ ਚੌਰਸ ਦੇ ਹੇਠਲੇ ਖੱਬੇ, ਉੱਪਰਲੇ ਖੱਬੇ, ਉੱਪਰਲੇ ਸੱਜੇ ਅਤੇ ਹੇਠਲੇ ਸੱਜੇ ਹਿੱਸਿਆਂ ਵਿੱਚ ਰੱਖਦੇ ਹਾਂ (ਕਾਲੇ ਰੰਗ ਵਿੱਚ ਖਿੱਚੀਆਂ ਹਨ)। ਫਿਰ ਅਸੀਂ ਇਹਨਾਂ ਚਾਰਾਂ ਚਿੱਤਰਾਂ ਨੂੰ ਜੋੜਦੇ ਹਾਂ (!![f]{colorE}s ਲਾਈਨਾਂ ਨਾਲ)। ਅਖ਼ੀਰ ਵਿੱਚ ਅਸੀਂ ਆਪਣੇ ਚਿੱਤਰ ਨੂੰ ਚੌਰਸ ਦੇ ਕਿਨਾਰੇ ਨਾਲ ਜੋੜਦੇ ਹਾਂ (!!{colorC} ਲਾਈਨਾਂ ਨਾਲ)।
+
+ਹੁਣ $h_3$ ਵੱਲ ਆਈਏ। ਜਿਵੇਂ $h_2$ ਬਣਾਉਣ ਲਈ $h_1$ ਦਾ ਲਾਲ ਹਿੱਸਾ ਛੱਡ ਕੇ ਬਾਕੀ ਹਿੱਸੇ ਦੀਆਂ ਚਾਰ ਕਾਪੀਆਂ ਛੋਟੇ ਪੈਮਾਨੇ 'ਤੇ ਬਣਾ ਕੇ ਜੋੜੀਆਂ ਸਨ, ਉਵੇਂ ਹੀ $h_3$ ਬਣਾਉਣ ਲਈ $h_2$ ਦਾ ਲਾਲ ਹਿੱਸਾ ਛੱਡ ਕੇ ਬਾਕੀ ਹਿੱਸੇ ਦੀਆਂ ਚਾਰ ਕਾਪੀਆਂ ਛੋਟੇ ਪੈਮਾਨੇ 'ਤੇ ਬਣਾਈਆਂ ਹਨ (ਕਾਲੇ ਰੰਗ ਵਿੱਚ ਖਿੱਚੀਆਂ ਹਨ)। ਫਿਰ ਇਹਨਾਂ ਨੂੰ ਆਪਸ ਵਿੱਚ ਜੋੜਿਆ ਹੈ (!![f]{colorE}s ਲਾਈਨਾਂ ਨਾਲ) ਅਤੇ ਅਖ਼ੀਰ ਵਿੱਚ ਚੌਰਸ ਦੇ ਕਿਨਾਰੇ ਨਾਲ ਜੋੜਿਆ ਹੈ (!!{colorC} ਲਾਈਨਾਂ ਨਾਲ)।
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 10pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[thick, oldiagcolorC](5pt, 0pt)--(5pt, 5pt); 
+	\draw[thick, oldiagcolorC] (75pt, 0pt)--(75pt, 5pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt);
+	\draw[thick, oldiagcolorE] (5pt, 35pt)--(5pt, 45pt); 
+	\draw[thick, oldiagcolorE] (35pt, 45pt)--(45pt, 45pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt); \begin{scope}[xshift=5pt, yshift=35pt]
+	\draw [rotate=270, thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=5pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=45pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=75pt, yshift=5pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+ਅਤੇ ਹੁਣ ਸਾਨੂੰ $h_n$ ਤੋਂ $h_{n+1}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦਾ ਵਿਆਪਕ ਪੈਟਰਨ ਦਿੱਸ ਪੈਂਦਾ ਹੈ। ਅਖ਼ੀਰ ਅਸੀਂ ਇਹਨਾਂ ਇੱਕ ਤੋਂ ਬਾਅਦ ਇੱਕ ਆਉਂਦੇ ਫਲਨਾਂ $h_1$, $h_2$,
+\dots\@ ਦੀ ਬਿੰਦੂ-ਦਰ-ਬਿੰਦੂ ਸੀਮਾ ਲੈ ਕੇ \emph{ਅਸਲ} ਵਕਰ $h$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ। ਭਾਵ, ਹਰੇਕ $x \in \unitsquare$ ਲਈ:
+\begin{align*}
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+\end{align*}
+ਹੁਣ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਇਹ ਵਕਰ ਥਾਂ ਭਰਦਾ ਹੈ। ਜਦੋਂ ਅਸੀਂ ਵਕਰ $h_n$ ਖਿੱਚਦੇ ਹਾਂ, ਤਾਂ $\unitsquare$ 'ਤੇ $2^n \times 2^n$ ਦੀ ਜਾਲੀ ਪਾਉਂਦੇ ਹਾਂ। ਪਾਈਥਾਗੋਰਸ ਦੀ ਥਿਊਰਮ ਤੋਂ ਜਾਲੀ ਦੇ ਹਰੇਕ ਖ਼ਾਨੇ ਦੇ ਵਿਕਰਣ ਦੀ ਲੰਬਾਈ ਇਹ ਹੈ:
+\[
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
+\]
+ਅਤੇ ਸਪਸ਼ਟ ਹੈ ਕਿ $h_n$ ਜਾਲੀ ਦੇ ਹਰੇਕ ਖ਼ਾਨੇ ਵਿੱਚੋਂ ਲੰਘਦਾ ਹੈ। ਇਸ ਲਈ $\unitsquare$ ਦੇ ਹਰੇਕ ਬਿੰਦੂ ਦੀ $h_n$ ਉੱਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਬਿੰਦੂ ਤੋਂ ਦੂਰੀ \emph{ਵੱਧ ਤੋਂ ਵੱਧ} $2^{(\frac{1}{2}-n)}$ ਹੈ। ਹੁਣ $h$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਫਲਨਾਂ $h_1$, $h_2$, $h_3$, \dots\@ ਦੀ ਸੀਮਾ ਵਜੋਂ ਦਿੱਤੀ ਹੈ। ਇਸ ਲਈ ਕਿਸੇ ਵੀ ਬਿੰਦੂ ਦੀ $h$ ਤੋਂ ਵੱਧ ਤੋਂ ਵੱਧ ਦੂਰੀ ਇਉਂ ਮਿਲਦੀ ਹੈ:
+\[
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\]
+ਭਾਵ, $\unitsquare$ ਦੇ ਹਰੇਕ ਬਿੰਦੂ ਦੀ~$h$ ਤੋਂ ਦੂਰੀ $0$ ਹੈ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, $\unitsquare$ ਦਾ ਹਰੇਕ ਬਿੰਦੂ ਵਕਰ \emph{ਉੱਤੇ} ਹੈ। ਸੋ $h$ ਥਾਂ ਭਰਦਾ ਹੈ!{}
+
+ਹੁਣ ਇਹ ਦਿਖਾਉਣਾ ਬਾਕੀ ਹੈ ਕਿ $h$ ਸੱਚਮੁੱਚ ਇੱਕ \emph{ਵਕਰ} ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਸਾਨੂੰ ਵਕਰ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਪਵੇਗੀ। ਅੱਜ ਦੀ ਪਰਿਭਾਸ਼ਾ ਉਸ ਪਰਿਭਾਸ਼ਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਂਦੀ ਹੈ ਜੋ ਜ਼ੋਰਦਾਂ ਨੇ 1887 ਵਿੱਚ ਦਿੱਤੀ ਸੀ (ਭਾਵ, ਪਹਿਲਾ ਥਾਂ ਭਰਨ ਵਾਲਾ ਵਕਰ ਦੇਣ ਤੋਂ ਸਿਰਫ਼ ਕੁਝ ਸਾਲ ਪਹਿਲਾਂ):
+
+\begin{defn}
+ਵਕਰ $\unitline$ ਤੋਂ $\Real^2$ ਵਿੱਚ ਜਾਣ ਵਾਲਾ ਇੱਕ ਨਿਰੰਤਰ ਫਲਨ ਹੈ।
+\end{defn}
+
+ਇਹ ਪਰਿਭਾਸ਼ਾ ਸਹਿਜ ਸੋਚ ਨਾਲ ਕਾਫ਼ੀ ਮੇਲ ਖਾਂਦੀ ਹੈ: ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਵਕਰ ਇੱਕ ਅਜਿਹਾ ``ਬਿਨਾਂ ਝਟਕੇ'' ਵਾਲਾ ਫਲਨ ਹੈ ਜੋ ਇੱਕ ਮਿਆਰੀ ਰੇਖਾ ਨੂੰ ਪੂਰੇ ਸਮਤਲ $\Real^2$ ਉੱਤੇ ਫੈਲਾ ਦਿੰਦਾ ਹੈ। ਸਾਡਾ ਫਲਨ $h$ ਸੱਚਮੁੱਚ $\unitline$ ਤੋਂ $\Real^2$ ਵਿੱਚ ਜਾਣ ਵਾਲਾ ਫਲਨ ਹੈ। ਸੋ ਸਾਨੂੰ ਸਿਰਫ਼ ਇਹ ਦਿਖਾਉਣ ਦੀ ਲੋੜ ਹੈ ਕਿ $h$ ਨਿਰੰਤਰ ਹੈ। ਅਸੀਂ
+\olref[limits]{sec} ਵਿੱਚ $\epsilon$/$\delta$ ਵਾਲੀ ਲਿਖਤ ਵਰਤ ਕੇ ਨਿਰੰਤਰ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਸੀ। ਬੋਲਚਾਲ ਦੀ ਜ਼ਬਾਨ ਵਿੱਚ ਅਸੀਂ ਇਹ ਗੱਲ ਸਿੱਧ ਕਰਨੀ ਹੈ: \emph{ਜੇਕਰ ਤੁਸੀਂ $\unitsquare$ ਵਿੱਚ ਇੱਕ ਬਿੰਦੂ $p$ ਅਤੇ ਨੇੜਤਾ ਦੀ ਆਪਣੀ ਮਨਚਾਹੀ ਹੱਦ $\epsilon$ ਦੱਸ ਦਿਓ, ਤਾਂ ਅਸੀਂ $\unitline$ ਦਾ ਅਜਿਹਾ ਖੁੱਲ੍ਹਾ ਹਿੱਸਾ ਲੱਭ ਸਕਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚੋਂ ਕੋਈ ਵੀ $x$ ਲਓ, $h(x)$ ਬਿੰਦੂ $p$ ਤੋਂ $\epsilon$ ਦੀ ਹੱਦ ਅੰਦਰ ਹੋਵੇਗਾ।}
+
+ਸੋ ਮੰਨ ਲਓ ਕਿ ਤੁਸੀਂ ਬਿੰਦੂ $p$ ਅਤੇ ਹੱਦ $\epsilon$ ਦੱਸ ਦਿੱਤੇ ਹਨ। ਭਾਵ, ਤੁਸੀਂ $\unitsquare$ ਉੱਤੇ ਕੇਂਦਰ $p$ ਅਤੇ ਅਰਧ-ਵਿਆਸ $\epsilon$ ਵਾਲਾ ਚੱਕਰ ਖਿੱਚਿਆ ਹੈ। (ਚੱਕਰ $\unitsquare$ ਦੇ ਕਿਨਾਰੇ ਤੋਂ ਬਾਹਰ ਵੀ ਨਿਕਲ ਸਕਦਾ ਹੈ, ਪਰ ਇਸ ਨਾਲ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ।) ਹੁਣ ਯਾਦ ਕਰੋ ਕਿ ਫਲਨ $h_n$ ਦਾ ਬਿਆਨ ਕਰਦਿਆਂ ਅਸੀਂ $\unitsquare$ ਉੱਤੇ $2^n \times 2^n$ ਦੀ ਜਾਲੀ ਖਿੱਚੀ ਸੀ। ਸਪਸ਼ਟ ਹੈ ਕਿ $\epsilon$ ਭਾਵੇਂ ਕਿੰਨਾ ਵੀ ਛੋਟਾ ਹੋਵੇ, ਅਜਿਹਾ $n$ ਹੈ ਜਿਸ ਲਈ $\unitsquare$ ਉੱਤੇ $2^n \times 2^n$ ਵਾਲੀ ਜਾਲੀ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਖ਼ਾਨਾ ਕੇਂਦਰ $p$ ਅਤੇ ਅਰਧ-ਵਿਆਸ $\epsilon$ ਵਾਲੇ ਚੱਕਰ ਦੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਅੰਦਰ ਪੈਂਦਾ ਹੈ।
+
+ਸੋ ਉਹ $n$ ਲਓ ਅਤੇ ਮੰਨ ਲਓ ਕਿ $I$ ਇਕਾਈ ਰੇਖਾ $\unitline$ ਦਾ ਉਹ ਸਭ ਤੋਂ ਵੱਡਾ ਖੁੱਲ੍ਹਾ ਹਿੱਸਾ ਹੈ ਜਿਸਨੂੰ $h_n$ ਸਾਰਾ ਦਾ ਸਾਰਾ ਜਾਲੀ ਦੇ ਸਬੰਧਤ ਖ਼ਾਨੇ ਵਿੱਚ ਭੇਜਦਾ ਹੈ। (ਸਪਸ਼ਟ ਹੈ ਕਿ ਅਜਿਹਾ ਅੰਤਰਾਲ $(a,b)$ ਹੈ, ਕਿਉਂਕਿ ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਦੇਖਿਆ ਹੈ ਕਿ $2^n\times 2^n$ ਦੀ ਜਾਲੀ ਦੇ ਹਰੇਕ ਖ਼ਾਨੇ ਵਿੱਚੋਂ $h_n$ ਲੰਘਦਾ ਹੈ।) ਹੁਣ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਜਦੋਂ ਵੀ $x \in I$ ਹੋਵੇ, ਤਾਂ ਬਿੰਦੂ $h(x)$ ਜਾਲੀ ਦੇ ਉਸੇ ਖ਼ਾਨੇ ਵਿੱਚ ਪੈਂਦਾ ਹੈ। ਅਤੇ \emph{ਇਹ} ਦਿਖਾਉਣ ਲਈ ਇੰਨਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਕਿਸੇ ਵੀ $m > n$ ਲਈ ਬਿੰਦੂ $h_m(x)$ ਉਸੇ ਖ਼ਾਨੇ ਵਿੱਚ ਪੈਂਦਾ ਹੈ। ਪਰ ਇਹ ਤਾਂ ਸਪਸ਼ਟ ਹੈ। ਜੇ ਅਸੀਂ ਦੇਖੀਏ ਕਿ $m > n$ ਲਈ $h_m$ ਕੀ ਕਰਦਾ ਹੈ, ਤਾਂ ਦਿੱਸਦਾ ਹੈ ਕਿ ਇਕਾਈ ਅੰਤਰਾਲ ਦਾ ਬਿਲਕੁਲ ``ਉਹੀ ਹਿੱਸਾ'' ਜਾਲੀ ਦੇ ਉਸੇ ਖ਼ਾਨੇ ਵਿੱਚ ਜਾਂਦਾ ਹੈ; ਬੱਸ ਅਸੀਂ ਉਸਨੂੰ ਉਸ ਖ਼ਾਨੇ ਵਿੱਚ ਹੋਰ ਤੇ ਹੋਰ ਖਿੱਚ ਕੇ, ਵਲ਼ ਪਾਉਂਦੇ ਹੋਏ ਭੇਜਦੇ ਹਾਂ। 
+
+\end{document}

@@ -1,0 +1,49 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: structural-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{seq}{str}
+
+\olsection{ਢਾਂਚੇ ਵਾਲੇ ਨਿਯਮ}
+
+$n$ ਪਾਸਿਆਂ ਵਾਲੇ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ ਢਾਂਚੇ ਵਾਲੇ ਨਿਯਮ ਕਲਾਸੀਕਲ ਤਰਕ ਵਾਂਗ ਹੀ ਕੰਮ ਕਰਦੇ ਹਨ। ਫ਼ਰਕ ਇਹ ਹੈ ਕਿ ਹੁਣ ਇਹ ਨਿਯਮ ਹਰੇਕ ਥਾਂ~$i$ ਲਈ ਹਨ।
+
+\begin{defish}
+\begin{center}
+\AxiomC{$ \Gamma_1 \nSequent \dots \nSequent \phantom{!A,}\Gamma_i \nSequent \dots \nSequent \Gamma_n $}
+\RightLabel{$\iR{\Weakening}{i}$}
+\UnaryInfC{$\Gamma_1 \nSequent \dots \nSequent !A, \Gamma_i \nSequent \dots \nSequent \Gamma_n$}
+\DisplayProof
+\\[2ex]
+\AxiomC{$ \Gamma_1 \nSequent \dots \nSequent !A, !A, \Gamma_i \nSequent \dots \nSequent \Gamma_n $}
+\RightLabel{$\iR{\Contraction}{i}$}
+\UnaryInfC{$\Gamma_1 \nSequent \dots \nSequent \phantom{!A,}!A, \Gamma_i \nSequent
+\dots \nSequent \Gamma_n$}
+\DisplayProof
+\\[2ex]
+\AxiomC{$ \Gamma_1 \nSequent \dots \nSequent \Gamma_i, !A, !B, \Gamma_i' \nSequent \dots \nSequent \Gamma_n $}
+\RightLabel{$\iR{\Exchange}{i}$}
+\UnaryInfC{$\Gamma_1 \nSequent \dots \nSequent \Gamma_i, !B, !A, \Gamma_i' \nSequent \dots
+\nSequent \Gamma_n$}
+\DisplayProof
+\end{center}
+\end{defish}
+
+ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ, ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਅਤੇ ਥਾਂ ਬਦਲਣ ਦੇ ਕਦਮਾਂ ਦੀ ਲੜੀ ਨੂੰ ਅਕਸਰ ਦੋਹਰੀਆਂ ਲਾਈਨਾਂ ਨਾਲ ਦਰਸਾਉਂਦੇ ਹਾਂ।
+
+\Cut{} ਨਿਯਮ ਦੇ ਕਈ ਰੂਪ ਹਨ, ਸੀਕਵੈਂਟ ਵਿੱਚ ਵੱਖ-ਵੱਖ ਥਾਵਾਂ $i \neq j$ ਦੇ ਹਰੇਕ ਜੋੜੇ ਲਈ ਇੱਕ:
+\begin{defish}
+\[
+\AxiomC{$ \Gamma_1 \nSequent \dots \nSequent !A, \Gamma_i \nSequent \dots \nSequent \Gamma_n $}
+\AxiomC{$ \Delta_1 \nSequent \dots \nSequent !A, \Delta_j \nSequent \dots \nSequent \Delta_n $}
+\RightLabel{$\iR{\Cut}{i,j}$}
+\BinaryInfC{$\Gamma_1,\Delta_1 \nSequent \dots \nSequent \Gamma_n, \Delta_n$}
+\DisplayProof
+\]
+\end{defish}
+
+\end{document}

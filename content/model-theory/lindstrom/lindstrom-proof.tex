@@ -1,0 +1,58 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: lindstrom-proof
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{lin}{prf}
+
+\olsection{ਲਿੰਡਸਟ੍ਰੌਮ ਦੀ ਥਿਊਰਮ}
+
+\begin{lem}
+\ollabel{lem:lindstrom}
+ਮੰਨ ਲਓ $!E \in L(\Lang{L})$, ਜਿੱਥੇ ਭਾਸ਼ਾ $\Lang{L}$ ਸੀਮਿਤ ਹੈ। ਇਹ ਵੀ ਮੰਨ ਲਓ ਕਿ ਅਜਿਹੀ ਇੱਕ ਸੰਖਿਆ $n \in \Nat$ ਹੈ ਜਿਸ ਲਈ ਇਹ ਗੱਲ ਸੱਚ ਹੈ: ਕੋਈ ਵੀ ਦੋ !!{structure}s $\Struct{M}$ ਅਤੇ~$\Struct{N}$ ਲਓ। ਜੇਕਰ $\Struct{M} \equiv_n
+\Struct{N}$ ਅਤੇ $\Struct{M} \models_L !E$, ਤਾਂ $\Struct{N}
+\models_L !E$ ਵੀ। ਤਾਂ ਵਾਕ $!E$ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਇੱਕ !![obl]{sentence} ਦੇ ਸਮਤੁੱਲ ਹੈ, ਭਾਵ ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਅਜਿਹਾ ਇੱਕ ਵਾਕ $!D$ ਹੈ ਜਿਸ ਲਈ $\Mod(L){!E} = \Mod(L){!D}$।
+\end{lem}
+
+\begin{proof}
+ਅਜਿਹੀ ਸੰਖਿਆ $n$ ਲਓ ਕਿ ਕੋਈ ਵੀ ਦੋ $n$-ਸਮਤੁੱਲ !!{structure}s $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਵਾਕ~$!E$ ਨੂੰ ਦਿੱਤੇ ਮੁੱਲ ਬਾਰੇ ਮੇਲ ਖਾਣ। \olref[bas][pis]{prop:qr-finite} ਯਾਦ ਕਰੋ: ਸੀਮਿਤ !![obl]{language} ਵਿੱਚ ਪਰਿਮਾਣਵਾਚਕ ਰੈਂਕ~$n$ ਤੋਂ ਵੱਧ ਨਾ ਹੋਣ ਵਾਲੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ !![obl]{sentence}s ਦੀ ਗਿਣਤੀ ਸੀਮਿਤ ਹੈ, ਜੇਕਰ ਤਾਰਕਿਕ ਤੌਰ 'ਤੇ ਸਮਤੁੱਲ ਵਾਕਾਂ ਨੂੰ ਇੱਕੋ ਗਿਣੀਏ। ਹੁਣ ਹਰੇਕ ਤੈਅ !![obl]{structure}~$\Struct{M}$ ਲਈ $!D_{\Struct{M}}$ ਉਹ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਲਓ ਜੋ ਬਣਤਰ~$\Struct{M}$ ਵਿੱਚ ਸੱਚੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਉਹਨਾਂ ਸਾਰੇ !![obl]{sentence}s~$!E$ ਨੂੰ ਜੋੜਦਾ ਹੈ ਜਿਹਨਾਂ ਲਈ $\QuantRank{!E} \le n$ ਹੈ (ਇਹ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਸੀਮਿਤ ਹੈ)। ਇਸ ਤਰ੍ਹਾਂ $\Struct{N} \models !D_{\Struct{M}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Struct{N}
+\equiv_n \Struct{M}$। ਫਿਰ $!D = \textstyle\bigvee
+\Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$ ਲਓ; ਇਹ ``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਵੀ ਸੀਮਿਤ ਹੈ (ਜੇਕਰ ਤਾਰਕਿਕ ਤੌਰ 'ਤੇ ਸਮਤੁੱਲ ਵਾਕਾਂ ਨੂੰ ਇੱਕੋ ਗਿਣੀਏ)।
+
+ਇਸ ਤੋਂ ਨਤੀਜਾ $\Mod(L){!E} = \Mod(L){!D}$ ਮਿਲਦਾ ਹੈ। ਅਸਲ ਵਿੱਚ, ਜੇਕਰ $\Struct{N} \models_L !D$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਬਣਤਰ ਲਈ $\Struct{M} \models_L
+!E$ ਹੈ, ਅਤੇ ਉਸੇ ਲਈ $\Struct{N} \models !D_{\Struct{M}}$ ਹੈ। ਇਸ ਲਈ, ਜਿਵੇਂ ਅਸੀਂ ਲੈਮੇ ਵਿੱਚ ਮੰਨਿਆ ਹੈ, $\Struct{N} \models_L !E$ ਵੀ। ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ $\Struct{N} \models_L !E$, ਤਾਂ $!D_\Struct{N}$ ਵਾਕ $!D$ ਦਾ ``ਜਾਂ'' ਵਾਲਾ ਹਿੱਸਾ ਹੈ। ਅਤੇ ਕਿਉਂਕਿ $\Struct{N}
+\models !D_\Struct{N}$, ਇਸ ਲਈ $\Struct{N} \models_L !D$ ਵੀ।
+\end{proof}
+
+\begin{thm}[ਲਿੰਡਸਟ੍ਰੌਮ ਦੀ ਥਿਊਰਮ]
+  \ollabel{thm:lindstrom} ਮੰਨ ਲਓ ਤਰਕ $\tuple{L, \models_L}$ ਵਿੱਚ ਕੰਪੈਕਟਨੈੱਸ ਦਾ ਗੁਣ ਅਤੇ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਗੁਣ ਦੋਵੇਂ ਹਨ। ਤਾਂ $\tuple{L, \models_L} \le \tuple{F, \models}$ (ਸੋ ਤਰਕ $\tuple{L, \models_L}$ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੇ ਸਮਤੁੱਲ ਹੈ)।
+\end{thm}
+
+\begin{proof}
+\olref{lem:lindstrom} ਤੋਂ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਸੀਮਿਤ ਭਾਸ਼ਾ $\Lang{L}$ ਦੇ ਕਿਸੇ ਵੀ ਵਾਕ $!E
+\in L(\Lang{L})$ ਲਈ ਇੱਕ ਸੰਖਿਆ $n \in \Nat$ ਅਜਿਹੀ ਹੋਵੇ ਕਿ ਕੋਈ ਵੀ ਦੋ !!{structure}s $\Struct{M}$ ਅਤੇ~$\Struct{N}$ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ: ਜੇਕਰ $\Struct{M} \equiv_n \Struct{N}$, ਤਾਂ ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਵਾਕ~$!E$ ਬਾਰੇ ਮੇਲ ਖਾਣ। ਕਿਉਂਕਿ ਫਿਰ ਵਾਕ $!E$ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਇੱਕ !![obl]{sentence} ਦੇ ਸਮਤੁੱਲ ਹੋਵੇਗਾ, ਜਿਸ ਤੋਂ $\tuple{L, \models_L} \le \tuple{F, \models}$ ਮਿਲਦਾ ਹੈ। ਅਸੀਂ ਸਿਰਫ਼ ਸੰਬੰਧਾਂ ਵਾਲੀ ਸੀਮਿਤ !![obl]{language} ਵਿੱਚ ਕੰਮ ਕਰ ਰਹੇ ਹਾਂ। ਇਸ ਲਈ \olref[bas][pis]{thm:b-n-f} ਤੋਂ ਅਸੀਂ ਕਥਨ $\Struct{M} \equiv_n \Struct{N}$ ਦੀ ਥਾਂ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਬੀਜਗਣਿਤ ਵਾਲਾ ਕਥਨ $I_n(\emptyset,\emptyset)$ ਲੈ ਸਕਦੇ ਹਾਂ।
+
+ਵਾਕ $!E$ ਲਓ ਅਤੇ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲੋ: ਮੰਨ ਲਓ ਕਿ ਹਰੇਕ $n$ ਲਈ ਅਜਿਹੀਆਂ !!{structure}s $\Struct{M}_n$ ਅਤੇ $\Struct{N}_n$ ਹਨ ਜਿਹਨਾਂ ਲਈ $I_n(\emptyset, \emptyset)$ ਸੱਚ ਹੈ, ਪਰ (ਮੰਨ ਲਓ) $\Struct{M}_n \models_L !E$ ਹੈ ਅਤੇ $\Struct{N}_n \not\models_L !E$। ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਵਾਲੇ ਗੁਣ ਤੋਂ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਸਾਰੀਆਂ ਬਣਤਰਾਂ $\Struct{M}_n$ ਭਾਸ਼ਾ ਦੇ ਅਚਲ-ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਅਰਥ ਵਜੋਂ ਇੱਕੋ ਚੀਜ਼ਾਂ ਦਿੰਦੀਆਂ ਹਨ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਭਾਸ਼ਾ ਵਿੱਚ ਪਰਮਾਣੂ !![obl]{sentence}s ਦੀ ਗਿਣਤੀ ਸੀਮਿਤ ਹੈ, ਇਸ ਲਈ ਇਹ ਵੀ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹ ਬਣਤਰਾਂ ਬਿਲਕੁਲ ਉਹੀ ਪਰਮਾਣੂ !!{sentence}s ਸੰਤੁਸ਼ਟ ਕਰਦੀਆਂ ਹਨ (ਨਹੀਂ ਤਾਂ ਅਸੀਂ ਬਣਤਰਾਂ $\Struct{M}_n$ ਦਾ ਇੱਕ ਉਪ-ਅਨੁਕ੍ਰਮ ਲੈ ਸਕਦੇ ਹਾਂ)। ਮੰਨ ਲਓ $\Struct{M}$ ਸਾਰੀਆਂ ਬਣਤਰਾਂ $\Struct{M}_n$ ਦੀ ਸੰਘ ਹੈ, ਭਾਵ ਉਹ ਇੱਕੋ ਇੱਕ ਮਿਨੀਮਲ !!{structure} ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਬਣਤਰ $\Struct{M}_n$ ਉਪ-ਬਣਤਰ ਵਜੋਂ ਹੈ। ਜਿਵੇਂ \olref[lsp]{thm:abstract-p-isom} ਦੇ ਸਬੂਤ ਵਿੱਚ ਕੀਤਾ ਸੀ, ਮੰਨ ਲਓ ਬਣਤਰ $\Struct{M}^*$ ਬਣਤਰ $\Struct{M}$ ਦਾ ਉਹ ਪ੍ਰਾਂਤ-ਵਾਧਾ ਹੈ ਜਿਸਦੀ !!{domain} $\Domain{M} \cup
+\Domain{M}^{<\omega}$ ਹੈ। ਇਸਦੀ !![obl]{language} ਵਿੱਚ ਚਿੰਨ੍ਹ-ਵਾਧਾ ਕਰ ਕੇ ਸਿਰੇ ਨਾਲ ਸਿਰਾ ਜੋੜਨ ਵਾਲੇ ਵਿਧੇਅ-ਚਿੰਨ੍ਹ $P$ ਅਤੇ~$Q$ ਵੀ ਸ਼ਾਮਲ ਕੀਤੇ ਹਨ।
+
+ਇਸੇ ਤਰ੍ਹਾਂ ਬਣਤਰਾਂ $\Struct{N}_n$, $\Struct{N}$ ਅਤੇ $\Struct{N}^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿਓ। ਹੁਣ $\Struct{M}$ ਉਹ !!{structure} ਲਓ ਜਿਸਦੀ !!{domain} ਵਿੱਚ ਬਣਤਰਾਂ $\Struct{M}^*$ ਅਤੇ $\Struct{N}^*$ ਦੀਆਂ !!{domain}s ਹਨ ਅਤੇ ਨਾਲ ਹੀ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ~$\Nat$ ਹਨ, ਆਪਣੇ ਸੁਭਾਵਿਕ ਕ੍ਰਮ~$\le$ ਸਮੇਤ। ਇਸਦੀ !![obl]{language} ਵਿੱਚ ਪ੍ਰਾਂਤਾਂ $\Domain{M}$, $\Domain{N}$, $\Domain{M}^{<\omega}$ ਅਤੇ $\Domain{N}^{<\omega}$ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲੇ ਵਾਧੂ ਵਿਧੇਅ-ਚਿੰਨ੍ਹ ਹਨ। ਨਾਲ ਹੀ ਅਜਿਹੇ ਵਿਧੇਅ-ਚਿੰਨ੍ਹ ਹਨ ਜਿਹੜੇ ਬਣਤਰਾਂ $\Struct{M}_n$ ਅਤੇ $\Struct{N}_n$ ਦੀਆਂ ਪ੍ਰਾਂਤਾਂ ਨੂੰ ਇਸ ਮਤਲਬ ਵਿੱਚ ਕੋਡ ਵਿੱਚ ਬਦਲਦੇ ਹਨ:
+\begin{align*}
+  \Domain{M_n} & = \Setabs{a \in \Domain{M}}{R(a, n)}; & 
+  \Domain{N_n} & = \Setabs{a \in \Domain{N}}{S(a,n)}; \\
+  \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
+  \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}. 
+\end{align*}
+!!{structure}~$\Struct{M}$ ਵਿੱਚ ਤਿੰਨ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕ ਸੰਬੰਧ $J$ ਵੀ ਹੈ ਜਿਸ ਲਈ $J(n, \mathbf{a}, \mathbf{b})$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $I_n(\mathbf{a}, \mathbf{b})$ ਸੱਚ ਹੈ।
+
+ਹੁਣ ਭਾਸ਼ਾ~$\Lang{L}$ ਵਿੱਚ $R$, $S$, $J$ ਆਦਿ ਜੋੜਨ ਨਾਲ ਮਿਲੀ !![obl]{language} ਵਿੱਚ ਇੱਕ ਅਜਿਹਾ !!{sentence}~$!D$ ਹੈ ਜੋ ਇਹ ਕਹਿੰਦਾ ਹੈ: ਕ੍ਰਮ $\le$ ਇੱਕ ਅਜਿਹਾ ਰੇਖੀ ਕ੍ਰਮ ਹੈ ਜਿਸ ਵਿੱਚ ਤੱਤ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਆਉਂਦੇ ਹਨ, ਅਤੇ ਜਿਸਦਾ ਪਹਿਲਾ ਤੱਤ ਹੈ ਪਰ ਆਖ਼ਰੀ ਕੋਈ ਨਹੀਂ। ਨਾਲ ਹੀ $\Struct{M}_n \models
+!E$ ਅਤੇ $\Struct{N}_n \not\models !E$, ਅਤੇ ਕ੍ਰਮ ਦੇ ਹਰੇਕ $n$ ਲਈ $J(n, \mathbf{a}, \mathbf{b})$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $I_n(\mathbf{a}, \mathbf{b})$ ਸੱਚ ਹੈ।
+
+ਕੰਪੈਕਟਨੈੱਸ ਦਾ ਗੁਣ ਵਰਤ ਕੇ ਅਸੀਂ ਵਾਕ $!D$ ਦਾ ਇੱਕ ਅਜਿਹਾ ਮਾਡਲ $\Struct{M}^*$ ਲੱਭ ਸਕਦੇ ਹਾਂ ਜਿਸਦੇ ਕ੍ਰਮ ਵਿੱਚ ਇੱਕ ਗ਼ੈਰ-ਮਿਆਰੀ ਤੱਤ~$n^*$ ਹੈ। ਖ਼ਾਸ ਕਰਕੇ, ਫਿਰ ਬਣਤਰ $\Struct{M^*}$ ਵਿੱਚ ਅਜਿਹੀਆਂ ਉਪ-!!{structure}s $\Struct{M_{n^*}}$ ਅਤੇ $\Struct{N_{n^*}}$ ਹੋਣਗੀਆਂ ਜਿਹਨਾਂ ਲਈ $\Struct{M_{n^*}}
+\models_L !E$ ਅਤੇ $\Struct{N_{n^*}} \not\models_L !E$। ਪਰ ਹੁਣ ਅਸੀਂ ਪ੍ਰਾਂਤਾਂ $\Domain{M_{n^*}}$ ਅਤੇ $\Domain{N_{n^*}}$ ਤੋਂ ਲਏ $k$-ਟਪਲਾਂ ਦੇ ਜੋੜਿਆਂ ਦਾ ਇੱਕ ਸਮੂਹ $\mathcal{I}$ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾ ਸਕਦੇ ਹਾਂ: $\tuple{\mathbf{a}, \mathbf{b}} \in \mathcal{I}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $J(n^*-k, \mathbf{a}, \mathbf{b})$। ਇੱਥੇ $k$ ਟਪਲਾਂ $\mathbf{a}$ ਅਤੇ $\mathbf{b}$ ਦੀ ਲੰਬਾਈ ਹੈ। ਕਿਉਂਕਿ $n^*$ ਗ਼ੈਰ-ਮਿਆਰੀ ਹੈ, ਇਸ ਲਈ ਹਰੇਕ ਮਿਆਰੀ $k$ ਲਈ $n^* - k >0$ ਹੈ, ਅਤੇ ਸਮੂਹ $\mathcal{I}$ ਇਸ ਗੱਲ ਦਾ ਗਵਾਹ ਹੈ ਕਿ $\Struct{M_{n^*}} \simeq_p
+\Struct{N_{n^*}}$। ਪਰ \olref[lsp]{thm:abstract-p-isom} ਤੋਂ ਬਣਤਰ $\Struct{M_{n^*}}$ ਬਣਤਰ $\Struct{N_{n^*}}$ ਨਾਲ $L$-ਸਮਤੁੱਲ ਹੈ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+\end{proof}
+
+\end{document}

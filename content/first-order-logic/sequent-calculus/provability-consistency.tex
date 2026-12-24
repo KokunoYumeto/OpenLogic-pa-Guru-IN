@@ -1,0 +1,109 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{seq}{prv}}
+      {\olfileid[pa]{pl}{seq}{prv}}
+
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਅਵਿਰੋਧੀ ਹੋਣਾ}
+
+ਹੁਣ ਅਸੀਂ !![obl]{derivability} ਵਾਲੇ ਸੰਬੰਧ ਦੇ ਕੁਝ ਗੁਣ ਸਿੱਧ ਕਰਾਂਗੇ। ਇਹ ਆਪਣੇ ਆਪ ਵਿੱਚ ਦਿਲਚਸਪ ਹਨ, ਪਰ ਹਰੇਕ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਸਿੱਧ ਕਰਨ ਵੇਲੇ ਵੀ ਕੰਮ ਆਵੇਗਾ।
+
+\begin{prop}\ollabel{prop:provability-contr}
+  ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ ਸਮੂਹ $\Gamma \cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਅਜਿਹੇ ਸੀਮਿਤ ਸਮੂਹ $\Gamma_0$ ਅਤੇ $\Gamma_1 \subseteq \Gamma$ ਹਨ ਕਿ $\Log{LK}$ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ ਅਤੇ ਸੀਕਵੈਂਟ $!A, \Gamma_1
+\Sequent \quad$ ਕੱਢਦਾ ਹੈ। ਮੰਨ ਲਓ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent
+!A$ ਦਾ $\Log{LK}$-!!{derivation}~$\pi_0$ ਹੈ ਅਤੇ ਸੀਕਵੈਂਟ $\Gamma_1, !A
+\Sequent \quad$ ਦਾ $\Log{LK}$-!!{derivation}~$\pi_1$ ਹੈ। ਫਿਰ ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ \Gamma_0 \fCenter !A $
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A, \Gamma_1 \fCenter $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0,\Gamma_1 \fCenter $
+\end{prooftree}
+
+ਕਿਉਂਕਿ $\Gamma_0 \subseteq \Gamma$ ਅਤੇ $\Gamma_1 \subseteq \Gamma$, ਇਸ ਲਈ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$। ਸੋ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸਮੂਹ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$, ਭਾਵ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਲਈ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ ਦਾ ਇੱਕ !!{derivation}~$\pi_0$ ਹੈ। ਨਿਯਮ $\LeftR{\lnot}$ ਦਾ ਇੱਕ ਕਦਮ ਜੋੜ ਕੇ ਸਾਨੂੰ ਸੀਕਵੈਂਟ~$\lnot !A, \Gamma_0 \Sequent \quad$ ਦਾ !!{derivation} ਮਿਲਦਾ ਹੈ, ਭਾਵ ਸਮੂਹ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+
+ਜੇਕਰ ਸਮੂਹ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਲਈ ਸੀਕਵੈਂਟ $\lnot !A, \Gamma_0 \Sequent \quad$ ਦਾ ਇੱਕ !!{derivation}~$\pi_1$ ਹੈ। ਹੇਠਾਂ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ ਦਾ !!{derivation} ਹੈ:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0 \fCenter !A$
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+ਸਿੱਧ ਕਰੋ ਕਿ $\Gamma \Proves \lnot !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸਮੂਹ $\Gamma \cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\lnot !A \in \Gamma$, ਤਾਂ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$ ਅਤੇ $\lnot !A \in \Gamma$। ਤਾਂ ਕਿਸੇ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ ਦਾ ਇੱਕ !!{derivation}~$\pi$ ਹੈ। ਸੀਕਵੈਂਟ $\lnot !A, \Gamma_0 \Sequent \quad$ ਵੀ !!{derivable} ਹੈ:
+\begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi$}
+    \Deduce$\Gamma_0 \fCenter !A$
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{\LeftR{\Exchange}}
+    \UnaryInf$!A, \lnot !A \fCenter$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_0, \lnot !A \fCenter$
+  \end{prooftree}
+  ਕਿਉਂਕਿ $\lnot !A \in \Gamma$ ਅਤੇ $\Gamma_0 \subseteq \Gamma$, ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  ਜੇਕਰ ਸਮੂਹ $\Gamma \cup \{!A\}$ ਅਤੇ ਸਮੂਹ $\Gamma \cup \{\lnot !A\}$ ਦੋਵੇਂ ਸਵੈ-ਵਿਰੋਧੀ ਹਨ, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਅਜਿਹੇ ਸੀਮਿਤ ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਅਤੇ $\Gamma_1
+\subseteq \Gamma$ ਹਨ ਕਿ ਸੀਕਵੈਂਟ $!A, \Gamma_0 \Sequent \quad$ ਅਤੇ ਸੀਕਵੈਂਟ $\lnot !A, \Gamma_1 \Sequent
+\quad$ ਦੇ $\Log{LK}$-!!{derivation}s ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\pi_0$ ਅਤੇ $\pi_1$ ਹਨ। ਫਿਰ ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ !A, \Gamma_0 \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \Gamma_0 \fCenter \lnot !A$
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lnot !A, \Gamma_1 \fCenter  $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0, \Gamma_1 \fCenter $
+\end{prooftree}
+ਕਿਉਂਕਿ $\Gamma_0 \subseteq \Gamma$ ਅਤੇ $\Gamma_1 \subseteq \Gamma$, ਇਸ ਲਈ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$। ਸੋ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{proof}
+
+\end{document}

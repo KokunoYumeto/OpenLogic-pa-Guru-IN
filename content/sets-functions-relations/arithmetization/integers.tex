@@ -1,0 +1,76 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: From N to Z
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[pa]{sfr}{arith}{int}
+\olsection{$\Nat$ ਤੋਂ $\Int$ ਤੱਕ}
+
+ਦੋ ਬੁਨਿਆਦੀ ਗੱਲਾਂ ਧਿਆਨ ਵਿੱਚ ਰੱਖੋ:
+	\begin{enumerate}
+		\item ਹਰੇਕ ਸੰਪੂਰਨ ਸੰਖਿਆ ਨੂੰ $n - m$ ਦੀ ਸ਼ਕਲ ਵਿੱਚ ਲਿਖ ਸਕਦੇ ਹਾਂ, ਜਿੱਥੇ $n, m \in\Nat$।
+		\item ਜਿਹੜੀ ਜਾਣਕਾਰੀ ਅਸੀਂ ਵਿਅੰਜਕ $n - m$ ਰਾਹੀਂ ਕੋਡ ਵਿੱਚ ਬਦਲਦੇ ਹਾਂ, ਉਸੇ ਨੂੰ ਕ੍ਰਮਬੱਧ ਜੋੜੇ $\tuple{n, m}$ ਰਾਹੀਂ ਵੀ ਕੋਡ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ।
+	\end{enumerate}
+ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਜਾਣਦੇ ਹਾਂ ਕਿ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਕ੍ਰਮਬੱਧ ਜੋੜੇ $\Nat^2$ ਦੇ !!{element}s ਹਨ। ਅਤੇ ਅਸੀਂ ਮੰਨ ਰਹੇ ਹਾਂ ਕਿ $\Nat$ ਸਾਨੂੰ ਸਮਝ ਆਉਂਦਾ ਹੈ। ਸੋ ਹੁਣੇ ਸਮਝੀਆਂ ਦੋਹਾਂ ਗੱਲਾਂ ਦੇ ਅਧਾਰ 'ਤੇ ਇੱਕ ਭੋਲਾ-ਭਾਲਾ ਸੁਝਾਅ ਹੈ: \emph{ਕਿਉਂ ਨਾ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਨੂੰ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਕ੍ਰਮਬੱਧ ਜੋੜੇ ਮੰਨ ਲਈਏ}।
+
+ਅਸਲ ਵਿੱਚ ਇਹ ਸੁਝਾਅ ਕੁਝ ਜ਼ਿਆਦਾ ਹੀ ਭੋਲਾ-ਭਾਲਾ ਹੈ। ਸਾਫ਼ ਹੈ ਕਿ ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ $0- 2 = 4 - 6$ ਹੋਵੇ। ਪਰ ਸਪਸ਼ਟ ਹੈ ਕਿ $\tuple{0, 2 }\neq \tuple{4, 6}$। ਸੋ ਅਸੀਂ ਸਿੱਧਾ ਇਹ ਨਹੀਂ ਕਹਿ ਸਕਦੇ ਕਿ $\Nat^2$ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ ਹੈ।
+
+ਪਿਛਲੀ ਔਕੜ ਤੋਂ ਗੱਲ ਵਿਆਪਕ ਕਰੀਏ, ਤਾਂ ਸਾਨੂੰ ਇਹ ਚਾਹੀਦਾ ਹੈ:
+	$$a - b = c - d \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }a + d = c + b\text{।}$$
+(ਇਹ ਤਾਂ ਸਾਫ਼ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਕਿ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਦਾ ਵਤੀਰਾ ਇਉਂ ਹੀ \emph{ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ}: ਬੱਸ ਦੋਹਾਂ ਪਾਸਿਆਂ ਵਿੱਚ $b$ ਅਤੇ $d$ ਜੋੜ ਦਿਓ।) ਇਹ ਗੱਲ ਪੱਕੀ ਕਰਨ ਦਾ ਸੌਖਾ ਤਰੀਕਾ ਹੈ ਕਿ ਅਸੀਂ ਕ੍ਰਮਬੱਧ ਜੋੜਿਆਂ ਵਿਚਕਾਰ ਸਮਤੁੱਲ ਸੰਬੰਧ $\Intequiv$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦੇਈਏ:
+$$\tuple{ a, b } \Intequiv \tuple{c, d}\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }a + d = c + b\text{।}$$
+ਹੁਣ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਇਹ ਸਮਤੁੱਲ ਸੰਬੰਧ ਹੈ।
+\begin{prop}
+$\Intequiv$ ਇੱਕ ਸਮਤੁੱਲ ਸੰਬੰਧ ਹੈ।
+\end{prop}
+	\begin{proof}
+	ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Intequiv$ ਨਿੱਜਵਾਚਕ, ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਹੈ।
+
+	\emph{ਨਿੱਜਵਾਚਕ ਹੋਣਾ} (reflexivity): ਸਪਸ਼ਟ ਹੈ ਕਿ $\tuple{a, b} \Intequiv \tuple{a, b}$, ਕਿਉਂਕਿ $a + b = b + a$।
+
+	\emph{ਸਮਮਿਤਈ ਹੋਣਾ} (symmetry): ਮੰਨ ਲਓ $\tuple{a, b} \Intequiv \tuple{c, d}$, ਸੋ $a + d = c + b$। ਤਾਂ $c + b = a + d$, ਇਸ ਲਈ $\tuple{c, d} \Intequiv \tuple{a, b}$।
+
+	\emph{ਸਕਰਮਕ ਹੋਣਾ} (transitivity): ਮੰਨ ਲਓ $\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$। ਸੋ $a + d = c + b$ ਅਤੇ $c + n = m + d$। ਇਸ ਲਈ $a + d + c + n = c + b + m + d$, ਅਤੇ ਇਸ ਤੋਂ $a + n = m + b$। ਇਸ ਲਈ $\tuple{a, b } \Intequiv \tuple{m, n}$।
+\end{proof}
+
+ਹੁਣ ਅਸੀਂ ਇਸ ਸਮਤੁੱਲ ਸੰਬੰਧ ਨਾਲ ਸਮਤੁੱਲ ਸ਼੍ਰੇਣੀਆਂ ਬਣਾ ਸਕਦੇ ਹਾਂ:
+
+\begin{defn}
+	ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ, ਸੰਬੰਧ $\Intequiv$ ਹੇਠ, ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਕ੍ਰਮਬੱਧ ਜੋੜਿਆਂ ਦੀਆਂ ਸਮਤੁੱਲ ਸ਼੍ਰੇਣੀਆਂ ਹਨ। ਭਾਵ $\Int = \equivclass{\Nat^2}{\Intequiv}$।
+\end{defn}
+
+ਹੁਣ, ਇਉਂ ਪਰਿਭਾਸ਼ਾ ਤੈਅ ਕਰ ਦੇਣ 'ਤੇ ਤੁਹਾਡੇ ਮਨ ਵਿੱਚ \emph{ਫ਼ਲਸਫ਼ੇ ਦੇ ਪੱਖੋਂ} ਕਈ ਵੱਖੋ-ਵੱਖਰੇ ਵਿਚਾਰ ਆ ਸਕਦੇ ਹਨ। ਪਰ ਉਹਨਾਂ ਵਿਚਾਰਾਂ ਵੱਲ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਗਣਿਤ ਦੀਆਂ ਕੁਝ ਬਾਰੀਕੀਆਂ ਹੋਰ ਦੇਖ ਲਈਏ।
+
+ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਕੀ ਹਨ, ਇਹ ਕਹਿਣ ਤੋਂ ਬਾਅਦ ਸਾਨੂੰ ਉਹਨਾਂ ਉੱਤੇ ਬੁਨਿਆਦੀ ਫਲਨਾਂ ਅਤੇ ਸੰਬੰਧਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਪਵੇਗੀ। ਸੰਬੰਧ $\Intequiv$ ਹੇਠਲੀ ਉਸ ਸਮਤੁੱਲ ਸ਼੍ਰੇਣੀ ਨੂੰ $\equivrep{m, n}{\Intequiv}$ ਲਿਖੀਏ ਜਿਸਦਾ ਇੱਕ !!{element} ਜੋੜਾ $\tuple{m, n}$ ਹੈ।\footnote{ਧਿਆਨ ਦਿਓ: ਜੇ ਅਸੀਂ \olref[sfr][rel][eqv]{def:equivalenceclass} ਵਿੱਚ ਦੱਸਿਆ ਲਿਖਣ ਦਾ ਢੰਗ ਵਰਤਦੇ, ਤਾਂ ਇਸੇ ਚੀਜ਼ ਲਈ $\equivrep{\tuple{m,n}}{\Intequiv}$ ਲਿਖਦੇ। ਪਰ ਉਹ ਪੜ੍ਹਨ ਨੂੰ ਜ਼ਰਾ ਔਖਾ ਹੈ।} ਭਾਵ:
+	$$\equivrep{m, n}{\Intequiv} = \Setabs{\tuple{a, b} \in \Nat^2}{\tuple{a, b}\Intequiv \tuple{m, n}}\text{।}$$
+ਸੋ ਹੁਣ ਅਸੀਂ ਕੁਝ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦਿੰਦੇ ਹਾਂ:
+\begin{align*}
+		\equivrep{a, b}{\Intequiv} + \equivrep{c, d}{\Intequiv} &= \equivrep{a + c, b + d}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \times \equivrep{c, d}{\Intequiv} &= \equivrep{a c + b  d, a  d + b c}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \leq \equivrep{c, d}{\Intequiv} &\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }a + d \leq b + c
+	\end{align*}
+(ਜਿਵੇਂ ਆਮ ਕਰਦੇ ਹਨ, ਮੈਂ ``$ab$'' ਨੂੰ ``$(a \times b)$'' ਲਈ ਵਰਤ ਰਿਹਾ ਹਾਂ, ਬੱਸ ਇਸ ਲਈ ਕਿ ਸਵੈ-ਸਿੱਧ ਪੜ੍ਹਨੇ ਸੌਖੇ ਹੋਣ।) ਹੁਣ ਸਾਨੂੰ ਪੱਕਾ ਕਰਨਾ ਪਵੇਗਾ ਕਿ ਇਹ ਪਰਿਭਾਸ਼ਾਵਾਂ ਉਵੇਂ ਹੀ ਕੰਮ ਕਰਦੀਆਂ ਹਨ ਜਿਵੇਂ ਉਹਨਾਂ ਨੂੰ \emph{ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ}। ਇਸਦਾ ਮਤਲਬ ਖੋਲ੍ਹ ਕੇ ਦੱਸਣਾ ਅਤੇ ਫਿਰ ਇਸਦੀ ਜਾਂਚ ਕਰਨੀ ਕਾਫ਼ੀ ਮਿਹਨਤ ਦਾ ਕੰਮ ਹੈ। ਇਹ ਬਾਰੀਕੀਆਂ ਅਸੀਂ \olref[check]{sec} ਲਈ ਛੱਡਦੇ ਹਾਂ। ਪਰ ਮੁੱਕਦੀ ਗੱਲ: ਸਭ ਕੁਝ ਠੀਕ ਕੰਮ ਕਰਦਾ ਹੈ!
+
+ਇੱਕ ਆਖ਼ਰੀ ਗੱਲ ਬਾਕੀ ਹੈ। ਅਸੀਂ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਤੋਂ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਬਣਾਈਆਂ ਹਨ। ਪਰ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ \emph{ਆਪ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਨਹੀਂ ਹਨ}। ਫ਼ਲਸਫ਼ੇ ਦੇ ਪੱਖੋਂ ਇਸ ਗੱਲ ਦੀ ਅਹਿਮੀਅਤ ਵੱਲ ਅਸੀਂ \olref[ref]{sec} ਵਿੱਚ ਮੁੜਾਂਗੇ। ਪਰ ਨਿਰੋਲ ਤਕਨੀਕੀ ਪੱਖੋਂ ਸਾਨੂੰ ਕੋਈ ਅਜਿਹਾ ਢੰਗ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਨਾਲ ਅਸੀਂ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਨੂੰ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ \emph{ਵਜੋਂ} ਵਰਤ ਸਕੀਏ। ਖ਼ਿਆਲ ਬੜਾ ਸੌਖਾ ਹੈ: ਹਰੇਕ $n \in \Nat$ ਲਈ ਅਸੀਂ ਬੱਸ ਇਹ ਤੈਅ ਕਰਦੇ ਹਾਂ ਕਿ $n_\Int = \equivrep{n, 0}{\Intequiv}$। ਹੁਣ ਪੱਕਾ ਕਰਨਾ ਹੈ ਕਿ ਇਹ ਪਰਿਭਾਸ਼ਾ ਠੀਕ ਕੰਮ ਕਰਦੀ ਹੈ, ਭਾਵ ਕਿਸੇ ਵੀ $m, n
+\in \Nat$ ਲਈ:
+\begin{align*}
+	(m + n)_\Int &= m_\Int + n_\Int\\
+	(m \times n)_\Int &= m_\Int \times n_\Int\\
+	m \leq n &\liff m_\Int \leq n_\Int
+\end{align*}
+ਪਰ ਇਹ ਸਾਰਾ ਕੁਝ ਕਾਫ਼ੀ ਸਿੱਧਾ ਹੈ। ਉਦਾਹਰਣ ਵਜੋਂ, ਇਹਨਾਂ ਵਿੱਚੋਂ ਦੂਜੀ ਗੱਲ ਦਿਖਾਉਣ ਲਈ ਅਸੀਂ ਬੱਸ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਜਾਣੇ-ਪਛਾਣੇ ਗੁਣ ਵਰਤ ਕੇ ਇਉਂ ਦਲੀਲ ਦੇ ਸਕਦੇ ਹਾਂ:
+\begin{align*}
+		(m \times n)_\Int  &= \equivrep{m \times n, 0}{\Intequiv} \\
+		&= \equivrep{m \times n + 0 \times 0, m \times 0 + 0 \times n}{\Intequiv} \\
+		&= \equivrep{m, 0}{\Intequiv} \times \equivrep{n, 0}{\Intequiv} \\
+		&= m_\Int \times n_\Int
+	\end{align*}
+ਬਾਕੀ ਦੋ ਸ਼ਰਤਾਂ ਦੀ ਜਾਂਚ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\begin{prob}
+	ਦਿਖਾਓ ਕਿ ਕਿਸੇ ਵੀ $m, n \in \Nat$ ਲਈ $(m + n)_\Int = m_\Int + n_\Int$ ਅਤੇ $m \leq n \liff m_\Int \leq n_\Int$।
+\end{prob}
+\end{document}

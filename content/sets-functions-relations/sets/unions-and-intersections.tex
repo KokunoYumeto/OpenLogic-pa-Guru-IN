@@ -1,0 +1,156 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: unions-and-intersections
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{set}{uni}
+\olsection{ਸੰਘ ਅਤੇ ਕਾਟ}
+
+\begin{explain}
+\olref[sfr][set][bas]{sec} ਵਿੱਚ ਅਸੀਂ ਕਿਸੇ ਸ਼ਰਤ ਤੋਂ ਸਮੂਹ ਬਣਾਉਣਾ (abstraction) ਸਿੱਖਿਆ ਸੀ, ਭਾਵ ਅਜਿਹੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਜਿਹਨਾਂ
+ਦੀ ਸ਼ਕਲ $\Setabs{x}{\phi(x)}$ ਹੈ। ਇਹਨਾਂ ਵਿੱਚ ਅਸੀਂ ਕੋਈ ਗੁਣ~$\phi$ ਵਰਤਦੇ ਹਾਂ, ਅਤੇ ਉਸ ਗੁਣ ਵਿੱਚ ਅਜਿਹੇ ਸਮੂਹਾਂ ਦਾ ਜ਼ਿਕਰ ਵੀ ਆ ਸਕਦਾ
+ਹੈ ਜਿਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਅਸੀਂ ਪਹਿਲਾਂ ਦੇ ਚੁੱਕੇ ਹਾਂ। ਸੋ, ਜਿਵੇਂ, ਜੇ $A$ ਅਤੇ~$B$ ਸਮੂਹ ਹੋਣ, ਤਾਂ ਸਮੂਹ $\Setabs{x}{x \in A
+\lor x \in B}$ ਵਿੱਚ ਉਹ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਹਨ ਜਿਹੜੀਆਂ $A$ ਜਾਂ~$B$ ਦੇ !!{element}s ਹਨ। ਇਹ ਉਹ ਸਮੂਹ ਹੈ ਜਿਹੜਾ $A$ ਅਤੇ~$B$ ਦੇ
+!![obl]{element}s ਨੂੰ ਰਲਾ ਦਿੰਦਾ ਹੈ। \olref{fig:union} ਵਿੱਚ ਇਹੀ ਦਿਖਾਇਆ ਗਿਆ ਹੈ: ਰੰਗਿਆ ਹੋਇਆ ਹਿੱਸਾ ਦੋਹਾਂ ਸਮੂਹਾਂ $A$ ਅਤੇ~$B$ ਦੇ
+!!{element}s ਇਕੱਠੇ ਦਿਖਾਉਂਦਾ ਹੈ।
+
+\begin{figure}
+  \olasset{assets/diagrams/union.tikz}
+  \caption{ਦੋ ਸਮੂਹਾਂ ਦੀ ਸੰਘ $A \cup B$ ਉਹ ਸਮੂਹ ਹੈ ਜਿਸ ਵਿੱਚ $A$ ਦੇ !!{element}s ਅਤੇ~$B$ ਦੇ !!{element}s ਇਕੱਠੇ ਹਨ।}
+  \ollabel{fig:union}
+\end{figure}
+
+ਸਮੂਹਾਂ 'ਤੇ ਇਹ ਸੰਕਿਰਿਆ (operation), ਭਾਵ ਉਹਨਾਂ ਨੂੰ ਰਲਾਉਣਾ, ਬੜੇ ਕੰਮ ਦੀ ਹੈ ਅਤੇ ਵਾਰ-ਵਾਰ ਕਰਨੀ ਪੈਂਦੀ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਇਸਨੂੰ ਇੱਕ
+ਪੱਕਾ ਨਾਂ ਅਤੇ ਇੱਕ ਚਿੰਨ੍ਹ ਦਿੰਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{defn}[ਸੰਘ]
+ਦੋ ਸਮੂਹਾਂ $A$ ਅਤੇ $B$ ਦੀ \emph{ਸੰਘ} (union), ਜਿਸਨੂੰ $A \cup B$ ਲਿਖਦੇ ਹਨ, ਉਹਨਾਂ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੀਆਂ $A$
+ਦੇ, $B$ ਦੇ, ਜਾਂ ਦੋਹਾਂ ਦੇ !!{element}s ਹਨ।
+\[
+A \cup B = \Setabs{x}{x \in A \lor x \in B}
+\]
+\end{defn}
+
+\begin{ex}
+ਕੋਈ !!{element} ਕਿੰਨੀ ਵਾਰ ਆਇਆ ਹੈ, ਇਸ ਨਾਲ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ। ਇਸ ਲਈ ਜੇ ਦੋ ਸਮੂਹਾਂ ਦਾ ਕੋਈ !!{element} ਸਾਂਝਾ ਹੋਵੇ, ਤਾਂ ਉਹਨਾਂ ਦੀ
+ਸੰਘ ਵਿੱਚ ਉਹ !!{element} ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਆਉਂਦਾ ਹੈ। ਜਿਵੇਂ, $\{ a, b, c\} \cup \{ a, 0, 1\} = \{a, b, c, 0, 1\}$।
+
+ਕਿਸੇ ਸਮੂਹ ਅਤੇ ਉਸਦੇ ਕਿਸੇ ਉਪ-ਸਮੂਹ ਦੀ ਸੰਘ ਬੱਸ ਉਹੀ ਵੱਡਾ ਸਮੂਹ ਹੈ: $\{a, b, c \} \cup \{a \} = \{a, b, c\}$।
+
+ਕਿਸੇ ਸਮੂਹ ਅਤੇ ਖਾਲੀ ਸਮੂਹ ਦੀ ਸੰਘ ਉਹੀ ਸਮੂਹ ਹੈ: $\{a, b, c \} \cup \emptyset = \{a, b, c \}$।
+\end{ex}
+
+\begin{prob}
+ਸਿੱਧ ਕਰੋ ਕਿ ਜੇਕਰ $A \subseteq B$, ਤਾਂ $A \cup B = B$।
+\end{prob}
+
+\begin{explain}
+ਸੰਘ ਦੀ ਇੱਕ ``ਜੋਟੀਦਾਰ'' (dual) ਸੰਕਿਰਿਆ ਵੀ ਹੈ। ਉਸ ਨਾਲ ਉਹਨਾਂ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਦਾ ਸਮੂਹ ਬਣਦਾ ਹੈ ਜਿਹੜੀਆਂ~$A$ ਦੇ ਵੀ !!{element}s ਹਨ
+ਅਤੇ~$B$ ਦੇ ਵੀ। ਇਸ ਸੰਕਿਰਿਆ ਨੂੰ \emph{ਕਾਟ} (intersection) ਕਹਿੰਦੇ ਹਨ, ਅਤੇ ਇਸਦੀ ਤਸਵੀਰ \olref{fig:intersection} ਵਿੱਚ ਹੈ।
+\begin{figure}
+  \olasset{assets/diagrams/intersection.tikz}
+  \caption{ਦੋ ਸਮੂਹਾਂ ਦੀ ਕਾਟ $A \cap B$ ਉਹਨਾਂ ਦੇ ਸਾਂਝੇ !![obl]{element}s ਦਾ ਸਮੂਹ ਹੈ।}
+  \ollabel{fig:intersection}
+\end{figure}
+\end{explain}
+
+\begin{defn}[ਕਾਟ]
+ਦੋ ਸਮੂਹਾਂ $A$ ਅਤੇ $B$ ਦੀ \emph{ਕਾਟ}, ਜਿਸਨੂੰ $A \cap B$ ਲਿਖਦੇ ਹਨ, ਉਹਨਾਂ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੀਆਂ $A$ ਅਤੇ~$B$ ਦੋਹਾਂ ਦੇ
+!!{element}s ਹਨ।
+\[
+A \cap B = \Setabs{x}{x \in A \land x \in B}
+\]
+ਜੇਕਰ ਦੋ ਸਮੂਹਾਂ ਦੀ ਕਾਟ ਖਾਲੀ ਹੋਵੇ, ਤਾਂ ਉਹਨਾਂ ਨੂੰ \emph{ਨਾ-ਜੁੜੇ} (disjoint) ਸਮੂਹ ਕਹਿੰਦੇ ਹਨ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਉਹਨਾਂ ਦਾ ਕੋਈ ਵੀ
+!!{element} ਸਾਂਝਾ ਨਹੀਂ।
+\end{defn}
+
+\begin{ex}
+ਜੇ ਦੋ ਸਮੂਹਾਂ ਦਾ ਕੋਈ ਵੀ !!{element} ਸਾਂਝਾ ਨਾ ਹੋਵੇ, ਤਾਂ ਉਹਨਾਂ ਦੀ ਕਾਟ ਖਾਲੀ ਹੁੰਦੀ ਹੈ: $\{ a, b, c\} \cap \{ 0, 1\} =
+\emptyset$।
+
+ਜੇ ਦੋ ਸਮੂਹਾਂ ਦੇ !!{element}s ਸਾਂਝੇ ਹੋਣ, ਤਾਂ ਉਹਨਾਂ ਦੀ ਕਾਟ ਉਹਨਾਂ ਸਾਰੇ ਸਾਂਝੇ !![obl]{element}s ਦਾ ਸਮੂਹ ਹੈ: $\{a, b, c \} \cap
+\{a, b, d \} = \{a, b\}$।
+
+ਕਿਸੇ ਸਮੂਹ ਅਤੇ ਉਸਦੇ ਕਿਸੇ ਉਪ-ਸਮੂਹ ਦੀ ਕਾਟ ਬੱਸ ਉਹੀ ਛੋਟਾ ਸਮੂਹ ਹੈ: $\{a, b, c\} \cap \{a, b\} = \{a, b\}$।
+
+ਕਿਸੇ ਵੀ ਸਮੂਹ ਅਤੇ ਖਾਲੀ ਸਮੂਹ ਦੀ ਕਾਟ ਖਾਲੀ ਹੁੰਦੀ ਹੈ: $\{a, b, c \} \cap \emptyset = \emptyset$।
+\end{ex}
+
+\begin{prob}
+ਪੱਕਾ ਸਬੂਤ ਦਿਓ ਕਿ ਜੇਕਰ $A \subseteq B$, ਤਾਂ $A \cap B = A$।
+\end{prob}
+
+\begin{explain}
+ਅਸੀਂ ਦੋ ਤੋਂ ਵੱਧ ਸਮੂਹਾਂ ਦੀ ਸੰਘ ਵੀ ਬਣਾ ਸਕਦੇ ਹਾਂ, ਅਤੇ ਕਾਟ ਵੀ। ਇਸਦਾ ਇੱਕ ਸੋਹਣਾ ਤਰੀਕਾ ਹੈ, ਜਿਹੜਾ ਹਰ ਵਾਰ ਕੰਮ ਆਉਂਦਾ ਹੈ: ਮੰਨ ਲਓ, ਜਿਹਨਾਂ
+ਸਮੂਹਾਂ ਦੀ ਸੰਘ (ਜਾਂ ਕਾਟ) ਚਾਹੀਦੀ ਹੈ, ਉਹ ਸਾਰੇ ਤੁਸੀਂ ਇੱਕੋ ਸਮੂਹ ਵਿੱਚ ਇਕੱਠੇ ਕਰ ਲਏ। ਹੁਣ ਅਸੀਂ ਇਹ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ: ਸ਼ੁਰੂ ਵਾਲੇ ਸਾਰੇ
+ਸਮੂਹਾਂ ਦੀ ਸੰਘ ਉਹਨਾਂ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੀਆਂ ਇਸ ਸਮੂਹ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ !![obl]{element} ਵਿੱਚ ਹੋਣ, ਅਤੇ ਕਾਟ ਉਹਨਾਂ
+ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੀਆਂ ਇਸ ਸਮੂਹ ਦੇ ਹਰੇਕ !![obl]{element} ਵਿੱਚ ਹੋਣ।
+\end{explain}
+
+\begin{defn}
+ਜੇਕਰ $A$ ਸਮੂਹਾਂ ਦਾ ਸਮੂਹ ਹੋਵੇ, ਤਾਂ $\bigcup A$ ਸਮੂਹ~$A$ ਦੇ !![obl]{element}s ਦੇ !![obl]{element}s ਦਾ ਸਮੂਹ ਹੈ:
+\begin{align*}
+\bigcup A & = \Setabs{x}{x \text{ ਸਮੂਹ } A \text{ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ !![obl]{element} ਵਿੱਚ ਹੈ}},
+\text{ ਭਾਵ}\\
+& = \Setabs{x}{\text{ਕੋਈ } B \in A
+  \text{ ਅਜਿਹਾ ਹੈ ਕਿ } x \in B}
+\end{align*}
+\end{defn}
+
+\begin{defn}
+ਜੇਕਰ $A$ ਸਮੂਹਾਂ ਦਾ ਸਮੂਹ ਹੋਵੇ, ਤਾਂ $\bigcap A$ ਉਹਨਾਂ ਚੀਜ਼ਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੀਆਂ~$A$ ਦੇ ਸਾਰੇ ਤੱਤਾਂ ਵਿੱਚ ਸਾਂਝੀਆਂ ਹੋਣ:
+\begin{align*}
+\bigcap A & = \Setabs{x}{x \text{ ਸਮੂਹ } A \text{ ਦੇ ਹਰੇਕ !![obl]{element} ਵਿੱਚ ਹੈ}},
+\text{ ਭਾਵ}\\
+ & = \Setabs{x}{\text{ਹਰੇਕ } B \in A \text{ ਲਈ } x \in B}
+\end{align*}
+\end{defn}
+
+\begin{ex}
+ਮੰਨ ਲਓ $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$। ਤਾਂ $\bigcup A = \{ a, b, d, e \}$ ਅਤੇ $\bigcap A = \{ a
+\}$।
+\end{ex}
+\begin{prob}
+	ਦਿਖਾਓ ਕਿ ਜੇਕਰ $A$ ਕੋਈ ਸਮੂਹ ਹੋਵੇ ਅਤੇ $A \in B$, ਤਾਂ $A \subseteq \bigcup B$।
+\end{prob}
+
+ਸਮੂਹਾਂ ਦੇ ਕਿਸੇ ਅਨੁਕ੍ਰਮ $A_1$, $A_2$, \dots\ ਨਾਲ ਵੀ ਅਸੀਂ ਇਹੀ ਕਰ ਸਕਦੇ ਹਾਂ:
+\begin{align*}
+\bigcup_i A_i & = \Setabs{x}{x \text{ ਇਹਨਾਂ } A_i \text{ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਿੱਚ ਹੈ}}\\
+\bigcap_i A_i & = \Setabs{x}{x \text{ ਹਰੇਕ } A_i \text{ ਵਿੱਚ ਹੈ}}.
+\end{align*}
+
+ਜਦੋਂ ਸਾਡੇ ਕੋਲ ਸਮੂਹਾਂ ਦਾ ਕੋਈ \emph{ਇੰਡੈਕਸ} (index) ਹੋਵੇ, ਭਾਵ ਅਜਿਹਾ ਸਮੂਹ $I$ ਕਿ ਹਰੇਕ $i \in I$ ਲਈ ਅਸੀਂ ਇੱਕ ਸਮੂਹ $A_i$ ਲੈਂਦੇ
+ਹੋਈਏ, ਤਾਂ ਅਸੀਂ ਛੋਟੇ ਰੂਪ ਵਿੱਚ ਇਹ ਵੀ ਲਿਖ ਸਕਦੇ ਹਾਂ:
+\begin{align*}
+	\bigcup_{i \in I} A_i & = \bigcup \Setabs{A_i }{i \in I}\\
+	\bigcap_{i \in I} A_i & = \bigcap\Setabs{A_i}{i \in I}
+\end{align*}
+
+ਅੰਤ ਵਿੱਚ, ਕਦੇ-ਕਦੇ ਸਾਨੂੰ~$A$ ਦੇ ਉਹਨਾਂ ਸਾਰੇ !![obl]{element}s ਦਾ ਸਮੂਹ ਚਾਹੀਦਾ ਹੋਵੇਗਾ ਜਿਹੜੇ~$B$ ਵਿੱਚ ਨਹੀਂ ਹਨ। ਇਸਦੀ ਤਸਵੀਰ
+\olref{difference} ਵਿੱਚ ਹੈ।
+
+\begin{figure}
+  \olasset{assets/diagrams/difference.tikz}
+  \caption{ਦੋ ਸਮੂਹਾਂ ਦਾ ਅੰਤਰ $A \setminus B$ ਸਮੂਹ~$A$ ਦੇ ਉਹਨਾਂ !![obl]{element}s ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੇ~$B$ ਦੇ !!{element}s ਨਹੀਂ
+    ਹਨ।}
+  \ollabel{difference}
+\end{figure}
+
+\begin{defn}[ਅੰਤਰ]
+ਦੋ ਸਮੂਹਾਂ ਦਾ \emph{ਅੰਤਰ} (set difference)~$A \setminus B$ ਸਮੂਹ $A$ ਦੇ ਉਹਨਾਂ ਸਾਰੇ !![obl]{element}s ਦਾ ਸਮੂਹ ਹੈ ਜਿਹੜੇ~$B$
+ਦੇ !!{element}s ਨਹੀਂ ਹਨ, ਭਾਵ
+\[
+A\setminus B = \Setabs{x}{x\in A \text{ ਅਤੇ } x \notin B}.
+\]
+\end{defn}
+
+\begin{prob}
+	ਸਿੱਧ ਕਰੋ ਕਿ ਜੇਕਰ $A \subsetneq B$, ਤਾਂ $B \setminus A \neq \emptyset$।
+\end{prob}
+
+\end{document}

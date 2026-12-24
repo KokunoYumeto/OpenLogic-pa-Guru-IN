@@ -1,0 +1,191 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{tab}{ptn}}
+      {\olfileid[pa]{pl}{tab}{ptn}}
+
+\olsection{ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ}
+
+\begin{editorial}
+ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਟੈਬਲੋਆਂ ਲਈ ਕੱਢੇ ਜਾ ਸਕਣ ਦੇ ਸੰਬੰਧ ਅਤੇ ਅਵਿਰੋਧੀ ਹੋਣ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਇਕੱਠੀਆਂ ਦਿੱਤੀਆਂ ਹਨ।
+\end{editorial}
+
+\begin{explain}
+ਅਸੀਂ ਅਰਥਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਕਈ ਅਹਿਮ ਗੱਲਾਂ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦੇ ਚੁੱਕੇ ਹਾਂ: ਵੈਧਤਾ, ਤਾਰਕਿਕ ਨਤੀਜਾ
+ਹੋਣਾ ਅਤੇ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣਾ। ਉਸੇ ਤਰ੍ਹਾਂ ਹੁਣ ਅਸੀਂ ਉਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ
+\emph{ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ} (proof-theoretic notions) ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ
+ਦਿੰਦੇ ਹਾਂ। ਇਹ ਪਰਿਭਾਸ਼ਾਵਾਂ ਇਸ ਗੱਲ 'ਤੇ ਨਹੀਂ ਟਿਕੀਆਂ ਕਿ !!{sentence}s, !![obl]{structure}s
+ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ ਜਾਂ ਨਹੀਂ, ਸਗੋਂ ਇਸ ਗੱਲ 'ਤੇ ਟਿਕੀਆਂ ਹਨ ਕਿ ਲੋੜੀਂਦੇ ਬੰਦ !!{tableau}s ਹਨ ਜਾਂ
+ਨਹੀਂ। ਇਹ ਇੱਕ ਅਹਿਮ ਖੋਜ ਸੀ ਕਿ ਦੋਹਾਂ ਕਿਸਮਾਂ ਦੀਆਂ ਗੱਲਾਂ ਆਪੋ ਵਿੱਚ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ।
+\emph{ਭਰੋਸੇਯੋਗਤਾ} ਅਤੇ \emph{ਪੂਰਨਤਾ ਦੀਆਂ ਥਿਊਰਮਾਂ} (soundness and completeness theorems)
+ਇਹੀ ਗੱਲ ਕਹਿੰਦੀਆਂ ਹਨ।
+\end{explain}
+
+
+\begin{defn}[ਥਿਊਰਮਾਂ]
+ਜੇਕਰ $\sFmla{\False}{!A}$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੋਵੇ, ਤਾਂ !!{sentence}~$!A$ ਨੂੰ
+\emph{ਥਿਊਰਮ} (theorem) ਕਹਿੰਦੇ ਹਨ। ਜੇਕਰ ਵਾਕ $!A$ ਥਿਊਰਮ ਹੈ, ਤਾਂ ਅਸੀਂ $\Proves !A$
+ਲਿਖਦੇ ਹਾਂ; ਜੇਕਰ ਨਹੀਂ ਹੈ, ਤਾਂ $\Proves/ !A$।
+\end{defn}
+
+\begin{defn}[!!{derivability}]
+!!{sentence} $!A$, !![obl]{sentence}s ਦੇ ਸਮੂਹ~$\Gamma$ \emph{ਤੋਂ !!{derivable}}
+(derivable) ਹੈ, ਭਾਵ $\Gamma \Proves !A$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ ਸੀਮਿਤ
+ਸਮੂਹ $\{!B_1, \dots, !B_n\} \subseteq \Gamma$ ਹੋਵੇ ਕਿ ਹੇਠਲੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੋਵੇ:
+\[
+\{
+  \sFmla{\False}{!A},
+  \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}
+  \}.
+\]
+ਜੇਕਰ ਵਾਕ $!A$, ਸਮੂਹ $\Gamma$ ਤੋਂ ਨਹੀਂ !!{derivable}, ਤਾਂ ਅਸੀਂ $\Gamma \Proves/
+!A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}[ਅਵਿਰੋਧੀ ਹੋਣਾ]
+!![obl]{sentence}s ਦਾ ਸਮੂਹ~$\Gamma$ \emph{ਸਵੈ-ਵਿਰੋਧੀ} (inconsistent) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਅਜਿਹਾ ਇੱਕ ਸੀਮਿਤ ਸਮੂਹ $\{!B_1, \dots, !B_n\} \subseteq \Gamma$ ਹੋਵੇ ਕਿ ਹੇਠਲੇ ਸਮੂਹ ਲਈ
+ਇੱਕ ਬੰਦ !!{tableau} ਹੋਵੇ:
+\[
+\{
+  \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}  
+  \}.
+\]
+ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਨਹੀਂ ਹੈ, ਤਾਂ ਅਸੀਂ ਉਸਨੂੰ \emph{ਅਵਿਰੋਧੀ} (consistent) ਕਹਿੰਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{prop}[ਨਿੱਜਵਾਚਕ ਹੋਣਾ]
+\ollabel{prop:reflexivity}
+ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\Gamma \Proves !A$।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\{!A\}$ ਸਮੂਹ~$\Gamma$ ਦਾ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਹੈ ਅਤੇ ਇਹ !!{tableau}
+ਬੰਦ ਹੈ:
+\begin{oltableau}
+  [\sFmla{\False}{\formula{A}}, just = \TAss
+    [\sFmla{\True}{\formula{A}}, just = \TAss,close]
+  ]
+\end{oltableau}
+\end{proof}
+
+
+\begin{prop}[ਨਾ ਘਟਣ ਦਾ ਗੁਣ]
+\ollabel{prop:monotonicity}
+ਜੇਕਰ $\Gamma \subseteq \Delta$ ਅਤੇ $\Gamma \Proves !A$, ਤਾਂ $\Delta
+\Proves !A$।
+\end{prop}
+
+\begin{proof}
+ਸਮੂਹ~$\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ, ਸਮੂਹ~$\Delta$ ਦਾ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਹੈ।
+\end{proof}
+
+\begin{prop}[ਸਕਰਮਕ ਹੋਣਾ]
+\ollabel{prop:transitivity}
+ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\{!A\} \cup
+\Delta \Proves !B$, ਤਾਂ $\Gamma \cup \Delta \Proves !B$।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ $\{!A\} \cup \Delta \Proves !B$, ਤਾਂ ਸਮੂਹ $\Delta$ ਦਾ ਅਜਿਹਾ ਇੱਕ ਸੀਮਿਤ
+ਉਪ-ਸਮੂਹ $\Delta_0 =
+\{!C_1, \dots, !C_n\} \subseteq \Delta$ ਹੈ ਕਿ
+\begin{align*}
+\{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
+\dots, \sFmla{\True}{!C_n}\}
+\intertext{ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ। ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹੇ ਵਾਕ $!D_1$, \dots, $!D_m \in \Gamma$ ਹਨ ਕਿ}
+\{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
+\dots, \sFmla{\True}{!D_m}\}
+\end{align*}
+ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ। \iftag{FOL}{ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹਨਾਂ !![obl]{tableau}s ਵਿੱਚੋਂ
+ਕਿਸੇ ਇੱਕ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਵਜੋਂ ਵਰਤਿਆ ਗਿਆ ਕੋਈ ਵੀ !!{constant} ਦੂਜੇ ਟੈਬਲੋ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ
+ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। (ਜੇਕਰ ਅਜਿਹਾ ਅਚਲ-ਚਿੰਨ੍ਹ ਆਉਂਦਾ ਹੈ, ਤਾਂ ਜਿਸ !![obl]{tableau} ਵਿੱਚ ਇਹ
+ਆਈਗਨ-ਚਲ ਵਜੋਂ ਵਰਤਿਆ ਗਿਆ ਹੈ, ਉੱਥੇ ਹਰ ਥਾਂ ਇਸਦੀ ਥਾਂ ਇੱਕ ਨਵਾਂ !!{constant} ਰੱਖ ਦਿਓ।
+ਉਸ !![obl]{tableau} ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨਹੀਂ ਬਦਲਦੀਆਂ, ਕਿਉਂਕਿ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਮੁਤਾਬਕ
+ਪੁਰਾਣਾ ਅਚਲ-ਚਿੰਨ੍ਹ ਉਹਨਾਂ ਵਿੱਚ ਹੈ ਹੀ ਨਹੀਂ।)}{}
+
+ਹੁਣ ਉਸ !![obl]{tableau} ਨੂੰ ਦੇਖੋ ਜਿਸਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਇਹ ਹਨ:
+\[
+\sFmla{\False}{!B},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n},
+\sFmla{\True}{!D_1}, \dots, \sFmla{\True}{!D_m}.
+\]
+ਵਾਕ~$!A$ 'ਤੇ \Cut{} ਨਿਯਮ ਵਰਤੋ। ਇਸ ਨਾਲ ਦੋ ਸ਼ਾਖਾਵਾਂ ਬਣਦੀਆਂ ਹਨ: ਇੱਕ ਵਿੱਚ
+$\sFmla{\True}{!A}$ ਹੈ ਅਤੇ ਦੂਜੀ ਵਿੱਚ $\sFmla{\False}{!A}$। ਇਸ ਤਰ੍ਹਾਂ ਪਹਿਲੀ ਸ਼ਾਖਾ 'ਤੇ
+ਇਹ ਸਾਰੇ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਹੱਥ ਵਿੱਚ ਹਨ:
+\[
+\{\sFmla{\False}{!B}, \sFmla{\True}{!A},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n}\}
+\]
+ਕਿਉਂਕਿ ਇਹਨਾਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਉਸਨੂੰ ਉਸ ਸ਼ਾਖਾ ਨਾਲ
+ਜੋੜ ਸਕਦੇ ਹਾਂ; $\sFmla{\True}{!A}$ ਤੋਂ ਹੋ ਕੇ ਜਾਣ ਵਾਲੀ ਹਰੇਕ ਸ਼ਾਖਾ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।
+ਦੂਜੀ ਸ਼ਾਖਾ 'ਤੇ ਇਹ ਸਾਰੇ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਹੱਥ ਵਿੱਚ ਹਨ:
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!D_1}, \dots,
+\sFmla{\True}{!D_m}\}
+\]
+ਇਸ ਲਈ ਅਸੀਂ ਦੂਜਾ ਪਾਸਾ ਵੀ ਪੂਰਾ ਕਰ ਸਕਦੇ ਹਾਂ, ਅਤੇ ਸਾਨੂੰ ਇੱਕ ਬੰਦ !!{tableau} ਮਿਲਦਾ ਹੈ।
+ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma \cup \Delta \Proves !B$।
+\end{proof}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਇਸ ਤੋਂ ਖ਼ਾਸ ਕਰਕੇ ਇਹ ਗੱਲ ਪਤਾ ਲੱਗਦੀ ਹੈ: ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $!A
+\Proves !B$, ਤਾਂ $\Gamma \Proves !B$। ਇਸ ਤੋਂ ਇਹ ਵੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜੇਕਰ $!A_1,
+\dots, !A_n \Proves !B$ ਅਤੇ ਹਰੇਕ~$i$ ਲਈ $\Gamma \Proves !A_i$, ਤਾਂ $\Gamma \Proves !B$।
+
+\begin{prop}
+\ollabel{prop:incons}
+ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ !!{sentence}~$!A$ ਲਈ
+$\Gamma \Proves !A$ ਹੋਵੇ।
+\end{prop}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][tab][ptn]{prop:incons} ਨੂੰ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][tab][ptn]{prop:incons} ਨੂੰ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{prop}[ਕੰਪੈਕਟਨੈੱਸ]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹਾ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0
+    \subseteq \Gamma$ ਹੈ ਜਿਸ ਲਈ $\Gamma_0 \Proves !A$।
+  \item ਜੇਕਰ ਸਮੂਹ~$\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਸਮੂਹ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ
+      $\Gamma_0 = \{!B_1, \dots, !B_n\}$ ਹੈ ਅਤੇ ਹੇਠਲੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ:
+\[
+      \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+      \]
+      ਇਸ !![obl]{tableau} ਤੋਂ ਇਹ ਵੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma_0 \Proves !A$।
+    \item ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ
+      $\Gamma_0 = \{!B_1, \dots, !B_n\}$ ਹੈ ਕਿ ਹੇਠਲੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ:
+\[
+      \{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+      \]
+      ਇਸ ਬੰਦ !![obl]{tableau} ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ $\Gamma_0$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

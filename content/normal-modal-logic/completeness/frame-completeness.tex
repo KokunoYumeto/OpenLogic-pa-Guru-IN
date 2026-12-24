@@ -1,0 +1,157 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: frame-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{com}{fra}
+
+\olsection{ਫ਼ਰੇਮਾਂ ਦੇ ਹਵਾਲੇ ਨਾਲ ਪੂਰਨਤਾ}
+
+ਜਦੋਂ ਅਸੀਂ ਦਿਖਾ ਦੇਈਏ ਕਿ ਦਿੱਤੇ ਹੋਏ ਤਰਕ ਦੇ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਵਿੱਚ ਫ਼ਰੇਮ ਦਾ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਗੁਣ ਹੈ, ਤਾਂ \Log{K} ਲਈ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਨੂੰ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀਆਂ ਹੋਰ ਪ੍ਰਣਾਲੀਆਂ ਤੱਕ ਵਿਆਪਕ ਬਣਾ ਸਕਦੇ ਹਾਂ।
+
+\begin{thm}\ollabel{thm:completeframeprops}
+  ਜੇਕਰ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ $\Sigma$ ਵਿੱਚ \olref{tab:correspondencetable} ਦੇ ਖੱਬੇ ਪਾਸੇ ਦਿੱਤੇ !![obl]{formula}s ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਹੈ, ਤਾਂ~$\Sigma$ ਦੇ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਵਿੱਚ ਸੱਜੇ ਪਾਸੇ ਦਿੱਤਾ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਗੁਣ ਹੈ।
+\end{thm}
+
+\begin{table}[htp]
+  \centering
+\begin{tabular}{| l || l |}
+      \hline
+      \emph{ਜੇਕਰ $\Sigma$ ਵਿੱਚ \dots{} ਹੋਵੇ} & \emph{\dots{} ਤਾਂ $\Sigma$ ਦਾ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਹੈ:} \\
+      \hline \hline
+      \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ; \\
+      \hline
+      \Ax{T}:\;\; $\Box!A \lif !A$ &\quad ਨਿੱਜਵਾਚਕ;\\
+      \hline
+      \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad ਸਮਮਿਤਈ; \\
+      \hline
+      \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad ਸਕਰਮਕ; \\
+      \hline
+      \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad ਯੂਕਲਿਡੀ।\\
+      \hline
+    \end{tabular}
+    \caption{ਮੇਲ ਦੇ ਬੁਨਿਆਦੀ ਤੱਥ।}
+    \ollabel{tab:correspondencetable}
+\end{table}
+
+\begin{proof}
+  ਅਸੀਂ ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਨੂੰ ਵਾਰੀ-ਵਾਰੀ ਲੈਂਦੇ ਹਾਂ।
+
+  ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਵਿੱਚ \Ax{D} ਹੈ, ਅਤੇ $\Delta \in W^\Sigma$ ਲਓ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਅਜਿਹਾ ਇੱਕ $\Delta'$ ਹੈ ਜਿਸ ਲਈ $R^\Sigma
+  \Delta\Delta'$। ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $\Box^{-1}\Delta$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਕਿਉਂਕਿ ਫਿਰ ਲਿੰਡਨਬਾਊਮ ਦੇ ਲੈਮੇ ਤੋਂ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta' \supseteq
+  \Box^{-1}\Delta$ ਹੈ, ਅਤੇ $R^\Sigma$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ \iftag{prvBox}{}{ਅਤੇ \olref[mod]{lem:box-iff-diamond} ਤੋਂ }ਸਾਨੂੰ $R^\Sigma \Delta\Delta'$ ਮਿਲਦਾ ਹੈ। ਸੋ ਸਵੈ-ਵਿਰੋਧ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Box^{-1}\Delta$, $\Sigma$-ਅਵਿਰੋਧੀ \emph{ਨਹੀਂ} ਹੈ, ਭਾਵ $\Box^{-1}\Delta \Proves[\Sigma] \lfalse$। \olref[mod]{lem:box2} ਤੋਂ $\Delta \Proves[\Sigma] \Box\lfalse$, ਅਤੇ ਕਿਉਂਕਿ $\Sigma$ ਵਿੱਚ \Ax{D} ਹੈ, ਇਸ ਲਈ $\Delta \Proves[\Sigma] \Diamond\lfalse$ ਵੀ ਹੈ। ਪਰ $\Sigma$ ਨਾਰਮਲ ਹੈ, ਇਸ ਲਈ $\Sigma \Proves \lnot\Diamond \lfalse$ (\olref[prf][nor]{prop:notDiamondBot})। ਇਸ ਤੋਂ $\Delta
+  \Proves[\Sigma] \lnot\Diamond \lfalse$ ਵੀ ਮਿਲਦਾ ਹੈ, ਜੋ~$\Delta$ ਦੇ ਅਵਿਰੋਧੀ ਹੋਣ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ।
+
+  ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਵਿੱਚ \Ax{T} ਹੈ, ਅਤੇ $\Delta \in
+  W^\Sigma$ ਲਓ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ $R^\Sigma \Delta\Delta$, ਭਾਵ\iftag{prvBox}{}{ \olref[mod]{lem:box-iff-diamond} ਤੋਂ,} $\Box^{-1}\Delta \subseteq \Delta$। ਪਰ ਜੇਕਰ $\Box!A \in \Delta$, ਤਾਂ \Ax{T} ਤੋਂ $!A \in \Delta$ ਵੀ ਹੈ, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+  ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਵਿੱਚ \Ax{B} ਹੈ ਅਤੇ $\Delta$, $\Delta' \in W^\Sigma$ ਲਈ $R^\Sigma
+  \Delta\Delta'$ ਹੈ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $R^\Sigma \Delta'\Delta$, ਭਾਵ\iftag{prvBox}{
+    $\Box^{-1}\Delta' \subseteq \Delta$। \olref[mod]{lem:box-iff-diamond} ਤੋਂ ਇਹ ਇਸ ਸ਼ਰਤ ਦੇ ਸਮਤੁੱਲ ਹੈ:}{} $\Diamond\Delta \subseteq \Delta'$। ਸੋ ਮੰਨ ਲਓ ਕਿ $!A \in \Delta$। \Ax{B} ਤੋਂ $\Box\Diamond!A \in \Delta$ ਵੀ ਹੈ। ਮੰਨੀ ਹੋਈ ਸ਼ਰਤ $R^\Sigma \Delta\Delta'$\iftag{prvBox}{}{ ਅਤੇ \olref[mod]{lem:box-iff-diamond}} ਤੋਂ ਸਾਨੂੰ $\Box^{-1}\Delta
+  \subseteq \Delta'$ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ $\Diamond!A \in \Delta'$। ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+  ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਵਿੱਚ \Ax{4} ਹੈ ਅਤੇ $R^\Sigma
+  \Delta_1\Delta_2$ ਅਤੇ $R^\Sigma \Delta_2\Delta_3$ ਹਨ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $R^\Sigma \Delta_1\Delta_3$। ਮੰਨੀਆਂ ਹੋਈਆਂ ਸ਼ਰਤਾਂ\iftag{prvBox}{}{ ਅਤੇ \olref[mod]{lem:box-iff-diamond}} ਤੋਂ $\Box^{-1}\Delta_1
+  \subseteq \Delta_2$ ਅਤੇ $\Box^{-1}\Delta_2 \subseteq \Delta_3$ ਦੋਵੇਂ ਮਿਲਦੇ ਹਨ। $R^\Sigma \Delta_1\Delta_3$ ਦਿਖਾਉਣ ਲਈ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $\Box^{-1}\Delta_1 \subseteq \Delta_3$। ਸੋ $!B \in
+  \Box^{-1}\Delta_1$ ਲਓ, ਭਾਵ $\Box!B \in \Delta_1$। \Ax{4} ਤੋਂ $\Box\Box!B \in \Delta_1$ ਵੀ ਹੈ। ਅਤੇ ਮੰਨੀਆਂ ਹੋਈਆਂ ਸ਼ਰਤਾਂ ਤੋਂ ਸਾਨੂੰ ਪਹਿਲਾਂ $\Box!B \in \Delta_2$ ਅਤੇ ਫਿਰ $!B \in \Delta_3$ ਮਿਲਦਾ ਹੈ। ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+  ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਵਿੱਚ \Ax{5} ਹੈ ਅਤੇ $R^\Sigma
+  \Delta_1\Delta_2$ ਅਤੇ $R^\Sigma \Delta_1\Delta_3$ ਹਨ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $R^\Sigma \Delta_2\Delta_3$। ਪਹਿਲੀ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Box^{-1}\Delta_1 \subseteq \Delta_2$ ਮਿਲਦਾ ਹੈ\iftag{prvBox}{}{ (\olref[mod]{lem:box-iff-diamond} ਤੋਂ)}, ਅਤੇ ਦੂਜੀ ਪਰਿਕਲਪਨਾ $\Diamond\Delta_3 \subseteq \Delta_1$ ਦੇ ਸਮਤੁੱਲ ਹੈ\iftag{prvBox}{ (\olref[mod]{lem:box-iff-diamond} ਤੋਂ)}{}। $R^\Sigma
+  \Delta_2\Delta_3$ ਦਿਖਾਉਣ ਲਈ\iftag{prvBox}{ \olref[mod]{lem:box-iff-diamond} ਤੋਂ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ}{ ਸਾਨੂੰ ਇਹ ਦਿਖਾਉਣਾ ਹੈ ਕਿ} $\Diamond\Delta_3 \subseteq \Delta_2$। ਸੋ $\Diamond!A \in
+  \Diamond\Delta_3$ ਲਓ, ਭਾਵ $!A \in \Delta_3$। ਦੂਜੀ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Diamond!A \in \Delta_1$ ਅਤੇ \Ax{5} ਤੋਂ $\Box\Diamond!A \in
+  \Delta_1$ ਵੀ ਹੈ। ਪਰ ਹੁਣ ਪਹਿਲੀ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Diamond!A \in
+  \Delta_2$, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+  \end{proof}
+
+ਕੋਰੋਲਰੀ ਵਜੋਂ ਸਾਨੂੰ ਕਈ ਪ੍ਰਣਾਲੀਆਂ ਲਈ ਪੂਰਨਤਾ ਦੇ ਨਤੀਜੇ ਮਿਲਦੇ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਸਾਨੂੰ ਪਤਾ ਹੈ ਕਿ $\Log{S5} = \Log{KT5} =
+\Log{KTB4}$ ਸਾਰੇ ਨਿੱਜਵਾਚਕ ਯੂਕਲਿਡੀ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਦੇ ਹਵਾਲੇ ਨਾਲ ਪੂਰਨ ਹੈ। ਇਹ ਉਹੀ ਸ਼੍ਰੇਣੀ ਹੈ ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਨਿੱਜਵਾਚਕ, ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਮਾਡਲ ਹਨ।
+
+\begin{thm}\ollabel{thm:generaldet}
+  ਮੰਨ ਲਓ ਕਿ $\mClass{C}_\Ax{D}$, $\mClass{C}_\Ax{T}$, $\mClass{C}_\Ax{B}$, $\mClass{C}_\Ax{4}$ ਅਤੇ $\mClass{C}_\Ax{5}$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਸਾਰੇ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲੇ, ਨਿੱਜਵਾਚਕ, ਸਮਮਿਤਈ, ਸਕਰਮਕ ਅਤੇ ਯੂਕਲਿਡੀ ਮਾਡਲਾਂ ਦੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਹਨ। ਤਾਂ \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} ਅਤੇ \Ax{5} ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਸਾਂਚੇ $!A_1$, \dots, $!A_n$ ਲਓ। ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ $\mClass{C} = \mClass{C}_{!A_1} \cap \dots
+  \cap \mClass{C}_{!A_n}$ ਪ੍ਰਣਾਲੀ $\Log{K}!A_1 \dots !A_n$ ਨੂੰ ਤੈਅ ਕਰਦੀ ਹੈ।
+\end{thm}
+
+\begin{prop}
+  ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਇੱਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਹੈ। ਤਾਂ:
+  \begin{enumerate}
+  \item\ollabel{prop:anotherfive-a}%
+    ਜੇਕਰ $\Sigma$ ਵਿੱਚ ਸਾਂਚਾ $\Diamond!A \lif \Box 
+    !A$ ਹੈ, ਤਾਂ $\Sigma$ ਦਾ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਅੰਸ਼ਕ ਫਲਨ ਵਾਲਾ ਹੈ।
+  \item ਜੇਕਰ $\Sigma$ ਵਿੱਚ ਸਾਂਚਾ $\Diamond!A \liff \Box 
+    !A$ ਹੈ, ਤਾਂ $\Sigma$ ਦਾ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਫਲਨ ਵਾਲਾ ਹੈ।
+  \item ਜੇਕਰ $\Sigma$ ਵਿੱਚ ਸਾਂਚਾ $\Box\Box!A \lif \Box 
+    !A$ ਹੈ, ਤਾਂ $\Sigma$ ਦਾ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਸੰਘਣਾ ਹੈ।
+  \end{enumerate}
+(ਫ਼ਰੇਮ ਦੇ ਇਹਨਾਂ ਗੁਣਾਂ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਲਈ \olref[frd][acc]{tab:anotherfive} ਦੇਖੋ।)
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਵਿੱਚ ਸਾਂਚਾ $\Diamond !A \lif
+    \Box !A$ ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $R^\Sigma$ ਅੰਸ਼ਕ ਫਲਨ ਵਾਲਾ ਹੈ, ਸਾਨੂੰ ਕਿਸੇ ਵੀ $\Delta_1$, $\Delta_2$ ਅਤੇ $\Delta_3 \in
+    W^\Sigma$ ਲਈ ਇਹ ਸਿੱਧ ਕਰਨਾ ਹੈ ਕਿ ਜੇਕਰ $R^\Sigma \Delta_1\Delta_2$ ਅਤੇ $R^\Sigma
+    \Delta_1\Delta_3$, ਤਾਂ $\Delta_2=\Delta_3$। ਕਿਉਂਕਿ $R^\Sigma
+    \Delta_1\Delta_2$, ਇਸ ਲਈ $\Box^{-1}\Delta_1 \subseteq \Delta_2$, ਅਤੇ ਕਿਉਂਕਿ $R^\Sigma \Delta_1\Delta_3$, ਇਸ ਲਈ $\Box^{-1}\Delta_1
+    \subseteq \Delta_3$ ਵੀ ਹੈ\iftag{prvBox}{}{, ਦੋਵੇਂ \olref[mod]{lem:box-iff-diamond} ਤੋਂ}। ਜੇਕਰ ਅਸੀਂ ਉਪ-ਸਮੂਹ ਹੋਣ ਦੀਆਂ ਦੋਵੇਂ ਗੱਲਾਂ $\Delta_2 \subseteq \Delta_3$ ਅਤੇ $\Delta_3 \subseteq
+    \Delta_2$ ਸਿੱਧ ਕਰ ਦੇਈਏ, ਤਾਂ ਬਰਾਬਰੀ $\Delta_2=\Delta_3$ ਮਿਲ ਜਾਵੇਗੀ। ਪਹਿਲੀ ਗੱਲ ਲਈ $!A \in \Delta_2$ ਲਓ; ਤਾਂ $\Diamond!A \in \Delta_1$, ਅਤੇ ਸਾਂਚੇ ਤੋਂ ਅਤੇ $\Delta_1$ ਦੇ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ $\Box!A \in \Delta_1$ ਵੀ ਹੈ। ਇਸ ਲਈ ਮੰਨੀ ਹੋਈ ਸ਼ਰਤ $R^\Sigma \Delta_1\Delta_3$ ਤੋਂ $!A \in \Delta_3$। ਦੂਜੀ ਗੱਲ ਇਸੇ ਤਰ੍ਹਾਂ ਸਿੱਧ ਹੁੰਦੀ ਹੈ।
+
+  \item ਇਹ~\olref{prop:anotherfive-a} ਵਾਲੇ ਹਿੱਸੇ ਅਤੇ \olref{thm:completeframeprops} ਵਿੱਚ ਕਿਤੇ ਨਾ ਰੁਕਣ ਦੇ ਸਬੂਤ ਤੋਂ ਸਿੱਧਾ ਮਿਲਦਾ ਹੈ।
+
+  \item ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਵਿੱਚ ਸਾਂਚਾ $\Box\Box!A \lif \Box!A$ ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $R^\Sigma$ ਕਮਜ਼ੋਰ ਅਰਥ ਵਿੱਚ ਸੰਘਣਾ ਹੈ, $R^\Sigma
+    \Delta_1\Delta_2$ ਲਓ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta_3$ ਹੈ ਜਿਸ ਲਈ $R^\Sigma
+    \Delta_1\Delta_3$ ਅਤੇ $R^\Sigma \Delta_3\Delta_2$। ਲਿਖੋ:
+\[
+    \Gamma = \Box^{-1}\Delta_1 \cup \Diamond\Delta_2.
+    \]
+    ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $\Gamma$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਕਿਉਂਕਿ ਫਿਰ ਲਿੰਡਨਬਾਊਮ ਦੇ ਲੈਮੇ ਤੋਂ ਅਸੀਂ ਇਸਨੂੰ ਵਧਾ ਕੇ ਅਜਿਹਾ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Delta_3$ ਬਣਾ ਸਕਦੇ ਹਾਂ ਜਿਸ ਲਈ $\Box^{-1}\Delta_1
+    \subseteq \Delta_3$ ਅਤੇ $\Diamond\Delta_2 \subseteq \Delta_3$, ਭਾਵ $R^\Sigma \Delta_1\Delta_3$\iftag{prvBox}{}{ (\olref[mod]{lem:box-iff-diamond} ਤੋਂ)} ਅਤੇ $R^\Sigma
+    \Delta_3\Delta_2$\iftag{prvBox}{ (\olref[mod]{lem:box-iff-diamond} ਤੋਂ)}{}।
+
+    ਸਵੈ-ਵਿਰੋਧ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਅਵਿਰੋਧੀ ਨਹੀਂ ਹੈ। ਤਾਂ ਅਜਿਹੇ !!{formula}s $\Box!A_1$, \dots, $\Box!A_n \in \Delta_1$ ਅਤੇ $!B_1$, \dots,~$!B_m \in \Delta_2$ ਹਨ ਜਿਹਨਾਂ ਲਈ ਹੇਠਲੀ ਗੱਲ ਸੱਚ ਹੈ:
+\[!A_1, \dots,
+    !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
+    \lfalse.\]
+    ਕਿਉਂਕਿ $\Diamond (!B_1 \land \dots \land !B_m) \to
+    (\Diamond!B_1 \land \dots \land \Diamond!B_m)$ ਹਰੇਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਿੱਚ !!{derivable} ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਹੇਠਲੀ ਦਲੀਲ ਦਿੰਦੇ ਹਾਂ, ਜੋ~$\Delta_2$ ਦੇ ਅਵਿਰੋਧੀ ਹੋਣ ਨਾਲ ਟਕਰਾਉਂਦੀ ਹੈ:
+\begin{align*}
+      !A_1, \dots, !A_n, & \Diamond!B_1, \dots,
+      \Diamond!B_m \Proves[\Sigma] \lfalse \\
+      !A_1, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
+      \dots \land \Diamond!B_m) \lif \lfalse\\
+      & \qquad\text{ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਤੋਂ}\\
+      & \qquad\text{\olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-deduction}, ਅਤੇ \Taut} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Diamond(!B_1 \land
+      \dots \land !B_m) \lif \lfalse\\
+      & \qquad \text{ਕਿਉਂਕਿ $\Sigma$ ਨਾਰਮਲ ਹੈ} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \lnot\Diamond (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{\PL{} ਤੋਂ} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{$\lnot\Diamond$ ਦੀ ਥਾਂ $\Box\lnot$} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma] \Box\Box \lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{\olref[mod]{lem:box1} ਤੋਂ} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{ਸਾਂਚੇ $\Box\Box!A \lif \Box!A$ ਤੋਂ} \\
+      \Delta_1 & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{ਨਾ ਘਟਣ ਦੇ ਗੁਣ ਤੋਂ, \olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-monotonicity}} \\
+      & \Box\lnot (!B_1 \land \dots \land !B_m) \in \Delta_1\\
+      &\qquad\text{ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ}; \\
+      & \lnot (!B_1 \land \dots \land !B_m) \in \Delta_2\\
+      &\qquad \text{ਕਿਉਂਕਿ }
+      R^\Sigma \Delta_1\Delta_2. 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+ਇਹਨਾਂ ਉਦਾਹਰਣਾਂ ਦੇ ਜ਼ੋਰ 'ਤੇ ਲੱਗ ਸਕਦਾ ਹੈ ਕਿ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਹਰੇਕ ਪ੍ਰਣਾਲੀ~$\Sigma$ \emph{ਪੂਰਨ} (complete) ਹੈ, ਇਸ ਮਾਇਨੇ ਵਿੱਚ ਕਿ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਹਰੇਕ ਉਹ ਫ਼ਾਰਮੂਲਾ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ ਜੋ ਅਜਿਹੇ ਹਰੇਕ ਫ਼ਰੇਮ ਵਿੱਚ ਵੈਧ ਹੈ ਜਿਸ ਵਿੱਚ $\Sigma$ ਦੀ ਹਰੇਕ ਥਿਊਰਮ ਵੈਧ ਹੈ। ਬਦਕਿਸਮਤੀ ਨਾਲ, ਅਜਿਹੀਆਂ ਬਹੁਤ ਸਾਰੀਆਂ ਪ੍ਰਣਾਲੀਆਂ ਹਨ ਜੋ ਇਸ ਮਾਇਨੇ ਵਿੱਚ ਪੂਰਨ ਨਹੀਂ ਹਨ।
+
+\end{document}

@@ -1,0 +1,54 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: contraposition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{cnt}{min}{cpo}
+
+\olsection{ਪ੍ਰਤਿਧਨਾਤਮਕ ਦਾ ਨਿਯਮ}
+
+ਸਾਦੇ ਅਤੇ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਆਪੋ-ਆਪਣੇ ਪ੍ਰਤਿਧਨਾਤਮਕਾਂ ਦੇ ਸਮਤੁੱਲ ਹਨ। ਤੱਥ-ਉਲਟ ਕਥਨ ਨਹੀਂ। ਕ੍ਰਾਟਸਰ ਦੀ ਇਹ ਉਦਾਹਰਣ ਦੇਖੋ:
+\begin{quote}
+  ਜੇ ਗੇਟੇ 1832 ਵਿੱਚ ਨਾ ਮਰਿਆ ਹੁੰਦਾ, ਤਾਂ ਉਹ ਹੁਣ (ਫਿਰ ਵੀ) ਮਰ ਚੁੱਕਾ ਹੁੰਦਾ।
+
+  ਜੇ ਗੇਟੇ ਹੁਣ ਮਰਿਆ ਹੋਇਆ ਨਾ ਹੁੰਦਾ, ਤਾਂ ਉਹ 1832 ਵਿੱਚ ਮਰਿਆ ਹੁੰਦਾ।
+\end{quote}
+ਪਹਿਲਾ ਵਾਕ ਸੱਚ ਹੈ: ਮਨੁੱਖ ਸੈਂਕੜੇ ਸਾਲ ਨਹੀਂ ਜਿਉਂਦੇ। ਦੂਜਾ ਸਾਫ਼ ਝੂਠ ਹੈ: ਜੇ ਗੇਟੇ ਹੁਣ ਮਰਿਆ ਹੋਇਆ ਨਾ ਹੁੰਦਾ, ਤਾਂ ਉਹ ਅਜੇ ਵੀ ਜਿਉਂਦਾ ਹੁੰਦਾ। ਇਸ ਲਈ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ ਕਿ ਉਹ 1832 ਵਿੱਚ ਮਰਿਆ ਹੁੰਦਾ।
+
+\begin{ex}\ollabel{ex:contraposition-counterex}
+  ਗੋਲਿਆਂ ਵਾਲੇ ਅਰਥ-ਨਿਯਮਾਂ ਵਿੱਚ ਪ੍ਰਤਿਧਨਾਤਮਕ ਦਾ ਨਿਯਮ ਗ਼ੈਰ-ਵੈਧ ਹੈ, ਭਾਵ $p
+  \cif q \Entails/ \lnot q \cif \lnot p$। ਮੰਨ ਲਓ ਕਿ $p$ ਦਾ ਮਤਲਬ ਹੈ ``ਗੇਟੇ 1832 ਵਿੱਚ ਨਹੀਂ ਮਰਿਆ'' ਅਤੇ $q$ ਦਾ ਮਤਲਬ ਹੈ ``ਗੇਟੇ ਹੁਣ ਮਰ ਚੁੱਕਾ ਹੈ।'' ਅਸੀਂ ਇਹ ਗੱਲ ਮਾਡਲ $\mModel{M_1} = \tuple{W, O, V}$ ਵਿੱਚ ਦਿਖਾ ਸਕਦੇ ਹਾਂ, ਜਿਸ ਵਿੱਚ $W =
+  \{w, w_1, w_2\}$, $O = \{\{w\}, \{w, w_1\}, \{w, w_1, w_2\}\}$,
+  $V(p) = \{w_1, w_2\}$ ਅਤੇ $V(q) = \{w, w_1\}$ ਹਨ। ਸੋ $w$ ਅਸਲ ਦੁਨੀਆ ਹੈ ਜਿਸ ਵਿੱਚ ਗੇਟੇ 1832 ਵਿੱਚ ਮਰਿਆ ਅਤੇ ਅਜੇ ਵੀ ਮਰਿਆ ਹੋਇਆ ਹੈ; $w_1$ ਉਹ (ਨੇੜਲੀ) ਦੁਨੀਆ ਹੈ ਜਿਸ ਵਿੱਚ ਗੇਟੇ, ਮੰਨ ਲਓ, 1833 ਵਿੱਚ ਮਰਿਆ ਅਤੇ ਅਜੇ ਵੀ ਮਰਿਆ ਹੋਇਆ ਹੈ; ਅਤੇ $w_2$ ਉਹ (ਦੂਰ ਦੀ) ਦੁਨੀਆ ਹੈ ਜਿਸ ਵਿੱਚ ਗੇਟੇ ਅਜੇ ਵੀ ਜਿਉਂਦਾ ਹੈ।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6,layerwidth=1.5]\tiny
+  \spheresystem{3}
+  \begin{scope}
+    \clip \propositionplot{0}{.8}{50}{4.5} -- (4.5,-4.5) -- (-4.5,-4.5) -- (-4.5,4.5) -- (4.5,4.5);
+    \spherelayer{3}
+  \end{scope}
+  \propositionintersect{0}{2}{110}{5.5}
+  \proposition{0}{.8}{50}{4.5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{0}{2}{node[world] {$w_1$}}
+  \spherepos{-50}{3}{node[world] {$w_2$}}
+  \spherepos{28}{3}{node {$q$}}
+  \spherepos{42}{3}{node {$\lnot q$}}
+  \spherepos{-55}{4}{node {$p$}}
+  \spherepos{-67}{4}{node {$\lnot p$}}
+\end{tikzpicture}
+\caption{ਪ੍ਰਤਿਧਨਾਤਮਕ ਦੇ ਨਿਯਮ ਦੀ ਪ੍ਰਤਿ-ਉਦਾਹਰਣ}
+\ollabel{fig:contraposition}
+\end{center}
+\end{figure}
+ਇੱਕ $p$ ਵਾਲਾ ਗੋਲਾ ਹੈ ਜਿਸ ਲਈ $S =
+\{w, w_1\}$, ਅਤੇ ਉਸਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ $p \lif q$ ਸੱਚ ਹੈ, ਇਸ ਲਈ $\mSat{M}{p
+  \cif q}[w]$। ਪਰ $\lnot q$ ਵਾਲੇ ਗੋਲੇ $\{w, w_1,
+w_2\}$ ਵਿੱਚ ਇੱਕ ਦੁਨੀਆ ਹੈ, ਭਾਵ~$w_2$, ਜਿੱਥੇ $q$ ਝੂਠ ਹੈ ਅਤੇ $p$ ਸੱਚ ਹੈ, ਇਸ ਲਈ $\mSat/{M}{\lnot q \lif \lnot p}[w_2]$।
+\end{ex}
+
+\end{document}

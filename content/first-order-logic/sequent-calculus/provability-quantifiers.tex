@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{seq}{qpr}
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਪਰਿਮਾਣਵਾਚਕ}
+
+\begin{explain}
+  ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਲਈ ਇਹ ਵੀ ਜ਼ਰੂਰੀ ਹੈ ਕਿ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਦੇ ਨਿਯਮਾਂ ਤੋਂ~$\Proves$ ਬਾਰੇ ਉਹ ਗੱਲਾਂ ਮਿਲਣ ਜੋ ਅਸੀਂ ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} ਜੇਕਰ $c$ ਅਜਿਹਾ ਅਚਲ-ਚਿੰਨ੍ਹ ਹੈ ਜੋ ਨਾ ਤਾਂ $\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ ਫ਼ਾਰਮੂਲੇ $!A(x)$ ਵਿੱਚ, ਅਤੇ $\Gamma \Proves !A(c)$, ਤਾਂ $\Gamma
+\Proves \lforall[x][!A(x)]$।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਲਈ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A(c)$ ਦਾ $\Log{LK}$-!!{derivation} $\pi_0$ ਹੈ। ਨਿਯਮ $\RightR{\lforall}$ ਦਾ ਇੱਕ ਕਦਮ ਜੋੜ ਕੇ ਸਾਨੂੰ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent
+\lforall[x][!A(x)]$ ਦਾ !!{derivation} ਮਿਲਦਾ ਹੈ। ਇਹ ਇਸ ਲਈ ਕਿ ਅਚਲ-ਚਿੰਨ੍ਹ $c$ ਨਾ ਤਾਂ $\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ ਫ਼ਾਰਮੂਲੇ $!A(x)$ ਵਿੱਚ, ਸੋ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$।}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{ਸੀਕਵੈਂਟ $!A(t) \Sequent \lexists[x][!A(x)]$ !!{derivable} ਹੈ:
+\begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$!A(t) \fCenter \lexists[x][!A(x)]$
+    \end{prooftree}
+}{}
+\tagitem{prvAll}{ਸੀਕਵੈਂਟ $\lforall[x][!A(x)] \Sequent !A(t)$ !!{derivable} ਹੈ:
+\begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)] \fCenter !A(t)$
+    \end{prooftree}
+}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

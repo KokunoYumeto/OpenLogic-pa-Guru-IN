@@ -1,0 +1,40 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: q-is-ce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{tcp}{qce}
+
+\olsection{$\Th{Q}$ ਸਭ ਤੋਂ ਔਖਾ \printtoken{S}{c.e.} ਸਮੂਹ ਹੈ}
+
+
+\begin{thm}
+$\Th{Q}$ ਇੱਕ !!{c.e.} ਸਮੂਹ ਹੈ, ਪਰ ਫ਼ੈਸਲਾਯੋਗ ਨਹੀਂ ਹੈ। ਸਗੋਂ ਇਹ ਸਭ ਤੋਂ ਔਖਾ !!{c.e.} ਸਮੂਹ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਇਹ ਦੇਖਣਾ ਔਖਾ ਨਹੀਂ ਕਿ $\Th{Q}$ ਇੱਕ !!{c.e.} ਸਮੂਹ ਹੈ, ਕਿਉਂਕਿ ਇਹ ਉਹਨਾਂ ਵਾਕਾਂ (ਭਾਵ ਉਹਨਾਂ ਦੇ ਕੋਡਾਂ) $y$ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹਨਾਂ ਲਈ $\Th{Q}$ ਵਿੱਚ $y$ ਦਾ ਇੱਕ ਨਿਗਮਨ $x$ ਹੈ:
+\[
+Q = \Setabs{y}{\lexists[x][\Prf[\Th{Q}](x,y)]}.
+\]
+ਪਰ ਸਾਨੂੰ ਪਤਾ ਹੈ ਕਿ $\Prf[\Th{Q}](x,y)$ ਕੰਪਿਊਟੇਬਲ ਹੈ (ਅਸਲ ਵਿੱਚ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ), ਅਤੇ ਉੱਪਰਲੀ ਸ਼ਕਲ ਵਿੱਚ ਲਿਖਿਆ ਜਾ ਸਕਣ ਵਾਲਾ ਹਰੇਕ ਸਮੂਹ c.e. ਹੈ।
+
+ਇਸਨੂੰ ਸਭ ਤੋਂ ਔਖਾ c.e.\ ਸਮੂਹ (complete c.e. set) ਕਹਿਣਾ $K
+\leq_m Q$ ਕਹਿਣ ਦੇ ਸਮਤੁੱਲ ਹੈ, ਜਿੱਥੇ $K = \Setabs{x}{!A_x(x) \downarrow}$। ਸੋ ਦਿਖਾਈਏ ਕਿ $K$ ਨੂੰ $\Th{Q}$ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕਲੇਨੀ ਦਾ ਵਿਧੇਅ $T(e,x,s)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ, ਇਸ ਲਈ ਇਹ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਮਿਸਾਲ ਵਜੋਂ ਫ਼ਾਰਮੂਲੇ $!A_T$ ਨਾਲ। ਫਿਰ ਹਰੇਕ $x$ ਲਈ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+x \in K & \lif \lexists[s][T(x,x,s)] \\
+& \lif \lexists[s][(\Th{Q} \Proves !A_T(\num x,\num x, \num s))]
+  \\
+& \lif \Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)].
+\end{align*}
+ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ $\Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)]$, ਤਾਂ ਅਸਲ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ $n$ ਲਈ ਫ਼ਾਰਮੂਲਾ $!A_T(\num x,
+\num x, \num n)$ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਸੱਚ ਹੈ। ਹੁਣ, ਜੇਕਰ $T(x,x,n)$ ਝੂਠ ਹੁੰਦਾ, ਤਾਂ $\Th{Q}$ ਫ਼ਾਰਮੂਲਾ $\lnot !A_T(\num x, \num x, \num n)$ ਕੱਢਦਾ, ਕਿਉਂਕਿ $!A_T$ ਵਿਧੇਅ $T$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਪਰ ਫਿਰ $\Th{Q}$ ਇੱਕ ਝੂਠਾ ਫ਼ਾਰਮੂਲਾ ਕੱਢਦਾ ਹੈ, ਜੋ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਸੋ $T(x,x,n)$ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਸੱਚ ਹੈ, ਅਤੇ ਇਸ ਤੋਂ $!A_x(x) \downarrow$ ਨਿਕਲਦਾ ਹੈ।
+
+ਮੁੱਕਦੀ ਗੱਲ ਇਹ ਹੈ ਕਿ ਹਰੇਕ $x$ ਲਈ $x$, ਸਮੂਹ $K$ ਵਿੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Th{Q}$ ਵਾਕ $\lexists[s][T(\num x,\num x,s)]$ ਕੱਢਦਾ ਹੈ। ਸੋ $x$ ਨੂੰ ਵਾਕ $\lexists[s][T(\num x,
+  \num x, s)]$ (ਦੇ ਕੋਡ) ਵਿੱਚ ਬਦਲਣ ਵਾਲਾ ਫਲਨ $f$, ਸਮੂਹ $K$ ਦੀ ਸਿਧਾਂਤ $\Th{Q}$ ਵਿੱਚ ਰਿਡਕਸ਼ਨ ਹੈ।
+\end{proof}
+
+\end{document}

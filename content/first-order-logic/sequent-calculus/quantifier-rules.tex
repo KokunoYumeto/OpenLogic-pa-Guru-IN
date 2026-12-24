@@ -1,0 +1,78 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{seq}{qrl}
+
+\olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਨਿਯਮ}
+
+\subsection{$\lforall$ ਲਈ ਨਿਯਮ}
+
+\begin{defish}
+\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+ਨਿਯਮ \LeftR{\lforall} ਵਿੱਚ ਪਦ $t$ ਬੰਦ ਪਦ (closed term) ਹੈ, ਭਾਵ ਅਜਿਹਾ ਪਦ ਜਿਸ ਵਿੱਚ ਕੋਈ ਚਲ ਨਹੀਂ ਹੈ। ਨਿਯਮ \RightR{\lforall} ਵਿੱਚ $a$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ ਨਿਯਮ \RightR{\lforall} ਦੇ ਹੇਠਲੇ ਸੀਕਵੈਂਟ ਵਿੱਚ ਕਿਤੇ ਵੀ ਨਹੀਂ ਆਉਣਾ ਚਾਹੀਦਾ। ਅਸੀਂ $a$ ਨੂੰ \RightR{\forall} ਵਾਲੇ ਕਦਮ ਦਾ \emph{ਆਈਗਨ-ਚਲ} (eigenvariable) ਕਹਿੰਦੇ ਹਾਂ।\footnote{ਅਸੀਂ ``ਆਈਗਨ-ਚਲ'' ਸ਼ਬਦ ਵਰਤਦੇ ਹਾਂ, ਭਾਵੇਂ ਉੱਪਰਲੇ ਨਿਯਮ ਵਿੱਚ $a$ ਇੱਕ !!{constant} ਹੈ। ਇਸਦੇ ਕਾਰਨ ਇਤਿਹਾਸ ਨਾਲ ਜੁੜੇ ਹਨ।}
+
+\subsection{$\lexists$ ਲਈ ਨਿਯਮ}
+
+\begin{defish}
+\Axiom$ !A(a), \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][!A(x)], \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(t) $
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lexists[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+ਇੱਥੇ ਵੀ $t$ ਬੰਦ ਪਦ ਹੈ, ਅਤੇ $a$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ ਨਿਯਮ \LeftR{\lexists} ਦੇ ਹੇਠਲੇ ਸੀਕਵੈਂਟ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਅਸੀਂ $a$ ਨੂੰ \LeftR{\lexists} ਵਾਲੇ ਕਦਮ ਦਾ \emph{ਆਈਗਨ-ਚਲ} ਕਹਿੰਦੇ ਹਾਂ।
+
+ਆਈਗਨ-ਚਲ \RightR{\lforall} ਜਾਂ \LeftR{\lexists} ਵਾਲੇ ਕਦਮ ਦੇ ਹੇਠਲੇ ਸੀਕਵੈਂਟ ਵਿੱਚ ਨਾ ਆਵੇ, ਇਸ ਸ਼ਰਤ ਨੂੰ \emph{ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ} (eigenvariable condition) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{explain}
+ਲਿਖਣ ਦਾ ਤੈਅ ਤਰੀਕਾ ਯਾਦ ਕਰੋ: ਜੇ !![obl]{formula} $!A$ ਵਿੱਚ !!{variable}~$x$ ਮੁਕਤ ਹੈ, ਤਾਂ ਇਹ ਦੱਸਣ ਲਈ ਅਸੀਂ~$!A(x)$ ਲਿਖਦੇ ਹਾਂ। ਉਸੇ ਸੰਦਰਭ ਵਿੱਚ ਅਸੀਂ~$\Subst{!A}{t}{x}$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A(t)$ ਲਿਖਦੇ ਹਾਂ। ਸੋ ਅਸੀਂ ਨਿਯਮ \RightR{\lexists} ਇਸ ਤਰ੍ਹਾਂ ਵੀ ਲਿਖ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter \Delta, \Subst{!A}{t}{x}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
+\end{prooftree}
+ਧਿਆਨ ਦਿਓ ਕਿ ਪਦ $t$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਆ ਸਕਦਾ ਹੈ। ਜਿਵੇਂ, ਫ਼ਾਰਮੂਲਾ $!A$ ਸ਼ਾਇਦ~$\Atom{\Obj P}{t,x}$ ਹੋਵੇ। ਇਸ ਲਈ ਸੀਕਵੈਂਟ~$\Gamma \Sequent \Delta,
+\Atom{\Obj P}{t,t}$ ਤੋਂ $\Gamma \Sequent \Delta,
+\lexists[x][\Atom{\Obj P}{t,x}]$ ਕੱਢਣਾ ਨਿਯਮ~\RightR{\lexists} ਦੀ ਠੀਕ ਵਰਤੋਂ ਹੈ। ਅਧਾਰ ਵਿੱਚ ਪਦ~$t$ ਦੀਆਂ ਇੱਕ ਜਾਂ ਵੱਧ ਥਾਵਾਂ 'ਤੇ ਤੁਸੀਂ ਬੰਨ੍ਹਿਆ ਹੋਇਆ !!{variable}~$x$ ``ਰੱਖ'' ਸਕਦੇ ਹੋ। ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ ਹਰੇਕ ਥਾਂ 'ਤੇ ਰੱਖੋ। ਪਰ \RightR{\lforall} ਅਤੇ~\LeftR{\lexists} ਵਿੱਚ ਆਈਗਨ-ਚਲ ਦੀਆਂ ਸ਼ਰਤਾਂ ਮੁਤਾਬਕ !!{constant}~$a$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਨਹੀਂ ਆਉਣਾ ਚਾਹੀਦਾ। ਸੋ ਤੁਸੀਂ ਨਿਯਮ~$\RightR{\lforall}$ ਵਰਤ ਕੇ $\Gamma \Sequent \Delta, \Atom{\Obj P}{a,a}$ ਤੋਂ $\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਨਹੀਂ ਕੱਢ ਸਕਦੇ।
+\end{explain}
+
+\begin{explain}
+ਨਿਯਮਾਂ \RightR{\lexists} ਅਤੇ \LeftR{\lforall} ਵਿੱਚ ਪਦ~$t$ 'ਤੇ ਕੋਈ ਪਾਬੰਦੀ ਨਹੀਂ ਹੈ। ਦੂਜੇ ਪਾਸੇ, ਨਿਯਮਾਂ \LeftR{\lexists} ਅਤੇ \RightR{\lforall} ਵਿੱਚ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਇਹ ਹੈ ਕਿ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟ ਵਿੱਚ !!{constant}~$a$, ਫ਼ਾਰਮੂਲੇ~$!A(a)$ ਤੋਂ ਬਾਹਰ ਕਿਤੇ ਵੀ ਨਾ ਆਵੇ। ਇਹ ਸ਼ਰਤ ਪ੍ਰਣਾਲੀ ਦੇ ਭਰੋਸੇਯੋਗ ਹੋਣ ਲਈ ਜ਼ਰੂਰੀ ਹੈ, ਭਾਵ ਇਸ ਲਈ ਕਿ ਪ੍ਰਣਾਲੀ ਸਿਰਫ਼ ਵੈਧ ਸੀਕਵੈਂਟ ਹੀ ਕੱਢੇ। ਇਸ ਸ਼ਰਤ ਤੋਂ ਬਿਨਾਂ ਅਸੀਂ ਹੇਠਲੇ ਕਦਮ ਵੀ ਚੁੱਕ ਸਕਦੇ ਹੁੰਦੇ:
+\begin{prooftree}
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter !A(a)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+  \DisplayProof\bottomAlignProof
+  \qquad
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\RightR{\lforall}}
+  \UnaryInf$!A(a) \fCenter \lforall[x][!A(x)]$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+\end{prooftree}
+ਪਰ ਸੀਕਵੈਂਟ $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ ਵੈਧ ਨਹੀਂ ਹੈ।
+\end{explain}
+
+\end{document}

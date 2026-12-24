@@ -1,0 +1,81 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: rosser-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{inp}{ros}
+
+\olsection{ਰੌਸਰ ਦੀ ਥਿਊਰਮ}
+
+ਕੀ ਅਸੀਂ ਗੋਡਲ ਦੇ ਸਬੂਤ ਵਿੱਚ ``$\omega$-ਅਵਿਰੋਧੀ'' ਦੀ ਥਾਂ ਸਿਰਫ਼ ``ਅਵਿਰੋਧੀ'' ਰੱਖ ਕੇ ਹੋਰ ਮਜ਼ਬੂਤ ਨਤੀਜਾ ਲੈ ਸਕਦੇ ਹਾਂ? ਜਵਾਬ ਹੈ ``ਹਾਂ,'' ਰੌਸਰ ਦੀ ਲੱਭੀ ਇੱਕ ਜੁਗਤ ਨਾਲ। ਰੌਸਰ ਦੀ ਜੁਗਤ ਇਹ ਹੈ ਕਿ $\OProv[\Th{T}](y)$ ਦੀ ਥਾਂ !![obl]{derivability} ਦਾ ਇੱਕ ``ਬਦਲਿਆ ਹੋਇਆ'' ਵਿਧੇਅ $\ORProv_T(y)$ ਵਰਤੀਏ।
+
+\begin{thm}
+\ollabel{thm:rosser}
+ਮੰਨ ਲਓ $\Th{T}$ ਕੋਈ ਵੀ ਅਵਿਰੋਧੀ, !!{axiomatizable} ਸਿਧਾਂਤ ਹੈ ਜਿਸ ਵਿੱਚ $\Th{Q}$ ਸ਼ਾਮਲ ਹੈ। ਤਾਂ $\Th{T}$ ਪੂਰਨ ਨਹੀਂ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਯਾਦ ਕਰੋ ਕਿ $\OProv[\Th{T}](y)$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\lexists[x][\OPrf[\Th{T}](x,
+  y)]$ ਹੈ। ਇੱਥੇ $\OPrf[\Th{T}](x, y)$ ਇੱਕ ਫ਼ੈਸਲਾਯੋਗ ਸੰਬੰਧ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਇਹ ਸੰਬੰਧ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x$, ਗੋਡਲ ਸੰਖਿਆ~$y$ ਵਾਲੇ !![obl]{sentence} ਦੇ ਇੱਕ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ। ਜੇਕਰ $x$, ਗੋਡਲ ਸੰਖਿਆ~$y$ ਵਾਲੇ ਵਾਕ ਨੂੰ \emph{ਝੁਠਲਾਉਣ ਵਾਲੇ ਨਿਗਮਨ} (refutation) ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ, ਤਾਂ $x$ ਅਤੇ~$y$ ਵਿਚਕਾਰ ਜੋ ਸੰਬੰਧ ਬਣਦਾ ਹੈ, ਉਹ ਵੀ ਫ਼ੈਸਲਾਯੋਗ ਹੈ। ਮੰਨ ਲਓ $\fn{not}(x)$ ਉਹ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਫਲਨ ਹੈ ਜੋ ਇਹ ਕਰਦਾ ਹੈ: ਜੇਕਰ $x$ ਫ਼ਾਰਮੂਲੇ $!A$ ਦਾ ਕੋਡ ਹੈ, ਤਾਂ $\fn{not}(x)$, ਫ਼ਾਰਮੂਲੇ $\lnot
+!A$ ਦਾ ਕੋਡ ਹੈ। ਤਾਂ $\Refut[\Th{T}](x, y)$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Prf[\Th{T}](x, \fn{not}(y))$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਮੰਨ ਲਓ $\ORefut[\Th{T}](x, y)$ ਇਸਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਤਾਂ ਜੇਕਰ $\Th{T} \Proves \lnot !A$ ਅਤੇ $\delta$ ਉਸਦਾ !!{derivation} ਹੈ, ਤਾਂ $\Th{Q} \Proves
+\ORefut[\Th{T}](\gn{\delta}, \gn{!A})$। ਅਸੀਂ $\ORProv[\Th{T}](y)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿੰਦੇ ਹਾਂ:
+\[
+\lexists[x][(\OPrf[\Th{T}](x,y) \land \lforall[z][(z < x \lif \lnot
+  \ORefut[\Th{T}](z,y))])].
+\]
+ਮੋਟੇ ਤੌਰ 'ਤੇ, $\ORProv[\Th{T}](y)$ ਕਹਿੰਦਾ ਹੈ, ``ਸਿਧਾਂਤ $\Th{T}$ ਵਿੱਚ $y$ ਦਾ ਇੱਕ ਨਿਗਮਨ ਹੈ, ਅਤੇ~$y$ ਨੂੰ ਝੁਠਲਾਉਣ ਵਾਲਾ ਉਸ ਤੋਂ ਛੋਟਾ ਕੋਈ ਨਿਗਮਨ ਨਹੀਂ ਹੈ।'' ਜੇਕਰ $\Th{T}$ ਨੂੰ ਅਵਿਰੋਧੀ ਮੰਨੀਏ, ਤਾਂ $\ORProv[\Th{T}](y)$ ਉਹਨਾਂ ਹੀ ਸੰਖਿਆਵਾਂ ਲਈ ਸੱਚ ਹੈ ਜਿਹਨਾਂ ਲਈ $\OProv[\Th{T}](y)$ ਸੱਚ ਹੈ। ਪਰ $\Th{T}$ ਵਿੱਚ \emph{ਕੱਢੇ ਜਾ ਸਕਣ} ਦੇ ਪੱਖੋਂ ਦੋਹਾਂ ਦੇ ਗੁਣ ਵੱਖਰੇ ਹਨ (ਅਤੇ ਹੁਣ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਸੱਚ ਹੋਣ ਅਤੇ ਕੱਢੇ ਜਾ ਸਕਣ ਵਿੱਚ ਫ਼ਰਕ ਹੈ!)। ਜੇਕਰ $\Th{T}$ \emph{ਸਵੈ-ਵਿਰੋਧੀ} ਹੈ, ਤਾਂ ਦੋਵੇਂ ਇੱਕੋ ਸੰਖਿਆਵਾਂ ਲਈ ਲਾਗੂ \emph{ਨਹੀਂ} ਹੁੰਦੇ!{} ($\ORProv[\Th{T}](y)$ ਨੂੰ ਅਕਸਰ ``$y$ ਰੌਸਰ ਦੇ ਢੰਗ ਨਾਲ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ'' ਪੜ੍ਹਦੇ ਹਨ। ਜਿਵੇਂ ਹੁਣੇ ਦੇਖਿਆ, ਰੌਸਰ ਦੇ ਢੰਗ ਨਾਲ ਕੱਢਿਆ ਜਾ ਸਕਣਾ, ਕੱਢੇ ਜਾ ਸਕਣ ਦੀ ਕੋਈ ਖ਼ਾਸ ਕਿਸਮ ਨਹੀਂ ਹੈ---ਸਵੈ-ਵਿਰੋਧੀ ਸਿਧਾਂਤਾਂ ਵਿੱਚ ਅਜਿਹੇ !!{sentence}s ਹਨ ਜੋ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ ਪਰ ਰੌਸਰ ਦੇ ਢੰਗ ਨਾਲ ਨਹੀਂ। ਇਸ ਕਰਕੇ ਨਾਂ ਤੋਂ ਭੁਲੇਖਾ ਪੈ ਸਕਦਾ ਹੈ। ਭੁਲੇਖੇ ਤੋਂ ਬਚਣ ਲਈ ਤੁਸੀਂ ਇਸਨੂੰ ``$y$ ਵੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ'' ਪੜ੍ਹ ਸਕਦੇ ਹੋ।)
+
+ਸਥਿਰ-ਬਿੰਦੂ ਲੈਮੇ ਤੋਂ ਅਜਿਹਾ ਫ਼ਾਰਮੂਲਾ $!R_\Th{T}$ ਹੈ ਜਿਸ ਲਈ
+\begin{equation}
+  \Th{Q} \Proves !R_\Th{T} \liff \lnot \ORProv[\Th{T}](\gn{!R_\Th{T}}).
+  \ollabel{RT}
+\end{equation}
+\olref[1in]{thm:first-incompleteness} ਦੇ ਸਬੂਤ ਤੋਂ ਉਲਟ, ਇੱਥੇ ਸਾਡਾ ਦਾਅਵਾ ਹੈ ਕਿ ਜੇਕਰ $\Th{T}$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Th{T}$ ਨਾ ਤਾਂ $!R_\Th{T}$ ਕੱਢਦਾ ਹੈ, ਨਾ $\lnot !R_\Th{T}$। (ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਸਾਨੂੰ $\omega$-ਅਵਿਰੋਧੀ ਹੋਣ ਦੀ ਪਰਿਕਲਪਨਾ ਦੀ ਲੋੜ ਨਹੀਂ।)
+
+ਪਹਿਲਾਂ ਦਿਖਾਈਏ ਕਿ $\Th{T} \Proves/ !R_{\Th{T}}$। ਮੰਨ ਲਓ ਕਿ ਇਹ ਵਾਕ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਸੋ $T$ ਤੋਂ~$!R_{\Th{T}}$ ਦਾ ਇੱਕ !!{derivation} ਹੈ। ਮੰਨ ਲਓ $n$ ਉਸਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ। ਤਾਂ $\Th{Q} \Proves \OPrf[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, ਕਿਉਂਕਿ $\OPrf[\Th{T}]$, ਸਿਧਾਂਤ~$\Th{Q}$ ਵਿੱਚ $\Prf[\Th{T}]$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਨਾਲੇ, ਹਰੇਕ $k < n$ ਲਈ $k$, ਵਾਕ $\lnot !R_{\Th{T}}$ ਦੇ ਕਿਸੇ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਨਹੀਂ ਹੈ, ਕਿਉਂਕਿ $\Th{T}$ ਅਵਿਰੋਧੀ ਹੈ। ਸੋ ਹਰੇਕ $k < n$ ਲਈ $\Th{Q} \Proves \lnot
+\ORefut[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$। \olref[req][min]{lem:less-nsucc} ਤੋਂ $\Th{Q} \Proves \lforall[z][(z < \num{n} \lif \lnot \ORefut[\Th{T}](z,
+  \gn{!R_{\Th{T}}}))]$। ਇਸ ਲਈ
+\[
+\Th{Q} \Proves \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land \lforall[z][(z
+    < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
+\]
+ਪਰ ਇਹ ਤਾਂ $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$ ਹੀ ਹੈ। \olref{RT} ਤੋਂ $\Th{Q}
+\Proves \lnot !R_{\Th{T}}$। ਕਿਉਂਕਿ $\Th{T}$ ਵਿੱਚ $\Th{Q}$ ਸ਼ਾਮਲ ਹੈ, ਇਸ ਲਈ $\Th{T}
+\Proves \lnot !R_{\Th{T}}$ ਵੀ। ਅਸੀਂ ਮੰਨਿਆ ਹੈ ਕਿ $\Th{T} \Proves !R_{\Th{T}}$, ਇਸ ਲਈ $\Th{T}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇਗਾ, ਜੋ ਥਿਊਰਮ ਦੀ ਪਰਿਕਲਪਨਾ ਦੇ ਉਲਟ ਹੈ।
+
+ਹੁਣ ਦਿਖਾਈਏ ਕਿ $\Th{T} \Proves/ \lnot !R_{\Th{T}}$। ਫਿਰ ਮੰਨ ਲਓ ਕਿ ਇਹ ਵਾਕ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਅਤੇ $n$, ਵਾਕ~$\lnot !R_{\Th{T}}$ ਦੇ ਇੱਕ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ। ਤਾਂ $\Refut[\Th{T}](n, \Gn{!R_{\Th{T}}})$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਅਤੇ ਕਿਉਂਕਿ $\ORefut[\Th{T}]$, ਸਿਧਾਂਤ $\Th{Q}$ ਵਿੱਚ $\Refut[\Th{T}]$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ $\Th{Q} \Proves
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$। ਅਸੀਂ ਫਿਰ ਦਿਖਾਵਾਂਗੇ ਕਿ $\Th{T}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇਗਾ, ਕਿਉਂਕਿ ਉਹ~$!R_{\Th{T}}$ ਵੀ ਕੱਢ ਸਕੇਗਾ। ਕਿਉਂਕਿ
+\begin{align*}
+\Th{Q} & \Proves !R_{\Th{T}} \liff \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}), 
+\intertext{ਅਤੇ ਕਿਉਂਕਿ $\Th{T}$ ਵਿੱਚ~$\Th{Q}$ ਸ਼ਾਮਲ ਹੈ, ਇਸ ਲਈ ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ}
+\Th{Q} & \Proves \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}).
+\end{align*}
+!!{sentence} $\lnot
+\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$, ਭਾਵ
+\begin{align*}
+  \lnot & \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land
+    \lforall[z][(z < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
+  \intertext{ਇਸਦੇ ਤਾਰਕਿਕ ਤੌਰ 'ਤੇ ਸਮਤੁੱਲ ਹੈ:}
+  & \lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
+    \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
+\end{align*}
+ਅਸੀਂ ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਤਰਕ ਦੀ ਵਰਤੋਂ ਕਰਾਂਗੇ, ਅਤੇ ਇਸ ਬਾਰੇ ਤੱਥ ਵਰਤਾਂਗੇ ਕਿ $\Th{Q}$ ਕੀ ਕੱਢਦਾ ਹੈ। ਕੋਈ ਵੀ $x$ ਲਓ ਅਤੇ ਮੰਨ ਲਓ ਕਿ $\OPrf[\Th{T}](x,
+\gn{!R_{\Th{T}}})$। ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਜਾਣਦੇ ਹਾਂ ਕਿ $\Th{T} \Proves/ !R_{\Th{T}}$, ਇਸ ਲਈ ਹਰੇਕ $k$ ਲਈ $\Th{Q} \Proves \lnot \OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$। ਇਸ ਤੋਂ ਹਰੇਕ $k$ ਲਈ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\eq/[x][\num{k}]$। ਖ਼ਾਸ ਕਰਕੇ, ਸਾਨੂੰ (a) $\eq/[x][\num{n}]$ ਮਿਲਦਾ ਹੈ। ਸਾਨੂੰ $\lnot(\eq[x][\num{0}]
+\lor \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n-1}])$ ਵੀ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ \olref[req][min]{lem:less-nsucc} ਤੋਂ (b) $\lnot(x < \num{n})$। \olref[req][min]{lem:trichotomy} ਤੋਂ $\num{n} < x$। ਕਿਉਂਕਿ $\Th{Q} \Proves
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, ਇਸ ਲਈ ਸਾਨੂੰ $\num{n} < x \land
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਉਸ ਤੋਂ $\lexists[z][(z < x
+\land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))]$। ਕਿਉਂਕਿ ਅਸੀਂ $x$ 'ਤੇ ਕੋਈ ਪਾਬੰਦੀ ਨਹੀਂ ਲਾਈ ਸੀ, ਇਸ ਲਈ ਸਾਨੂੰ ਹੇਠਲਾ ਵਾਕ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ:
+\[
+\lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
+  \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
+\]
+\end{proof}
+
+\begin{prob}
+ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਦੋ ਸਮੂਹਾਂ $A$ ਅਤੇ $B$ ਨੂੰ \emph{ਕੰਪਿਊਟੇਬਲ ਢੰਗ ਨਾਲ ਵੱਖ ਨਾ ਕੀਤੇ ਜਾ ਸਕਣ ਵਾਲੇ} (computably inseparable) ਕਹਿੰਦੇ ਹਨ ਜੇਕਰ ਅਜਿਹਾ ਕੋਈ !!{decidable} ਸਮੂਹ~$X$ ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ $A \subseteq X$ ਅਤੇ $B \subseteq \Complement{X}$ ($\Complement{X}$ ਸਮੂਹ~$X$ ਦਾ ਪੂਰਕ ਹੈ, ਭਾਵ $\Nat \setminus X$)। ਮੰਨ ਲਓ $\Th{T}$ ਇੱਕ ਅਵਿਰੋਧੀ, !!{axiomatizable} ਸਿਧਾਂਤ ਹੈ ਜਿਸ ਵਿੱਚ $\Th{Q}$ ਸ਼ਾਮਲ ਹੈ। ਮੰਨ ਲਓ $A$ ਉਹਨਾਂ !![obl]{sentence}s ਦੀਆਂ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜੋ $\Th{T}$ ਵਿੱਚ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ, ਅਤੇ $B$ ਉਹਨਾਂ ਵਾਕਾਂ ਦੀਆਂ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ ਹੈ ਜੋ $\Th{T}$ ਵਿੱਚ ਝੁਠਲਾਏ ਜਾ ਸਕਦੇ ਹਨ। ਸਿੱਧ ਕਰੋ ਕਿ $A$ ਅਤੇ~$B$ ਨੂੰ ਕੰਪਿਊਟੇਬਲ ਢੰਗ ਨਾਲ ਵੱਖ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,99 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: free-vars-sentences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{fvs}
+
+\olsection{ਮੁਕਤ \printtoken{P}{variable} ਅਤੇ \printtoken{P}{sentence}}
+
+\begin{defn}[!![obl]{variable} ਦੀਆਂ ਮੁਕਤ ਥਾਵਾਂ]
+\ollabel{defn:free-occ}
+ਕਿਸੇ !![obl]{formula} ਵਿੱਚ !![obl]{variable} ਦੀਆਂ \emph{ਮੁਕਤ} ਥਾਵਾਂ
+(free occurrences) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\item \indcase*{!A}{$!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ}{$\indfrm$ ਵਿੱਚ
+  !![obl]{variable}s ਦੀਆਂ ਸਾਰੀਆਂ ਥਾਵਾਂ ਮੁਕਤ ਹਨ।}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ ਵਿੱਚ !![obl]{variable}s ਦੀਆਂ
+  ਮੁਕਤ ਥਾਵਾਂ ਠੀਕ ਉਹੀ ਹਨ ਜਿਹੜੀਆਂ $!B$ ਵਿੱਚ ਮੁਕਤ ਹਨ।}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ ਵਿੱਚ !![obl]{variable}s ਦੀਆਂ
+  ਮੁਕਤ ਥਾਵਾਂ ਉਹ ਹਨ ਜੋ $!B$ ਵਿੱਚ ਮੁਕਤ ਹਨ ਅਤੇ ਉਹ ਵੀ ਜੋ~$!C$ ਵਿੱਚ ਮੁਕਤ ਹਨ।}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{ਚਲ~$x$ ਦੀਆਂ ਥਾਵਾਂ ਤੋਂ ਬਿਨਾਂ,
+  !![obl]{variable}s ਦੀਆਂ ਜਿਹੜੀਆਂ ਥਾਵਾਂ~$!B$ ਵਿੱਚ ਮੁਕਤ ਹਨ, ਉਹ ਸਾਰੀਆਂ
+  $\indfrm$ ਵਿੱਚ ਮੁਕਤ ਹਨ।}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{ਚਲ~$x$ ਦੀਆਂ ਥਾਵਾਂ ਤੋਂ ਬਿਨਾਂ,
+  !![obl]{variable}s ਦੀਆਂ ਜਿਹੜੀਆਂ ਥਾਵਾਂ~$!B$ ਵਿੱਚ ਮੁਕਤ ਹਨ, ਉਹ ਸਾਰੀਆਂ
+  $\indfrm$ ਵਿੱਚ ਮੁਕਤ ਹਨ।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ]
+ਜੇਕਰ ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਕਿਸੇ !![obl]{variable} ਦੀ ਕੋਈ ਥਾਂ ਮੁਕਤ ਨਹੀਂ ਹੈ,
+ਤਾਂ ਉਸ ਥਾਂ ਨੂੰ \emph{ਬੰਨ੍ਹੀ ਹੋਈ} (bound) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{prob}
+\olref[fol][syn][fvs]{defn:free-occ} ਵਾਂਗ ਚਲਾਂ ਦੀਆਂ ਬੰਨ੍ਹੀਆਂ ਹੋਈਆਂ ਥਾਵਾਂ
+ਦੀ ਆਗਮਨ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ ਦਿਓ।
+\end{prob}
+
+\begin{defn}[ਘੇਰਾ]
+\iftag{prvAll}{ਜੇਕਰ ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਉਪ-ਫ਼ਾਰਮੂਲਾ $\lforall[x][!B]$ ਕਿਸੇ
+  ਥਾਂ ਆਵੇ, ਤਾਂ~$!A$ ਵਿੱਚ ਫ਼ਾਰਮੂਲੇ~$!B$ ਦੀ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਥਾਂ ਨੂੰ
+  ਪਰਿਮਾਣਵਾਚਕ~$\lforall[x]$ ਦੀ ਉਸੇ ਥਾਂ ਦਾ \emph{ਘੇਰਾ} (scope) ਕਹਿੰਦੇ ਹਨ।
+  \iftag{prvEx}{$\lexists[x]$ ਲਈ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ।}{}}{ਜੇਕਰ
+  ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਉਪ-ਫ਼ਾਰਮੂਲਾ $\lexists[x][!B]$ ਕਿਸੇ ਥਾਂ ਆਵੇ,
+  ਤਾਂ~$!A$ ਵਿੱਚ ਫ਼ਾਰਮੂਲੇ~$!B$ ਦੀ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਥਾਂ ਨੂੰ
+  ਪਰਿਮਾਣਵਾਚਕ~$\lexists[x]$ ਦੀ ਉਸੇ ਥਾਂ ਦਾ \emph{ਘੇਰਾ} (scope) ਕਹਿੰਦੇ ਹਨ।}
+
+ਜੇਕਰ ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਪਰਿਮਾਣਵਾਚਕ
+\iftag{prvAll}{$\lforall[x]$\iftag{prvEx}{ ਜਾਂ
+    $\lexists[x]$}{}}{$\lexists[x]$} ਦੀ ਕਿਸੇ ਥਾਂ ਦਾ ਘੇਰਾ $!B$ ਹੋਵੇ,
+ਤਾਂ ਚਲ $x$ ਦੀਆਂ ਜਿਹੜੀਆਂ ਥਾਵਾਂ~$!B$ ਵਿੱਚ ਮੁਕਤ ਹਨ, ਉਹ
+\iftag{prvAll}{$\lforall[x][!B]$\iftag{prvEx}{ ਅਤੇ
+$\lexists[x][!B]$}{}}{$\lexists[x][!B]$} ਵਿੱਚ ਬੰਨ੍ਹੀਆਂ ਹੋਈਆਂ ਹਨ।
+ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਇਹ ਥਾਵਾਂ \emph{ਪਰਿਮਾਣਵਾਚਕ ਦੀ ਉਸ ਥਾਂ ਨਾਲ ਬੰਨ੍ਹੀਆਂ ਹੋਈਆਂ ਹਨ}
+(bound by)।
+\end{defn}
+
+\begin{ex}
+ਹੇਠਲਾ ਫ਼ਾਰਮੂਲਾ ਦੇਖੋ:
+\[
+\lexists[\Obj v_0][\underbrace{\Atom{\Obj A^2_0}{\Obj v_0,\Obj v_1}}_{!B}] 
+\]
+$!B$ ਨਾਲ ਪਰਿਮਾਣਵਾਚਕ $\lexists[\Obj v_0]$ ਦਾ ਘੇਰਾ ਦਿਖਾਇਆ ਹੈ।
+ਇਹ ਪਰਿਮਾਣਵਾਚਕ $!B$ ਵਿੱਚ ਚਲ $\Obj v_0$ ਦੀ ਥਾਂ ਨੂੰ ਬੰਨ੍ਹਦਾ ਹੈ, ਪਰ ਚਲ
+$\Obj v_1$ ਦੀ ਥਾਂ ਨੂੰ ਨਹੀਂ ਬੰਨ੍ਹਦਾ। ਸੋ ਇਸ ਸਥਿਤੀ ਵਿੱਚ $\Obj v_1$ ਮੁਕਤ ਚਲ ਹੈ।
+
+
+ਹੁਣ ਅਸੀਂ ਦੇਖ ਸਕਦੇ ਹਾਂ ਕਿ ਇਸ ਤੋਂ ਵੱਧ ਪੇਚੀਦਾ ਇੱਕ !![obl]{formula}~$!A$ ਵਿੱਚ
+ਇਹ ਗੱਲ ਕਿਵੇਂ ਚੱਲਦੀ ਹੈ:
+\[
+\lforall[\Obj v_0][\underbrace{(\Atom{\Obj A^1_0}{\Obj v_0} \lif
+    \Atom{\Obj A^2_0}{\Obj v_0, \Obj v_1})}_{!B}] \lif \lexists[\Obj
+  v_1][\underbrace{(\Atom{\Obj A^2_1}{\Obj v_0, \Obj v_1} \lor \lforall[\Obj v_0][\overbrace{\lnot \Atom{\Obj A^1_1}{\Obj v_0}}^{!D}])}_{!C}]
+\]
+$!B$ ਪਹਿਲੇ $\lforall[\Obj v_0]$ ਦਾ ਘੇਰਾ ਹੈ, $!C$ ਪਰਿਮਾਣਵਾਚਕ
+$\lexists[\Obj v_1]$ ਦਾ ਘੇਰਾ ਹੈ, ਅਤੇ $!D$ ਦੂਜੇ $\lforall[\Obj v_0]$
+ਦਾ ਘੇਰਾ ਹੈ। ਪਹਿਲਾ $\lforall[\Obj v_0]$, ਫ਼ਾਰਮੂਲੇ~$!B$ ਵਿੱਚ ਚਲ
+$\Obj v_0$ ਦੀਆਂ ਥਾਵਾਂ ਨੂੰ ਬੰਨ੍ਹਦਾ ਹੈ। ਪਰਿਮਾਣਵਾਚਕ $\lexists[\Obj v_1]$,
+ਫ਼ਾਰਮੂਲੇ $!C$ ਵਿੱਚ ਚਲ $\Obj v_1$ ਦੀ ਥਾਂ ਨੂੰ ਬੰਨ੍ਹਦਾ ਹੈ, ਅਤੇ ਦੂਜਾ
+$\lforall[\Obj v_0]$, ਫ਼ਾਰਮੂਲੇ~$!D$ ਵਿੱਚ ਚਲ $\Obj v_0$ ਦੀ ਥਾਂ ਨੂੰ
+ਬੰਨ੍ਹਦਾ ਹੈ। ਚਲ $\Obj v_1$ ਦੀ ਪਹਿਲੀ ਥਾਂ ਅਤੇ ਚਲ $\Obj v_0$ ਦੀ ਚੌਥੀ ਥਾਂ
+ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਮੁਕਤ ਹਨ। ਚਲ $\Obj v_0$ ਦੀ ਆਖ਼ਰੀ ਥਾਂ $!D$ ਵਿੱਚ
+ਮੁਕਤ ਹੈ, ਪਰ $!C$ ਅਤੇ~$!A$ ਵਿੱਚ ਬੰਨ੍ਹੀ ਹੋਈ ਹੈ।
+\end{ex}
+
+\begin{defn}[ਵਾਕ]
+!![obl]{formula}~$!A$ ਨੂੰ \article{sentence} \emph{!!{sentence}} (sentence)
+ਕਹਿੰਦੇ ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸ ਵਿੱਚ ਕਿਸੇ ਵੀ !![obl]{variable} ਦੀ ਕੋਈ ਮੁਕਤ ਥਾਂ ਨਾ ਹੋਵੇ।
+\end{defn}
+
+\end{document}

@@ -1,0 +1,96 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pl}{prp}{com}
+
+\olsection{ਕਥਨ-ਤਰਕ ਦੀ ਪੂਰਨਤਾ}
+
+\begin{defn}
+\ollabel{def:MaxCon}
+!![obl]{formula}s ਦੇ ਸਮੂਹ $\Gamma$ ਨੂੰ \emph{ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ} (maximally consistent) ਕਹਿੰਦੇ ਹਾਂ, ਜੇਕਰ ਉਹ ਅਵਿਰੋਧੀ ਹੋਵੇ ਅਤੇ ਇਹ ਸ਼ਰਤ ਵੀ ਪੂਰੀ ਹੋਵੇ: ਹਰੇਕ ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਲਈ, ਜੇਕਰ $\Gamma
+\subseteq \Delta$, ਤਾਂ $\Gamma = \Delta$।
+\end{defn}
+
+\begin{lem}[ਸੱਚ ਦਾ ਲੈਮਾ]
+  \ollabel{lem:truth}
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ; ਤਾਂ:
+\begin{enumerate}
+\item \ollabel{lem:truth-1} $!A \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\lnot !A
+  \notin \Gamma$;
+\item \ollabel{lem:truth-2} $\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma$;
+\item \ollabel{lem:truth-3} $!A \lif !B \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!A \notin \Gamma$ ਜਾਂ $!B \in \Gamma$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\begin{enumerate}
+\item ਮੰਨ ਲਓ ਕਿ $!A \in \Gamma$। ਜੇਕਰ $\lnot !A \in \Gamma$ ਵੀ ਹੋਵੇ, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਅਤੇ ਜੇਕਰ $\Gamma$ ਵਿੱਚ ਨਾ ਤਾਂ $!A$ ਹੋਵੇ, ਨਾ $\lnot!A$, ਤਾਂ \olref[pl][axd][prv]{prop:provability-exhaustive} ਤੋਂ $\Gamma\cup\{!A\}$ ਅਤੇ $\Gamma \cup \{\lnot !A\}$ ਵਿੱਚੋਂ ਇੱਕ ਅਵਿਰੋਧੀ ਹੈ, ਜਿਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\Gamma$ ਮੈਕਸੀਮਲ ਨਹੀਂ ਹੈ। ਦੂਜੀ ਦਿਸ਼ਾ ਦਾ ਸਬੂਤ ਇਸੇ ਤਰ੍ਹਾਂ ਚੱਲਦਾ ਹੈ।
+\item ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ ਸਪਸ਼ਟ ਹੈ ਕਿ $\Gamma \Proves !A$। ਹੁਣ ਦੂਜੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$। ਜੇਕਰ $!A \notin \Gamma$, ਤਾਂ \olref{lem:truth-1} ਤੋਂ $\lnot !A \in \Gamma$। ਸੋ $\Gamma \Proves
+  !A$ ਅਤੇ $\Gamma \Proves \lnot !A$, ਜੋ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+\item ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{enumerate}
+\end{proof}
+
+\olref{lem:truth}\olref{lem:truth-2} ਦੀ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵਾਲੀ ਦਿਸ਼ਾ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ $\Gamma$ \emph{ਨਿਗਮਨ ਲਈ ਬੰਦ} (deductively closed) ਹੈ, ਭਾਵ ਹਰੇਕ~$!A$ ਲਈ, ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $!A
+\in \Gamma$।
+
+\begin{prob}
+  \olref{lem:truth} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{thm}[ਪੂਰਨਤਾ]
+\ollabel{thm:completeness}
+ਜੇਕਰ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $!A_0$, $!A_1$,~\dots{} ਭਾਸ਼ਾ ਦੇ ਸਾਰੇ !![obl]{formula}s ਦੀ ਪੂਰੀ ਸੂਚੀ ਹੈ। ਅਸੀਂ !![obl]{formula}s ਦੇ ਸਮੂਹਾਂ $\Gamma_0$, $\Gamma_1$,~\dots{} ਦਾ ਇੱਕ ਵਧਦਾ ਅਨੁਕ੍ਰਮ ਰਿਕਰਸ਼ਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਉਂਦੇ ਹਾਂ:
+\begin{align*}
+\Gamma_0 & = \Gamma\\
+\Gamma_{n+1} &  =
+\begin{cases}
+  \Gamma_n \cup \{!A_n\} & \text{ਜੇਕਰ $\Gamma_n \cup \{!A_n\}$ ਅਵਿਰੋਧੀ ਹੈ;}\\
+  \Gamma_n \cup \{\lnot !A_n\} & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}.
+\end{cases}
+\end{align*}
+ਫਿਰ ਅਸੀਂ ਇਹ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ:
+\[
+\Gamma^* = \bigcup_{0\le n}\Gamma_n.
+\]
+ਹੁਣ ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ ਵਾਰੀ-ਵਾਰੀ ਇਹ ਗੱਲਾਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ:
+\begin{enumerate}
+\item ਹਰੇਕ $n$ ਲਈ ਸਮੂਹ $\Gamma_n$ ਅਵਿਰੋਧੀ ਹੈ ($n$ 'ਤੇ ਆਗਮਨ ਨਾਲ, \olref[pl][axd][prv]{prop:provability-exhaustive} ਵਰਤ ਕੇ);
+\item $\Gamma^*$ ਅਵਿਰੋਧੀ ਹੈ;
+\item $\Gamma^*$ ਮੈਕਸੀਮਲ ਹੈ।
+\end{enumerate}
+ਫਿਰ ਅਸੀਂ ਮੁੱਲ-ਵੰਡ $v$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿੰਦੇ ਹਾਂ: $v(p_i) = \True$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $p_i \in \Gamma^*$। ਫਿਰ $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਵੱਧ ਗੁੰਝਲਦਾਰ !![obl]{sentence}s ਲਈ ਵੀ $\Gamma^*$ ਦਾ ਮੈਂਬਰ ਹੋਣਾ ਅਤੇ $v$ ਮੁਤਾਬਕ ਸੱਚ ਹੋਣਾ ਇੱਕੋ ਗੱਲ ਹੈ: $\overline{v}(!A) = \True$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma^*$। ਖ਼ਾਸ ਕਰਕੇ, $v$ ਸਮੂਹ $\Gamma^*$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਅਤੇ ਕਿਉਂਕਿ $\Gamma \subseteq \Gamma^*$, ਇਸ ਲਈ $\Gamma$ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+\end{proof}
+
+\begin{cor}
+ਜੇਕਰ $\Gamma \Entails !A$, ਤਾਂ $\Gamma \Proves !A$।
+\end{cor}
+
+\begin{proof}
+ਜੇਕਰ $\Gamma\Proves/ !A$, ਤਾਂ \olref[pl][axd][prv]{prop:prov-incons} ਤੋਂ $\Gamma \cup \{\lnot !A\}$ ਅਵਿਰੋਧੀ ਹੈ। ਇਸ ਲਈ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਤੋਂ $\Gamma \cup
+\{\lnot !A\}$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਅਤੇ $\Gamma \Entails/ !A$।
+\end{proof}
+
+\begin{prop}[ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ]
+\ollabel{prop:compactness}
+$\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma$ ਦਾ ਹਰੇਕ \emph{ਸੀਮਿਤ} ਉਪ-ਸਮੂਹ $\Gamma_0$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+$\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma$ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਅਤੇ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma$ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{proof}
+
+\begin{cor}
+$\Gamma \Entails !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma$ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0$ ਲਈ $\Gamma_0 \Entails !A$।
+\end{cor}
+
+\end{document}

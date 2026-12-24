@@ -1,0 +1,131 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\begin{editorial}
+  ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਲਈ ਕੱਢੇ ਜਾ ਸਕਣ ਦੇ ਸੰਬੰਧ ਅਤੇ ਅਵਿਰੋਧੀ ਹੋਣ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਇਕੱਠੀਆਂ ਕੀਤੀਆਂ ਗਈਆਂ ਹਨ।
+\end{editorial}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{seq}{ptn}}
+      {\olfileid[pa]{pl}{seq}{ptn}}
+
+\olsection{ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ}
+
+\begin{explain}
+ਜਿਵੇਂ ਅਸੀਂ ਅਰਥਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਕਈ ਅਹਿਮ ਗੱਲਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਸੀ (ਵੈਧਤਾ, ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣਾ ਅਤੇ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣਾ), ਉਵੇਂ ਹੀ ਹੁਣ ਉਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ \emph{ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ} (proof-theoretic notions) ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ। ਇਹਨਾਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਲਈ ਅਸੀਂ ਇਹ ਨਹੀਂ ਦੇਖਦੇ ਕਿ !![obl]{structure}s ਵਿੱਚ !!{sentence}s ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ ਜਾਂ ਨਹੀਂ। ਇਸਦੀ ਥਾਂ ਅਸੀਂ ਖ਼ਾਸ ਸੀਕਵੈਂਟਾਂ ਦੇ !![obl]{derivability} ਜਾਂ !![obl]{nonderivability} ਤੋਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦਿੰਦੇ ਹਾਂ। ਇੱਕ ਅਹਿਮ ਖੋਜ ਇਹ ਸੀ ਕਿ ਇਹ ਗੱਲਾਂ ਆਪੋ ਵਿੱਚ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ। ਇਹੀ ਮੇਲ \emph{ਭਰੋਸੇਯੋਗਤਾ} ਅਤੇ \emph{ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ} (soundness and completeness theorem) ਵਿੱਚ ਦੱਸਿਆ ਗਿਆ ਹੈ।
+\end{explain}
+
+\begin{defn}[ਥਿਊਰਮਾਂ]
+ਜੇਕਰ~$\Log{LK}$ ਵਿੱਚ ਸੀਕਵੈਂਟ $\quad \Sequent !A$ ਦਾ !!{derivation} ਹੋਵੇ, ਤਾਂ !!{sentence}~$!A$ ਨੂੰ \emph{ਥਿਊਰਮ} (theorem) ਕਹਿੰਦੇ ਹਨ। ਜੇਕਰ ਵਾਕ $!A$ ਥਿਊਰਮ ਹੈ, ਤਾਂ ਅਸੀਂ $\Proves
+!A$ ਲਿਖਦੇ ਹਾਂ, ਅਤੇ ਜੇਕਰ ਉਹ ਥਿਊਰਮ ਨਹੀਂ ਹੈ, ਤਾਂ $\Proves/ !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}[!!{derivability}]
+$\Gamma \Proves !A$ ਦਾ ਮਤਲਬ ਹੈ ਕਿ !!{sentence}~$!A$, !![obl]{sentence}s ਦੇ ਸਮੂਹ~$\Gamma$ ਤੋਂ \emph{!!{derivable}} ਹੈ (derivable from)। ਇਸਦੀ ਜ਼ਰੂਰੀ ਅਤੇ ਕਾਫ਼ੀ ਸ਼ਰਤ ਇਹ ਹੈ ਕਿ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Gamma_0 \subseteq \Gamma$ ਅਤੇ ਉਸ ਵਿਚਲੇ !![obl]{sentence}s ਦਾ ਅਜਿਹਾ ਅਨੁਕ੍ਰਮ $\Gamma_0'$ ਹੋਵੇ ਕਿ $\Log{LK}$ ਸੀਕਵੈਂਟ $\Gamma_0' \Sequent !A$ !!{derive}s। ਜੇਕਰ ਵਾਕ $!A$ ਸਮੂਹ $\Gamma$ ਤੋਂ ਨਹੀਂ !!{derivable}, ਤਾਂ ਅਸੀਂ $\Gamma \Proves/ !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ, ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਅਤੇ ਥਾਂ ਬਦਲਣ ਦੇ ਨਿਯਮਾਂ ਕਰਕੇ ਅਨੁਕ੍ਰਮ~$\Gamma_0'$ ਵਿੱਚ ਨਾ ਤਾਂ !![obl]{sentence}s ਦੇ ਕ੍ਰਮ ਨਾਲ ਫ਼ਰਕ ਪੈਂਦਾ ਹੈ, ਨਾ ਉਹਨਾਂ ਦੀ ਗਿਣਤੀ ਨਾਲ। ਜੇ ਸੀਕਵੈਂਟ $\Gamma_0' \Sequent !A$ !!{derivable} ਹੈ, ਤਾਂ ਸੀਕਵੈਂਟ $\Gamma_0'' \Sequent !A$ ਵੀ !!{derivable} ਹੈ, ਜੇ ਅਨੁਕ੍ਰਮ $\Gamma_0''$ ਵਿੱਚ ਉਹੀ !!{sentence}s ਹੋਣ ਜੋ~$\Gamma_0'$ ਵਿੱਚ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇ $\Gamma_0 = \{!B, !C\}$, ਤਾਂ $\Gamma_0' = \tuple{!B, !B, !C}$ ਅਤੇ $\Gamma_0'' =
+\tuple{!C, !C, !B}$ ਦੋਵੇਂ ਅਜਿਹੇ ਅਨੁਕ੍ਰਮ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਸਿਰਫ਼~$\Gamma_0$ ਵਿਚਲੇ !!{sentence}s ਹਨ। ਜੇ ਇੱਕ ਅਨੁਕ੍ਰਮ ਵਾਲਾ ਸੀਕਵੈਂਟ !!{derivable} ਹੈ, ਤਾਂ ਦੂਜੇ ਵਾਲਾ ਵੀ !!{derivable} ਹੈ, ਜਿਵੇਂ:
+\begin{prooftree}
+  \AxiomC{}
+  \Deduce$!B, !B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Exchange}}
+  \UnaryInf$!C, !B \fCenter !A$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!C, !C, !B \fCenter !A$
+\end{prooftree}
+ਹੁਣ ਤੋਂ ਜੇ $\Gamma_0$, !![obl]{sentence}s ਦਾ ਸੀਮਿਤ ਸਮੂਹ ਹੈ, ਤਾਂ $\Gamma_0 \Sequent !A$ ਨਾਲ ਅਸੀਂ ਅਜਿਹਾ ਕੋਈ ਵੀ ਸੀਕਵੈਂਟ ਸਮਝਾਂਗੇ ਜਿਸਦਾ ਖੱਬਾ ਹਿੱਸਾ~$\Gamma_0$ ਵਿਚਲੇ !![obl]{sentence}s ਦਾ ਅਨੁਕ੍ਰਮ ਹੋਵੇ। ਜਿੱਥੇ ਲੋੜ ਹੋਵੇਗੀ, ਉੱਥੇ ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ, ਥਾਂ ਬਦਲਣ ਅਤੇ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦੇ ਕਦਮ ਲਿਖੇ ਬਿਨਾਂ ਹੀ ਸ਼ਾਮਲ ਮੰਨਾਂਗੇ।
+
+\begin{defn}[ਅਵਿਰੋਧੀ ਹੋਣਾ]
+ਵਾਕਾਂ ਦਾ ਸਮੂਹ~$\Gamma$ \emph{ਸਵੈ-ਵਿਰੋਧੀ} (inconsistent) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Gamma_0 \subseteq \Gamma$ ਹੋਵੇ ਕਿ $\Log{LK}$ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent \quad$ !!{derive}s। ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਨਹੀਂ, ਭਾਵ ਜੇਕਰ ਕਿਸੇ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਲਈ $\Log{LK}$ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent \quad$ ਨਹੀਂ ਕੱਢਦਾ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਸਮੂਹ \emph{ਅਵਿਰੋਧੀ} (consistent) ਹੈ।
+\end{defn}
+
+\begin{prop}[ਨਿੱਜਵਾਚਕ ਹੋਣਾ]
+\ollabel{prop:reflexivity}
+ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\Gamma \Proves !A$।
+\end{prop}
+
+\begin{proof}
+ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ $!A \Sequent !A$ !!{derivable} ਹੈ, ਅਤੇ $\{!A\}
+\subseteq \Gamma$।
+\end{proof}
+  
+\begin{prop}[ਨਾ ਘਟਣ ਦਾ ਗੁਣ]
+\ollabel{prop:monotonicity}
+ਜੇਕਰ $\Gamma \subseteq \Delta$ ਅਤੇ $\Gamma \Proves !A$, ਤਾਂ $\Delta
+\Proves !A$।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$, ਭਾਵ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0
+\subseteq \Gamma$ ਹੈ ਜਿਸ ਲਈ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ !!{derivable} ਹੈ। ਕਿਉਂਕਿ $\Gamma \subseteq \Delta$, ਇਸ ਲਈ $\Gamma_0$, ਸਮੂਹ~$\Delta$ ਦਾ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਸੀਕਵੈਂਟ $\Gamma_0
+\Sequent !A$ ਦਾ !!{derivation} ਇਹ ਵੀ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\Delta \Proves !A$।
+\end{proof}
+
+\begin{prop}[ਸਕਰਮਕ ਹੋਣਾ]
+\ollabel{prop:transitivity}
+ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\{!A\} \cup \Delta \Proves
+!B$, ਤਾਂ $\Gamma \cup \Delta \Proves !B$।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਹੈ ਕਿ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent !A$ ਦਾ ਇੱਕ !!{derivation}~$\pi_0$ ਹੈ। ਜੇਕਰ $\{!A\}
+\cup \Delta \Proves !B$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Delta_0
+\subseteq \Delta$ ਲਈ ਸੀਕਵੈਂਟ $!A, \Delta_0
+\Sequent !B$ ਦਾ ਇੱਕ !!{derivation}~$\pi_1$ ਹੈ। ਇਹ !!{derivation} ਦੇਖੋ:
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_0$}
+  \Deduce$\Gamma_0 \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!A, \Delta_0 \fCenter !B$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
+\end{prooftree}
+ਕਿਉਂਕਿ $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$, ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma \cup \Delta \Proves !B$।
+\end{proof}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਖ਼ਾਸ ਕਰਕੇ ਜੇ $\Gamma \Proves !A$ ਅਤੇ $!A
+\Proves !B$, ਤਾਂ $\Gamma \Proves !B$। ਇਸ ਤੋਂ ਇਹ ਵੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜੇ $!A_1,
+\dots, !A_n \Proves !B$ ਅਤੇ ਹਰੇਕ~$i$ ਲਈ $\Gamma \Proves !A_i$, ਤਾਂ $\Gamma \Proves !B$।
+
+\begin{prop}
+\ollabel{prop:incons}
+ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਵਾਕ~$!A$ ਲਈ $\Gamma \Proves {!A}$।
+\end{prop}
+
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+\olref{prop:incons} ਨੂੰ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prop}[ਕੰਪੈਕਟਨੈੱਸ]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0
+    \subseteq \Gamma$ ਹੈ ਕਿ $\Gamma_0 \Proves !A$।
+  \item ਜੇਕਰ ਸਮੂਹ~$\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਹੈ ਕਿ ਸੀਕਵੈਂਟ $\Gamma_0
+      \Sequent !A$ ਦਾ !!{derivation} ਹੈ। ਇਸ ਲਈ $\Gamma_0
+      \Proves !A$।
+    \item ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Gamma_0 \subseteq \Gamma$ ਹੈ ਕਿ $\Log{LK}$ ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent \quad$ !!{derive}s। ਪਰ ਫਿਰ $\Gamma_0$, ਸਮੂਹ~$\Gamma$ ਦਾ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਹੈ ਜੋ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

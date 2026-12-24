@@ -1,0 +1,158 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{com}{ide}
+\olsection{ਬਰਾਬਰੀ}
+
+\begin{explain}
+ਪਿਛਲੇ ਸੈਕਸ਼ਨ ਵਿੱਚ ਪਦਾਂ ਦਾ ਮਾਡਲ ਬਣਾਉਣ ਦਾ ਜਿਹੜਾ ਤਰੀਕਾ ਦਿੱਤਾ ਸੀ, ਉਹ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੀ ਪੂਰਨਤਾ ਸਿੱਧ ਕਰਨ ਲਈ ਕਾਫ਼ੀ ਹੈ, ਜੇ ਸਮੂਹਾਂ~$\Gamma$ ਵਿੱਚ~$\eq$ ਨਾ ਆਵੇ। ਪਦਾਂ ਦਾ ਮਾਡਲ ਹਰੇਕ ਅਜਿਹੇ $!A \in \Gamma^*$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ~$\eq$ ਨਹੀਂ ਹੈ (ਅਤੇ ਇਸ ਲਈ ਹਰੇਕ $!A \in \Gamma$ ਨੂੰ ਵੀ)। ਪਰ ਜੇ $\eq$ ਆਵੇ, ਤਾਂ ਇਹ ਤਰੀਕਾ ਕੰਮ ਨਹੀਂ ਕਰਦਾ। ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਉਦੋਂ $\Gamma^*$ ਵਿੱਚ !!{sentence}~$\eq[t][t']$ ਹੋ ਸਕਦਾ ਹੈ, ਪਰ ਪਦਾਂ ਦੇ ਮਾਡਲ ਵਿੱਚ ਕਿਸੇ ਵੀ ਪਦ ਦਾ ਮੁੱਲ ਉਹ ਪਦ ਖ਼ੁਦ ਹੀ ਹੈ। ਇਸ ਲਈ ਜੇ $t$ ਅਤੇ $t'$ ਵੱਖ-ਵੱਖ ਪਦ ਹਨ, ਤਾਂ ਪਦਾਂ ਦੇ ਮਾਡਲ ਵਿੱਚ ਉਹਨਾਂ ਦੇ ਮੁੱਲ ਵੀ ਵੱਖ-ਵੱਖ ਹਨ: ਪਹਿਲੇ ਦਾ ਮੁੱਲ $t$ ਹੈ ਅਤੇ ਦੂਜੇ ਦਾ $t'$। ਸੋ $\eq[t][t']$ ਝੂਠ ਹੈ। ਪਰ ਇਸਨੂੰ ਅਸੀਂ ਇੱਕ ਤਰੀਕੇ ਨਾਲ ਠੀਕ ਕਰ ਸਕਦੇ ਹਾਂ ਜਿਸਨੂੰ ``ਫ਼ੈਕਟਰਿੰਗ'' (factoring) ਕਹਿੰਦੇ ਹਨ।
+\end{explain}
+
+\begin{defn}
+  ਮੰਨ ਲਓ $\Gamma^*$ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਵਾਕਾਂ ਦਾ ਅਵਿਰੋਧੀ ਅਤੇ !!{complete} ਸਮੂਹ ਹੈ। ਅਸੀਂ~$\Lang L$ ਦੇ ਬੰਦ ਪਦਾਂ ਦੇ ਸਮੂਹ 'ਤੇ ਸੰਬੰਧ $\approx$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+\[
+  t \approx t' \text{\quad ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ \quad} \eq[t][t'] \in \Gamma^*
+  \]
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:approx-equiv}
+ਸੰਬੰਧ $\approx$ ਦੇ ਇਹ ਗੁਣ ਹਨ:
+\begin{enumerate}
+\item $\approx$ ਨਿੱਜਵਾਚਕ ਹੈ।
+\item $\approx$ ਸਮਮਿਤਈ ਹੈ।
+\item $\approx$ ਸਕਰਮਕ ਹੈ।
+\item ਜੇਕਰ $t \approx t'$, $f$ ਇੱਕ !!{function} ਹੈ, ਅਤੇ $t_1$, \dots,
+  $t_{i-1}$ ਅਤੇ $t_{i+1}$, \dots, $t_n$ ਬੰਦ ਪਦ ਹਨ, ਤਾਂ
+\[
+\Atom{f}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \approx
+\Atom{f}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n}.
+\]
+\item ਜੇਕਰ $t \approx t'$, $R$ ਇੱਕ !!{predicate} ਹੈ, ਅਤੇ $t_1$, \dots,
+  $t_{i-1}$ ਅਤੇ $t_{i+1}$, \dots, $t_n$ ਬੰਦ ਪਦ ਹਨ, ਤਾਂ
+\begin{multline*}
+\Atom{R}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \in \Gamma^* \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \\
+\Atom{R}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n} \in \Gamma^*.
+\end{multline*}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਕਿਉਂਕਿ $\Gamma^*$ ਅਵਿਰੋਧੀ ਅਤੇ !!{complete} ਹੈ, ਇਸ ਲਈ $\eq[t][t'] \in
+\Gamma^*$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma^* \Proves \eq[t][t']$। ਸੋ ਹੇਠ ਲਿਖੀਆਂ ਗੱਲਾਂ ਦਿਖਾਉਣੀਆਂ ਕਾਫ਼ੀ ਹਨ:
+\begin{enumerate}
+\item ਹਰੇਕ ਬੰਦ ਪਦ~$t$ ਲਈ $\Gamma^* \Proves \eq[t][t]$।
+\item ਜੇਕਰ $\Gamma^* \Proves \eq[t][t']$, ਤਾਂ $\Gamma^* \Proves \eq[t'][t]$।
+\item ਜੇਕਰ $\Gamma^* \Proves \eq[t][t']$ ਅਤੇ $\Gamma^* \Proves
+  \eq[t'][t'']$, ਤਾਂ $\Gamma^* \Proves \eq[t][t'']$।
+\item ਜੇਕਰ $\Gamma^* \Proves \eq[t][t']$, ਤਾਂ ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function}~$f$ ਅਤੇ ਬੰਦ ਪਦਾਂ $t_1$, \dots,
+$t_{i-1}$ ਅਤੇ $t_{i+1}$, \dots,~$t_n$ ਲਈ:
+\[
+\Gamma^* \Proves
+\eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}][\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
+\]
+\item ਜੇਕਰ $\Gamma^* \Proves \eq[t][t']$ ਅਤੇ $\Gamma^* \Proves
+\Atom{R}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}$, ਤਾਂ ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{predicate}~$R$ ਅਤੇ ਬੰਦ ਪਦਾਂ $t_1$, \dots,
+$t_{i-1}$ ਅਤੇ $t_{i+1}$, \dots,~$t_n$ ਲਈ $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[fol][com][ide]{prop:approx-equiv} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{defn}
+ਮੰਨ ਲਓ ਕਿ $\Gamma^*$ ਭਾਸ਼ਾ~$\Lang L$ ਦਾ ਅਵਿਰੋਧੀ ਅਤੇ !!{complete} ਸਮੂਹ ਹੈ, $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ, ਅਤੇ $\approx$ ਉਹੀ ਸੰਬੰਧ ਹੈ ਜੋ ਪਿਛਲੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਦਿੱਤਾ ਸੀ। ਫਿਰ:
+\[
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\]
+ਅਤੇ $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$।
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:term-model-factor}
+ਮੰਨ ਲਓ $\Struct M = \Struct M(\Gamma^*)$ ਉਹ ਪਦਾਂ ਦਾ ਮਾਡਲ ਹੈ ਜੋ \olref[mod]{defn:termmodel} ਵਿੱਚ~$\Gamma^*$ ਲਈ ਦਿੱਤਾ ਸੀ। ਫਿਰ $\Struct{\equivclass{M}{\approx}}$ ਹੇਠਲੀ !!{structure} ਹੈ:
+\begin{enumerate}
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$।
+\item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$।
+\item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
+  \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$।
+\item $\tuple{\equivrep{t_1}{\approx}, \dots, \equivrep{t_n}{\approx}} \in
+  \Assign{R}{\equivclass{M}{\approx}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$, ਭਾਵ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Atom{R}{t_1,\dots,
+  t_n} \in \Gamma^*$।
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ਧਿਆਨ ਦਿਓ ਕਿ ਅਸੀਂ $\Assign{f}{\equivclass{M}{\approx}}$ ਅਤੇ $\Assign{R}{\equivclass{M}{\approx}}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਵੇਲੇ $\equivclass{\Trm[L]}{\approx}$ ਦੇ ਤੱਤਾਂ ਨੂੰ $\equivrep{t}{\approx}$ ਲਿਖਿਆ ਹੈ, ਭਾਵ ਉਹਨਾਂ ਦੇ \emph{ਨੁਮਾਇੰਦਿਆਂ} (representatives)~$t \in
+\equivrep{t}{\approx}$ ਰਾਹੀਂ ਉਹਨਾਂ ਦੀ ਗੱਲ ਕੀਤੀ ਹੈ। ਸਾਨੂੰ ਇਹ ਪੱਕਾ ਕਰਨਾ ਪਵੇਗਾ ਕਿ ਇਹ ਪਰਿਭਾਸ਼ਾਵਾਂ ਇਸ ਗੱਲ 'ਤੇ ਨਹੀਂ ਟਿਕੀਆਂ ਕਿ ਅਸੀਂ ਕਿਹੜੇ ਨੁਮਾਇੰਦੇ ਚੁਣਦੇ ਹਾਂ। ਭਾਵ, ਜੇ ਅਸੀਂ ਉਹੀ ਸਮਤੁੱਲ ਸ਼੍ਰੇਣੀਆਂ ਦੇਣ ਵਾਲੇ ਹੋਰ ਨੁਮਾਇੰਦੇ~$t'$ ਚੁਣੀਏ ($\equivrep{t}{\approx} = \equivrep{t'}{\approx}$), ਤਾਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਤੋਂ ਉਹੀ ਨਤੀਜਾ ਮਿਲੇ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇ $R$ ਇੱਕ ਥਾਂ ਵਾਲਾ !!{predicate} ਹੈ, ਤਾਂ ਪਰਿਭਾਸ਼ਾ ਦੀ ਆਖ਼ਰੀ ਮੱਦ ਕਹਿੰਦੀ ਹੈ ਕਿ $\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{\Atom{R}{t}}$। ਜੇ ਕੋਈ ਹੋਰ ਪਦ~$t'$ ਹੋਵੇ ਜਿਸ ਲਈ $t \approx
+t'$ ਅਤੇ $\Sat/{M}{\Atom{R}{t'}}$, ਤਾਂ ਪਰਿਭਾਸ਼ਾ ਮੁਤਾਬਕ $\equivrep{t'}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$ ਹੋਣਾ ਪਵੇਗਾ। ਜੇ $t \approx t'$, ਤਾਂ $\equivrep{t}{\approx} =
+\equivrep{t'}{\approx}$, ਪਰ $\equivrep{t}{\approx}
+\in \Assign{R}{\equivclass{M}{\approx}}$ ਅਤੇ $\equivrep{t}{\approx}
+\notin \Assign{R}{\equivclass{M}{\approx}}$ ਦੋਵੇਂ ਇਕੱਠੇ ਸੱਚ ਨਹੀਂ ਹੋ ਸਕਦੇ। ਪਰ \olref{prop:approx-equiv} ਪੱਕਾ ਕਰਦਾ ਹੈ ਕਿ ਇੰਝ ਹੋ ਹੀ ਨਹੀਂ ਸਕਦਾ।
+\end{explain}
+
+\begin{prop}
+$\Struct{\equivclass{M}{\approx}}$ ਪੂਰੀ ਤਰ੍ਹਾਂ ਪਰਿਭਾਸ਼ਿਤ (well-defined) ਹੈ। ਭਾਵ, ਜੇਕਰ $t_1$,
+  \dots, $t_n$ ਅਤੇ $t_1'$, \dots, $t_n'$ ਬੰਦ ਪਦ ਹਨ, ਅਤੇ $t_i \approx t_i'$ ਹੈ, ਤਾਂ:
+\begin{enumerate}
+\item $\equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx} =
+    \equivrep{\Atom{f}{t_1',\dots, t_n'}}{\approx}$, ਭਾਵ
+\[
+  \Atom{f}{t_1,\dots, t_n} \approx \Atom{f}{t_1',\dots, t_n'}
+  \]
+  ਅਤੇ
+\item $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{\Atom{R}{t_1',\dots, t_n'}}$, ਭਾਵ
+\[
+    \Atom{R}{t_1,\dots, t_n} \in \Gamma^* \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }
+    \Atom{R}{t_1',\dots, t_n'} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਇਹ \olref{prop:approx-equiv} ਤੋਂ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+ਜਿਵੇਂ ਪਦਾਂ ਦੇ ਮਾਡਲ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਸੀ, ਸੱਚ ਦਾ ਲੈਮਾ ਸਿੱਧ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਾਨੂੰ ਹੇਠਲੇ ਲੈਮੇ ਦੀ ਲੋੜ ਹੈ।
+
+\begin{lem}
+\ollabel{lem:val-in-termmodel-factored} ਮੰਨ ਲਓ $\Struct M = \Struct M
+ (\Gamma^*)$। ਫਿਰ $\Value{t}{\equivclass{M}{\approx}} = \equivrep{t}
+ {\approx}$।
+\end{lem}
+\begin{proof}
+ਸਬੂਤ \olref[mod]{lem:val-in-termmodel} ਦੇ ਸਬੂਤ ਵਰਗਾ ਹੀ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[fol][com][ide]{lem:val-in-termmodel-factored} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:truth}
+ਹਰੇਕ ਵਾਕ~$!A$ ਲਈ $\Sat{\equivclass{M}{\approx}}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma^*$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ~$!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਕਰਦੇ ਹਾਂ, ਠੀਕ ਜਿਵੇਂ \olref[mod]{lem:truth} ਦੇ ਸਬੂਤ ਵਿੱਚ ਕੀਤਾ ਸੀ। ਸਿਰਫ਼ ਉਸ ਸਥਿਤੀ ਵੱਲ ਹੋਰ ਧਿਆਨ ਦੇਣ ਦੀ ਲੋੜ ਹੈ ਜਦੋਂ $!A \ident
+\eq[t][t']$ ਹੋਵੇ।
+\begin{align*}
+\Sat{\equivclass{M}{\approx}}{\eq[t][t']} & \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \equivrep{t}{\approx} = \equivrep{t'}{\approx}
+\text{ ($\Struct{\equivclass{M}{\approx}}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)}\\
+& \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } t \approx t' \text{ ($\equivrep{t}{\approx}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)}\\
+& \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \eq[t][t'] \in \Gamma^* \text{ ($\approx$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ)।}
+\end{align*}
+\end{proof}
+
+\begin{digress}
+ਧਿਆਨ ਦਿਓ ਕਿ $\Struct{M(\Gamma^*)}$ ਹਮੇਸ਼ਾ !!{enumerable} ਅਤੇ ਅਨੰਤ ਹੈ, ਪਰ $\Struct{\equivclass{M}{\approx}}$ ਸੀਮਿਤ ਹੋ ਸਕਦੀ ਹੈ, ਕਿਉਂਕਿ ਹੋ ਸਕਦਾ ਹੈ ਕਿ $\equivrep{t}{\approx}$ ਸ਼੍ਰੇਣੀਆਂ ਦੀ ਗਿਣਤੀ ਸੀਮਿਤ ਹੀ ਹੋਵੇ। ਅਸੀਂ ਇਹੀ ਉਮੀਦ ਕਰ ਸਕਦੇ ਹਾਂ, ਕਿਉਂਕਿ $\Gamma$ ਵਿੱਚ ਅਜਿਹੇ !!{sentence}s ਹੋ ਸਕਦੇ ਹਨ ਜਿਹਨਾਂ ਦੇ ਸੱਚ ਹੋਣ ਲਈ ਜ਼ਰੂਰੀ ਹੈ ਕਿ ਜਿਸ ਵੀ !![obl]{structure} ਵਿੱਚ ਉਹ ਸੱਚ ਹੋਣ, ਉਹ ਬਣਤਰ ਸੀਮਿਤ ਹੋਵੇ। ਮਿਸਾਲ ਵਜੋਂ, $\lforall[x][\lforall[y][x =
+y]]$ ਅਵਿਰੋਧੀ !!{sentence} ਹੈ, ਪਰ ਇਹ ਸਿਰਫ਼ ਉਹਨਾਂ !![obl]{structure}s ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਿਹਨਾਂ ਦੀ !![obl]{domain} ਵਿੱਚ ਇੱਕ ਅਤੇ ਸਿਰਫ਼ ਇੱਕ !!{element} ਹੈ।
+\end{digress}
+
+\end{document}

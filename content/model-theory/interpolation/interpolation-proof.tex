@@ -1,0 +1,98 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: interpolation-proof
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{int}{prf}
+
+\olsection{ਵਿਚਕਾਰਲੇ ਵਾਕ ਬਾਰੇ ਕ੍ਰੇਗ ਦੀ ਥਿਊਰਮ}
+
+\begin{thm}[ਵਿਚਕਾਰਲੇ ਵਾਕ ਬਾਰੇ ਕ੍ਰੇਗ ਦੀ ਥਿਊਰਮ]
+\ollabel{thm:interpol}
+ਜੇਕਰ $\Entails !A \lif !B$, ਤਾਂ ਅਜਿਹਾ ਇੱਕ !!{sentence} $!C$ ਹੈ ਜਿਸ ਲਈ $\Entails !A \lif !C$ ਅਤੇ $\Entails !C \lif !B$। ਅਤੇ ਵਾਕ $!C$ ਵਿੱਚ ਆਉਣ ਵਾਲਾ ਹਰੇਕ !!{constant}, ਹਰੇਕ !!{function} ਅਤੇ ਹਰੇਕ !!{predicate} (ਬਰਾਬਰੀ ਦੇ ਚਿੰਨ੍ਹ $\eq$ ਤੋਂ ਬਿਨਾਂ) ਵਾਕ $!A$ ਅਤੇ~$!B$ ਦੋਹਾਂ ਵਿੱਚ ਆਉਂਦਾ ਹੈ। ਇਸ !![obl]{sentence} $!C$ ਨੂੰ ਵਾਕਾਂ $!A$ ਅਤੇ~$!B$ ਦਾ \emph{ਵਿਚਕਾਰਲਾ ਵਾਕ} (interpolant) ਕਹਿੰਦੇ ਹਨ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\Lang{L}_1$ ਵਾਕ $!A$ ਦੀ ਭਾਸ਼ਾ ਹੈ ਅਤੇ $\Lang{L}_2$ ਵਾਕ $!B$ ਦੀ। ਮੰਨ ਲਓ $\Lang{L}_0 = \Lang{L}_1 \cap \Lang{L}_2$। ਹਰੇਕ $i \in \{0, 1, 2 \}$ ਲਈ, ਭਾਸ਼ਾ $\Lang{L}_i$ ਵਿੱਚ ਅਨੰਤ ਨਵੇਂ !!{constant}s $\Obj c_0,
+\Obj c_1, \Obj c_2, \dots$ ਜੋੜਨ ਨਾਲ ਮਿਲੀ ਭਾਸ਼ਾ ਨੂੰ $\Lang{L}'_i$ ਕਹੀਏ।
+
+ਜੇਕਰ ਵਾਕ $!A$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਤਾਂ $\lexists[x][\eq/[x][x]]$ ਵਿਚਕਾਰਲਾ ਵਾਕ ਹੈ। ਜੇਕਰ ਵਾਕ $\lnot !B$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ (ਅਤੇ ਇਸ ਲਈ ਵਾਕ $!B$ ਵੈਧ ਹੈ), ਤਾਂ $\lexists[x][\eq[x][x]]$ ਵਿਚਕਾਰਲਾ ਵਾਕ ਹੈ। ਸੋ ਅਸੀਂ ਇਹ ਵੀ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਵਾਕ $!A$ ਅਤੇ $\lnot !B$ ਦੋਵੇਂ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੇ ਹਨ।
+
+ਵਿਚਕਾਰਲੇ ਵਾਕ ਦੀ ਥਿਊਰਮ ਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਨ ਲਈ ਮੰਨ ਲਓ ਕਿ ਵਾਕਾਂ $!A$ ਅਤੇ $!B$ ਦਾ ਕੋਈ ਵਿਚਕਾਰਲਾ ਵਾਕ ਨਹੀਂ ਹੈ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਮੰਨ ਲਓ ਕਿ ਸਮੂਹ $\{!A\}$ ਅਤੇ $\{\lnot !B\}$ ਭਾਸ਼ਾ $\Lang{L}_0$ ਵਿੱਚ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ।
+
+ਅਸੀਂ ਜੋੜੇ $(\{ !A \}, \{\lnot!B\})$ ਵਿੱਚ ਹੋਰ ਵਾਕ ਜੋੜ ਕੇ ਉਸਨੂੰ ਵੱਖ ਨਾ ਕੀਤਾ ਜਾ ਸਕਣ ਵਾਲਾ ਮੈਕਸੀਮਲ ਜੋੜਾ $(\Gamma^*, \Delta^*)$ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਮੰਨ ਲਓ $!A_0$, $!A_1$, $!A_2$, \dots\ ਭਾਸ਼ਾ $\Lang{L}_1$ ਦੇ ਸਾਰੇ !![obl]{sentence}s ਦੀ ਸੂਚੀ ਹੈ, ਅਤੇ $!B_0$, $!B_1$, $!B_2$, \dots\ ਭਾਸ਼ਾ~$\Lang{L}_2$ ਦੇ ਸਾਰੇ !![obl]{sentence}s ਦੀ ਸੂਚੀ ਹੈ। ਹੁਣ ਅਸੀਂ !![obl]{sentence}s ਦੇ ਸਮੂਹਾਂ ਦੇ ਦੋ ਵਧਦੇ ਅਨੁਕ੍ਰਮ $(\Gamma_n, \Delta_n)$, ਜਿਹਨਾਂ ਵਿੱਚ $n \ge 0$ ਹੈ, ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਉਂਦੇ ਹਾਂ। ਸ਼ੁਰੂ ਵਿੱਚ $\Gamma_0 = \{ !A\}$ ਅਤੇ $\Delta_0 = \{\lnot !B \}$ ਲਓ। ਮੰਨ ਲਓ ਜੋੜਾ $(\Gamma_n, \Delta_n)$ ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਤੈਅ ਕਰ ਲਿਆ ਹੈ। ਹੁਣ $\Gamma_{n+1}$ ਅਤੇ $\Delta_{n+1}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\item ਜੇਕਰ ਸਮੂਹ $\Gamma_n \cup \{!A_n \}$ ਅਤੇ $\Delta_n$ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ, ਤਾਂ ਵਾਕ $!A_n$ ਨੂੰ $\Gamma_{n+1}$ ਵਿੱਚ ਪਾਓ। ਨਾਲ ਹੀ, ਜੇਕਰ ਵਾਕ $!A_n$ ਹੋਂਦ ਵਾਲਾ !!{formula} $\lexists[x][!S]$ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਨਵਾਂ !!{constant} $c$ ਚੁਣੋ ਜੋ $\Gamma_n$, $\Delta_n$, $!A_n$ ਅਤੇ $!B_n$ ਵਿੱਚੋਂ ਕਿਸੇ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਫਿਰ $\Subst{!S}{c}{x}$ ਨੂੰ $\Gamma_{n+1}$ ਵਿੱਚ ਪਾਓ।
+\item ਜੇਕਰ ਸਮੂਹ $\Gamma_{n+1}$ ਅਤੇ $\Delta_n \cup \{!B_n \}$ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ, ਤਾਂ ਵਾਕ $!B_n$ ਨੂੰ $\Delta_{n+1}$ ਵਿੱਚ ਪਾਓ। ਨਾਲ ਹੀ, ਜੇਕਰ ਵਾਕ $!B_n$ ਹੋਂਦ ਵਾਲਾ !!{formula} $\lexists[x][!S]$ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਨਵਾਂ !!{constant} $c$ ਚੁਣੋ ਜੋ $\Gamma_{n+1}$, $\Delta_n$, $!A_n$ ਅਤੇ $!B_n$ ਵਿੱਚੋਂ ਕਿਸੇ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਫਿਰ $\Subst{!S}{c}{x}$ ਨੂੰ $\Delta_{n+1}$ ਵਿੱਚ ਪਾਓ।
+\end{enumerate}
+ਅਖ਼ੀਰ ਵਿੱਚ, ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{align*}
+  \Gamma^* & = \bigcup_{n\ge 0} \Gamma_n, & 
+  \Delta^* & = \bigcup_{n\ge 0} \Delta_n.
+\end{align*}
+ਹੁਣ ਅਸੀਂ $n$ 'ਤੇ ਇਕੱਠੇ ਆਗਮਨ ਨਾਲ ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ:
+\begin{enumerate}
+\item\ollabel{part-a} ਸਮੂਹ $\Gamma_n$ ਅਤੇ $\Delta_n$ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ।
+\item\ollabel{part-b} ਸਮੂਹ $\Gamma_{n+1}$ ਅਤੇ $\Delta_n$ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ।
+\end{enumerate}
+\olref{part-a} ਦਾ ਪਹਿਲਾ ਕਦਮ \olref[sep]{lem:sep1} ਤੋਂ ਮਿਲਦਾ ਹੈ। ਹਿੱਸੇ \olref{part-b} ਲਈ ਸਾਨੂੰ ਤਿੰਨ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਣੀਆਂ ਪੈਣਗੀਆਂ:
+\begin{enumerate}
+\item ਜੇਕਰ ਸਮੂਹ $\Gamma_0 \cup \{!A_0 \}$ ਅਤੇ $\Delta_0$ ਵੱਖ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ, ਤਾਂ $\Gamma_1 = \Gamma_0$ ਹੈ, ਅਤੇ \olref{part-b} ਬੱਸ \olref{part-a} ਹੀ ਹੈ।
+\item ਜੇਕਰ $\Gamma_1 = \Gamma_0 \cup\{ !A_0\}$, ਤਾਂ ਜਿਵੇਂ ਅਸੀਂ ਸਮੂਹ ਬਣਾਏ ਹਨ, $\Gamma_1$ ਅਤੇ $\Delta_0$ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ।
+\item ਹੁਣ ਉਹ ਸਥਿਤੀ ਦੇਖਣੀ ਰਹਿ ਗਈ ਜਿਸ ਵਿੱਚ ਵਾਕ $!A_0$ ਹੋਂਦ ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ $\Gamma_1 = \Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}
+  \}$। ਜਿਵੇਂ ਅਸੀਂ ਸਮੂਹ ਬਣਾਏ ਹਨ, $\Gamma_0 \cup \{ \lexists[x][!S]\}$ ਅਤੇ $\Delta_0$ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ। ਇਸ ਲਈ \olref[sep]{lem:sep2} ਤੋਂ ਸਮੂਹ $\Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ ਅਤੇ $\Delta_0$ ਵੀ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ।
+\end{enumerate}
+ਇਸ ਨਾਲ ਉੱਪਰਲੇ ਹਿੱਸਿਆਂ \olref{part-a} ਅਤੇ \olref{part-b} ਲਈ ਆਗਮਨ ਦਾ ਪਹਿਲਾ ਕਦਮ ਪੂਰਾ ਹੋਇਆ। ਹੁਣ ਆਗਮਨ ਕਦਮ। ਹਿੱਸੇ \olref{part-a} ਲਈ, ਜੇਕਰ $\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$, ਤਾਂ ਜਿਵੇਂ ਅਸੀਂ ਸਮੂਹ ਬਣਾਏ ਹਨ, $\Gamma_{n+1}$ ਅਤੇ $\Delta_{n+1}$ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ (ਜੇਕਰ $!B_n$ ਹੋਂਦ ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ ਵੀ, \olref[sep]{lem:sep2} ਤੋਂ)। ਜੇਕਰ $\Delta_{n+1} = \Delta_n$ (ਕਿਉਂਕਿ $\Gamma_{n+1}$ ਅਤੇ $\Delta_n \cup \{!B_n\}$ ਵੱਖ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ), ਤਾਂ ਅਸੀਂ ਹਿੱਸੇ \olref{part-b} ਦੀ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਵਰਤਦੇ ਹਾਂ। ਹੁਣ ਹਿੱਸੇ \olref{part-b} ਦਾ ਆਗਮਨ ਕਦਮ: ਜੇਕਰ $\Gamma_{n+2} = \Gamma_{n+1} \cup
+\{!A_{n+1} \}$, ਤਾਂ ਜਿਵੇਂ ਅਸੀਂ ਸਮੂਹ ਬਣਾਏ ਹਨ, $\Gamma_{n+2}$ ਅਤੇ $\Delta_{n+1}$ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ (ਜੇਕਰ $!A_{n+1}$ ਹੋਂਦ ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ ਵੀ, \olref[sep]{lem:sep2} ਤੋਂ)। ਅਤੇ ਜੇਕਰ $\Gamma_{n+2} = \Gamma_{n+1}$, ਤਾਂ ਅਸੀਂ ਹਿੱਸੇ \olref{part-a} ਲਈ ਹੁਣੇ ਸਿੱਧ ਕੀਤਾ ਆਗਮਨ ਕਦਮ ਵਰਤਦੇ ਹਾਂ। ਇਸ ਨਾਲ \olref{part-a} ਅਤੇ \olref{part-b} ਲਈ ਆਗਮਨ ਪੂਰਾ ਹੋਇਆ।
+
+ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਮੂਹ $\Gamma^*$ ਅਤੇ $\Delta^*$ ਵੱਖ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ। ਜੇਕਰ ਇਹ ਗੱਲ ਸੱਚ ਨਾ ਹੋਵੇ, ਤਾਂ ਕੰਪੈਕਟਨੈੱਸ ਤੋਂ ਅਜਿਹਾ $n \ge 0$ ਮਿਲਦਾ ਹੈ ਜੋ ਸਮੂਹਾਂ $\Gamma_n$ ਅਤੇ $\Delta_n$ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ, ਜੋ \olref{part-a} ਦੇ ਉਲਟ ਹੈ। ਖ਼ਾਸ ਕਰਕੇ, ਸਮੂਹ $\Gamma^*$ ਅਤੇ $\Delta^*$ ਅਵਿਰੋਧੀ ਹਨ। ਕਿਉਂਕਿ ਜੇਕਰ ਪਹਿਲਾ ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇ, ਤਾਂ ਵਾਕ $\lexists[x][\eq/[x][x]]$ ਦੋਹਾਂ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ; ਜੇਕਰ ਦੂਜਾ ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇ, ਤਾਂ ਵਾਕ $\lforall[x][\eq[x][x]]$ ਦੋਹਾਂ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ।
+
+ਹੁਣ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਸਮੂਹ $\Gamma^*$ ਭਾਸ਼ਾ $\Lang{L}'_1$ ਵਿੱਚ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਸਮੂਹ $\Delta^*$ ਭਾਸ਼ਾ $\Lang{L}'_2$ ਵਿੱਚ। ਪਹਿਲੇ ਲਈ ਮੰਨ ਲਓ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ $n \ge 0$ ਲਈ $!A_n \notin \Gamma^*$ ਅਤੇ $\lnot !A_n
+\notin \Gamma^*$। ਜੇਕਰ $!A_n \notin \Gamma^*$, ਤਾਂ ਸਮੂਹ $\Gamma_n \cup \{!A_n \}$ ਨੂੰ $\Delta_n$ ਤੋਂ ਵੱਖ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਇਸ ਲਈ ਅਜਿਹਾ ਵਾਕ $!C \in \Lang{L}'_0$ ਹੈ ਜਿਸ ਲਈ ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ:
+\begin{align*}
+  \Gamma^* & \Entails !A_n \lif !C, & 
+  \Delta^* & \Entails \lnot !C.
+\end{align*}
+ਇਸੇ ਤਰ੍ਹਾਂ, ਜੇਕਰ $\lnot !A_n \notin \Gamma^*$, ਤਾਂ ਅਜਿਹਾ ਵਾਕ $!C' \in
+\Lang{L}'_0$ ਹੈ ਜਿਸ ਲਈ ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ:
+\begin{align*}
+  \Gamma^* & \Entails \lnot !A_n \lif !C', & 
+  \Delta^* & \Entails \lnot !C'.
+\end{align*}
+ਕਥਨ-ਤਰਕ ਤੋਂ $\Gamma^* \Entails !C \lor !C'$ ਅਤੇ $\Delta^* \Entails \lnot (!C \lor !C')$ ਮਿਲਦੇ ਹਨ। ਸੋ ਵਾਕ $!C \lor
+!C'$ ਸਮੂਹਾਂ $\Gamma^*$ ਅਤੇ $\Delta^*$ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ ਦੀ ਦਲੀਲ ਨਾਲ ਸਿੱਧ ਹੁੰਦਾ ਹੈ ਕਿ $\Delta^*$ ਮੈਕਸੀਮਲ ਹੈ।
+
+ਅਖ਼ੀਰ ਵਿੱਚ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਕਾਟ $\Gamma^* \cap \Delta^*$ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਅਵਿਰੋਧੀ ਹੈ, ਕਿਉਂਕਿ ਇਹ ਅਵਿਰੋਧੀ ਸਮੂਹਾਂ ਦੀ ਕਾਟ ਹੈ। ਮੈਕਸੀਮਲ ਹੋਣਾ ਦਿਖਾਉਣ ਲਈ ਕੋਈ ਵੀ ਵਾਕ $!S \in
+\Lang{L}'_0$ ਲਓ। ਹੁਣ ਸਮੂਹ $\Gamma^*$ ਭਾਸ਼ਾ $\Lang{L'_1}
+\supseteq \Lang{L'_0}$ ਵਿੱਚ ਮੈਕਸੀਮਲ ਹੈ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਸਮੂਹ $\Delta^*$ ਭਾਸ਼ਾ $\Lang{L'_2} \supseteq \Lang{L'_0}$ ਵਿੱਚ ਮੈਕਸੀਮਲ ਹੈ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜਾਂ ਤਾਂ $!S \in \Gamma^*$ ਹੈ ਜਾਂ $\lnot !S \in \Gamma^*$, ਅਤੇ ਨਾਲ ਹੀ ਜਾਂ ਤਾਂ $!S \in \Delta^*$ ਹੈ ਜਾਂ $\lnot !S \in \Delta^*$। ਜੇਕਰ $!S \in
+\Gamma^*$ ਅਤੇ $\lnot !S \in \Delta^*$, ਤਾਂ ਵਾਕ $!S$ ਸਮੂਹਾਂ $\Gamma^*$ ਅਤੇ $\Delta^*$ ਨੂੰ ਵੱਖ ਕਰ ਦੇਵੇਗਾ। ਅਤੇ ਜੇਕਰ $\lnot !S \in
+\Gamma^*$ ਅਤੇ $!S \in \Delta^*$, ਤਾਂ ਵਾਕ $\lnot !S$ ਸਮੂਹਾਂ $\Gamma^*$ ਅਤੇ $\Delta^*$ ਨੂੰ ਵੱਖ ਕਰ ਦੇਵੇਗਾ। ਇਸ ਲਈ ਜਾਂ ਤਾਂ $!S \in
+\Gamma^* \cap \Delta^*$ ਹੈ ਜਾਂ $\lnot !S \in \Gamma^* \cap \Delta^*$, ਅਤੇ ਕਾਟ $\Gamma^* \cap \Delta^*$ ਮੈਕਸੀਮਲ ਹੈ।
+
+ਸਮੂਹ $\Gamma^*$ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ ਇੱਕ ਮਾਡਲ $\Struct{M}'_1$ ਹੈ। ਇਸਦੀ !!{domain} $\Domain{M'_1}$ ਵਿੱਚ ਠੀਕ ਉਹੀ ਤੱਤ $\Assign{c}{M'_1}$ ਹਨ ਜਿਹੜੇ !![obl]{constant}s ਨੂੰ ਅਰਥ ਵਜੋਂ ਦਿੱਤੇ ਹਨ---ਬਿਲਕੁਲ ਜਿਵੇਂ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਿੱਚ (\olref[fol][com][cth]{thm:completeness})। ਇਸੇ ਤਰ੍ਹਾਂ ਸਮੂਹ $\Delta^*$ ਦਾ ਇੱਕ ਮਾਡਲ $\Struct{M}'_2$ ਹੈ, ਜਿਸਦੀ !!{domain} $\Domain{M'_2}$, !![obl]{constant}s ਦੀਆਂ ਅਰਥ-ਨਿਯੁਕਤੀਆਂ $\Assign{c}{M'_2}$ ਤੋਂ ਬਣਦੀ ਹੈ।
+
+ਭਾਸ਼ਾ $\Lang{L'_1} \setminus \Lang{L'_0}$ ਵਿਚਲੇ !![obl]{constant}s, !![obl]{function}s ਅਤੇ !![obl]{predicate}s ਦੀਆਂ ਅਰਥ-ਨਿਯੁਕਤੀਆਂ ਛੱਡ ਦੇਈਏ, ਤਾਂ ਬਣਤਰ $\Struct{M'_1}$ ਤੋਂ ਬਣਤਰ $\Struct{M_1}$ ਮਿਲਦੀ ਹੈ। ਬਣਤਰ $\Struct{M_2}$ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਲੈਂਦੇ ਹਾਂ। ਫਿਰ ਫਲਨ $h \colon M_1 \to M_2$, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ $h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$ ਹੈ, ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਕਾਰਨ ਇਹ ਹੈ ਕਿ, ਜਿਵੇਂ ਅਸੀਂ ਦਿਖਾਇਆ ਹੈ, ਕਾਟ $\Gamma^* \cap \Delta^*$ ਭਾਸ਼ਾ $\Lang{L}'_0$ ਵਿੱਚ ਮੈਕਸੀਮਲ ਅਵਿਰੋਧੀ ਹੈ। ਇਸ ਤੋਂ ਇਹ ਗੱਲ ਇਉਂ ਮਿਲਦੀ ਹੈ: ਭਾਸ਼ਾ $\Lang{L}'_0$ ਦਾ ਕੋਈ ਵੀ !!{sentence} ਲਓ। ਜਾਂ ਤਾਂ ਉਹ ਸਮੂਹਾਂ $\Gamma^*$ ਅਤੇ $\Delta^*$ ਦੋਹਾਂ ਵਿੱਚ ਹੈ, ਜਾਂ ਦੋਹਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਵਿੱਚ ਵੀ ਨਹੀਂ। ਸੋ $\Assign{c}{M'_1} \in
+\Assign{P}{M'_1}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Atom{P}{c} \in \Gamma^*$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Atom{P}{c} \in \Delta^*$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Assign{c}{M'_2} \in
+\Assign{P}{M'_2}$। ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਜਿਹੜੀਆਂ ਹੋਰ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦੇ ਹਨ, ਉਹ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ।
+
+ਹੁਣ !!{language} $\Lang{L_1} \cup \Lang{L_2}$ ਲਈ ਮਾਡਲ $\Struct{M}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+\begin{enumerate}
+\item !!{domain} $\Domain{M}$ ਬੱਸ ਪ੍ਰਾਂਤ $\Domain{M_2}$ ਹੀ ਹੈ, ਭਾਵ ਸਾਰੇ ਤੱਤਾਂ $\Assign{c}{M'_2}$ ਦਾ ਸਮੂਹ।
+\item ਜੇਕਰ !!{predicate}~$P$ ਭਾਸ਼ਾ $\Lang{L_2} \setminus
+  \Lang{L_1}$ ਵਿੱਚ ਹੈ, ਤਾਂ $\Assign{P}{M} = \Assign{P}{M'_2}$।
+\item ਜੇਕਰ ਵਿਧੇਅ-ਚਿੰਨ੍ਹ $P$ ਭਾਸ਼ਾ $\Lang{L}_1\setminus \Lang{L}_2$ ਵਿੱਚ ਹੈ, ਤਾਂ $\Assign{P}{M} = h(\Assign{P}{M'_2})$। ਭਾਵ, $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in
+  \Assign{P}{M}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\tuple{\Assign{c_1}{M'_1}, \dots,
+  \Assign{c_n}{M'_1}} \in \Assign{P}{M'_1}$।
+\item ਜੇਕਰ !!{predicate} $P$ ਭਾਸ਼ਾ $\Lang{L}_0$ ਵਿੱਚ ਹੈ, ਤਾਂ $\Assign{P}{M} =
+  \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$।
+\item ਭਾਸ਼ਾ $\Lang{L}_1 \cup \Lang{L}_2$ ਦੇ !![obl]{function}s ਲਈ ਵੀ ਇਹੀ ਤਰੀਕਾ ਵਰਤਦੇ ਹਾਂ, ਜਿਹਨਾਂ ਵਿੱਚ !!{constant}s ਵੀ ਗਿਣੇ ਜਾਂਦੇ ਹਨ।
+\end{enumerate}
+
+ਅਖ਼ੀਰ ਵਿੱਚ !![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਮਾਡਲ $\Struct{M}$ ਭਾਸ਼ਾ $\Lang{L'_1}$ ਦੇ ਹਰੇਕ !![obl]{formula} ਬਾਰੇ ਬਣਤਰ $\Struct{M'_1}$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ, ਅਤੇ ਭਾਸ਼ਾ $\Lang{L'_2}$ ਦੇ ਹਰੇਕ !![obl]{formula} ਬਾਰੇ ਬਣਤਰ $\Struct{M'_2}$ ਨਾਲ। ਖ਼ਾਸ ਕਰਕੇ, $\Struct{M} \Entails \Gamma^* \cup \Delta^*$ ਹੈ। ਇਸ ਲਈ $\Struct{M}
+\Entails !A$ ਅਤੇ $\Struct{M} \Entails \lnot!B$ ਹਨ, ਅਤੇ $\not\Entails !A \lif !B$। ਇਸ ਨਾਲ ਵਿਚਕਾਰਲੇ ਵਾਕ ਬਾਰੇ ਕ੍ਰੇਗ ਦੀ ਥਿਊਰਮ ਦਾ ਸਬੂਤ ਪੂਰਾ ਹੋਇਆ।
+\end{proof}
+
+\end{document}

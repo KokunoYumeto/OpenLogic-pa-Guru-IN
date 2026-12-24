@@ -1,0 +1,125 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sc}{snd}
+
+\olsection{ਕੁਦਰਤੀ ਨਿਗਮਨ ਦੀ ਭਰੋਸੇਯੋਗਤਾ}
+
+ਹੁਣ ਅਸੀਂ ਸੰਬੰਧ-ਮਾਡਲਾਂ ਵਾਲੇ ਅਰਥ-ਨਿਯਮਾਂ ਦੇ ਹਵਾਲੇ ਨਾਲ ਕੁਦਰਤੀ ਨਿਗਮਨ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਸਿੱਧ ਕਰਾਂਗੇ। ਭਾਵ, ਜੇਕਰ ਇੱਕ !!{formula} ਪਰਿਕਲਪਨਾਵਾਂ ਦੇ ਇੱਕ ਸਮੂਹ ਤੋਂ !!{derivable} ਹੈ, ਤਾਂ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ !!{formula} ਉਸ ਸਮੂਹ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ।
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+  \ollabel{thm:soundness}
+  ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $ \Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof}
+  ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $\Gamma \Entails !A$।
+  ਅਸੀਂ ਸਮੂਹ~$\Gamma$ ਤੋਂ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ !![obl]{derivation} 'ਤੇ ਆਗਮਨ ਨਾਲ ਸਬੂਤ ਦਿੰਦੇ ਹਾਂ।
+
+  \begin{enumerate}
+  \item ਜੇਕਰ !![obl]{derivation} ਵਿੱਚ ਸਿਰਫ਼ ਪਰਿਕਲਪਨਾ~$!A$ ਹੈ, ਤਾਂ ਸਾਨੂੰ $!A \Proves !A$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $!A \Entails !A$।
+    ਮੰਨ ਲਓ ਕਿ $\mSat{M}{!A}[w]$। ਤਾਂ ਆਪਣੇ ਆਪ $\mSat{M}{!A}[w]$।
+
+  \item !!{derivation} ਨਿਯਮ $\Intro{\land}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+    \iftag{probAnd}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਅਧਾਰ
+      $!B$ ਲਈ !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma$ ਤੋਂ ਅਤੇ ਅਧਾਰ~$!C$ ਲਈ
+      !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ~$\Delta$ ਤੋਂ ਮਿਲੇ !!{derivation}s ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ $\Gamma \Proves
+      !B$ ਅਤੇ $\Delta \Proves !C$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ
+      $\Gamma \Entails !B$ ਅਤੇ $\Delta \Entails !C$ ਮਿਲਦੇ ਹਨ। ਕਿਉਂਕਿ ਪੂਰੇ !![obl]{derivation} ਦੀਆਂ !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ ਸਮੂਹ $\Gamma$ ਅਤੇ ਸਮੂਹ $\Delta$ ਨੂੰ ਇਕੱਠੇ ਲੈਣ ਨਾਲ ਮਿਲਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Gamma \cup \Delta \Entails !A \land !B$। ਸੋ ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma
+        \cup \Delta}[w]$। ਤਾਂ $\mSat{M}{\Gamma}[w]$ ਵੀ ਹੈ। ਕਿਉਂਕਿ $\Gamma
+      \Entails !B$, ਇਸ ਲਈ $\mSat{M}{!B}[w]$। ਇਸੇ ਤਰ੍ਹਾਂ $\mSat{M}{!C}[w]$। ਸੋ
+      $\mSat{M}{!B \land !C}[w]$।}
+
+  \item !!{derivation} ਨਿਯਮ $\Elim{\land}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+    \iftag{probAnd}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{!!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ $\Gamma$ ਤੋਂ ਅਧਾਰ $!B
+        \land !C$ ਦਾ !!{derivation} ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\Gamma \Proves !B \land !C$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+        $\Gamma \Entails !B \land !C$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Gamma
+        \Entails !B$। ਸੋ ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[w]$। ਕਿਉਂਕਿ $\Gamma
+        \Entails !B \land !C$, ਇਸ ਲਈ $\mSat{M}{!B \land !C}[w]$। ਤਾਂ
+        $\mSat{M}{!B}[w]$ ਵੀ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ ਜੇਕਰ $\Elim\land$ ਦਾ ਸਿੱਟਾ~$!C$ ਹੈ, ਤਾਂ
+        $\Gamma \Entails !C$।}
+
+  \item !!{derivation} ਨਿਯਮ $\Intro{\lor}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+    \iftag{probOr}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਮੰਨ ਲਓ ਅਧਾਰ $!B$ ਹੈ, ਅਤੇ
+      ਫ਼ਾਰਮੂਲੇ~$!B$ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{derivation} ਦੀਆਂ !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਸਮੂਹ $\Gamma$ ਹੈ। ਤਾਂ $\Gamma \Proves !B$, ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\Gamma \Entails !B$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ
+      $\Gamma \Entails !B \lor !C$। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[w]$। ਕਿਉਂਕਿ
+      $\Gamma \Entails !B$, ਇਸ ਲਈ $\mSat{M}{!B}[w]$। ਪਰ ਫਿਰ $\mSat{M}{!B
+        \lor !C}[w]$ ਵੀ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ ਜੇਕਰ ਅਧਾਰ~$!C$ ਹੈ, ਤਾਂ ਸਾਨੂੰ
+      $\Gamma \Entails !C$ ਮਿਲਦਾ ਹੈ।}
+
+  \item !!{derivation} ਨਿਯਮ~$\Elim{\lor}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+    \iftag{probOr}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਅਧਾਰਾਂ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !!{derivation}s ਇਹ ਹਨ: !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma$ ਤੋਂ ਫ਼ਾਰਮੂਲੇ $!B \lor !C$ ਦਾ, !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ
+      $\Delta_1 \cup \{!B\}$ ਤੋਂ ਫ਼ਾਰਮੂਲੇ $!D$ ਦਾ, ਅਤੇ !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ~$\Delta_2 \cup \{!C\}$ ਤੋਂ ਫ਼ਾਰਮੂਲੇ $!D$ ਦਾ। ਸੋ ਸਾਨੂੰ $\Gamma \Proves
+      !B \lor !C$, $\Delta_1 \cup \{!B\} \Proves !D$, ਅਤੇ $\Delta_2
+      \cup \{!C\} \Proves !D$ ਮਿਲਦੇ ਹਨ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ $\Gamma
+      \Entails !B \lor !C$, $\Delta_1 \cup \{!B\} \Entails !D$, ਅਤੇ
+      $\Delta_2 \cup \{!C\} \Entails !D$ ਮਿਲਦੇ ਹਨ। ਅਸੀਂ ਸਿੱਧ ਕਰਨਾ ਹੈ ਕਿ
+      $\Gamma \cup \Delta_1 \cup \Delta_2 \Entails !D$।
+
+    ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma \cup \Delta_1 \cup \Delta_2}[w]$। ਤਾਂ
+    $\mSat{M}{\Gamma}[w]$, ਅਤੇ ਕਿਉਂਕਿ $\Gamma \Entails !B \lor !C$,
+    ਇਸ ਲਈ $\mSat{M}{!B \lor !C}[w]$। $\mSat{M}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਜਾਂ ਤਾਂ
+    $\mSat{M}{!B}[w]$ ਜਾਂ $\mSat{M}{!C}[w]$। ਸੋ ਅਸੀਂ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ:
+    (a)~$\mSat{M}{!B}[w]$। ਤਾਂ $\mSat{M}{\Delta_1 \cup \{!B\}}[w]$।
+    ਕਿਉਂਕਿ $\Delta_1 \cup \{!B\} \Entails !D$, ਇਸ ਲਈ $\mSat{M}{!D}[w]$।
+    (b)~$\mSat{M}{!C}[w]$। ਤਾਂ $\mSat{M}{\Delta_2 \cup \{!C\}}[w]$।
+    ਕਿਉਂਕਿ $\Delta_2 \cup !C \Entails !D$, ਇਸ ਲਈ $\mSat{M}{!D}[w]$। ਸੋ ਦੋਹਾਂ ਵਿੱਚੋਂ ਜਿਸ ਵੀ ਸਥਿਤੀ ਨੂੰ ਲਈਏ,
+    $\mSat{M}{!D}[w]$, ਅਤੇ ਇਹੀ ਅਸੀਂ ਦਿਖਾਉਣਾ ਸੀ।}
+
+  \item !!{derivation} ਨਿਯਮ $\Intro{\lif}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਸਿੱਟਾ~$!B\lif
+    !C$ ਦਿੰਦਾ ਹੈ। ਤਾਂ ਅਧਾਰ~$!C$ ਹੈ, ਅਤੇ ਅਧਾਰ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{derivation} ਦੀਆਂ !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma \cup
+    \{!B\}$ ਹਨ। ਸੋ ਸਾਨੂੰ $\Gamma \cup \{!B\} \Proves !C$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma \cup \{!B\} \Entails !C$ ਮਿਲਦਾ ਹੈ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Gamma \Entails !B \lif !C$।
+
+    ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[w]$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਹਰੇਕ ਅਜਿਹੀ ਦੁਨੀਆ
+    $w'$ ਲਈ, ਜਿਸ ਲਈ $Rww'$ ਹੈ, ਜੇਕਰ $\mSat{M}{!B}[w']$, ਤਾਂ
+    $\mSat{M}{!C}[w']$। ਸੋ ਮੰਨ ਲਓ ਕਿ $Rww'$ ਅਤੇ
+    $\mSat{M}{!B}[w']$। \olref[sem][rel]{prop:true-monotonic} ਤੋਂ
+    $\mSat{M}{\Gamma}[w']$। ਕਿਉਂਕਿ $\Gamma \cup \{!B\} \Entails !C$,
+    ਇਸ ਲਈ $\mSat{M}{!C}[w']$, ਅਤੇ ਇਹੀ ਅਸੀਂ ਦਿਖਾਉਣਾ ਸੀ।
+
+  \item !!{derivation} ਨਿਯਮ $\Elim{\lif}$ ਅਤੇ ਸਿੱਟੇ~$!C$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਅਧਾਰ $!B \lif !C$ ਅਤੇ $!B$ ਹਨ, ਅਤੇ ਇਹਨਾਂ ਦੇ !!{derivation}s ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ ਦੇ ਸਮੂਹ $\Gamma$ ਅਤੇ
+    $\Delta$ ਤੋਂ ਹਨ। ਸੋ ਸਾਨੂੰ $\Gamma \Proves !B \lif !C$ ਅਤੇ $\Delta
+    \Proves !B$ ਮਿਲਦੇ ਹਨ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma \Entails !B \lif !C$
+    ਅਤੇ $\Delta \Entails !B$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Gamma \cup \Delta
+    \Entails !C$।
+
+    ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma \cup \Delta}[w]$। ਕਿਉਂਕਿ
+    $\mSat{M}{\Gamma}[w]$ ਅਤੇ $\Gamma \Entails !B \lif !C$,
+    ਇਸ ਲਈ $\mSat{M}{!B \lif !C}[w]$। ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਹਰੇਕ ਅਜਿਹੀ ਦੁਨੀਆ
+    $w'$ ਲਈ, ਜਿਸ ਲਈ $Rww'$ ਹੈ, ਜੇਕਰ $\mSat{M}{!B}[w']$, ਤਾਂ
+    $\mSat{M}{!C}[w']$। ਕਿਉਂਕਿ $R$ ਨਿੱਜਵਾਚਕ ਹੈ, ਇਸ ਲਈ ਦੁਨੀਆ $w$ ਉਹਨਾਂ ਦੁਨੀਆਵਾਂ $w'$ ਵਿੱਚੋਂ ਇੱਕ ਹੈ ਜਿਹਨਾਂ ਲਈ $Rww'$ ਹੈ। ਭਾਵ, ਜੇਕਰ $\mSat{M}{!B}[w]$, ਤਾਂ
+    $\mSat{M}{!C}[w]$। ਕਿਉਂਕਿ $\mSat{M}{\Delta}[w]$ ਅਤੇ $\Delta
+    \Entails !B$, ਇਸ ਲਈ $\mSat{M}{!B}[w]$। ਸੋ $\mSat{M}{!C}[w]$, ਅਤੇ ਇਹੀ ਅਸੀਂ ਦਿਖਾਉਣਾ ਸੀ।
+
+  \item !!{derivation} ਨਿਯਮ $\FalseInt$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਸਿੱਟਾ~$!A$ ਦਿੰਦਾ ਹੈ। ਅਧਾਰ $\lfalse$ ਹੈ ਅਤੇ ਅਧਾਰ ਦੇ !![obl]{derivation} ਦੀਆਂ !!{undischarged} ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਸਮੂਹ~$\Gamma$ ਹੈ। ਤਾਂ $\Gamma \Proves
+    \lfalse$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma \Entails \lfalse$। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Gamma \Entails !A$।
+
+    ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ। ਜੇਕਰ $\Gamma \Entails/ !A$, ਤਾਂ ਅਜਿਹਾ ਇੱਕ ਮਾਡਲ~$\mModel{M}$ ਹੈ ਜਿਸਦੀ ਇੱਕ ਦੁਨੀਆ~$w$ ਵਿੱਚ $\mSat{M}{\Gamma}[w]$
+    ਅਤੇ $\mSat/{M}{!A}[w]$ ਦੋਵੇਂ ਹਨ। ਕਿਉਂਕਿ $\Gamma \Entails \lfalse$,
+    ਇਸ ਲਈ $\mSat{M}{\lfalse}[w]$। ਪਰ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ, ਕਿਉਂਕਿ ਪਰਿਭਾਸ਼ਾ ਤੋਂ
+    $\mSat/{M}{\lfalse}[w]$। ਸੋ $\Gamma \Entails !A$।
+  \item !!{derivation} ਨਿਯਮ $\Intro\lnot$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+  \item !!{derivation} ਨਿਯਮ $\Elim\lnot$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[int][sc][snd]{thm:soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ। ਨਿਯਮਾਂ $\Intro\lnot$ ਅਤੇ $\Elim\lnot$ ਵਾਲੀਆਂ ਸਥਿਤੀਆਂ ਲਈ \olref[int][sem][rel]{defn:true-at-w} ਵਿੱਚ ਦਿੱਤੀ $\mSat{M}{\lnot !A}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਰਤੋ। ਭਾਵ, ਇਹ ਨਾ ਮੰਨੋ ਕਿ $\lnot !A$ ਦੀ ਪਰਿਭਾਸ਼ਾ $!A \lif \lfalse$ ਨਾਲ ਦਿੱਤੀ ਹੈ।
+\end{prob}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ ਇਹ !!{formula}s ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਨਹੀਂ ਕੱਢੇ ਜਾ ਸਕਦੇ:
+  \begin{enumerate}
+    \item $(!A \lif !B) \lor (!B \lif !A)$
+    \item $(\lnot\lnot !A \lif !A) \lif (!A \lor \lnot !A)$
+    \item $(!A \lif !B \lor !C) \lif \bigl((!A \lif !B)\lor(!A \lif !C)\bigr)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

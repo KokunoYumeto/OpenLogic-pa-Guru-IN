@@ -1,0 +1,95 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ordinals}{opps}
+\olsection{ਅਗਲੇ ਕ੍ਰਮ-ਸੂਚਕ ਅਤੇ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ}
+
+ਅਗਲੇ ਕੁਝ ਅਧਿਆਇਆਂ ਵਿੱਚ ਅਸੀਂ ਕ੍ਰਮ-ਸੂਚਕ ਬਹੁਤ ਵਰਤਾਂਗੇ। ਸੋ ਕੁਝ ਸਾਦੇ ਖ਼ਿਆਲਾਂ ਨਾਲ ਜਾਣ-ਪਛਾਣ
+ਕਰ ਲੈਣੀ ਕੰਮ ਆਵੇਗੀ।
+
+\begin{defn}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ ਉਸਦਾ \emph{ਠੀਕ ਅਗਲਾ} ਕ੍ਰਮ-ਸੂਚਕ (successor) $\ordsucc{\alpha}
+=\alpha \cup \{\alpha\}$ ਹੈ। ਅਸੀਂ $\alpha$ ਨੂੰ \emph{ਅਗਲਾ} ਕ੍ਰਮ-ਸੂਚਕ (successor ordinal)
+ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ~$\beta$ ਲਈ $\ordsucc{\beta} = \alpha$ ਹੋਵੇ।
+ਅਸੀਂ $\alpha$ ਨੂੰ \emph{ਸੀਮਾ} ਕ੍ਰਮ-ਸੂਚਕ (limit ordinal) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$\alpha$ ਨਾ ਤਾਂ ਖਾਲੀ ਸਮੂਹ ਹੈ, ਨਾ ਅਗਲਾ ਕ੍ਰਮ-ਸੂਚਕ।
+\end{defn}
+\noindent
+ਅਗਲਾ ਨਤੀਜਾ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ \emph{ਠੀਕ ਅਗਲੇ} ਕ੍ਰਮ-ਸੂਚਕ ਦਾ ਇਹ ਖ਼ਿਆਲ ਸਹੀ ਹੈ:
+
+\begin{prop}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ:
+\begin{enumerate}
+	\item $\alpha \in \ordsucc{\alpha}$;
+	\item $\ordsucc{\alpha}$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ;
+	\item ਅਜਿਹਾ ਕੋਈ ਕ੍ਰਮ-ਸੂਚਕ $\beta$ ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ $\alpha \in \beta \in
+	\ordsucc{\alpha}$।
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਇਹ ਸਾਫ਼ ਹੀ ਹੈ ਕਿ $\alpha \in \alpha \cup \{\alpha\} = \ordsucc{\alpha}$। ਇਸੇ ਤਰ੍ਹਾਂ
+$\ordsucc{\alpha}$ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਇੱਕ ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜੋ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ। ਇਸ ਲਈ
+\olref[basic]{corordtransitiveord} ਤੋਂ ਇਹ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ। ਅਤੇ $\alpha \in \beta \in \ordsucc{\alpha}$
+ਹੋ ਨਹੀਂ ਸਕਦਾ, ਕਿਉਂਕਿ ਫਿਰ ਜਾਂ ਤਾਂ $\beta \in \alpha$ ਜਾਂ $\beta = \alpha$ ਹੋਵੇਗਾ, ਜੋ
+\olref[basic]{ordordered} ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ।
+\end{proof}
+\noindent
+ਇਸ ਤੋਂ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਗਮਨ ਨਾਲ ਸਬੂਤ ਦੇਣ ਦਾ ਇੱਕ ਹੋਰ ਰੂਪ ਵੀ ਮਿਲਦਾ ਹੈ:
+
+\begin{thm}[ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦਾ ਸਾਦਾ ਆਗਮਨ]\ollabel{simpletransrecursion}
+ਮੰਨ ਲਓ $\phi(x)$ ਇੱਕ ਅਜਿਹਾ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜਿਸ ਲਈ:
+\begin{enumerate}
+	\item $\phi(\emptyset)$ ਸੱਚ ਹੈ; ਅਤੇ
+	\item ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ, ਜੇਕਰ $\phi(\alpha)$, ਤਾਂ $\phi(\ordsucc{\alpha})$; ਅਤੇ
+	\item ਜੇਕਰ $\alpha$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ ਅਤੇ $(\forall \beta \in
+	\alpha)\phi(\beta)$, ਤਾਂ $\phi(\alpha)$।
+\end{enumerate}
+ਤਾਂ $\forall \alpha \phi(\alpha)$।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਸੋ ਮੰਨ ਲਓ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ ਜਿਸ ਲਈ $\lnot\phi$
+ਸੱਚ ਹੈ। ਅਜਿਹਾ ਸਭ ਤੋਂ ਛੋਟਾ ਕ੍ਰਮ-ਸੂਚਕ $\gamma$ ਲਓ। ਤਾਂ ਜਾਂ ਤਾਂ $\gamma = \emptyset$ ਹੈ,
+ਜਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ $\alpha$ ਹੈ ਜਿਸ ਲਈ $\gamma = \ordsucc{\alpha}$ ਅਤੇ $\phi(\alpha)$ ਹੈ,
+ਜਾਂ $\gamma$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ ਅਤੇ $(\forall
+\beta \in \gamma)\phi(\beta)$।
+\end{proof}
+\noindent
+ਲਿਖਣ ਦਾ ਇੱਕ ਆਖ਼ਰੀ ਢੰਗ ਬਾਅਦ ਵਿੱਚ ਕੰਮ ਆਵੇਗਾ:
+
+\begin{defn}\ollabel{defsupstrict}
+ਜੇਕਰ $X$ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਸਮੂਹ ਹੈ, ਤਾਂ $\supstrict(X) = \bigcup_{\alpha
+\in X} \ordsucc{\alpha}$।
+\end{defn}
+\noindent
+ਇੱਥੇ ``lsub'' ਦਾ ਮਤਲਬ ਹੈ ``ਸਭ ਤੋਂ ਛੋਟੀ ਸਖ਼ਤ ਉੱਪਰਲੀ ਹੱਦ'' (least strict upper bound)।\footnote{ਕੁਝ ਕਿਤਾਬਾਂ ਇਸ ਲਈ
+``$\text{sup}(X)$'' ਵਰਤਦੀਆਂ ਹਨ। ਪਰ ਹੋਰ ਕਿਤਾਬਾਂ ਵਿੱਚ ``$\text{sup}(X)$'' ਸਭ ਤੋਂ ਛੋਟੀ
+\emph{ਗ਼ੈਰ-ਸਖ਼ਤ} ਉੱਪਰਲੀ ਹੱਦ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਭਾਵ ਬੱਸ $\bigcup X$ ਲਈ। ਜੇ $X$ ਦਾ ਇੱਕ ਸਭ
+ਤੋਂ ਵੱਡਾ ਤੱਤ $\alpha$ ਹੈ, ਤਾਂ ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਵੱਖ ਹੋ ਜਾਂਦੀਆਂ ਹਨ: ਸਭ ਤੋਂ ਛੋਟੀ \emph{ਸਖ਼ਤ}
+ਉੱਪਰਲੀ ਹੱਦ $\ordsucc{\alpha}$ ਹੈ, ਜਦਕਿ ਸਭ ਤੋਂ ਛੋਟੀ \emph{ਗ਼ੈਰ-ਸਖ਼ਤ} ਉੱਪਰਲੀ ਹੱਦ ਬੱਸ $\alpha$
+ਹੈ।} ਅਗਲਾ ਨਤੀਜਾ ਇਸ ਗੱਲ ਨੂੰ ਸਮਝਾਉਂਦਾ ਹੈ:
+
+\begin{prop}
+ਜੇਕਰ $X$ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਸਮੂਹ ਹੈ, ਤਾਂ $\supstrict(X)$ ਉਹਨਾਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਹੈ
+ਜਿਹੜੇ $X$ ਦੇ ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ ਤੋਂ ਵੱਡੇ ਹਨ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ $Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$, ਤਾਂ ਕਿ $\supstrict(X) = \bigcup Y$
+ਹੋਵੇ। ਕਿਉਂਕਿ ਕ੍ਰਮ-ਸੂਚਕ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹਨ ਅਤੇ ਕ੍ਰਮ-ਸੂਚਕ ਦਾ ਹਰੇਕ ਮੈਂਬਰ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ,
+ਇਸ ਲਈ $\supstrict(X)$ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜੋ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ। ਸੋ
+\olref[basic]{corordtransitiveord} ਤੋਂ ਇਹ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।
+
+ਜੇਕਰ $\alpha \in X$, ਤਾਂ $\ordsucc{\alpha} \in Y$, ਇਸ ਲਈ $\ordsucc{\alpha}
+\subseteq \bigcup Y = \supstrict(X)$, ਅਤੇ ਇਸ ਲਈ $\alpha \in
+\supstrict(X)$। ਸੋ $\supstrict(X)$ ਸਮੂਹ $X$ ਦੇ ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ ਤੋਂ ਸਖ਼ਤ ਅਰਥ ਵਿੱਚ ਵੱਡਾ ਹੈ।
+
+ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ $\alpha \in \supstrict(X)$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $\beta \in X$ ਲਈ
+$\alpha \in
+\ordsucc{\beta} \in Y$, ਇਸ ਲਈ $\alpha \leq
+\beta \in X$। ਸੋ $\supstrict(X)$ ਸਮੂਹ $X$ ਦੀ \emph{ਸਭ ਤੋਂ ਛੋਟੀ} ਸਖ਼ਤ ਉੱਪਰਲੀ ਹੱਦ ਹੈ।
+\end{proof}
+
+\end{document}

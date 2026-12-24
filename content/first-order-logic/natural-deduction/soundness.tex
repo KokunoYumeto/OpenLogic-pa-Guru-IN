@@ -1,0 +1,181 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{ntd}{sou}}
+      {\olfileid[pa]{pl}{ntd}{sou}}
+      
+\olsection{ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{explain}
+ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਰਗੀ ਕੋਈ !!{derivation} ਪ੍ਰਣਾਲੀ ਉਦੋਂ \emph{ਭਰੋਸੇਯੋਗ} (sound) ਹੈ ਜਦੋਂ ਉਸ ਤੋਂ ਅਜਿਹੀ ਕੋਈ ਗੱਲ ਨਾ ਕੱਢੀ ਜਾ ਸਕੇ ਜੋ ਅਸਲ ਵਿੱਚ ਤਾਰਕਿਕ ਨਤੀਜਾ ਨਾ ਹੋਵੇ। ਇਸ ਤਰ੍ਹਾਂ ਭਰੋਸੇਯੋਗਤਾ !!{derivation} ਪ੍ਰਣਾਲੀਆਂ ਦਾ ਇੱਕ ਅਜਿਹਾ ਗੁਣ ਹੈ ਜੋ ਇੱਕ ਤਰ੍ਹਾਂ ਦੀ ਸੁਰੱਖਿਆ ਪੱਕੀ ਕਰਦਾ ਹੈ। ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੇ ਕਿਹੜੇ ਗੁਣ ਦੀ ਗੱਲ ਹੈ, ਉਸ ਮੁਤਾਬਕ ਅਸੀਂ ਮਿਸਾਲ ਵਜੋਂ ਇਹ ਜਾਣਨਾ ਚਾਹਾਂਗੇ ਕਿ:
+\begin{enumerate}
+\item ਹਰੇਕ !!{sentence} ਜੋ !!{derivable} ਹੈ, \iftag{FOL}{ਵੈਧ ਹੈ}{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ}।
+\item ਜੇਕਰ ਇੱਕ !!{sentence} ਹੋਰ !![obl]{sentence}s ਤੋਂ !!{derivable} ਹੈ, ਤਾਂ ਉਹ ਉਹਨਾਂ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਵੀ ਹੈ।
+\item ਜੇਕਰ !![obl]{sentence}s ਦਾ ਸਮੂਹ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਉਹ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{enumerate}
+ਇਹ ਇੱਕ !!{derivation} ਪ੍ਰਣਾਲੀ ਦੇ ਅਹਿਮ ਗੁਣ ਹਨ। ਜੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਗੁਣ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦਾ, ਤਾਂ !!{derivation} ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਘਾਟ ਹੈ: ਉਹ ਲੋੜ ਤੋਂ ਵੱਧ ਗੱਲਾਂ ਕੱਢ ਦੇਵੇਗੀ। ਇਸੇ ਲਈ ਕਿਸੇ !!{derivation} ਪ੍ਰਣਾਲੀ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਸਿੱਧ ਕਰਨਾ ਬੇਹੱਦ ਜ਼ਰੂਰੀ ਹੈ।
+\end{explain}
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+\ollabel{thm:soundness}
+ਜੇਕਰ $!A$, !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ $\Gamma$ ਤੋਂ !!{derivable} ਹੈ, ਤਾਂ $\Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\delta$, $!A$ ਦਾ ਇੱਕ !!{derivation} ਹੈ। ਅਸੀਂ~$\delta$ ਵਿਚਲੇ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅੱਗੇ ਵਧਦੇ ਹਾਂ।
+
+ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਦਾਅਵਾ ਉਦੋਂ ਸੱਚ ਹੈ ਜਦੋਂ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ~$0$ ਹੈ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ $\delta$ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ !!{sentence}~$!A$ ਹੈ, ਭਾਵ ਇੱਕ ਪਰਿਕਲਪਨਾ। ਉਹ ਪਰਿਕਲਪਨਾ !![f]{undischarged} ਹੈ, ਕਿਉਂਕਿ ਪਰਿਕਲਪਨਾ ਸਿਰਫ਼ ਕਿਸੇ ਕਦਮ ਨਾਲ ਨਿਪਟਾਈ ਜਾ ਸਕਦੀ ਹੈ ਅਤੇ ਇੱਥੇ ਕੋਈ ਵੀ ਕਦਮ ਨਹੀਂ। ਸੋ ਜਿਹੜੀ ਵੀ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਨਿਗਮਨ ਦੀਆਂ ਸਾਰੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਉਹ~$!A$ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+
+ਹੁਣ ਆਗਮਨ ਕਦਮ। ਮੰਨ ਲਓ ਕਿ $\delta$ ਵਿੱਚ~$n$ ਕਦਮ ਹਨ। ਸਭ ਤੋਂ ਹੇਠਲੇ ਕਦਮ ਦੇ ਇੱਕ ਜਾਂ ਵੱਧ ਅਧਾਰ ਉਪ-!![obl]{derivation}s ਨਾਲ ਕੱਢੇ ਗਏ ਹਨ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਉਪ-ਨਿਗਮਨ ਵਿੱਚ~$n$ ਤੋਂ ਘੱਟ ਕਦਮ ਹਨ। ਅਸੀਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਮੰਨਦੇ ਹਾਂ: ਸਭ ਤੋਂ ਹੇਠਲੇ ਕਦਮ ਦੇ ਅਧਾਰ, ਉਹਨਾਂ ਅਧਾਰਾਂ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਉਪ-!![obl]{derivation}s ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਦੇ ਤਾਰਕਿਕ ਨਤੀਜੇ ਹਨ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਿੱਟਾ~$!A$ ਪੂਰੇ ਨਿਗਮਨ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ।
+
+ਅਸੀਂ ਸਭ ਤੋਂ ਹੇਠਲੇ ਕਦਮ ਦੀ ਕਿਸਮ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ। ਪਹਿਲਾਂ ਉਹ ਸੰਭਵ ਕਦਮ ਦੇਖਦੇ ਹਾਂ ਜਿਹਨਾਂ ਦਾ ਸਿਰਫ਼ ਇੱਕ ਅਧਾਰ ਹੈ।
+
+\begin{enumerate}
+\item ਮੰਨ ਲਓ ਕਿ ਆਖ਼ਰੀ ਕਦਮ \Intro{\lnot} ਹੈ। !![obl]{derivation} ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Intro{\lnot}}{n}
+    \UnaryInfC{$\lnot !A$}
+  \end{prooftree}
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\lfalse$,~$\delta_1$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ $\Gamma \cup \{!A\}$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਇੱਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਓ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, ਤਾਂ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$। ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ਪਰ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$, ਭਾਵ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਇਸਦਾ ਮਤਲਬ ਹੋਵੇਗਾ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$। ਇਹ ਸਾਡੀ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੇ ਉਲਟ ਹੈ। ਸੋ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$।
+
+\item ਆਖ਼ਰੀ ਕਦਮ \Elim{\land} ਹੈ। ਇਸਦੇ ਦੋ ਰੂਪ ਹਨ: ਅਧਾਰ $!A \land !B$ ਤੋਂ ਜਾਂ ਤਾਂ $!A$ ਜਾਂ $!B$ ਕੱਢ ਸਕਦੇ ਹਾਂ। ਪਹਿਲੀ ਸਥਿਤੀ ਦੇਖੋ। !![obl]{derivation}~$\delta$ ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \land !B$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $!A \land !B$,~$\delta_1$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਇੱਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਓ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, ਤਾਂ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਮੰਨ ਲਓ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$। ਸਾਡੀ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ($\Gamma \Entails !A \land !B$) ਤੋਂ ਪਤਾ ਹੈ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$। ਪਰਿਭਾਸ਼ਾ ਤੋਂ, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ਅਤੇ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ ਦੋਵੇਂ ਹੋਣ। ($!A \land !B$ ਤੋਂ $!B$ ਕੱਢਣ ਵਾਲੀ ਸਥਿਤੀ ਇਸੇ ਤਰ੍ਹਾਂ ਦੇਖ ਸਕਦੇ ਹਾਂ।)
+  
+\item ਆਖ਼ਰੀ ਕਦਮ \Intro{\lor} ਹੈ। ਇਸਦੇ ਦੋ ਰੂਪ ਹਨ: $!A
+  \lor !B$ ਜਾਂ ਤਾਂ ਅਧਾਰ~$!A$ ਤੋਂ ਜਾਂ ਅਧਾਰ~$!B$ ਤੋਂ ਕੱਢ ਸਕਦੇ ਹਾਂ। ਪਹਿਲੀ ਸਥਿਤੀ ਦੇਖੋ। !![obl]{derivation} ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \RightLabel{\Intro{\lor}}
+    \UnaryInfC{$!A \lor !B$}
+  \end{prooftree}
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $!A$,~$\delta_1$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਇੱਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਓ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, ਤਾਂ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$। ਮੰਨ ਲਓ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$। ਕਿਉਂਕਿ $\Gamma \Entails !A$ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ), ਇਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਸੋ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$ ਵੀ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ($!B$ ਤੋਂ $!A
+  \lor !B$ ਕੱਢਣ ਵਾਲੀ ਸਥਿਤੀ ਇਸੇ ਤਰ੍ਹਾਂ ਦੇਖ ਸਕਦੇ ਹਾਂ।)
+  
+\item ਆਖ਼ਰੀ ਕਦਮ \Intro{\lif} ਹੈ। ਵਾਕ $!A \lif !B$ ਇੱਕ ਅਜਿਹੇ ਉਪ-ਨਿਗਮਨ ਤੋਂ ਕੱਢਦੇ ਹਾਂ ਜਿਸਦੀ ਪਰਿਕਲਪਨਾ~$!A$ ਅਤੇ ਸਿੱਟਾ~$!B$ ਹੈ, ਭਾਵ:
+\begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!B$}
+    \DischargeRule{\Intro{\lif}}{n}
+    \UnaryInfC{$!A \lif !B$}
+  \end{prooftree}
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $!B$,~$\delta_1$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ, ਭਾਵ $\Gamma \cup \{!A\} \Entails
+  !B$। ਇੱਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਓ। $\delta$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਸਿਰਫ਼ $\Gamma$ ਹਨ, ਕਿਉਂਕਿ $!A$ ਨੂੰ ਆਖ਼ਰੀ ਕਦਮ ਵਿੱਚ ਨਿਪਟਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਸੋ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Gamma \Entails !A \lif !B$। ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ ਅਜਿਹੀ ਇੱਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਹੈ ਜਿਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ਪਰ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$। ਸੋ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ਅਤੇ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$। ਪਰ ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $!B$, $\Gamma \cup \{!A\}$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ, ਭਾਵ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਸੋ $\Gamma \Entails !A \lif !B$।
+
+\item ਆਖ਼ਰੀ ਕਦਮ \FalseInt{} ਹੈ। ਇੱਥੇ $\delta$ ਇੰਝ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \RightLabel{\FalseInt}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\Gamma \Entails \lfalse$। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Gamma \Entails !A$। ਉਲਟਾ ਮੰਨ ਲਓ। ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ਅਤੇ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ ਹੋਣਗੇ। ਪਰ ਹਮੇਸ਼ਾ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ ਹੁੰਦਾ ਹੈ। ਸੋ ਇਸਦਾ ਮਤਲਬ ਹੋਵੇਗਾ ਕਿ $\Gamma \Entails/ \lfalse$, ਜੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੇ ਉਲਟ ਹੈ।
+
+\item ਆਖ਼ਰੀ ਕਦਮ \FalseCl{} ਹੈ। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+
+\iftag{FOL}{
+\item ਆਖ਼ਰੀ ਕਦਮ \Intro{\lforall} ਹੈ। ਤਾਂ $\delta$ ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+  \end{prooftree}
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, ਅਧਾਰ $!A(a)$, !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ $\Gamma$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਅਜਿਹੀ ਇੱਕ ਬਣਤਰ $\Struct{M}$ ਲਓ ਜਿਸ ਲਈ $\Sat{M}{\Gamma}$। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Sat{M}{\lforall[x][!A(x)]}$। ਕਿਉਂਕਿ $\lforall[x][!A(x)]$ ਇੱਕ !!{sentence} ਹੈ, ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਸਾਨੂੰ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $\Sat{M}{!A(x)}[s]$ ਦਿਖਾਉਣਾ ਹੈ (\olref[syn][ass]{prop:sat-quant})। ਸਮੂਹ $\Gamma$ ਸਿਰਫ਼ ਵਾਕਾਂ ਤੋਂ ਬਣਿਆ ਹੈ। ਇਸ ਲਈ \olref[syn][ass]{defn:sat} ਅਤੇ \olref[syn][ass]{defn:satisfaction} ਤੋਂ, ਹਰੇਕ $!B \in \Gamma$ ਲਈ $\Sat{M}{!B}[s]$। ਮੰਨ ਲਓ ਬਣਤਰ $\Struct{M'}$ ਬਣਤਰ $\Struct{M}$ ਵਰਗੀ ਹੀ ਹੈ, ਫ਼ਰਕ ਸਿਰਫ਼ ਇਹ ਹੈ ਕਿ $\Assign{a}{M'} = s(x)$। ਅਚਲ-ਚਿੰਨ੍ਹ $a$,~$\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ \olref[syn][ext]{cor:extensionality-sent} ਤੋਂ $\Sat{M'}{\Gamma}$। ਕਿਉਂਕਿ $\Gamma \Entails
+  !A(a)$, ਇਸ ਲਈ $\Sat{M'}{!A(a)}$। ਕਿਉਂਕਿ $!A(a)$ ਇੱਕ !!{sentence} ਹੈ, ਇਸ ਲਈ \olref[syn][ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M'}{!A(a)}[s]$। \olref[syn][ext]{prop:ext-formulas} ਤੋਂ, $\Sat{M'}{!A(x)}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M'}{!A(a)}$ (ਯਾਦ ਕਰੋ ਕਿ $!A(a)$ ਬੱਸ $\Subst{!A(x)}{a}{x}$ ਹੀ ਹੈ)। ਸੋ $\Sat{M'}{!A(x)}[s]$। ਅਚਲ-ਚਿੰਨ੍ਹ $a$,~$!A(x)$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ \olref[syn][ext]{prop:extensionality} ਤੋਂ $\Sat{M}{!A(x)}[s]$। ਪਰ $s$ ਕੋਈ ਵੀ ਚਲ-ਨਿਯੁਕਤੀ ਸੀ, ਸੋ $\Sat{M}{\lforall[x][!A(x)]}$।
+  
+\item ਆਖ਼ਰੀ ਕਦਮ \Intro{\lexists} ਹੈ। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+
+\item ਆਖ਼ਰੀ ਕਦਮ \Elim{\forall} ਹੈ। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+}{}
+\end{enumerate}
+
+ਹੁਣ ਉਹ ਸੰਭਵ ਕਦਮ ਦੇਖੀਏ ਜਿਹਨਾਂ ਦੇ ਇੱਕ ਤੋਂ ਵੱਧ ਅਧਾਰ ਹਨ: \Elim{\lor}, \Intro{\land}, \Elim{\lnot}\iftag{FOL}{, \Elim{\lif} ਅਤੇ \Elim{\lexists}}{ ਅਤੇ \Elim{\lif}}।
+\begin{enumerate}
+
+\item ਆਖ਼ਰੀ ਕਦਮ \Intro{\land} ਹੈ। ਅਧਾਰਾਂ $!A$ ਅਤੇ $!B$ ਤੋਂ $!A \land !B$ ਕੱਢਦੇ ਹਾਂ ਅਤੇ $\delta$ ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+    \RightLabel{\Intro{\land}}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $!A$,~$\delta_1$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma_1$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ, ਅਤੇ $!B$,~$\delta_2$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma_2$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਨਿਗਮਨ~$\delta$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ $\Gamma_1 \cup
+  \Gamma_2$ ਹਨ। ਸੋ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Gamma_1 \cup \Gamma_2 \Entails
+  !A \land !B$। ਅਜਿਹੀ ਇੱਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਓ ਜਿਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$। ਕਿਉਂਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$ ਅਤੇ $\Gamma_1 \Entails !A$, ਇਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਅਤੇ ਕਿਉਂਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$ ਅਤੇ $\Gamma_2 \Entails
+  !B$, ਇਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। ਦੋਹਾਂ ਨੂੰ ਇਕੱਠੇ ਲੈਣ ਨਾਲ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$।
+  
+\item ਆਖ਼ਰੀ ਕਦਮ \Elim{\lor} ਹੈ। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+
+\item ਆਖ਼ਰੀ ਕਦਮ \Elim{\lif} ਹੈ। ਅਧਾਰਾਂ $!A \lif !B$ ਅਤੇ~$!A$ ਤੋਂ $!B$ ਕੱਢਦੇ ਹਾਂ। !![obl]{derivation}~$\delta$ ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \lif !B$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lif}}
+    \BinaryInfC{$!B$}
+  \end{prooftree}
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $!A \lif !B$,~$\delta_1$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma_1$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ ਅਤੇ $!A$,~$\delta_2$ ਦੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma_2$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਇੱਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਓ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup
+    \Gamma_2}$, ਤਾਂ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। ਮੰਨ ਲਓ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$। ਕਿਉਂਕਿ $\Gamma_1 \Entails !A \lif !B$, ਇਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A
+    \lif !B}$। ਕਿਉਂਕਿ $\Gamma_2 \Entails !A$, ਇਸ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। (ਕਿਉਂਕਿ ਜੇਕਰ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, ਤਾਂ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ਹੋਣ ਕਰਕੇ ਸਾਨੂੰ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$ ਮਿਲੇਗਾ, ਜੋ~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$ ਦੇ ਉਲਟ ਹੈ।)
+
+\item ਆਖ਼ਰੀ ਕਦਮ \Elim{\lnot} ਹੈ। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+  
+\tagitem{FOL}{ਆਖ਼ਰੀ ਕਦਮ \Elim{\lexists} ਹੈ। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{}
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][ntd][sou]{thm:soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][ntd][sou]{thm:soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+ਜੇਕਰ $\Proves !A$, ਤਾਂ $!A$ \iftag{FOL}{ਵੈਧ ਹੈ}{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ}।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਉਹ ਅਵਿਰੋਧੀ ਹੈ।
+\end{cor}
+
+\begin{proof}
+ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਅਵਿਰੋਧੀ ਨਹੀਂ ਹੈ। ਤਾਂ $\Gamma \Proves \lfalse$, ਭਾਵ~$\Gamma$ ਵਿਚਲੀਆਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ $\lfalse$ ਦਾ ਇੱਕ !!{derivation} ਹੈ। \olref{thm:soundness} ਤੋਂ, ਜਿਹੜੀ ਵੀ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਸਮੂਹ $\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਉਹ $\lfalse$ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਕਰੇਗੀ। ਪਰ ਹਰੇਕ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਲਈ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$। ਇਸ ਲਈ ਕੋਈ ਵੀ \iftag{FOL}{ਬਣਤਰ $\Struct{M}$}{ਮੁੱਲ-ਵੰਡ $\pAssign{v}$} ਸਮੂਹ $\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰ ਸਕਦੀ, ਭਾਵ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{proof}
+
+\end{document}

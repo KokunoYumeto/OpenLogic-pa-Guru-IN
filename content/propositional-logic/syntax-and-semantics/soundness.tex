@@ -1,0 +1,27 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pl}{prp}{snd}
+
+\olsection{ਕਥਨ-ਤਰਕ ਦੀ ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+\ollabel{thm:soundness}
+ਜੇਕਰ $\Gamma\Proves!A$, ਤਾਂ $\Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ ਥਿਊਰਮਾਂ 'ਤੇ ਆਗਮਨ ਨਾਲ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਜੇਕਰ $!A$ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $\Entails
+!A$ ਅਤੇ ਇਸ ਲਈ $\Gamma \Entails!A$ ਤਾਂ ਹੈ ਹੀ। ਇਸੇ ਤਰ੍ਹਾਂ ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\Gamma \Entails!A$। ਆਗਮਨ ਕਦਮ ਲਈ ਮੰਨ ਲਓ ਕਿ $!A$, ਫ਼ਾਰਮੂਲਿਆਂ $!C$ ਅਤੇ $!C\lif!A$ ਤੋਂ \emph{ਮੋਡਸ ਪੋਨੈਂਸ} (modus ponens) ਨਾਲ ਮਿਲਦਾ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਵਜੋਂ ਇਹ ਵੀ ਮੰਨ ਲਓ ਕਿ ਥਿਊਰਮ $!C\lif !A$ ਅਤੇ $!C$ ਲਈ ਸੱਚ ਹੈ। \olref[sem]{prop:semanticalfacts} ਦੀ ਤੀਜੀ ਮੱਦ ਤੋਂ ਲੋੜੀਂਦਾ ਨਤੀਜਾ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{cor}
+ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ। ਇਸ ਲਈ ਕਥਨ-ਤਰਕ ਅਵਿਰੋਧੀ ਹੈ।
+\end{cor}
+
+\end{document}

@@ -1,0 +1,35 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{ntd}{sid}
+
+\olsection{\usetoken{S}{identity} ਨਾਲ ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{prop}
+$\eq$ ਦੇ ਨਿਯਮਾਂ ਵਾਲਾ ਕੁਦਰਤੀ ਨਿਗਮਨ ਭਰੋਸੇਯੋਗ ਹੈ।
+\end{prop}
+
+\begin{proof}
+$\eq[t][t]$ ਦੀ ਸ਼ਕਲ ਦਾ ਕੋਈ ਵੀ !!{formula} ਵੈਧ ਹੈ, ਕਿਉਂਕਿ ਹਰੇਕ !!{structure}~$\Struct M$ ਲਈ $\Sat{M}{\eq[t][t]}$। (ਧਿਆਨ ਦਿਓ ਕਿ ਅਸੀਂ ਪਦ $t$ ਨੂੰ ਬੰਦ ਮੰਨਿਆ ਹੈ, ਭਾਵ ਉਸ ਵਿੱਚ ਕੋਈ ਵੀ ਚਲ ਨਹੀਂ। ਇਸ ਲਈ ਚਲ-ਨਿਯੁਕਤੀਆਂ ਨਾਲ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ।)
+
+ਮੰਨ ਲਓ ਕਿ ਇੱਕ !![obl]{derivation} ਵਿੱਚ ਆਖ਼ਰੀ ਕਦਮ \Elim{\eq} ਹੈ, ਭਾਵ !![obl]{derivation} ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\begin{prooftree}
+  \AxiomC{$\Gamma_1$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\eq[t_1][t_2]$}
+  \AxiomC{$\Gamma_2$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A(t_1)$}
+  \RightLabel{\Elim{\eq}}
+  \BinaryInfC{$!A(t_2)$}
+\end{prooftree}
+ਅਧਾਰ $\eq[t_1][t_2]$ ਅਤੇ $!A(t_1)$, ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ~$\Gamma_1$ ਅਤੇ $\Gamma_2$ ਤੋਂ ਕੱਢੇ ਗਏ ਹਨ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ $!A(t_2)$, $\Gamma_1 \cup \Gamma_2$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਅਜਿਹੀ ਇੱਕ !!{structure}~$\Struct{M}$ ਲਓ ਜਿਸ ਲਈ $\Sat{M}{\Gamma_1 \cup
+  \Gamma_2}$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\Sat{M}{!A(t_1)}$ ਅਤੇ $\Sat{M}{\eq[t_1][t_2]}$। ਇਸ ਲਈ $\Value{t_1}{M} = \Value{t_2}{M}$। ਮੰਨ ਲਓ $s$ ਕੋਈ ਵੀ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ, ਅਤੇ $m = \Value{t_1}{M} = \Value{t_2}{M}$। \olref[fol][syn][ext]{prop:ext-formulas} ਤੋਂ, $\Sat{M}{!A(t_1)}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$, ਅਤੇ ਇਹ ਦੂਜੀ ਗੱਲ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!A(t_2)}[s]$। ਕਿਉਂਕਿ $\Sat{M}{!A(t_1)}$, ਇਸ ਲਈ $\Sat{M}{!A(t_2)}$। ਬਰਾਬਰੀ ਹਟਾਉਣ ਵਾਲੇ ਦੂਜੇ ਨਿਯਮ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਇਸੇ ਸਮਤੁੱਲਤਾ ਤੋਂ ਮਿਲਦੀ ਹੈ, ਬੱਸ $t_1$ ਅਤੇ $t_2$ ਦੀਆਂ ਥਾਵਾਂ ਆਪਸ ਵਿੱਚ ਬਦਲ ਜਾਂਦੀਆਂ ਹਨ।
+\end{proof}
+
+\end{document}

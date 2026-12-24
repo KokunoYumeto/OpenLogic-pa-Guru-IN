@@ -1,0 +1,75 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: reduction-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{siz}{red-alt}
+
+\olsection{ਰਿਡਕਸ਼ਨ}
+
+\begin{editorial}
+  ਇਸ ਸੈਕਸ਼ਨ ਵਿੱਚ ਅਸੀਂ ਰਿਡਕਸ਼ਨ ਨਾਲ ਅਣਗਿਣਨਯੋਗ ਹੋਣਾ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਨਤੀਜੇ ਉਹੀ ਹਨ ਜੋ \olref[nen-alt]{sec} ਵਿੱਚ ਹਨ। ਇੱਕ ਹੋਰ, ਜ਼ਰਾ ਵਧੇਰੇ ਖੋਲ੍ਹ ਕੇ ਲਿਖਿਆ ਰੂਪ \olref[red]{sec} ਵਿੱਚ ਹੈ, ਜਿਸਦੇ ਨਤੀਜੇ \olref[nen]{sec} ਵਾਲੇ ਹਨ।
+\end{editorial}
+
+ਅਸੀਂ ਵਿਕਰਣ ਵਾਲੀ ਦਲੀਲ ਨਾਲ ਸਿੱਧ ਕੀਤਾ ਸੀ ਕਿ $\Bin^\omega$ !!{nonenumerable} ਹੈ। ਉਸੇ ਤਰ੍ਹਾਂ ਦੀ ਵਿਕਰਣ ਵਾਲੀ ਦਲੀਲ ਨਾਲ ਅਸੀਂ ਦਿਖਾਇਆ ਸੀ ਕਿ $\Pow{\Nat}$ !!{nonenumerable} ਹੈ। ਪਰ ਇਹ ਸਿੱਧ ਕਰਨ ਦਾ ਇੱਕ ਹੋਰ ਤਰੀਕਾ ਹੈ ਕਿ $\Pow{\Nat}$ !!{nonenumerable} ਹੈ: ਦਿਖਾਓ ਕਿ \emph{ਜੇਕਰ $\Pow{\Nat}$ !!{enumerable} ਹੈ, ਤਾਂ $\Bin^\omega$ ਵੀ !!{enumerable} ਹੈ}। ਕਿਉਂਕਿ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ $\Bin^\omega$ !!{nonenumerable} ਹੈ, ਇਸ ਲਈ $\Pow{\Nat}$ ਵੀ ਅਣਗਿਣਨਯੋਗ ਹੋਵੇਗਾ।
+
+ਇਸਨੂੰ ਇੱਕ ਸਵਾਲ ਨੂੰ ਦੂਜੇ ਸਵਾਲ ਵਿੱਚ \emph{ਬਦਲਣਾ} (reducing) ਕਹਿੰਦੇ ਹਨ। ਇੱਥੇ ਅਸੀਂ $\Bin^\omega$ ਦੀ ਸੂਚੀ ਬਣਾਉਣ ਦੇ ਸਵਾਲ ਨੂੰ $\Pow{\Nat}$ ਦੀ ਸੂਚੀ ਬਣਾਉਣ ਦੇ ਸਵਾਲ ਵਿੱਚ ਬਦਲਦੇ ਹਾਂ। ਦੂਜੇ ਸਵਾਲ ਦਾ ਹੱਲ, ਭਾਵ $\Pow{\Nat}$ ਦੀ ਸੂਚੀ, ਸਾਨੂੰ ਪਹਿਲੇ ਸਵਾਲ ਦਾ ਹੱਲ, ਭਾਵ $\Bin^\omega$ ਦੀ ਸੂਚੀ, ਦੇ ਦੇਵੇਗਾ।
+
+ਸਮੂਹ~$B$ ਦੀ ਸੂਚੀ ਬਣਾਉਣ ਦੇ ਸਵਾਲ ਨੂੰ ਸਮੂਹ~$A$ ਦੀ ਸੂਚੀ ਬਣਾਉਣ ਦੇ ਸਵਾਲ ਵਿੱਚ ਬਦਲਣ ਲਈ ਅਸੀਂ ਅਜਿਹਾ ਤਰੀਕਾ ਦਿੰਦੇ ਹਾਂ ਜਿਸ ਨਾਲ~$A$ ਦੀ ਸੂਚੀ ਤੋਂ~$B$ ਦੀ ਸੂਚੀ ਬਣ ਸਕੇ। ਇਸਦਾ ਸਭ ਤੋਂ ਸੌਖਾ ਤਰੀਕਾ ਇੱਕ !!{surjection} $f\colon A \to B$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣਾ ਹੈ। ਜੇ $x_1$, $x_2$, \dots{} ਸਮੂਹ~$A$ ਦੀ ਸੂਚੀ ਹੈ, ਤਾਂ $f(x_1)$, $f(x_2)$, \dots{} ਸਮੂਹ~$B$ ਦੀ ਸੂਚੀ ਹੋਵੇਗੀ। ਸਾਨੂੰ ਇੱਥੇ ਇੱਕ !!{surjection} $f\colon \Pow{\Nat}
+\to \Bin^\omega$ ਚਾਹੀਦਾ ਹੈ।
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਜੇਕਰ ਇੱਕ !!{injective} ਫਲਨ $g\colon B \to A$ ਹੈ ਅਤੇ $B$~!!{nonenumerable} ਹੈ, ਤਾਂ $A$ ਵੀ ਅਣਗਿਣਨਯੋਗ ਹੈ। ਇਸ ਲਈ ਦਿਖਾਓ ਕਿ ਤੁਸੀਂ~$g$ ਦੀ ਮਦਦ ਨਾਲ~$A$ ਦੀ ਸੂਚੀ ਤੋਂ~$B$ ਦੀ ਸੂਚੀ ਕਿਵੇਂ ਬਣਾ ਸਕਦੇ ਹੋ।
+\end{prob}
+
+\begin{proof}[ਰਿਡਕਸ਼ਨ ਨਾਲ {\olref[nen-alt]{thm:nonenum-pownat}} ਦਾ ਸਬੂਤ]
+ਰਿਡਕਸ਼ਨ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Pow{\Nat}$ !!{enumerable} ਹੈ। ਇਸ ਲਈ ਇਸਦੀ ਇੱਕ ਸੂਚੀ $N_{1}$, $N_{2}$, $N_{3}$, \dots\ ਹੈ।
+
+ਫਲਨ $f \colon \Pow{\Nat} \to \Bin^\omega$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿਓ: ਮੁੱਲ $f(N)$ ਉਹ ਲੜੀ $s_{k}$ ਹੈ ਜਿਸ ਵਿੱਚ $s_{k}(n) = 1$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $n \in N$। ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ $s_k(n) = 0$।
+
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਸ ਨਾਲ ਇੱਕ ਫਲਨ ਬਣਦਾ ਹੈ, ਕਿਉਂਕਿ ਜਦੋਂ ਵੀ $N \subseteq \Nat$ ਹੋਵੇ, ਤਾਂ ਹਰੇਕ $n \in \Nat$ ਜਾਂ ਤਾਂ $N$ ਦਾ !!{element} ਹੈ ਜਾਂ ਨਹੀਂ। ਉਦਾਹਰਣ ਵਜੋਂ, ਜਿਸਤ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ $2\Nat = \Setabs{2n}{n \in \Nat} = \{0,2, 4, 6,
+\dots\}$ ਲੜੀ $1010101\dots$ 'ਤੇ ਜਾਂਦਾ ਹੈ; $\emptyset$ ਲੜੀ $0000\dots$ 'ਤੇ ਜਾਂਦਾ ਹੈ ਅਤੇ $\Nat$ ਲੜੀ $1111\dots$ 'ਤੇ।
+
+ਇਹ ਫਲਨ !!{surjective} ਵੀ ਹੈ। $0$ ਅਤੇ $1$ ਦੀ ਹਰੇਕ ਲੜੀ ਦਾ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਇੱਕ ਸਮੂਹ ਨਾਲ ਮੇਲ ਹੈ। ਉਸ ਸਮੂਹ ਦੇ ਮੈਂਬਰ ਠੀਕ ਉਹ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਹਨ ਜਿਹੜੀਆਂ ਲੜੀ ਵਿੱਚ~$1$ ਵਾਲੀਆਂ ਥਾਵਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ। ਠੀਕ-ਠੀਕ ਕਹੀਏ ਤਾਂ ਜੇਕਰ $s \in \Bin^\omega$, ਤਾਂ ਸਮੂਹ $N
+\subseteq \Nat$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿਓ:
+\[
+N = \Setabs{n \in \Nat}{s(n) = 1}
+\]
+ਤਾਂ $f(N) = s$, ਜਿਵੇਂ~$f$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਖ ਕੇ ਪਰਖ ਸਕਦੇ ਹਾਂ।
+
+ਹੁਣ ਇਹ ਸੂਚੀ ਦੇਖੋ:
+\[
+f(N_1), f(N_2), f(N_3), \dots
+\]
+ਕਿਉਂਕਿ $f$ !!{surjective} ਹੈ, ਇਸ ਲਈ $\Bin^\omega$ ਦਾ ਹਰੇਕ ਮੈਂਬਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਇਨਪੁੱਟ ਲਈ~$f$ ਦਾ ਮੁੱਲ ਹੋਵੇਗਾ। ਸੋ ਉਹ ਇਸ ਸੂਚੀ ਵਿੱਚ ਵੀ ਹੋਵੇਗਾ। ਇਸ ਲਈ ਇਹ ਸੂਚੀ ਪੂਰੇ~$\Bin^\omega$ ਦੀ ਸੂਚੀ ਹੀ ਹੈ।
+
+ਸੋ ਜੇਕਰ $\Pow{\Nat}$ !!{enumerable} ਹੁੰਦਾ, ਤਾਂ $\Bin^\omega$ ਵੀ !!{enumerable} ਹੁੰਦਾ। ਪਰ $\Bin^\omega$ !!{nonenumerable} ਹੈ (\olref[nen-alt]{thm:nonenum-bin-omega})। ਇਸ ਲਈ $\Pow{\Nat}$ !!{nonenumerable} ਹੈ।
+\end{proof}
+
+
+\begin{prob}\label{sfr:siz:red:prob:nat-nat}
+  ਰਿਡਕਸ਼ਨ ਵਾਲੀ ਦਲੀਲ ਨਾਲ ਦਿਖਾਓ ਕਿ ਸਾਰੇ ਫਲਨਾਂ $f\colon \Nat \to \Nat$ ਦਾ ਸਮੂਹ~$X$ !!{nonenumerable} ਹੈ। (ਇਸ਼ਾਰਾ: $X$ ਤੋਂ~$\Bin^\omega$ 'ਤੇ ਇੱਕ ਔਨਟੂ ਫਲਨ ਦਿਓ।)
+\end{prob}
+
+\begin{prob}
+ਰਿਡਕਸ਼ਨ ਵਾਲੀ ਦਲੀਲ ਨਾਲ ਦਿਖਾਓ ਕਿ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਜੋੜਿਆਂ ਦੇ ਸਾਰੇ \emph{ਸਮੂਹਾਂ} ਦਾ ਸਮੂਹ, ਭਾਵ $\Pow{\Nat \times \Nat}$, !!{nonenumerable} ਹੈ।
+\end{prob}
+
+\begin{prob}
+ਰਿਡਕਸ਼ਨ ਵਾਲੀ ਦਲੀਲ ਨਾਲ ਦਿਖਾਓ ਕਿ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਅਨੰਤ ਅਨੁਕ੍ਰਮਾਂ ਦਾ ਸਮੂਹ $\Nat^\omega$ !!{nonenumerable} ਹੈ।
+\end{prob}
+
+
+\begin{prob}
+ਮੰਨ ਲਓ $S$, ਸਮੂਹ $\Nat$ ਤੋਂ ਸਮੂਹ $\{0,1\}$ 'ਤੇ ਜਾਣ ਵਾਲੇ ਸਾਰੇ !![obl]{surjection}s ਦਾ ਸਮੂਹ ਹੈ, ਭਾਵ $S$ ਵਿੱਚ ਸਾਰੇ !!{surjection}s~$f \colon \Nat
+\to \Bin$ ਹਨ। ਦਿਖਾਓ ਕਿ $S$ !!{nonenumerable} ਹੈ।
+\end{prob}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਸਾਰੀਆਂ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ~$\Real$ !!{nonenumerable} ਹੈ।
+\end{prob}
+
+\end{document}

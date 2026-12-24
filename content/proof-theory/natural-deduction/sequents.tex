@@ -1,0 +1,114 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: sequents
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nat}{seq}
+
+\olsection{ਸੀਕਵੈਂਟਾਂ ਵਾਲਾ ਕੁਦਰਤੀ ਨਿਗਮਨ: \Log{N2c} ਅਤੇ~\Log{N2i}}
+
+\Log{G1c} ਜਾਂ \Log{G1i} ਵਿੱਚ ਇੱਕ !!{proof}~$\delta$ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਇਸਦਾ ਆਖ਼ਰੀ !!{formula}~$!A$, ਇਸਦੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ ਨਿਕਲਦਾ ਹੈ। ਜੇਕਰ $\Gamma$ ਉਹਨਾਂ !![obl]{formula}s~$!B$ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹਨਾਂ ਲਈ $!B^x$ ਨਿਗਮਨ~$\delta$ ਵਿੱਚ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਜੋਂ ਆਉਂਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਇਸਨੂੰ $\delta \Proves \Gamma
+\Sequent !A$ ਲਿਖ ਸਕਦੇ ਹਾਂ। ਇਸ ਤੋਂ ਸੁਝਾਅ ਮਿਲਦਾ ਹੈ ਕਿ ਅਸੀਂ ਸੀਕਵੈਂਟਾਂ ਲਈ ਵੀ ਕੁਦਰਤੀ ਨਿਗਮਨ ਦੀ ਪ੍ਰਣਾਲੀ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਅਜਿਹੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੱਸਦਾ ਹੈ ਕਿ ਸੱਜੇ ਪਾਸੇ ਦਾ !!{formula} ਕਿਹੜੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ 'ਤੇ ਟਿਕਦਾ ਹੈ, ਭਾਵ ਉਸ ਸੀਕਵੈਂਟ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਉਪ-!![obl]{proof} ਵਿੱਚ ਕਿਹੜੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਚਾਲੂ ਹਨ। ਇਹ ਸੀਕਵੈਂਟਾਂ ਵਾਲਾ ਕੁਦਰਤੀ ਨਿਗਮਨ (natural deduction with sequents) ਹੈ, ਜਾਂ ``ਸੀਕਵੈਂਟ ਦੇ ਢੰਗ ਦਾ'' ਕੁਦਰਤੀ ਨਿਗਮਨ। ਇਸ ਤੋਂ ਬਣੀਆਂ ਪ੍ਰਣਾਲੀਆਂ ਨੂੰ ਅਸੀਂ \Log{N2c} ਅਤੇ~\Log{N2i} ਕਹਿੰਦੇ ਹਾਂ।
+
+\Log{N1} ਅਤੇ \Log{N2} ਦਾ ਮੇਲ ਹੋਰ ਨੇੜਲਾ ਬਣਾਉਣ ਲਈ ਮੰਨ ਲਓ ਕਿ ਖੱਬੇ ਪਾਸੇ ਦੇ ਸਮੂਹਾਂ~$\Gamma$ ਵਿੱਚ ਲੇਬਲ ਵਾਲੇ !!{formula}s~$x:!B$ ਹਨ। ਕਿਉਂਕਿ \Log{N1} ਦੇ ਨਿਯਮ ਸਿਰਫ਼ ਅਧਾਰਾਂ ਦੇ !![obl]{formula}s 'ਤੇ ਕੰਮ ਕਰਦੇ ਹਨ, ਭਾਵ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s ਦੇ ਆਖ਼ਰੀ !![obl]{formula}s 'ਤੇ, ਇਸ ਲਈ \Log{N2} ਦੇ ਨਿਯਮ ਸੀਕਵੈਂਟ ਦੇ ਸਿਰਫ਼ ਸੱਜੇ ਹਿੱਸੇ 'ਤੇ ਕੰਮ ਕਰਦੇ ਹਨ। ਇਸ ਲਈ ਸੀਕਵੈਂਟਾਂ ਦੇ ਖੱਬੇ ਪਾਸੇ ਦੇ ਲੇਬਲ ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਅਸੀਂ ਸਿੱਧਾ ਸੰਦਰਭ ਕਹਿ ਸਕਦੇ ਹਾਂ।
+
+\Log{N2} ਦੇ ਨਿਗਮਨਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਉੱਪਰ ਪਰਿਕਲਪਨਾਵਾਂ ਦੀ ਥਾਂ ਇਸ ਸ਼ਕਲ ਦੇ ਸਵੈ-ਸਿੱਧ ਸੀਕਵੈਂਟ ਹੁੰਦੇ ਹਨ:
+\[x:!A \Sequent !A.\]
+ਨਿਯਮਾਂ ਦਾ \Log{N1} ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਪੂਰਾ ਮੇਲ ਹੈ ਅਤੇ ਇਹ \olref{tab:N2} ਵਿੱਚ ਦਿੱਤੇ ਹਨ।
+
+\subfile{rules-N2}
+
+ਸਾਨੂੰ ਇਹ ਛੋਟ ਦੇਣੀ ਪੈਂਦੀ ਹੈ (ਜਿਵੇਂ \Log{N1c} ਅਤੇ \Log{N1i} ਵਿੱਚ ਵੀ ਦਿੰਦੇ ਹਾਂ) ਕਿ ਨਿਯਮ \Intro{\lif}, \Intro{\lnot}, \Elim{\lor} ਅਤੇ \Elim{\lexists} ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾ ਤਾਂ ਸਕਦੇ ਹਨ, ਪਰ ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ ਅਸਲ ਵਿੱਚ ਨਿਪਟਾਉਣ। ਇਸ ਲਈ \Log{N2c} ਅਤੇ~\Log{N2i} ਵਿੱਚ ਇਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਨਿਯਮਾਂ ਦੀ ਵਰਤੋਂ ਉਦੋਂ ਵੀ ਠੀਕ ਮੰਨਦੇ ਹਾਂ ਜਦੋਂ ਉਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਸੰਦਰਭ ਦੇ !!{formula}s $!A$, $!B$ ਅਤੇ $!A(a)$ ਸੰਬੰਧਿਤ ਅਧਾਰ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਨਹੀਂ ਹੁੰਦੇ।
+
+\begin{prop}
+ਜੇਕਰ $\delta$,~\Log{N1c} ਜਾਂ \Log{N1i} ਵਿੱਚ~$!A$ ਦਾ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ~\Log{N2c} (\Log{N2i}) ਵਿੱਚ $\Gamma \Sequent !A$ ਦਾ ਇੱਕ !!{proof}~$\delta'$ ਹੈ। ਇੱਥੇ $\Gamma$ ਉਹਨਾਂ ਸਾਰੇ~$x:!B$ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹਨਾਂ ਲਈ $!B^x$,~$\delta$ ਦੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ $n=\pheight{\delta}$ 'ਤੇ ਆਗਮਨ ਵਰਤਦੇ ਹਾਂ। ਜੇਕਰ $n=0$, ਤਾਂ $\delta$ ਸਿਰਫ਼ ਇੱਕ ਚਾਲੂ ਪਰਿਕਲਪਨਾ~$!A^x$ ਹੈ। ਤਾਂ $\Gamma = \{x:!A\}$ ਹੈ ਅਤੇ $\Gamma
+  \Sequent !A$, \Log{N2c} ਜਾਂ~\Log{N2i} ਦਾ ਸਵੈ-ਸਿੱਧ ਹੈ।
+
+  ਜੇਕਰ $n>0$, ਤਾਂ ਅਸੀਂ~$\delta$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡਦੇ ਹਾਂ। ਅਸੀਂ ਸਿਰਫ਼ ਇੱਕ ਸਥਿਤੀ ਦੇਖਾਂਗੇ; ਬਾਕੀ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹਨ।
+
+  ਮੰਨ ਲਓ ਕਿ ਆਖ਼ਰੀ ਕਦਮ $\Intro{\lif}$ ਹੈ। ਤਾਂ $\delta$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ~\Log{N2c} (\Log{N2i}) ਵਿੱਚ $\Gamma' \Sequent !C$ ਦਾ ਇੱਕ !!{proof}~$\delta_1'$ ਹੈ। ਇੱਥੇ $\Gamma'$ ਵਿੱਚ~$\delta_1$ ਦੀਆਂ ਲੇਬਲ ਵਾਲੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ। ਜੇਕਰ $!B^x$, $\delta_1$ ਦੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਹੈ, ਤਾਂ ਇਹ \Intro{\lif} ਦੇ ਕਦਮ 'ਤੇ ਨਿਪਟਾਈ ਜਾਂਦੀ ਹੈ, ਅਤੇ~$\delta$ ਦੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ $\Gamma =
+  \Gamma' \setminus \{x:!B\}$ ਹਨ। ਭਾਵ $\delta_1'$,~$x:!B, \Gamma \Sequent !C$ ਦਾ ਇੱਕ !!{proof} ਹੈ, ਅਤੇ ਅਸੀਂ $\delta'$ ਨੂੰ ਇਉਂ ਲੈ ਸਕਦੇ ਹਾਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  ਜੇਕਰ $!B^x$,~$\delta_1$ ਦੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਨਹੀਂ ਹੈ, ਤਾਂ \Intro{\lif} ਕੋਈ ਪਰਿਕਲਪਨਾ ਨਹੀਂ ਨਿਪਟਾਉਂਦਾ ਅਤੇ $\delta$ ਅਤੇ $\delta_1$ ਦੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਬਿਲਕੁਲ ਉਹੀ ਹਨ। ਕਿਉਂਕਿ~\Log{N2c} ਅਤੇ~\Log{N2i} ਵਿੱਚ \Intro{\lif} ਦੇ ਅਧਾਰ ਵਿੱਚ ਸੰਦਰਭ ਦਾ ਫ਼ਾਰਮੂਲਾ $x:!B$ ਹੋਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ $\delta'$ ਨੂੰ ਇਉਂ ਲੈ ਸਕਦੇ ਹਾਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+
+  ਜਿਹਨਾਂ ਸਥਿਤੀਆਂ ਵਿੱਚ $\delta$ ਕਿਸੇ ਹੋਰ ਨਿਯਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਉਹ ਇਸੇ ਤਰ੍ਹਾਂ ਦੀਆਂ ਹਨ।
+\end{proof}
+
+\begin{prop}
+ਜੇਕਰ $\delta$, \Log{N2c} ਜਾਂ \Log{N2i} ਵਿੱਚ $\Gamma
+\Sequent !A$ ਦਾ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ \Log{N1c} (\Log{N1i}) ਵਿੱਚ ਇੱਕ !!{proof}~$\delta'$ ਹੈ ਜਿਸਦਾ ਆਖ਼ਰੀ !!{formula}~$!A$ ਹੈ ਅਤੇ ਹਰੇਕ $x:!B \in \Gamma$ ਲਈ $!B^x$ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ ਫਿਰ~$\delta$ ਦੀ !!{height}~$n$ 'ਤੇ ਆਗਮਨ ਵਰਤਦੇ ਹਾਂ। ਜੇਕਰ $n=0$, ਤਾਂ $\delta$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ, $x:!A \Sequent !A$। !!{proof}~$\delta'$ ਪਰਿਕਲਪਨਾ~$!A^x$ ਹੈ।
+
+  ਜੇਕਰ $n>0$, ਤਾਂ ਅਸੀਂ~$\delta$ ਦੇ ਆਖ਼ਰੀ ਕਦਮ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇਕਰ ਉਹ ਕਦਮ~$\Intro{\lif}$ ਹੈ, ਤਾਂ $\delta$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \quad\text{ ਜਾਂ }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ~\Log{N1c} (\Log{N1i}) ਵਿੱਚ~$!C$ ਦਾ ਇੱਕ !!{proof} ਹੈ। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $!B^x$,~$\delta'$ ਦੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਹੈ; ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਨਹੀਂ। ਅਸੀਂ !!{proof}~$\delta'$ ਨੂੰ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਇਉਂ ਲੈ ਸਕਦੇ ਹਾਂ:
+\[
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \quad\text{ ਜਾਂ }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \RightLabel{\Intro{\lif}}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

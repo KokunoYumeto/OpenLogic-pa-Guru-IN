@@ -1,0 +1,61 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{com}{lin}
+
+\olsection{ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ}
+
+ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ ਇਹ ਸਿੱਧ ਕਰਦਾ ਹੈ ਕਿ !![obl]{formula}s ਦਾ ਹਰੇਕ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ ਘੱਟੋ-ਘੱਟ ਇੱਕ \emph{ਪੂਰਨ} (complete) $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ ਦਾ ਉਪ-ਸਮੂਹ ਹੈ। ਅਸੀਂ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਵਾਂਗੇ ਕਿ ਉਸ ਤੋਂ ਪਤਾ ਲੱਗੇਗਾ ਕਿ ਹਰੇਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Delta$ ਲਈ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਵਿੱਚ ਇੱਕ ਦੁਨੀਆ ਹੈ ਜਿਸ ਵਿੱਚ ਸੱਚੇ !!{formula}s ਬਿਲਕੁਲ ਉਹੀ ਹਨ ਜੋ~$\Delta$ ਵਿੱਚ ਹਨ। ਇਸ ਲਈ ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ ਇਹ ਪੱਕਾ ਕਰਦਾ ਹੈ ਕਿ ਹਰੇਕ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੈ।
+
+\begin{thm}[ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ]\ollabel{thm:lindenbaum}
+  ਜੇਕਰ $\Gamma$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਇੱਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਹੈ ਜਿਸਦਾ ਇੱਕ ਉਪ-ਸਮੂਹ~$\Gamma$ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $!A_0$, $!A_1$, \dots{} ਭਾਸ਼ਾ ਦੇ ਸਾਰੇ ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਅਜਿਹੀ ਸੂਚੀ ਹੈ ਜਿਸ ਵਿੱਚ ਇੱਕ ਵੀ ਫ਼ਾਰਮੂਲਾ ਛੁੱਟਿਆ ਨਹੀਂ (ਦੁਹਰਾਅ ਦੀ ਇਜਾਜ਼ਤ ਹੈ)। ਮਿਸਾਲ ਵਜੋਂ, ਸੂਚੀ ਵਿੱਚ ਪਹਿਲਾਂ $\Obj p_0$ ਲਿਖੋ। ਫਿਰ ਹਰੇਕ ਪੜਾਅ $n \ge 1$ 'ਤੇ ਲੰਬਾਈ~$n$ ਵਾਲੇ ਉਹ ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ ਫ਼ਾਰਮੂਲੇ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਲਿਖੋ ਜਿਹਨਾਂ ਵਿੱਚ ਸਿਰਫ਼ $\Obj p_0$, \dots,~$\Obj p_n$ ਵਿੱਚੋਂ ਚਲ ਵਰਤੇ ਗਏ ਹਨ। ਅਸੀਂ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ !![obl]{formula}s ਦੇ ਸਮੂਹਾਂ $\Delta_n$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ ਅਤੇ ਫਿਰ $\Delta = \bigcup_n \Delta_n$ ਲਿਖਦੇ ਹਾਂ। ਪਹਿਲਾਂ $\Delta_0 = \Gamma$ ਰੱਖਦੇ ਹਾਂ। ਮੰਨ ਲਓ ਕਿ ਅਸੀਂ $\Delta_n$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਦਿੱਤੀ ਹੈ। ਤਾਂ $\Delta_{n+1}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+\Delta_{n+1} =
+\begin{cases}
+  \Delta_n \cup \{!A_n\}, & \text{ਜੇਕਰ $\Delta_n \cup \{ !A_n\}$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ;} \\
+  \Delta_n \cup \{ \lnot !A_n\}, & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ।}
+\end{cases}
+\]
+ਹੁਣ $\Delta = \bigcup_{n=0}^\infty \Delta_n$ ਲਓ।
+
+ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਇਸ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਸੱਚਮੁੱਚ ਅਜਿਹਾ ਸਮੂਹ $\Delta$ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਲੋੜੀਂਦੇ ਗੁਣ ਹਨ, ਭਾਵ $\Gamma \subseteq \Delta$ ਅਤੇ $\Delta$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ।
+
+ਸਪਸ਼ਟ ਹੈ ਕਿ $\Gamma \subseteq \Delta$, ਕਿਉਂਕਿ ਜਿਵੇਂ ਅਸੀਂ ਸਮੂਹ ਬਣਾਇਆ ਹੈ, $\Delta_0 \subseteq
+\Delta$ ਹੈ ਅਤੇ $\Delta_0 = \Gamma$ ਹੈ। ਅਸਲ ਵਿੱਚ, ਹਰੇਕ~$n$ ਲਈ $\Delta_n
+\subseteq \Delta$ ਹੈ, ਕਿਉਂਕਿ $\Delta$ ਸਾਰੇ ਸਮੂਹਾਂ~$\Delta_n$ ਦੀ ਸੰਘ ਹੈ। (ਸਮੂਹ ਬਣਾਉਣ ਦੇ ਹਰੇਕ ਕਦਮ ਵਿੱਚ ਅਸੀਂ ਪਹਿਲਾਂ ਬਣਾਏ ਸਮੂਹ ਵਿੱਚ ਇੱਕ !!{formula} ਜੋੜਦੇ ਹਾਂ, ਇਸ ਲਈ $\Delta_n \subseteq
+\Delta_{n+1}$ ਹੈ। ਅਤੇ ਕਿਉਂਕਿ $\subseteq$ ਸਕਰਮਕ ਹੈ, ਇਸ ਲਈ ਜਦੋਂ ਵੀ $n \le m$, ਤਾਂ $\Delta_n \subseteq
+\Delta_{m}$ ਹੈ।) ਸਮੂਹ ਬਣਾਉਣ ਦੇ ਹਰੇਕ ਪੜਾਅ 'ਤੇ ਅਸੀਂ ਜਾਂ ਤਾਂ $!A_n$ ਜੋੜਦੇ ਹਾਂ ਜਾਂ $\lnot !A_n$, ਅਤੇ ਹਰੇਕ !!{formula} ਸਾਰੇ~$!A_n$ ਦੀ ਸੂਚੀ ਵਿੱਚ ਆਉਂਦਾ ਹੈ (ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਰ)। ਇਸ ਲਈ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ $!A$ ਲਈ ਜਾਂ ਤਾਂ $!A
+\in \Delta$ ਹੈ ਜਾਂ $\lnot !A \in \Delta$। ਸੋ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\Delta$ ਪੂਰਨ ਹੈ।
+
+ਅਖ਼ੀਰ ਵਿੱਚ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Delta$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਦੋ ਗੱਲਾਂ ਦਿਖਾਉਂਦੇ ਹਾਂ: (a) ਜੇਕਰ $\Delta$, $\Sigma$-ਸਵੈ-ਵਿਰੋਧੀ ਹੁੰਦਾ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $\Delta_n$, $\Sigma$-ਸਵੈ-ਵਿਰੋਧੀ ਹੁੰਦਾ, ਅਤੇ (b) ਸਾਰੇ $\Delta_n$, $\Sigma$-ਅਵਿਰੋਧੀ ਹਨ।
+
+ਸੋ ਮੰਨ ਲਓ ਕਿ $\Delta$, $\Sigma$-ਸਵੈ-ਵਿਰੋਧੀ ਹੁੰਦਾ। ਤਾਂ $\Delta
+\Proves[\Sigma] \lfalse$, ਭਾਵ ਅਜਿਹੇ $!A_1$, \dots,~$!A_k \in
+\Delta$ ਹੁੰਦੇ ਜਿਹਨਾਂ ਲਈ $\Sigma \Proves !A_1 \lif (!A_2 \lif \cdots (!A_k
+\lif \lfalse)\dots)$। ਕਿਉਂਕਿ $\Delta = \bigcup_{n=0}^\infty \Delta_n$, ਇਸ ਲਈ ਹਰੇਕ $!A_i$ ਲਈ ਅਜਿਹਾ ਇੱਕ~$n_i$ ਹੈ ਕਿ $!A_i \in \Delta_{n_i}$। ਮੰਨ ਲਓ ਕਿ $n$ ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਡਾ ਹੈ। ਕਿਉਂਕਿ $n_i \le n$, ਇਸ ਲਈ $\Delta_{n_i} \subseteq \Delta_n$। ਸੋ ਅਜਿਹਾ ਇੱਕ~$\Delta_n$ ਹੈ ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਫ਼ਾਰਮੂਲੇ $!A_i$ ਹਨ। ਇਸਦਾ ਮਤਲਬ ਹੋਵੇਗਾ $\Delta_n
+\Proves[\Sigma] \lfalse$, ਭਾਵ $\Delta_n$, $\Sigma$-ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+
+ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਹਰੇਕ $\Delta_n$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਅਸੀਂ~$n$ 'ਤੇ ਸੌਖਾ ਆਗਮਨ ਵਰਤਦੇ ਹਾਂ। $\Delta_0 = \Gamma$ ਹੈ ਅਤੇ ਅਸੀਂ ਮੰਨਿਆ ਸੀ ਕਿ $\Gamma$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਇਸ ਲਈ ਦਾਅਵਾ $n = 0$ ਲਈ ਸੱਚ ਹੈ। ਹੁਣ ਮੰਨ ਲਓ ਕਿ ਦਾਅਵਾ $n$ ਲਈ ਸੱਚ ਹੈ, ਭਾਵ $\Delta_n$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਜੇਕਰ $\Delta_n \cup \{!A_n\}$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Delta_{n+1}$ ਇਹੀ ਸਮੂਹ ਹੈ; ਨਹੀਂ ਤਾਂ ਇਹ $\Delta_n \cup \{\lnot!A_n\}$ ਹੈ। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਸਪਸ਼ਟ ਹੈ ਕਿ $\Delta_{n+1}$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਪਰ \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-c} ਤੋਂ ਜਾਂ ਤਾਂ $\Delta_n \cup \{!A_n\}$ ਅਵਿਰੋਧੀ ਹੈ ਜਾਂ $\Delta_n \cup \{\lnot!A_n\}$ ਅਵਿਰੋਧੀ ਹੈ। ਇਸ ਲਈ ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਵੀ $\Delta_{n+1}$ ਅਵਿਰੋਧੀ ਹੈ।
+\end{proof}
+
+\begin{cor}\ollabel{cor:provability-characterization}
+  $\Gamma \Proves[\Sigma] !A$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma$ ਨੂੰ ਉਪ-ਸਮੂਹ ਵਜੋਂ ਲੈਣ ਵਾਲੇ ਹਰੇਕ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਲਈ $!A \in \Delta$ ਹੈ ($\Gamma = \emptyset$ ਹੋਵੇ ਤਾਂ ਵੀ; ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਸਾਨੂੰ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਪ੍ਰਣਾਲੀ $\Sigma$ ਦੀ ਇੱਕ ਹੋਰ ਪੂਰੀ ਪਛਾਣ ਮਿਲਦੀ ਹੈ)।
+\end{cor}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves[\Sigma] !A$ ਅਤੇ ਕੋਈ ਵੀ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਲਓ ਜਿਸਦਾ ਇੱਕ ਉਪ-ਸਮੂਹ $\Gamma$ ਹੈ। ਜੇਕਰ $!A
+  \notin \Delta$, ਤਾਂ $\Delta$ ਦੇ ਮੈਕਸੀਮਲ ਹੋਣ ਤੋਂ $\lnot!A \in \Delta$। ਇਸ ਲਈ $\Delta \Proves[\Sigma] !A$ (ਨਾ ਘਟਣ ਦੇ ਗੁਣ ਤੋਂ) ਅਤੇ $\Delta
+  \Proves[\Sigma] \lnot!A$ (ਨਿੱਜਵਾਚਕ ਹੋਣ ਤੋਂ), ਅਤੇ ਇਸ ਕਰਕੇ $\Delta$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ $\Gamma \Proves/[\Sigma] !A$, ਤਾਂ $\Gamma \cup \{ \lnot!A\}$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਲਿੰਡਨਬਾਊਮ ਦੇ ਲੈਮੇ ਤੋਂ ਅਜਿਹਾ ਪੂਰਨ ਅਵਿਰੋਧੀ ਸਮੂਹ $\Delta$ ਹੈ ਜਿਸਦਾ ਇੱਕ ਉਪ-ਸਮੂਹ $\Gamma \cup \{ \lnot!A \}$ ਹੈ। ਅਵਿਰੋਧੀ ਹੋਣ ਤੋਂ $!A
+  \notin \Delta$।
+\end{proof}
+
+\end{document}

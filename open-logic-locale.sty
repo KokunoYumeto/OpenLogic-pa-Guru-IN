@@ -1,0 +1,382 @@
+% the fixed texts of the Punjabi edition
+
+\setlocalecaption{punjabi}{photocredits}{ਤਸਵੀਰਾਂ ਕਿੱਥੋਂ ਲਈਆਂ}
+\setlocalecaption{punjabi}{history}{ਇਤਿਹਾਸ ਦੀਆਂ ਕੁਝ ਗੱਲਾਂ}
+\setlocalecaption{punjabi}{reading}{ਅੱਗੇ ਪੜ੍ਹਨ ਲਈ}
+\setlocalecaption{punjabi}{chapter}{ਅਧਿਆਇ}
+\setlocalecaption{punjabi}{part}{ਭਾਗ}
+\setlocalecaption{punjabi}{appendix}{ਅੰਤਿਕਾ}
+\setlocalecaption{punjabi}{appendices}{ਅੰਤਿਕਾਵਾਂ}
+
+\setlocalecaption{punjabi}{theorem}{ਥਿਊਰਮ}
+\setlocalecaption{punjabi}{example}{ਉਦਾਹਰਣ}
+\setlocalecaption{punjabi}{definition}{ਪਰਿਭਾਸ਼ਾ}
+\setlocalecaption{punjabi}{lemma}{ਲੈਮਾ}
+\setlocalecaption{punjabi}{proposition}{ਸਾਧਯ}
+\setlocalecaption{punjabi}{corollary}{ਕੋਰੋਲਰੀ}
+\setlocalecaption{punjabi}{problem}{ਸਵਾਲ}
+\setlocalecaption{punjabi}{problems}{ਸਵਾਲ}
+\setlocalecaption{punjabi}{remark}{ਟਿੱਪਣੀ}
+\setlocalecaption{punjabi}{axiom}{ਸਵੈ-ਸਿੱਧ}
+\setlocalecaption{punjabi}{note}{ਨੋਟ}
+\setlocalecaption{punjabi}{case}{ਸਥਿਤੀ}
+\setlocalecaption{punjabi}{convention}{ਤੈਅ ਤਰੀਕਾ}
+
+\setlocalecaption{punjabi}{OLP}{ਓਪਨ ਲੌਜਿਕ ਪ੍ਰੋਜੈਕਟ}
+\setlocalecaption{punjabi}{OLT}{ਓਪਨ ਲੌਜਿਕ ਟੈਕਸਟ}
+\setlocalecaption{punjabi}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
+\setlocalecaption{punjabi}{license}{ਕ੍ਰੀਏਟਿਵ ਕਾਮਨਜ਼ ਐਟਰੀਬਿਊਸ਼ਨ 4.0 ਇੰਟਰਨੈਸ਼ਨਲ ਲਾਇਸੰਸ}
+\setlocalecaption{punjabi}{instigator}{ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲੇ}
+\setlocalecaption{punjabi}{editorialboard}{ਸੰਪਾਦਕ ਮੰਡਲ}
+\setlocalecaption{punjabi}{contributors}{ਯੋਗਦਾਨ ਪਾਉਣ ਵਾਲੇ}
+\setlocalecaption{punjabi}{proof}{ਸਬੂਤ}
+\setlocalecaption{punjabi}{figure}{ਚਿੱਤਰ}
+\setlocalecaption{punjabi}{table}{ਸਾਰਣੀ}
+
+% babel sets the fixed texts of a language that it loads from its locale files
+% inside a language switch. The address of the source has to stay without it.
+\babelensure[exclude=\OLTlinkname]{punjabi}
+
+% Names for cross-references. The texts use \zcref and \zcpageref.
+\ifdefined\zcsetup
+% sty/open-logic.sty loads zref-clever.
+% Examples, lemmas, propositions, corollaries and definitions share the theorem
+% counter, and exercises restart in every chapter. Without this line, lists of
+% references to several chapters come out in the wrong order.
+\zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
+% In an appendix, a section keeps the name of a section, and a paragraph that of a paragraph.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section,paragraph=paragraph,subparagraph=paragraph}}}
+\zcDeclareLanguage[gender={m,f},variants={direct,oblique,vocative}]{punjabi}
+\zcsetup{cap=false,lang=punjabi}
+% A range in the text (\zcref[range]) stays a range when it has only two members (Pedro Lima's settings, 20 Dec 2026).
+\zcsetup{rangetopair=false}
+\zcLanguageSetup{punjabi}{
+  namesep={\nobreakspace},
+  pairsep={ ਅਤੇ },
+  listsep={, },
+  lastsep={ ਅਤੇ },
+  tpairsep={ ਅਤੇ },
+  tlistsep={, },
+  tlastsep={ ਅਤੇ },
+  rangesep={--},
+  type=appendix,
+    gender=f,
+    variant=direct,
+    name-sg={ਅੰਤਿਕਾ},
+    name-pl={ਅੰਤਿਕਾਵਾਂ},
+    Name-sg={ਅੰਤਿਕਾ},
+    Name-pl={ਅੰਤਿਕਾਵਾਂ},
+  type=axiom,
+    gender=m,
+    variant=direct,
+    name-sg={ਸਵੈ-ਸਿੱਧ},
+    name-pl={ਸਵੈ-ਸਿੱਧ},
+    Name-sg={ਸਵੈ-ਸਿੱਧ},
+    Name-pl={ਸਵੈ-ਸਿੱਧ},
+  type=case,
+    gender=f,
+    variant=direct,
+    name-sg={ਸਥਿਤੀ},
+    name-pl={ਸਥਿਤੀਆਂ},
+    Name-sg={ਸਥਿਤੀ},
+    Name-pl={ਸਥਿਤੀਆਂ},
+  type=chapter,
+    gender=m,
+    variant=direct,
+    name-sg={ਅਧਿਆਇ},
+    name-pl={ਅਧਿਆਇ},
+    Name-sg={ਅਧਿਆਇ},
+    Name-pl={ਅਧਿਆਇ},
+  type=conv,
+    gender=m,
+    variant=direct,
+    name-sg={ਤੈਅ ਤਰੀਕਾ},
+    name-pl={ਤੈਅ ਤਰੀਕੇ},
+    Name-sg={ਤੈਅ ਤਰੀਕਾ},
+    Name-pl={ਤੈਅ ਤਰੀਕੇ},
+  type=corollary,
+    gender=f,
+    variant=direct,
+    name-sg={ਕੋਰੋਲਰੀ},
+    name-pl={ਕੋਰੋਲਰੀਆਂ},
+    Name-sg={ਕੋਰੋਲਰੀ},
+    Name-pl={ਕੋਰੋਲਰੀਆਂ},
+  type=definition,
+    gender=f,
+    variant=direct,
+    name-sg={ਪਰਿਭਾਸ਼ਾ},
+    name-pl={ਪਰਿਭਾਸ਼ਾਵਾਂ},
+    Name-sg={ਪਰਿਭਾਸ਼ਾ},
+    Name-pl={ਪਰਿਭਾਸ਼ਾਵਾਂ},
+  type=equation,
+    gender=f,
+    variant=direct,
+    name-sg={ਸਮੀਕਰਨ},
+    name-pl={ਸਮੀਕਰਨਾਂ},
+    Name-sg={ਸਮੀਕਰਨ},
+    Name-pl={ਸਮੀਕਰਨਾਂ},
+    refbounds-first-sg={,(,),},
+    refbounds={(,,,)},
+  type=example,
+    gender=f,
+    variant=direct,
+    name-sg={ਉਦਾਹਰਣ},
+    name-pl={ਉਦਾਹਰਣਾਂ},
+    Name-sg={ਉਦਾਹਰਣ},
+    Name-pl={ਉਦਾਹਰਣਾਂ},
+  type=figure,
+    gender=m,
+    variant=direct,
+    name-sg={ਚਿੱਤਰ},
+    name-pl={ਚਿੱਤਰ},
+    Name-sg={ਚਿੱਤਰ},
+    Name-pl={ਚਿੱਤਰ},
+  type=lemma,
+    gender=m,
+    variant=direct,
+    name-sg={ਲੈਮਾ},
+    name-pl={ਲੈਮੇ},
+    Name-sg={ਲੈਮਾ},
+    Name-pl={ਲੈਮੇ},
+  type=note,
+    gender=m,
+    variant=direct,
+    name-sg={ਨੋਟ},
+    name-pl={ਨੋਟ},
+    Name-sg={ਨੋਟ},
+    Name-pl={ਨੋਟ},
+  type=page,
+    gender=m,
+    variant=direct,
+    name-sg={ਪੰਨਾ},
+    name-pl={ਪੰਨੇ},
+    Name-sg={ਪੰਨਾ},
+    Name-pl={ਪੰਨੇ},
+  type=part,
+    gender=m,
+    variant=direct,
+    name-sg={ਭਾਗ},
+    name-pl={ਭਾਗ},
+    Name-sg={ਭਾਗ},
+    Name-pl={ਭਾਗ},
+  type=problem,
+    gender=m,
+    variant=direct,
+    name-sg={ਸਵਾਲ},
+    name-pl={ਸਵਾਲ},
+    Name-sg={ਸਵਾਲ},
+    Name-pl={ਸਵਾਲ},
+  type=proposition,
+    gender=m,
+    variant=direct,
+    name-sg={ਸਾਧਯ},
+    name-pl={ਸਾਧਯ},
+    Name-sg={ਸਾਧਯ},
+    Name-pl={ਸਾਧਯ},
+  type=remark,
+    gender=f,
+    variant=direct,
+    name-sg={ਟਿੱਪਣੀ},
+    name-pl={ਟਿੱਪਣੀਆਂ},
+    Name-sg={ਟਿੱਪਣੀ},
+    Name-pl={ਟਿੱਪਣੀਆਂ},
+  type=section,
+    gender=m,
+    variant=direct,
+    name-sg={ਸੈਕਸ਼ਨ},
+    name-pl={ਸੈਕਸ਼ਨ},
+    Name-sg={ਸੈਕਸ਼ਨ},
+    Name-pl={ਸੈਕਸ਼ਨ},
+  type=table,
+    gender=f,
+    variant=direct,
+    name-sg={ਸਾਰਣੀ},
+    name-pl={ਸਾਰਣੀਆਂ},
+    Name-sg={ਸਾਰਣੀ},
+    Name-pl={ਸਾਰਣੀਆਂ},
+  type=theorem,
+    gender=f,
+    variant=direct,
+    name-sg={ਥਿਊਰਮ},
+    name-pl={ਥਿਊਰਮਾਂ},
+    Name-sg={ਥਿਊਰਮ},
+    Name-pl={ਥਿਊਰਮਾਂ},
+}
+% keep the names declared here for the types that the style files set up without a name
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+\else
+% sty/open-logic.sty loads cleveref: pass \zcref on to it.
+\makeatletter
+\DeclareRobustCommand*\zcref[2][]{%
+  \def\olzcreftype{#1}\def\olzcrefS{S}\def\olzcrefrange{range}%
+  \ifx\olzcreftype\olzcrefS \Cref{#2}%
+  \else\ifx\olzcreftype\olzcrefrange \olzcrefranges#2\@nil
+  \else \cref{#2}\fi\fi}
+\def\olzcrefranges#1,#2\@nil{\crefrange{#1}{#2}}
+\DeclareRobustCommand*\zcpageref[1]{\cpageref{#1}}
+\makeatother
+\newcommand*\olreferencenames{%
+  \Crefname{axiom}{ਸਵੈ-ਸਿੱਧ}{ਸਵੈ-ਸਿੱਧ}%
+  \Crefname{case}{ਸਥਿਤੀ}{ਸਥਿਤੀਆਂ}%
+  \Crefname{chapter}{ਅਧਿਆਇ}{ਅਧਿਆਇ}%
+  \Crefname{conv}{ਤੈਅ ਤਰੀਕਾ}{ਤੈਅ ਤਰੀਕੇ}%
+  \Crefname{cor}{ਕੋਰੋਲਰੀ}{ਕੋਰੋਲਰੀਆਂ}%
+  \Crefname{defn}{ਪਰਿਭਾਸ਼ਾ}{ਪਰਿਭਾਸ਼ਾਵਾਂ}%
+  \Crefname{equation}{ਸਮੀਕਰਨ}{ਸਮੀਕਰਨਾਂ}%
+  \Crefname{ex}{ਉਦਾਹਰਣ}{ਉਦਾਹਰਣਾਂ}%
+  \Crefname{figure}{ਚਿੱਤਰ}{ਚਿੱਤਰ}%
+  \Crefname{lem}{ਲੈਮਾ}{ਲੈਮੇ}%
+  \Crefname{note}{ਨੋਟ}{ਨੋਟ}%
+  \Crefname{page}{ਪੰਨਾ}{ਪੰਨੇ}%
+  \Crefname{part}{ਭਾਗ}{ਭਾਗ}%
+  \Crefname{prob}{ਸਵਾਲ}{ਸਵਾਲ}%
+  \Crefname{probd}{ਸਵਾਲ}{ਸਵਾਲ}%
+  \Crefname{prop}{ਸਾਧਯ}{ਸਾਧਯ}%
+  \Crefname{rem}{ਟਿੱਪਣੀ}{ਟਿੱਪਣੀਆਂ}%
+  \Crefname{section}{ਸੈਕਸ਼ਨ}{ਸੈਕਸ਼ਨ}%
+  \Crefname{table}{ਸਾਰਣੀ}{ਸਾਰਣੀਆਂ}%
+  \Crefname{thm}{ਥਿਊਰਮ}{ਥਿਊਰਮਾਂ}%
+  \crefname{axiom}{ਸਵੈ-ਸਿੱਧ}{ਸਵੈ-ਸਿੱਧ}%
+  \crefname{case}{ਸਥਿਤੀ}{ਸਥਿਤੀਆਂ}%
+  \crefname{chapter}{ਅਧਿਆਇ}{ਅਧਿਆਇ}%
+  \crefname{conv}{ਤੈਅ ਤਰੀਕਾ}{ਤੈਅ ਤਰੀਕੇ}%
+  \crefname{cor}{ਕੋਰੋਲਰੀ}{ਕੋਰੋਲਰੀਆਂ}%
+  \crefname{defn}{ਪਰਿਭਾਸ਼ਾ}{ਪਰਿਭਾਸ਼ਾਵਾਂ}%
+  \crefname{equation}{ਸਮੀਕਰਨ}{ਸਮੀਕਰਨਾਂ}%
+  \crefname{ex}{ਉਦਾਹਰਣ}{ਉਦਾਹਰਣਾਂ}%
+  \crefname{figure}{ਚਿੱਤਰ}{ਚਿੱਤਰ}%
+  \crefname{lem}{ਲੈਮਾ}{ਲੈਮੇ}%
+  \crefname{note}{ਨੋਟ}{ਨੋਟ}%
+  \crefname{page}{ਪੰਨਾ}{ਪੰਨੇ}%
+  \crefname{part}{ਭਾਗ}{ਭਾਗ}%
+  \crefname{prob}{ਸਵਾਲ}{ਸਵਾਲ}%
+  \crefname{probd}{ਸਵਾਲ}{ਸਵਾਲ}%
+  \crefname{prop}{ਸਾਧਯ}{ਸਾਧਯ}%
+  \crefname{rem}{ਟਿੱਪਣੀ}{ਟਿੱਪਣੀਆਂ}%
+  \crefname{section}{ਸੈਕਸ਼ਨ}{ਸੈਕਸ਼ਨ}%
+  \crefname{table}{ਸਾਰਣੀ}{ਸਾਰਣੀਆਂ}%
+  \crefname{thm}{ਥਿਊਰਮ}{ਥਿਊਰਮਾਂ}%
+  \def\crefpairconjunction{ ਅਤੇ }%
+  \def\crefmiddleconjunction{, }%
+  \def\creflastconjunction{ ਅਤੇ }%
+  \def\crefpairgroupconjunction{ ਅਤੇ }%
+  \def\crefmiddlegroupconjunction{, }%
+  \def\creflastgroupconjunction{ ਅਤੇ }%
+  \def\crefrangeconjunction{--}%
+  \crefname{appendix}{ਅੰਤਿਕਾ}{ਅੰਤਿਕਾਵਾਂ}\Crefname{appendix}{ਅੰਤਿਕਾ}{ਅੰਤਿਕਾਵਾਂ}%
+  \crefname{subappendix}{ਅੰਤਿਕਾ}{ਅੰਤਿਕਾਵਾਂ}\Crefname{subappendix}{ਅੰਤਿਕਾ}{ਅੰਤਿਕਾਵਾਂ}%
+}
+% here, so that cleveref prepares its formats for lists, and again after babel
+% has switched the language
+\olreferencenames
+\AddToHook{begindocument/end}{\olreferencenames}
+\fi
+
+% the texts of the licence, the covers and the first pages
+\renewcommand*{\ollicensetext}[3]
+  {\textit{#1}, ਲੇਖਕ: #2. ਇਹਨੂੰ #3 ਹੇਠ ਕੋਈ ਵੀ ਲੈ ਸਕਦਾ ਹੈ।}
+\renewcommand*{\olshortlicensetext}[1]
+  {\textit{\href{\OLTlinkname}{\jobname}}
+  \ifgitinfo\ 
+  ਲੇਖਕ: #1 /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+\renewcommand*{\oluselicensetext}
+  {ਇਹ ਕਿਤਾਬ
+  \href{http://openlogicproject.org/}{\OLPname} ਦੇ
+  \textit{\href{\OLTlinkname}{\OLTname}} ਤੋਂ ਬਣੀ ਹੈ।
+  \href{http://creativecommons.org/licenses/by/4.0/}{\licensename}
+  ਇਸਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ।}
+\renewcommand*{\olshortuselicensetext}[2]
+  {\textit{#1}, ਲੇਖਕ: #2,
+  \href{http://openlogicproject.org/}{OLP} ਤੋਂ ਬਣੀ /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+
+\renewcommand*{\olremixedby}{ਚੁਣ ਕੇ ਜੋੜਨ ਵਾਲੇ: \OLPauthor}
+\renewcommand*{\olacknowledgements}
+  {ਓਪਨ ਲੌਜਿਕ ਪ੍ਰੋਜੈਕਟ ਇਹਨਾਂ ਸਾਰਿਆਂ ਦਾ ਧੰਨਵਾਦ ਕਰਦਾ ਹੈ, ਜਿਹਨਾਂ ਨੇ ਖੁੱਲ੍ਹੇ ਦਿਲ ਨਾਲ ਮਦਦ ਕੀਤੀ:
+  ਕੈਲਗਰੀ ਯੂਨੀਵਰਸਿਟੀ ਦਾ ਟੇਲਰ ਇੰਸਟੀਚਿਊਟ ਫ਼ਾਰ ਟੀਚਿੰਗ ਐਂਡ ਲਰਨਿੰਗ; ਅਲਬਰਟਾ ਓਪਨ ਐਜੂਕੇਸ਼ਨਲ ਰਿਸੋਰਸਿਜ਼
+  (ABOER) ਇਨੀਸ਼ੀਏਟਿਵ, ਜੋ ਅਲਬਰਟਾ ਸਰਕਾਰ ਦੇ ਪੈਸੇ ਨਾਲ ਚੱਲ ਸਕਿਆ; ਅਤੇ ਕੈਨੇਡਾ ਦੀ ਨੈਚੁਰਲ ਸਾਇੰਸਿਜ਼ ਐਂਡ
+  ਇੰਜੀਨੀਅਰਿੰਗ ਰਿਸਰਚ ਕੌਂਸਲ (NSERC)।}
+\renewcommand*{\olillustrations}
+  {ਕਵਰ ਦੀਆਂ ਤਸਵੀਰਾਂ ਮੈਥਿਊ ਲੀਡਬੀਟਰ ਨੇ ਬਣਾਈਆਂ ਹਨ। ਕ੍ਰੀਏਟਿਵ ਕਾਮਨਜ਼
+  ਐਟਰੀਬਿਊਸ਼ਨ--ਨੌਨਕਮਰਸ਼ੀਅਲ 4.0 ਇੰਟਰਨੈਸ਼ਨਲ ਲਾਇਸੰਸ ਇਹਨਾਂ ਨੂੰ ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ।}
+\renewcommand*{\olcolophon}
+  {ਇਹ ਕਿਤਾਬ \LaTeX{} ਨਾਲ ਬਣਾਈ ਗਈ ਹੈ। ਪੰਜਾਬੀ ਦੇ ਅੱਖਰ Noto Serif Gurmukhi ਫ਼ੌਂਟ ਵਿੱਚ ਹਨ।}
+\renewcommand*{\olbookrevision}
+  {\emph{\OLPbooktitle} ਦਾ ਇਹ ਰੂਪ ਪੰਜਾਬੀ ਅਨੁਵਾਦ ਦੇ ਰਿਵੀਜ਼ਨ \gitAbbrevHash{}
+  (\gitAuthorDate) ਤੋਂ ਬਣਿਆ ਹੈ। ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ:\\[.5ex]
+  \url{\OLPsourcelink}}
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{punjabi}{british}
+\DefineBibliographyStrings{punjabi}{%
+  bibliography = {ਜਿਹਨਾਂ ਕਿਤਾਬਾਂ ਅਤੇ ਲੇਖਾਂ ਦਾ ਜ਼ਿਕਰ ਹੈ},
+  and = {ਅਤੇ},
+  andothers = {ਅਤੇ ਹੋਰ},
+  andmore = {ਅਤੇ ਹੋਰ},
+  editor = {ਸੰਪਾ.},
+  editors = {ਸੰਪਾ.},
+  byeditor = {ਸੰਪਾ.},
+  edition = {ਐਡੀਸ਼ਨ},
+  volume = {ਜਿਲਦ},
+  jourvol = {ਜਿਲਦ},
+  number = {ਅੰਕ},
+  chapter = {\chaptername},
+  page = {ਪੰ.},
+  pages = {ਪੰ.},
+  phdthesis = {ਪੀਐੱਚ.ਡੀ. ਥੀਸਿਸ},
+  mathesis = {ਐੱਮ.ਏ. ਥੀਸਿਸ},
+  techreport = {ਤਕਨੀਕੀ ਰਿਪੋਰਟ},
+  nodate = {ਮਿਤੀ ਨਹੀਂ},
+  correctedreprint = {ਸੋਧ ਕੇ ਦੁਬਾਰਾ ਛਪੀ},
+  audiorecording = {ਆਡੀਓ ਰਿਕਾਰਡਿੰਗ},
+  audiobooks = {ਪਬਲਿਕ ਡੋਮੇਨ ਦੀਆਂ ਆਡੀਓ ਕਿਤਾਬਾਂ},
+  interview = {ਇੰਟਰਵਿਊ},
+  motionpicture = {ਫ਼ਿਲਮ},
+  podcast = {ਪੌਡਕਾਸਟ ਆਡੀਓ},
+  videointerview = {ਵੀਡੀਓ ਇੰਟਰਵਿਊ},
+  videolecture = {ਵੀਡੀਓ ਲੈਕਚਰ},
+  englishtranslationin = {ਅੰਗਰੇਜ਼ੀ ਅਨੁਵਾਦ:},
+  translationin = {ਅਨੁਵਾਦ:},
+  reprintedtranslatedin = {ਦੁਬਾਰਾ ਛਪੀ, ਅਨੁਵਾਦ ਨਾਲ:},
+  correctedreprintof = {ਸੋਧ ਕੇ ਦੁਬਾਰਾ ਛਪੀ:},}
+
+\DefineBibliographyExtras{punjabi}{%
+  \let\finalandcomma=\empty
+  \protected\def\mkbibordinal#1{\ifcase#1\or 1ਲਾ\or 2ਜਾ\or 3ਜਾ\or 4ਥਾ\else #1ਵਾਂ\fi}%
+}
+% accents as commands, so that they stand right in the fonts of this edition
+\ExecuteBibliographyOptions{texencoding=ascii}
+% no word for "In:"
+\renewbibmacro*{in:}{}
+
+% With texencoding=ascii (above, for the accents) biber writes the letters of
+% this script as \x{0915}. In the list of works they become letters again.
+\ExplSyntaxOn
+\cs_new:Npn\olpbibletter#1{\char_generate:nn{\int_from_hex:n{#1}}{11}}
+\ExplSyntaxOff
+\AtBeginBibliography{\let\x\olpbibletter}
+
+% The imprint of the textbooks is longer here than in English, because it names
+% the models that made the translation. All of it is set in the size of the
+% licence at its foot, so that it stays on one page.
+
+\makeatletter
+\newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
+\AtBeginDocument{%
+  \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%
+    \expandafter\let\csname olp@full@\olp@part\expandafter\endcsname
+      \csname\olp@part\endcsname
+    \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
+      \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
+\makeatother
+
+% the sign at the end of a glossary entry
+\AtBeginDocument{\ifdefined\glspostdescription\renewcommand*{\glspostdescription}{।}\fi}

@@ -1,0 +1,95 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{int}{def}
+
+\olsection{ਪਰਿਭਾਸ਼ਾ ਬਾਰੇ ਥਿਊਰਮ}
+
+ਵਿਚਕਾਰਲੇ ਵਾਕ ਦੀ ਥਿਊਰਮ ਦੀ ਇੱਕ ਅਹਿਮ ਵਰਤੋਂ ਪਰਿਭਾਸ਼ਾ ਬਾਰੇ ਬੈੱਟ ਦੀ ਥਿਊਰਮ ਵਿੱਚ ਹੈ। ਕਿਸੇ $n$ ਥਾਵਾਂ ਵਾਲੇ ਸੰਬੰਧ~$R$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਲਈ ਅਸੀਂ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!C$ ਦੇ ਸਕਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ $n$ ਮੁਕਤ !!{variable}s ਹੋਣ ਪਰ ਸੰਬੰਧ~$R$ ਨਾ ਆਵੇ। ਇਸ ਤਰ੍ਹਾਂ ਫ਼ਾਰਮੂਲੇ~$!C$ ਨਾਲ ਸੰਬੰਧ~$R$ ਦੀ \emph{ਸਿੱਧੀ} ਪਰਿਭਾਸ਼ਾ (explicit definition) ਮਿਲੇਗੀ। ਫਿਰ ਜਿਸ !![obl]{language} ਵਿੱਚ $n$ ਥਾਵਾਂ ਵਾਲਾ !!{predicate}~$P$ ਹੋਵੇ, ਉਸਦੇ ਕਿਸੇ ਸਿਧਾਂਤ~$\Sigma(P)$ ਬਾਰੇ ਅਸੀਂ ਇਹ ਵੀ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ ਉਹ ਚਿੰਨ੍ਹ~$P$ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ। ਸ਼ਰਤ ਇਹ ਹੈ ਕਿ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਾ ਰਸਮੀ ਰੂਪ ਉਸ ਸਿਧਾਂਤ ਵਿੱਚ ਹੋਵੇ (ਜਾਂ ਘੱਟੋ-ਘੱਟ ਉਸਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਵੇ), ਭਾਵ:
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+ਪਰ ਕਿਸੇ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦਾ, ਭਾਵ ਉਸਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਤੈਅ ਕਰਨ ਦਾ, ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਸਿਰਫ਼ ਇੱਕ ਤਰੀਕਾ ਹੈ। ਸਿਧਾਂਤ ਅਜਿਹਾ ਵੀ ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਕਿਸੇ ਵੀ ਮਾਡਲ ਵਿੱਚ ਬਾਕੀ !![obl]{language} ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ਹੀ ਚਿੰਨ੍ਹ~$P$ ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ਤੈਅ ਕਰ ਦੇਵੇ। ਪਰਿਭਾਸ਼ਾ ਬਾਰੇ ਥਿਊਰਮ ਕਹਿੰਦੀ ਹੈ ਕਿ ਜਦੋਂ ਵੀ ਕੋਈ ਸਿਧਾਂਤ ਇਸ ਤਰ੍ਹਾਂ ਚਿੰਨ੍ਹ~$P$ ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ਤੈਅ ਕਰਦਾ ਹੈ---ਭਾਵ ਜਦੋਂ ਵੀ ਇਹ ਚਿੰਨ੍ਹ~$P$ ਦੀ \emph{ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ} (implicitly defines)---ਤਾਂ ਇਹ ਚਿੰਨ੍ਹ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਦਿੰਦਾ ਹੈ।
+
+\begin{defn}
+ਮੰਨ ਲਓ $\Lang{L}$ ਇੱਕ ਅਜਿਹੀ !!{language} ਹੈ ਜਿਸ ਵਿੱਚ !!{predicate}~$P$ ਨਹੀਂ ਹੈ। ਭਾਸ਼ਾ $\Lang{L}
+\cup \{P\}$ ਦੇ !![obl]{sentence}s ਦਾ ਸਮੂਹ $\Sigma(P)$ ਚਿੰਨ੍ਹ~$P$ ਦੀ \emph{ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ} ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਭਾਸ਼ਾ $\Lang{L}$ ਦਾ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!C(x_1, \dots, x_n)$ ਹੈ ਜਿਸ ਲਈ:
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+\end{defn}
+
+\begin{defn}
+ਮੰਨ ਲਓ $\Lang{L}$ ਇੱਕ ਅਜਿਹੀ !!{language} ਹੈ ਜਿਸ ਵਿੱਚ !!{predicate}s~$P$ ਅਤੇ~$P'$ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਨਹੀਂ ਹੈ। ਭਾਸ਼ਾ $\Lang{L} \cup \{P\}$ ਦੇ !![obl]{sentence}s ਦਾ ਸਮੂਹ $\Sigma(P)$ ਚਿੰਨ੍ਹ $P$ ਦੀ \emph{ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ} ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਗੱਲ ਸੱਚ ਹੋਵੇ:
+\[
+\Sigma(P) \cup \Sigma(P') \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff \Atom{P'}{x_1,\dots,
+      x_n})]],
+\]
+ਇੱਥੇ $\Sigma(P')$ ਉਹ ਸਮੂਹ ਹੈ ਜੋ $\Sigma(P)$ ਵਿੱਚ ਜਿੱਥੇ ਵੀ ਚਿੰਨ੍ਹ $P$ ਆਵੇ ਉੱਥੇ ਚਿੰਨ੍ਹ $P'$ ਰੱਖਣ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+\end{defn}
+
+ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਕੋਈ ਵੀ ਮਾਡਲ $\Struct{M}$ ਅਤੇ ਕੋਈ ਵੀ ਸੰਬੰਧ $R, R' \subseteq
+\Domain{M}^n$ ਲਓ। ਜੇ $\Expan{M}{R} \Entails \Sigma(P)$ ਅਤੇ $\Expan{M}{R'} \Entails \Sigma(P')$ ਦੋਵੇਂ ਸੱਚ ਹਨ, ਤਾਂ $R=R'$। ਇੱਥੇ $\Expan{M}{R}$ ਉਹ !!{structure}~$\Struct{M'}$ ਹੈ ਜੋ ਭਾਸ਼ਾ $\Lang{L}$ ਦੇ ਭਾਸ਼ਾ $\Lang{L} \cup \{P\}$ ਤੱਕ ਚਿੰਨ੍ਹ-ਵਾਧੇ ਲਈ ਹੈ, ਅਤੇ ਜਿਸ ਵਿੱਚ $\Assign{P}{M'} = R$ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ $\Expan{M}{R'}$ ਨੂੰ ਸਮਝੋ।
+
+\begin{thm}[ਪਰਿਭਾਸ਼ਾ ਬਾਰੇ ਬੈੱਟ ਦੀ ਥਿਊਰਮ]
+ਭਾਸ਼ਾ $\Lang{L}
+  \cup\{P\}$ ਦੇ !![obl]{formula}s ਦਾ ਸਮੂਹ $\Sigma(P)$ ਚਿੰਨ੍ਹ $P$ ਦੀ ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸਮੂਹ $\Sigma(P)$ ਚਿੰਨ੍ਹ $P$ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਜੇਕਰ ਸਮੂਹ $\Sigma(P)$ ਚਿੰਨ੍ਹ $P$ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ:
+\begin{align*}
+  \Sigma(P) & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]\\
+  \Sigma(P') & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P'}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]
+\end{align*}
+ਅਤੇ ਇਸ ਤੋਂ ਸਿੱਟਾ ਮਿਲਦਾ ਹੈ। ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਮੰਨ ਲਓ ਕਿ ਸਮੂਹ $\Sigma(P)$ ਚਿੰਨ੍ਹ $P$ ਦੀ ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ। ਪਹਿਲਾਂ ਭਾਸ਼ਾ $\Lang{L}$ ਵਿੱਚ !!{constant}s $c_1$, \dots,~$c_n$ ਜੋੜਦੇ ਹਾਂ। ਤਾਂ:
+\[
+\Sigma(P) \cup \Sigma(P') \Entails
+\Atom{P}{c_1, \dots, c_n} \to  \Atom{P'}{c_1, \dots, c_n}.
+\]
+ਕੰਪੈਕਟਨੈੱਸ ਤੋਂ ਅਜਿਹੇ ਸੀਮਿਤ ਸਮੂਹ $\Delta_0 \subseteq \Sigma(P)$ ਅਤੇ $\Delta_1 \subseteq \Sigma(P')$ ਮਿਲਦੇ ਹਨ ਜਿਹਨਾਂ ਲਈ:
+\[
+\Delta_0 \cup \Delta_1 \Entails
+\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+ਮੰਨ ਲਓ $!D(P)$ ਉਹ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜੋ ਉਹਨਾਂ ਸਾਰੇ !![obl]{sentence}s $!A(P)$ ਨੂੰ ਜੋੜਦਾ ਹੈ ਜਿਹਨਾਂ ਲਈ ਜਾਂ ਤਾਂ $!A(P) \in \Delta_0$ ਹੈ ਜਾਂ $!A(P') \in \Delta_1$। ਇਸੇ ਤਰ੍ਹਾਂ $!D(P')$ ਉਹ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜੋ ਉਹਨਾਂ ਸਾਰੇ !![obl]{sentence}s $!A(P')$ ਨੂੰ ਜੋੜਦਾ ਹੈ ਜਿਹਨਾਂ ਲਈ ਜਾਂ ਤਾਂ $!A(P) \in \Delta_0$ ਹੈ ਜਾਂ $!A(P') \in \Delta_1$। ਤਾਂ $!D(P) \land
+!D(P') \Entails \Atom{P}{c_1, \dots, c_n} \to P'c_1\dots c_n$। ਅਸੀਂ ਇਸਨੂੰ ਇਉਂ ਮੁੜ ਲਿਖ ਸਕਦੇ ਹਾਂ ਕਿ ਹਰੇਕ !!{predicate}, ਚਿੰਨ੍ਹ $\Entails$ ਦੇ ਇੱਕੋ ਪਾਸੇ ਆਵੇ:
+\[
+!D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
+!D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+ਵਿਚਕਾਰਲੇ ਵਾਕ ਬਾਰੇ ਕ੍ਰੇਗ ਦੀ ਥਿਊਰਮ ਤੋਂ ਅਜਿਹਾ ਇੱਕ !!{sentence} $!C(c_1,\dots, c_n)$ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਨਾ $P$ ਹੈ, ਨਾ $P'$, ਅਤੇ ਜਿਸ ਲਈ:
+\begin{align*}
+  !D(P) \land \Atom{P}{c_1, \dots, c_n} & \Entails !C(c_1,\dots, c_n); \\
+  !C(c_1,\dots, c_n) & \Entails !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\end{align*}
+ਇਹਨਾਂ ਦੋ ਤਾਰਕਿਕ ਨਤੀਜਿਆਂ ਵਿੱਚੋਂ ਪਹਿਲੇ ਤੋਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ: $!D(P) \Entails
+\Atom{P}{c_1,\dots, c_n} \lif !C(c_1,\dots, c_n)$। ਅਤੇ ਦੂਜੇ ਲਈ ਇਹ ਗੱਲ ਵਰਤਦੇ ਹਾਂ: ਭਾਸ਼ਾ $\Lang{L} \cup \{P\}$ ਦੇ ਮਾਡਲ ਬਾਰੇ $\Expan{M}{R}
+\Entails !A(P)$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਭਾਸ਼ਾ $\Lang{L} \cup
+\{P'\}$ ਦੇ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਮਾਡਲ ਬਾਰੇ $\Expan{M}{R} \models !A(P')$ ਸੱਚ ਹੈ। ਇਸ ਲਈ $!C(c_1,\dots, c_n) \Entails !D(P) \lif \Atom{P}{c_1,\dots, c_n}$ ਮਿਲਦਾ ਹੈ, ਜਿਸ ਤੋਂ:
+\[
+!D(P) \Entails !C(c_1,\dots,c_n) \to \Atom{P}{c_1,\dots, c_n}.
+\]
+ਦੋਵੇਂ ਇਕੱਠੇ ਕਰੀਏ, ਤਾਂ $!D(P) \Entails \Atom{P}{c_1,\dots, c_n}
+\liff !C(c_1, \dots, c_n)$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਨਾ ਘਟਣ ਦੇ ਗੁਣ ਅਤੇ ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦੇ ਨਿਯਮ ਤੋਂ ਇਹ ਵੀ ਮਿਲਦਾ ਹੈ:
+\[
+\Sigma(P) \Entails
+\lforall[x_1][\dots\lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff
+    !C(x_1,\dots, x_n))]].
+\]
+\end{proof}
+
+\end{document}
+

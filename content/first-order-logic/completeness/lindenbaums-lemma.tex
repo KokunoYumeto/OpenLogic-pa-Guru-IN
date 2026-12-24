@@ -1,0 +1,74 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{com}{lin}}
+      {\olfileid[pa]{pl}{com}{lin}}
+
+\olsection{ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ}
+
+\begin{explain}
+ਹੁਣ ਅਸੀਂ ਇੱਕ ਲੈਮਾ ਸਿੱਧ ਕਰਾਂਗੇ ਜੋ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ !![obl]{sentence}s ਦਾ ਹਰੇਕ ਅਵਿਰੋਧੀ ਸਮੂਹ ਵਾਕਾਂ ਦੇ ਅਜਿਹੇ ਸਮੂਹ ਵਿੱਚ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ ਜੋ ਸਿਰਫ਼ ਅਵਿਰੋਧੀ ਹੀ ਨਹੀਂ, !!{complete} ਵੀ ਹੈ। ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ ਇੱਕ ਵਾਰ ਇੱਕ !!{sentence} ਜੋੜਦੇ ਹਾਂ ਅਤੇ ਹਰੇਕ ਕਦਮ 'ਤੇ ਪੱਕਾ ਕਰਦੇ ਹਾਂ ਕਿ ਸਮੂਹ ਅਵਿਰੋਧੀ ਰਹੇ। ਅਸੀਂ ਇਹ ਇੰਝ ਕਰਦੇ ਹਾਂ ਕਿ ਹਰੇਕ $!A$ ਲਈ ਕਿਸੇ ਨਾ ਕਿਸੇ ਪੜਾਅ 'ਤੇ ਜਾਂ ਤਾਂ $!A$ ਜੁੜ ਜਾਵੇ ਜਾਂ $\lnot
+!A$। ਫਿਰ ਇਸ ਤਰੀਕੇ ਦੇ ਸਾਰੇ ਪੜਾਵਾਂ 'ਤੇ ਬਣੇ ਸਮੂਹਾਂ ਦੀ ਸੰਘ ਵਿੱਚ ਜਾਂ ਤਾਂ $!A$ ਹੈ ਜਾਂ ਉਸਦਾ ਖੰਡਨ~$\lnot !A$, ਸੋ ਇਹ ਸੰਘ ਪੂਰਨ ਹੈ। ਇਹ ਅਵਿਰੋਧੀ ਵੀ ਹੈ, ਕਿਉਂਕਿ ਅਸੀਂ ਹਰੇਕ ਪੜਾਅ 'ਤੇ ਪੱਕਾ ਕਰਦੇ ਹਾਂ ਕਿ ਕੋਈ ਸਵੈ-ਵਿਰੋਧ ਨਾ ਆਵੇ।
+\end{explain}
+
+\begin{lem}[ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ]
+\ollabel{lem:lindenbaum} ਭਾਸ਼ਾ~$\Lang{L}$ ਦੇ ਹਰੇਕ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma$ ਨੂੰ ਇੱਕ !!{complete} ਅਤੇ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma^*$ ਤੱਕ ਵਧਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ। ਮੰਨ ਲਓ $!A_0$, $!A_1$,
+\dots{} ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਸਾਰੇ !![obl]{sentence}s ਦੀ ਸੂਚੀ ਹੈ। ਅਸੀਂ $\Gamma_0 = \Gamma$ ਲੈਂਦੇ ਹਾਂ, ਅਤੇ:
+\[
+\Gamma_{n+1} =
+\begin{cases}
+\Gamma_n \cup \{ !A_n \} & \textrm{ਜੇਕਰ $\Gamma_n \cup \{!A_n\}$ ਅਵਿਰੋਧੀ ਹੋਵੇ;} \\
+\Gamma_n \cup \{ \lnot !A_n \} & \textrm{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ।}
+\end{cases}
+\]
+ਮੰਨ ਲਓ $\Gamma^* = \bigcup_{n \geq 0} \Gamma_n$।
+
+ਹਰੇਕ $\Gamma_n$ ਅਵਿਰੋਧੀ ਹੈ: $\Gamma_0$ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਹੀ ਅਵਿਰੋਧੀ ਹੈ। ਜੇਕਰ $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$, ਤਾਂ ਇਹ ਇਸ ਕਰਕੇ ਹੈ ਕਿ ਸੱਜੇ ਪਾਸੇ ਵਾਲਾ ਸਮੂਹ ਅਵਿਰੋਧੀ ਹੈ। ਜੇਕਰ ਉਹ ਅਵਿਰੋਧੀ ਨਹੀਂ ਹੈ, ਤਾਂ $\Gamma_{n+1} = \Gamma_n \cup \{\lnot
+!A_n\}$। ਸਾਨੂੰ ਪਰਖਣਾ ਪਵੇਗਾ ਕਿ $\Gamma_n \cup \{\lnot !A_n\}$ ਅਵਿਰੋਧੀ ਹੈ। ਮੰਨ ਲਓ ਕਿ ਨਹੀਂ ਹੈ। ਫਿਰ $\Gamma_n \cup
+\{!A_n\}$ ਅਤੇ $\Gamma_n \cup \{\lnot !A_n\}$ \emph{ਦੋਵੇਂ} ਸਵੈ-ਵਿਰੋਧੀ ਹਨ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:prv:prop:provability-exhaustive},
+    prfSC/{fol:seq:prv:prop:provability-exhaustive},
+    prfND/{fol:ntd:prv:prop:provability-exhaustive},
+    prfTab/{fol:tab:prv:prop:provability-exhaustive}}}{%
+  \tagrefs{prfAX/{pl:axd:prv:prop:provability-exhaustive},
+    prfSC/{pl:seq:prv:prop:provability-exhaustive},
+    prfND/{pl:ntd:prv:prop:provability-exhaustive},
+    prfTab/{pl:tab:prv:prop:provability-exhaustive}}}
+ਤੋਂ $\Gamma_n$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇਗਾ, ਜੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੇ ਉਲਟ ਹੈ।
+
+ਹਰੇਕ~$n$ ਅਤੇ ਹਰੇਕ $i < n$ ਲਈ $\Gamma_i \subseteq \Gamma_n$। ਇਹ~$n$ 'ਤੇ ਸੌਖੇ ਜਿਹੇ ਆਗਮਨ ਤੋਂ ਮਿਲਦਾ ਹੈ। $n=0$ ਲਈ ਅਜਿਹਾ ਕੋਈ $i < 0$ ਨਹੀਂ ਹੈ, ਸੋ ਦਾਅਵਾ ਆਪਣੇ ਆਪ ਸੱਚ ਹੈ। ਆਗਮਨ ਕਦਮ ਲਈ ਮੰਨ ਲਓ ਕਿ ਇਹ~$n$ ਲਈ ਸੱਚ ਹੈ। ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $i < n+1$, ਤਾਂ $\Gamma_i \subseteq
+\Gamma_{n+1}$। ਜਿਵੇਂ ਅਸੀਂ ਇਹ ਸਮੂਹ ਬਣਾਇਆ ਹੈ, ਜਾਂ ਤਾਂ $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$, ਜਾਂ $=
+\Gamma_n \cup \{\lnot !A_n\}$। ਸੋ $\Gamma_n \subseteq
+\Gamma_{n+1}$। ਜੇਕਰ $i < n+1$, ਤਾਂ $\Gamma_i \subseteq \Gamma_n$: ਜੇਕਰ $i < n$, ਤਾਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ; ਅਤੇ ਜੇਕਰ $i = n$, ਤਾਂ ਇਸ ਬਿਲਕੁਲ ਸੌਖੀ ਗੱਲ ਤੋਂ ਕਿ $\Gamma_n
+\subseteq \Gamma_n$। ਸੰਬੰਧ~$\subseteq$ ਦੇ ਸਕਰਮਕ ਹੋਣ ਤੋਂ ਸਾਨੂੰ $\Gamma_i \subseteq
+\Gamma_{n+1}$ ਮਿਲਦਾ ਹੈ।
+
+ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Gamma^*$ ਅਵਿਰੋਧੀ ਹੈ। ਕਾਰਨ ਇਹ ਹੈ: ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma' \subseteq \Gamma^*$ ਲਓ। ਹਰੇਕ $!B \in \Gamma'$ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$i$ ਲਈ~$\Gamma_i$ ਵਿੱਚ ਵੀ ਹੈ। ਇਹਨਾਂ ਇੰਡੈਕਸਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਡੇ ਨੂੰ $n$ ਕਹੋ। ਕਿਉਂਕਿ ਜੇਕਰ $i \le n$, ਤਾਂ $\Gamma_i \subseteq \Gamma_n$, ਇਸ ਲਈ ਹਰੇਕ $!B \in \Gamma'$ ਨਾਲ ਹੀ $\in \Gamma_n$ ਵੀ ਹੈ, ਭਾਵ $\Gamma' \subseteq \Gamma_n$, ਅਤੇ~$\Gamma_n$ ਅਵਿਰੋਧੀ ਹੈ। ਸੋ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma' \subseteq
+\Gamma^*$ ਅਵਿਰੋਧੀ ਹੈ।
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{%
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}}
+ਤੋਂ $\Gamma^*$ ਅਵਿਰੋਧੀ ਹੈ।
+
+$\Frm[L]$ ਦਾ ਹਰੇਕ !!{sentence} ਉਸ ਸੂਚੀ ਵਿੱਚ ਆਉਂਦਾ ਹੈ ਜੋ ਅਸੀਂ~$\Gamma^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਲਈ ਵਰਤੀ ਸੀ। ਜੇਕਰ $!A_n \notin \Gamma^*$, ਤਾਂ ਇਹ ਇਸ ਕਰਕੇ ਹੈ ਕਿ $\Gamma_n \cup \{!A_n\}$ ਸਵੈ-ਵਿਰੋਧੀ ਸੀ। ਪਰ ਫਿਰ $\lnot !A_n
+\in \Gamma^*$, ਸੋ $\Gamma^*$ !!{complete} ਹੈ।
+\end{proof}
+
+\end{document}

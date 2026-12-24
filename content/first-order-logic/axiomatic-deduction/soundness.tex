@@ -1,0 +1,88 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{axd}{sou}}
+      {\olfileid[pa]{pl}{axd}{sou}}
+
+\olsection{ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{explain}
+ਜੇ ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ, ਜਿਵੇਂ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਨਿਗਮਨ ਦੀ ਪ੍ਰਣਾਲੀ, ਅਜਿਹੀਆਂ ਗੱਲਾਂ ਨਹੀਂ ਕੱਢ ਸਕਦੀ ਜੋ ਅਸਲ ਵਿੱਚ ਸੱਚ ਨਹੀਂ ਹਨ, ਤਾਂ ਉਹ \emph{ਭਰੋਸੇਯੋਗ} (sound) ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਭਰੋਸੇਯੋਗਤਾ ਨਿਗਮਨ ਪ੍ਰਣਾਲੀਆਂ ਲਈ ਇੱਕ ਕਿਸਮ ਦੀ ਸੁਰੱਖਿਆ ਦੀ ਗਾਰੰਟੀ ਹੈ। ਗੱਲ ਨਿਗਮਨਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੇ ਕਿਸ ਗੁਣ ਦੀ ਹੈ, ਉਸ ਮੁਤਾਬਕ, ਮਿਸਾਲ ਵਜੋਂ, ਅਸੀਂ ਇਹ ਜਾਣਨਾ ਚਾਹਾਂਗੇ ਕਿ:
+\begin{enumerate}
+\item ਜਿਹੜਾ ਵੀ ਫ਼ਾਰਮੂਲਾ~$!A$ !!{derivable} ਹੈ, ਉਹ ਵੈਧ ਹੈ;
+\item ਜੇ $!A$ ਹੋਰ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਸਮੂਹ~$\Gamma$ ਤੋਂ !!{derivable} ਹੈ, ਤਾਂ ਉਹ ਉਹਨਾਂ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਵੀ ਹੈ;
+\item ਜੇ !![obl]{formula}s ਦਾ ਸਮੂਹ~$\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਉਹ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{enumerate}
+ਇਹ ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ ਦੇ ਅਹਿਮ ਗੁਣ ਹਨ। ਜੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਗੁਣ ਨਾ ਹੋਵੇ, ਤਾਂ ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਨੁਕਸ ਹੈ: ਉਹ ਲੋੜ ਤੋਂ ਵੱਧ ਕੱਢੇਗੀ। ਇਸ ਲਈ ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਸਿੱਧ ਕਰਨੀ ਬੇਹੱਦ ਅਹਿਮ ਹੈ।
+\end{explain}
+
+\begin{prop}
+  ਜੇਕਰ $!A$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ
+  \iftag{FOL}
+    {ਹਰੇਕ !![obl]{structure}~$\Struct{M}$ ਅਤੇ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $\Sat{M}{!A}[s]$।}
+    {ਹਰੇਕ !![obl]{valuation}~$\pAssign{v}$ ਲਈ $\pSat{v}{!A}$।}
+\end{prop}
+
+\begin{proof}
+\iftag{FOL}{ਸਾਨੂੰ ਪਰਖਣਾ ਪਵੇਗਾ ਕਿ ਹਰੇਕ ਸਵੈ-ਸਿੱਧ ਵੈਧ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, \olref[qua]{ax:q1} ਦੀ ਸਥਿਤੀ ਦੇਖੋ: ਮੰਨ ਲਓ $t$, $!A$ ਵਿੱਚ $x$ ਦੇ ਲਈ !!{free for} ਹੈ, ਅਤੇ ਮੰਨ ਲਓ $\Sat{M}{\lforall[x][!A]}[s]$। ਫਿਰ ਸੰਤੁਸ਼ਟ ਕਰਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਹਰੇਕ $\varAssign{s'}{s}{x}$ ਲਈ $\Sat{M}{!A}[s']$ ਵੀ ਹੈ। ਖ਼ਾਸ ਕਰਕੇ, ਇਹ ਉਦੋਂ ਵੀ ਸੱਚ ਹੈ ਜਦੋਂ $s'(x) = \Value{t}{M}[s]$। \olref[syn][ext]{prop:ext-formulas} ਤੋਂ $\Sat{M}{\Subst{!A}{t}{x}}[s]$। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Sat{M}{(\lforall[x][!A] \lif \Subst{!A}{t}{x})}[s]$।}{ਹਰੇਕ ਸਵੈ-ਸਿੱਧ ਦੀ ਸੱਚ-ਝੂਠ ਦੀ ਸਾਰਣੀ ਬਣਾ ਕੇ ਪਰਖੋ ਕਿ ਉਹ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ।}
+\end{proof}
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+\ollabel{thm:soundness}
+ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $\Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ $\Gamma$ ਤੋਂ $!A$ ਦੇ !![obl]{derivation} ਦੀ ਲੰਬਾਈ 'ਤੇ ਆਗਮਨ ਕਰਦੇ ਹਾਂ। ਜੇਕਰ ਕੋਈ ਵੀ ਕਦਮ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਨਾਲ ਨਹੀਂ ਆਇਆ, ਤਾਂ !![obl]{derivation} ਦਾ ਹਰੇਕ !!{formula} ਜਾਂ ਤਾਂ ਸਵੈ-ਸਿੱਧ ਦਾ ਨਮੂਨਾ ਹੈ ਜਾਂ~$\Gamma$ ਵਿੱਚ ਹੈ। ਪਿਛਲੇ ਸਾਧਯ ਤੋਂ ਹਰੇਕ ਸਵੈ-ਸਿੱਧ \iftag{FOL}{ਵੈਧ ਹੈ}{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ}। ਇਸ ਲਈ ਜੇਕਰ $!A$ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $\Gamma \Entails !A$। ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ ਆਪਣੇ ਆਪ $\Gamma
+\Entails !A$।
+
+ਜੇਕਰ~$!A$ ਦੇ !![obl]{derivation} ਦਾ ਆਖ਼ਰੀ ਕਦਮ ਮੋਡਸ ਪੋਨੈਂਸ ਮੁਤਾਬਕ ਹੈ, ਤਾਂ !![obl]{derivation} ਵਿੱਚ !!{formula}s $!B$ ਅਤੇ $!B \lif !A$ ਹਨ। ਇਹਨਾਂ !![obl]{formula}s 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{derivation} ਦੇ ਹਿੱਸਿਆਂ 'ਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ (ਕਿਉਂਕਿ ਉਹਨਾਂ ਵਿੱਚ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਆਏ ਕਦਮ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਘੱਟ ਹਨ)। ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma \Entails !B$ ਅਤੇ $\Gamma \Entails !B \lif
+!A$। ਫਿਰ
+\iftag{FOL}
+      {\olref[syn][sem]{thm:sem-deduction}}
+      {\olref[pl][syn][sem]{thm:sem-deduction}}
+ਤੋਂ $\Gamma \Entails !A$।
+
+\iftag{FOL}{ਹੁਣ ਮੰਨ ਲਓ ਕਿ ਆਖ਼ਰੀ ਕਦਮ \QR{} ਮੁਤਾਬਕ ਹੈ। ਫਿਰ ਉਸ ਕਦਮ ਦੀ ਸ਼ਕਲ $!C \lif \lforall[x][!B(x)]$ ਹੈ, ਅਤੇ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਕਦਮ $!C \lif !B(c)$ ਹੈ, ਜਿੱਥੇ $c$ ਨਾ $\Gamma$ ਵਿੱਚ ਹੈ, ਨਾ $!C$ ਵਿੱਚ, ਨਾ $\lforall[x][!B(x)]$ ਵਿੱਚ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma
+\Entails !C \lif !B(c)$। \olref[syn][sem]{thm:sem-deduction} ਤੋਂ $\Gamma \cup \{!C\} \Entails
+!B(c)$।
+
+ਅਜਿਹੀ ਇੱਕ ਬਣਤਰ~$\Struct{M}$ ਲਓ ਜਿਸ ਲਈ $\Sat{M}{\Gamma \cup
+  \{!C\}}$ ਹੈ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Sat{M}{\lforall[x][!B(x)]}$। ਕਿਉਂਕਿ $\lforall[x][!B(x)]$ ਇੱਕ !!{sentence} ਹੈ, ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ $\Sat{M}{!B(x)}[s]$ (\olref[syn][ass]{prop:sat-quant})। ਸਮੂਹ $\Gamma \cup \{!C\}$ ਵਿੱਚ ਸਿਰਫ਼ ਵਾਕ ਹੀ ਹਨ। ਇਸ ਲਈ \olref[syn][ass]{defn:sat} ਅਤੇ \olref[syn][ass]{defn:satisfaction} ਤੋਂ ਹਰੇਕ $!D \in
+\Gamma$ ਲਈ $\Sat{M}{!D}[s]$। ਮੰਨ ਲਓ $\Struct{M'}$, $\Struct{M}$ ਵਰਗੀ ਹੀ ਹੈ, ਸਿਰਫ਼ ਇੰਨਾ ਫ਼ਰਕ ਹੈ ਕਿ $\Assign{c}{M'} = s(x)$। ਕਿਉਂਕਿ $c$ ਨਾ~$\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ~$!C$ ਵਿੱਚ, ਇਸ ਲਈ \olref[syn][ext]{cor:extensionality-sent} ਤੋਂ $\Sat{M'}{\Gamma \cup \{!C\}}$। ਕਿਉਂਕਿ $\Gamma \cup \{!C\}
+\Entails !B(c)$, ਇਸ ਲਈ $\Sat{M'}{!B(c)}$। ਕਿਉਂਕਿ $!B(c)$ ਇੱਕ !!{sentence} ਹੈ, ਇਸ ਲਈ \olref[syn][ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M'}{!B(c)}[s]$। \olref[syn][ext]{prop:ext-formulas} ਤੋਂ $\Sat{M'}{!B(x)}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M'}{!B(c)}[s]$ (ਯਾਦ ਕਰੋ ਕਿ $!B(c)$ ਉਹੀ ਹੈ ਜੋ $\Subst{!B(x)}{c}{x}$ ਹੈ)। ਸੋ $\Sat{M'}{!B(x)}[s]$। ਕਿਉਂਕਿ $c$,~$!B(x)$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ \olref[syn][ext]{prop:extensionality} ਤੋਂ $\Sat{M}{!B(x)}[s]$। ਪਰ $s$ ਕੋਈ ਵੀ ਚਲ-ਨਿਯੁਕਤੀ ਹੋ ਸਕਦੀ ਸੀ, ਇਸ ਲਈ $\Sat{M}{\lforall[x][!B(x)]}$। ਇਸ ਤਰ੍ਹਾਂ $\Gamma \cup \{!C\} \Entails
+\lforall[x][!B(x)]$। \olref[syn][sem]{thm:sem-deduction} ਤੋਂ $\Gamma
+\Entails !C \lif \lforall[x][!B(x)]$।
+
+ਜਿਸ ਸਥਿਤੀ ਵਿੱਚ $!A$, \QR{} ਮੁਤਾਬਕ ਹੈ ਪਰ ਉਸਦੀ ਸ਼ਕਲ $\lexists[x][!B(x)] \lif !C$ ਹੈ, ਉਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।}{}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  \olref[fol][axd][sou]{thm:soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+ਜੇਕਰ $\Proves !A$, ਤਾਂ $!A$ \iftag{FOL}{ਵੈਧ ਹੈ}{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ}।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਉਹ ਅਵਿਰੋਧੀ ਹੈ।
+\end{cor}
+
+\begin{proof}
+ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਅਵਿਰੋਧੀ ਨਹੀਂ ਹੈ। ਫਿਰ $\Gamma \Proves \lfalse$, ਭਾਵ~$\Gamma$ ਤੋਂ $\lfalse$ ਦਾ !!{derivation} ਹੈ। \olref{thm:soundness} ਤੋਂ, ਜਿਹੜੀ ਵੀ \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} ਸਮੂਹ $\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ, ਉਹ~$\lfalse$ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਕਰੇਗੀ। ਪਰ
+\iftag{FOL}{ਹਰੇਕ !![obl]{structure}~$\Struct{M}$ ਲਈ $\Sat/{M}{\lfalse}$}{ਹਰੇਕ !![obl]{valuation}~$\pAssign{v}$ ਲਈ $\pSat/{v}{\lfalse}$}। ਇਸ ਲਈ ਕੋਈ ਵੀ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ਸਮੂਹ $\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰ ਸਕਦੀ, ਭਾਵ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{proof}
+
+
+\end{document}

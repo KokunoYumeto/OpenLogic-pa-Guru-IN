@@ -1,0 +1,101 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: complete-consistent-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{com}{ccs}
+
+\olsection{ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ}
+
+ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਮੋਡੈਲਿਟੀ ਵਾਲੇ !![obl]{formula}s ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ---ਇਹਨਾਂ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੇ ਸਵੈ-ਸਿੱਧ ਜਾਂ ਉਸ ਤਰਕ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਵਾਲੇ ਅਸੂਲ ਸਮਝੋ। ਸਮੂਹ $\Gamma$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Proves/[\Sigma] \lfalse$। ਭਾਵ, $\Sigma$ ਤੋਂ ਫ਼ਾਰਮੂਲੇ~$!A_1 \lif (!A_2 \lif \cdots (!A_n \lif
+\lfalse)\dots)$ ਦਾ ਅਜਿਹਾ ਕੋਈ !!{derivation} ਨਹੀਂ ਜਿਸ ਲਈ ਹਰੇਕ $!A_i \in \Gamma$ ਹੋਵੇ। ਅਸੀਂ ਇੱਕ ``ਕੈਨੋਨੀਕਲ'' ਮਾਡਲ ਬਣਾਵਾਂਗੇ ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਦੁਨੀਆ ਇੱਕ ਖ਼ਾਸ ਕਿਸਮ ਦਾ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ ਹੋਵੇਗੀ। ਇਹ ਸਮੂਹ ਸਿਰਫ਼ $\Sigma$-ਅਵਿਰੋਧੀ ਹੀ ਨਹੀਂ, ਸਗੋਂ ਇਸ ਮਾਇਨੇ ਵਿੱਚ ਮੈਕਸੀਮਲ ਵੀ ਹੈ ਕਿ ਇਹ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਹਰੇਕ !![obl]{formula} ਦਾ ਸੱਚ-ਝੂਠ ਦਾ ਮੁੱਲ ਤੈਅ ਕਰਦਾ ਹੈ: ਹਰੇਕ $!A$ ਲਈ ਜਾਂ ਤਾਂ $!A
+\in \Gamma$ ਹੈ ਜਾਂ $\lnot !A \in \Gamma$ ਹੈ:
+
+\begin{defn}
+  ਸਮੂਹ $\Gamma$ ਨੂੰ \emph{ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ} (complete $\Sigma$-consistent) ਕਹਿੰਦੇ ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ ਅਤੇ ਹਰੇਕ~$!A$ ਲਈ ਜਾਂ ਤਾਂ $!A \in \Gamma$ ਹੈ ਜਾਂ $\lnot !A \in \Gamma$ ਹੈ।
+\end{defn}
+
+ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹਾਂ $\Gamma$ ਦੇ ਕਈ ਗੁਣ ਕੰਮ ਆਉਂਦੇ ਹਨ। ਪਹਿਲੀ ਗੱਲ, ਇਹ ਸਮੂਹ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹਨ, ਭਾਵ ਜੇਕਰ $\Gamma
+\Proves[\Sigma] !A$, ਤਾਂ $!A \in \Gamma$। ਖ਼ਾਸ ਕਰਕੇ, ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $!A \in \Sigma$ ਵਾਲੇ ਹਰੇਕ !![obl]{formula} ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਵੀ $\in
+\Gamma$ ਹੈ। ਇੰਨਾ ਹੀ ਨਹੀਂ, $\Gamma$ ਦਾ ਮੈਂਬਰ ਹੋਣਾ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਲਈ ਸੱਚ ਹੋਣ ਦੀਆਂ ਸ਼ਰਤਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ। ਜਦੋਂ ਅਸੀਂ ``ਕੈਨੋਨੀਕਲ ਮਾਡਲ'' ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਵਾਂਗੇ, ਤਾਂ ਇਹ ਗੱਲ ਅਹਿਮ ਹੋਵੇਗੀ।
+
+\begin{prop}\ollabel{prop:ccs-properties}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਤਾਂ:
+  \begin{enumerate}
+  \item \ollabel{prop:ccs-closed}%
+    $\Gamma$, ਪ੍ਰਣਾਲੀ~$\Sigma$ ਵਿੱਚ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੈ।
+  \item \ollabel{prop:ccs-sigma}%
+    $\Sigma \subseteq \Gamma$।
+  \tagitem{prvFalse}{\ollabel{prop:ccs-lfalse}%
+    $\lfalse \notin \Gamma$।}{}
+  \tagitem{prvTrue}{\ollabel{prop:ccs-ltrue}%
+    $\ltrue \in \Gamma$।}{}
+  \item \ollabel{prop:ccs-lnot}%
+    $\lnot!A \in \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \notin
+    \Gamma$ ਹੈ।
+  \tagitem{prvAnd}{\ollabel{prop:ccs-land}%
+    $!A \land !B \in \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ।}{}
+  \tagitem{prvOr}{\ollabel{prop:ccs-lor}%
+    $!A \lor !B \in \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma$ ਜਾਂ $!B \in \Gamma$ ਹੈ।}{}
+  \tagitem{prvIf}{\ollabel{prop:ccs-lif}%
+    $!A \lif !B \in \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \notin \Gamma$ ਜਾਂ $!B \in \Gamma$ ਹੈ।}{}
+  \tagitem{prvIff}{\ollabel{prop:ccs-liff}%
+    $!A \liff !B \in \Gamma$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!A \in \Gamma$ ਅਤੇ $!B \in
+    \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ, ਜਾਂ $!A \notin \Gamma$ ਅਤੇ $!B \notin \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ।}{}
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves[\Sigma] !A$ ਪਰ $!A \notin
+    \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $\lnot!A \in \Gamma$। ਇਸ ਨਾਲ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋ ਜਾਵੇਗਾ, ਕਿਉਂਕਿ $!A, \lnot !A \Proves[\Sigma] \lfalse$।
+
+  \item ਜੇਕਰ $!A \in \Sigma$, ਤਾਂ $\Gamma \Proves[\Sigma] !A$। ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ, ਭਾਵ~\olref{prop:ccs-closed} ਵਿੱਚ ਕਹੀ ਗੱਲ ਤੋਂ, $!A
+    \in \Gamma$।
+
+  \tagitem{prvFalse}{ਜੇਕਰ $\lfalse \in \Gamma$, ਤਾਂ $\Gamma
+    \Proves[\Sigma] \lfalse$, ਇਸ ਲਈ $\Gamma$, $\Sigma$-ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇਗਾ।}{}
+
+  \tagitem{prvTrue}{$\Gamma \Proves[\Sigma] \ltrue$, ਇਸ ਲਈ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ, ਭਾਵ~\olref{prop:ccs-closed} ਵਿੱਚ ਕਹੀ ਗੱਲ ਤੋਂ, $\ltrue \in
+    \Gamma$।}{}
+
+\item ਜੇਕਰ $\lnot!A \in \Gamma$, ਤਾਂ $\Gamma$ ਦੇ ਅਵਿਰੋਧੀ ਹੋਣ ਤੋਂ $!A \notin
+    \Gamma$। ਅਤੇ ਜੇਕਰ $!A \notin \Gamma$, ਤਾਂ $\lnot !A \in \Gamma$, ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ।
+
+  \tagitem{prvAnd}{\iftag{probAnd}{ਸਵਾਲ।}{ਮੰਨ ਲਓ ਕਿ $!A \land !B \in
+      \Gamma$। ਕਿਉਂਕਿ $(!A \land !B) \lif !A$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ, ਇਸ ਲਈ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ, ਭਾਵ~\olref{prop:ccs-closed} ਵਿੱਚ ਕਹੀ ਗੱਲ ਤੋਂ, $!A \in \Gamma$। ਇਸੇ ਤਰ੍ਹਾਂ $!B \in \Gamma$ ਲਈ। ਦੂਜੇ ਪਾਸੇ, ਮੰਨ ਲਓ ਕਿ $!A \in \Gamma$ ਅਤੇ $!B \in
+      \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ। ਤਾਂ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ $(!A \land !B) \in
+      \Gamma$, ਕਿਉਂਕਿ $!A \lif (!B \lif (!A \land !B))$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ।}}{}
+
+  \tagitem{prvOr}{\iftag{probOr}{ਸਵਾਲ।}{ਮੰਨ ਲਓ ਕਿ $!A \lor !B \in
+      \Gamma$, ਅਤੇ $!A \notin \Gamma$ ਅਤੇ $!B \notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $\lnot!A \in \Gamma$ ਅਤੇ $\lnot !B \in \Gamma$। ਤਾਂ $\lnot(!A \lor !B) \in \Gamma$, ਕਿਉਂਕਿ $\lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ। ਇਸਦਾ ਮਤਲਬ ਹੋਵੇਗਾ ਕਿ $\Gamma$, $\Sigma$-ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਜੋ ਇੱਕ ਸਵੈ-ਵਿਰੋਧ ਹੈ।}}{}
+
+  \tagitem{prvIf}{\iftag{probIf}{ਸਵਾਲ।}{ਮੰਨ ਲਓ ਕਿ $!A \lif !B \in
+      \Gamma$ ਅਤੇ $!A \in \Gamma$। ਤਾਂ $\Gamma \Proves[\Sigma] !B$, ਇਸ ਲਈ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ $!B \in \Gamma$। ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਜੇਕਰ $!A
+      \lif !B \notin \Gamma$, ਤਾਂ $\lnot (!A \lif !B) \in \Gamma$, ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ। ਕਿਉਂਕਿ $\lnot(!A \lif !B) \lif !A$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ, ਇਸ ਲਈ ਨਿਗਮਨ ਲਈ ਬੰਦ ਹੋਣ ਤੋਂ $!A \in
+      \Gamma$। ਕਿਉਂਕਿ $\lnot(!A \lif !B) \lif
+      \lnot !B$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ, ਇਸ ਲਈ $\lnot !B \in
+      \Gamma$। ਤਾਂ $!B \notin \Gamma$, ਕਿਉਂਕਿ $\Gamma$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ।}}{}
+
+  \tagitem{prvIff}{\iftag{probIff}{ਸਵਾਲ।}{ਮੰਨ ਲਓ ਕਿ $!A \liff !B \in
+      \Gamma$। ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $!B \in \Gamma$, ਕਿਉਂਕਿ $(!A
+      \liff !B) \lif (!A \lif !B)$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ, ਜੇਕਰ $!B \in \Gamma$, ਤਾਂ $!A \in \Gamma$।
+      ਇਸ ਲਈ ਜਾਂ ਤਾਂ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ, ਜਾਂ ਨਾ ਤਾਂ $!A \in \Gamma$ ਹੈ, ਨਾ $!B \in \Gamma$।
+
+      ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਮੰਨ ਲਓ ਕਿ $!A \lif !B \notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $\lnot (!A \liff !B) \in
+      \Gamma$। ਕਿਉਂਕਿ $\lnot(!A \liff !B) \lif (!A \lif \lnot !B)$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ, ਇਸ ਲਈ ਜੇਕਰ $!A \in \Gamma$, ਤਾਂ $\lnot !B \in
+      \Gamma$। ਅਤੇ ਕਿਉਂਕਿ $\Gamma$, $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ, ਇਸ ਲਈ $!B \notin
+      \Gamma$। ਇਸੇ ਤਰ੍ਹਾਂ, ਜੇਕਰ $!B \in \Gamma$, ਤਾਂ $!A \notin \Gamma$।
+      ਇਸ ਲਈ ਨਾ ਤਾਂ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$ ਇਕੱਠੇ ਸੱਚ ਹਨ, ਨਾ $!A \notin
+      \Gamma$ ਅਤੇ $!B \notin \Gamma$ ਇਕੱਠੇ ਸੱਚ ਹਨ।}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probAnd,probOr,probIf,probIff}
+  \olref[nml][com][ccs]{prop:ccs-properties} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{probtag}
+
+\end{document}

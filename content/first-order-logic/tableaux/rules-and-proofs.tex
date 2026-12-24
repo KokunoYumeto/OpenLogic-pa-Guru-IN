@@ -1,0 +1,32 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{tab}{rul}}
+      {\olfileid[pa]{pl}{tab}{rul}}
+
+\olsection{ਨਿਯਮ ਅਤੇ \usetoken{P}{tableau}}
+
+ਇੱਕ !!{tableau} ਵਿੱਚ ਅਸੀਂ ਤਰਤੀਬ ਨਾਲ ਦੇਖਦੇ ਹਾਂ ਕਿ ਇੱਕ !!{sentence} ਕਿਹੜੇ-ਕਿਹੜੇ ਤਰੀਕਿਆਂ ਨਾਲ ਕਿਸੇ \iftag{FOL}{!![obl]{structure}}{!![obl]{valuation}} ਵਿੱਚ ਸੱਚ ਜਾਂ ਝੂਠ ਹੋ ਸਕਦਾ ਹੈ। ਟੈਬਲੋ !![obl]{signed formula}s ਤੋਂ ਬਣਦਾ ਹੈ: !!{sentence}s ਅਤੇ ਉਹਨਾਂ ਨਾਲ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲ ਦਾ ਇੱਕ ``ਨਿਸ਼ਾਨ'', ਜਾਂ ਤਾਂ $\True$ ਜਾਂ~$\False$। ਇਹ ਨਿਸ਼ਾਨ ਵਾਲੇ !!{formula}s ਹੇਠਾਂ ਵੱਲ ਵਧਦੇ ਇੱਕ ਰੁੱਖ ਵਿੱਚ ਲਿਖੇ ਜਾਂਦੇ ਹਨ।
+
+\begin{defn}
+\emph{!!{signed formula}} (signed formula) ਅਜਿਹਾ ਜੋੜਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸੱਚ-ਝੂਠ ਦਾ ਇੱਕ ਮੁੱਲ ਅਤੇ ਇੱਕ !!{sentence} ਹੈ, ਭਾਵ ਇਹਨਾਂ ਦੋਹਾਂ ਵਿੱਚੋਂ ਇੱਕ:
+\[
+  \sFmla{\True}{!A} \text{ ਜਾਂ } \sFmla{\False}{!A}.
+  \]
+\end{defn}
+
+ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਅਸੀਂ $\sFmla{\True}{!A}$ ਨੂੰ ``$!A$ ਸੱਚ ਹੋ ਸਕਦਾ ਹੈ'' ਅਤੇ $\sFmla{\False}{!A}$ ਨੂੰ ``$!A$ ਝੂਠ ਹੋ ਸਕਦਾ ਹੈ'' ਪੜ੍ਹ ਸਕਦੇ ਹਾਂ (ਕਿਸੇ \iftag{FOL}{!![obl]{structure}}{!![obl]{valuation}} ਵਿੱਚ)।
+
+ਰੁੱਖ ਦਾ ਹਰੇਕ !!{signed formula} ਜਾਂ ਤਾਂ ਇੱਕ \emph{ਪਰਿਕਲਪਨਾ} (assumption) ਹੈ (ਪਰਿਕਲਪਨਾਵਾਂ ਰੁੱਖ ਦੇ ਐਨ ਉੱਪਰ ਲਿਖਦੇ ਹਾਂ), ਜਾਂ ਉਸਦੇ ਉੱਪਰਲੇ ਕਿਸੇ !![obl]{signed formula} ਤੋਂ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਈ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਉਸ ਉੱਪਰਲੇ !![obl]{formula} ਦੇ ਹਰੇਕ ਸੰਭਵ !![obl]{main operator} ਲਈ ਦੋ ਨਿਯਮ ਹਨ: ਇੱਕ ਉਸ ਸਥਿਤੀ ਲਈ ਜਿਸ ਵਿੱਚ ਨਿਸ਼ਾਨ~$\True$ ਹੈ, ਅਤੇ ਇੱਕ ਉਸ ਸਥਿਤੀ ਲਈ ਜਿਸ ਵਿੱਚ ਨਿਸ਼ਾਨ~$\False$ ਹੈ। ਕੁਝ ਨਿਯਮਾਂ ਨਾਲ ਰੁੱਖ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਜਦਕਿ ਕੁਝ ਸਿਰਫ਼ ਸ਼ਾਖਾ ਵਿੱਚ !!{signed formula}s ਜੋੜਦੇ ਹਨ। ਜੜ੍ਹ ਤੋਂ ਲੈ ਕੇ ਨਿਯਮ ਲਾਉਣ ਦੀ ਥਾਂ ਤੱਕ, ਸ਼ਾਖਾ ਵਿਚਲੇ ਕਿਸੇ ਵੀ !![obl]{signed formula} 'ਤੇ ਨਿਯਮ ਲਾ ਸਕਦੇ ਹਾਂ। ਉਸ ਤੋਂ ਠੀਕ ਪਿਛਲੇ !![obl]{signed formula} ਨੂੰ ਲੈਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ (ਅਤੇ ਅਕਸਰ ਉਸਦੀ ਥਾਂ ਹੋਰ ਫ਼ਾਰਮੂਲਾ ਲੈਣਾ ਪੈਂਦਾ ਹੈ)।
+
+ਜਦੋਂ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\True}{!A}$ ਅਤੇ $\sFmla{\False}{!A}$ ਦੋਵੇਂ ਹੋਣ\iftag{prvTrue}{, ਜਾਂ $\sFmla{\False}{\ltrue}$ ਹੋਵੇ}{}\iftag{prvFalse}{, ਜਾਂ $\sFmla{\True}{\lfalse}$ ਹੋਵੇ}{}, ਉਦੋਂ ਸ਼ਾਖਾ \emph{ਬੰਦ} (closed) ਹੁੰਦੀ ਹੈ। ਬੰਦ !!{tableau} ਉਹ ਹੈ ਜਿਸਦੀ ਹਰੇਕ ਸ਼ਾਖਾ ਬੰਦ ਹੈ। ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਹਰੇਕ ਸ਼ਾਖਾ ਦੱਸਦੀ ਹੈ ਕਿ ਕਿਹੜੀਆਂ ਗੱਲਾਂ ਇਕੱਠੀਆਂ ਸੰਭਵ ਹਨ। ਪਰ $\sFmla{\True}{!A}$ ਅਤੇ $\sFmla{\False}{!A}$ ਇਕੱਠੇ ਸੰਭਵ ਨਹੀਂ\iftag{prvFalse}{, ਅਤੇ $\lfalse$ ਸੱਚ ਨਹੀਂ ਹੋ ਸਕਦਾ}{}\iftag{prvTrue}{, ਅਤੇ $\ltrue$ ਝੂਠ ਨਹੀਂ ਹੋ ਸਕਦਾ}{}। ਭਾਵ ਜੇ ਸ਼ਾਖਾ ਬੰਦ ਹੈ, ਤਾਂ ਉਹ ਜਿਹੜੀ ਸੰਭਵ ਸਥਿਤੀ ਦੱਸਦੀ ਸੀ, ਉਹ ਹੋ ਨਹੀਂ ਸਕਦੀ। ਖ਼ਾਸ ਕਰਕੇ, ਬੰਦ !!{tableau} ਵਿੱਚ ਅਜਿਹੀ ਕੋਈ ਵੀ ਸੰਭਵ ਸਥਿਤੀ ਨਹੀਂ ਬਚਦੀ ਜਿਸ ਵਿੱਚ $\sFmla{\True}{!A}$ ਦੀ ਸ਼ਕਲ ਦੀ ਹਰੇਕ ਪਰਿਕਲਪਨਾ ਦਾ ਵਾਕ ਸੱਚ ਹੋਵੇ ਅਤੇ ਉਸੇ ਵੇਲੇ~$\sFmla{\False}{!A}$ ਦੀ ਸ਼ਕਲ ਦੀ ਹਰੇਕ ਪਰਿਕਲਪਨਾ ਦਾ ਵਾਕ ਝੂਠ ਹੋਵੇ।
+
+\emph{$!A$ ਲਈ} ਬੰਦ !!{tableau} ਉਹ ਬੰਦ !!{tableau} ਹੈ ਜਿਸਦੀ ਇਕੱਲੀ ਪਰਿਕਲਪਨਾ~$\sFmla{\False}{!A}$ ਹੈ। ਜੇ ਅਜਿਹਾ ਬੰਦ !!{tableau} ਹੋਵੇ, ਤਾਂ~$!A$ ਦੇ ਝੂਠ ਹੋਣ ਦਾ ਕੋਈ ਵੀ ਤਰੀਕਾ ਨਹੀਂ ਬਚਦਾ। ਭਾਵ $!A$ ਹਰੇਕ \iftag{FOL}{!![obl]{structure}}{!![obl]{valuation}} ਵਿੱਚ ਸੱਚ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।
+
+\end{document}

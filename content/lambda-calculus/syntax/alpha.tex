@@ -1,0 +1,221 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: alpha
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{syn}{alp}
+\olsection{$\alpha$-ਰੂਪਾਂਤਰਨ}
+
+ਪਦ $\lambd[x][x]$ ਅਤੇ $\lambd[y][y]$ ਵਿਚਕਾਰ ਕੀ ਸੰਬੰਧ ਹੈ? ਦੋਵੇਂ ਤਤਸਮਕ ਫਲਨ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ। ਬੇਸ਼ੱਕ, ਪਦ-ਬਣਤਰ ਦੇ ਪੱਖੋਂ ਇਹ ਵੱਖਰੇ ਪਦ ਹਨ। ਇਹਨਾਂ ਵਿੱਚ ਸਿਰਫ਼ ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ ਦੇ ਨਾਂ ਦਾ ਫ਼ਰਕ ਹੈ, ਅਤੇ ਇੱਕ ਵਿੱਚ ਉਸ ਚਲ ਦਾ ``ਨਾਂ ਬਦਲਣ'' ਨਾਲ ਦੂਜਾ ਮਿਲਦਾ ਹੈ। ਇਸਨੂੰ \emph{$\alpha$-ਰੂਪਾਂਤਰਨ} ($\alpha$-conversion) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{defn}[ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ ਦਾ ਨਾਂ ਬਦਲਣਾ, $\aconvone$]
+  ਮੰਨ ਲਓ ਕਿ ਪਦ $M$ ਵਿੱਚ $\lambd[x][N]$ ਆਉਂਦਾ ਹੈ, $y \notin
+  \FV{N}$ ਹੈ, ਅਤੇ $\Subst{N}{y}{x}$ ਬਣਦਾ ਹੈ। ਜੇਕਰ ਉਸ ਥਾਂ 'ਤੇ ਇਸਦੀ ਬਜਾਏ
+\begin{equation*}
+    \lambd[y][\Subst{N}{y}{x}]
+  \end{equation*}
+  ਰੱਖਣ ਨਾਲ ਪਦ $M'$ ਮਿਲੇ, ਤਾਂ ਇਸਨੂੰ \emph{ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ ਦਾ ਨਾਂ ਬਦਲਣਾ} (change of bound variable) ਕਹਿੰਦੇ ਹਨ ਅਤੇ $M \redone[\alpha] M'$ ਲਿਖਦੇ ਹਨ।
+\end{defn}
+
+\begin{defn}[ਸੰਬੰਧ ਦਾ ਮੇਲ ਖਾਣਾ]
+  ਪਦਾਂ 'ਤੇ ਸੰਬੰਧ $R$ ਨੂੰ \emph{ਮੇਲ ਖਾਂਦਾ} (compatible) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਇਹ ਹੇਠਲੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+  \begin{enumerate}
+  \item ਜੇਕਰ $R N N'$ ਹੈ, ਤਾਂ $R \lambd[x][N] \lambd[x][N']$ ਹੈ।
+  \item ਜੇਕਰ $R P P'$ ਹੈ, ਤਾਂ $R (PQ) (P'Q)$ ਹੈ।
+  \item ਜੇਕਰ $R Q Q'$ ਹੈ, ਤਾਂ $R (PQ) (PQ')$ ਹੈ।
+  \end{enumerate}
+\end{defn}
+
+ਇਸ ਤਰ੍ਹਾਂ ਅਸੀਂ ਪਰਿਭਾਸ਼ਾ ਨੂੰ ਹੋਰ ਸ਼ਬਦਾਂ ਵਿੱਚ ਕਹਿ ਸਕਦੇ ਹਾਂ:
+\begin{defn}[ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ ਦਾ ਨਾਂ ਬਦਲਣਾ, $\aconvone$]
+  \emph{ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ ਦਾ ਨਾਂ ਬਦਲਣਾ} ($\redone[\alpha]$) ਪਦਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟਾ ਮੇਲ ਖਾਂਦਾ ਸੰਬੰਧ ਹੈ ਜੋ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਕਰਦਾ ਹੈ:
+\begin{align*}
+    &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{ਜੇਕਰ $x \neq y$ ਹੋਵੇ, $y \notin \FV{N}$ ਹੋਵੇ} \\
+    & &&\text{ਅਤੇ $\Subst{N}{y}{x}$ ਬਣਦਾ ਹੋਵੇ}
+  \end{align*}
+\end{defn}
+
+ਇੱਥੇ ``ਸਭ ਤੋਂ ਛੋਟਾ'' ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਸੰਬੰਧ ਵਿੱਚ ਸਿਰਫ਼ ਉਹ ਜੋੜੇ ਹਨ ਜੋ ਮੇਲ ਖਾਣ ਅਤੇ ਵਾਧੂ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ ਲਈ ਜ਼ਰੂਰੀ ਹਨ, ਹੋਰ ਕੋਈ ਨਹੀਂ। ਇਸ ਲਈ ਇਸ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਵੀ ਦੇ ਸਕਦੇ ਹਾਂ:
+
+\begin{defn}[ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ ਦਾ ਨਾਂ ਬਦਲਣਾ, $\aconvone$] \ollabel{defn:aconvone}
+  \emph{ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ ਦਾ ਨਾਂ ਬਦਲਣ} ($\aconvone$) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+  \item ਜੇਕਰ $N \aconvone N'$ ਹੈ, ਤਾਂ $\lambd[x][N] \aconvone
+    \lambd[x][N']$ ਹੈ। \ollabel{defn:aconvone1}
+  \item ਜੇਕਰ $P \aconvone P'$ ਹੈ, ਤਾਂ $(PQ) \aconvone (P'Q)$ ਹੈ। \ollabel{defn:aconvone2}
+  \item ਜੇਕਰ $Q \aconvone Q'$ ਹੈ, ਤਾਂ $(PQ) \aconvone (PQ')$ ਹੈ। \ollabel{defn:aconvone3}
+  \item ਜੇਕਰ $x \neq y$ ਹੈ, $y \notin \FV{N}$ ਹੈ ਅਤੇ $\Subst{N}{y}{x}$ ਬਣਦਾ ਹੈ, ਤਾਂ $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]$ ਹੈ।
+    \ollabel{defn:aconvone4}
+  \end{enumerate}
+\end{defn}
+
+ਪਰਿਭਾਸ਼ਾਵਾਂ ਸਮਤੁੱਲ ਹਨ, ਪਰ ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ। ਹੁਣ ਤੋਂ ਅਸੀਂ ਆਗਮਨ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ ਵਰਤਾਂਗੇ।
+
+\begin{defn}[$\alpha$-ਰੂਪਾਂਤਰਨ, $\aconv$]
+  \emph{$\alpha$-ਰੂਪਾਂਤਰਨ} ($\aconv$) ਪਦਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟਾ ਨਿੱਜਵਾਚਕ ਅਤੇ ਸਕਰਮਕ ਸੰਬੰਧ ਹੈ ਜਿਸ ਵਿੱਚ $\aconvone$ ਸ਼ਾਮਲ ਹੈ।
+\end{defn}
+
+ਪਹਿਲਾਂ ਵਾਂਗ ``ਸਭ ਤੋਂ ਛੋਟਾ'' ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਸੰਬੰਧ ਵਿੱਚ ਸਿਰਫ਼ ਉਹ ਜੋੜੇ ਹਨ ਜੋ ਸਕਰਮਕ ਹੋਣ ਲਈ ਅਤੇ $\aconvone$ ਕਰਕੇ ਜ਼ਰੂਰੀ ਹਨ। ਇਸ ਤੋਂ ਇਹ ਸਮਤੁੱਲ ਪਰਿਭਾਸ਼ਾ ਮਿਲਦੀ ਹੈ:
+
+\begin{defn}[$\alpha$-ਰੂਪਾਂਤਰਨ, $\aconv$] \ollabel{defn:aconv}
+  \emph{$\alpha$-ਰੂਪਾਂਤਰਨ} ($\aconv$) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+  \item ਜੇਕਰ $P \aconv Q$ ਅਤੇ $Q \aconv R$ ਹਨ, ਤਾਂ $P \aconv R$ ਹੈ।
+    \ollabel{defn:aconv1}
+  \item ਜੇਕਰ $P \aconvone Q$ ਹੈ, ਤਾਂ $P \aconv Q$ ਹੈ। \ollabel{defn:aconv2}
+  \item $P \aconv P$ ਹੈ। \ollabel{defn:aconv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  $\lambd[x][f x]$ ਦਾ $\alpha$-ਰੂਪਾਂਤਰਨ $\lambd[y][f
+  y]$ ਹੈ, ਅਤੇ $\lambd[y][f y]$ ਦਾ $\alpha$-ਰੂਪਾਂਤਰਨ $\lambd[x][f x]$ ਹੈ। ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਕਹੀਏ, ਤਾਂ ਦੋਵੇਂ ਅਜਿਹੇ ਫਲਨ ਹਨ ਜੋ ਇੱਕ ਇਨਪੁੱਟ ਲੈਂਦੇ ਹਨ ਅਤੇ ਉਸ ਇਨਪੁੱਟ 'ਤੇ $f$ ਦਾ ਮੁੱਲ ਦਿੰਦੇ ਹਨ। ਇੱਥੇ ਉਹ ਮਾਹੌਲ ਦੇ ਚਲ~$f$ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦੇ ਹਨ।
+
+  $\lambd[x][f x]$ ਦਾ $\alpha$-ਰੂਪਾਂਤਰਨ $\lambd[x][g
+    x]$ ਨਹੀਂ ਹੈ। ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਕਹੀਏ, ਤਾਂ ਪਹਿਲਾ ਮਾਹੌਲ ਦੇ ਚਲ $f$ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ ਅਤੇ ਦੂਜਾ~$g$ ਵੱਲ। ਇਹੀ ਗੱਲ ਇਹਨਾਂ ਨੂੰ ਵੱਖਰੇ ਫਲਨ ਬਣਾਉਂਦੀ ਹੈ: ਜਿਹਨਾਂ ਮਾਹੌਲਾਂ ਵਿੱਚ $f$ ਅਤੇ $g$ ਵੱਖਰੇ ਹਨ, ਉੱਥੇ ਇਹ ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਕੰਮ ਕਰਦੇ ਹਨ।
+\end{ex}
+
+\begin{prob}
+  ਕੀ ਹੇਠਾਂ ਦਿੱਤੇ ਪਦਾਂ ਦੇ ਜੋੜਿਆਂ ਵਿੱਚ ਇੱਕ ਪਦ ਤੋਂ ਦੂਜਾ $\alpha$-ਰੂਪਾਂਤਰਨ ਨਾਲ ਬਣ ਸਕਦਾ ਹੈ?
+  \begin{enumerate}
+  \item $\lambd[x][\lambd[y][x]]$ ਅਤੇ $\lambd[y][\lambd[x][y]]$
+  \item $\lambd[x][\lambd[y][x]]$ ਅਤੇ $\lambd[c][\lambd[b][a]]$
+  \item $\lambd[x][\lambd[y][x]]$ ਅਤੇ $\lambd[c][\lambd[b][a]]$
+  \end{enumerate}
+\end{prob}
+
+\begin{lem}\ollabel{lem:fv-one}
+  ਜੇਕਰ $P \aconvone Q$ ਹੈ, ਤਾਂ $\FV{P} = \FV{Q}$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  $P \aconvone Q$ ਦੇ !![obl]{derivation} 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+  \item ਜੇਕਰ ਆਖ਼ਰੀ ਨਿਯਮ \olref{defn:aconvone4} ਹੈ, ਤਾਂ $P$, $\lambd[x][N]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ ਅਤੇ $Q$, $\lambd[y][\Subst{N}{y}{x}]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਇੱਥੇ $x \neq y$ ਹੈ, $y \notin \FV{N}$ ਹੈ, ਅਤੇ $\Subst{N}{y}{x}$ ਬਣਦਾ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਸਾਰ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ ਕਿ $x \in \FV{N}$ ਹੈ ਜਾਂ ਨਹੀਂ:
+    \begin{enumerate}
+    \item ਜੇਕਰ $x \in FV(N)$ ਹੈ, ਤਾਂ:
+\begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]} &=
+        \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\}
+         && \text{ \olref[sub]{thm:infv} ਤੋਂ} \\
+        & = \FV{N} \setminus \{x\} \\
+        & = \FV{\lambd[x][N]}
+      \end{align*}
+    \item ਜੇਕਰ $x \notin FV(N)$ ਹੈ, ਤਾਂ:
+\begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]}
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{N} \setminus \{x\}
+         && \text{\olref[sub]{thm:notinfv} ਤੋਂ} \\
+        & = \FV{\lambd[x][N]}.
+      \end{align*}
+    \end{enumerate}
+  \item ਬਾਕੀ ਤਿੰਨ ਸਥਿਤੀਆਂ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:fv-one} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{lem}\ollabel{lem:inv}
+  ਜੇਕਰ $P \aconvone Q$ ਹੈ, ਤਾਂ $Q \aconvone P$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  $P \aconvone Q$ ਦੇ !![obl]{derivation} 'ਤੇ ਆਗਮਨ।
+  \begin{enumerate}
+  \item ਜੇਕਰ ਆਖ਼ਰੀ ਨਿਯਮ \olref{defn:aconvone4} ਹੈ, ਤਾਂ $P$, $\lambd[x][N]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ ਅਤੇ $Q$, $\lambd[y][\Subst{N}{y}{x}]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਇੱਥੇ $x \neq y$ ਹੈ, $y \notin \FV{N}$ ਹੈ ਅਤੇ $\Subst{N}{y}{x}$ ਬਣਦਾ ਹੈ। ਪਹਿਲਾਂ, \olref[sub]{thm:clr} ਤੋਂ $y \notin
+    \FV{\Subst{N}{y}{x}}$ ਹੈ। \olref[sub]{thm:inv} ਤੋਂ ਸਾਨੂੰ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\Subst{\Subst{N}{y}{x}}{x}{y}$ ਨਾ ਸਿਰਫ਼ ਬਣਦਾ ਹੈ, ਸਗੋਂ~$N$ ਦੇ ਬਰਾਬਰ ਵੀ ਹੈ। ਫਿਰ \olref{defn:aconvone4} ਤੋਂ ਸਾਨੂੰ $\lambd[y][\Subst{N}{y}{x}]
+    \aconvone \lambd[x][\Subst{\Subst{N}{y}{x}}{x}{y}] =
+    \lambd[x][N]$ ਮਿਲਦਾ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:inv} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{thm}
+  $\alpha$-ਰੂਪਾਂਤਰਨ ਪਦਾਂ 'ਤੇ ਸਮਤੁੱਲ ਸੰਬੰਧ ਹੈ, ਭਾਵ ਇਹ ਨਿੱਜਵਾਚਕ, ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਹਰੇਕ ਪਦ $M$ ਲਈ, ਬੰਨ੍ਹੇ ਹੋਏ ਚਲਾਂ ਦੇ ਨਾਂ \emph{ਸਿਫ਼ਰ} ਵਾਰ ਬਦਲ ਕੇ ਅਸੀਂ $M$ ਤੋਂ $M$ ਬਣਾ ਸਕਦੇ ਹਾਂ।
+  \item ਜੇਕਰ ਬੰਨ੍ਹੇ ਹੋਏ ਚਲਾਂ ਦੇ ਨਾਂ ਇੱਕ ਅਨੁਕ੍ਰਮ ਵਿੱਚ ਬਦਲ ਕੇ $P$ ਤੋਂ $\alpha$-ਰੂਪਾਂਤਰਨ ਨਾਲ $Q$ ਬਣਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ $Q$ ਤੋਂ ਬੱਸ ਉਹਨਾਂ ਬਦਲਾਵਾਂ ਨੂੰ ਉਲਟਾ ਸਕਦੇ ਹਾਂ। ਇਹ ਕੰਮ ਉਲਟੇ ਕ੍ਰਮ ਵਿੱਚ ਕਰਨ ਨਾਲ (\olref{lem:inv} ਤੋਂ) ਸਾਨੂੰ~$P$ ਮਿਲਦਾ ਹੈ।
+  \item ਜੇਕਰ ਬੰਨ੍ਹੇ ਹੋਏ ਚਲਾਂ ਦੇ ਨਾਂ ਇੱਕ ਅਨੁਕ੍ਰਮ ਵਿੱਚ ਬਦਲ ਕੇ $P$ ਤੋਂ $\alpha$-ਰੂਪਾਂਤਰਨ ਨਾਲ $Q$ ਬਣਦਾ ਹੈ ਅਤੇ ਦੂਜੇ ਅਨੁਕ੍ਰਮ ਨਾਲ $Q$ ਤੋਂ $R$ ਬਣਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ $P$ ਤੋਂ $R$ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਪਹਿਲਾਂ ਪਹਿਲੇ ਅਨੁਕ੍ਰਮ ਦੇ ਬਦਲਾਅ ਕਰੋ, ਫਿਰ ਦੂਜੇ ਦੇ।
+  \end{enumerate}
+\end{proof}
+
+ਹੁਣ ਤੋਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $M$ ਅਤੇ $N$ \emph{$\alpha$-ਸਮਤੁੱਲ} ($\alpha$-equivalent) ਹਨ, ਭਾਵ $M
+\aeq N$ ਹੈ, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $M$ ਦਾ $\alpha$-ਰੂਪਾਂਤਰਨ $N$ ਹੈ। ਜਿਵੇਂ ਹੁਣੇ ਦਿਖਾਇਆ ਹੈ, ਇਹ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $N$ ਦਾ $\alpha$-ਰੂਪਾਂਤਰਨ~$M$ ਹੈ।
+
+\begin{thm}\ollabel{thm:fv}
+  ਜੇਕਰ $M \aeq N$ ਹੈ, ਤਾਂ $\FV{M} = \FV{N}$ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਇਹ ਸਿੱਧਾ \olref{lem:fv-one} ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{lem}\ollabel{lem:sub:R}
+  ਜੇਕਰ $R \aeq R'$ ਹੈ ਅਤੇ $\Subst{M}{R}{y}$ ਬਣਦਾ ਹੈ, ਤਾਂ $\Subst{M}{R'}{y}$ ਬਣਦਾ ਹੈ ਅਤੇ $\Subst{M}{R}{y}$ ਦੇ $\alpha$-ਸਮਤੁੱਲ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:sub:R} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+ਯਾਦ ਕਰੋ ਕਿ \olref[sub]{sec} ਵਿੱਚ ਕੁਝ ਸਥਿਤੀਆਂ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਪਦ ਬਣਦਾ ਹੀ ਨਹੀਂ। ਪਰ ਪਦਾਂ ਦਾ $\alpha$-ਰੂਪਾਂਤਰਨ ਵਰਤ ਕੇ ਅਸੀਂ ਬੰਨ੍ਹੇ ਹੋਏ ਚਲਾਂ ਦੇ ਨਾਂ ਬਦਲ ਸਕਦੇ ਹਾਂ, ਤਾਂ ਜੋ ਥਾਂ ਰੱਖਣ ਨਾਲ ਹਮੇਸ਼ਾ ਪਦ ਬਣੇ। ਇਸ ਤਰ੍ਹਾਂ ਮਿਲੇ ਪਦਾਂ ਦੀ $\alpha$-ਸਮਤੁੱਲਤਾ ਬਣੀ ਰਹਿੰਦੀ ਹੈ, ਜਿਵੇਂ ਇਹ ਥਿਊਰਮ ਦਿਖਾਉਂਦੀ ਹੈ:
+
+\begin{thm}\ollabel{thm:sub}
+  ਕਿਸੇ ਵੀ $M$, $R$ ਅਤੇ~$y$ ਲਈ ਅਜਿਹਾ $M'$ ਹੈ ਕਿ $M \aeq M'$ ਹੈ ਅਤੇ $\Subst{M'}{R}{y}$ ਬਣਦਾ ਹੈ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਜੇਕਰ $M'' \aeq M$ ਅਤੇ $R''$ ਦਾ ਅਜਿਹਾ ਹੋਰ ਜੋੜਾ ਹੈ ਜਿਸ ਲਈ $\Subst{M''}{R''}{y}$ ਬਣਦਾ ਹੈ ਅਤੇ $R'' \aeq R$ ਹੈ, ਤਾਂ $\Subst{M'}{R}{y} \aeq \Subst{M''}{R''}{y}$ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  $M$ ਦੇ ਬਣਨ ਦੇ ਤਰੀਕੇ 'ਤੇ ਆਗਮਨ ਨਾਲ:
+  \begin{enumerate}
+  \item $M$ ਇੱਕ ਚਲ~$z$ ਹੈ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+  \item ਮੰਨ ਲਓ $M$, $\lambd[x][N]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਅਜਿਹਾ ਚਲ $z$ ਚੁਣੋ ਜੋ $x$ ਅਤੇ $y$ ਤੋਂ ਵੱਖਰਾ ਹੋਵੇ ਅਤੇ ਜਿਸ ਲਈ $z \notin \FV{N}$ ਅਤੇ $z
+    \notin \FV{R}$ ਹੋਣ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਅਜਿਹਾ $N'$ ਹੈ ਜਿਸ ਲਈ $N' \aeq N$ ਹੈ ਅਤੇ $\Subst{N'}{z}{x}$ ਬਣਦਾ ਹੈ। ਫਿਰ \olref{defn:aconvone}\olref{defn:aconvone1} ਤੋਂ $\lambd[x][N] \aeq \lambd[x][N']$ ਵੀ ਹੈ। ਹੁਣ \olref{defn:aconvone}\olref{defn:aconvone4} ਤੋਂ $\lambd[x][N']
+    \aeq \lambd[z][\Subst{N'}{z}{x}]$ ਹੈ। ਅਸੀਂ ਇਹ ਕਰ ਸਕਦੇ ਹਾਂ, ਕਿਉਂਕਿ $z \ne x$ ਹੈ, $z \notin FV(N')$ ਹੈ ਅਤੇ $\Subst{N'}{z}{x}$ ਬਣਦਾ ਹੈ। ਅਖ਼ੀਰ ਵਿੱਚ, $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ ਬਣਦਾ ਹੈ, ਕਿਉਂਕਿ $z \neq y$ ਹੈ ਅਤੇ $z \notin FV(R)$ ਹੈ।
+
+    ਇੰਨਾ ਹੀ ਨਹੀਂ, ਜੇਕਰ ਅਜਿਹੇ ਹੋਰ ਪਦ $N''$ ਅਤੇ $R''$ ਹਨ ਜੋ ਉਹੀ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦੇ ਹਨ, ਤਾਂ:
+\begin{multline*}
+      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
+    \begin{aligned}
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{\olref{lem:sub:R} ਤੋਂ}\\
+      &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
+      && \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
+    \end{aligned}
+    \end{multline*}
+    \item $M$, $(PQ)$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{thm:sub} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{cor}\ollabel{cor:sub}
+  ਕਿਸੇ ਵੀ $M$, $R$ ਅਤੇ~$y$ ਲਈ $M'$ ਅਤੇ $R'$ ਦਾ ਅਜਿਹਾ ਜੋੜਾ ਹੈ ਕਿ $M' \aeq M$ ਹੈ, $R \aeq R'$ ਹੈ ਅਤੇ $\Subst{M'}{R'}{y}$ ਬਣਦਾ ਹੈ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਜੇਕਰ $M'' \aeq M$ ਅਤੇ $R''$ ਦਾ ਅਜਿਹਾ ਹੋਰ ਜੋੜਾ ਹੈ ਜਿਸ ਲਈ $\Subst{M'}{R'}{y}$ ਬਣਦਾ ਹੈ, ਤਾਂ $\Subst{M'}{R'}{y} \aeq
+  \Subst{M''}{R''}{y}$ ਹੈ।
+\end{cor}
+
+\begin{proof}
+  ਇਹ ਸਿੱਧਾ \olref{thm:sub} ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\end{document}
+

@@ -1,0 +1,90 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: composition-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{req}{cmp}
+\olsection{ਸੰਯੋਜਨ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ}
+
+ਮੰਨ ਲਓ ਕਿ $h$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
+g_{k-1}(x_0,\dots,x_{l-1})).
+\]
+ਇੱਥੇ ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਅਜਿਹੇ !!{formula}s $!A_f, !A_{g_0}, \dots,
+!A_{g_{k-1}}$ ਲੱਭ ਲਏ ਹਨ ਜੋ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਫਲਨਾਂ $f$, ਅਤੇ $g_0$,
+\dots,~$g_{k-1}$ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ। ਹੁਣ ਸਾਨੂੰ $h$ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਇੱਕ !!{formula}~$!A_h$ ਲੱਭਣਾ ਹੈ।
+
+ਸੌਖੀ ਸਥਿਤੀ ਤੋਂ ਸ਼ੁਰੂ ਕਰੀਏ, ਜਿੱਥੇ ਹਰੇਕ ਫਲਨ $1$ ਥਾਂ ਵਾਲਾ ਹੈ, ਭਾਵ $h(x) = f(g(x))$ ਨੂੰ ਦੇਖੋ। ਜੇ $!A_f(y, z)$ ਫਲਨ~$f$ ਨੂੰ ਅਤੇ $!A_g(x, y)$ ਫਲਨ~$g$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਤਾਂ ਸਾਨੂੰ $h$ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਇੱਕ !!{formula}~$!A_h(x, z)$ ਚਾਹੀਦਾ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ $h(x) = z$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ~$y$ ਹੋਵੇ ਜਿਸ ਲਈ $z = f(y)$ ਅਤੇ $y = g(x)$ ਦੋਵੇਂ ਸੱਚ ਹੋਣ। (ਜੇ $h(x) = z$, ਤਾਂ $g(x)$ ਅਜਿਹਾ~$y$ ਹੈ। ਜੇ ਅਜਿਹਾ $y$ ਹੈ, ਤਾਂ $y = g(x)$ ਅਤੇ $z = f(y)$ ਹੋਣ ਕਰਕੇ $z
+= f(g(x))$।) ਇਸ ਤੋਂ ਲੱਗਦਾ ਹੈ ਕਿ $\lexists[y][(!A_g(x, y) \land !A_f(y,
+  z))]$ ਫ਼ਾਰਮੂਲੇ~$!A_h(x, z)$ ਲਈ ਇੱਕ ਢੁਕਵੀਂ ਚੋਣ ਹੈ। ਸਾਨੂੰ ਬੱਸ ਇਹ ਜਾਂਚਣਾ ਹੈ ਕਿ $\Th{Q}$ ਇਸ ਨਾਲ ਜੁੜੇ !!{formula}s ਕੱਢਦਾ ਹੈ।
+
+\begin{prop}
+\ollabel{prop:rep1}
+ਜੇਕਰ $h(n) = m$, ਤਾਂ $\Th{Q} \Proves !A_h(\num{n}, \num{m})$।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $h(n) = m$, ਭਾਵ $f(g(n)) = m$। ਮੰਨ ਲਓ ਕਿ $k = g(n)$। ਤਾਂ:
+\begin{align*}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k})
+  \intertext{ਕਿਉਂਕਿ ਫ਼ਾਰਮੂਲਾ $!A_g$ ਫਲਨ~$g$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਅਤੇ}
+  \Th{Q} & \Proves !A_f(\num{k}, \num{m})
+  \intertext{ਕਿਉਂਕਿ ਫ਼ਾਰਮੂਲਾ $!A_f$ ਫਲਨ~$f$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਇਸ ਲਈ}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k}) \land !A_f(\num{k}, \num{m})
+  \intertext{ਅਤੇ ਇਸ ਤੋਂ ਇਹ ਵੀ ਮਿਲਦਾ ਹੈ:}
+  \Th{Q} & \Proves \lexists[y][(!A_g(\num{n}, y) \land !A_f(y, \num{m}))],
+\end{align*}
+ਭਾਵ, $\Th{Q} \Proves !A_h(\num{n}, \num{m})$।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep2}
+ਜੇਕਰ $h(n) = m$, ਤਾਂ $\Th{Q} \Proves \lforall[z][(!A_h(\num{n}, z) \lif
+  z = \num{m})]$।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $h(n) = m$, ਭਾਵ $f(g(n)) = m$। ਮੰਨ ਲਓ ਕਿ $k = g(n)$। ਤਾਂ:
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][(!A_g(\num{n}, y) \lif \eq[y][\num{k}])]
+  \intertext{ਕਿਉਂਕਿ ਫ਼ਾਰਮੂਲਾ $!A_g$ ਫਲਨ~$g$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਅਤੇ}
+  \Th{Q} & \Proves \lforall[z][(!A_f(\num{k}, z) \lif \eq[z][\num{m}])]
+  \intertext{ਕਿਉਂਕਿ ਫ਼ਾਰਮੂਲਾ $!A_f$ ਫਲਨ~$f$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਬੱਸ ਥੋੜ੍ਹਾ ਜਿਹਾ ਤਰਕ ਵਰਤ ਕੇ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹ ਵੀ ਸੱਚ ਹੈ:}
+  \Th{Q} & \Proves \lforall[z][(\lexists[y][(!A_g(\num{n}, y) \land
+      !A_f(y, z))] \lif \eq[z][\num{m}])].
+\end{align*}
+ਭਾਵ, $\Th{Q} \Proves \lforall[y][(!A_h(\num n, y) \lif \eq[y][\num m])]$।
+\end{proof}
+
+ਇਹੀ ਵਿਚਾਰ ਉਸ ਵੱਧ ਗੁੰਝਲਦਾਰ ਸਥਿਤੀ ਵਿੱਚ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ, ਜਿੱਥੇ $f$ ਅਤੇ~$g_i$ ਦੀਆਂ ਥਾਵਾਂ ਦੀ ਗਿਣਤੀ~$1$ ਤੋਂ ਵੱਧ ਹੈ।
+
+\begin{prop}
+\ollabel{prop:rep-composition}
+ਜੇਕਰ ਫ਼ਾਰਮੂਲਾ $!A_f(y_0, \dots, y_{k-1}, z)$ ਫਲਨ $f(y_0, \dots, y_{k-1})$ ਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਉਂਦਾ ਹੈ, ਅਤੇ ਫ਼ਾਰਮੂਲਾ $!A_{g_i}(x_0, \dots, x_{l-1}, y)$ ਫਲਨ $g_i(x_0, \dots, x_{l-1})$ ਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਉਂਦਾ ਹੈ, ਤਾਂ ਹੇਠਲਾ ਫ਼ਾਰਮੂਲਾ
+\begin{multline*}
+  \lexists[y_0\dots][\lexists[y_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},y_0) \land
+      \dots \land {}]]\\
+  !A_{g_{k-1}}(x_0,\dots,x_{l-1},y_{k-1}) \land !A_f(y_0,\dots,y_{k-1},z))
+\end{multline*}
+ਇਸ ਫਲਨ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ:
+\[
+h(x_0, \dots, x_{l-1}) = f(g_0(x_0, \dots, x_{l-1}), \dots, g_{k-1}(x_0,
+\dots, x_{l-1})).
+\]
+\end{prop}
+
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+\olref[inc][req][cmp]{prop:rep1} ਅਤੇ
+\olref[inc][req][cmp]{prop:rep2} ਦੇ ਸਬੂਤਾਂ ਦੀ ਸੇਧ ਨਾਲ
+\olref[inc][req][cmp]{prop:rep-composition} ਦਾ ਪੂਰਾ ਸਬੂਤ ਦਿਓ।
+\end{prob}
+
+\end{document}

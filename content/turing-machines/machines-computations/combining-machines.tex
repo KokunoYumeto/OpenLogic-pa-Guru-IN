@@ -1,0 +1,160 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: combining-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{tur}{mac}{cmb}
+\olsection{ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਨੂੰ ਜੋੜਨਾ}
+
+\begin{explain}
+ਹੁਣ ਤੱਕ ਅਸੀਂ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਦੀਆਂ ਜਿਹੜੀਆਂ ਉਦਾਹਰਣਾਂ ਦੇਖੀਆਂ ਹਨ, ਉਹ ਕਾਫ਼ੀ ਸੌਖੀਆਂ ਸਨ। ਪਰ ਅਸਲ
+ਵਿੱਚ ਕੋਈ ਵੀ ਸਵਾਲ ਲਓ ਜੋ ਕਿਸੇ ਵੀ ਅੱਜ ਦੀ ਪ੍ਰੋਗਰਾਮਿੰਗ ਭਾਸ਼ਾ ਵਿੱਚ ਹੱਲ ਕਰ ਸਕਦੇ ਹਾਂ: ਉਸਨੂੰ ਟਿਊਰਿੰਗ
+ਮਸ਼ੀਨਾਂ ਨਾਲ ਵੀ ਹੱਲ ਕਰ ਸਕਦੇ ਹਾਂ। ਹੋਰ ਗੁੰਝਲਦਾਰ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਬਣਾਉਣ ਲਈ ਸਾਨੂੰ ਆਪਣੇ ਆਪ ਨੂੰ
+ਯਕੀਨ ਦਿਵਾਉਣਾ ਪਵੇਗਾ ਕਿ ਅਸੀਂ ਇਹਨਾਂ ਮਸ਼ੀਨਾਂ ਨੂੰ ਜੋੜ ਸਕਦੇ ਹਾਂ। ਇਸ ਤਰ੍ਹਾਂ ਅਸੀਂ ਹੱਲ ਕਰਨ ਦੇ ਤਰੀਕੇ ਨੂੰ
+ਸੌਖੇ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡ ਕੇ ਹੋਰ ਗੁੰਝਲਦਾਰ ਸਵਾਲਾਂ ਲਈ ਮਸ਼ੀਨਾਂ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਜੇ ਸਾਨੂੰ ਗੁੰਝਲਦਾਰ ਸਵਾਲ
+ਨੂੰ ਉਸਦੇ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡਣ ਦਾ ਕੋਈ ਸਹਿਜ ਢੰਗ ਲੱਭ ਪਏ, ਤਾਂ ਅਸੀਂ ਉਸਨੂੰ ਕਈ ਪੜਾਵਾਂ ਵਿੱਚ ਹੱਲ ਕਰ ਸਕਦੇ
+ਹਾਂ। ਅਸੀਂ ਕਈ ਸੌਖੀਆਂ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਬਣਾਉਂਦੇ ਹਾਂ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਜੋੜ ਕੇ ਇੱਕੋ ਮਸ਼ੀਨ ਬਣਾਉਂਦੇ ਹਾਂ ਜੋ
+ਪੂਰਾ ਸਵਾਲ ਹੱਲ ਕਰ ਸਕੇ। ਅਗਲੇ ਅਧਿਆਇ ਵਿੱਚ ਰੁਕਣ ਦਾ ਸਵਾਲ ਹੱਥ ਵਿੱਚ ਲੈਣ ਵੇਲੇ ਇਹ ਗੱਲ ਖ਼ਾਸ ਅਹਿਮ ਹੋਵੇਗੀ।
+
+ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ $M = \tuple{Q, \Sigma, q_0, \delta}$ ਅਤੇ~$M' = \tuple{Q', \Sigma', q_0', \delta'}$
+ਨੂੰ ਅਸੀਂ ਕਿਵੇਂ ਜੋੜੀਏ? ਹੁਣ ਅਸੀਂ ਮਸ਼ੀਨ $M$ ਦੇ ਰੁਕਣ ਵੇਲੇ ਟੇਪ ਦੀ ਪੂਰੀ ਹਾਲਤ ਨੂੰ ਮਸ਼ੀਨ~$M'$ ਦੇ
+ਦੌਰ ਦੀ ਇਨਪੁੱਟ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਵਜੋਂ ਵਰਤਾਂਗੇ। ਇਹ ਕੰਮ ਕਰਨ ਵਾਲੀ ਇੱਕੋ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ $M \frown M'$
+ਬਣਾਉਣ ਲਈ ਇਉਂ ਕਰੋ:
+\begin{enumerate}
+    \item ਮਸ਼ੀਨ~$M'$ ਦੀਆਂ ਸਾਰੀਆਂ ਅਵਸਥਾਵਾਂ~$Q'$ ਦੇ ਨੰਬਰ (ਜਾਂ ਲੇਬਲ) ਬਦਲ ਦਿਓ ਤਾਂ ਜੋ ਮਸ਼ੀਨ $M$
+    ਅਤੇ~$M'$ ਦੀ ਕੋਈ ਵੀ ਅਵਸਥਾ ਸਾਂਝੀ ਨਾ ਰਹੇ ($Q \cap Q' = \emptyset$)।
+    \item ਮਸ਼ੀਨ $M \frown M'$ ਦੀਆਂ ਅਵਸਥਾਵਾਂ ਦਾ ਸਮੂਹ $Q \cup Q'$ ਹੈ।
+    \item ਟੇਪ ਦੀ ਵਰਣਮਾਲਾ $\Sigma \cup \Sigma'$ ਹੈ।
+    \item ਸ਼ੁਰੂਆਤੀ ਅਵਸਥਾ~$q_0$ ਹੈ।
+    \item ਅਗਲਾ ਕਦਮ ਦੱਸਣ ਵਾਲਾ ਫਲਨ $\delta''$ ਇਸ ਤਰ੍ਹਾਂ ਮਿਲਦਾ ਹੈ:
+\[\delta''(q,\sigma) =
+    \begin{cases}
+      \delta(q,\sigma) & \text{ਜੇਕਰ $q \in Q$ ਹੋਵੇ}\\
+      \delta'(q,\sigma) & \text{ਜੇਕਰ $q \in Q'$ ਹੋਵੇ}\\
+      \tuple{q_0', \sigma, \TMstay} & \text{ਜੇਕਰ $q \in Q$ ਹੋਵੇ ਅਤੇ $\delta(q,\sigma)$ ਦਾ ਮੁੱਲ ਨਾ ਹੋਵੇ}
+    \end{cases}\]
+\end{enumerate}
+ਇਸ ਤਰ੍ਹਾਂ ਬਣੀ ਮਸ਼ੀਨ ਜਦੋਂ ਅਵਸਥਾ $q \in Q$ ਵਿੱਚ ਹੋਵੇ, ਤਾਂ ਮਸ਼ੀਨ~$M$ ਦੀਆਂ ਹਦਾਇਤਾਂ ਵਰਤਦੀ ਹੈ,
+ਅਤੇ ਜਦੋਂ ਅਵਸਥਾ~$q \in
+Q'$ ਵਿੱਚ ਹੋਵੇ, ਤਾਂ ਮਸ਼ੀਨ~$M'$ ਦੀਆਂ ਹਦਾਇਤਾਂ। ਜਦੋਂ ਇਹ ਅਵਸਥਾ $q \in Q$ ਵਿੱਚ ਹੋਵੇ ਅਤੇ ਅਜਿਹਾ
+ਚਿੰਨ੍ਹ~$\sigma$ ਪੜ੍ਹ ਰਹੀ ਹੋਵੇ ਜਿਸ ਲਈ ਮਸ਼ੀਨ $M$ ਵਿੱਚ ਅਗਲੇ ਕਦਮ ਦੀ ਕੋਈ ਹਦਾਇਤ ਨਾ ਹੋਵੇ
+(ਭਾਵ ਮਸ਼ੀਨ $M$ ਰੁਕ ਗਈ ਹੁੰਦੀ), ਤਾਂ ਇਹ ਮਸ਼ੀਨ~$M'$ ਦੀ ਸ਼ੁਰੂਆਤੀ ਅਵਸਥਾ ਵਿੱਚ ਚਲੀ ਜਾਂਦੀ ਹੈ
+(ਅਤੇ ਟੇਪ 'ਤੇ ਲਿਖੇ ਚਿੰਨ੍ਹ ਤੇ ਹੈੱਡ ਦੀ ਥਾਂ ਜਿਵੇਂ ਦੇ ਤਿਵੇਂ ਛੱਡ ਦਿੰਦੀ ਹੈ)।
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਜੇ ਮਸ਼ੀਨ~$M$ ਸਲੀਕੇ ਵਾਲੀ ਨਹੀਂ ਹੈ, ਤਾਂ ਸਾਨੂੰ ਨਹੀਂ ਪਤਾ ਕਿ ਮਸ਼ੀਨ $M$ ਦੇ ਰੁਕਣ ਵੇਲੇ
+ਹੈੱਡ ਕਿੱਥੇ ਹੋਵੇਗਾ। ਇਸ ਲਈ ਮਸ਼ੀਨ~$M$ ਦੀ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਵਿੱਚ ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ ਹੈੱਡ ਖ਼ਾਨਾ~$1$
+ਪੜ੍ਹ ਰਿਹਾ ਹੋਵੇ। ਮਸ਼ੀਨਾਂ ਨੂੰ ਜੋੜਨ ਵੇਲੇ ਇਹ ਗੱਲ ਚੇਤੇ ਰੱਖਣੀ ਜ਼ਰੂਰੀ ਹੈ।
+\end{explain}
+
+\begin{ex}
+\emph{ਮਸ਼ੀਨਾਂ ਨੂੰ ਜੋੜਨਾ:} ਅਸੀਂ ਅਜਿਹੀ ਮਸ਼ੀਨ ਬਣਾਵਾਂਗੇ ਜਿਸਨੂੰ ਇਨਪੁੱਟ ਵਜੋਂ ਚਿੰਨ੍ਹ~$\TMstroke$
+ਦੀਆਂ ਦੋ ਕਤਾਰਾਂ ਮਿਲਣ, ਇੱਕ ਦੀ ਲੰਬਾਈ $n$ ਅਤੇ ਦੂਜੀ ਦੀ~$m$ ਹੋਵੇ, ਅਤੇ ਉਹ ਟੇਪ 'ਤੇ ਚਿੰਨ੍ਹ
+$\TMstroke$ ਦੀਆਂ $2(m+n)$ ਲਕੀਰਾਂ ਦੀ ਇੱਕੋ ਕਤਾਰ ਛੱਡ ਕੇ ਰੁਕੇ। ਇਹ ਮਸ਼ੀਨ ਬਣਾਉਣ ਲਈ ਅਸੀਂ ਦੋ
+ਜਾਣੀਆਂ-ਪਛਾਣੀਆਂ ਮਸ਼ੀਨਾਂ ਜੋੜ ਸਕਦੇ ਹਾਂ: ਜੋੜਨ ਵਾਲੀ ਮਸ਼ੀਨ ਅਤੇ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ। ਪਹਿਲਾਂ ਅਸੀਂ
+ਜੋੜਨ ਵਾਲੀ ਮਸ਼ੀਨ ਦੀਆਂ ਅਵਸਥਾਵਾਂ ਦਾ ਚਿੱਤਰ ਬਣਾਉਂਦੇ ਹਾਂ।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]
+ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਮਸ਼ੀਨ ਅਵਸਥਾ~$q_2$ ਵਿੱਚ ਰੁਕਣ ਦੀ ਥਾਂ ਕੰਮ ਕਰਦੀ ਰਹੇ ਤਾਂ ਜੋ ਆਊਟਪੁੱਟ ਨੂੰ
+ਦੁੱਗਣਾ ਕਰ ਦੇਵੇ। ਯਾਦ ਕਰੋ ਕਿ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਇਨਪੁੱਟ ਦੀ ਪਹਿਲੀ ਲਕੀਰ ਮਿਟਾਉਂਦੀ ਹੈ ਅਤੇ
+ਵੱਖਰੇ ਆਊਟਪੁੱਟ ਵਿੱਚ ਦੋ ਲਕੀਰਾਂ ਲਿਖਦੀ ਹੈ। ਆਓ, ਇੱਕ ਹਦਾਇਤ ਜੋੜੀਏ ਜਿਸ ਨਾਲ ਇਹ ਪੱਕਾ ਹੋ ਜਾਵੇ ਕਿ
+ਹੈੱਡ ਜੋੜਨ ਵਾਲੀ ਮਸ਼ੀਨ ਦੇ ਆਊਟਪੁੱਟ ਦੀ ਪਹਿਲੀ ਲਕੀਰ ਪੜ੍ਹ ਰਿਹਾ ਹੈ।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E);
+\end{tikzpicture}
+\]
+ਹੁਣ ਇਨਪੁੱਟ ਨੂੰ ਦੁੱਗਣਾ ਕਰਨਾ ਸੌਖਾ ਹੈ। ਸਾਨੂੰ ਬੱਸ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਨੂੰ ਅਵਸਥਾ~$q_4$ ਨਾਲ
+ਜੋੜਨਾ ਹੈ। ਇਸ ਲਈ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਦੀਆਂ ਅਵਸਥਾਵਾਂ ਦੇ ਨਾਂ ਬਦਲਣੇ ਪੈਣਗੇ, ਤਾਂ ਜੋ ਉਹ~$q_0$
+ਦੀ ਥਾਂ~$q_4$ ਤੋਂ ਸ਼ੁਰੂ ਹੋਣ। ਇਸ ਤਰ੍ਹਾਂ ਸਾਡੀਆਂ ਦੋ ਸ਼ੁਰੂਆਤੀ ਅਵਸਥਾਵਾਂ ਨਹੀਂ ਬਣਨਗੀਆਂ। ਆਖ਼ਰੀ ਚਿੱਤਰ ਉਹੋ ਜਿਹਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
+ਜਿਹੋ ਜਿਹਾ \olref{fig:combined} ਵਿੱਚ ਹੈ।
+\begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+  \node[state]         (2) [right of=E] {$q_5$};
+  \node[state]         (3) [right of=2] {$q_6$};
+  \node[state]         (4) [below of=3] {$q_7$};
+  \node[state]         (5) [left of=4]  {$q_8$};
+  \node[state]         (6) [left of=5]  {$q_9$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E)
+    (E) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (E);
+\end{tikzpicture}
+\]
+\caption{ਜੋੜਨ ਵਾਲੀ ਅਤੇ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਨੂੰ ਜੋੜਨਾ}
+\ollabel{fig:combined}
+\end{figure}
+\end{ex}
+
+\begin{prop}
+    ਜੇਕਰ ਮਸ਼ੀਨਾਂ $M$ ਅਤੇ $M'$ ਸਲੀਕੇ ਵਾਲੀਆਂ ਹੋਣ ਅਤੇ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਫਲਨ $f\colon
+    \Nat^k \to \Nat$ ਅਤੇ $f'\colon \Nat \to \Nat$ ਕੰਪਿਊਟ ਕਰਨ, ਤਾਂ ਮਸ਼ੀਨ
+    $M \frown M'$ ਸਲੀਕੇ ਵਾਲੀ ਹੈ ਅਤੇ ਫਲਨ~$\comp{f}{f'}$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਦੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+    ਮਸ਼ੀਨ $M$ ਸਲੀਕੇ ਵਾਲੀ ਹੈ। ਇਸ ਲਈ ਜਦੋਂ ਇਹ ਆਊਟਪੁੱਟ~$f(n_1,\dots,n_k) = m$ ਨਾਲ
+    ਰੁਕਦੀ ਹੈ, ਤਾਂ ਹੈੱਡ ਖ਼ਾਨਾ~$1$ ਪੜ੍ਹ ਰਿਹਾ ਹੁੰਦਾ ਹੈ। ਜੇਕਰ ਹੁਣ ਅਸੀਂ ਮਸ਼ੀਨ~$M'$ ਦੀ ਸ਼ੁਰੂਆਤੀ
+    ਅਵਸਥਾ ਵਿੱਚ ਚਲੇ ਜਾਈਏ, ਤਾਂ ਮਸ਼ੀਨ ਆਊਟਪੁੱਟ $f'(m)$ ਨਾਲ ਰੁਕੇਗੀ ਅਤੇ ਫਿਰ ਖ਼ਾਨਾ~$1$ ਹੀ
+    ਪੜ੍ਹ ਰਹੀ ਹੋਵੇਗੀ। \olref[dis]{defn:disciplined} ਦੀਆਂ ਬਾਕੀ ਸ਼ਰਤਾਂ ਵੀ ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ।
+\end{proof}
+
+\begin{prob}
+    \zcref{tur:mac:dis:prob:disc-succ} ਵਾਲੀ ਮਸ਼ੀਨ~$M$ ਲੈ ਕੇ ਉਸ ਤੋਂ $M \frown M$ ਬਣਾਓ।
+    ਇਸ ਤਰ੍ਹਾਂ ਫਲਨ $f(x) = x+2$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਨ ਵਾਲੀ ਇੱਕ ਸਲੀਕੇ ਵਾਲੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਦਿਓ।
+\end{prob}
+\end{document}

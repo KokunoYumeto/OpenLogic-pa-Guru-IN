@@ -1,0 +1,105 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: lob-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{inp}{lob}
+
+\olsection{ਲੋਬ ਦੀ ਥਿਊਰਮ}
+
+ਸਿਧਾਂਤ~$\Th{T}$ ਦਾ ਗੋਡਲ ਵਾਕ $\lnot
+\OProv[\Th{T}](y)$ ਦਾ ਇੱਕ ਸਥਿਰ ਬਿੰਦੂ ਹੈ, ਭਾਵ ਅਜਿਹਾ !!{sentence}~$!G$ ਜਿਸ ਲਈ
+\[
+\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G}) \liff !G.
+\]
+ਉਹ ਕੱਢਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ, ਕਿਉਂਕਿ ਜੇ $\Th{T} \Proves !G$, ਤਾਂ (a) !![obl]{derivability} ਦੀ ਸ਼ਰਤ~(1) ਤੋਂ $\Th{T} \Proves \OProv[\Th{T}](\gn{!G})$, ਅਤੇ (b) $\Th{T}
+\Proves !G$ ਅਤੇ $\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G})
+\liff !G$ ਨੂੰ ਇਕੱਠਿਆਂ ਲੈਣ ਨਾਲ $\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G})$ ਮਿਲਦਾ ਹੈ। ਸੋ $\Th{T}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇਗਾ। ਹੁਣ ਇਹ ਪੁੱਛਣਾ ਸੁਭਾਵਿਕ ਹੈ ਕਿ $\OProv[\Th{T}](y)$ ਦੇ ਸਥਿਰ ਬਿੰਦੂ ਦਾ ਕੀ ਬਣਦਾ ਹੈ, ਭਾਵ ਅਜਿਹੇ !![obl]{sentence}~$!H$ ਦਾ ਜਿਸ ਲਈ
+\[
+\Th{T} \Proves \OProv[\Th{T}](\gn{!H}) \liff !H.
+\]
+ਜੇ ਉਹ !!{derivable} ਹੁੰਦਾ, ਤਾਂ ਸ਼ਰਤ~(1) ਤੋਂ $\Th{T} \Proves \OProv[\Th{T}](\gn{!H})$। ਪਰ ਉੱਪਰਲੀ ਸਮਤੁੱਲਤਾ 'ਤੇ ਮੋਡਸ ਪੋਨੈਂਸ ਵਰਤੀਏ, ਤਾਂ ਵੀ ਇਹੀ ਸਿੱਟਾ ਮਿਲਦਾ ਹੈ। ਇਸ ਲਈ ਸਾਨੂੰ ਇਹ ਨਹੀਂ ਮਿਲਦਾ ਕਿ $\Th{T}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਘੱਟੋ-ਘੱਟ ਉਸ ਦਲੀਲ ਨਾਲ ਤਾਂ ਨਹੀਂ ਜੋ ਗੋਡਲ ਵਾਕ ਲਈ ਵਰਤੀ ਸੀ। ਬੇਸ਼ੱਕ, ਇਸ ਤੋਂ ਇਹ ਨਹੀਂ ਪਤਾ ਲੱਗਦਾ ਕਿ $\Th{T}$, ਵਾਕ~$!H$ \emph{ਕੱਢਦਾ ਹੀ ਹੈ}।
+
+ਜੇ ਇਸ ਸਵਾਲ ਨੂੰ ਥੋੜ੍ਹਾ ਵਿਆਪਕ ਬਣਾਈਏ, ਤਾਂ ਅਸੀਂ ਅੱਗੇ ਵਧ ਸਕਦੇ ਹਾਂ। ਸਥਿਰ ਬਿੰਦੂ ਵਾਲੀ ਸਮਤੁੱਲਤਾ ਦੀ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਦਿਸ਼ਾ, $\OProv[\Th{T}](\gn{!H}) \lif !H$, ਇੱਕ ਵਿਆਪਕ ਸਾਂਚੇ ਦਾ ਨਮੂਨਾ ਹੈ। ਇਸ ਸਾਂਚੇ ਨੂੰ \emph{ਆਪਣੇ ਬਾਰੇ ਸੋਚਣ ਦਾ ਅਸੂਲ} (reflection principle) ਕਹਿੰਦੇ ਹਨ: $\OProv[\Th{T}](\gn{!A}) \lif !A$। ਇਸਨੂੰ ਇਹ ਨਾਂ ਇਸ ਲਈ ਦਿੰਦੇ ਹਨ ਕਿ ਇੱਕ ਮਾਅਨੇ ਵਿੱਚ ਇਹ ਕਹਿੰਦਾ ਹੈ ਕਿ $\Th{T}$ ਆਪਣੇ ਕੱਢੇ ਜਾ ਸਕਣ ਵਾਲੇ ਵਾਕਾਂ ਬਾਰੇ ``ਸੋਚ'' ਸਕਦਾ ਹੈ। ਬੁਨਿਆਦੀ ਗੱਲ ਇਹ ਹੈ ਕਿ ਹਰੇਕ~$!A$ ਲਈ, ``ਜੇਕਰ $\Th{T}$, ਵਾਕ~$!A$ ਕੱਢ ਸਕਦਾ ਹੈ, ਤਾਂ~$!A$ ਸੱਚ ਹੈ।'' ਬੇਸ਼ੱਕ, ਇਹ ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਸਿਧਾਂਤਾਂ ਲਈ ਸੱਚ ਹੈ, ਅਤੇ ਇਸ ਤੋਂ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ ਕੋਈ ਸਿਧਾਂਤ ਇਸਦਾ ਹਰੇਕ ਨਮੂਨਾ ਕੱਢ ਸਕੇ। ਸੋ ਇੱਕ ਸਿਧਾਂਤ (ਜੋ ਕਾਫ਼ੀ ਮਜ਼ਬੂਤ ਹੈ ਅਤੇ !![obl]{derivability} ਦੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ) ਕਿਹੜੇ ਨਮੂਨੇ ਕੱਢ ਸਕਦਾ ਹੈ? ਉਹ ਸਾਰੇ ਤਾਂ ਜ਼ਰੂਰ, ਜਿਹਨਾਂ ਵਿੱਚ $!A$ ਆਪ !!{derivable} ਹੈ। ਅਤੇ ਬੱਸ ਇੰਨੇ ਹੀ, ਜਿਵੇਂ ਅਗਲਾ ਨਤੀਜਾ ਦਿਖਾਉਂਦਾ ਹੈ।
+
+\begin{thm}\ollabel{thm:lob}
+ਮੰਨ ਲਓ $\Th{T}$ ਇੱਕ !!{axiomatizable} ਸਿਧਾਂਤ ਹੈ ਜਿਸ ਵਿੱਚ $\Th{Q}$ ਸ਼ਾਮਲ ਹੈ, ਅਤੇ $\OProv[\Th{T}](y)$ ਅਜਿਹਾ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜੋ \olref[prc]{sec} ਦੀਆਂ ਸ਼ਰਤਾਂ P1--P3 ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ। ਜੇਕਰ $\Th{T}$, ਵਾਕ $\OProv[\Th{T}](\gn{!A}) \lif !A$ !!{derive}s, ਤਾਂ ਅਸਲ ਵਿੱਚ $\Th{T}$, ਵਾਕ $!A$ !!{derive}s।
+\end{thm}
+
+ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਜੇ $\Th{T} \Proves/ !A$, ਤਾਂ $\Th{T} \Proves/
+\OProv[\Th{T}](\gn{!A}) \lif !A$। ਇਸ ਨਤੀਜੇ ਨੂੰ ਲੋਬ ਦੀ ਥਿਊਰਮ ਕਹਿੰਦੇ ਹਨ।
+
+\begin{explain}
+ਲੋਬ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਦੀ ਜੁਗਤ ਸਮਝਣ ਲਈ ਸੈਂਟਾ ਕਲਾਜ਼ ਦੇ ਹੋਣ ਦਾ ਇੱਕ ਚਤੁਰਾਈ ਭਰਿਆ ਸਬੂਤ ਦੇਖੋ। (ਜੇ ਤੁਹਾਨੂੰ ਇਹ ਸਿੱਟਾ ਪਸੰਦ ਨਹੀਂ, ਤਾਂ ਇਸਦੀ ਥਾਂ ਜਿਹੜਾ ਮਰਜ਼ੀ ਸਿੱਟਾ ਰੱਖ ਲਓ।) ਇਹ ਰਿਹਾ:
+\begin{enumerate}
+\item ਮੰਨ ਲਓ $X$ ਇਹ ਵਾਕ ਹੈ, ``ਜੇਕਰ $X$ ਸੱਚ ਹੈ, ਤਾਂ ਸੈਂਟਾ ਕਲਾਜ਼ ਹੈ।''
+\item ਮੰਨ ਲਓ $X$ ਸੱਚ ਹੈ।
+\item ਤਾਂ ਜੋ ਉਹ ਕਹਿੰਦਾ ਹੈ, ਉਹ ਸੱਚ ਹੈ। ਭਾਵ, ਜੇਕਰ $X$ ਸੱਚ ਹੈ, ਤਾਂ ਸੈਂਟਾ ਕਲਾਜ਼ ਹੈ।
+\item ਕਿਉਂਕਿ ਅਸੀਂ ਮੰਨ ਰਹੇ ਹਾਂ ਕਿ $X$ ਸੱਚ ਹੈ, ਇਸ ਲਈ (2) ਅਤੇ~(3) ਤੋਂ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ ਸਿੱਟਾ ਕੱਢ ਸਕਦੇ ਹਾਂ ਕਿ ਸੈਂਟਾ ਕਲਾਜ਼ ਹੈ।
+\item ਅਸੀਂ ਪਰਿਕਲਪਨਾ~(2), ``$X$ ਸੱਚ ਹੈ,'' ਤੋਂ (4), ``ਸੈਂਟਾ ਕਲਾਜ਼ ਹੈ,'' ਕੱਢ ਲਿਆ ਹੈ। ਸੋ ਮੰਨ ਕੇ ਅੱਗੇ ਵਧਣ ਵਾਲੇ ਸਬੂਤ ਨਾਲ ਅਸੀਂ ਦਿਖਾ ਦਿੱਤਾ ਹੈ: ``ਜੇਕਰ $X$ ਸੱਚ ਹੈ, ਤਾਂ ਸੈਂਟਾ ਕਲਾਜ਼ ਹੈ।''
+\item ਪਰ ਇਹ ਤਾਂ ਵਾਕ~$X$ ਹੀ ਹੈ। ਸੋ ਅਸੀਂ ਦਿਖਾ ਦਿੱਤਾ ਕਿ $X$ ਸੱਚ ਹੈ।
+\item ਪਰ ਫਿਰ, ਉੱਪਰਲੀ ਦਲੀਲ (2)--(4) ਤੋਂ, ਸੈਂਟਾ ਕਲਾਜ਼ ਹੈ।
+\end{enumerate}
+ਇਸ ਖ਼ਿਆਲ ਨੂੰ ਰਸਮੀ ਰੂਪ ਦੇਣ ਲਈ ``ਸੱਚ ਹੈ'' ਦੀ ਥਾਂ ``!!{derivable} ਹੈ'' ਅਤੇ ``ਸੈਂਟਾ ਕਲਾਜ਼ ਹੈ'' ਦੀ ਥਾਂ~$!A$ ਰੱਖੀਏ, ਤਾਂ ਲੋਬ ਦੀ ਥਿਊਰਮ ਦਾ ਸਬੂਤ ਮਿਲਦਾ ਹੈ। ਜੁਗਤ ਇਹ ਹੈ ਕਿ !![obl]{formula}~$\OProv[\Th{T}](y) \lif !A$ 'ਤੇ ਸਥਿਰ-ਬਿੰਦੂ ਲੈਮੇ ਦੀ ਵਰਤੋਂ ਕਰੀਏ। ਇਸ ਫ਼ਾਰਮੂਲੇ ਦਾ ਸਥਿਰ ਬਿੰਦੂ ਉੱਪਰਲੇ ਖਾਕੇ ਦੇ ਵਾਕ~$X$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ।
+\end{explain}
+
+\begin{proof}[\olref{thm:lob} ਦਾ ਸਬੂਤ]
+ਮੰਨ ਲਓ $!A$ ਅਜਿਹਾ !!{sentence} ਹੈ ਜਿਸ ਲਈ $\Th{T}$, ਵਾਕ $\OProv[\Th{T}](\gn{!A}) \lif !A$ !!{derive}s। $!B(y)$ ਨੂੰ !!{formula}~$\OProv[\Th{T}](y)
+\lif !A$ ਲਓ ਅਤੇ ਸਥਿਰ-ਬਿੰਦੂ ਲੈਮੇ ਨਾਲ ਅਜਿਹਾ !!{sentence}~$!D$ ਲੱਭੋ ਜਿਸ ਲਈ $\Th{T}$, ਵਾਕ $!D \liff !B(\gn{!D})$ !!{derive}s। ਤਾਂ ਹੇਠਲਾ ਹਰੇਕ ਵਾਕ $\Th{T}$ ਵਿੱਚ !!{derivable} ਹੈ:
+\begin{align}
+  & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
+  & \qquad \text{$!D$, ਫ਼ਾਰਮੂਲੇ~$!B(y)$ ਦਾ ਸਥਿਰ ਬਿੰਦੂ ਹੈ}\notag \\
+  & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
+  & \qquad\text{\olref{L-1} ਤੋਂ}\notag\\
+  & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
+  & \qquad \text{\olref{L-2} ਤੋਂ ਸ਼ਰਤ P1 ਵਰਤ ਕੇ}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
+  \ollabel{L-4}\\
+  &\qquad \text{\olref{L-3} ਤੋਂ ਸ਼ਰਤ P2 ਵਰਤ ਕੇ}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
+  &\qquad \text{\olref{L-4} ਤੋਂ P2 ਫਿਰ ਵਰਤ ਕੇ} \notag\\
+& \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
+  & \qquad\text{!![obl]{derivability} ਦੀ ਸ਼ਰਤ P3 ਤੋਂ} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
+  &\qquad\text{\olref{L-5} ਅਤੇ \olref{L-6} ਤੋਂ}\notag\\
+  & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
+  &\qquad\text{ਥਿਊਰਮ ਦੀ ਪਰਿਕਲਪਨਾ ਤੋਂ} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
+  &\qquad\text{\olref{L-7} ਅਤੇ \olref{L-8} ਤੋਂ}\notag\\
+  & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
+  & \qquad \text{\olref{L-1} ਤੋਂ}\notag \\
+  & !D \ollabel{L-11}\\
+  & \qquad\text{\olref{L-9} ਅਤੇ \olref{L-10} ਤੋਂ}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
+  & \qquad\text{\olref{L-11} ਤੋਂ ਸ਼ਰਤ~P1 ਵਰਤ ਕੇ}\notag \\
+  & !A \qquad\qquad\text{\olref{L-9} ਅਤੇ \olref{L-12} ਤੋਂ}\notag
+\end{align}
+\end{proof}
+
+ਹੁਣ ਲੋਬ ਦੀ ਥਿਊਰਮ ਹੱਥ ਵਿੱਚ ਹੈ, ਤਾਂ ਅਪੂਰਨਤਾ ਦੀ ਦੂਜੀ ਥਿਊਰਮ ਦਾ ਇੱਕ ਛੋਟਾ ਸਬੂਤ ਮਿਲ ਜਾਂਦਾ ਹੈ (ਉਹਨਾਂ ਸਿਧਾਂਤਾਂ ਲਈ ਜਿਹਨਾਂ ਵਿੱਚ !![obl]{derivability} ਦਾ ਵਿਧੇਅ ਸ਼ਰਤਾਂ P1--P3 ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ)। ਜੇਕਰ $\Th{T} \Proves
+\OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, ਤਾਂ $\Th{T} \Proves \lfalse$। ਜੇਕਰ $\Th{T}$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Th{T} \Proves/ \lfalse$। ਸੋ $\Th{T}
+\Proves/ \OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, ਭਾਵ $\Th{T} \Proves/
+\OCon[\Th{T}]$। ਅਸੀਂ ਇਸਨੂੰ ਇਹ ਦਿਖਾਉਣ ਲਈ ਵੀ ਵਰਤ ਸਕਦੇ ਹਾਂ ਕਿ~$!H$, ਭਾਵ $\OProv[\Th{T}](x)$ ਦਾ ਸਥਿਰ ਬਿੰਦੂ, !!{derivable} ਹੈ। ਕਿਉਂਕਿ
+\begin{align*}
+  \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \liff !H\\
+  \intertext{ਖ਼ਾਸ ਕਰਕੇ}
+    \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \lif !H
+\end{align*}
+ਇਸ ਲਈ ਲੋਬ ਦੀ ਥਿਊਰਮ ਤੋਂ $\Th{T} \Proves !H$।
+
+
+\begin{prob}
+ਮੰਨ ਲਓ $\Th{T}$ ਸਵੈ-ਸਿੱਧਾਂ ਦੇ ਇੱਕ ਕੰਪਿਊਟੇਬਲ ਸਮੂਹ ਤੋਂ ਬਣਿਆ ਸਿਧਾਂਤ ਹੈ, ਅਤੇ $\OProv[\Th{T}]$, ਸਿਧਾਂਤ $\Th{T}$ ਲਈ !![obl]{derivability} ਦਾ ਵਿਧੇਅ ਹੈ। ਇਹ ਚਾਰ ਕਥਨ ਦੇਖੋ:
+\begin{enumerate}
+\item ਜੇਕਰ $T \Proves !A$, ਤਾਂ $T \Proves \OProv[\Th{T}](\gn{!A})$।
+\item $T \Proves !A \lif \OProv[\Th{T}](\gn{!A})$।
+\item ਜੇਕਰ $T \Proves \OProv[\Th{T}](\gn{!A})$, ਤਾਂ $T \Proves !A$।
+\item $T \Proves \OProv[\Th{T}](\gn{!A}) \lif !A$।
+\end{enumerate}
+ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਕਥਨ ਕਿਹੜੀਆਂ ਸ਼ਰਤਾਂ ਹੇਠ ਸੱਚ ਹੈ?
+\end{prob}
+
+\end{document}

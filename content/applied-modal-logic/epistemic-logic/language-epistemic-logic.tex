@@ -1,0 +1,73 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: language-epistemic-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{aml}{el}{lan}
+
+\olsection{ਗਿਆਨ ਦੇ ਤਰਕ ਦੀ ਭਾਸ਼ਾ}
+
+\begin{defn}
+ਮੰਨ ਲਓ $G$ ਵਿਅਕਤੀਆਂ ਲਈ ਚਿੰਨ੍ਹਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ।
+ਕਈ ਵਿਅਕਤੀਆਂ ਵਾਲੇ ਗਿਆਨ ਦੇ ਤਰਕ ਦੀ ਬੁਨਿਆਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਹ ਚੀਜ਼ਾਂ ਹਨ:
+\begin{enumerate}
+  \tagitem{prvFalse}{!![obl]{falsity} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$।}{}
+  \tagitem{prvTrue}{!![obl]{truth} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\ltrue$।}{}
+  \item !![obl]{propositional variable}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots{}।
+  \item ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕ: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}।
+  \item ਗਿਆਨ ਦਾ ਸੰਯੋਜਕ (knowledge operator) $\Knows_a$। ਇੱਥੇ $a \in G$ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+ਜੇ ਆਪਣੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਸਾਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਵਿਅਕਤੀ ਦੇ ਗਿਆਨ ਨਾਲ ਮਤਲਬ ਹੈ, ਤਾਂ ਅਸੀਂ ਸਮੂਹ~$G$ ਅਤੇ ਵੱਖਰੇ-ਵੱਖਰੇ ਵਿਅਕਤੀਆਂ ਦਾ ਹਵਾਲਾ ਛੱਡ ਸਕਦੇ ਹਾਂ।
+ਉਸ ਸਥਿਤੀ ਵਿੱਚ ਗਿਆਨ ਲਈ ਸਿਰਫ਼ ਬੁਨਿਆਦੀ ਸੰਯੋਜਕ~$\Knows$ ਹੀ ਰਹਿੰਦਾ ਹੈ।
+
+\begin{defn}
+ਗਿਆਨ ਦੇ ਤਰਕ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ \emph{!![obl]{formula}s} (formulas) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+\tagitem{prvTrue}{$\ltrue$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+\item ਹਰੇਕ ਕਥਨ-ਚਲ $\Obj p_i$ ਇੱਕ (ਪਰਮਾਣੂ) !!{formula} ਹੈ।
+
+\tagitem{prvNot}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\lnot !A$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvAnd}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \land
+  !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvOr}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \lor !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvIf}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \lif !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvIff}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \liff !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\item ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ ਅਤੇ $a \in G$ ਹੈ, ਤਾਂ $\Knows_a !A$ ਇੱਕ !!{formula} ਹੈ।
+
+\tagitem{limitClause}{ਬਾਕੀ ਕੋਈ ਵੀ ਚੀਜ਼ !!{formula} ਨਹੀਂ ਹੈ।}{}
+\end{enumerate}
+\end{defn}
+
+ਜੇਕਰ !![obl]{formula}~$!A$ ਵਿੱਚ $\Knows_a$ ਨਹੀਂ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਉਹ \emph{ਬਿਨਾਂ ਮੋਡੈਲਿਟੀ ਵਾਲਾ} (modal-free) ਹੈ।
+
+\begin{defn}
+  ਸੰਯੋਜਕ $\Knows$ ਇੱਕ ਵਿਅਕਤੀ ਦਾ ਗਿਆਨ ਦਰਸਾਉਣ ਲਈ ਹੈ, ਜਦਕਿ $\EKnows$, ਜਿਸਨੂੰ ਅਕਸਰ ``ਸਭ ਨੂੰ ਪਤਾ ਹੈ'' ਪੜ੍ਹਦੇ ਹਾਂ, ਗਰੁੱਪ ਦਾ ਗਿਆਨ (group knowledge) ਦਰਸਾਉਂਦਾ ਹੈ।
+  ਜੇਕਰ $G' \subseteq G$ ਹੈ, ਤਾਂ ਹੇਠਲੀ ਲਿਖਤ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\EKnows_{G'} !A$ ਲਿਖਦੇ ਹਾਂ:
+\[\bigwedge_{b \in G'} \Knows_b !A.\]
+\end{defn}
+
+ਅਸੀਂ ਗਿਆਨ ਦੇ ਇਸ ਤੋਂ ਵੀ ਮਜ਼ਬੂਤ ਰੂਪ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ, ਭਾਵ ਵਿਅਕਤੀਆਂ ਦੇ ਗਰੁੱਪ~$G$ ਵਿੱਚ \emph{ਸਾਂਝਾ ਗਿਆਨ} (common knowledge)।
+ਜਦੋਂ ਕੋਈ ਜਾਣਕਾਰੀ ਵਿਅਕਤੀਆਂ ਦੇ ਗਰੁੱਪ ਵਿੱਚ ਸਾਂਝਾ ਗਿਆਨ ਹੁੰਦੀ ਹੈ, ਤਾਂ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਉਸ ਗਰੁੱਪ ਦੇ ਵਿਅਕਤੀਆਂ ਦੇ ਹਰੇਕ ਜੋੜ-ਮੇਲ ਲਈ ਸਾਰਿਆਂ ਨੂੰ ਪਤਾ ਹੈ ਕਿ ਇੱਕ ਦੂਜੇ ਨੂੰ ਪਤਾ ਹੈ ਕਿ ਇੱਕ ਦੂਜੇ ਨੂੰ ਪਤਾ ਹੈ \dots{} ਅਤੇ ਇਹ ਲੜੀ ਅਨੰਤ ਤੱਕ ਚੱਲਦੀ ਹੈ।
+ਇਹ ਗਰੁੱਪ ਦੇ ਗਿਆਨ ਨਾਲੋਂ ਕਿਤੇ ਮਜ਼ਬੂਤ ਹੈ, ਅਤੇ ਅਜਿਹੇ ਸੰਬੰਧ-ਮਾਡਲ ਬਣਾਉਣੇ ਸੌਖੇ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਇੱਕ !!{formula} ਗਰੁੱਪ ਦਾ ਗਿਆਨ ਤਾਂ ਹੈ, ਪਰ ਸਾਂਝਾ ਗਿਆਨ ਨਹੀਂ।
+ਅਸੀਂ ``ਗਰੁੱਪ~$G$ ਵਿੱਚ ਇਹ ਸਾਂਝਾ ਗਿਆਨ ਹੈ ਕਿ~$!A$'' ਨੂੰ ਦਰਸਾਉਣ ਲਈ $\CKnows_G !A$ ਵਰਤਾਂਗੇ।
+
+\end{document}

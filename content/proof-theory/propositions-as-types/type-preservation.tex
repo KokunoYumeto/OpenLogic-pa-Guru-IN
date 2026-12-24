@@ -1,0 +1,79 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: type-preservation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{pty}{tpr}
+
+\olsection{ਟਾਈਪ ਦਾ ਬਣਿਆ ਰਹਿਣਾ}
+
+ਜਿਹੜੇ ਰਿਡਕਸ਼ਨ ਅਤੇ ਅਦਲਾ-ਬਦਲੀ ਵਾਲੇ ਰੂਪਾਂਤਰਨ ਅਸੀਂ ਦੇਖੇ ਹਨ, ਉਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ \Log{tN2i} ਅਤੇ \Log{tN3i} ਲਈ ਵੀ ਸਿੱਧੀ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਪ੍ਰਣਾਲੀ \Log{tN3i} ਵਿੱਚ ਸੰਦਰਭ~$\Gamma$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਕਿਸੇ $\lambd$-ਪਦ~$N$ ਦਾ ਟਾਈਪ ਉਹ !!{formula}~$!A$ ਹੈ ਜਿਸ ਲਈ $\Gamma \Sequent N
+: !A$ ਦਾ \Log{tN3i} ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ। $\lambd$-ਪਦਾਂ ਲਈ $\beta$-ਰਿਡਕਸ਼ਨ ਦੇ ਨਿਯਮ, !![obl]{proof}s ਦੇ ਰਿਡਕਸ਼ਨ ਅਤੇ ਅਦਲਾ-ਬਦਲੀ ਵਾਲੇ ਰੂਪਾਂਤਰਨਾਂ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੇ ਹਨ। ਇਸਦਾ ਇੱਕ ਅਹਿਮ ਨਤੀਜਾ ਹੈ: ਸੰਦਰਭ~$\Gamma$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਕਿਸੇ $\lambd$-ਪਦ ਦਾ ਟਾਈਪ $\beta$-ਰੂਪਾਂਤਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਉਹੀ ਰਹਿੰਦਾ ਹੈ। ਇਸ ਗੁਣ ਨੂੰ \emph{ਟਾਈਪ ਦਾ ਬਣਿਆ ਰਹਿਣਾ} (type preservation) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{prop}
+ਜੇਕਰ $\Gamma$ ਦੇ ਹਵਾਲੇ ਨਾਲ $N$ ਦਾ ਟਾਈਪ~$!A$ ਹੈ ਅਤੇ $N \redone N'$, ਤਾਂ~$\Gamma$ ਦੇ ਹਵਾਲੇ ਨਾਲ $N'$ ਦਾ ਟਾਈਪ~$!A$ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  $N$ 'ਤੇ ਅਤੇ $\Gamma
+  \Sequent N : !A$ ਦੇ !![obl]{proof}s~$\delta$ ਦੀ ਉਚਾਈ 'ਤੇ ਆਗਮਨ ਨਾਲ ਅਸੀਂ ਸੌਖਿਆਂ ਹੀ ਇਹ ਗੱਲ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ: ਜੇਕਰ $M$,~$N$ ਦਾ ਇੱਕ ਉਪ-ਪਦ ਹੈ, ਤਾਂ $\delta$ ਵਿੱਚ ਇੱਕ ਉਪ-!!{proof}~$\delta_1$ ਹੈ ਜੋ $\Gamma' \Sequent M : !B$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਜੇਕਰ $M$ ਇੱਕ ਰੇਡੈਕਸ ਹੈ, ਤਾਂ~$\delta_1$ 'ਤੇ ਇੱਕ ਰੂਪਾਂਤਰਨ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ। $\delta_1$ 'ਤੇ ਰਿਡਕਸ਼ਨ ਵਰਤਣ ਨਾਲ ਸਾਨੂੰ $\Gamma' \Sequent M'
+  : !B$ ਦਾ ਇੱਕ !!{proof}~$\delta_1'$ ਮਿਲਦਾ ਹੈ। \Log{tN3i} ਦੇ ਰੂਪਾਂਤਰਨਾਂ ਨੂੰ ਦੇਖਣ ਨਾਲ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $M'$,~$M$ ਦਾ ਰਿਡਕਟਮ ਹੈ। $\delta$ ਵਿੱਚ $\delta_1$ ਦੀ ਥਾਂ $\delta_1'$ ਰੱਖਣ ਨਾਲ $\Gamma \Sequent N' : !A$ ਦਾ ਇੱਕ !!{proof}~$\delta'$ ਮਿਲਦਾ ਹੈ। ਇੱਥੇ $N'$ ਸਾਨੂੰ~$N$ ਵਿੱਚ ਉਪ-ਪਦ~$M$ ਦੀ ਥਾਂ~$M'$ ਰੱਖਣ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+
+  ਮਿਸਾਲ ਵਜੋਂ, ਜੇਕਰ~\Intro{\land} ਤੋਂ ਬਾਅਦ \Elim{\land} ਆਵੇ, ਤਾਂ ਉਸ ਲਈ ਰਿਡਕਸ਼ਨ ਵਾਲਾ ਰੂਪਾਂਤਰਨ ਦੇਖੋ:
+\[
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_1 : !B_1$
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_2 : !B_2$
+  \RightLabel{\Intro{\land}}
+  \BinaryInf$\Gamma \fCenter \pair{N_1}{N_2} : !B_1 \land !B_2$
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInf$\Gamma \fCenter \proj{i}{\pair{N_1}{N_2}} : !B_i$
+  \DisplayProof
+  \quad\redone\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_i : !B_i$
+  \DisplayProof
+  \]
+  ਅਸੀਂ ਦੇਖਦੇ ਹਾਂ ਕਿ ਸੱਜੇ ਪਾਸੇ ਦੇ !![obl]{proof}, ਭਾਵ $\delta_1'$, ਦਾ ਸਬੂਤ-ਪਦ $N_i$ ਹੈ। ਇਹ ਬਿਲਕੁਲ ਉਹੀ ਨਤੀਜਾ ਹੈ ਜੋ ਖੱਬੇ ਪਾਸੇ ਦੇ !![obl]{proof}~($\delta_1$) ਦੇ ਸਬੂਤ-ਪਦ $\proj{i}{\pair{N_1}{N_2}}$ ਦਾ $\beta$-ਰੂਪਾਂਤਰਨ ਕਰਨ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+
+  ਜਾਂ \Intro{\lif} ਤੋਂ ਬਾਅਦ \Elim{\lif} ਦਾ ਕਦਮ ਦੇਖੋ, ਅਤੇ ਇਸ 'ਤੇ ਵਰਤਿਆ ਰਿਡਕਸ਼ਨ ਵਾਲਾ ਰੂਪਾਂਤਰਨ:
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{$\delta_2$}
+  \Deduce$x: !B_1, \Gamma \fCenter N : !B_2$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter \lambd[\typeof{x}{!B_1}][N] : !B_1 \lif !B_2$
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma \fCenter (\lambd[\typeof{x}{!B_1}][N] M) : !B_2$
+  \DisplayProof
+  \quad\redone\\
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{$\Subst{\delta_2}{\delta_3}{x:!B_1}$}
+  \Deduce$\Gamma \fCenter \Subst{N}{M}{x} : !B_2$
+  \DisplayProof
+  \end{multline*}
+  ਇੱਥੇ ਵੀ ਸੱਜੇ ਪਾਸੇ ਦੇ !![obl]{proof} ਦਾ ਸਬੂਤ-ਪਦ ਬਿਲਕੁਲ ਉਹੀ ਹੈ ਜੋ ਖੱਬੇ ਪਾਸੇ ਦੇ !![obl]{proof} ਦੇ ਸਬੂਤ-ਪਦ ਦੀ $\beta$-ਰਿਡਕਸ਼ਨ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਸਾਨੂੰ ਧਿਆਨ ਨਾਲ ਜਾਂਚਣਾ ਪਵੇਗਾ ($\delta_2$ ਦੀ ਉਚਾਈ 'ਤੇ ਆਗਮਨ ਨਾਲ) ਕਿ ਜੇਕਰ ਅਸੀਂ~$\delta_2$ ਵਿੱਚ $\Gamma' \Sequent x:!B_1$ ਦੀ ਸ਼ਕਲ ਦੇ ਸਾਰੇ ਸਵੈ-ਸਿੱਧਾਂ ਦੀ ਥਾਂ $\Gamma \Sequent M:!B_1$ ਦਾ !!{proof}~$\delta_3$ ਰੱਖੀਏ, ਤਾਂ ਸੱਚਮੁੱਚ $\Gamma \Sequent
+  \Subst{N}{M}{x} : !B_2$ ਦਾ ਇੱਕ !!{proof}
+  $\Subst{\delta_2}{\delta_3}{x:!B_1}$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+!![obl]{proof}s ਅਤੇ $\lambd$-ਪਦਾਂ ਦੇ ਨੇੜਲੇ ਮੇਲ ਦਾ ਇੱਕ ਹੋਰ ਨਤੀਜਾ ਹੈ। ਜੇ $N$ ਸੰਦਰਭ~$\Gamma$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਟਾਈਪ $!A$ ਦਾ ਇੱਕ $\lambd$-ਪਦ ਹੈ ਅਤੇ ਉਸ ਵਿੱਚ ਇੱਕ ਰੇਡੈਕਸ~$M$ ਹੈ (ਭਾਵ, $N$ ਨਾਰਮਲ ਰੂਪ ਨਹੀਂ ਹੈ), ਤਾਂ $\Gamma \Sequent N : !A$ ਦੇ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ \Log{tN3i} ਨਿਗਮਨ~$\delta$ ਵਿੱਚ ਇੱਕ ਉਪ-!!{proof} ਹੈ (ਜੋ $\Gamma'
+\Sequent M: !B$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ) ਜਿਸ 'ਤੇ ਰੂਪਾਂਤਰਨ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਜੇ $M$ ਦੀ ਥਾਂ ਉਸਦਾ ਰਿਡਕਟਮ ਰੱਖਣ ਨਾਲ $N \redone
+N'$ ਹੈ, ਤਾਂ~$\delta$ 'ਤੇ ਰਿਡਕਸ਼ਨ ਵਰਤਣ ਨਾਲ ਉਸੇ ਤਰ੍ਹਾਂ $\Gamma \Sequent
+N' : !A$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ। ਇਸ ਲਈ ਹਰੇਕ $\lambd$-ਪਦ ਜੋ ਨਾਰਮਲ ਰੂਪ ਵਿੱਚ ਨਹੀਂ ਹੈ, $\beta$-ਰਿਡਕਸ਼ਨ ਨਾਲ ਇੱਕ ਹੋਰ ਪਦ ਬਣ ਜਾਂਦਾ ਹੈ। ਇਸ ਗੁਣ ਨੂੰ \emph{ਅੱਗੇ ਵਧ ਸਕਣਾ} (progress) ਕਹਿੰਦੇ ਹਨ।
+
+ਅੱਗੇ ਵਧ ਸਕਣਾ ਅਤੇ ਟਾਈਪ ਦਾ ਬਣਿਆ ਰਹਿਣਾ ਮਿਲ ਕੇ ਪੱਕਾ ਕਰਦੇ ਹਨ ਕਿ $\lambd$-ਪਦਾਂ ਦੀ $\beta$-ਰਿਡਕਸ਼ਨ ਕਦੇ ``ਅਟਕਦੀ'' ਨਹੀਂ: ਜੇ ਕੋਈ ਪਦ ਠੀਕ ਟਾਈਪ ਵਾਲਾ ਹੈ ਅਤੇ ਨਾਰਮਲ ਰੂਪ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਤਾਂ ਰਿਡਕਸ਼ਨ ਨਾਲ ਉਹ ਇੱਕ ਹੋਰ ਠੀਕ ਟਾਈਪ ਵਾਲਾ ਪਦ ਬਣ ਜਾਂਦਾ ਹੈ (ਅਤੇ ਉਸ ਪਦ ਦਾ ਟਾਈਪ ਵੀ ਉਹੀ ਹੈ)।
+
+\end{document}

@@ -1,0 +1,75 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: matrices
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{syn}{mat}
+
+\olsection{ਮੈਟ੍ਰਿਕਸ}
+
+ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ ਨੂੰ ਉਸਦੀ ਭਾਸ਼ਾ, ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ~$V$,
+ਸੱਚ ਗਿਣੇ ਜਾਣ ਵਾਲੇ ਮੁੱਲਾਂ ਦਾ ਇੱਕ ਉਪ-ਸਮੂਹ ਅਤੇ ਉਸਦੇ ਸੰਯੋਜਕਾਂ ਲਈ ਸੱਚ-ਝੂਠ ਵਾਲੇ
+ਫਲਨ ਤੈਅ ਕਰਦੇ ਹਨ। ਇਹਨਾਂ ਤੱਤਾਂ ਨੂੰ ਇਕੱਠਿਆਂ ਇੱਕ \emph{ਮੈਟ੍ਰਿਕਸ} (matrix) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{defn}[ਮੈਟ੍ਰਿਕਸ]
+\ollabel{defn:matrix}
+ਤਰਕ~$\Log L$ ਦਾ ਇੱਕ \emph{ਮੈਟ੍ਰਿਕਸ} ਇਹਨਾਂ ਤੋਂ ਬਣਦਾ ਹੈ:
+\begin{enumerate}
+\item ਸੰਯੋਜਕਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਜਿਸ ਤੋਂ ਭਾਸ਼ਾ~$\Lang L$ ਬਣਦੀ ਹੈ;
+\item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਇੱਕ ਸਮੂਹ $V \neq \emptyset$;
+\item ਸੱਚ ਗਿਣੇ ਜਾਣ ਵਾਲੇ ਮੁੱਲਾਂ ਦਾ ਇੱਕ ਸਮੂਹ $V^+ \subseteq V$;
+\item ਭਾਸ਼ਾ $\Lang L$ ਦੇ ਹਰੇਕ $n$ ਥਾਵਾਂ ਵਾਲੇ ਸੰਯੋਜਕ $\star$ ਲਈ ਇੱਕ
+ਸੱਚ-ਝੂਠ ਵਾਲਾ ਫਲਨ~$\tf{\star} : V^n \to V$। ਜੇਕਰ $n = 0$ ਹੈ, ਤਾਂ
+$\tf{\star}$ ਸਮੂਹ~$V$ ਦਾ ਇੱਕ ਤੱਤ ਹੀ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+ਕਲਾਸੀਕਲ ਤਰਕ~\LogCL{} ਦਾ ਮੈਟ੍ਰਿਕਸ ਇਹਨਾਂ ਤੋਂ ਬਣਦਾ ਹੈ:
+\begin{enumerate}
+  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ ਸੰਯੋਜਕ
+  $\lfalse$, $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+  \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \False\}$।
+  \item ਸੱਚ ਗਿਣਿਆ ਜਾਣ ਵਾਲਾ ਇੱਕੋ ਇੱਕ ਮੁੱਲ $\True$ ਹੈ, ਭਾਵ $V^+ = \{\True\}$ ਹੈ।
+  \item ਸੰਯੋਜਕ $\lfalse$ ਲਈ $\tf{\lfalse} = \False$ ਹੈ। ਬਾਕੀ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ
+  ਸੱਚ-ਝੂਠ ਦੀਆਂ ਆਮ ਸਾਰਣੀਆਂ ਤੋਂ ਮਿਲਦੇ ਹਨ (\olref{fig:tf-CL} ਦੇਖੋ)।
+\end{enumerate}
+\begin{figure}
+  \begin{center}
+\begin{tabular}{c|c} 
+        $\tf{\lnot}$ & \\ 
+        \hline  
+        $\True$ & $\False$ \\ 
+        $\False$ & $\True$ 
+      \end{tabular}
+      \quad
+\begin{tabular}{c|cc} 
+        $\tf{\land}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\False$ & $\False$ 
+      \end{tabular}
+      \quad
+\begin{tabular}{c|cc} 
+        $\tf{\lor}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\True$ \\ 
+        $\False$ & $\True$ & $\False$ 
+      \end{tabular}
+      \quad
+\begin{tabular}{c|cc} 
+        $\tf{\lif}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\True$ & $\True$ 
+      \end{tabular}
+  \end{center}
+  \caption{ਕਲਾਸੀਕਲ ਤਰਕ~$\LogCL$ ਲਈ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ।}
+  \ollabel{fig:tf-CL}
+\end{figure}
+\end{ex}
+
+\end{document}

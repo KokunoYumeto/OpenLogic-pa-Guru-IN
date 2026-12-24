@@ -1,0 +1,26 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{int}{com}
+\olsection{\usetoken{P}{lambda definable} ਫਲਨ ਸੰਯੋਜਨ ਲਈ ਬੰਦ ਹਨ}
+
+\begin{lem}
+!!{lambda definable}s ਫਲਨ ਸੰਯੋਜਨ ਲਈ ਬੰਦ ਹਨ।
+\end{lem}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ ਫਲਨਾਂ $h$, $g_0,$
+\dots,~$g_{k-1}$ ਦੇ ਸੰਯੋਜਨ ਨਾਲ $f$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਮਿਲਦੀ ਹੈ। ਮੰਨ ਲਓ ਕਿ $h$, $g_0$, \dots,~$g_{k-1}$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਪਦਾਂ $H$, $G_0$, \dots,~$G_{k-1}$ ਨਾਲ !!{lambda defined}s ਹਨ। ਸਾਨੂੰ ਅਜਿਹਾ ਪਦ~$F$ ਲੱਭਣਾ ਹੈ ਜਿਸ ਨਾਲ~$f$ !!{lambda defined} ਜਾਵੇ। ਪਰ ਅਸੀਂ ਬੱਸ ਇੰਝ~$F$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ:
+\[
+F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
+\dots, G_{k-1}(x_0, \dots, x_{l-1})).
+\]
+ਭਾਵ, ਫਲਨਾਂ ਦਾ ਸੰਯੋਜਨ ਦਰਸਾਉਣ ਲਈ ਲੈਮਡਾ ਕੈਲਕੁਲਸ ਦੀ ਭਾਸ਼ਾ ਬੜੀ ਢੁਕਵੀਂ ਹੈ।
+\end{proof}
+
+\end{document}

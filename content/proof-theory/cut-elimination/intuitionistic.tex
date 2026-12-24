@@ -1,0 +1,64 @@
+ਜੇਕਰ $!A \ident (!B \lif !C)$, ਤਾਂ ਨਿਗਮਨ $\pi$ ਇਸ ਤਰ੍ਹਾਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Pi \fCenter \Lambda$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+\Cut{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਇਸ !![obl]{proof}
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\DisplayProof
+\]
+ਵਿੱਚ ਕੱਟ ਦੀ !!{height}, ਨਿਗਮਨ~$\pi$ ਵਿੱਚ ਕੱਟ ਦੀ ਉਚਾਈ ਨਾਲੋਂ ਘੱਟ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸੀਕਵੈਂਟ $\Gamma, \Pi \fCenter \Delta, \Lambda, !B$ ਦਾ ਇੱਕ !!{proof}~$\pi_1''$ ਮਿਲਦਾ ਹੈ। \Cut{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ !!{proof}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+ਇਸ ਵਿੱਚ ਕੱਟ ਦਾ ਰੈਂਕ ਅਤੇ ਕੱਟ ਦੀ !!{height}, ਦੋਵੇਂ ਨਿਗਮਨ~$\pi$ ਦੇ ਕੱਟ ਦੇ ਰੈਂਕ ਅਤੇ !![obl]{height} ਨਾਲੋਂ ਘੱਟ ਹਨ। ਇਸ ਲਈ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸੀਕਵੈਂਟ $!B, \Gamma, \Pi, \Pi \fCenter \Delta, \Lambda,
+\Lambda$ ਦਾ ਇੱਕ \Log{G3c}-!!{proof}~$\pi_2'''$ ਮਿਲਦਾ ਹੈ। ਹੁਣ \Cut{} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਇਸ !![obl]{proof} 'ਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਕਰੋ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!B, \Gamma, \Pi, \Pi \fCenter \Delta, \Lambda,
+\Lambda$
+\RightLabel{\Cut}
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+(ਇਸਦੇ ਕੱਟ ਦਾ ਰੈਂਕ $< \cutr{\pi}$ ਹੈ।) ਇਸ ਤੋਂ ਸੀਕਵੈਂਟ $\Gamma,
+\Gamma, \Pi, \Pi, \Pi \fCenter \Delta, \Lambda, \Lambda, \Lambda$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ। \olref[seq][inv]{prop:G3c-cont-adm} ਵਰਤ ਕੇ ਸਾਨੂੰ ਸੀਕਵੈਂਟ $\Gamma, \Pi \fCenter \Delta, \Lambda$ ਦਾ !!{proof} $\pi'$ ਮਿਲਦਾ ਹੈ।

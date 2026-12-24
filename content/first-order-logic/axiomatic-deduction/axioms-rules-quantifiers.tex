@@ -1,0 +1,32 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: axioms-rules-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{axd}{qua}
+
+\olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਲਈ ਸਵੈ-ਸਿੱਧ ਅਤੇ ਨਿਯਮ}
+
+\begin{defn}[ਪਰਿਮਾਣਵਾਚਕਾਂ ਲਈ ਸਵੈ-ਸਿੱਧ]
+ਪਰਿਮਾਣਵਾਚਕਾਂ ਲਈ \emph{ਸਵੈ-ਸਿੱਧ} (axioms) ਹੇਠ ਲਿਖੀਆਂ ਸ਼ਕਲਾਂ ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹਨ। ਇੱਥੇ~$t$ ਕੋਈ ਵੀ ਬੰਦ ਪਦ ਹੋ ਸਕਦਾ ਹੈ:
+\begin{align}
+\ollabel{ax:q1} & \lforall[x][!B] \lif !B(t), \\
+\ollabel{ax:q2} & !B(t) \lif \lexists[x][!B].
+\end{align}
+\end{defn}
+
+\begin{defn}[ਪਰਿਮਾਣਵਾਚਕਾਂ ਲਈ ਨਿਯਮ]
+\begin{enumerate}
+\item ਜੇਕਰ $!B \lif !A(a)$ !![obl]{derivation} ਵਿੱਚ ਪਹਿਲਾਂ ਆ ਚੁੱਕਾ ਹੈ ਅਤੇ $a$ ਨਾ ਤਾਂ~$\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ~$!B$ ਵਿੱਚ, ਤਾਂ $!B \lif
+  \lforall[x][!A(x)]$ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕਦਮ ਹੈ।
+\item ਜੇਕਰ $!A(a) \lif !B$ !![obl]{derivation} ਵਿੱਚ ਪਹਿਲਾਂ ਆ ਚੁੱਕਾ ਹੈ ਅਤੇ $a$ ਨਾ ਤਾਂ~$\Gamma$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ~$!B$ ਵਿੱਚ, ਤਾਂ $\lexists[x][!A(x)] \lif
+  !B$ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕਦਮ ਹੈ।
+\end{enumerate}
+\end{defn}
+
+ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਵੀ ਨਿਯਮ ਨੂੰ ਅਸੀਂ ਛੋਟਾ ਕਰਕੇ ``\QR'' ਲਿਖਾਂਗੇ।
+
+\end{document}

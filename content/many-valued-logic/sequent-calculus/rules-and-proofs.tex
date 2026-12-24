@@ -1,0 +1,48 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{seq}{rul}
+
+\olsection{ਨਿਯਮ ਅਤੇ \usetoken{P}{derivation}}
+
+ਅੱਗੇ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma, \Delta, \Pi, \Lambda$ !![obl]{sentence}s ਦੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਦਰਸਾਉਂਦੇ ਹਨ।
+
+\begin{defn}[ਸੀਕਵੈਂਟ]
+ਇਸ ਸ਼ਕਲ ਦੇ ਵਿਅੰਜਕ ਨੂੰ \emph{$n$ ਪਾਸਿਆਂ ਵਾਲਾ ਸੀਕਵੈਂਟ} (n-sided sequent) ਕਹਿੰਦੇ ਹਾਂ:
+\[
+\Gamma_1 \nSequent \dots \nSequent \Gamma_n
+\]
+ਇੱਥੇ ਹਰੇਕ $\Gamma_1$ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ !![obl]{sentence}s ਦਾ ਇੱਕ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਹੈ (ਜੋ ਖਾਲੀ ਵੀ ਹੋ ਸਕਦਾ ਹੈ)।
+\end{defn}
+
+\begin{defn}[ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ]
+ਭਾਸ਼ਾ ਦਾ ਕੋਈ ਵੀ !!{sentence} $!A$ ਲਓ। $!A \nSequent \dots \nSequent !A$ ਦੀ ਸ਼ਕਲ ਦੇ $n$ ਪਾਸਿਆਂ ਵਾਲੇ ਸੀਕਵੈਂਟ ਨੂੰ \emph{$n$ ਪਾਸਿਆਂ ਵਾਲਾ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ} (n-sided initial sequent) ਕਹਿੰਦੇ ਹਾਂ।
+
+ਜੇਕਰ ਭਾਸ਼ਾ ਵਿੱਚ $0$ ਥਾਵਾਂ ਵਾਲਾ ਸੰਯੋਜਕ~$\star$ ਹੋਵੇ, ਭਾਵ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ, ਤਾਂ ਅਸੀਂ ਸੀਕਵੈਂਟ $\dots \nSequent
+\star \nSequent \dots$ ਨੂੰ ਵੀ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਲੈਂਦੇ ਹਾਂ। ਇਸ ਵਿੱਚ $\star$, ਮੁੱਲ~$\tf{\star} \in V$ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲ ਦੀ ਥਾਂ 'ਤੇ ਆਉਂਦਾ ਹੈ, ਅਤੇ ਬਾਕੀ ਥਾਵਾਂ ਖਾਲੀ ਹਨ।
+\end{defn}
+
+$n$ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ~$\Log{L}$ ਦਾ ਕੋਈ ਵੀ ਸੰਯੋਜਕ ਲਓ। ਉਸ ਸੰਯੋਜਕ ਦਾ ਇਸ ਤਰਕ~$\Log{L}$ ਵਿੱਚ ਜਿਹੜਾ ਵੀ ਸੱਚ-ਝੂਠ ਦਾ ਮੁੱਲ ਹੋ ਸਕਦਾ ਹੈ, ਉਸ ਹਰੇਕ ਮੁੱਲ ਲਈ ਇੱਕ ਤਰਕ ਵਾਲਾ ਨਿਯਮ ਹੈ। ਤਰਕ~$\Log{L}$ ਲਈ $n$ ਪਾਸਿਆਂ ਵਾਲੇ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ !!{derivation}s ਸੀਕਵੈਂਟਾਂ ਦੇ ਰੁੱਖ ਹਨ। ਇਹਨਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੁੰਦੇ ਹਨ, ਅਤੇ ਜੇ ਇੱਕ ਸੀਕਵੈਂਟ ਇੱਕ ਜਾਂ ਵੱਧ ਸੀਕਵੈਂਟਾਂ ਹੇਠ ਆਉਂਦਾ ਹੋਵੇ, ਤਾਂ ਉਸਦਾ $\Log{L}$ ਦੇ ਸੰਯੋਜਕਾਂ ਲਈ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਦੀ ਠੀਕ ਵਰਤੋਂ ਨਾਲ ਮਿਲਣਾ ਜ਼ਰੂਰੀ ਹੈ।
+
+\begin{defn}[ਥਿਊਰਮਾਂ]
+$n$ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ~$\Log{L}$ ਦਾ ਅਜਿਹਾ $n$ ਪਾਸਿਆਂ ਵਾਲਾ ਸੀਕਵੈਂਟ ਲਓ ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਸੱਚ ਗਿਣੇ ਜਾਣ ਵਾਲੇ ਮੁੱਲ ਦੀ ਥਾਂ 'ਤੇ $!A$ ਹੋਵੇ। ਜੇਕਰ ਇਸ ਸੀਕਵੈਂਟ ਦਾ !!{derivation} ਹੈ, ਤਾਂ !!{sentence}~$!A$ ਨੂੰ ਇਸ ਤਰਕ ਦੀ \emph{ਥਿਊਰਮ} (theorem) ਕਹਿੰਦੇ ਹਾਂ। ਜੇਕਰ $!A$ ਥਿਊਰਮ ਹੈ, ਤਾਂ ਅਸੀਂ $\Proves[\Log{L}]
+!A$ ਲਿਖਦੇ ਹਾਂ, ਅਤੇ ਜੇਕਰ ਥਿਊਰਮ ਨਹੀਂ ਹੈ, ਤਾਂ $\Proves/[\Log{L}] !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{defn}[!!{derivability}]
+$n$ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ~$\Log{L}$ ਵਿੱਚ ਜਦੋਂ !![obl]{sentence}s ਦੇ ਸਮੂਹ~$\Gamma$ ਤੋਂ !!{sentence}~$!A$ \emph{!!{derivable}} (derivable from) ਹੈ, ਤਾਂ ਅਸੀਂ $\Gamma
+\Proves[\Log{L}] !A$ ਲਿਖਦੇ ਹਾਂ। ਇਹ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹੇਠਲੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ: ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Gamma_0 \subseteq
+\Gamma$ ਅਤੇ ਉਸ~$\Gamma_0$ ਦੇ !![obl]{sentence}s ਦਾ ਅਜਿਹਾ ਅਨੁਕ੍ਰਮ $\Gamma_0'$ ਹੈ ਜਿਸ ਲਈ ਇਸ ਸੀਕਵੈਂਟ ਦਾ !!{derivation} ਹੈ:
+\[ \Lambda_1 \nSequent \dots \nSequent \Lambda_n \]
+ਇੱਥੇ ਜੇਕਰ ਥਾਂ $i$ ਸੱਚ ਗਿਣੇ ਜਾਣ ਵਾਲੇ ਮੁੱਲ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ, ਤਾਂ ਉਸ ਥਾਂ 'ਤੇ $\Lambda_i$ ਦੀ ਥਾਂ $!A$ ਹੈ; ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ $\Gamma_0'$ ਹੈ। ਜੇਕਰ $!A$, ਸਮੂਹ $\Gamma$ ਤੋਂ ਨਹੀਂ !!{derivable} ਹੈ, ਤਾਂ ਅਸੀਂ $\Gamma \Proves/ !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+ਮਿਸਾਲ ਵਜੋਂ, $3$ ਮੁੱਲਾਂ ਵਾਲੇ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ ਦਾ $3$ ਪਾਸਿਆਂ ਵਾਲਾ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਹੈ। $3$ ਪਾਸਿਆਂ ਵਾਲੇ ਸੀਕਵੈਂਟ $\Gamma \nSequent \Pi \nSequent
+\Delta$ ਵਿੱਚ $\Gamma$ ਦਾ ਮੇਲ~$\False$ ਨਾਲ ਹੈ, $\Delta$ ਦਾ~$\True$ ਨਾਲ ਅਤੇ $\Pi$ ਦਾ~$\Undef$ ਨਾਲ। ਸਵੈ-ਸਿੱਧ $!A \nSequent !A \nSequent !A$ ਹਨ। ਕਿਉਂਕਿ ਸਿਰਫ਼ $\True$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਇਸ ਲਈ $\Gamma \Proves[\LogLuk[3]] !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸੀਕਵੈਂਟ $\Gamma \nSequent \Gamma \nSequent !A$ ਦਾ !!{derivation} ਹੈ। (ਜੇ $\Undef$ ਨੂੰ ਵੀ ਸੱਚ ਗਿਣਦੇ, ਤਾਂ ਸੀਕਵੈਂਟ $\Gamma \nSequent !A \nSequent !A$ ਦਾ !!{derivation} ਚਾਹੀਦਾ ਹੁੰਦਾ।)
+
+\end{document}

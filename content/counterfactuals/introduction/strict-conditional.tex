@@ -1,0 +1,86 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: strict-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{cnt}{int}{str}
+
+\olsection{ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ}
+
+ਲੂਈਸ ਨੇ \emph{ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ} (strict conditional)~$\strictif$ ਪੇਸ਼ ਕੀਤਾ ਅਤੇ ਦਲੀਲ ਦਿੱਤੀ ਕਿ ਇੱਕ ਗੱਲ ਤੋਂ ਦੂਜੀ ਦੇ ਨਿਕਲਣ ਨਾਲ ਇਸਦਾ ਮੇਲ ਹੈ, ਸਾਦੇ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦਾ ਨਹੀਂ। ਐਲੀਥਿਕ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਿੱਚ $!A \strictif !B$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\Box(!A \lif
+!B)$ ਵਜੋਂ ਦੇ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ (ਕਿਸੇ ਦੁਨੀਆ ਵਿੱਚ) ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਸਾਦਾ ਸ਼ਰਤਬੱਧ ਕਥਨ ਲਾਜ਼ਮੀ ਹੈ।
+
+ਸਾਦੇ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੇ ਵਿਰੋਧਾਭਾਸਾਂ ਸਾਹਮਣੇ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦਾ ਕੀ ਹਾਲ ਹੈ? ਝੂਠੇ ਪਹਿਲੇ ਹਿੱਸੇ ਵਾਲਾ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਸੱਚ ਵੀ ਹੋ ਸਕਦਾ ਹੈ, ਝੂਠ ਵੀ; ਸੱਚੇ ਦੂਜੇ ਹਿੱਸੇ ਵਾਲੇ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦਾ ਵੀ ਇਹੋ ਹਾਲ ਹੈ। ਇੰਨਾ ਹੀ ਨਹੀਂ, $(!A \strictif !B) \lor (!B \strictif !A)$ ਵੈਧ ਨਹੀਂ ਹੈ। ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ $!A \strictif !B$, ਫ਼ਾਰਮੂਲੇ $\lnot !A \lor !B$ ਦੇ ਸਮਤੁੱਲ ਵੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ 'ਤੇ ਨਿਰਭਰ ਨਹੀਂ ਹੈ।
+
+ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align}
+  !A \strictif !B & \Entails \lnot !A \lor !B
+  \text{ ਪਰ:}\\
+  \lnot !A \lor !B & \Entails/ !A \strictif !B\\
+  !B & \Entails/ !A \strictif !B\\
+  \lnot !A & \Entails/ !A \strictif !B\\
+  \lnot(!A \lif !B) & \Entails/ !A \land \lnot !B
+  \text{ ਪਰ:}\\
+  !A \land \lnot !B & \Entails \lnot(!A \strictif !B)
+  \intertext{ਫਿਰ ਵੀ, ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਲਈ ਮੋਡਸ ਪੋਨੈਂਸ ਲਾਗੂ ਹੁੰਦਾ ਹੈ:}
+  !A, !A \strictif !B & \Entails !B
+  \intertext{ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨਾਂ ਦੇ ਦੂਜੇ ਹਿੱਸੇ ਇਕੱਠੇ ਜੋੜ ਸਕਦੇ ਹਾਂ:}
+  !A \strictif !B,  !A \strictif !C & \Entails !A \strictif (!B \land !C)
+  \intertext{ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੇ ਪਹਿਲੇ ਹਿੱਸੇ ਨੂੰ ਮਜ਼ਬੂਤ ਕਰ ਸਕਦੇ ਹਾਂ:}
+  !A \strictif !B & \Entails (!A \land !C) \strictif !B
+  \intertext{ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਸਕਰਮਕ ਵੀ ਹੈ:}
+  !A \strictif !B, !B \strictif !C & \Entails !A \strictif !C
+  \intertext{ਅਖ਼ੀਰ ਵਿੱਚ, ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਆਪਣੇ ਪ੍ਰਤਿਧਨਾਤਮਕ ਦੇ ਸਮਤੁੱਲ ਹੈ:}
+  !A \strictif !B & \Entails \lnot !B \strictif \lnot !A\\
+  \lnot !B \strictif \lnot !A & \Entails !A \strictif !B
+\end{align}
+
+\begin{prob}
+  ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਲਈ ਜਿਹੜੇ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣ ਦੇ ਸੰਬੰਧ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦੇ, ਉਹਨਾਂ ਦੀਆਂ \Log{S5} ਵਿੱਚ ਪ੍ਰਤਿ-ਉਦਾਹਰਣਾਂ ਦਿਓ, ਭਾਵ ਇਹਨਾਂ ਲਈ:
+  \begin{enumerate}
+  \item $\lnot p \Entails/ \Box(p \lif q)$
+  \item $q \Entails/ \Box(p \lif q)$
+  \item $\lnot\Box(p \lif q) \Entails/ p \land \lnot q$
+  \item $\Entails/ \Box(p \lif q) \lor \Box(q \lif p)$
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣ ਦੇ ਜਿਹੜੇ ਸੰਬੰਧ ਵੈਧ ਹਨ, ਉਹ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਲਈ ਲਾਗੂ ਹੁੰਦੇ ਹਨ। ਇਸ ਲਈ ਹੇਠਲਿਆਂ ਦੇ \Log{S5} ਵਿੱਚ ਨਿਗਮਨ ਦਿਓ:
+  \begin{enumerate}
+  \item  $\Box(!A \lif !B) \Entails \lnot !A \lor !B$
+  \item $!A \land \lnot !B \Entails \lnot\Box(!A \lif !B)$
+  \item $!A, \Box(!A \lif !B) \Entails !B$
+  \item $\Box(!A \lif !B), \Box(!A \lif !C) \Entails \Box(!A \lif (!B
+    \land !C))$
+  \item $\Box(!A \lif !B) \Entails \Box((!A \land !C) \lif !B)$
+  \item $\Box(!A \lif !B), \Box(!B \lif !C) \Entails \Box(!A
+    \lif !C)$
+  \item $\Box(!A \lif !B) \Entails \Box(\lnot !B \lif \lnot !A)$
+  \item $\Box(\lnot !B \lif \lnot !A) \Entails \Box(!A \lif !B)$
+  \end{enumerate}
+  \end{prob}
+
+ਪਰ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੇ ਆਪਣੇ ``ਵਿਰੋਧਾਭਾਸ'' ਫਿਰ ਵੀ ਹਨ। ਜਿਵੇਂ ਝੂਠੇ ਪਹਿਲੇ ਹਿੱਸੇ ਜਾਂ ਸੱਚੇ ਦੂਜੇ ਹਿੱਸੇ ਵਾਲਾ ਸਾਦਾ ਸ਼ਰਤਬੱਧ ਕਥਨ ਸੱਚ ਹੈ, ਉਵੇਂ ਹੀ \emph{ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ} ਝੂਠੇ ਪਹਿਲੇ ਹਿੱਸੇ ਜਾਂ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਸੱਚੇ ਦੂਜੇ ਹਿੱਸੇ ਵਾਲਾ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਸੱਚ ਹੈ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਹਰੇਕ ਸੱਚਾ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਸੱਚ ਹੈ ਅਤੇ ਹਰੇਕ ਝੂਠਾ ਸਖ਼ਤ ਸ਼ਰਤਬੱਧ ਕਥਨ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਝੂਠ ਹੈ। ਭਾਵ, ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align}
+  \Box \lnot !A & \Entails !A \strictif !B\\
+  \Box !B & \Entails !A \strictif !B\\
+  !A \strictif !B& \Entails \Box(!A \strictif !B)\\
+  \lnot(!A \strictif !B) & \Entails \Box\lnot(!A \strictif !B)
+\end{align}
+ਜੇ ਤੁਸੀਂ $\strictif$ ਦਾ ਮਤਲਬ ``ਤੋਂ ਨਿਕਲਦਾ ਹੈ'' ਲਓ, ਤਾਂ ਇਹਨਾਂ ਗੱਲਾਂ ਵਿੱਚ ਕੋਈ ਔਖ ਨਹੀਂ। ਆਖ਼ਰ, ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣ ਦੇ ਸੰਬੰਧ ਗਣਿਤ ਦੇ ਤੱਥ ਹਨ, ਇਸ ਲਈ ਇਹ ਸਥਿਤੀ 'ਤੇ ਨਿਰਭਰ ਨਹੀਂ ਹੋ ਸਕਦੇ। ਪਰ ਜੇ ਤੁਸੀਂ ``ਜੇ \dots{} ਤਾਂ \dots'' ਦਾ ਭਾਵ ਫੜਨ ਲਈ $\strictif$ ਨੂੰ ਤਾਰਕਿਕ ਸੰਯੋਜਕ ਵਜੋਂ ਵਰਤਣਾ ਚਾਹੋ, ਤਾਂ ਇਹਨਾਂ ਗੱਲਾਂ ਤੋਂ ਔਖਾਂ ਖੜ੍ਹੀਆਂ ਹੁੰਦੀਆਂ ਹਨ, ਖ਼ਾਸ ਕਰਕੇ ਆਖ਼ਰੀ ਦੋ ਤੋਂ। ਕਿਉਂਕਿ ``ਜੇ \dots{} ਤਾਂ \dots'' ਵਾਲੇ ਕਥਨ ਜ਼ਰੂਰ ਹਨ ਜਿਹਨਾਂ ਦਾ ਸੱਚ ਜਾਂ ਝੂਠ ਹੋਣਾ ਸਥਿਤੀ 'ਤੇ ਨਿਰਭਰ ਹੈ। ਅਸਲ ਵਿੱਚ, ਆਮ ਤੌਰ 'ਤੇ ਅਜਿਹੇ ਕਥਨ ਨਾ ਤਾਂ ਲਾਜ਼ਮੀ ਹੁੰਦੇ ਹਨ, ਨਾ ਅਸੰਭਵ।
+
+\begin{prob}
+  \Log{S5} ਵਿੱਚ ਇਹਨਾਂ ਦੇ ਨਿਗਮਨ ਦਿਓ:
+  \begin{enumerate}
+    \item  $\Box \lnot !A \Entails !A \strictif !B$
+    \item $!A \strictif !B \Entails \Box(!A \strictif !B)$
+    \item $\lnot(!A \strictif !B)  \Entails \Box\lnot(!A \strictif !B)$
+  \end{enumerate}
+  ਇਸ ਲਈ $\strictif$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਰਤੋ।
+\end{prob}
+
+\end{document}

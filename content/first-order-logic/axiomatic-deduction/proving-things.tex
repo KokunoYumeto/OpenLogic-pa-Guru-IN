@@ -1,0 +1,97 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{axd}{pro}}
+      {\olfileid[pa]{pl}{axd}{pro}}
+
+\olsection{\usetoken{obl p}{derivation} ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
+
+
+\begin{ex}
+ਮੰਨ ਲਓ ਅਸੀਂ $(\lnot !D \lor !E) \lif (!D \lif
+!E)$ ਕੱਢਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਸਾਡੇ ਕਿਸੇ ਵੀ ਸਵੈ-ਸਿੱਧ ਦਾ ਨਮੂਨਾ ਨਹੀਂ ਹੈ, ਸੋ ਇਸਨੂੰ ਕੱਢਣ ਲਈ ਸਾਨੂੰ \MP{} ਨਿਯਮ ਵਰਤਣਾ ਪਵੇਗਾ। ਸਾਡਾ ਇੱਕੋ ਨਿਯਮ~MP ਹੈ: ਜੇ $!A$ ਅਤੇ $!A \lif !B$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ ਅਸੀਂ ਇਸ ਨਿਯਮ ਨਾਲ~$!B$ ਨੂੰ ਸਹੀ ਠਹਿਰਾ ਸਕਦੇ ਹਾਂ। ਇੱਕ ਰਣਨੀਤੀ ਇਹ ਹੋਵੇਗੀ ਕਿ ਅਸੀਂ \olref[prp]{ax:lor3} ਵਿੱਚ $!A$ ਦੀ ਥਾਂ $\lnot
+!D$, $!B$ ਦੀ ਥਾਂ $!E$, ਅਤੇ $!C$ ਦੀ ਥਾਂ $!D \lif !E$ ਲਈਏ, ਭਾਵ ਇਹ ਨਮੂਨਾ:
+\[
+(\lnot !D \lif (!D \lif !E)) \lif ((!E \lif (!D \lif !E)) \lif ((\lnot
+!D \lor !E) \lif (!D \lif !E))).
+\]
+ਕਿਉਂ? MP ਦੋ ਵਾਰ ਵਰਤੀਏ ਤਾਂ ਆਖ਼ਰੀ ਹਿੱਸਾ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਸਾਨੂੰ ਉਹੀ ਚਾਹੀਦਾ ਹੈ। ਅਤੇ ਇਹ ਦੇਖਣਾ ਸੌਖਾ ਹੈ ਕਿ $\lnot !D \lif (!D \lif !E)$, \olref[prp]{ax:lnot2} ਦਾ ਨਮੂਨਾ ਹੈ, ਅਤੇ $!E \lif (!D \lif !E)$, \olref[prp]{ax:lif1} ਦਾ। ਸੋ ਸਾਡਾ !!{derivation} ਇਹ ਹੈ:
+\begin{derivation}
+  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
+  &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+  3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
+  5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:identity}
+ਆਓ, $!D \lif !D$ ਦਾ !!{derivation} ਲੱਭਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ। ਇਹ ਕਿਸੇ ਸਵੈ-ਸਿੱਧ ਦਾ ਨਮੂਨਾ ਨਹੀਂ, ਸੋ ਇਸਨੂੰ ਕੱਢਣ ਲਈ ਸਾਨੂੰ \MP{} ਵਰਤਣਾ ਪਵੇਗਾ।
+\olref[prp]{ax:lif1}, $!A \lif !B$ ਦੀ ਸ਼ਕਲ ਦਾ ਸਵੈ-ਸਿੱਧ ਹੈ ਜਿਸ 'ਤੇ ਅਸੀਂ~\MP{} ਵਰਤ ਸਕਦੇ ਹਾਂ। ਬੇਸ਼ੱਕ, ਇਹ ਕੰਮ ਤਾਂ ਹੀ ਆਵੇਗਾ ਜੇ ਇਸ ਸਥਿਤੀ ਵਿੱਚ \MP{} ਜਿਸ $!B$ ਨੂੰ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕਦਮ ਠਹਿਰਾਵੇ, ਉਹ~$!D \lif !D$ ਹੋਵੇ, ਕਿਉਂਕਿ ਅਸੀਂ ਇਹੀ ਤਾਂ ਕੱਢਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $!A$ ਦੀ ਥਾਂ ਵੀ $!D$ ਹੀ ਹੋਣਾ ਪਵੇਗਾ, ਭਾਵ ਅਸੀਂ \olref[prp]{ax:lif1} ਦਾ ਇਹ ਨਮੂਨਾ ਦੇਖ ਸਕਦੇ ਹਾਂ:
+\[
+!D \lif (!D \lif !D)
+\]
+\MP{} ਵਰਤਣ ਲਈ ਸਾਨੂੰ ਇਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਦੂਜੇ ਅਧਾਰ ਨੂੰ ਵੀ ਸਹੀ ਠਹਿਰਾਉਣਾ ਪਵੇਗਾ, ਭਾਵ~$!A$ ਨੂੰ। ਪਰ ਸਾਡੀ ਸਥਿਤੀ ਵਿੱਚ ਇਹ~$!D$ ਹੋਵੇਗਾ, ਅਤੇ ਇਕੱਲਾ~$!D$ ਅਸੀਂ ਨਹੀਂ ਕੱਢ ਸਕਾਂਗੇ। ਸੋ ਸਾਨੂੰ ਕੋਈ ਹੋਰ ਰਣਨੀਤੀ ਚਾਹੀਦੀ ਹੈ।
+
+ਸਿਰਫ਼~$\lif$ ਵਾਲਾ ਦੂਜਾ ਸਵੈ-ਸਿੱਧ \olref[prp]{ax:lif2} ਹੈ, ਭਾਵ:
+\[
+(!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C))
+\]
+\MP{} ਦੋ ਵਾਰ ਵਰਤ ਕੇ ਅਸੀਂ ਸਭ ਤੋਂ ਅੰਦਰਲੇ, ਆਖ਼ਰੀ ਸ਼ਰਤਬੱਧ ਕਥਨ ਤੱਕ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ। ਫਿਰ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਸਾਨੂੰ \olref[prp]{ax:lif2} ਦਾ ਅਜਿਹਾ ਨਮੂਨਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ $!A \lif !C$ ਉਹੀ !!{formula} $!D \lif !D$ ਹੋਵੇ ਜਿਸ ਤੱਕ ਅਸੀਂ ਪਹੁੰਚਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਫਿਰ ਸਪਸ਼ਟ ਹੈ ਕਿ $!A$ ਅਤੇ $!C$ ਦੋਹਾਂ ਦੀ ਥਾਂ~$!D$ ਹੋਵੇਗਾ। ਹੁਣ~$!B$ ਕੀ ਲਈਏ ਕਿ $!A \lif (!B \lif !C)$ ਅਤੇ $!A \lif
+!B$, ਭਾਵ ਸਾਡੀ ਸਥਿਤੀ ਵਿੱਚ $!D \lif (!B \lif !D)$ ਅਤੇ $!D \lif !B$, ਦੋਵੇਂ !!{derivable}s ਹੋਣ? ਦੇਖੋ, $!B$ ਦੀ ਥਾਂ ਜੋ ਮਰਜ਼ੀ ਲਈਏ, ਇਹਨਾਂ ਵਿੱਚੋਂ ਪਹਿਲਾ ਤਾਂ \olref[prp]{ax:lif1} ਦਾ ਨਮੂਨਾ ਹੈ ਹੀ। ਅਤੇ ਜੇ $!B$ ਦੀ ਥਾਂ $(!D \lif !D)$ ਲਈਏ, ਤਾਂ $!D \lif !B$ ਵੀ \olref[prp]{ax:lif1} ਦਾ ਇੱਕ ਹੋਰ ਨਮੂਨਾ ਹੋਵੇਗਾ। ਸੋ ਸਾਡਾ !!{derivation} ਇਹ ਹੈ:
+\begin{derivation}
+  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
+  & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+  3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
+  5. & $!D \lif !D$ & 3, 4, \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:chain}
+ਕਦੇ-ਕਦੇ ਅਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਕਿਸੇ !![obl]{formula} ਦਾ ਹੋਰ !![obl]{formula}s ਦੇ ਸਮੂਹ~$\Gamma$ ਤੋਂ !!{derivation} ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਆਓ ਦਿਖਾਈਏ ਕਿ ਅਸੀਂ $\Gamma = \{!A \lif !B,
+!B \lif !C\}$ ਤੋਂ $!A \lif !C$ ਕੱਢ ਸਕਦੇ ਹਾਂ।
+\begin{derivation}
+  1. & $!A \lif !B$ & \Hyp\\
+  2. & $!B \lif !C$ & \Hyp\\
+  3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+  4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
+  & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
+  7. & $!A \lif !C$ & 1, 6, \MP
+\end{derivation}
+ਜਿਹੜੀਆਂ ਲਾਈਨਾਂ 'ਤੇ ``\Hyp'' (ਭਾਵ ``ਪਰਿਕਲਪਨਾ'') ਲਿਖਿਆ ਹੈ, ਉਹ ਦੱਸਦੀਆਂ ਹਨ ਕਿ ਉਸ ਲਾਈਨ ਦਾ !!{formula}~$\Gamma$ ਦਾ !!{element} ਹੈ।
+\end{ex}
+
+\begin{prop}
+  \ollabel{prop:chain} ਜੇਕਰ $\Gamma \Proves !A \lif !B$ ਅਤੇ $\Gamma
+  \Proves !B \lif !C$, ਤਾਂ $\Gamma \Proves !A \lif !C$।
+\end{prop}
+
+\begin{proof}
+  ਮੰਨ ਲਓ $\Gamma \Proves !A \lif !B$ ਅਤੇ $\Gamma \Proves !B \lif
+  !C$। ਫਿਰ~$\Gamma$ ਤੋਂ $!A \lif !B$ ਦਾ !!{derivation} ਹੈ, ਅਤੇ~$\Gamma$ ਤੋਂ~$!B \lif !C$ ਦਾ !!{derivation} ਵੀ ਹੈ। ਦੋਹਾਂ ਨੂੰ ਸਿਰੇ ਨਾਲ ਜੋੜ ਕੇ ਇੱਕੋ !!{derivation} ਬਣਾ ਲਓ। ਹੁਣ ਪਿਛਲੀ ਉਦਾਹਰਣ ਦੇ !![obl]{derivation} ਦੀਆਂ ਲਾਈਨਾਂ 3--7 ਜੋੜ ਦਿਓ। ਇਹ~$\Gamma$ ਤੋਂ $!A \lif !C$ ਦਾ !!{derivation} ਹੈ। ਨਵੇਂ !![obl]{derivation} ਦੀ ਆਖ਼ਰੀ ਲਾਈਨ ਇਹੀ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ ਲਾਈਨਾਂ 4 ਅਤੇ~7 ਨੂੰ ਸਹੀ ਠਹਿਰਾਉਣ ਲਈ ਦਿੱਤੇ ਹਵਾਲੇ ਅਜੇ ਵੀ ਠੀਕ ਹਨ, ਜੇਕਰ ਲਾਈਨ ਨੰਬਰ~1 ਦੀ ਥਾਂ~$!A
+  \lif !B$ ਦੇ !![obl]{derivation} ਦੀ ਆਖ਼ਰੀ ਲਾਈਨ ਦਾ ਹਵਾਲਾ ਦੇਈਏ ਅਤੇ ਲਾਈਨ ਨੰਬਰ~2 ਦੀ ਥਾਂ~$!B \lif !C$ ਦੇ !![obl]{derivation} ਦੀ ਆਖ਼ਰੀ ਲਾਈਨ ਦਾ।
+\end{proof}
+
+\begin{prob}
+ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ !!{derivation}s ਲਿਖ ਕੇ ਦਿਖਾਓ ਕਿ ਹੇਠ ਲਿਖੇ ਫ਼ਾਰਮੂਲੇ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ:
+\begin{enumerate}
+\item $(!A \land !B) \lif (!B \land !A)$
+\item $((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$
+\item $\lnot(!A \lor !B) \lif \lnot !A$
+\end{enumerate}
+\end{prob}
+
+
+
+\end{document}

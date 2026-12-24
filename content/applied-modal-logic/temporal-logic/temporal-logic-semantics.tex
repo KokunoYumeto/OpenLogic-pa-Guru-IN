@@ -1,0 +1,117 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: temporal-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{aml}{tl}{sem}
+
+\olsection{ਸਮੇਂ ਦੇ ਤਰਕ ਦੇ ਅਰਥ-ਨਿਯਮ}
+
+\begin{defn}
+ਸਮੇਂ ਦੇ ਤਰਕ ਦੀ ਬੁਨਿਆਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਹ ਚੀਜ਼ਾਂ ਹਨ:
+\begin{enumerate}
+  \tagitem{prvFalse}{!![obl]{falsity} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$।}{}
+  \tagitem{prvTrue}{!![obl]{truth} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\ltrue$।}{}
+  \item !![obl]{propositional variable}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots{}।
+  \item ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕ: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}।
+  \item ਬੀਤੇ ਸਮੇਂ ਦੇ ਸੰਯੋਜਕ $\Ptemp$ ਅਤੇ $\Htemp$।
+  \item ਆਉਣ ਵਾਲੇ ਸਮੇਂ ਦੇ ਸੰਯੋਜਕ $\Ftemp$ ਅਤੇ $\Gtemp$।
+\end{enumerate}
+\end{defn}
+
+ਅੱਗੇ ਅਸੀਂ ਦੇਖਾਂਗੇ ਕਿ ਹੋਰ ਕਿਸਮਾਂ ਦੇ ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕ ਵੀ ਜੋੜ ਸਕਦੇ ਹਾਂ ਜਾਂ ਨਹੀਂ।
+
+\begin{defn}
+ਸਮੇਂ ਦੇ ਤਰਕ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ \emph{!![obl]{formula}s} (formulas) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+\tagitem{prvTrue}{$\ltrue$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+\item ਹਰੇਕ ਕਥਨ-ਚਲ $\Obj p_i$ ਇੱਕ (ਪਰਮਾਣੂ) !!{formula} ਹੈ।
+
+\tagitem{prvNot}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\lnot !A$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvAnd}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \land
+  !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvOr}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \lor !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvIf}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \lif !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvIff}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \liff !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\item ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\Ptemp  !A$, $\Htemp  !A$, $\Ftemp !A$, $\Gtemp  !A$ ਸਾਰੇ !!{formula}s ਹਨ।
+
+\tagitem{limitClause}{ਬਾਕੀ ਕੋਈ ਵੀ ਚੀਜ਼ !!{formula} ਨਹੀਂ ਹੈ।}{}
+\end{enumerate}
+\end{defn}
+
+ਹੋਰ ਕਿਸਮਾਂ ਦੇ ਇੰਟੈਂਸ਼ਨਲ ਤਰਕਾਂ ਵਾਂਗ, ਸਮੇਂ ਦੇ ਤਰਕਾਂ ਦੇ ਅਰਥ-ਨਿਯਮ ਵੀ ਅਸੀਂ ਸੰਬੰਧ-ਮਾਡਲਾਂ ਦੇ ਹਵਾਲੇ ਨਾਲ ਦਿੰਦੇ ਹਾਂ।
+
+\begin{defn}
+  ਸਮੇਂ ਦੇ ਤਰਕ ਦੀ ਭਾਸ਼ਾ ਦਾ \emph{ਮਾਡਲ} (model) ਇੱਕ ਤਿੱਗੜੀ
+  $\mModel{M} = \tuple{T, \prec, V}$ ਹੈ। ਇੱਥੇ:
+  \begin{enumerate}
+  \item $T$ ਇੱਕ ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ ਹੈ, ਜਿਸਦੇ ਤੱਤਾਂ ਨੂੰ ਅਸੀਂ ਸਮੇਂ ਦੇ ਪਲ ਮੰਨਦੇ ਹਾਂ।
+  \item $\prec$, ਸਮੂਹ $T$ 'ਤੇ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ ਹੈ।
+  \item $V$ ਇੱਕ ਫਲਨ ਹੈ ਜੋ ਹਰੇਕ !![obl]{propositional variable}~$p$ ਨੂੰ ਸਮੇਂ ਦੇ ਪਲਾਂ ਦਾ ਇੱਕ ਸਮੂਹ $V(p)$ ਦਿੰਦਾ ਹੈ।
+  \end{enumerate}
+  ਜਦੋਂ $t \prec t'$ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਪਲ $t$ ਪਲ~$t'$ \emph{ਤੋਂ ਪਹਿਲਾਂ ਆਉਂਦਾ ਹੈ} (precedes)।
+  ਜਦੋਂ $t \in V(p)$ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $p$ ਪਲ~$t$ \emph{'ਤੇ ਸੱਚ ਹੈ} (true at)।
+\end{defn}
+
+ਫ਼ਿਲਹਾਲ ਤੁਸੀਂ ਦੇਖੋਗੇ ਕਿ ਅਸੀਂ ਪਹਿਲਾਂ ਆਉਣ ਦੇ ਸੰਬੰਧ $\prec$ 'ਤੇ ਕੋਈ ਸ਼ਰਤ ਨਹੀਂ ਲਾਉਂਦੇ।
+ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਹਾਲੇ ਸਮੇਂ ਦੇ ਸਾਡੇ ਮਾਡਲਾਂ ਦੀ ਬਣਾਵਟ 'ਤੇ ਕੋਈ ਬੰਦਸ਼ ਨਹੀਂ, ਇਸ ਲਈ ਅਜਿਹੇ ਮਾਡਲ ਹੋ ਸਕਦੇ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਸਮਾਂ ਰੇਖੀ ਹੋਵੇ, ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡਿਆ ਹੋਵੇ, ਚੱਕਰ ਵਿੱਚ ਚੱਲਦਾ ਹੋਵੇ ਜਾਂ ਉਸਦੀ ਬਣਾਵਟ ਕਿਸੇ ਵੀ ਹੋਰ ਤਰ੍ਹਾਂ ਦੀ ਹੋਵੇ।
+
+ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਾਂਗ, ਇੱਥੇ ਵੀ ਸਮੇਂ ਦਾ ਹਰੇਕ ਮਾਡਲ ਤੈਅ ਕਰਦਾ ਹੈ ਕਿ ਉਸਦੇ ਕਿਹੜੇ ਪਲਾਂ 'ਤੇ ਕਿਹੜੇ !!{formula}s ਸੱਚ ਹਨ।
+ਸੰਬੰਧ-ਮਾਡਲਾਂ ਦੇ ਅਰਥ-ਨਿਯਮਾਂ ਦੀ ਇਸ ਬੁਨਿਆਦੀ ਗੱਲ ਲਈ ਅਸੀਂ ਉਹੀ ਲਿਖਤ ਵਰਤਦੇ ਹਾਂ:
+``ਮਾਡਲ $\mModel{M}$ ਵਿੱਚ !!{formula}~$!A$ ਪਲ~$t$ 'ਤੇ ਸੱਚ ਹੈ''।
+ਇਸ ਸੰਬੰਧ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਦਿੰਦੇ ਹਾਂ। ਜਿਹੜੇ ਸੰਯੋਜਕ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਨਹੀਂ ਹਨ, ਉਹਨਾਂ ਸਾਰਿਆਂ ਲਈ ਇਹ ਪਰਿਭਾਸ਼ਾ ਬਿਲਕੁਲ ਉਹੀ ਹੈ ਜੋ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਵਿੱਚ ਹੈ।
+
+\begin{defn}\ollabel{defn:tmodels}
+  ਮਾਡਲ~$\mModel M$ ਵਿੱਚ \emph{ਪਲ~$t$ 'ਤੇ !![obl]{formula}~$!A$ ਦੇ ਸੱਚ ਹੋਣ} ਨੂੰ
+  ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ $\mSat{M}{!A}[t]$ ਲਿਖਦੇ ਹਾਂ। ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{ਕਦੇ ਵੀ $\mSat{M}{\lfalse}[t]$ ਨਹੀਂ ਹੁੰਦਾ}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{ਹਮੇਸ਼ਾ $\mSat{M}{\ltrue}[t]$ ਹੁੰਦਾ ਹੈ}।}{}
+  \item $\mSat{M}{p}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $t \in V(p)$।
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat/{M}{!B}[t]$}।}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[t]$ ਅਤੇ $\mSat{M}{!C}[t]$}।}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[t]$ ਜਾਂ $\mSat{M}{!C}[t]$} (ਜਾਂ ਦੋਵੇਂ)।}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat/{M}{!B}[t]$ ਜਾਂ $\mSat{M}{!C}[t]$}।}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    ਜਾਂ ਤਾਂ $\mSat{M}{!B}[t]$ ਅਤੇ $\mSat{M}{!C}[t]$ ਦੋਵੇਂ ਸੱਚ ਹਨ,
+    ਜਾਂ ਨਾ $\mSat{M}{!B}[t]$ ਸੱਚ ਹੈ, ਨਾ $\mSat{M}{!C}[t]$}।}{}
+  \item\ollabel{defn:sub:mmodels-p}
+    \indcase{!A}{\Ptemp  !B}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $t' \prec t$ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ ਵਾਲੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਲ $t' \in T$ ਲਈ $\mSat{M}{!B}[t']$ ਹੈ}।
+  \item\ollabel{defn:sub:mmodels-h}
+    \indcase{!A}{\Htemp  !B}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $t' \prec t$ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ ਵਾਲੇ ਹਰੇਕ ਪਲ $t' \in T$ ਲਈ $\mSat{M}{!B}[t']$ ਹੈ}।
+  \item\ollabel{defn:sub:mmodels-f}
+    \indcase{!A}{\Ftemp  !B}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $t \prec t'$ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ ਵਾਲੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਲ $t' \in T$ ਲਈ $\mSat{M}{!B}[t']$ ਹੈ}।
+  \item\ollabel{defn:sub:mmodels-g}
+    \indcase{!A}{\Gtemp  !B}{$\mSat{M}{\indfrm}[t]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $t \prec t'$ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ ਵਾਲੇ ਹਰੇਕ ਪਲ $t' \in T$ ਲਈ $\mSat{M}{!B}[t']$ ਹੈ}।
+  \end{enumerate}
+\end{defn}
+
+ਅਰਥ-ਨਿਯਮਾਂ ਤੋਂ ਸ਼ਾਇਦ ਤੁਸੀਂ ਦੇਖ ਸਕੋ ਕਿ ਸੰਯੋਜਕ $\Ptemp$ ਅਤੇ~$\Htemp$ ਇੱਕ ਦੂਜੇ ਦੇ ਜੋਟੀਦਾਰ ਹਨ, ਅਤੇ ਸੰਯੋਜਕ $\Ftemp$ ਅਤੇ $\Gtemp$ ਵੀ ਇੱਕ ਦੂਜੇ ਦੇ ਜੋਟੀਦਾਰ ਹਨ।
+ਇਸ ਲਈ ਅਸੀਂ $\Htemp  !A$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\lnot \Ptemp \lnot !A$ ਵਜੋਂ ਦੇ ਸਕਦੇ ਹਾਂ, ਅਤੇ ਇਹੀ ਢੰਗ $\Gtemp$ ਅਤੇ~$\Ftemp$ ਲਈ ਵੀ ਵਰਤ ਸਕਦੇ ਹਾਂ।
+
+\end{document}

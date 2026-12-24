@@ -1,0 +1,54 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: grafting
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nat}{gra}
+
+\olsection{\usetoken{obl p}{proof} ਦੀ ਕਲਮ ਲਾਉਣਾ}
+
+\Log{N1c} ਅਤੇ~\Log{N1i} ਦੇ !!{proof}s ਪਰਿਕਲਪਨਾਵਾਂ~$!B$ ਤੋਂ !![obl]{formula}s~$!A$ ਦੇ !!{proof}s ਹੁੰਦੇ ਹਨ। ਮੰਨ ਲਓ ਕਿ $!B$ ਦਾ ਆਪਣਾ ਵੀ ਇੱਕ !!{proof} ਹੈ। ਅਸੀਂ~$!B$ ਦੇ !![obl]{proof} ਨੂੰ~$!B$ ਤੋਂ $!A$ ਦੇ !![obl]{proof} ਨਾਲ ਕਿਵੇਂ ਜੋੜੀਏ ਕਿ~$!A$ ਦਾ ਅਜਿਹਾ !!{proof} ਮਿਲੇ ਜਿਸ ਵਿੱਚ ਪਰਿਕਲਪਨਾ~$!B$ ਨਾ ਵਰਤੀ ਜਾਵੇ?
+
+ਇੱਕ ਤਰੀਕਾ ਇਹ ਹੈ ਕਿ~\Intro{\lif} ਵਰਤ ਕੇ~$!A$ ਦੇ !![obl]{proof} ਵਿੱਚੋਂ ਪਰਿਕਲਪਨਾ~$!B$ ਹਟਾ ਦੇਈਏ। ਫਿਰ ਮਿਲੇ~$!B \lif !A$ ਦੇ !![obl]{proof} ਨੂੰ~$!B$ ਦੇ !![obl]{proof} ਨਾਲ ਜੋੜ ਕੇ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\DeduceC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!A$}
+\DisplayProof
+\]
+ਤਰੀਕਾ ਸਿੱਧਾ ਹੈ, ਪਰ ਕੁਝ ਭੱਦਾ ਹੈ: $\lif$ ਨੂੰ ਲਿਆਉਣਾ ਹੀ ਕਿਉਂ ਜੇ ਝੱਟ ਹਟਾ ਦੇਣਾ ਹੈ? ਫ਼ਾਰਮੂਲੇ $!B \lif !A$ ਰਾਹੀਂ ਲੱਗਦੇ ਇਸ ਤਰ੍ਹਾਂ ਦੇ ``ਬੇਲੋੜੇ ਚੱਕਰ'' ਤੋਂ ਬਚਿਆ ਜਾ ਸਕਣਾ ਚਾਹੀਦਾ ਹੈ। (ਅਸਲ ਵਿੱਚ ਨਾਰਮਲ ਰੂਪ ਤੱਕ ਲਿਆਉਣ ਦੀ ਥਿਊਰਮ ਇਹੀ ਕਹਿੰਦੀ ਹੈ ਕਿ ਅਜਿਹੇ ਚੱਕਰਾਂ ਤੋਂ ਹਮੇਸ਼ਾ ਬਚਿਆ ਜਾ ਸਕਦਾ ਹੈ।)
+
+\Log{N1c} ਅਤੇ~\Log{N1i} ਵਿੱਚ ਅਸੀਂ ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਅਸਲ ਵਿੱਚ ਇਸ ਤੋਂ ਬੜੀ ਸੌਖ ਨਾਲ ਬਚ ਸਕਦੇ ਹਾਂ: ਪਰਿਕਲਪਨਾਵਾਂ~$!B^x$ ਦੀ ਥਾਂ ਅਸੀਂ~$!B$ ਦਾ ਪੂਰਾ !!{proof} ਹੀ ਰੱਖ ਸਕਦੇ ਹਾਂ। ਕਿਸੇ !![obl]{proof} ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ 'ਤੇ ਹੋਰ !![obl]{proof}s ਦੀ ਇਉਂ ``ਕਲਮ ਲਾਉਣਾ'' (grafting) ਕਾਫ਼ੀ ਕੰਮ ਆਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਲਿਖ ਲੈਂਦੇ ਹਾਂ।
+
+\begin{defn}
+ਜੇਕਰ $\delta_1$, ਚਾਲੂ ਪਰਿਕਲਪਨਾ~$!B^x$ ਤੋਂ~$!A$ ਦਾ \Log{N1c}-!!{proof} (ਜਾਂ \Log{N1i}-!!{proof}) ਹੈ, ਅਤੇ $\delta_2$,~$!B$ ਦਾ \Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) ਹੈ, ਤਾਂ~$\delta_1$ ਵਿੱਚ~$!B^x$ ਦੀ ਹਰੇਕ ਚਾਲੂ ਥਾਂ 'ਤੇ~$\delta_2$ ਰੱਖਣ ਨਾਲ ਜੋ ਮਿਲਦਾ ਹੈ, ਉਸਨੂੰ $\Subst{\delta_1}{\delta_2}{!B^x}$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+ਜੇ $\delta_1$ ਅਤੇ $\delta_2$ ਵਿੱਚ ਪਰਿਕਲਪਨਾ ਵਜੋਂ ਆਉਂਦੇ ਵੱਖ-ਵੱਖ !![obl]{formula}s 'ਤੇ ਇੱਕੋ ਲੇਬਲ ਨਹੀਂ ਲੱਗਾ ਅਤੇ~$\delta_2$ ਦੀ ਕਿਸੇ ਵੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਿੱਚ~$\delta_1$ ਦਾ ਕੋਈ ਆਈਗਨ-ਚਲ ਨਹੀਂ ਆਉਂਦਾ, ਤਾਂ ਇਸ ਤਰ੍ਹਾਂ ਮਿਲਿਆ $\Subst{\delta_1}{\delta_2}{!B^x}$ ਇੱਕ ਠੀਕ !!{proof} ਹੈ। ਇਸਦੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ $\delta_1$ ਅਤੇ~$\delta_2$ ਦੀਆਂ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਨੂੰ ਇਕੱਠਾ ਕਰਨ ਨਾਲ ਮਿਲਦੀਆਂ ਹਨ। !![obl]{proof}s ਦੀ ਕਲਮ ਲਾਉਣ ਵੇਲੇ ਆਮ ਤੌਰ 'ਤੇ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਜਦੋਂ ਵੀ $\delta_1$ ਅਤੇ $\delta_2$ ਕਿਸੇ ਵੱਡੇ !![obl]{proof} ਦੇ ਉਪ-ਨਿਗਮਨ ਹੁੰਦੇ ਹਨ, ਤਾਂ ਪਹਿਲੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ। ਜੇ ਦੂਜੀ ਸ਼ਰਤ ਪੂਰੀ ਨਹੀਂ ਹੁੰਦੀ, ਤਾਂ ਅਸੀਂ~$\delta_1$ ਦੇ ਆਈਗਨ-ਚਲਾਂ ਦੇ ਨਾਂ ਬਦਲ ਕੇ ਇਸਨੂੰ ਪੂਰਾ ਕਰ ਸਕਦੇ ਹਾਂ।
+
+ਇਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਇੱਕ ਪਰਿਭਾਸ਼ਾ \Log{N2c} ਅਤੇ~\Log{N2i} ਲਈ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+
+\begin{defn}
+ਜੇਕਰ $\delta_1$,~$x:!B, \Gamma_1 \Sequent !A$ ਦਾ \Log{N2c}-!!{proof} (ਜਾਂ \Log{N2i}-!!{proof}) ਹੈ, ਅਤੇ $\delta_2$,~$\Gamma_2 \Sequent !B$ ਦਾ \Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) ਹੈ, ਤਾਂ~$\delta_1$ ਵਿੱਚ ਹਰੇਕ ਸਵੈ-ਸਿੱਧ $x:!B \Sequent !B$ ਦੀ ਥਾਂ~$\delta_2$ ਰੱਖੋ ਅਤੇ ਅਜਿਹੇ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਹੇਠਾਂ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੇ ਸੰਦਰਭ ਵਿੱਚ $\Gamma_2$ ਜੋੜੋ। ਇਸ ਤੋਂ $\Subst{\delta_1}{\delta_2}{x:!B}$ ਮਿਲਦਾ ਹੈ।
+\end{defn}
+
+\begin{prop}
+ਜੇਕਰ $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
+!A$ ਅਤੇ $\delta_2 \Proves \Gamma_2 \Sequent !B$ ਹਨ, ਤਾਂ $\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
+!A$ ਹੈ, ਬਸ਼ਰਤੇ ਕਿ~$\delta_1$ ਦਾ ਕੋਈ ਵੀ ਆਈਗਨ-ਚਲ~$\Gamma_2$ ਵਿੱਚ ਨਾ ਆਵੇ।
+\end{prop}
+
+
+\begin{proof}
+  ਸਬੂਤ $\pheight{\delta}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਹੈ।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,160 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ordinals}{iso}
+\olsection{ਕ੍ਰਮ-ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ}
+
+ਸੁਚੱਜੇ ਕ੍ਰਮ \emph{ਕਿੰਨੇ} ਪੱਕੇ ਹਨ, ਇਹ ਸਮਝਾਉਣ ਲਈ ਅਸੀਂ ਪਹਿਲਾਂ ਦੋ ਸੁਚੱਜੇ ਕ੍ਰਮਾਂ ਦੀ ਤੁਲਨਾ
+ਕਰਨ ਦਾ ਇੱਕ ਤਰੀਕਾ ਦੱਸਾਂਗੇ।
+
+\begin{defn}
+ਅਜਿਹੇ ਜੋੜੇ $\tuple{A, <}$ ਨੂੰ \emph{ਸੁਚੱਜਾ ਕ੍ਰਮ} (well-ordering) ਕਹਿੰਦੇ ਹਨ ਜਿਸ ਵਿੱਚ ਸੰਬੰਧ $<$
+ਸਮੂਹ $A$ ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਂਦਾ ਹੈ। ਸੁਚੱਜੇ ਕ੍ਰਮ $\tuple{A, <}$ ਅਤੇ $\tuple{B,
+\lessdot}$ \emph{ਕ੍ਰਮ ਪੱਖੋਂ ਆਈਸੋਮੌਰਫ਼ਿਕ} (order-isomorphic) ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ
+!!{bijection} $f \colon A \to B$ ਹੈ ਜੋ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਕਰਦਾ ਹੈ: $x < y$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$f(x) \lessdot  f(y)$। ਇਸ ਹਾਲਤ ਵਿੱਚ ਅਸੀਂ $\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}$
+ਲਿਖਦੇ ਹਾਂ ਅਤੇ $f$ ਨੂੰ \emph{ਕ੍ਰਮ-ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ} (order-isomorphism) ਕਹਿੰਦੇ ਹਾਂ।
+\end{defn}
+\noindent
+ਅੱਗੇ, ਗੱਲ ਛੋਟੀ ਰੱਖਣ ਲਈ, ਅਸੀਂ ``ਕ੍ਰਮ-ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ'' ਦੀ ਥਾਂ ਬੱਸ ``ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ'' ਕਹਾਂਗੇ।
+ਸਹਿਜ ਢੰਗ ਨਾਲ ਸੋਚੀਏ, ਤਾਂ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਅਜਿਹੇ !!{bijection}s ਹਨ ਜਿਹੜੇ ਬਣਤਰ ਨੂੰ ਜਿਉਂ ਦਾ
+ਤਿਉਂ ਰੱਖਦੇ ਹਨ। ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮਾਂ ਬਾਰੇ ਕੁਝ ਸਾਦੀਆਂ ਗੱਲਾਂ ਇਹ ਹਨ।
+
+\begin{lem}\ollabel{isoscompose}
+ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮਾਂ ਦਾ ਸੰਯੋਜਨ ਵੀ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੁੰਦਾ ਹੈ। ਭਾਵ ਜੇਕਰ $f \colon A
+\to B$ ਅਤੇ $g \colon B \to C$ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹਨ, ਤਾਂ $(g \circ f)
+\colon A \to C$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।
+\end{lem}
+\begin{prob}
+	\olref[sth][ordinals][iso]{isoscompose} ਨੂੰ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+\begin{cor}\ollabel{ordisoisequiv}
+	ਸੰਬੰਧ $\ordeq{X}{Y}$ ਇੱਕ ਸਮਤੁੱਲ ਸੰਬੰਧ ਹੈ।
+\end{cor}
+\begin{prop}\ollabel{ordisounique}
+ਜੇਕਰ ਸੁਚੱਜੇ ਕ੍ਰਮ $\tuple{A, <}$ ਅਤੇ $\tuple{B, \lessdot}$ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ, ਤਾਂ ਉਹਨਾਂ ਦੇ ਵਿਚਕਾਰ
+ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਇੱਕੋ ਇੱਕ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ $f$ ਅਤੇ $g$ ਦੋ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ $A \to B$ ਹਨ। ਅਸੀਂ ਆਗਮਨ ਨਾਲ, ਭਾਵ
+\olref[wo]{propwoinduction} ਵਰਤ ਕੇ, ਨਤੀਜਾ ਸਿੱਧ ਕਰਾਂਗੇ। ਇੱਕ $a\in A$ ਲਓ ਅਤੇ ਆਗਮਨ ਲਈ ਮੰਨ ਲਓ ਕਿ
+$(\forall b < a)f(b) = g(b)$। ਹੁਣ ਇੱਕ $x \in B$ ਲਓ।
+
+ਜੇਕਰ $x \lessdot f(a)$, ਤਾਂ $f^{-1}(x) < a$, ਅਤੇ ਇਸ ਲਈ $g(f^{-1}(x)) \lessdot
+g(a)$, ਕਿਉਂਕਿ $f$ ਅਤੇ $g$ ਦੋਵੇਂ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹਨ। ਪਰ ਕਿਉਂਕਿ $f^{-1}(x) < a$, ਇਸ ਲਈ ਜਿਵੇਂ
+ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $x =f(f^{-1}(x)) = g(f^{-1}(x))$। ਸੋ $x \lessdot g(a)$। ਇਸੇ ਤਰ੍ਹਾਂ ਜੇਕਰ
+$x \lessdot g(a)$, ਤਾਂ $x \lessdot
+f(a)$।
+
+ਅਸੀਂ ਕੋਈ ਵੀ $x$ ਲਿਆ ਸੀ, ਇਸ ਲਈ $(\forall x \in B)(x \lessdot f(a) \liff x \lessdot
+g(a))$। ਇਸ ਤੋਂ, \olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} ਮੁਤਾਬਕ, $f(a) = g(a)$।
+ਸੋ \olref[wo]{propwoinduction} ਤੋਂ $(\forall
+a \in A)f(a) = g(a)$।
+\end{proof}\noindent
+ਇਸ ਤੋਂ ਕੁਝ ਅੰਦਾਜ਼ਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸੁਚੱਜੇ ਕ੍ਰਮ ਕਿੰਨੇ ਪੱਕੇ ਹਨ। ਪਰ ਇਹ ਗੱਲ ਹੋਰ ਸਮਝਾਉਣ ਲਈ ਲਿਖਣ ਦੇ ਕੁਝ ਹੋਰ ਢੰਗ ਤੈਅ ਕਰ ਲੈਣੇ ਕੰਮ ਆਉਣਗੇ।
+
+\begin{defn}
+ਮੰਨ ਲਓ $\tuple{A, <}$ ਇੱਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਹੈ ਅਤੇ $a \in A$ ਹੈ। ਮੰਨ ਲਓ $A_a = \Setabs{x \in A}{x
+< a}$। ਅਸੀਂ $A_a$ ਨੂੰ $A$ ਦੇ \emph{ਸ਼ੁਰੂ ਦਾ} ਉਚਿਤ \emph{ਹਿੱਸਾ} (initial segment) ਕਹਿੰਦੇ ਹਾਂ (ਅਤੇ
+ਮੰਨਦੇ ਹਾਂ ਕਿ ਖ਼ੁਦ $A$, ਆਪਣੇ ਆਪ ਦੇ ਸ਼ੁਰੂ ਦਾ ਗ਼ੈਰ-ਉਚਿਤ ਹਿੱਸਾ ਹੈ)। ਮੰਨ ਲਓ $<_a$ ਉਹ ਸੰਬੰਧ ਹੈ
+ਜੋ $<$ ਨੂੰ ਸ਼ੁਰੂ ਦੇ ਹਿੱਸੇ ਤੱਕ ਰੱਖਣ ਨਾਲ ਮਿਲਦਾ ਹੈ, ਭਾਵ $\funrestrictionto{\mathord{<}}{A_a^2}$।
+\end{defn}
+\noindent
+ਲਿਖਣ ਦੇ ਇਸ ਢੰਗ ਨਾਲ ਅਸੀਂ ਇਹ ਗੱਲ ਕਹਿ ਵੀ ਸਕਦੇ ਹਾਂ ਅਤੇ ਸਿੱਧ ਵੀ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ ਕੋਈ ਵੀ ਸੁਚੱਜਾ
+ਕ੍ਰਮ ਆਪਣੇ ਸ਼ੁਰੂ ਦੇ ਕਿਸੇ ਉਚਿਤ ਹਿੱਸੇ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਨਹੀਂ ਹੈ।
+
+\begin{lem}\ollabel{wellordnotinitial}
+ਜੇਕਰ $\tuple{A, <}$ ਇੱਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਹੈ ਅਤੇ $a \in A$ ਹੈ, ਤਾਂ
+$\ordneq{\tuple{A, <}}{\tuple{A_a, <_a}}$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ $f \colon A \to A_a$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਕਿਉਂਕਿ
+$f$ ਇੱਕ ਬਾਈਜੈਕਟਿਵ ਫਲਨ ਹੈ ਅਤੇ $A_a \subsetneq A$, ਇਸ ਲਈ \olref[wo]{wo:strictorder} ਦੀ ਮਦਦ ਨਾਲ
+ਉਹ $b \in A$ ਲਓ ਜੋ $<$ ਮੁਤਾਬਕ $A$ ਦਾ ਸਭ ਤੋਂ ਛੋਟਾ ਅਜਿਹਾ !!{element} ਹੈ ਜਿਸ ਲਈ $b \neq f(b)$।
+ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ $(\forall x \in A)(x<b \liff x < f(b))$। ਇਸ ਤੋਂ
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} ਮੁਤਾਬਕ $b =
+f(b)$ ਮਿਲੇਗਾ, ਅਤੇ ਉਲਟਾ ਮੰਨ ਕੇ ਦਿੱਤਾ ਸਬੂਤ ਪੂਰਾ ਹੋ ਜਾਵੇਗਾ।
+
+ਮੰਨ ਲਓ $x < b$। ਸੋ $b$ ਦੀ ਚੋਣ ਮੁਤਾਬਕ $x = f(x)$ ਹੈ। ਅਤੇ $f(x) <
+f(b)$ ਹੈ, ਕਿਉਂਕਿ $f$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਸੋ $x < f(b)$।
+
+ਮੰਨ ਲਓ $x < f(b)$। ਸੋ $f^{-1}(x) < b$, ਕਿਉਂਕਿ $f$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਅਤੇ ਇਸ ਲਈ
+$b$ ਦੀ ਚੋਣ ਮੁਤਾਬਕ $f^{-1}(x) = x$। ਸੋ $x < b$।
+\end{proof}
+
+ਸਾਡਾ ਅਗਲਾ ਨਤੀਜਾ, ਮੋਟੇ ਤੌਰ 'ਤੇ, ਇਹ ਦੱਸਦਾ ਹੈ ਕਿ ਕਿਸੇ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਦਾ ``ਸ਼ੁਰੂ ਦਾ ਹਿੱਸਾ''
+ਵੀ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ:
+
+\begin{lem}\ollabel{wellordinitialsegment}
+ਮੰਨ ਲਓ $\tuple{A, <}$ ਅਤੇ $\tuple{B, \lessdot}$ ਸੁਚੱਜੇ ਕ੍ਰਮ ਹਨ। ਜੇਕਰ
+$f
+\colon A \to B$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ ਅਤੇ $a \in A$, ਤਾਂ
+$\funrestrictionto{f}{A_{a}} : A_a \to B_{f(a)}$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਕਿਉਂਕਿ $f$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ:
+\begin{align*}
+	\funimage{f}{A_a} &= \funimage{f}{\Setabs{x \in A}{x < a}}\\
+	&= \funimage{f}{\Setabs{f^{-1}(y) \in A}{f^{-1}(y) < a}} \\
+	&= \Setabs{y \in B}{y \lessdot f(a)} \\
+	&=B_{f(a)} 
+\end{align*}
+ਅਤੇ $\funrestrictionto{f}{A_a}$ ਕ੍ਰਮ ਨੂੰ ਜਿਉਂ ਦਾ ਤਿਉਂ ਰੱਖਦਾ ਹੈ, ਕਿਉਂਕਿ $f$ ਇੰਝ ਕਰਦਾ ਹੈ।
+\end{proof}
+
+ਸਾਡੇ ਅਗਲੇ ਦੋ ਨਤੀਜੇ ਸਿੱਧ ਕਰਦੇ ਹਨ ਕਿ ਸੁਚੱਜੇ ਕ੍ਰਮ ਹਮੇਸ਼ਾ ਤੁਲਨਾਯੋਗ ਹੁੰਦੇ ਹਨ:
+
+\begin{lem}\ollabel{lemordsegments}
+ਮੰਨ ਲਓ $\tuple{A, <}$ ਅਤੇ $\tuple{B, \lessdot}$ ਸੁਚੱਜੇ ਕ੍ਰਮ ਹਨ। ਜੇਕਰ
+$\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$
+ਅਤੇ $\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}},
+\lessdot_{b_2}}}$, ਤਾਂ ${a_1}  < {a_2} \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }{b_1} \lessdot
+{b_2}$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ \emph{ਖੱਬੇ ਤੋਂ ਸੱਜੇ} ਵਾਲੀ ਗੱਲ ਸਿੱਧ ਕਰਾਂਗੇ। ਦੂਜੀ ਦਿਸ਼ਾ ਵਿੱਚ ਵੀ ਸਬੂਤ ਇਹੋ ਜਿਹਾ ਹੈ।
+ਮੰਨ ਲਓ $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{b_1},
+\lessdot_{b_1}}}$ ਅਤੇ $\ordeq{\tuple{A_{{a_2}},
+<_{a_2}}}{\tuple{B_{{b_2}}, \lessdot_{b_2}}}$ ਦੋਵੇਂ ਹਨ, ਅਤੇ $f \colon
+A_{{a_2}} \to B_{{b_2}}$ ਸਾਡਾ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਮੰਨ ਲਓ ${a_1} < {a_2}$।
+ਤਾਂ \olref{wellordinitialsegment} ਤੋਂ $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$। ਸੋ $\ordeq{\tuple{B_{b_1}, \lessdot_{b_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$, ਅਤੇ ਇਸ ਲਈ \olref{wellordnotinitial} ਤੋਂ ${b_1} = f({a_1})$।
+ਹੁਣ ${b_1} \lessdot {b_2}$ ਹੈ, ਕਿਉਂਕਿ $f$ ਦੀ ਪ੍ਰਾਂਤ $B_{{b_2}}$ ਹੈ।
+\end{proof}
+
+\begin{thm}\ollabel{thm:woalwayscomparable}
+ਕੋਈ ਵੀ ਦੋ ਸੁਚੱਜੇ ਕ੍ਰਮ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ ਉਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਕ੍ਰਮ, ਦੂਜੇ ਕ੍ਰਮ ਦੇ ਸ਼ੁਰੂ ਦੇ ਇੱਕ ਹਿੱਸੇ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੁੰਦਾ ਹੈ
+(ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ ਉਹ ਹਿੱਸਾ ਉਚਿਤ ਹੋਵੇ)।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\tuple{A, <}$ ਅਤੇ $\tuple{B, \lessdot}$ ਸੁਚੱਜੇ ਕ੍ਰਮ ਹਨ। ਛਾਂਟਣ ਦਾ ਸਾਂਚਾ ਵਰਤ ਕੇ ਲਓ:
+\[
+	f = \Setabs{\tuple{a, b} \in A \times B}{
+		\ordeq{\tuple{A_a, <_a}}{\tuple{B_b, \lessdot_b}}}.
+\]
+\olref{lemordsegments} ਤੋਂ, ਹਰੇਕ $\tuple{a_1, b_1}, \tuple{a_2, b_2} \in f$ ਲਈ $a_1 < a_2$
+ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $b_1 \lessdot b_2$। ਸੋ $f \colon \dom{f} \to
+\ran{f}$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।
+
+ਜੇਕਰ $a_2 \in \dom{f}$ ਅਤੇ $a_1 < a_2$, ਤਾਂ \olref{wellordinitialsegment} ਤੋਂ
+$a_1 \in \dom{f}$। ਸੋ $\dom{f}$ ਸਮੂਹ $A$ ਦੇ ਸ਼ੁਰੂ ਦਾ ਇੱਕ ਹਿੱਸਾ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ $\ran{f}$
+ਸਮੂਹ $B$ ਦੇ ਸ਼ੁਰੂ ਦਾ ਇੱਕ ਹਿੱਸਾ ਹੈ। ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲੀਏ ਕਿ ਦੋਵੇਂ ਸ਼ੁਰੂ ਦੇ \emph{ਉਚਿਤ} ਹਿੱਸੇ ਹਨ।
+ਤਾਂ $a$ ਨੂੰ $A \setminus \dom{f}$ ਦਾ $<$ ਮੁਤਾਬਕ ਸਭ ਤੋਂ ਛੋਟਾ !!{element} ਲਓ, ਤਾਂ ਕਿ
+$\dom{f} =
+A_a$ ਹੋਵੇ। ਅਤੇ $b$ ਨੂੰ $B \setminus
+\ran{f}$ ਦਾ $\lessdot$ ਮੁਤਾਬਕ ਸਭ ਤੋਂ ਛੋਟਾ !!{element} ਲਓ, ਤਾਂ ਕਿ $\ran{f} = B_b$ ਹੋਵੇ।
+ਸੋ $f \colon A_a \to B_b$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ, ਅਤੇ ਇਸ ਲਈ $\tuple{a, b} \in f$,
+ਜੋ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+\end{proof}
+
+\end{document}

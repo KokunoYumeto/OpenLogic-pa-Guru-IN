@@ -1,0 +1,542 @@
+\newglossaryentry{dtheorem}{
+  name = {ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ},
+  description = {ਇਹ ਥਿਊਰਮ ਕਿਸੇ ਪਰਿਕਲਪਨਾ ਤੋਂ ਇੱਕ ਵਾਕ ਦੇ ਤਾਰਕਿਕ ਨਤੀਜਾ
+    ਹੋਣ ਅਤੇ ਕੱਢੇ ਜਾ ਸਕਣ ਨੂੰ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਸ਼ਰਤਬੱਧ ਕਥਨ ਬਾਰੇ
+    ਇਹਨਾਂ ਦੋਹਾਂ ਗੱਲਾਂ ਨਾਲ ਜੋੜਦੀ ਹੈ। ਅਰਥਾਂ ਵਾਲੇ ਰੂਪ ਵਿੱਚ
+    (\olref[fol][syn][sem]{thm:sem-deduction}) ਇਹ ਕਹਿੰਦੀ ਹੈ ਕਿ
+    $\Gamma \cup \{!A\} \Entails !B$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\Gamma \Entails !A \lif
+    !B$। ਨਿਗਮਨਾਂ ਵਾਲੇ ਰੂਪ ਵਿੱਚ ਇਹ ਕਹਿੰਦੀ ਹੈ ਕਿ $\Gamma \cup
+   \{!A\} \Proves !B$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \Proves !A \lif !B$।}}
+
+\newglossaryentry{set-extensionality} {
+  name={ਤੱਤਾਂ ਤੋਂ ਪਛਾਣ (ਸਮੂਹਾਂ ਦੀ)},
+  description={ਸਮੂਹ $A$ ਅਤੇ~$B$ ਇੱਕੋ ਚੀਜ਼ ਹਨ, ਭਾਵ $A = B$,
+    ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:
+    ਸਮੂਹ~$A$ ਦਾ ਹਰੇਕ ਤੱਤ ਸਮੂਹ~$B$ ਦਾ ਵੀ ਤੱਤ ਹੋਵੇ, ਅਤੇ ਸਮੂਹ $B$
+    ਦਾ ਹਰੇਕ ਤੱਤ ਸਮੂਹ $A$ ਦਾ ਵੀ ਤੱਤ ਹੋਵੇ
+    (ਦੇਖੋ \olref[sfr][set][bas]{sec})।}}
+
+\newglossaryentry{sat-extensionality}{
+        name = {ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ (ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀ)},
+        description = {ਫ਼ਾਰਮੂਲਾ~$!A$ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ,
+        ਇਹ ਸਿਰਫ਼ ਉਹਨਾਂ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਦਿੱਤੇ ਅਰਥਾਂ ਅਤੇ
+        ਮੁਕਤ ਚਲਾਂ ਨੂੰ ਦਿੱਤੇ ਮੁੱਲਾਂ 'ਤੇ ਨਿਰਭਰ ਹੈ ਜੋ ਅਸਲ ਵਿੱਚ~$!A$
+        ਵਿੱਚ ਆਉਂਦੇ ਹਨ।}}
+
+\newglossaryentry{set} {
+  name=ਸਮੂਹ,
+  description={ਚੀਜ਼ਾਂ ਦਾ ਇੱਕ ਇਕੱਠ ਜਿਸਦੀ ਪਛਾਣ ਇਹਨਾਂ ਗੱਲਾਂ 'ਤੇ ਨਹੀਂ
+    ਟਿਕੀ ਕਿ ਇਕੱਠ ਨੂੰ ਕਿਵੇਂ ਦੱਸਿਆ ਗਿਆ ਹੈ, ਉਸਦੀਆਂ ਚੀਜ਼ਾਂ ਕਿਸ ਕ੍ਰਮ
+    ਵਿੱਚ ਹਨ ਜਾਂ ਕਿਹੜੀ ਚੀਜ਼ ਕਿੰਨੀ ਵਾਰ ਆਉਂਦੀ ਹੈ
+    (ਦੇਖੋ \olref[sfr][set][bas]{sec})} }
+
+\newglossaryentry{symmetric} {
+  name=ਸਮਮਿਤਈ,
+  description={ਸੰਬੰਧ $R$ ਸਮਮਿਤਈ (symmetric) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+    ਜੇਕਰ $Rxy$ ਹੋਣ 'ਤੇ ਹਮੇਸ਼ਾ $Ryx$ ਵੀ ਹੋਵੇ
+    (ਦੇਖੋ \olref[sfr][rel][prp]{sec})।} }
+
+\newglossaryentry{cp} {
+  name=ਕਾਰਟੀਜ਼ੀਅਨ ਗੁਣਨਫਲ,
+  symbol = {\ensuremath{A \times B}},
+  description={ਸਮੂਹਾਂ $A$ ਅਤੇ $B$ ਦੇ {ਤੱਤਾਂ} ਤੋਂ ਬਣਦੇ ਸਾਰੇ
+    ਜੋੜਿਆਂ ਦਾ ਸਮੂਹ; $A
+    \times B = \Setabs{\tuple{x, y}}{x \in A \text{ ਅਤੇ } y \in B}$
+    (ਦੇਖੋ \olref[sfr][set][pai]{sec})} }
+
+\newglossaryentry{subset} {
+  name=ਉਪ-ਸਮੂਹ, plural={ਉਪ-ਸਮੂਹ},
+  symbol = {\ensuremath{A \subseteq B}},
+  description = {ਅਜਿਹਾ ਸਮੂਹ ਜਿਸਦਾ ਹਰੇਕ {ਤੱਤ} ਦਿੱਤੇ ਹੋਏ
+    ਸਮੂਹ~$B$ ਦਾ ਵੀ {ਤੱਤ} ਹੈ (ਦੇਖੋ \olref[sfr][set][sub]{sec})}  }
+
+\newglossaryentry{finsequence} {
+  name = {ਅਨੁਕ੍ਰਮ (ਸੀਮਿਤ)},
+  symbol = {\ensuremath{A^*}},
+  description = {ਸਮੂਹ~$A$ ਦੇ {ਤੱਤਾਂ} ਦੀ ਸੀਮਿਤ ਲੜੀ; ਭਾਵ ਘੱਟੋ-ਘੱਟ
+    ਇੱਕ $n$ ਲਈ $A^n$ ਦਾ {ਤੱਤ} (ਦੇਖੋ \olref[sfr][set][imp]{sec})}}
+
+\newglossaryentry{infsequence} {
+  name = {ਅਨੁਕ੍ਰਮ (ਅਨੰਤ)},
+  symbol = {\ensuremath{A^\omega}},
+  description = {ਸਮੂਹ~$A$ ਦੇ {ਤੱਤਾਂ} ਦਾ ਅਨੁਕ੍ਰਮ ਜਿਸ ਵਿੱਚ ਕੋਈ
+    ਥਾਂ ਖਾਲੀ ਨਹੀਂ ਅਤੇ ਜੋ ਕਦੇ ਮੁੱਕਦਾ ਨਹੀਂ; ਰਸਮੀ ਤੌਰ 'ਤੇ, ਫਲਨ
+    $s\colon \PosInt \to A$ (ਦੇਖੋ \olref[sfr][set][imp]{sec})}}
+
+\newglossaryentry{ps} {
+  name=ਘਾਤ ਸਮੂਹ,
+  symbol = {\ensuremath{\Pow{A}}},
+  description={ਉਹ ਸਮੂਹ ਜਿਸ ਵਿੱਚ ਸਮੂਹ~$A$ ਦੇ ਸਾਰੇ \glspl{subset} ਹਨ,
+    $\Pow{A} = \Setabs{x}{x \subseteq A}$ (ਦੇਖੋ
+    \olref[sfr][set][sub]{sec})} }
+
+\newglossaryentry{union} {
+  name=ਸੰਘ,
+  symbol = {\ensuremath{A \cup B}},
+  description={ਸਮੂਹਾਂ $A$ ਅਤੇ $B$ ਦੇ ਸਾਰੇ {ਤੱਤਾਂ} ਦਾ ਇਕੱਠਾ ਸਮੂਹ:
+    $A
+    \cup B = \Setabs{x}{x \in A \lor x\in B}$ (ਦੇਖੋ
+    \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{intersection} {
+  name=ਕਾਟ,
+  symbol = {\ensuremath{A \cap B}},
+  description={ਉਹਨਾਂ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਦਾ ਸਮੂਹ ਜੋ $A$ ਦੇ ਵੀ
+    {ਤੱਤ} ਹਨ ਅਤੇ~$B$ ਦੇ ਵੀ:
+    $A \cap B = \Setabs{x}{x \in A \land x\in B}$ (ਦੇਖੋ
+    \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{difference} {
+  name=ਸਮੂਹਾਂ ਦਾ ਅੰਤਰ,
+  symbol = {\ensuremath{A \setminus B}},
+  description={ਸਮੂਹ $A$ ਦੇ ਉਹਨਾਂ ਸਾਰੇ {ਤੱਤਾਂ} ਦਾ ਸਮੂਹ ਜੋ~$B$ ਦੇ
+    {ਤੱਤ} ਨਹੀਂ ਹਨ: $A \setminus B = \Setabs{x}{x \in A \text{ ਅਤੇ }
+    x \notin B}$ (ਦੇਖੋ \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{disjoint}{
+  name=ਨਾ-ਜੁੜੇ,
+  description={ਅਜਿਹੇ ਦੋ ਸਮੂਹ ਜਿਹਨਾਂ ਦਾ ਕੋਈ {ਤੱਤ} ਸਾਂਝਾ ਨਹੀਂ
+    (ਦੇਖੋ \olref[sfr][set][uni]{sec})}}
+
+\newglossaryentry{composition} {
+  name=ਸੰਯੋਜਨ,
+  symbol = {\ensuremath{g \circ f}},
+  description={ਫਲਨਾਂ $f$ ਅਤੇ $g$ ਨੂੰ ``ਲੜੀ ਵਾਂਗ ਜੋੜਨ'' ਨਾਲ
+    ਮਿਲਦਾ ਫਲਨ; $(g \circ f)(x) = g(f(x))$ (ਦੇਖੋ
+    \olref[sfr][fun][cmp]{sec})} }
+
+\newglossaryentry{function} {
+  name=ਫਲਨ,
+  symbol = {\ensuremath{f \colon A \to B}},
+  description={ਮੈਪਿੰਗ ਜੋ \gls{fdomain}~$A$ ਦੇ ਹਰੇਕ ਤੱਤ ਨੂੰ
+    ਸਹਿ-ਪ੍ਰਾਂਤ~$B$ ਦੇ ਇੱਕ ਤੱਤ ਨਾਲ ਜੋੜਦੀ ਹੈ
+    (ਦੇਖੋ \olref[sfr][fun][bas]{sec})} }
+
+\newglossaryentry{fdomain} {
+  name = {ਫਲਨ ਦੀ ਪ੍ਰਾਂਤ},
+  symbol = {\ensuremath{\dom{f}}},
+  description = {ਉਹਨਾਂ ਚੀਜ਼ਾਂ ਦਾ ਸਮੂਹ ਜਿਹਨਾਂ 'ਤੇ (ਅੰਸ਼ਕ) ਫਲਨ
+    ਦਾ ਮੁੱਲ ਹੈ (ਦੇਖੋ \olref[sfr][fun][bas]{sec})}}
+
+\newglossaryentry{range}{
+  name = ਵਿਸਥਾਰ,
+  symbol = {\ensuremath{\ran{f}}},
+  description = {ਸਹਿ-ਪ੍ਰਾਂਤ ਦਾ ਉਹ ਉਪ-ਸਮੂਹ ਜਿਸਦੇ ਤੱਤ ਅਸਲ
+    ਵਿੱਚ ਫਲਨ $f$ ਦੇ ਆਊਟਪੁੱਟ ਵਜੋਂ ਮਿਲਦੇ ਹਨ;
+    $\ran{f} = \Setabs{y \in B}{f(x) = y \text{ ਘੱਟੋ-ਘੱਟ ਇੱਕ $x \in
+        A$ ਲਈ}}$ (ਦੇਖੋ \olref[sfr][fun][bas]{sec})}}
+
+\newglossaryentry{graph} {
+  name=ਫਲਨ ਦਾ ਆਲੇਖ,
+  description={ਜੇਕਰ $f\colon A \pto B$, ਤਾਂ ਉਹ ਸੰਬੰਧ
+    $R_f \subseteq A \times B$ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ $R_f
+    = \Setabs{\tuple{x,y}}{f(x) = y}$ ਹੈ
+    (ਦੇਖੋ \olref[sfr][fun][rel]{sec})} }
+
+\newglossaryentry{inverse} {
+  name=ਉਲਟ ਫਲਨ,
+  description={ਜੇਕਰ ਫਲਨ $f\colon A \to B$ ਇੱਕ \gls{bijection} ਹੈ,
+    ਤਾਂ $f^{-1} \colon
+    B \to A$ ਉਹ ਫਲਨ ਹੈ ਜਿਸ ਲਈ $f^-1(y) =$ ਉਹ ਇੱਕੋ ਇੱਕ $x \in
+    A$ ਹੈ ਜਿਸ ਲਈ $f(x) = y$ ਹੋਵੇ
+    (ਦੇਖੋ \olref[sfr][fun][inv]{sec})।} }
+
+\newglossaryentry{pf} {
+  name=ਅੰਸ਼ਕ ਫਲਨ,
+    symbol = {\ensuremath{f \colon A \pto B}},
+  description={ਅੰਸ਼ਕ ਫਲਨ (partial function) ਉਹ ਮੈਪਿੰਗ ਹੈ ਜੋ
+    ਸਮੂਹ~$A$ ਦੇ ਹਰੇਕ {ਤੱਤ} ਨੂੰ ਸਮੂਹ~$B$ ਦੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ
+    {ਤੱਤ} ਨਾਲ ਜੋੜਦੀ ਹੈ। ਜੇਕਰ ਫਲਨ $f$, ਤੱਤ $x \in A$ ਨੂੰ
+    ਸਮੂਹ~$B$ ਦਾ ਇੱਕ ਤੱਤ ਦਿੰਦਾ ਹੈ, ਤਾਂ $f(x)$ ਦਾ ਮੁੱਲ ਹੈ; ਨਹੀਂ
+    ਤਾਂ ਮੁੱਲ ਨਹੀਂ ਹੈ (ਦੇਖੋ \olref[sfr][fun][par]{sec})।} }
+
+\newglossaryentry{tc} {
+  name=ਸਕਰਮਕ ਕਲੋਜ਼ਰ,
+  symbol = {\ensuremath{R^+}},
+  description={ਸਭ ਤੋਂ ਛੋਟਾ \gls{transitive} ਸੰਬੰਧ ਜਿਸ ਵਿੱਚ
+    ਸੰਬੰਧ~$R$ ਸ਼ਾਮਲ ਹੈ (ਦੇਖੋ \olref[sfr][rel][ops]{sec})} }
+
+\newglossaryentry{ir} {
+  name=ਉਲਟ ਸੰਬੰਧ,
+  symbol = {\ensuremath{R^{-1}}},
+  description={ਸੰਬੰਧ $R$ ਨੂੰ ``ਪੁੱਠਾ ਕਰਕੇ'' ਮਿਲਿਆ ਸੰਬੰਧ; $R^{-1} =
+    \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$
+    (ਦੇਖੋ \olref[sfr][rel][ops]{sec})} }
+
+\newglossaryentry{preorder} {
+  name=ਪੂਰਵ-ਕ੍ਰਮ,
+  description={ਇੱਕ \gls{reflexive} ਅਤੇ \gls{transitive} ਸੰਬੰਧ
+    (ਦੇਖੋ \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{po} {
+  name=ਅੰਸ਼ਕ ਕ੍ਰਮ,
+  description={ਇੱਕ \gls{reflexive}, \gls{anti-symmetric} ਅਤੇ
+    \gls{transitive} ਸੰਬੰਧ (ਦੇਖੋ \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{to} {
+  name=ਪੂਰਾ ਕ੍ਰਮ,
+  description={ਦੇਖੋ \gls{lo}}}
+
+\newglossaryentry{irreflexive} {
+  name=ਅ-ਨਿੱਜਵਾਚਕ,
+  description={ਸੰਬੰਧ $R$ ਅ-ਨਿੱਜਵਾਚਕ (irreflexive) ਹੈ ਜੇਕਰ
+    ਅਜਿਹਾ ਕੋਈ $x \in A$ ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ $Rxx$ ਸੱਚ ਹੋਵੇ
+    (ਦੇਖੋ \olref[sfr][rel][ord]{sec})।} }
+
+\newglossaryentry{asymmetric} {
+  name=ਇੱਕ-ਤਰਫ਼ਾ,
+  description={ਸੰਬੰਧ $R$ ਇੱਕ-ਤਰਫ਼ਾ (asymmetric) ਹੈ ਜੇਕਰ
+    ਅਜਿਹਾ ਕੋਈ ਜੋੜਾ $x,y\in A$ ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ $Rxy$ ਅਤੇ $Ryx$
+    ਦੋਵੇਂ ਸੱਚ ਹੋਣ (ਦੇਖੋ \olref[sfr][rel][ord]{sec})।} }
+
+\newglossaryentry{so} {
+  name=ਸਖ਼ਤ ਕ੍ਰਮ,
+  description={ਇੱਕ \gls{irreflexive}, \gls{asymmetric} ਅਤੇ
+    \gls{transitive} ਸੰਬੰਧ (ਦੇਖੋ \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{slo} {
+  name=ਸਖ਼ਤ ਰੇਖੀ ਕ੍ਰਮ,
+  description={ਇੱਕ ਕਨੈਕਟਡ \gls{so} (ਦੇਖੋ
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{lo} {
+  name=ਰੇਖੀ ਕ੍ਰਮ,
+  description={ਇੱਕ ਕਨੈਕਟਡ \gls{po} (ਦੇਖੋ
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{br} {
+  name=ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ,
+  description={ਸਮੂਹ~$A^{2}$ ਦਾ ਉਪ-ਸਮੂਹ;
+    $\tuple{x, y} \in R$ ਨੂੰ ਅਸੀਂ $Rxy$ (ਜਾਂ $xRy$) ਲਿਖਦੇ ਹਾਂ
+    (ਦੇਖੋ \olref[sfr][rel][set]{sec})।} }
+
+\newglossaryentry{reflexive} {
+  name=ਨਿੱਜਵਾਚਕ,
+  description={ਸੰਬੰਧ $R$ ਨਿੱਜਵਾਚਕ (reflexive) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+    ਜੇਕਰ ਹਰੇਕ $x \in A$ ਲਈ $Rxx$ ਸੱਚ ਹੋਵੇ
+    (ਦੇਖੋ \olref[sfr][rel][prp]{sec})।} }
+
+\newglossaryentry{transitive} {
+  name=ਸਕਰਮਕ,
+  description={ਸੰਬੰਧ $R$ ਸਕਰਮਕ (transitive) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+    ਜੇਕਰ $Rxy$ ਅਤੇ $Ryz$ ਦੋਵੇਂ ਸੱਚ ਹੋਣ 'ਤੇ ਹਮੇਸ਼ਾ $Rxz$ ਵੀ ਸੱਚ ਹੋਵੇ
+    (ਦੇਖੋ \olref[sfr][rel][prp]{sec})।} }
+
+\newglossaryentry{anti-symmetric} {
+  name=ਪ੍ਰਤਿ-ਸਮਮਿਤਈ,
+  description={ਸੰਬੰਧ $R$ ਪ੍ਰਤਿ-ਸਮਮਿਤਈ (anti-symmetric) ਹੈ ਜੇਕਰ ਅਤੇ
+    ਕੇਵਲ ਜੇਕਰ $Rxy$ ਅਤੇ $Ryx$ ਦੋਵੇਂ ਸੱਚ ਹੋਣ 'ਤੇ ਹਮੇਸ਼ਾ $x=y$
+    ਹੋਵੇ। ਭਾਵ, ਜੇਕਰ $x\neq y$, ਤਾਂ ਜਾਂ $Rxy$ ਸੱਚ ਨਹੀਂ ਹੈ ਜਾਂ
+    $Ryx$ ਸੱਚ ਨਹੀਂ ਹੈ (ਦੇਖੋ \olref[sfr][rel][prp]{sec})।} }
+
+\newglossaryentry{connected} {
+  name=ਕਨੈਕਟਡ,
+  description={ਸੰਬੰਧ $R$ ਕਨੈਕਟਡ (connected) ਹੈ ਜੇਕਰ ਹਰੇਕ ਜੋੜੇ
+    $x, y\in A$ ਲਈ ਜਿਸ ਵਿੱਚ $x \neq y$, ਜਾਂ ਤਾਂ $Rxy$ ਜਾਂ~$Ryx$
+    ਸੱਚ ਹੋਵੇ (ਦੇਖੋ \olref[sfr][rel][prp]{sec})।} }
+
+\newglossaryentry{er} {
+  name={ਸਮਤੁੱਲ ਸੰਬੰਧ},
+  description={ਇੱਕ ਨਿੱਜਵਾਚਕ, ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਸੰਬੰਧ
+    (ਦੇਖੋ \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{sf} {
+  name={ਔਨਟੂ},
+  description={ਫਲਨ $f \colon A \to B$ {ਔਨਟੂ} (surjective) ਹੈ
+    ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਫਲਨ~$f$ ਦਾ ਵਿਸਥਾਰ ਪੂਰਾ ਸਮੂਹ~$B$ ਹੈ।
+    ਭਾਵ, ਹਰੇਕ $y \in B$ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ $x \in A$ ਹੈ ਜਿਸ
+    ਲਈ~$f(x) = y$ (ਦੇਖੋ \olref[sfr][fun][kin]{sec})।} }
+
+\newglossaryentry{if} {
+  name={ਇੱਕ-ਇੱਕ},
+  description={ਫਲਨ $f \colon A \to B$ {ਇੱਕ-ਇੱਕ} (injective) ਹੈ
+    ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ $y \in B$ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ
+    $x \in A$ ਹੋਵੇ ਜਿਸ ਲਈ~$f(x) =
+    y$। ਭਾਵ, ਜਦੋਂ ਵੀ $x \neq x'$ ਹੋਵੇ, ਤਾਂ $f(x) \neq f(x')$
+    (ਦੇਖੋ \olref[sfr][fun][kin]{sec})।} }
+
+\newglossaryentry{bijection} {
+  name={ਬਾਈਜੈਕਟਿਵ ਫਲਨ},
+  description={ਅਜਿਹਾ ਫਲਨ ਜੋ {ਔਨਟੂ} ਵੀ ਹੋਵੇ ਅਤੇ {ਇੱਕ-ਇੱਕ} ਵੀ
+    (ਦੇਖੋ \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{enumeration} {
+  name=ਸੂਚੀ,
+  description={ਸਮੂਹ~$A$ ਦੇ ਸਾਰੇ {ਤੱਤਾਂ} ਦੀ ਸੂਚੀ, ਜੋ ਅਨੰਤ ਵੀ ਹੋ
+    ਸਕਦੀ ਹੈ; ਰਸਮੀ ਤੌਰ 'ਤੇ, ਔਨਟੂ ਫਲਨ $f\colon \Nat \to A$
+    (ਦੇਖੋ \olref[sfr][siz][enm]{sec})} }
+
+\newglossaryentry{equinumerous} {
+  name=ਬਰਾਬਰ ਆਕਾਰ ਵਾਲਾ,
+  description={ਸਮੂਹ $A$ ਅਤੇ $B$ ਬਰਾਬਰ ਆਕਾਰ ਵਾਲੇ (equinumerous)
+    ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $A$ ਤੋਂ $B$ ਵੱਲ ਇੱਕ ਪੂਰਾ ਬਾਈਜੈਕਟਿਵ
+    ਫਲਨ ਹੋਵੇ (ਦੇਖੋ \olref[sfr][siz][equ]{sec})।} }
+
+\newglossaryentry{finitely satisfiable} {
+  name={ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ},
+  description={ਸਮੂਹ $\Gamma$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ
+    ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ
+    $\Gamma_0 \subseteq \Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ
+    (ਦੇਖੋ \olref[fol][com][com]{sec})।} }
+
+\newglossaryentry{mcs} {
+  name=ਪੂਰਨ ਅਤੇ ਅਵਿਰੋਧੀ ਸਮੂਹ,
+  description={ਵਾਕਾਂ ਦਾ ਸਮੂਹ ਪੂਰਨ ਅਤੇ ਅਵਿਰੋਧੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+    ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ: ਸਮੂਹ ਅਵਿਰੋਧੀ ਹੋਵੇ, ਅਤੇ
+    ਹਰੇਕ {ਵਾਕ}~$!A$ ਲਈ ਜਾਂ ਤਾਂ ਵਾਕ $!A$ ਜਾਂ ਉਸਦਾ ਖੰਡਨ $\lnot !A$
+    ਉਸ ਸਮੂਹ ਵਿੱਚ ਹੋਵੇ (ਦੇਖੋ \olref[fol][com][ccs]{sec})।} }
+
+\newglossaryentry{mos} {
+  name=ਮਾਡਲ,
+  description={ਜਿਸ {ਬਣਤਰ} ਵਿੱਚ ਸਮੂਹ~$\Gamma$ ਦਾ ਹਰੇਕ {ਵਾਕ} ਸੱਚ
+    ਹੋਵੇ, ਉਹ~$\Gamma$ ਦਾ ਮਾਡਲ (model) ਹੈ
+    (ਦੇਖੋ \olref[fol][mat][exs]{sec})।} }
+
+\newglossaryentry{closed} {
+  name=ਬੰਦ,
+  description={ਵਾਕਾਂ ਦਾ ਸਮੂਹ~$\Gamma$ ਬੰਦ (closed) ਹੈ ਜੇਕਰ ਅਤੇ
+    ਕੇਵਲ ਜੇਕਰ $\Gamma \Entails !A$ ਹੋਣ 'ਤੇ ਹਮੇਸ਼ਾ $!A \in \Gamma$
+    ਹੋਵੇ। ਸਮੂਹ $\Setabs{!A}{\Gamma \Entails !A}$,
+    ਸਮੂਹ~$\Gamma$ ਦਾ ਕਲੋਜ਼ਰ (closure) ਹੈ
+    (ਦੇਖੋ \olref[fol][mat][int]{sec})।} }
+
+\newglossaryentry{derivability} {
+  name=ਕੱਢਿਆ ਜਾ ਸਕਣਾ,
+  symbol = {\ensuremath{\Gamma \Proves !A}},
+  description={ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ ਜੇਕਰ \gls{sequent}
+    $\Gamma_0 \Sequent !A$ ਦਾ \gls{derivation} ਹੋਵੇ, ਤਾਂ ਵਾਕ
+    $!A$, ਸਮੂਹ~$\Gamma$ ਤੋਂ {ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ} (derivable)।
+    ਇੱਥੇ $\Gamma_0 \subseteq \Gamma$ ਹੈ, ਅਤੇ ਖੱਬਾ ਹਿੱਸਾ
+    ਸਮੂਹ~$\Gamma$ ਦੇ ਵਾਕਾਂ ਦਾ ਇੱਕ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਹੈ
+    (ਦੇਖੋ \olref[fol][seq][ptn]{sec})। ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ ਜੇਕਰ
+    ਕੋਈ {ਨਿਗਮਨ} ਹੋਵੇ ਜਿਸਦਾ {ਆਖ਼ਰੀ ਫ਼ਾਰਮੂਲਾ}~$!A$ ਹੈ ਅਤੇ ਜਿਸਦੀ
+    ਹਰੇਕ ਪਰਿਕਲਪਨਾ ਜਾਂ ਤਾਂ {ਨਿਪਟਾਈ ਹੋਈ} ਹੈ ਜਾਂ ਸਮੂਹ~$\Gamma$
+    ਵਿੱਚ ਹੈ, ਤਾਂ $!A$, ਸਮੂਹ~$\Gamma$ ਤੋਂ {ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ}
+    (ਦੇਖੋ \olref[fol][ntd][ptn]{sec})।} }
+
+\newglossaryentry{theorem} {
+  name={ਥਿਊਰਮ},
+  symbol = {\ensuremath{\Proves !A}},
+  description={ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ ਜੇਕਰ ਸੀਕਵੈਂਟ $\Sequent !A$
+    ਦਾ {ਨਿਗਮਨ} ਹੋਵੇ, ਤਾਂ {ਫ਼ਾਰਮੂਲਾ}~$!A$ (ਤਰਕ ਦੀ) ਥਿਊਰਮ ਹੈ
+    (ਦੇਖੋ \olref[fol][seq][ptn]{sec})। ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ ਜੇਕਰ
+    {ਫ਼ਾਰਮੂਲੇ}~$!A$ ਦਾ ਅਜਿਹਾ {ਨਿਗਮਨ} ਹੋਵੇ ਜਿਸਦੀ ਹਰੇਕ ਪਰਿਕਲਪਨਾ
+    \gls{discharged} ਹੈ, ਤਾਂ ਉਹ ਫ਼ਾਰਮੂਲਾ ਥਿਊਰਮ ਹੈ (ਦੇਖੋ
+    \olref[fol][ntd][ptn]{sec})। ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ
+    ਅਸੀਂ ਇਹ ਵੀ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $!A$, ਸਿਧਾਂਤ~$\Gamma$ ਦੀ ਥਿਊਰਮ ਹੈ।} }
+
+\newglossaryentry{consistent} {
+  name=ਅਵਿਰੋਧੀ,
+  description={ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ ਵਾਕਾਂ ਦਾ ਸਮੂਹ~$\Gamma$
+    ਅਵਿਰੋਧੀ (consistent) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹੇ ਕਿਸੇ
+    ਸੀਕਵੈਂਟ $\Gamma_0 \Sequent \quad$ ਦਾ \gls{derivation}
+    ਨਾ ਹੋਵੇ ਜਿਸ ਲਈ $\Gamma_0 \subseteq \Gamma$ ਹੈ
+    (ਦੇਖੋ \olref[fol][seq][ptn]{sec})। ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ
+    ਸਮੂਹ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\Gamma \Proves/ \lfalse$ (ਦੇਖੋ \olref[fol][ntd][ptn]{sec})।
+    ਜੇਕਰ $\Gamma$ ਅਵਿਰੋਧੀ ਨਹੀਂ ਹੈ, ਤਾਂ ਉਹ ਸਵੈ-ਵਿਰੋਧੀ
+    (inconsistent) ਹੈ।} }
+
+\newglossaryentry{inconsistent} {
+  name=ਸਵੈ-ਵਿਰੋਧੀ,
+  description = {ਦੇਖੋ \gls{consistent}}}
+
+\newglossaryentry{derivation} {
+  name=ਨਿਗਮਨ,
+  description={ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ ਸੀਕਵੈਂਟਾਂ ਦਾ ਇੱਕ ਰੁੱਖ,
+    ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਸੀਕਵੈਂਟ ਜਾਂ ਤਾਂ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੈ ਜਾਂ ਆਪਣੇ
+    ਠੀਕ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟਾਂ ਤੋਂ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਰਾਹੀਂ
+    ਮਿਲਦਾ ਹੈ (ਦੇਖੋ \olref[fol][seq][rul]{sec})। ਕੁਦਰਤੀ ਨਿਗਮਨ
+    ਵਿੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦਾ ਇੱਕ ਰੁੱਖ, ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਫ਼ਾਰਮੂਲਾ ਜਾਂ ਤਾਂ
+    ਪਰਿਕਲਪਨਾ ਹੈ ਜਾਂ ਆਪਣੇ ਠੀਕ ਉੱਪਰਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਤੋਂ ਸਿੱਟਾ ਕੱਢਣ
+    ਦੇ ਕਿਸੇ ਨਿਯਮ ਰਾਹੀਂ ਮਿਲਦਾ ਹੈ (ਦੇਖੋ \olref[fol][ntd][rul]{sec})।} }
+
+\newglossaryentry{eigenvariable}{
+  name = ਆਈਗਨ-ਚਲ,
+  description = {ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਵਿੱਚ $\LeftR{\lexists}$ ਜਾਂ
+    $\RightR{\lforall}$ ਦੇ ਕਦਮ ਦੇ ਕਿਸੇ ਅਧਾਰ ਵਿੱਚ ਆਉਂਦਾ ਇੱਕ
+    ਖ਼ਾਸ ਅਚਲ-ਚਿੰਨ੍ਹ, ਜੋ ਸਿੱਟੇ ਵਿੱਚ ਨਹੀਂ ਆ ਸਕਦਾ
+    (ਦੇਖੋ \olref[fol][seq][rul]{sec})। ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ
+    $\Elim{\lexists}$ ਜਾਂ $\Intro{\lforall}$ ਦੇ ਕਦਮ ਦੇ ਕਿਸੇ
+    ਅਧਾਰ ਵਿੱਚ ਆਉਂਦਾ ਇੱਕ ਖ਼ਾਸ ਅਚਲ-ਚਿੰਨ੍ਹ, ਜੋ ਨਾ ਤਾਂ ਸਿੱਟੇ ਵਿੱਚ
+    ਆ ਸਕਦਾ ਹੈ, ਨਾ ਕਿਸੇ \gls{undischarged} ਪਰਿਕਲਪਨਾ ਵਿੱਚ
+    (ਦੇਖੋ \olref[fol][ntd][rul]{sec})।}}
+
+\newglossaryentry{discharged}{
+  name = {ਨਿਪਟਾਈ ਹੋਈ},
+  description = {ਕਿਸੇ !![obl]{derivation} ਵਿੱਚ ਇੱਕ \gls{assumption}
+    ਨੂੰ ਉਸਦੇ ਹੇਠਲੇ ਕਿਸੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਨਾਲ ਨਿਪਟਾਇਆ ਜਾ
+    ਸਕਦਾ ਹੈ (ਫਿਰ ਨਿਯਮ ਅਤੇ ਪਰਿਕਲਪਨਾ ਨੂੰ ਮੇਲ ਖਾਂਦੇ ਲੇਬਲ ਦਿੰਦੇ
+    ਹਾਂ, ਜਿਵੇਂ $[!A]^2$)। ਜੇਕਰ ਪਰਿਕਲਪਨਾ ਨਿਪਟਾਈ ਨਾ ਜਾਵੇ, ਤਾਂ
+    ਉਸਨੂੰ ਚਾਲੂ (undischarged) ਕਹਿੰਦੇ ਹਨ
+    (ਦੇਖੋ \olref[fol][ntd][rul]{sec})।}}
+
+\newglossaryentry{undischarged}{
+  name = {ਚਾਲੂ},
+  description = {ਦੇਖੋ \gls{discharged}}}
+
+\newglossaryentry{assumption}{
+  name = {ਪਰਿਕਲਪਨਾ},
+  description = {ਕਿਸੇ !![obl]{derivation} ਵਿੱਚ ਸਭ ਤੋਂ ਉੱਪਰ ਆਉਣ
+    ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ, ਜਿਸਨੂੰ ਸ਼ੁਰੂਆਤੀ ਫ਼ਾਰਮੂਲਾ ਵੀ ਕਹਿੰਦੇ ਹਨ।
+    ਪਰਿਕਲਪਨਾ \gls{discharged} ਹੋ ਸਕਦੀ ਹੈ ਜਾਂ ਚਾਲੂ
+    (ਦੇਖੋ \olref[fol][ntd][rul]{sec})।}}
+
+\newglossaryentry{soundness} {
+  name=ਭਰੋਸੇਯੋਗਤਾ,
+  description={!!{derivation} ਪ੍ਰਣਾਲੀ ਦਾ ਇੱਕ ਗੁਣ: ਜੇਕਰ
+    $\Gamma \Proves !A$ ਹੋਣ 'ਤੇ ਹਮੇਸ਼ਾ $\Gamma \Entails !A$ ਹੋਵੇ,
+    ਤਾਂ ਪ੍ਰਣਾਲੀ ਭਰੋਸੇਯੋਗ (sound) ਹੈ (ਦੇਖੋ \olref[fol][seq][sou]{sec}
+    ਅਤੇ \olref[fol][ntd][sou]{sec})।} }
+
+\newglossaryentry{sequent}{
+  name=ਸੀਕਵੈਂਟ,
+  description = {$\Gamma \Sequent \Delta$ ਦੀ ਸ਼ਕਲ ਦਾ ਵਿਅੰਜਕ,
+    ਜਿਸ ਵਿੱਚ $\Gamma$ ਅਤੇ $\Delta$ ਵਾਕਾਂ ਦੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਹਨ
+    (ਦੇਖੋ \olref[fol][seq][rul]{sec})} }
+
+
+\newglossaryentry{sentence} {
+  name=ਵਾਕ,
+  description={ਅਜਿਹਾ {ਫ਼ਾਰਮੂਲਾ} ਜਿਸ ਵਿੱਚ ਕੋਈ \gls{free} ਚਲ ਨਾ
+    ਹੋਵੇ। (ਦੇਖੋ \olref[fol][syn][fvs]{sec})} }
+
+\newglossaryentry{variable assignment} {
+  name=ਚਲ-ਨਿਯੁਕਤੀ, plural={ਚਲ-ਨਿਯੁਕਤੀਆਂ},
+  description={ਅਜਿਹਾ \gls{function} ਜੋ ਹਰੇਕ {ਚਲ} ਨੂੰ
+    ਪ੍ਰਾਂਤ~$\Domain M$ ਦਾ ਇੱਕ ਤੱਤ ਦਿੰਦਾ ਹੈ
+    (ਦੇਖੋ \olref[fol][syn][sat]{sec})} }
+
+\newglossaryentry{$x$-variant} {
+  name=$x$-ਰੂਪ,
+  sort={x-variant},
+  description={ਦੋ \glspl{variable assignment}, $x$-ਰੂਪ ਹਨ, ਭਾਵ
+    $s \sim_x
+    s'$, ਜੇਕਰ ਉਹ ਵੱਧ ਤੋਂ ਵੱਧ ਉਸ ਮੁੱਲ ਵਿੱਚ ਵੱਖਰੀਆਂ ਹੋਣ ਜੋ ਉਹ
+    ਚਲ~$x$ ਨੂੰ ਦਿੰਦੀਆਂ ਹਨ (ਦੇਖੋ \olref[fol][syn][sat]{sec})।} }
+
+\newglossaryentry{valid} {
+  name=ਵੈਧ,
+  symbol = {\ensuremath{\Entails !A}},
+  description={ਵਾਕ $!A$ \emph{ਵੈਧ} (valid) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ
+    ਜੇਕਰ ਹਰੇਕ \gls{structure}~$\Struct M$ ਲਈ $\Sat{M}{!A}$ ਹੋਵੇ
+    (ਦੇਖੋ \olref[fol][syn][sem]{sec})।} }
+
+\newglossaryentry{entailment} {
+  name=ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣਾ,
+  symbol = {\ensuremath{\Gamma \Entails !A}},
+  description={ਵਾਕ~$!A$, ਵਾਕਾਂ ਦੇ ਸਮੂਹ~$\Gamma$ ਦਾ ਤਾਰਕਿਕ
+    ਨਤੀਜਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{\Gamma}$ ਵਾਲੀ ਹਰੇਕ
+    \gls{structure}~$\Struct M$ ਲਈ $\Sat{M}{!A}$ ਹੋਵੇ
+    (ਦੇਖੋ \olref[fol][syn][sem]{sec})।} }
+
+\newglossaryentry{satisfiable} {
+  name=ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ,
+  description={ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ \gls{structure}~$\Struct M$
+    ਲਈ $\Sat{M}{\Gamma}$ ਹੋਵੇ, ਤਾਂ ਵਾਕਾਂ ਦਾ ਸਮੂਹ~$\Gamma$
+    ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ (satisfiable); ਨਹੀਂ ਤਾਂ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ
+    ਸਕਦਾ (ਦੇਖੋ \olref[fol][syn][sem]{sec})।} }
+
+\newglossaryentry{cs} {
+    name=ਨਾਵਾਂ ਵਾਲੀ,
+    description={ਅਜਿਹੀ \gls{structure} ਜਿਸਦੀ ਪ੍ਰਾਂਤ ਦਾ ਹਰੇਕ
+      ਤੱਤ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਬੰਦ ਪਦ ਦਾ {ਮੁੱਲ} ਹੋਵੇ
+      (ਦੇਖੋ \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{subformula} {
+  name={ਉਪ-ਫ਼ਾਰਮੂਲਾ},
+  description={ਫ਼ਾਰਮੂਲੇ ਦਾ ਉਹ ਹਿੱਸਾ ਜੋ ਆਪ ਵੀ ਇੱਕ ਫ਼ਾਰਮੂਲਾ ਹੈ
+    (ਦੇਖੋ \olref[fol][syn][sbf]{sec})} }
+
+\newglossaryentry{free for} {
+  name=ਕਿਸੇ ਚਲ ਲਈ ਮੁਕਤ,
+  description={ਪਦ~$t$, ਫ਼ਾਰਮੂਲੇ $!A$ ਵਿੱਚ ਚਲ $x$ ਲਈ {ਮੁਕਤ}
+    (free for) ਹੈ ਜੇਕਰ $!A$ ਵਿੱਚ ਚਲ~$x$ ਦੀਆਂ \gls{free}
+    ਥਾਵਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਅਜਿਹੇ ਪਰਿਮਾਣਵਾਚਕ ਦੇ ਘੇਰੇ ਵਿੱਚ ਨਾ
+    ਆਵੇ ਜੋ ਪਦ~$t$ ਦੇ ਕਿਸੇ ਚਲ ਨੂੰ ਬੰਨ੍ਹਦਾ ਹੈ
+    (ਦੇਖੋ \olref[fol][syn][sub]{sec})।} }
+
+\newglossaryentry{church-turing thesis} {
+  name=ਚਰਚ–ਟਿਊਰਿੰਗ ਥੀਸਿਸ,
+  description={ਇਹ ਥੀਸਿਸ ਕਹਿੰਦਾ ਹੈ ਕਿ ਜੋ ਕੁਝ ਪੱਕੇ ਤਰੀਕੇ ਨਾਲ ਕੰਪਿਊਟ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ, ਉਹ ਟਿਊਰਿੰਗ-ਕੰਪਿਊਟੇਬਲ ਹੈ
+    (ਦੇਖੋ \olref[tur][mac][ctt]{sec})।} }
+
+\newglossaryentry{completeness} {
+  name=ਪੂਰਨਤਾ,
+  description={!!{derivation} ਪ੍ਰਣਾਲੀ ਦਾ ਇੱਕ ਗੁਣ। ਜੇਕਰ ਸਮੂਹ
+    $\Gamma$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਵਾਕ $!A$ ਹੋਣ 'ਤੇ ਹਮੇਸ਼ਾ ਅਜਿਹਾ
+    {ਨਿਗਮਨ} ਵੀ ਹੋਵੇ ਜੋ $\Gamma \Proves !A$ ਸਿੱਧ ਕਰੇ, ਤਾਂ
+    ਪ੍ਰਣਾਲੀ ਪੂਰਨ ਹੈ। ਇਹੋ ਗੱਲ ਇਉਂ ਵੀ ਕਹਿ ਸਕਦੇ ਹਾਂ: ਪ੍ਰਣਾਲੀ
+    ਪੂਰਨ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਵਾਕਾਂ ਦਾ ਹਰੇਕ \gls{consistent}
+    ਸਮੂਹ \gls{satisfiable} ਹੈ (ਦੇਖੋ \olref[fol][com][int]{sec})।} }
+
+\newglossaryentry{formula} {
+  name={ਫ਼ਾਰਮੂਲਾ},
+  description={ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਵਿਅੰਜਕ ਜੋ
+    ਸੰਬੰਧ ਜਾਂ ਗੁਣ ਦੱਸਦੇ ਹਨ, ਜਾਂ ਸੱਚ ਜਾਂ ਝੂਠ ਹੁੰਦੇ ਹਨ
+    (ਦੇਖੋ \olref[fol][syn][frm]{sec})} }
+
+\newglossaryentry{structure} {
+  name={ਬਣਤਰ},
+  symbol = {\ensuremath{\Struct{M}}},
+  description={ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ ਦੀ ਇੱਕ ਅਰਥ-ਨਿਯੁਕਤੀ, ਜਿਸ ਵਿੱਚ
+    ਇੱਕ \gls{sdomain} ਅਤੇ ਭਾਸ਼ਾ ਦੇ ਅਚਲ-ਚਿੰਨ੍ਹਾਂ, ਵਿਧੇਅ-ਚਿੰਨ੍ਹਾਂ
+    ਅਤੇ ਫਲਨ-ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਦਿੱਤੇ ਅਰਥ ਹਨ
+    (ਦੇਖੋ \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{sdomain} {
+  name = {ਬਣਤਰ ਦੀ ਪ੍ਰਾਂਤ},
+  symbol = {\ensuremath{\Domain{M}}},
+  description = {ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ ਜਿਸ ਵਿੱਚੋਂ \gls{structure}
+    ਨਿਯੁਕਤੀਆਂ ਅਤੇ {ਚਲਾਂ} ਦੇ ਮੁੱਲ ਲੈਂਦੀ ਹੈ
+    (ਦੇਖੋ \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{halting problem} {
+  name=ਰੁਕਣ ਦਾ ਸਵਾਲ,
+  description={ਇਹ ਪਤਾ ਕਰਨ ਦਾ ਸਵਾਲ (ਕਿਸੇ ਵੀ $e$ ਅਤੇ $n$ ਲਈ) ਕਿ
+    ਇਨਪੁੱਟ ਵਿੱਚ~$n$ ਲਕੀਰਾਂ ਹੋਣ 'ਤੇ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M_e$ ਰੁਕਦੀ
+    ਹੈ ਜਾਂ ਨਹੀਂ (ਦੇਖੋ \olref[tur][und][hal]{sec})} }
+
+\newglossaryentry{bound} {
+  name=ਬੰਨ੍ਹੀ ਹੋਈ,
+  description={ਕਿਸੇ ਚਲ ਦੀ ਉਹ ਥਾਂ ਜੋ ਉਸੇ ਚਲ ਨੂੰ ਵਰਤਣ ਵਾਲੇ
+    ਪਰਿਮਾਣਵਾਚਕ ਦੇ ਘੇਰੇ ਵਿੱਚ ਆਉਂਦੀ ਹੈ
+    (ਦੇਖੋ \olref[fol][syn][fvs]{sec})}
+}
+
+\newglossaryentry{free} {
+  name=ਮੁਕਤ,
+    description={ਕਿਸੇ ਚਲ ਦੀ ਉਹ ਥਾਂ ਜੋ \gls{bound} ਨਹੀਂ ਹੈ
+    (ਦੇਖੋ \olref[fol][syn][fvs]{sec})}
+}
+
+\newglossaryentry{compactness theorem} {
+  name = {ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ},
+  description = {ਕਹਿੰਦੀ ਹੈ ਕਿ ਵਾਕਾਂ ਦਾ ਹਰੇਕ ਸਮੂਹ ਜਿਹੜਾ
+    \gls{finitely satisfiable} ਹੈ, ਉਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ
+    (ਦੇਖੋ \olref[fol][com][com]{sec})।}}
+
+\newglossaryentry{ls}{
+  name = {ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਦੀ ਥਿਊਰਮ},
+  description = {ਕਹਿੰਦੀ ਹੈ ਕਿ ਵਾਕਾਂ ਦਾ ਹਰੇਕ ਸਮੂਹ ਜਿਹੜਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਉਸਦਾ ਇੱਕ ਗਿਣਨਯੋਗ ਮਾਡਲ ਹੈ
+    (ਦੇਖੋ \olref[fol][com][dls]{sec})।}}
+
+\newglossaryentry{Church-Turing Theorem}{
+  name = {ਚਰਚ–ਟਿਊਰਿੰਗ ਦੀ ਥਿਊਰਮ},
+  description = {ਕਹਿੰਦੀ ਹੈ ਕਿ ਅਜਿਹੀ ਕੋਈ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਨਹੀਂ ਹੈ
+    ਜੋ ਫ਼ੈਸਲਾ ਕਰ ਸਕੇ ਕਿ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦਾ ਦਿੱਤਾ ਹੋਇਆ ਵਾਕ
+    \gls{valid} ਹੈ ਜਾਂ ਨਹੀਂ (ਦੇਖੋ \olref[tur][und][uns]{sec})।}}
+
+\newglossaryentry{decision problem}{
+  name = {ਫ਼ੈਸਲੇ ਦਾ ਸਵਾਲ},
+  description = {ਇਹ ਫ਼ੈਸਲਾ ਕਰਨ ਦਾ ਸਵਾਲ ਕਿ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦਾ
+    ਦਿੱਤਾ ਹੋਇਆ ਵਾਕ \gls{valid} ਹੈ ਜਾਂ ਨਹੀਂ (ਦੇਖੋ \gls{Church-Turing
+    Theorem})}}
+
+\newglossaryentry{completeness-theorem}{
+  name = {ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ},
+  description = {ਕਹਿੰਦੀ ਹੈ ਕਿ ਪਹਿਲੇ ਦਰਜੇ ਦਾ ਤਰਕ ਪੂਰਨ ਹੈ: ਵਾਕਾਂ
+    ਦਾ ਹਰੇਕ \gls{consistent} ਸਮੂਹ \gls{satisfiable} ਹੈ।}}
+
+

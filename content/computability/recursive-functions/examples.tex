@@ -1,0 +1,195 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{cmp}{rec}{exa}
+\olsection{ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
+
+
+ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਦੀਆਂ ਕੁਝ ਉਦਾਹਰਣਾਂ ਸਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਹਨ: ਜੋੜ ਅਤੇ
+ਗੁਣਾ ਦੇ ਫਲਨ~$\Add$ ਅਤੇ $\Mult$। ਤਤਸਮਕ ਫਲਨ $\fn{id}(x) = x$ ਮੁੱਢਲਾ
+ਰਿਕਰਸਿਵ ਹੈ, ਕਿਉਂਕਿ ਇਹ ਬੱਸ~$\Proj{1}{0}$ ਹੀ ਹੈ। ਅਚਲ ਫਲਨ $\fn{const}_n(x) = n$
+ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ, ਕਿਉਂਕਿ $\Zero$ ਅਤੇ $\Succ$ ਤੋਂ ਵਾਰ-ਵਾਰ ਸੰਯੋਜਨ ਕਰ ਕੇ
+ਇਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਇਹ ਉਦੋਂ ਕੰਮ ਆਉਂਦਾ ਹੈ ਜਦੋਂ ਅਸੀਂ ਮੁੱਢਲੀਆਂ
+ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਅਚਲ ਸੰਖਿਆਵਾਂ ਵਰਤਣੀਆਂ ਹੋਣ। ਜਿਵੇਂ, ਜੇ ਅਸੀਂ ਫਲਨ
+$f(x) = 2 \cdot x$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਹੋਵੇ, ਤਾਂ $\fn{const}_n(x)$ ਅਤੇ
+ਗੁਣਾ ਦੇ ਸੰਯੋਜਨ ਨਾਲ ਸਾਨੂੰ ਇਹ ਫਲਨ ਇਸ ਰੂਪ ਵਿੱਚ ਮਿਲ ਸਕਦਾ ਹੈ: $f(x) =
+\Mult(\fn{const}_2(x), \Proj{1}{0}(x))$। ਹੁਣ ਤੋਂ ਅਸੀਂ ਇਹ ਜੁਗਤ ਵਰਤਾਂਗੇ।
+
+\begin{prop}
+  ਘਾਤ ਦੇਣ ਵਾਲਾ ਫਲਨ $\fn{exp}(x, y) = x^y$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ $\fn{exp}$ ਦੀ ਮੁੱਢਲੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦੇ ਸਕਦੇ ਹਾਂ:
+\begin{align*}
+    \fn{exp}(x, 0) & = 1\\
+    \fn{exp}(x, y+1) & = \Mult(x, \fn{exp}(x,y)).
+    \intertext{ਠੀਕ-ਠੀਕ ਕਹੀਏ ਤਾਂ ਇਹ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਤੋਂ ਬਣੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਨਹੀਂ ਹੈ। ਪਰ ਰਸਮੀ ਰੂਪ ਇਹ ਹੈ:}
+    \fn{exp}(x, 0) & = f(x)\\
+    \fn{exp}(x, y+1) & = g(x, y, \fn{exp}(x,y)).
+    \intertext{ਇੱਥੇ:}
+    f(x) & = \Succ(\Zero(x)) = 1\\
+    g(x, y, z) & = \Mult(\Proj{3}{0}(x, y, z), \Proj{3}{2}(x, y, z)) = x \cdot z
+  \end{align*}
+  ਸੋ ਫਲਨਾਂ $f$ ਅਤੇ $g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਦੇ ਸੰਯੋਜਨ ਨਾਲ
+  ਮਿਲਦੀ ਹੈ।
+\end{proof}
+
+\begin{prop}
+  ਪਿਛਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ (predecessor function) $\fn{pred}(y)$, ਜਿਸਦੀ
+  ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ,
+\[
+  \fn{pred}(y) = \begin{cases}
+    0 & \text{ਜੇਕਰ $y=0$ ਹੋਵੇ}\\
+    y-1 & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+  \end{cases}
+  \]
+  ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ ਧਿਆਨ ਦਿਓ ਕਿ:
+\begin{align*}
+   \fn{pred}(0) & = 0 \text{ ਅਤੇ}\\
+   \fn{pred}(y+1) & = y.
+ \end{align*}
+ ਇਹ ਲਗਭਗ ਇੱਕ ਮੁੱਢਲੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਹੈ। ਠੀਕ-ਠੀਕ ਕਹੀਏ ਤਾਂ ਇਹ ਮੁੱਢਲੀ
+ ਰਿਕਰਸ਼ਨ ਨਾਲ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦੇ ਪੈਟਰਨ ਵਿੱਚ ਨਹੀਂ ਬੈਠਦੀ, ਕਿਉਂਕਿ ਉਸ ਪੈਟਰਨ ਲਈ
+ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਧੂ ਇਨਪੁੱਟ~$x$ ਚਾਹੀਦਾ ਹੈ। ਇਸ ਵਿੱਚ ਇੱਕ ਅਜੀਬ ਗੱਲ ਇਹ ਵੀ ਹੈ
+ ਕਿ $\fn{pred}(y+1)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਅਸੀਂ ਅਸਲ ਵਿੱਚ $\fn{pred}(y)$ ਵਰਤਦੇ
+ ਹੀ ਨਹੀਂ। ਪਰ ਅਸੀਂ ਪਹਿਲਾਂ $\fn{pred}'(x, y)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦੇ ਸਕਦੇ
+ ਹਾਂ:
+\begin{align*}
+   \fn{pred}'(x, 0) & = \Zero(x) = 0,\\
+   \fn{pred}'(x, y+1) & = \Proj{3}{1}(x, y, \fn{pred'}(x, y)) = y.
+ \end{align*}
+ਅਤੇ ਫਿਰ ਉਸ ਤੋਂ ਸੰਯੋਜਨ ਨਾਲ $\fn{pred}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ। ਉਦਾਹਰਣ ਵਜੋਂ,
+$\fn{pred}(x) = \fn{pred}'(\Zero(x), \Proj{1}{0}(x))$ ਲੈ ਸਕਦੇ ਹਾਂ।
+\end{proof}
+
+\begin{prop}
+  ਫ਼ੈਕਟੋਰੀਅਲ ਫਲਨ (factorial function) $\fn{fac}(x) = \fact{x} = 1 \cdot 2 \cdot 3
+  \cdot \dots \cdot x$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਇਸਦੀ ਮੁੱਢਲੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਸਾਫ਼ ਦਿਸਦੀ ਹੈ:
+\begin{align*}
+    \fn{fac}(0) &= 1\\
+    \fn{fac}(y+1) & = \fn{fac}(y) \cdot (y+1).
+    \intertext{ਰਸਮੀ ਰੂਪ ਵਿੱਚ ਸਾਨੂੰ ਪਹਿਲਾਂ ਦੋ ਥਾਵਾਂ ਵਾਲੇ ਫਲਨ $h$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਪੈਂਦੀ ਹੈ:}
+    h(x, 0) & = \fn{const}_1(x)\\
+    h(x, y+1) & = g(x, y, h(x, y))
+    \intertext{ਇੱਥੇ $g(x, y, z) = \Mult(\Proj{3}{2}(x, y, z), \Succ(\Proj{3}{1}(x, y, z)))$ ਹੈ। ਫਿਰ ਅਸੀਂ ਇਹ ਲੈਂਦੇ ਹਾਂ:}
+    \fn{fac}(y) & = h(\Proj{1}{0}(y), \Proj{1}{0}(y)) = h(y,y).
+  \end{align*}
+  ਹੁਣ ਤੋਂ ਅਸੀਂ ਥੋੜ੍ਹੀ ਖੁੱਲ੍ਹ ਲਵਾਂਗੇ ਅਤੇ ਸੰਯੋਜਨ ਅਤੇ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਨਾਲ
+  ਬਣਦੀਆਂ ਰਸਮੀ ਪਰਿਭਾਸ਼ਾਵਾਂ ਨਹੀਂ ਲਿਖਾਂਗੇ।
+\end{proof}
+
+\begin{prop}
+  ਸਿਫ਼ਰ 'ਤੇ ਰੁਕਣ ਵਾਲਾ ਘਟਾਓ (truncated subtraction) $x \tsub y$, ਜਿਸਦੀ
+  ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ,
+\[
+  x \tsub y = \begin{cases}
+    0 & \text{ਜੇਕਰ $x < y$ ਹੋਵੇ}\\
+    x-y & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+  \end{cases}
+  \]
+  ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+    x \tsub 0 & = x\\
+    x \tsub (y+1) & = \fn{pred}(x \tsub y) 
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+ ਸੰਖਿਆਵਾਂ $x$ ਅਤੇ $y$ ਵਿਚਕਾਰ ਦੂਰੀ $\left|x-y\right|$ ਮੁੱਢਲੀ ਰਿਕਰਸਿਵ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਇੱਥੇ $\left| x-y \right| = (x \tsub y) + (y \tsub x)$ ਹੈ। ਇਸ ਲਈ ਦੂਰੀ
+  ਦੀ ਪਰਿਭਾਸ਼ਾ $+$ ਅਤੇ $\tsub$ ਦੇ ਸੰਯੋਜਨ ਨਾਲ ਮਿਲ ਸਕਦੀ ਹੈ, ਅਤੇ ਇਹ ਦੋਵੇਂ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਹਨ।
+\end{proof}
+
+\begin{prop}
+  ਸੰਖਿਆਵਾਂ $x$ ਅਤੇ $y$ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਡਾ ਮੁੱਲ ਦੇਣ ਵਾਲਾ ਫਲਨ $\fn{max}(x,y)$
+  ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ $+$ ਅਤੇ $\tsub$ ਦੇ ਸੰਯੋਜਨ ਨਾਲ $\fn{max}(x,y)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ
+  ਤਰ੍ਹਾਂ ਦੇ ਸਕਦੇ ਹਾਂ:
+\[
+  \fn{max}(x,y) \defis x + (y \tsub x).
+  \]
+  ਜੇਕਰ $x$ ਸਭ ਤੋਂ ਵੱਡਾ ਹੈ, ਭਾਵ $x \ge y$, ਤਾਂ $y \tsub x = 0$ ਹੈ। ਇਸ
+  ਲਈ $x
+  + (y \tsub x) = x + 0 = x$ ਹੈ। ਜੇਕਰ $y$ ਸਭ ਤੋਂ ਵੱਡਾ ਹੈ, ਤਾਂ $y \tsub x =
+  y - x$ ਹੈ, ਅਤੇ ਇਸ ਲਈ $x + (y \tsub x) = x + (y - x) = y$ ਹੈ।
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:min-pr}
+  ਸੰਖਿਆਵਾਂ $x$ ਅਤੇ $y$ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਮੁੱਲ ਦੇਣ ਵਾਲਾ ਫਲਨ $\fn{min}(x,y)$
+  ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+  \olref[cmp][rec][exa]{prop:min-pr} ਨੂੰ ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਹੇਠਾਂ ਦਿੱਤਾ ਫਲਨ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ:
+\[
+f(x, y) =
+2^{(2^{\iddots^{2^{x}}})}\raisebox{1ex}{\bigg\rbrace}
+\raisebox{1ex}{\text {$y$ ਵਾਰ $2$}}\text{।}\]
+\end{prob}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਵਾਲਾ ਭਾਗ (integer division) $d(x, y) = \lfloor x/y \rfloor$
+ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ (ਭਾਵ ਅਜਿਹਾ ਭਾਗ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ ਦਸ਼ਮਲਵ ਬਿੰਦੂ ਤੋਂ ਬਾਅਦ
+ਆਉਣ ਵਾਲੇ ਸਾਰੇ ਅੰਕ ਛੱਡ ਦਿੰਦੇ ਹੋ)। ਜੇਕਰ $y = 0$, ਤਾਂ ਅਸੀਂ $d(x, y) = 0$
+ਤੈਅ ਕਰਦੇ ਹਾਂ। ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਅਤੇ ਸੰਯੋਜਨ ਵਰਤ ਕੇ~$d$ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਿਓ।
+\end{prob}
+
+\begin{prop}
+ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਦਾ ਸਮੂਹ ਹੇਠਲੀਆਂ ਦੋ ਸੰਕਿਰਿਆਵਾਂ ਲਈ ਬੰਦ ਹੈ:
+\begin{enumerate}
+\item ਸੀਮਿਤ ਜੋੜ: ਜੇਕਰ $f(\vec x, z)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ, ਤਾਂ ਹੇਠਲਾ ਫਲਨ ਵੀ
+ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ:
+\[
+g(\vec x, y) \defis \sum_{z = 0}^y f(\vec x, z).
+\]
+\item ਸੀਮਿਤ ਗੁਣਨਫਲ: ਜੇਕਰ $f(\vec x, z)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ, ਤਾਂ ਹੇਠਲਾ ਫਲਨ ਵੀ
+ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ:
+\[
+h(\vec x, y) \defis \prod_{z = 0}^y f(\vec x, z).
+\]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਉਦਾਹਰਣ ਵਜੋਂ, ਅਸੀਂ ਸੀਮਿਤ ਜੋੜਾਂ ਦੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਇਹਨਾਂ ਸਮੀਕਰਨਾਂ ਨਾਲ ਦਿੰਦੇ ਹਾਂ:
+\begin{align*}
+  g(\vec x, 0) & = f(\vec x, 0)\\
+  g(\vec x, y+1) & = g(\vec x, y) + f(\vec x, y+1).
+\end{align*}
+\end{proof}
+
+
+\end{document}

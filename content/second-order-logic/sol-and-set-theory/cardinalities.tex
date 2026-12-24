@@ -1,0 +1,45 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: cardinalities
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{set}{crd}
+
+\olsection{ਸਮੂਹਾਂ ਦੇ ਆਕਾਰ-ਸੂਚਕ}
+
+\begin{explain}
+ਜਿਵੇਂ ਅਸੀਂ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ ਪ੍ਰਾਂਤ ਸੀਮਿਤ ਹੈ ਜਾਂ ਅਨੰਤ, !!{enumerable} ਹੈ ਜਾਂ !!{nonenumerable}, ਉਵੇਂ ਹੀ ਪ੍ਰਾਂਤ~$\Domain{M}$ ਦੇ ਉਪ-ਸਮੂਹ ਲਈ ਅਸੀਂ ਇਹਨਾਂ ਗੁਣਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ: ਸੀਮਿਤ ਜਾਂ ਅਨੰਤ ਹੋਣਾ, !!{enumerable} ਜਾਂ !!{nonenumerable} ਹੋਣਾ।
+\end{explain}
+
+\begin{prop}
+ਫ਼ਾਰਮੂਲਾ $\fn{Inf}(X) \ident$
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+      \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
+      \lif \eq/[y][u(x)])])])]
+\end{multline*}
+ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸਮੂਹ $s(X)$ ਅਨੰਤ ਹੈ।
+\end{prop}
+
+\begin{prop}
+ਫ਼ਾਰਮੂਲਾ $\fn{Count}(X) \ident $
+\begin{multline*}
+\lforall[x][\lnot X(x)] \lor {} \\
+\lexists[z][\lexists[u][(X(z) \land 
+    \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
+\end{multline*}
+ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸਮੂਹ $s(X)$ !!{enumerable} ਹੈ।
+\end{prop}
+
+ਕਾਂਟੋਰ ਦੀ ਥਿਊਰਮ ਤੋਂ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ !!{nonenumerable} ਸਮੂਹ ਹਨ ਅਤੇ ਅਸਲ ਵਿੱਚ ਅਨੰਤ ਆਕਾਰਾਂ ਦੇ ਵੱਖ-ਵੱਖ ਪੱਧਰ ਵੀ ਅਨੰਤ ਹਨ। ਸਮੂਹ ਸਿਧਾਂਤ ਵਿੱਚ ਅਸੀਂ ਸਮੂਹਾਂ ਦੇ ਆਕਾਰਾਂ ਦਾ ਪੂਰਾ ਅੰਕਗਣਿਤ ਬਣਾਉਂਦੇ ਹਾਂ ਅਤੇ ਸਮੂਹਾਂ ਨੂੰ ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕ ਸੰਖਿਆਵਾਂ ਦਿੰਦੇ ਹਾਂ। ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਉਹ ਆਕਾਰ-ਸੂਚਕ ਸੰਖਿਆਵਾਂ ਹਨ ਜਿਹਨਾਂ ਨਾਲ ਅਸੀਂ ਸੀਮਿਤ ਸਮੂਹਾਂ ਦੇ ਆਕਾਰ ਮਾਪਦੇ ਹਾਂ। !!{denumerable} ਸਮੂਹਾਂ ਦਾ ਆਕਾਰ-ਸੂਚਕ ਪਹਿਲਾ ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕ ਹੈ, ਜਿਸਨੂੰ~$\aleph_0$ (``ਅਲੇਫ਼-ਨੌਟ'' ਜਾਂ ``ਅਲੇਫ਼-ਜ਼ੀਰੋ'') ਕਹਿੰਦੇ ਹਨ। ਅਗਲਾ ਅਨੰਤ ਆਕਾਰ~$\aleph_1$ ਹੈ। ਗਿਣਨਯੋਗ (ਭਾਵ, ਆਕਾਰ~$\aleph_0$ ਵਾਲਾ) ਨਾ ਹੋਣ ਵਾਲੇ ਸਮੂਹ ਦਾ ਸਭ ਤੋਂ ਛੋਟਾ ਸੰਭਵ ਆਕਾਰ ਇਹੀ ਹੈ। ਅਸੀਂ ``ਸਮੂਹ $X$ ਦਾ ਆਕਾਰ $\aleph_0$ ਹੈ'' ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦੇ ਸਕਦੇ ਹਾਂ: $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$। ਸਮੂਹ $X$ ਦਾ ਆਕਾਰ $\aleph_1$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ: ਸਮੂਹ $X$ ਅਨੰਤ ਹੋਵੇ, ਉਸਦਾ ਆਕਾਰ~$\aleph_0$ ਨਾ ਹੋਵੇ, ਅਤੇ ਸਮੂਹ $X$ ਦਾ ਹਰੇਕ ਉਪ-ਸਮੂਹ ਜੋ ਪੂਰੇ ਸਮੂਹ ਦੇ ਬਰਾਬਰ ਆਕਾਰ ਵਾਲਾ ਨਹੀਂ ਹੈ, ਸੀਮਿਤ ਹੋਵੇ ਜਾਂ ਆਕਾਰ~$\aleph_0$ ਦਾ ਹੋਵੇ। ਇਸ ਲਈ ਅਸੀਂ ਇਹ ਗੱਲ ਇਸ ਫ਼ਾਰਮੂਲੇ ਨਾਲ ਕਹਿ ਸਕਦੇ ਹਾਂ:
+$\fn{Aleph_1}(X) \ident \fn{Inf}(X) \land \lnot\fn{Aleph}_0(X) \land
+\lforall[Y][((Y \subseteq X \land \lnot\cardeq{X}{Y}) \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$। ਆਕਾਰ $\aleph_2$ ਵਾਲਾ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ, ਆਦਿ।
+
+ਇੱਕ ਆਕਾਰ ਖ਼ਾਸ ਦਿਲਚਸਪੀ ਵਾਲਾ ਹੈ, ਜਿਸਨੂੰ ਕੰਟੀਨੂਅਮ ਦਾ ਆਕਾਰ-ਸੂਚਕ (cardinality of the continuum) ਕਹਿੰਦੇ ਹਨ। ਇਹ ਸਮੂਹ $\Pow{\Nat}$ ਦਾ ਆਕਾਰ ਹੈ, ਜਾਂ, ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਸਮੂਹ~$\Real$ ਦਾ ਆਕਾਰ। ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਅਸੀਂ ਇਹ ਗੱਲ ਵੀ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ ਕਿਸੇ ਸਮੂਹ ਦਾ ਆਕਾਰ ਕੰਟੀਨੂਅਮ ਜਿੰਨਾ ਹੈ, ਪਰ ਇਸ ਲਈ ਥੋੜ੍ਹੀ ਹੋਰ ਮਿਹਨਤ ਕਰਨੀ ਪੈਂਦੀ ਹੈ।
+
+\end{document}

@@ -1,0 +1,51 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{met}{com}
+
+\olsection{ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਕੰਪੈਕਟਨੈੱਸ ਸੱਚ ਨਹੀਂ ਹੈ}
+
+\begin{explain}
+ਜੇ ਵਾਕਾਂ ਦੇ ਸਮੂਹ~$\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $\Gamma$ \emph{ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ} (finitely satisfiable)। ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦਾ ਇਹ ਗੁਣ ਹੈ ਕਿ ਜੇ !![obl]{sentence}s ਦਾ ਸਮੂਹ~$\Gamma$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਉਹ ਆਪ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਇਸ ਗੁਣ ਨੂੰ \emph{ਕੰਪੈਕਟਨੈੱਸ} (compactness) ਕਹਿੰਦੇ ਹਨ। ਇਸਦਾ ਇੱਕ ਸਮਤੁੱਲ ਰੂਪ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣ ਦੀ ਗੱਲ ਵਰਤਦਾ ਹੈ: ਜੇਕਰ $\Gamma \Entails !A$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Gamma_0 \subseteq \Gamma$ ਨਾਲ ਹੀ $\Gamma_0 \Entails
+!A$ ਮਿਲ ਜਾਂਦਾ ਹੈ। ਇਸ ਰੂਪ ਵਿੱਚ ਇਹ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਤੋਂ ਸਿੱਧੀ ਮਿਲਣ ਵਾਲੀ ਕੋਰੋਲਰੀ ਹੈ। ਕਿਉਂਕਿ ਜੇਕਰ $\Gamma \Entails !A$, ਤਾਂ ਪੂਰਨਤਾ ਤੋਂ $\Gamma \Proves !A$। ਪਰ ਇੱਕ !!{derivation} ਵਿੱਚ~$\Gamma$ ਦੇ ਸਿਰਫ਼ ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ !!{sentence}s ਹੀ ਵਰਤੇ ਜਾ ਸਕਦੇ ਹਨ।
+
+ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਕੰਪੈਕਟਨੈੱਸ ਸੱਚ ਨਹੀਂ ਹੈ। ਦੂਜੇ ਦਰਜੇ ਦੇ !![obl]{sentence}s ਦੇ ਅਜਿਹੇ ਸਮੂਹ ਹਨ ਜੋ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੇ ਹਨ ਪਰ ਆਪ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦੇ। ਅਤੇ ਅਜਿਹੇ ਸਮੂਹ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਕ~$!A$ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੁੰਦਾ ਹੈ, ਪਰ ਉਹ ਵਾਕ ਉਸਦੇ ਕਿਸੇ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਨਹੀਂ ਹੁੰਦਾ।
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-undecidable}
+ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਕੰਪੈਕਟਨੈੱਸ ਸੱਚ ਨਹੀਂ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਯਾਦ ਕਰੋ ਕਿ ਵਾਕ
+\[
+\fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+      \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])]
+\]
+ਕਿਸੇ !![obl]{structure} ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦੀ ਪ੍ਰਾਂਤ ਅਨੰਤ ਹੈ। $!A^{\ge n}$ ਨੂੰ ਅਜਿਹਾ ਵਾਕ ਲਓ ਜੋ ਦਾਅਵਾ ਕਰਦਾ ਹੈ ਕਿ ਪ੍ਰਾਂਤ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ $n$ !!{element}s ਹਨ, ਮਿਸਾਲ ਵਜੋਂ:
+\[
+!A^{\ge n} \ident \lexists[x_1][\dots\lexists[x_n][(\eq/[x_1][x_2]
+    \land \eq/[x_1][x_3] \land \dots \land \eq/[x_{n-1}][x_n])]].
+\]
+!![obl]{sentence}s ਦਾ ਇਹ ਸਮੂਹ ਦੇਖੋ:
+\[
+\Gamma = \{\lnot \fn{Inf}, !A^{\ge 1}, !A^{\ge 2}, !A^{\ge 3}, \dots\}.
+\]
+ਇਹ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਕਿਉਂਕਿ ਕਿਸੇ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Gamma_0
+\subseteq \Gamma$ ਲਈ ਅਜਿਹਾ $k \ge 1$ ਹੈ ਕਿ $n>k$ ਵਾਲਾ ਕੋਈ ਵੀ $!A^{\ge n}$, ਸਮੂਹ~$\Gamma_0$ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਜੇਕਰ $\Domain{M}$ ਵਿੱਚ $k$ !!{element}s ਹਨ, ਤਾਂ $\Sat{M}{\Gamma_0}$। ਪਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਜੇਕਰ $\Sat{M}{\lnot \fn{Inf}}$, ਤਾਂ $\Domain{M}$ ਸੀਮਿਤ ਜ਼ਰੂਰ ਹੈ; ਮੰਨ ਲਓ ਉਸਦਾ ਆਕਾਰ~$k$ ਹੈ। ਤਾਂ $\Sat/{M}{!A^{\ge k+1}}$।
+\end{proof}
+
+\begin{prob}
+ਅਜਿਹੇ ਸਮੂਹ~$\Gamma$ ਅਤੇ ਅਜਿਹੇ !![obl]{sentence}~$!A$ ਦੀ ਇੱਕ ਉਦਾਹਰਣ ਦਿਓ ਜਿਹਨਾਂ ਲਈ $\Gamma \Entails !A$, ਪਰ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ~$\Gamma_0 \subseteq
+\Gamma$ ਲਈ $\Gamma_0 \Entails/ !A$।
+\end{prob}
+
+
+\end{document}

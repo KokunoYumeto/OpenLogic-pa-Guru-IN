@@ -1,0 +1,160 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{pty}{red}
+
+\olsection{ਰਿਡਕਸ਼ਨ}
+
+ਕੁਦਰਤੀ ਨਿਗਮਨ ਦੇ !![obl]{derivation}s ਵਿੱਚ ਜੇ ਇੱਕ !!{introduction}s ਨਿਯਮ ਤੋਂ ਬਾਅਦ ਇੱਕ !!{elimination} ਨਿਯਮ ਆਵੇ, ਤਾਂ ਇਹ ਇੱਕ ਬੇਲੋੜਾ ਚੱਕਰ ਹੈ ਜਿਸਦੀ ``ਰਿਡਕਸ਼ਨ'' ਹੋ ਸਕਦੀ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇ $\Intro{\land}$ ਤੋਂ ਬਾਅਦ $\Elim{\land}$ ਆਵੇ, ਤਾਂ ਦੋਵੇਂ ``ਇੱਕ ਦੂਜੇ ਦਾ ਅਸਰ ਮੁਕਾ ਦਿੰਦੇ ਹਨ'', ਕਿਉਂਕਿ $\Elim{\land}$ ਦਾ ਸਿੱਟਾ ਹਮੇਸ਼ਾ ਉਸ ``ਅਤੇ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਦੇ ਦੋ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸਿਆਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ ਜੋ \Intro{\land} ਬਣਾਉਂਦਾ ਹੈ, ਅਤੇ \Intro{\land} ਦੇ ਅਧਾਰ ਉਹ ਦੋਵੇਂ ਹਿੱਸੇ ਹੀ ਹਨ। ਇਸ ਲਈ ਜੇ ਸਾਨੂੰ ਦੋਹਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸੇ ਦਾ !!{derivation} ਚਾਹੀਦਾ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ ਸਿੱਧਾ ਉਸੇ !![obl]{derivation} ਨੂੰ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਪਹਿਲਾਂ ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਲਿਆਉਣ ਅਤੇ ਫਿਰ ਉਸਨੂੰ ਹਟਾਉਣ ਦੀ ਲੋੜ ਨਹੀਂ। ``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਲਿਆ ਕੇ ਫਿਰ ਹਟਾਉਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਦੇਖੋ:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInfC{$!A_1 \land !A_2$}
+  \RightLabel{$\Elim{\land}_i$}
+  \UnaryInfC{$!A_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!A_i$}
+  \DisplayProof
+\end{gather*}
+
+ਇਸ ਤਰ੍ਹਾਂ ਸਰਲ ਕਰਨ ਤੋਂ ਸੁੱਝਦਾ ਹੈ ਕਿ ਅਸੀਂ ਇਹਨਾਂ ਨਾਲ ਜੁੜੇ ਸਬੂਤ-ਪਦਾਂ 'ਤੇ ਰਿਡਕਸ਼ਨ ਦਾ ਇਸੇ ਤਰ੍ਹਾਂ ਦਾ ਇੱਕ ਸੰਬੰਧ ਦੇਖੀਏ। ਜੇ $N_1$,~$\delta_1$ ਦਾ ਸਬੂਤ-ਪਦ ਹੈ ਅਤੇ $N_2$,~$\delta_2$ ਦਾ, ਤਾਂ ਅਸੀਂ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ ਖੱਬੇ ਪਾਸੇ ਦੇ ਨਿਗਮਨ ਦਾ ਸਬੂਤ-ਪਦ ਰਿਡਕਸ਼ਨ ਨਾਲ (ਇੱਕ ਕਦਮ ਵਿੱਚ) ਸੱਜੇ ਪਾਸੇ ਦੇ ਨਿਗਮਨ ਦਾ ਸਬੂਤ-ਪਦ ਬਣ ਜਾਂਦਾ ਹੈ:
+\[
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
+\]
+ਟਾਈਪ ਵਾਲੇ ਲੈਮਡਾ ਕੈਲਕੁਲਸ ਵਿੱਚ ਇਹ ਗੁਣਨਫਲ ਟਾਈਪ ਲਈ \emph{$\beta$-ਰਿਡਕਸ਼ਨ} ($\beta$-reduction) ਦਾ ਨਿਯਮ ਹੈ।
+
+ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ ਜੇ \Intro{\land} ਤੋਂ ਬਾਅਦ \Elim{\land} ਆਵੇ, ਤਾਂ ਅਜਿਹੇ ਦੋ ਕਦਮਾਂ ਦੇ ਜੋੜੇ ਨੂੰ, ਭਾਵ ਜਿਸ ਜੋੜੇ ਦੀ ਰਿਡਕਸ਼ਨ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ, \emph{ਕੱਟ} (cut) ਕਹਿੰਦੇ ਹਨ। ਟਾਈਪ ਵਾਲੇ ਲੈਮਡਾ ਕੈਲਕੁਲਸ ਵਿੱਚ $\redone$ ਦੇ ਖੱਬੇ ਪਾਸੇ ਦੇ ਪਦ ਨੂੰ \emph{ਰੇਡੈਕਸ} (redex) ਕਹਿੰਦੇ ਹਨ। ਸੱਜੇ ਪਾਸੇ ਦੇ ਪਦ ਨੂੰ \emph{ਰਿਡਕਟਮ} (reductum) ਕਹਿੰਦੇ ਹਨ। ਬਿਨਾਂ ਟਾਈਪ ਵਾਲੇ ਲੈਮਡਾ ਕੈਲਕੁਲਸ ਵਿੱਚ ਸਿਰਫ਼ $(\lambd[x][N])Q$ ਨੂੰ ਰੇਡੈਕਸ ਮੰਨਦੇ ਹਨ। ਇਸ ਤੋਂ ਵੱਖਰੇ, ਟਾਈਪ ਵਾਲੇ ਲੈਮਡਾ ਕੈਲਕੁਲਸ ਦੀ ਪਦ-ਬਣਤਰ ਵਿੱਚ $\pair{N}{M}$, $\proj{i}{N}$, $\inj{i}{!A}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ ਅਤੇ $\abort{!A}{N}$ ਵਾਲੇ ਪਦ ਵੀ ਸ਼ਾਮਲ ਹਨ, ਅਤੇ ਇਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਰੇਡੈਕਸ ਵੀ ਹਨ।
+
+ਇਸੇ ਤਰ੍ਹਾਂ ``ਜਾਂ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਲਈ ਰਿਡਕਸ਼ਨ ਹੈ:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!C$}
+  \DisplayProof
+\end{gather*}
+ਇਸਦਾ ਮੇਲ ਸਬੂਤ-ਪਦਾਂ ਦੀ ਇਸ ਰਿਡਕਸ਼ਨ ਨਾਲ ਹੈ:
+\begin{gather*}
+  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+\end{gather*}
+ਇੱਥੇ $M$,~$\delta$ ਦਾ ਸਬੂਤ-ਪਦ ਹੈ, ਅਤੇ $N_i$,~$\delta_i$ ਦਾ। ਇਹ ਜੋੜ ਵਾਲੇ ਟਾਈਪਾਂ ਲਈ $\beta$-ਰਿਡਕਸ਼ਨ ਦਾ ਨਿਯਮ ਹੈ। ਇੱਥੇ $\Subst{M}{N_i}{x}$ ਦਾ ਮਤਲਬ ਹੈ ਕਿ $M$ ਵਿੱਚ ਜਿੱਥੇ ਵੀ ਚਲ~$x$ ਮੁਕਤ ਆਉਂਦਾ ਹੈ, ਉੱਥੇ ਉਸਦੀ ਥਾਂ~$N_i$ ਰੱਖੀਏ।
+
+ਫਲਨ ਟਾਈਪ ਦੀ ਰਿਡਕਸ਼ਨ ਦਾ ਮੇਲ ਉਸ ਬੇਲੋੜੇ ਚੱਕਰ ਨੂੰ ਹਟਾਉਣ ਨਾਲ ਹੈ ਜਿਸ ਵਿੱਚ $\Intro\lif$ ਤੋਂ ਬਾਅਦ $\Elim\lif$ ਆਉਂਦਾ ਹੈ।
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!A}{x}$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+ਸਬੂਤ-ਪਦਾਂ ਲਈ ਇਸਦਾ ਮਤਲਬ ਆਮ $\beta$-ਰਿਡਕਸ਼ਨ ਹੀ ਹੈ:
+\begin{gather*}
+  (\lambd[\typeof{x}{!A}][N]M)
+  \redone \Subst{N}{M}{x}
+\end{gather*}
+
+!![obl]{proof}s 'ਤੇ ਰਿਡਕਸ਼ਨ ਵਾਲੇ ਰੂਪਾਂਤਰਨਾਂ ਤੋਂ ਇਲਾਵਾ ਅਸੀਂ ਅਦਲਾ-ਬਦਲੀ ਵਾਲੇ ਰੂਪਾਂਤਰਨ ਵੀ ਦੇਖ ਸਕਦੇ ਹਾਂ। ਇਹ ਉਹਨਾਂ (ਉਪ-)!![obl]{proof}s 'ਤੇ ਲਾਗੂ ਹੁੰਦੇ ਹਨ ਜੋ ਇੱਕ \Elim{\lor} ਅਤੇ ਉਸ ਤੋਂ ਬਾਅਦ ਇੱਕ ਹੋਰ !!{elimination}s ਨਿਯਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ, ਜਿਵੇਂ:
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \\
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_i$}
+  \DisplayProof
+\end{multline*}
+ਜੇ $\delta$, $\delta_1$ ਅਤੇ $\delta_2$ ਦੇ ਸਬੂਤ-ਪਦ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $M$, $N_1$ ਅਤੇ $N_2$ ਹਨ, ਤਾਂ ਸਬੂਤ-ਪਦਾਂ, ਭਾਵ $\lambd$-ਪਦਾਂ, ਲਈ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਰਿਡਕਸ਼ਨ ਦਾ ਨਿਯਮ ਇਹ ਹੈ:
+\[
+  \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
+\dcase{M}{x_1}{\proj{i}{N_1}}{x_2}{\proj{i}{N_2}}
+\]
+
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਅਸੀਂ ਬੇਲੋੜੇ ਚੱਕਰ ਸਿਰਫ਼ !![obl]{proof}s ਦੇ ਅਖੀਰ ਤੋਂ ਹੀ ਨਹੀਂ, ਸਗੋਂ !![obl]{proof}s ਦੇ ਅੰਦਰੋਂ ਵੀ ਹਟਾ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ ਰਿਡਕਸ਼ਨ ਵਾਲਾ ਰੂਪਾਂਤਰਨ ਉਸ ਉਪ-!![obl]{proof} 'ਤੇ ਵਰਤਦੇ ਹਾਂ ਜੋ ਬੇਲੋੜੇ ਚੱਕਰ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ $\beta$-ਰਿਡਕਸ਼ਨ $\lambd$-ਪਦਾਂ ਦੇ ਉਪ-ਪਦਾਂ 'ਤੇ ਵੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ। ਜੇ $N$, $M$ ਦਾ ਇੱਕ ਉਪ-ਪਦ ਹੈ ਅਤੇ $N \redone
+N'$, ਤਾਂ ਅਸੀਂ~$M$ ਵਿੱਚ ਉਪ-ਪਦ $N$ ਦੀ ਥਾਂ $N'$ ਰੱਖ ਸਕਦੇ ਹਾਂ ਅਤੇ ਸਾਨੂੰ $M'$ ਮਿਲਦਾ ਹੈ। ਉਸ ਸਥਿਤੀ ਵਿੱਚ ਵੀ ਅਸੀਂ $M \redone M'$ ਲਿਖਦੇ ਹਾਂ। ਜੇ $M = M_1
+\redone M_2 \redone M_2 \redone \dots \redone M_k = M'$ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ (ਇਸ ਵਿੱਚ ਉਹ ਸਥਿਤੀ ਵੀ ਆਉਂਦੀ ਹੈ ਜਦੋਂ $k=1$, ਭਾਵ $M = M'$), ਤਾਂ ਅਸੀਂ $M \red M'$ ਲਿਖਦੇ ਹਾਂ।
+
+ਜਿਸ !![obl]{proof} ਦੇ ਕਿਸੇ ਵੀ ਉਪ-!![obl]{proof} 'ਤੇ ਕੋਈ ਰੂਪਾਂਤਰਨ ਨਾ ਵਰਤਿਆ ਜਾ ਸਕੇ, ਉਸਨੂੰ \emph{ਨਾਰਮਲ} (normal) ਕਹਿੰਦੇ ਹਨ। ਇਸੇ ਤਰ੍ਹਾਂ ਜਿਸ $\lambd$-ਪਦ 'ਤੇ ਕੋਈ ਰੂਪਾਂਤਰਨ (ਕਿਸੇ ਵੀ ਉਪ-ਪਦ 'ਤੇ) ਨਾ ਵਰਤਿਆ ਜਾ ਸਕੇ, ਉਸਨੂੰ \emph{ਨਾਰਮਲ} ਕਹਿੰਦੇ ਹਨ। ਨਾਰਮਲ $\lambd$-ਪਦ ਨੂੰ \emph{ਨਾਰਮਲ ਰੂਪ} (normal form) ਵੀ ਕਹਿੰਦੇ ਹਨ।
+
+\end{document}

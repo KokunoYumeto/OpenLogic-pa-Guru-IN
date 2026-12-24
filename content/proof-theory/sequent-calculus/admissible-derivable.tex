@@ -1,0 +1,178 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: admissible-derivable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{seq}{adm}
+
+\olsection{ਜਾਇਜ਼ ਨਿਯਮ ਅਤੇ ਨਿਯਮ ਜੋ ਕੱਢੇ ਜਾ ਸਕਣ}
+
+ਸਬੂਤ ਸਿਧਾਂਤ ਦੇ ਕਈ ਨਤੀਜੇ ਇੱਕ ਸਵਾਲ ਦੇ ਜਵਾਬ ਬਾਰੇ ਹਨ---ਜਾਂ ਉਸ ਜਵਾਬ ਨੂੰ ਵਰਤਦੇ ਹਨ: ਕੀ ਕਿਸੇ ਖ਼ਾਸ ਨਿਯਮ ਨਾਲ ਜੋ ਕੁਝ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਉਹ ਸਭ ਉਸ ਨਿਯਮ ਤੋਂ ਬਿਨਾਂ ਵੀ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ? ਕੱਟ ਹਟਾਉਣ ਦੀ ਥਿਊਰਮ ਇਸਦੀ ਸਭ ਤੋਂ ਜਾਣੀ-ਪਛਾਣੀ ਉਦਾਹਰਣ ਹੈ। ਇਹ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ ਜਿਹੜਾ ਵੀ ਸੀਕਵੈਂਟ ਕਿਸੇ ਸੀਕਵੈਂਟ ਪ੍ਰਣਾਲੀ ਦੇ ਨਿਯਮਾਂ ਦੇ ਨਾਲ~\Cut{} ਵਰਤ ਕੇ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਉਹ~\Cut{} ਤੋਂ ਬਿਨਾਂ ਵੀ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕਿਉਂਕਿ ਇਸ ਤਰ੍ਹਾਂ ਦਾ ਗੁਣ ਇੰਨਾ ਅਹਿਮ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ ਇੱਕ ਨਾਂ ਹੈ।
+
+\begin{defn}
+ਜੇਕਰ ਹਰੇਕ ਸੀਕਵੈਂਟ ਜੋ ਕਿਸੇ ਸੀਕਵੈਂਟ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਨਿਯਮ~$R$ ਜੋੜ ਕੇ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, $R$ ਤੋਂ ਬਿਨਾਂ ਵੀ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਤਾਂ ਨਿਯਮ~$R$ ਨੂੰ ਉਸ ਪ੍ਰਣਾਲੀ ਵਿੱਚ \emph{ਜਾਇਜ਼} (admissible) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\begin{ex}\ollabel{ex:land-deriv}
+ਨਿਯਮ $\LeftR{\land}$, \Log{G1c} ਅਤੇ \Log{G3c} ਵਿੱਚ ਵੱਖ-ਵੱਖ ਰੂਪ ਲੈਂਦਾ ਹੈ। \Log{G1c} ਵਿੱਚ ਇਸ ਨਿਯਮ ਦੇ ਦੋ ਰੂਪ ਹਨ। ਇੱਕ ਦੇ ਅਧਾਰ ਵਿੱਚ ਮੁੱਖ !![obl]{formula}~$!A \land !B$ ਦਾ ਖੱਬਾ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ $!A$ ਹੈ, ਅਤੇ ਦੂਜੇ ਦੇ ਅਧਾਰ ਵਿੱਚ ਸੱਜਾ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ~$!B$ ਹੈ:
+\[
+\Axiom$ !A, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਇਸਦੇ ਮੁਕਾਬਲੇ, \Log{G3c} ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ ਨਿਯਮ ਹੈ:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_3$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਹੁਣ ਅਸੀਂ ਪੁੱਛ ਸਕਦੇ ਹਾਂ, ``ਕੀ \Log{G3c} ਦਾ ਨਿਯਮ $\LeftR{\land}_3$, \Log{G1c} ਵਿੱਚ ਜਾਇਜ਼ ਹੈ?'' ਹਾਂ: $\LeftR{\land}_3$ ਵਰਤਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਕਦਮ ਦੀ ਅਸੀਂ ਸਿਰਫ਼~\Log{G1c} ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਸਿੱਧੀ ਨਕਲ ਕਰ ਸਕਦੇ ਹਾਂ। $\LeftR{\land}_1$ ਅਤੇ $\LeftR{\land}_2$ ਤੋਂ ਇਲਾਵਾ ਸਾਨੂੰ ਢਾਂਚੇ ਵਾਲੇ ਨਿਯਮ~$\LeftR{\Contraction}$ ਦੀ ਵੀ ਲੋੜ ਪਵੇਗੀ:
+\[
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\end{ex}
+
+ਕਿਸੇ ਨਿਯਮ ਨਾਲ ਲੱਗੇ ਕਦਮਾਂ ਦੀ ਦੂਜੇ ਨਿਯਮਾਂ ਨਾਲ ਨਕਲ ਕਰਨਾ ਇਹ ਦਿਖਾਉਣ ਦਾ ਇੱਕ ਤਰੀਕਾ ਹੈ ਕਿ ਉਹ ਨਿਯਮ ਜਾਇਜ਼ ਹੈ। ਪਰ ਇਹ ਇੱਕੋ ਇੱਕ ਤਰੀਕਾ ਨਹੀਂ ਹੈ: ਅਜਿਹੇ ਨਿਯਮ ਵੀ ਹਨ ਜੋ ਜਾਇਜ਼ ਹਨ ਪਰ ਜਿਹਨਾਂ ਦੀ ਇਉਂ ਨਕਲ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ। ਜਿਹਨਾਂ ਨਿਯਮਾਂ ਦੀ ਇਉਂ ਨਕਲ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਉਹਨਾਂ ਨੂੰ ਅਜਿਹੇ ਨਿਯਮ ਕਹਿੰਦੇ ਹਾਂ ਜੋ \emph{ਕੱਢੇ ਜਾ ਸਕਦੇ} (derivable) ਹਨ।
+
+\begin{defn}
+ਨਿਯਮ~$R$ ਨੂੰ ਦੇਖੋ:
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+ਜੇਕਰ ਕਿਸੇ ਪ੍ਰਣਾਲੀ ਦੇ ਨਿਯਮਾਂ ਅਤੇ ਸਵੈ-ਸਿੱਧਾਂ ਦੇ ਨਾਲ~$S_1$, \dots,~$S_n$ ਦੀ ਸ਼ਕਲ ਵਾਲੇ ਵਾਧੂ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਵਰਤ ਕੇ ਸੀਕਵੈਂਟ~$S$ ਦਾ ਇੱਕ ਸਾਂਚੇ ਵਾਲਾ !!{proof} ਹੈ, ਤਾਂ ਕਹਿੰਦੇ ਹਨ ਕਿ ਨਿਯਮ ਉਸ ਪ੍ਰਣਾਲੀ ਵਿੱਚ \emph{ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ}।
+\end{defn}
+
+\olref{ex:land-deriv} ਵਿੱਚ ਦਿੱਤਾ !!{proof} ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\LeftR{\land}_3$ ਅਜਿਹਾ ਨਿਯਮ ਹੈ ਜੋ~\Log{G1c} ਵਿੱਚ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਉਹ !!{proof}, $\LeftR{\land}_3$ ਦੇ ਅਧਾਰਾਂ ਨੂੰ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਲੈ ਕੇ ਉਸ ਨਿਯਮ ਦੇ ਸਿੱਟੇ ਦਾ ਸਾਂਚੇ ਵਾਲਾ !!{proof} ਹੈ, ਅਤੇ ਉਸ ਵਿੱਚ ਸਿਰਫ਼ \Log{G1c} ਦੇ ਨਿਯਮ ਵਰਤੇ ਗਏ ਹਨ। (ਉਸਨੇ \Log{G1c} ਦਾ ਕੋਈ ਵੀ ਸਵੈ-ਸਿੱਧ ਨਹੀਂ ਵਰਤਿਆ।)
+
+\begin{prop}\ollabel{prop:lor-G3-adm}
+\Log{G3c} ਦੇ ਨਿਯਮ $\LeftR{\land}$ ਅਤੇ $\RightR{\lor}$, \Log{G1c} ਵਿੱਚ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ।
+\end{prop}
+
+\begin{proof}
+  $\LeftR{\land}$ ਲਈ ਸਬੂਤ \olref{ex:land-deriv} ਵਿੱਚ ਦਿੱਤਾ ਹੈ। $\RightR{\lor}$ ਲਈ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ \Log{G3c} ਦਾ ਨਿਯਮ $\RightR{\lor}$, \Log{G1c} ਵਿੱਚ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+\end{prob}
+
+\begin{prob}
+ਮੰਨ ਲਓ $\liff$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਗਈ ਹੈ, ਭਾਵ ਇਹ ਅਜਿਹਾ !!{operator} ਹੈ ਜਿਸ ਲਈ $(!A \lif !B) \land (!B \lif !A)$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \liff !B$ ਲਿਖਦੇ ਹਾਂ। ਦਿਖਾਓ ਕਿ ਇਹ ਨਿਯਮ
+\begin{enumerate}
+\item \Axiom$\Gamma, !A, !B \fCenter \Delta$
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\RightLabel{\LeftR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\item
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\RightR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\end{enumerate}
+(a)~\Log{G1c} ਅਤੇ (b)~\Log{G3c} ਵਿੱਚ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ।
+\end{prob}
+
+
+\begin{ex}\ollabel{ex:weak-adm}
+\Log{G1c} ਦਾ ਨਿਯਮ $\RightR{\Weakening}$,
+\[
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\]
+\Log{G3c} ਵਿੱਚ ਜਾਇਜ਼ ਹੈ। ਸਬੂਤ ਦਾ ਵਿਚਾਰ ਸੌਖਾ ਹੈ: ਮੰਨ ਲਓ~\Log{G3c} ਵਿੱਚ ਅਧਾਰ $\Gamma \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof}~$\pi$ ਹੈ। $\pi$ ਦੇ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੇ ਸੱਜੇ ਹਿੱਸੇ ਵਿੱਚ !!{formula}~$!A$ ਜੋੜ ਦਿਓ। ਸਵੈ-ਸਿੱਧ ਸਵੈ-ਸਿੱਧ ਹੀ ਰਹਿੰਦੇ ਹਨ; ਜਿਹੜੇ ਕਦਮਾਂ ਵਿੱਚ ਨਿਯਮ ਸਹੀ ਲੱਗਿਆ ਸੀ, ਉਹਨਾਂ ਵਿੱਚ ਅਜੇ ਵੀ ਸਹੀ ਹੈ। ਨਵੇਂ !![obl]{proof} ਦਾ ਆਖ਼ਰੀ !!{formula} $\Gamma \Sequent
+\Delta, !A$ ਹੈ।
+
+ਪਰ ਨਿਯਮ $\RightR{\Weakening}$, \Log{G3c} ਵਿੱਚ ਕੱਢਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਮੰਨ ਲਓ ਕਿ ਇਹ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੁੰਦਾ, ਭਾਵ ਮੰਨ ਲਓ ਕਿ ਸਿਰਫ਼~\Log{G3c} ਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਅਤੇ ਨਿਯਮਾਂ ਨਾਲ, ਅਤੇ ਲੋੜ ਪੈਣ 'ਤੇ ਵਾਧੂ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ~$\Gamma \Sequent \Delta$ ਨਾਲ, $\Gamma \Sequent
+\Delta, !A$ ਦਾ ਇੱਕ !!{proof} ਮਿਲ ਸਕਦਾ ਹੁੰਦਾ। $\RightR{\Weakening}$ ਨੂੰ ਕੱਢਣ ਲਈ ਇਹ !!{proof} ਨਿਰਾ ਸਾਂਚੇ ਵਾਲਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੁੰਦਾ। ਜੇਕਰ ਇਹ ਅਜਿਹਾ ਹੁੰਦਾ, ਤਾਂ ਅਸੀਂ $\Gamma$ ਅਤੇ~$\Delta$ ਨੂੰ ਮਿਟਾ ਕੇ ਇਸਨੂੰ~$\Sequent !A$ ਦੇ ਇੱਕ !![obl]{proof} ਵਿੱਚ ਬਦਲ ਸਕਦੇ। ਇਉਂ ਵਾਧੂ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਖਾਲੀ ਸੀਕਵੈਂਟ~$\quad \Sequent \quad$ ਬਣ ਜਾਂਦੇ। ਖਾਲੀ ਸੀਕਵੈਂਟ ਵਿੱਚ ਕੋਈ ਵੀ !!{formula} ਨਹੀਂ ਹੈ, ਜਦਕਿ~\Log{G3c} ਦੇ ਹਰੇਕ ਨਿਯਮ ਦੇ ਅਧਾਰਾਂ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਐਕਟਿਵ !![obl]{formula} ਦੀ ਲੋੜ ਹੈ। ਇਸ ਲਈ ਖਾਲੀ ਸੀਕਵੈਂਟ ਇਸ ਸਾਂਚੇ ਵਾਲੇ !![obl]{proof} ਦੇ ਕਿਸੇ ਵੀ ਕਦਮ ਦਾ ਅਧਾਰ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਸ ਲਈ ਜੇਕਰ !!{proof} ਸਾਂਚੇ ਵਾਲਾ ਹੈ, ਤਾਂ ਇਹ ਵਾਧੂ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਨੂੰ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਵਜੋਂ ਅਸਲ ਵਿੱਚ ਵਰਤਦਾ ਹੀ ਨਹੀਂ। ਭਾਵ, ਇਹ ਸਿਰਫ਼~\Log{G3c} ਦੇ ਸਵੈ-ਸਿੱਧ ਅਤੇ ਨਿਯਮ ਵਰਤ ਕੇ $\Gamma \Sequent
+\Delta, !A$ ਦਾ ਸਾਂਚੇ ਵਾਲਾ ਨਿਗਮਨ ਹੁੰਦਾ, ਅਤੇ ਅਸੀਂ ਦਿਖਾ ਦਿੱਤਾ ਹੁੰਦਾ ਕਿ ਇਸ ਸ਼ਕਲ ਦੇ ਕਿਸੇ ਵੀ ਸੀਕਵੈਂਟ ਦਾ~\Log{G3c} ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ। ਪਰ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ, ਕਿਉਂਕਿ \Log{G3c} ਭਰੋਸੇਯੋਗ ਹੈ ਅਤੇ ਇਸ ਲਈ ਸਿਰਫ਼ ਉਹ ਸੀਕਵੈਂਟ ਕੱਢ ਸਕਦਾ ਹੈ ਜਿਹੜੇ ਹਰੇਕ !![obl]{structure} ਵਿੱਚ ਸੱਚ ਹਨ। ਜੇਕਰ $\Gamma = \Delta
+= \emptyset$ ਅਤੇ $!A \ident \lfalse$ ਲਈਏ, ਤਾਂ ਮਿਸਾਲ ਵਜੋਂ \Log{G3c} ਨੂੰ ਸੀਕਵੈਂਟ $\quad \Sequent \lfalse$ ਕੱਢਣਾ ਪੈਂਦਾ, ਪਰ ਇਹ ਉਸਨੂੰ ਨਹੀਂ ਕੱਢਦਾ।
+\end{ex}
+
+ਆਓ ਇਸ ਨਤੀਜੇ ਦਾ ਇੱਕ ਸੋਹਣਾ ਆਗਮਨ ਵਾਲਾ ਸਬੂਤ ਦੇਈਏ ਕਿ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦਾ ਨਿਯਮ~\Log{G3c} ਵਿੱਚ ਜਾਇਜ਼ ਹੈ। ਅਸਲ ਵਿੱਚ, ਜਿਵੇਂ ਸਹਿਜ ਸੋਚ ਵਾਲੀ ਦਲੀਲ ਦਿਖਾਉਂਦੀ ਹੈ, ਇਸ ਤੋਂ ਥੋੜ੍ਹਾ ਮਜ਼ਬੂਤ ਨਤੀਜਾ ਵੀ ਸੱਚ ਹੈ: $\pi$ ਦੇ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੇ ਸੱਜੇ ਪਾਸੇ $!A$ ਜੋੜਨ ਨਾਲ !![obl]{proof} ਦੀ ਬਣਾਵਟ ਨਹੀਂ ਬਦਲਦੀ; ਖ਼ਾਸ ਕਰਕੇ, ਉਚਾਈ ਨਹੀਂ ਵਧਦੀ। ਕਿਉਂਕਿ ਇਹ ਗੱਲ ਅਹਿਮ ਹੈ, ਇਸ ਲਈ ਇਸਦੀ ਵੱਖਰੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਬਣਦੀ ਹੈ।
+
+\begin{defn}
+ਨਿਯਮ~$R$ ਨੂੰ ਦੇਖੋ:
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+ਜੇਕਰ ਜਦੋਂ ਵੀ $i = 1$, \dots,~$n$ ਲਈ $\Proves[h_i] S_i$ ਹੈ, ਤਾਂ $\Proves_m S$ ਵੀ ਹੈ, ਜਿੱਥੇ $m = \max(h_1, \dots,
+h_n)$, ਤਾਂ ਨਿਯਮ ਨੂੰ ਉਸ ਪ੍ਰਣਾਲੀ ਵਿੱਚ \emph{!!{height} ਵਧਾਏ ਬਿਨਾਂ ਜਾਇਜ਼} (height-preserving admissible, ਜਾਂ \emph{!!{hp} ਜਾਇਜ਼}, hp-admissible) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਕਿਸੇ ਨਿਯਮ ਦੇ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਜਾਇਜ਼ ਹੋਣ ਲਈ ਇੰਨਾ ਕਾਫ਼ੀ ਹੈ: ਜਦੋਂ ਵੀ ਅਧਾਰਾਂ~$S_i$ ਦੇ !!{proof}s~$\pi_i$ ਹੋਣ, ਜਿਹਨਾਂ ਦੀਆਂ !!{height}ਆਂ~$h_i = \pheight{\pi_i}$ ਹੋਣ, ਤਾਂ ਸਿੱਟੇ ਦਾ ਇੱਕ !!{proof}~$\pi$ ਹੋਵੇ ਜਿਸਦੀ !!{height}~$\pheight{\pi}$, ਸਾਰੀਆਂ~$h_i$ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਡੀ ਉਚਾਈ ਨਾਲੋਂ ਵੱਧ ਨਾ ਹੋਵੇ। ਖ਼ਾਸ ਕਰਕੇ, ਜੇ ਸਿਰਫ਼ ਇੱਕ ਅਧਾਰ~$S_1$ ਹੈ, ਤਾਂ $\pheight{\pi} \le \pheight{\pi_1}$ ਹੋਣਾ ਕਾਫ਼ੀ ਹੈ। $\RightR{\Weakening}$ ਅਤੇ $\LeftR{\Weakening}$ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਤਾਂ $\pheight{\pi} = \pheight{\pi_1}$ ਹੈ, ਪਰ ਇਹ ਜ਼ਰੂਰੀ ਨਹੀਂ ਹੈ।
+
+\begin{prop}\ollabel{prop:weak-G3c-adm}
+\Log{G1c} ਦੇ ਨਿਯਮ $\RightR{\Weakening}$ ਅਤੇ $\LeftR{\Weakening}$, \Log{G3c} ਵਿੱਚ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਜਾਇਜ਼ ਹਨ।
+\end{prop}
+
+\begin{proof}
+  ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ $\Log{G3c} \Proves \Gamma \Sequent \Delta$ ਲਈ ਇੱਕ !!{proof}~$\pi$ ਹੈ ਜਿਸਦੀ !!{height}~$\pheight{\pi} = n$ ਹੈ, ਤਾਂ \Log{G3c} ਵਿੱਚ $\Gamma \Sequent \Delta, !A$ ਦਾ ਇੱਕ !!{proof} $\pi'$ ਹੈ ਜਿਸਦੀ ਉਚਾਈ $\pheight{\pi'} = n$ ਹੈ। ਅਸੀਂ ਇਹ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਜੇਕਰ $n=0$, ਤਾਂ $\pi$ ਸਿਰਫ਼ ਸਵੈ-ਸਿੱਧ $\Gamma \Sequent \Delta$ ਹੈ (ਭਾਵ, ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ $!C$, $\Gamma$ ਅਤੇ~$\Delta$ ਦੋਹਾਂ ਵਿੱਚ ਆਉਂਦਾ ਹੈ), ਅਤੇ $\Gamma
+  \Sequent \Delta, !A$ ਵੀ ਸਵੈ-ਸਿੱਧ ਹੈ। ਜੇਕਰ $n = \pheight{\pi} >0$, ਤਾਂ !![obl]{proof}~$\pi$ ਦਾ ਇੱਕ ਆਖ਼ਰੀ ਕਦਮ ਹੈ। ਕਿਹੜਾ ਨਿਯਮ ਵਰਤਿਆ ਗਿਆ, ਇਸ ਮੁਤਾਬਕ ਅਸੀਂ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ। ਅਸੀਂ ਸਿਰਫ਼ ਇੱਕ ਉਦਾਹਰਣ ਦਿੰਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਆਖ਼ਰੀ ਕਦਮ $\RightR{\land}$ ਸੀ। ਫਿਰ $\Delta = \Delta', !B \land !C$ ਹੈ ਅਤੇ ਆਖ਼ਰੀ ਕਦਮ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s $\pi_1$ ਅਤੇ~$\pi_2$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\Gamma \Sequent \Delta', !B$ ਅਤੇ $\Gamma \Sequent
+  \Delta', !C$ ਹਨ। ਭਾਵ, $\pi$ ਇਉਂ ਦਿਸਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma \fCenter \Delta', !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma \fCenter \Delta', !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C$
+  \DisplayProof
+  \]
+  ਇਹ ਵੀ ਹੈ ਕਿ $n =
+  \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$। ਸੋ $\pheight{\pi_1} <
+  n$ ਅਤੇ $\pheight{\pi_2} < n$, ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ: $\Gamma \Sequent
+  \Delta', !B, !A$ ਅਤੇ $\Gamma \Sequent \Delta', !C, !A$ ਦੇ !!{proof}s $\pi_1'$ ਅਤੇ~$\pi_2'$ ਹਨ। ਨਿਯਮ $\RightR{\land}$ ਵਰਤ ਕੇ ਸਾਨੂੰ $\Gamma
+  \Sequent \Delta', !B \land !C, !A$ ਦਾ ਇੱਕ !!{proof}~$\pi'$ ਮਿਲਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta', !B, !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta', !C, !A$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+  \DisplayProof
+  \]
+  ਸਾਨੂੰ $\pheight{\pi'} =
+  \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1 = \max(\pheight{\pi_1},
+  \pheight{\pi_2}) + 1 = \pheight{\pi}$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\olref{prop:weak-G3c-adm} ਬਹੁਤ ਕੰਮ ਆਉਂਦਾ ਹੈ। ਇਸਨੂੰ ਵਾਰ-ਵਾਰ ਲਾਗੂ ਕਰਨ ਲਈ ਅਸੀਂ ਇੱਕ ਲਿਖਣ-ਢੰਗ ਲਿਆਵਾਂਗੇ: ਜੇ $\pi$,~$\Gamma \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ $\pi[\Pi \Sequent \Lambda]$ ਇਉਂ ਮਿਲਦਾ ਹੈ ਕਿ $\Pi$ ਦੇ ਸਾਰੇ !![obl]{formula}s ਲਈ ਖੱਬੇ ਪਾਸੇ ਅਤੇ~$\Lambda$ ਦੇ ਸਾਰੇ !![obl]{formula}s ਲਈ ਸੱਜੇ ਪਾਸੇ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦੇ ਨਿਯਮ ਦਾ ਜਾਇਜ਼ ਹੋਣਾ ਵਰਤੀਏ। ਇਹ $\Gamma, \Pi
+\Sequent \Delta, \Lambda$ ਦਾ ਇੱਕ !!{proof} ਹੈ।
+
+\end{document}

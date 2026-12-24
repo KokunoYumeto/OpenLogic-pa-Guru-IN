@@ -1,0 +1,76 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{ntd}{qrl}
+
+\olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੇ ਨਿਯਮ}
+
+\subsection{$\lforall$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{$!A(a)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lforall[x][\Atom{!A}{x}]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\DisplayProof
+\end{defish}
+
+$\lforall$ ਦੇ ਨਿਯਮਾਂ ਵਿੱਚ $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ (ਭਾਵ ਅਜਿਹਾ ਪਦ ਜਿਸ ਵਿੱਚ ਕੋਈ ਵੀ ਚਲ ਨਹੀਂ)। $a$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ ਨਾ ਸਿੱਟੇ~$\lforall[x][!A(x)]$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ ਅਤੇ ਨਾ ਅਧਾਰ~$!A(a)$ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{derivation} ਦੀ ਕਿਸੇ ਵੀ !![f]{undischarged} ਪਰਿਕਲਪਨਾ ਵਿੱਚ। ਅਸੀਂ $a$ ਨੂੰ \Intro{\lforall} ਕਦਮ ਦਾ \emph{ਆਈਗਨ-ਚਲ} (eigenvariable) ਕਹਿੰਦੇ ਹਾਂ।\footnote{ਉੱਪਰਲੇ ਨਿਯਮ ਵਿੱਚ $a$ ਅਚਲ-ਚਿੰਨ੍ਹ ਹੈ, ਫਿਰ ਵੀ ਅਸੀਂ ``ਆਈਗਨ-ਚਲ'' ਸ਼ਬਦ ਵਰਤਦੇ ਹਾਂ। ਇਸਦੇ ਇਤਿਹਾਸਕ ਕਾਰਨ ਹਨ।}
+
+\subsection{$\lexists$ ਦੇ ਨਿਯਮ}
+
+\begin{defish}
+\AxiomC{$\Atom{!A}{t}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lexists[x][\Atom{!A}{x}]$}
+\AxiomC{[$\Atom{!A}{a}$]$^n$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{n}
+\BinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+ਇੱਥੇ ਵੀ $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ। $a$ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ ਨਾ ਅਧਾਰ $\lexists[x][!A(x)]$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ ਸਿੱਟੇ~$!C$ ਵਿੱਚ, ਅਤੇ ਨਾ ਦੋਹਾਂ ਅਧਾਰਾਂ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ !![obl]{derivation}s ਦੀ ਕਿਸੇ ਵੀ !![f]{undischarged} ਪਰਿਕਲਪਨਾ ਵਿੱਚ ($!A(a)$ ਵਾਲੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ ਬਿਨਾਂ)। ਅਸੀਂ $a$ ਨੂੰ \Elim{\lexists} ਕਦਮ ਦਾ \emph{ਆਈਗਨ-ਚਲ} ਕਹਿੰਦੇ ਹਾਂ।
+
+\Intro{\lforall} ਅਤੇ \Elim{\lexists} ਦੇ ਕਦਮਾਂ ਵਿੱਚ~$a$ 'ਤੇ ਲੱਗੀਆਂ ਇਹਨਾਂ ਬੰਦਿਸ਼ਾਂ ਨੂੰ \emph{ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ} (eigenvariable condition) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{explain}
+ਲਿਖਣ ਦਾ ਤੈਅ ਤਰੀਕਾ ਯਾਦ ਕਰੋ: ਜੇਕਰ $!A$ ਅਜਿਹਾ !!{formula} ਹੋਵੇ ਜਿਸ ਵਿੱਚ !!{variable}~$x$ ਮੁਕਤ ਹੈ, ਤਾਂ ਇਹ ਗੱਲ ਦਿਖਾਉਣ ਲਈ ਅਸੀਂ~$!A(x)$ ਲਿਖਦੇ ਹਾਂ। ਇਸੇ ਸੰਦਰਭ ਵਿੱਚ~$\Subst{!A}{t}{x}$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A(t)$ ਲਿਖਦੇ ਹਾਂ। ਸੋ $\Intro\lexists$ ਨਿਯਮ ਨੂੰ ਅਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਵੀ ਲਿਖ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+\AxiomC{$\Subst{!A}{t}{x}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A]$}
+\end{prooftree}
+ਧਿਆਨ ਦਿਓ ਕਿ $t$ ਪਹਿਲਾਂ ਹੀ~$!A$ ਵਿੱਚ ਆ ਸਕਦਾ ਹੈ। ਜਿਵੇਂ, $!A$ ਦੀ ਸ਼ਕਲ~$\Atom{\Obj P}{t,x}$ ਹੋ ਸਕਦੀ ਹੈ। ਇਸ ਲਈ~$\Atom{\Obj P}{t,t}$ ਤੋਂ $\lexists[x][\Atom{\Obj
+P}{t,x}]$ ਕੱਢਣਾ~$\Intro\lexists$ ਨਿਯਮ ਦੀ ਠੀਕ ਵਰਤੋਂ ਹੈ। ਅਧਾਰ ਵਿੱਚ~$t$ ਦੀਆਂ ਇੱਕ ਜਾਂ ਵੱਧ ਥਾਵਾਂ 'ਤੇ ਬੰਨ੍ਹਿਆ ਹੋਇਆ !!{variable}~$x$ ``ਰੱਖ'' ਸਕਦੇ ਹੋ; ਹਰੇਕ ਥਾਂ 'ਤੇ ਰੱਖਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਪਰ $\Intro\lforall$ ਅਤੇ~$\Elim\lexists$ ਦੀਆਂ ਆਈਗਨ-ਚਲ ਦੀਆਂ ਸ਼ਰਤਾਂ ਮੁਤਾਬਕ !!{constant}~$a$,~$!A$ ਵਿੱਚ ਨਹੀਂ ਆਉਣਾ ਚਾਹੀਦਾ। ਇਸ ਲਈ~$\Intro\lforall$ ਨਾਲ $\Atom{\Obj P}{a,a}$ ਤੋਂ $\lforall[x][\Atom{\Obj P}{a,x}]$ ਕੱਢਣਾ ਨਿਯਮ ਮੁਤਾਬਕ ਨਹੀਂ ਹੈ।
+\end{explain}
+
+\begin{explain}
+\Intro{\lexists} ਅਤੇ \Elim{\lforall} ਵਿੱਚ ਕੋਈ ਬੰਦਿਸ਼ ਨਹੀਂ। ਪਦ~$t$ ਕੋਈ ਵੀ ਪਦ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਸਾਨੂੰ ਕਿਸੇ ਸ਼ਰਤ ਦਾ ਧਿਆਨ ਰੱਖਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਦੂਜੇ ਪਾਸੇ, \Elim{\lexists} ਅਤੇ \Intro{\lforall} ਵਿੱਚ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਇਹ ਹੈ ਕਿ !!{constant}~$a$ ਸਿੱਟੇ ਜਾਂ ਕਿਸੇ ਵੀ !![f]{undischarged} ਪਰਿਕਲਪਨਾ ਵਿੱਚ ਕਿਤੇ ਨਾ ਆਵੇ। ਪ੍ਰਣਾਲੀ ਦੇ ਭਰੋਸੇਯੋਗ ਹੋਣ ਲਈ ਇਹ ਸ਼ਰਤ ਜ਼ਰੂਰੀ ਹੈ, ਭਾਵ ਪ੍ਰਣਾਲੀ !![obl]{sentence}s ਨੂੰ ਸਿਰਫ਼ ਉਹਨਾਂ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ ਤੋਂ ਕੱਢੇ ਜਿਹਨਾਂ ਦੇ ਉਹ ਤਾਰਕਿਕ ਨਤੀਜੇ ਹਨ। ਇਸ ਸ਼ਰਤ ਤੋਂ ਬਿਨਾਂ ਇਹ ਕਦਮ ਚੱਲਣਗੇ:
+\begin{prooftree}
+  \AxiomC{$\lexists[x][!A(x)]$}
+  \AxiomC{$\Discharge{!A(a)}{1}$}
+  \RightLabel{*\Intro{\lforall}}
+  \UnaryInfC{$\lforall[x][!A(x)]$}
+  \DischargeRule{\Elim{\lexists}}{1}
+  \BinaryInfC{$\lforall[x][!A(x)]$}
+\end{prooftree}
+ਪਰ $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$।
+
+ਪਰਿਮਾਣਵਾਚਕਾਂ ਨੂੰ ਹਟਾਉਣ ਵਾਲੇ ਨਿਯਮ !![obl]{variable}s ਦੀ ਥਾਂ ਸਿਰਫ਼ ਬੰਦ ਪਦ ਰੱਖਣ ਦਿੰਦੇ ਹਨ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ !![obl]{sentence}s ਦੇ ਸਮੂਹ ਤੋਂ ਜਿਹੜਾ ਵੀ !!{formula} ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਉਹ ਖ਼ੁਦ ਇੱਕ !!{sentence} ਹੈ।
+\end{explain}
+
+
+\end{document}

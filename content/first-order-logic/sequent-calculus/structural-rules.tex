@@ -1,0 +1,72 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: structural-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{seq}{srl}}
+      {\olfileid[pa]{pl}{seq}{srl}}
+
+\olsection{ਢਾਂਚੇ ਵਾਲੇ ਨਿਯਮ}
+
+ਸਾਨੂੰ ਕੁਝ ਅਜਿਹੇ ਨਿਯਮਾਂ ਦੀ ਵੀ ਲੋੜ ਹੈ ਜਿਹਨਾਂ ਨਾਲ ਕਿਸੇ ਸੀਕਵੈਂਟ ਦੇ ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਹਿੱਸੇ ਵਿੱਚ !![obl]{sentence}s ਦਾ ਕ੍ਰਮ ਬਦਲ ਸਕੀਏ। ਤਰਕ ਵਾਲੇ ਨਿਯਮਾਂ ਮੁਤਾਬਕ, ਅਧਾਰ ਵਿੱਚ ਜਿਹਨਾਂ !![obl]{sentence}s 'ਤੇ ਨਿਯਮ ਵਰਤਣਾ ਹੋਵੇ, ਉਹ ਸਭ ਤੋਂ ਖੱਬੇ ਜਾਂ ਸਭ ਤੋਂ ਸੱਜੇ ਸਿਰੇ 'ਤੇ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ। ਇਸ ਲਈ ਸਾਨੂੰ ``ਥਾਂ ਬਦਲਣ ਦਾ ਨਿਯਮ'' (exchange) ਚਾਹੀਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਅਸੀਂ !![obl]{sentence}s ਨੂੰ ਠੀਕ ਥਾਂ ਲਿਆ ਸਕੀਏ। ਕਦੇ-ਕਦੇ ਇਹ ਵੀ ਜ਼ਰੂਰੀ ਹੁੰਦਾ ਹੈ ਕਿ ਦੋ ਹੂ-ਬ-ਹੂ ਇੱਕੋ ਜਿਹੇ !![obl]{sentence}s ਦੀ ਥਾਂ ਇੱਕ ਰੱਖ ਸਕੀਏ, ਜਾਂ ਕਿਸੇ ਵੀ ਪਾਸੇ ਇੱਕ !!{sentence} ਜੋੜ ਸਕੀਏ।
+
+\subsection{ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦਾ ਨਿਯਮ}
+
+\begin{defish}
+\Axiom$ \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\end{defish}
+
+\subsection{ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦਾ ਨਿਯਮ}
+
+\begin{defish}
+\Axiom$ !A, !A, \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A, !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\end{defish}
+
+\subsection{ਥਾਂ ਬਦਲਣ ਦਾ ਨਿਯਮ}
+
+\begin{defish}
+\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A, !B, \Lambda$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \Gamma \fCenter \Delta, !B, !A, \Lambda$
+\DisplayProof
+\end{defish}
+
+ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ, ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਅਤੇ ਥਾਂ ਬਦਲਣ ਦੇ ਕਦਮਾਂ ਦੀ ਲੜੀ ਅਸੀਂ ਅਕਸਰ ਦੋਹਰੀ ਲਾਈਨ ਨਾਲ ਦਿਖਾਵਾਂਗੇ।
+
+ਅਗਲੇ ਨਿਯਮ ਨੂੰ ``ਕੱਟ'' (cut) ਕਹਿੰਦੇ ਹਨ। ਠੀਕ-ਠੀਕ ਕਹੀਏ ਤਾਂ ਇਸਦੀ ਲੋੜ ਨਹੀਂ, ਪਰ ਇਸ ਨਾਲ !![obl]{derivation}s ਨੂੰ ਮੁੜ ਵਰਤਣਾ ਅਤੇ ਜੋੜਨਾ ਕਿਤੇ ਸੌਖਾ ਹੋ ਜਾਂਦਾ ਹੈ।
+\begin{defish}
+\[
+\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !A, \Pi \fCenter \Lambda $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+\end{defish}
+
+\end{document}

@@ -1,0 +1,150 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness-direct
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{com}{cpd}}
+      {\olfileid[pa]{pl}{com}{cpd}}
+
+\olsection{ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਦਾ ਸਿੱਧਾ ਸਬੂਤ}
+
+ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਾਲੇ ਵਿਚਾਰਾਂ ਨਾਲ ਹੀ ਅਸੀਂ ਕੰਪੈਕਟਨੈੱਸ ਦੀ ਥਿਊਰਮ ਸਿੱਧੀ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ,
+ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਵਰਤੇ ਬਿਨਾਂ। ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ !![obl]{sentence}s ਦੇ ਇੱਕ ਅਵਿਰੋਧੀ
+ਸਮੂਹ~$\Gamma$ ਤੋਂ ਸ਼ੁਰੂ ਕੀਤਾ ਸੀ। ਅਸੀਂ ਇਸਨੂੰ ਵਧਾ ਕੇ !![obl]{sentence}s ਦਾ ਅਜਿਹਾ ਸਮੂਹ~$\Gamma^*$ ਬਣਾਇਆ ਸੀ
+ਜੋ ਅਵਿਰੋਧੀ\iftag{FOL}{, ਗਵਾਹਾਂ ਵਾਲਾ}{} ਅਤੇ !!{complete} ਸੀ। ਫਿਰ ਅਸੀਂ ਦਿਖਾਇਆ ਸੀ ਕਿ $\Gamma^*$ ਤੋਂ
+ਬਣਾਈ ਗਈ \iftag{FOL}{ਪਦਾਂ ਦੇ ਮਾਡਲ~$\Struct{M(\Gamma^*)}$ ਵਿੱਚ}{!![obl]{valuation}~$\pAssign{v(\Gamma^*)}$ ਵਿੱਚ}
+ਸਮੂਹ~$\Gamma$ ਦੇ ਸਾਰੇ !!{sentence}s ਸੱਚ ਹਨ, ਇਸ ਲਈ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+
+ਇਸੇ ਤਰੀਕੇ ਨਾਲ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਵਾਕਾਂ ਦਾ ਜਿਹੜਾ ਸਮੂਹ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ,
+ਉਹ ਪੂਰਾ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਸੱਚ ਦੇ ਲੈਮੇ ਤੱਕ ਪਹੁੰਚਾਉਣ ਵਾਲੇ ਨਤੀਜਿਆਂ ਵਿੱਚ ਜਿੱਥੇ ``ਅਵਿਰੋਧੀ''
+ਲਿਖਿਆ ਹੈ, ਉੱਥੇ ``ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ'' ਲਿਖ ਕੇ ਸਾਨੂੰ ਬੱਸ ਉਹਨਾਂ ਨਤੀਜਿਆਂ ਦੇ ਨਵੇਂ ਰੂਪ
+ਸਿੱਧ ਕਰਨੇ ਪੈਣਗੇ।
+
+\begin{prop}
+\ollabel{prop:fsat-ccs}
+ਮੰਨ ਲਓ $\Gamma$ !!{complete} ਹੈ ਅਤੇ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਤਾਂ:
+\begin{enumerate}
+\tagitem{prvAnd}{$(!A \land !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma$ ਵੀ ਹੋਵੇ ਅਤੇ
+  $!B \in \Gamma$ ਵੀ।}{}
+
+\tagitem{prvOr}{$(!A \lor !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  $!A \in \Gamma$ ਜਾਂ $!B \in \Gamma$ ਹੋਵੇ।}{}
+
+\tagitem{prvIf}{$(!A \lif !B) \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  $!A \notin \Gamma$ ਜਾਂ $!B \in \Gamma$ ਹੋਵੇ।}{}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cpd]{prop:fsat-ccs} ਸਿੱਧ ਕਰੋ। ਚਿੰਨ੍ਹ $\Proves$ ਦੀ ਵਰਤੋਂ ਨਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][cpd]{prop:fsat-ccs} ਸਿੱਧ ਕਰੋ। ਚਿੰਨ੍ਹ $\Proves$ ਦੀ ਵਰਤੋਂ ਨਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{%
+\begin{lem}
+\ollabel{lem:fsat-henkin}
+ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੇ ਹਰੇਕ ਸਮੂਹ~$\Gamma$ ਨੂੰ ਵਧਾ ਕੇ ਅਜਿਹਾ ਸਮੂਹ~$\Gamma'$ ਬਣਾਇਆ
+ਜਾ ਸਕਦਾ ਹੈ ਜੋ ਗਵਾਹਾਂ ਵਾਲਾ ਹੋਵੇ ਅਤੇ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ।
+\end{lem}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cpd]{lem:fsat-henkin} ਸਿੱਧ ਕਰੋ। (ਇਸ਼ਾਰਾ: ਅਹਿਮ ਕਦਮ ਇਹ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ
+$\Gamma_n$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ $\Gamma_n
+\cup \{!D_n\}$ ਵੀ। ਇਸ ਲਈ ਨਾ !![obl]{derivation}s ਦੀ ਮਦਦ ਲਓ, ਨਾ ਅਵਿਰੋਧੀ ਹੋਣ ਦੀ।)
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{prop}\ollabel{prop:fsat-instances}
+ਮੰਨ ਲਓ $\Gamma$ ਪੂਰਨ ਹੈ, ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ ਅਤੇ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ।
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਬੰਦ ਪਦ~$t$
+  ਲਈ $!A(t) \in \Gamma$।}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਬੰਦ ਪਦ~$t$
+  ਲਈ $!A(t) \in \Gamma$।}{}
+\end{tagenumerate}
+\end{prop}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cpd]{prop:fsat-instances} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{lem}
+\ollabel{lem:fsat-lindenbaum}
+ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੇ ਹਰੇਕ ਸਮੂਹ~$\Gamma$ ਨੂੰ ਵਧਾ ਕੇ ਅਜਿਹਾ ਸਮੂਹ~$\Gamma^*$ ਬਣਾਇਆ
+ਜਾ ਸਕਦਾ ਹੈ ਜੋ !!{complete} ਹੋਵੇ ਅਤੇ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ।
+\end{lem}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cpd]{lem:fsat-lindenbaum} ਸਿੱਧ ਕਰੋ। (ਇਸ਼ਾਰਾ: ਅਹਿਮ ਕਦਮ ਇਹ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ
+$\Gamma_n$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਜਾਂ ਤਾਂ $\Gamma_n \cup \{!A_n\}$ ਜਾਂ
+$\Gamma_n \cup \{\lnot !A_n\}$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।)
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][cpd]{lem:fsat-lindenbaum} ਸਿੱਧ ਕਰੋ। (ਇਸ਼ਾਰਾ: ਅਹਿਮ ਕਦਮ ਇਹ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ
+$\Gamma_n$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਜਾਂ ਤਾਂ $\Gamma_n \cup \{!A_n\}$ ਜਾਂ
+$\Gamma_n \cup \{\lnot !A_n\}$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।)
+\end{prob}
+\tagendprob
+
+\begin{thm}[ਕੰਪੈਕਟਨੈੱਸ]
+\ollabel{thm:compactness-direct}
+ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ।
+\end{thm}
+
+\begin{proof}
+ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ
+\iftag{FOL}{ਅਜਿਹੀ ਇੱਕ !!{structure}~$\Struct{M}$}{ਅਜਿਹੀ ਇੱਕ !!{valuation}~$\pAssign{v}$}
+ਹੈ ਕਿ ਹਰੇਕ $!A \in \Gamma$ ਲਈ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$।
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹੋ \iftag{FOL}{ਬਣਤਰ $\Struct{M}$}{ਮੁੱਲ-ਵੰਡ $\pAssign{v}$} ਸਮੂਹ~$\Gamma$ ਦੇ ਹਰੇਕ
+ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ। ਇਸ ਲਈ $\Gamma$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।\iftag{FOL}{ \olref{lem:fsat-henkin} ਤੋਂ
+  ਅਜਿਹਾ ਸਮੂਹ $\Gamma' \supseteq \Gamma$ ਮਿਲਦਾ ਹੈ ਜੋ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ ਅਤੇ ਗਵਾਹਾਂ
+  ਵਾਲਾ ਹੈ।}{} \olref{lem:fsat-lindenbaum} ਤੋਂ, \iftag{FOL}{ਸਮੂਹ $\Gamma'$}{ਸਮੂਹ $\Gamma$} ਨੂੰ ਵਧਾ ਕੇ
+ਅਜਿਹਾ ਸਮੂਹ~$\Gamma^*$ ਬਣਾਇਆ ਜਾ ਸਕਦਾ ਹੈ ਜੋ !!{complete} ਹੋਵੇ ਅਤੇ ਸੀਮਿਤ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ%
+\iftag{FOL}{; ਸਮੂਹ $\Gamma^*$ ਹਾਲੇ ਵੀ ਗਵਾਹਾਂ ਵਾਲਾ ਹੈ}{}। \olref[mod]{defn:termmodel} ਵਾਂਗ
+\iftag{FOL}{ਪਦਾਂ ਦਾ ਮਾਡਲ~$\Struct{M(\Gamma^*)}$}{!!{valuation}~$\pAssign{v(\Gamma^*)}$}
+ਬਣਾਓ।\iftag{FOL}{ ਧਿਆਨ ਦਿਓ ਕਿ \olref[mod]{prop:quant-termmodel} ਲਈ ਇਹ ਗੱਲ ਜ਼ਰੂਰੀ ਨਹੀਂ ਸੀ ਕਿ
+$\Gamma^*$ ਅਵਿਰੋਧੀ ਹੋਵੇ (ਜਾਂ, ਇਸੇ ਤਰ੍ਹਾਂ, !!{complete} ਜਾਂ ਗਵਾਹਾਂ ਵਾਲਾ ਹੋਵੇ)। ਸਿਰਫ਼ ਇਹ ਜ਼ਰੂਰੀ ਸੀ
+ਕਿ $\Struct{M(\Gamma^*)}$ ਨਾਵਾਂ ਵਾਲੀ ਬਣਤਰ ਹੋਵੇ।}{}
+ਜੇਕਰ ਅਸੀਂ \olref[ccs]{prop:ccs}\iftag{FOL}{ ਅਤੇ \olref[hen]{prop:saturated-instances}}{} ਦੀ ਥਾਂ
+\olref{prop:fsat-ccs}\iftag{FOL}{ ਅਤੇ \olref{prop:fsat-instances} ਦੇ ਹਵਾਲੇ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ}{} ਦੇਈਏ,
+ਤਾਂ ਸੱਚ ਦੇ ਲੈਮੇ (\olref[mod]{lem:truth}) ਦਾ ਸਬੂਤ ਉਵੇਂ ਹੀ ਚੱਲਦਾ ਹੈ।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+ਸੱਚ ਦੇ ਲੈਮੇ (\olref[fol][com][mod]{lem:truth}) ਦਾ ਪੂਰਾ ਸਬੂਤ ਉਸ ਰੂਪ ਵਿੱਚ ਲਿਖੋ ਜਿਸਦੀ ਲੋੜ
+\olref[fol][com][cpd]{thm:compactness-direct} ਦੇ ਸਬੂਤ ਵਿੱਚ ਹੈ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+ਸੱਚ ਦੇ ਲੈਮੇ (\olref[pl][com][mod]{lem:truth}) ਦਾ ਪੂਰਾ ਸਬੂਤ ਉਸ ਰੂਪ ਵਿੱਚ ਲਿਖੋ ਜਿਸਦੀ ਲੋੜ
+\olref[pl][com][cpd]{thm:compactness-direct} ਦੇ ਸਬੂਤ ਵਿੱਚ ਹੈ।
+\end{prob}
+\tagendprob
+
+\end{document}

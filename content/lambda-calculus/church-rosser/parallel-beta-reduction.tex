@@ -1,0 +1,116 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{cr}{pb}
+
+\olsection{ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ}
+
+ਅਸੀਂ \emph{ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ} (parallel $\beta$-reduction) ਦਾ ਖ਼ਿਆਲ ਪੇਸ਼ ਕਰਦੇ ਹਾਂ ਅਤੇ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ ਇਹ ਚਰਚ–ਰੌਸਰ ਗੁਣ ਪੂਰਾ ਕਰਦੀ ਹੈ।
+
+\begin{defn}[ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ, $\bredpar$] \ollabel{defn:bredpar}
+  ਪਦਾਂ ਦੀ ਇਕੱਠੀ ਰਿਡਕਸ਼ਨ ($\bredpar$) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+    \item \ollabel{defn:bredpar1} $x \bredpar x$ ਹੈ।
+    \item \ollabel{defn:bredpar2} ਜੇਕਰ $N \xrightarrow{\beta} N'$ ਹੈ, ਤਾਂ $\lambd[x][N] \bredpar
+      \lambd[x][N']$ ਹੈ।
+    \item \ollabel{defn:bredpar3} ਜੇਕਰ $P \bredpar P'$ ਅਤੇ $Q \bredpar Q'$ ਹਨ, ਤਾਂ $PQ \bredpar
+      P'Q'$ ਹੈ।
+    \item \ollabel{defn:bredpar4} ਜੇਕਰ $N \bredpar N'$ ਅਤੇ $Q \bredpar Q'$ ਹਨ, ਤਾਂ $(\lambd[x][N])Q \bredpar \Subst{N'}{Q'}{x}$ ਹੈ।
+  \end{enumerate}
+\end{defn}
+
+ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ ਨਾਲ ਅਸੀਂ ਪਦ ਵਿੱਚ ਕਿੰਨੇ ਵੀ ਰੇਡੈਕਸਾਂ ਦੀ ਰਿਡਕਸ਼ਨ ਇੱਕੋ ਕਦਮ ਵਿੱਚ ਕਰ ਸਕਦੇ ਹਾਂ। ਇਹ $\beta$-ਰਿਡਕਸ਼ਨ ਤੋਂ ਇਸ ਪੱਖੋਂ ਵੱਖਰੀ ਹੈ ਕਿ ਅਸੀਂ ਸਿਰਫ਼ ਉਹਨਾਂ ਰੇਡੈਕਸਾਂ ਦੀ ਕੰਟ੍ਰੈਕਸ਼ਨ ਕਰ ਸਕਦੇ ਹਾਂ ਜੋ ਮੂਲ ਪਦ ਵਿੱਚ ਆਉਂਦੇ ਹਨ। ਜਿਹੜੇ ਰੇਡੈਕਸ ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ ਨਾਲ ਬਣਦੇ ਹਨ, ਉਹਨਾਂ ਦੀ ਕੰਟ੍ਰੈਕਸ਼ਨ ਉਸ ਕਦਮ ਵਿੱਚ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਉਦਾਹਰਣ ਵਜੋਂ, ਪਦ $(\lambd[f][fx])(\lambd[y][y])$ ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ ਨਾਲ ਸਿਰਫ਼ ਆਪਣੇ ਆਪ ਵਿੱਚ ਜਾਂ $(\lambd[y][y])x$ ਵਿੱਚ ਬਦਲ ਸਕਦਾ ਹੈ, ਪਰ ਅੱਗੇ~$x$ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦਾ। ਭਾਵੇਂ $\beta$-ਰਿਡਕਸ਼ਨ ਨਾਲ ਇਹ~$x$ ਬਣ ਜਾਂਦਾ ਹੈ, ਪਰ ਉਹ ਰੇਡੈਕਸ ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ ਦੇ ਇੱਕ ਕਦਮ ਤੋਂ ਬਾਅਦ ਹੀ ਬਣਦਾ ਹੈ। ਉਂਝ, ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ ਦੇ ਦੂਜੇ ਕਦਮ ਨਾਲ~$x$ ਮਿਲ ਜਾਂਦਾ ਹੈ।
+
+\begin{thm}\ollabel{thm:refl}
+  $M \bredpar M$ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{thm:refl} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{defn}[ਪੂਰਾ $\beta$-ਫੈਲਾਅ]\ollabel{defn:bcd}
+  ਪਦ $M$ ਦੇ \emph{ਪੂਰੇ $\beta$-ਫੈਲਾਅ} ($\beta$-complete development)~$\bcd{M}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{align}
+    \bcd{x} &= x \ollabel{defn:bcd1} \\
+    \bcd{(\lambd[x][N])} &= \lambd[x][\bcd{N}] \ollabel{defn:bcd2}\\
+    \bcd{(PQ)} &= \bcd{P}\bcd{Q} && \text{ਜੇਕਰ $P$ ਇੱਕ $\lambd$-ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਨਹੀਂ ਹੈ} 
+    \ollabel{defn:bcd3} \\
+    \bcd{((\lambd[x][N])Q)} &= \Subst{\bcd{N}}{\bcd{Q}}{x} \ollabel{defn:bcd4}
+  \end{align}
+\end{defn}
+
+ਜਿਵੇਂ ਨਾਂ ਤੋਂ ਹੀ ਪਤਾ ਲੱਗਦਾ ਹੈ, ਕਿਸੇ ਪਦ ਦਾ ਪੂਰਾ $\beta$-ਫੈਲਾਅ ਇੱਕ ``ਪੂਰੀ ਇਕੱਠੀ ਰਿਡਕਸ਼ਨ'' ਹੈ। ਇਕੱਠੀ $\beta$-ਰਿਡਕਸ਼ਨ ਵਿੱਚ ਅਸੀਂ ਚਾਹੀਏ ਤਾਂ ਕਿਸੇ ਰੇਡੈਕਸ ਦੀ ਕੰਟ੍ਰੈਕਸ਼ਨ ਨਾ ਕਰੀਏ। ਪਰ ਪੂਰੇ ਫੈਲਾਅ ਵਿੱਚ ਸਾਨੂੰ ਹਰੇਕ ਰੇਡੈਕਸ ਦੀ ਕੰਟ੍ਰੈਕਸ਼ਨ ਕਰਨੀ ਹੀ ਪੈਂਦੀ ਹੈ। ਇਸ ਲਈ $(\lambd[f][fx])(\lambd[y][y])$ ਦਾ ਪੂਰਾ ਫੈਲਾਅ $(\lambd[y][y])x$ ਹੈ, ਉਹ ਪਦ ਆਪ ਨਹੀਂ।
+
+\begin{editorial}
+  ਇਸ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਔਖ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਅਜੇ ਨਹੀਂ ਦੱਸਿਆ ਕਿ ($\lambd$-)ਪਦਾਂ 'ਤੇ ਫਲਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਰਿਕਰਸਿਵ ਢੰਗ ਨਾਲ ਕਿਵੇਂ ਦੇਣੀ ਹੈ। ਇਸਨੂੰ ਅੱਗੇ ਠੀਕ ਕਰਾਂਗੇ।
+\end{editorial}
+
+\begin{lem}\ollabel{lem:comp}
+  ਜੇਕਰ $M \bredpar M'$ ਅਤੇ $R \bredpar R'$ ਹਨ, ਤਾਂ $\Subst{M}{R}{y}
+  \bredpar \Subst{M'}{R'}{y}$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  $M \bredpar M'$ ਦੇ !![obl]{derivation} 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+    \item ਆਖ਼ਰੀ ਕਦਮ \olref{defn:bredpar1} ਹੈ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+    \item ਆਖ਼ਰੀ ਕਦਮ \olref{defn:bredpar2} ਹੈ। ਤਾਂ $M$ ਪਦ $\lambd[x][N]$ ਹੈ ਅਤੇ $M'$ ਪਦ $\lambd[x][N']$ ਹੈ, ਜਿੱਥੇ $N \bredpar N'$ ਹੈ। ਅਸੀਂ ਸਿੱਧ ਕਰਨਾ ਹੈ ਕਿ $\Subst{(\lambd[x][N])}{R}{y} \bredpar
+      \Subst{(\lambd[x][N'])}{R'}{y}$ ਹੈ, ਭਾਵ $\lambd[x][\Subst{N}{R}{y}] \bredpar
+      \lambd[x][\Subst{N'}{R}{y}]$ ਹੈ। ਇਹ ਸਿੱਧਾ \olref{defn:bredpar2} ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+    \item ਆਖ਼ਰੀ ਕਦਮ \olref{defn:bredpar3} ਹੈ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+    \item ਆਖ਼ਰੀ ਕਦਮ \olref{defn:bredpar4} ਹੈ। $M$ ਪਦ $(\lambd[x][N])Q$ ਹੈ ਅਤੇ $M'$ ਪਦ $\Subst{N'}{Q'}{x}$ ਹੈ। ਅਸੀਂ ਸਿੱਧ ਕਰਨਾ ਹੈ ਕਿ $\Subst{((\lambd[x][N])Q)}{R}{y} \bredpar
+      \Subst{\Subst{N'}{Q'}{x}}{R'}{y}$ ਹੈ, ਭਾਵ $(\lambd[x][\Subst{N}{R}{y}])\Subst{Q}{R}{y} \bredpar
+      \Subst{\Subst{N'}{R'}{y}}{\Subst{Q'}{R'}{y}}{x}$ ਹੈ। ਇਹ \olref{defn:bredpar4} ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{lem:comp} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{lem}\ollabel{lem:cont}
+  ਜੇਕਰ $M \bredpar M'$ ਹੈ, ਤਾਂ $M' \bredpar \bcd{M}$ ਹੈ।
+\end{lem}
+\begin{proof}
+  $M \bredpar M'$ ਦੇ !![obl]{derivation} 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+    \item ਆਖ਼ਰੀ ਨਿਯਮ \olref{defn:bredpar1} ਹੈ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+    \item ਆਖ਼ਰੀ ਨਿਯਮ \olref{defn:bredpar2} ਹੈ। $M$ ਪਦ $\lambd[x][N]$ ਹੈ ਅਤੇ $M'$ ਪਦ $\lambd[x][N']$ ਹੈ, ਜਿੱਥੇ $N \bredpar N'$ ਹੈ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\lambd[x][N'] \bredpar
+      \bcd{(\lambd[x][N])}$ ਹੈ, ਭਾਵ \olref{defn:bcd2} ਤੋਂ $\lambd[x][N'] \bredpar
+      \lambd[x][\bcd{N}]$ ਹੈ। ਇਹ \olref{defn:bredpar2} ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+    \item ਆਖ਼ਰੀ ਨਿਯਮ \olref{defn:bredpar3} ਹੈ। ਅਜਿਹੇ ਪਦ $P$, $Q$, $P'$ ਅਤੇ $Q'$ ਹਨ ਜਿਹਨਾਂ ਲਈ $M$ ਪਦ $PQ$ ਹੈ ਅਤੇ $M'$ ਪਦ $P'Q'$ ਹੈ, ਅਤੇ $P \bredpar P'$ ਅਤੇ $Q \bredpar Q'$ ਹਨ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ $P'
+      \bredpar \bcd{P}$ ਅਤੇ $Q' \bredpar \bcd{Q}$ ਮਿਲਦੇ ਹਨ।
+      \begin{enumerate}
+        \item ਜੇਕਰ ਅਜਿਹੇ ਚਲ $x$ ਅਤੇ ਪਦ $N$ ਹਨ ਕਿ $P$ ਪਦ $\lambd[x][N]$ ਹੈ, ਤਾਂ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਅਜਿਹਾ ਪਦ $N'$ ਹੈ ਕਿ $P'$ ਪਦ $\lambd[x][N']$ ਹੈ ਅਤੇ $N \bredpar N'$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $N' \bredpar \bcd{N}$ ਅਤੇ $Q' \bredpar \bcd{Q}$ ਹਨ। ਫਿਰ \olref{defn:bredpar4} ਤੋਂ $(\lambd[x][N'])Q' \bredpar
+          \Subst{\bcd{N}}{\bcd{Q}}{x}$ ਹੈ।
+        \item ਜੇਕਰ $P$ ਇੱਕ $\lambd$-ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਨਹੀਂ ਹੈ, ਤਾਂ \olref{defn:bredpar3} ਤੋਂ $P'Q' \bredpar
+          \bcd{P}\bcd{Q}$ ਹੈ। \olref{defn:bcd3} ਤੋਂ ਇਸਦਾ ਸੱਜਾ ਪਾਸਾ $\bcd{PQ}$ ਹੈ।
+      \end{enumerate}
+    \item ਆਖ਼ਰੀ ਨਿਯਮ \olref{defn:bredpar4} ਹੈ। ਅਜਿਹੇ ਚਲ $x$ ਅਤੇ ਪਦ $N$, $Q$, $N'$ ਅਤੇ~$Q'$ ਹਨ ਜਿਹਨਾਂ ਲਈ $M$ ਪਦ $(\lambd[x][N])Q$ ਹੈ ਅਤੇ $M'$ ਪਦ $\Subst{N'}{Q'}{x}$ ਹੈ, ਅਤੇ $N \bredpar N'$ ਅਤੇ $Q \bredpar Q'$ ਹਨ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ $N' \bredpar \bcd{N}$ ਅਤੇ $Q' \bredpar \bcd{Q}$ ਹਨ। \olref{lem:comp} ਤੋਂ ਸਾਨੂੰ $\Subst{N'}{Q'}{x} \bredpar \Subst{\bcd{N}}{\bcd{Q}}{x}$ ਮਿਲਦਾ ਹੈ, ਜਿਸਦਾ ਸੱਜਾ ਪਾਸਾ ਠੀਕ $\bcd{((\lambd[x][N])Q)}$ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{lem:cont} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{thm}\ollabel{thm:cr}
+  $\bredpar$ ਚਰਚ–ਰੌਸਰ ਗੁਣ ਪੂਰਾ ਕਰਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਇਹ ਸਿੱਧਾ \olref{lem:cont} ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\end{document}
+

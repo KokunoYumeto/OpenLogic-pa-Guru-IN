@@ -1,0 +1,145 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{syn}{sub}
+\olsection{ਥਾਂ ਰੱਖਣਾ}
+
+\begin{explain}
+ਮੁਕਤ ਚਲ ਮਾਹੌਲ ਦੇ ਚਲਾਂ ਵੱਲ ਇਸ਼ਾਰੇ ਹਨ, ਇਸ ਲਈ ਮੁਕਤ ਚਲ ਦੀ ਥਾਂ ਕੋਈ ਖ਼ਾਸ ਮੁੱਲ ਵਰਤਣ ਦੀ ਗੱਲ ਬਣਦੀ ਹੈ। ਉਦਾਹਰਣ ਵਜੋਂ, ਅਸੀਂ $\lambd[x][f x]$ ਵਿੱਚ $f$ ਦੀ ਥਾਂ ਕੋਈ ਖ਼ਾਸ ਪਦ ਰੱਖਣਾ ਚਾਹ ਸਕਦੇ ਹਾਂ, ਜਿਵੇਂ ਤਤਸਮਕ ਫਲਨ $\lambd[y][y]$। ਇਸ ਨਾਲ $\lambd[x][(\lambd[y][y]) x]$ ਮਿਲਦਾ ਹੈ। ਇਸ ਤਰੀਕੇ ਨੂੰ, ਜਿਸ ਵਿੱਚ ਅਸੀਂ ਮੁਕਤ ਚਲਾਂ ਦੀ ਥਾਂ ਲੈਮਡਾ ਪਦ ਰੱਖਦੇ ਹਾਂ, \emph{ਥਾਂ ਰੱਖਣਾ} (substitution) ਕਹਿੰਦੇ ਹਨ।
+\end{explain}
+
+\begin{defn}[ਥਾਂ ਰੱਖਣਾ] \ollabel{defn:substitution}
+  ਪਦ $M$ ਵਿੱਚ ਚਲ $x$ ਦੀ ਥਾਂ ਪਦ $N$ \emph{ਰੱਖਣ} ਦੀ ਲਿਖਤ $\Subst{M}{N}{x}$ ਹੈ। ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+    \item $\Subst{x}{N}{x} = N$। \ollabel{defn:substitution-1} 
+    \item ਜੇਕਰ $x \neq y$ ਹੈ, ਤਾਂ $\Subst{y}{N}{x}  = y$ ਹੈ। \ollabel{defn:substitution-2} 
+    \item $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$।
+      \ollabel{def:substitution-3}
+    \item ਜੇਕਰ $x \neq y$ ਅਤੇ $y \notin \FV{N}$ ਹਨ, ਤਾਂ $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$ ਹੈ। ਨਹੀਂ ਤਾਂ ਇਸ ਤਰ੍ਹਾਂ ਥਾਂ ਰੱਖਣ ਨਾਲ ਪਦ ਬਣਦਾ ਹੀ ਨਹੀਂ।
+      \ollabel{defn:substitution-4}
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+\olref{defn:substitution}\olref{defn:substitution-4} ਵਿੱਚ ਅਸੀਂ $x
+\neq y$ ਦੀ ਸ਼ਰਤ ਇਸ ਲਈ ਲਾਉਂਦੇ ਹਾਂ ਕਿ~$M$ ਵਿੱਚ ਚਲ~$x$ ਦੀਆਂ \emph{ਬੰਨ੍ਹੀਆਂ ਹੋਈਆਂ} ਥਾਵਾਂ 'ਤੇ~$N$ ਨਹੀਂ ਰੱਖਣਾ ਚਾਹੁੰਦੇ। ਉਦਾਹਰਣ ਵਜੋਂ, ਜੇ ਅਸੀਂ $\Subst{\lambd[x][x]}{y}{x}$ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਦਾ ਹਿਸਾਬ ਲਾਈਏ, ਤਾਂ ਨਤੀਜਾ $\lambd[x][y]$ ਨਹੀਂ, ਬੱਸ $\lambd[x][x]$ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।
+
+ਜਦੋਂ $\lambd[y][P]$ ਵਿੱਚ~$x$ ਦੀ ਥਾਂ $N$ ਰੱਖਦੇ ਹਾਂ, ਤਾਂ ਅਸੀਂ $y \notin \FV{N}$ ਦੀ ਸ਼ਰਤ ਵੀ ਲਾਉਂਦੇ ਹਾਂ। ਉਦਾਹਰਣ ਵਜੋਂ, ਅਸੀਂ $\lambd[y][x]$ ਵਿੱਚ $x$ ਦੀ ਥਾਂ $y$ ਨਹੀਂ ਰੱਖ ਸਕਦੇ, ਭਾਵ $\Subst{\lambd[y][x]}{y}{x}$ ਨਹੀਂ ਬਣਦਾ। ਨਹੀਂ ਤਾਂ ਇਸ ਨਾਲ $\lambd[y][y]$ ਮਿਲੇਗਾ। ਇਹ ਪਦ ਉਸ ਫਲਨ ਦਾ ਨਾਂ ਹੈ ਜੋ ਇੱਕ ਇਨਪੁੱਟ ਲੈਂਦਾ ਹੈ ਅਤੇ ਸਿੱਧਾ ਉਹੀ ਮੁੱਲ ਵਜੋਂ ਦਿੰਦਾ ਹੈ। ਪਰ ਪਦ $\lambd[y][x]$ ਉਸ ਫਲਨ ਦਾ ਨਾਂ ਹੈ ਜੋ ਹਮੇਸ਼ਾ ਪਦ~$x$ ਦਿੰਦਾ ਹੈ (ਜਾਂ ਉਹ ਚੀਜ਼ ਜਿਸ ਵੱਲ $x$ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ)। ਸੋ ਸਾਨੂੰ ਅਸਲ ਵਿੱਚ ਉਹ ਫਲਨ ਚਾਹੀਦਾ ਹੈ ਜੋ ਇਨਪੁੱਟ ਲਵੇ, ਉਸਨੂੰ ਛੱਡ ਦੇਵੇ, ਅਤੇ ਮਾਹੌਲ ਦਾ ਚਲ~$y$ ਮੁੱਲ ਵਜੋਂ ਦੇਵੇ। ਇਹ ਕੰਮ ਠੀਕ ਤਰ੍ਹਾਂ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਸਾਨੂੰ ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ~$y$ ਦਾ ``ਨਾਂ ਬਦਲਣਾ'' ਪਵੇਗਾ।
+\end{explain}
+
+\begin{prob}
+  ਹੇਠਲੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਦਾ ਨਤੀਜਾ ਕੀ ਹੈ?
+  \begin{enumerate}
+  \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
+  \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
+  \item $\Subst{y(\lambd[v][xv])}{(\lambd[y][vy])}{x}$
+  \end{enumerate}
+\end{prob}
+
+\begin{thm} \ollabel{thm:notinfv}
+  ਜੇਕਰ $x \notin \FV{M}$ ਹੈ, ਤਾਂ $\FV{\Subst{M}{N}{x}} = \FV{M}$ ਹੈ, ਬਸ਼ਰਤੇ ਕਿ ਖੱਬਾ ਪਾਸਾ ਬਣਦਾ ਹੋਵੇ।
+\end{thm}
+
+\begin{proof}
+  $M$ ਦੇ ਬਣਨ ਦੇ ਤਰੀਕੇ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+  \item $M$ ਇੱਕ ਚਲ ਹੈ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+  \item $M$, $(PQ)$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+  \item $M$, $\lambd[y][P]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਕਿਉਂਕਿ $\Subst{\lambd[y][P]}{N}{x}$ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ $\lambd[y][\Subst{P}{N}{x}]$ ਹੀ ਹੋ ਸਕਦਾ ਹੈ। ਤਾਂ $\Subst{P}{N}{x}$ ਦਾ ਬਣਨਾ ਵੀ ਲਾਜ਼ਮੀ ਹੈ; ਨਾਲ ਹੀ, $x \neq y$ ਅਤੇ $x \notin \FV{Q}$ ਹਨ। ਫਿਰ:
+\begin{multline*}
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
+    \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
+      \text{\olref{defn:substitution-4} ਤੋਂ}\\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
+      \text{\olref[fv]{def:fv}\olref[fv]{def:fv2} ਤੋਂ}\\
+      & = \FV{P} \setminus \{y\} && \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ} \\
+      & = \FV{\lambd[y][P]} && \text{\olref[fv]{def:fv}\olref[fv]{def:fv2} ਤੋਂ}
+    \end{aligned}
+    \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:notinfv} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{thm} \ollabel{thm:infv}
+  ਜੇਕਰ $x \in \FV{M}$ ਹੈ, ਤਾਂ $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
+  \{x\}) \cup \FV{N}$ ਹੈ, ਬਸ਼ਰਤੇ ਕਿ ਖੱਬਾ ਪਾਸਾ ਬਣਦਾ ਹੋਵੇ।
+\end{thm}
+
+\begin{proof}
+  $M$ ਦੇ ਬਣਨ ਦੇ ਤਰੀਕੇ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+  \item $M$ ਇੱਕ ਚਲ ਹੈ: ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+  \item $M$, $PQ$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਕਿਉਂਕਿ $\Subst{(PQ)}{N}{y}$ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ ਹੀ ਹੋ ਸਕਦਾ ਹੈ, ਅਤੇ ਦੋਹਾਂ ਥਾਵਾਂ 'ਤੇ ਰੱਖਣ ਨਾਲ ਪਦ ਬਣਦੇ ਹਨ। ਨਾਲ ਹੀ, ਕਿਉਂਕਿ $x \in \FV{PQ}$ ਹੈ, ਇਸ ਲਈ $x \in \FV{P}$ ਜਾਂ $x \in \FV{Q}$ ਹੈ, ਜਾਂ ਦੋਵੇਂ। ਬਾਕੀ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+  \item $M$, $\lambd[y][P]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਕਿਉਂਕਿ $\Subst{\lambd[y][P]}{N}{x}$ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ $\lambd[y][\Subst{P}{N}{x}]$ ਹੀ ਹੋ ਸਕਦਾ ਹੈ। ਇੱਥੇ $\Subst{P}{N}{x}$ ਬਣਦਾ ਹੈ, $x \neq y$ ਹੈ ਅਤੇ $y \notin \FV{N}$ ਹੈ। ਨਾਲ ਹੀ, ਕਿਉਂਕਿ $y \in
+    \FV{\lambd[x][P]}$ ਹੈ, ਇਸ ਲਈ $y \in \FV{P}$ ਵੀ ਹੈ। ਹੁਣ:
+\begin{multline*}
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
+      \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
+      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
+       && \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ} \\
+      & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
+       && x \notin \FV{N} \\
+      & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
+      \end{aligned}
+      \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:infv} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{thm}\ollabel{thm:clr}
+  ਜੇਕਰ ਸੱਜਾ ਪਾਸਾ ਬਣਦਾ ਹੈ ਅਤੇ $x \notin \FV{N}$ ਹੈ, ਤਾਂ $x \notin \FV{\Subst{M}{N}{x}}$ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:clr} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+
+\begin{thm}\ollabel{thm:inv}
+  ਜੇਕਰ $\Subst{M}{y}{x}$ ਬਣਦਾ ਹੈ ਅਤੇ $y \notin \FV{M}$ ਹੈ, ਤਾਂ $\Subst{\Subst{M}{y}{x}}{x}{y} = M$ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  $M$ ਦੇ ਬਣਨ ਦੇ ਤਰੀਕੇ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+  \item $M$ ਇੱਕ ਚਲ $z$ ਹੈ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+  \item $M$, $(PQ)$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਤਾਂ:
+\begin{align*}
+      \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
+      &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
+      &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
+      &= (PQ) \text{ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}
+    \end{align*}
+  \item $M$, $\lambd[z][N]$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਕਿਉਂਕਿ $\Subst{\lambd[z][N]}{y}{x}$ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ $z \neq y$ ਹੈ। ਸੋ:
+\begin{align*}
+      \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
+      & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
+      & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
+      &= \lambd[z][N] \text{ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ} 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:inv} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,107 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{tab}{sou}
+
+\olsection{ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ \usetoken{obl p}{tableau} ਦੀ ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{explain}
+  ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ !!{tableau}s ਭਰੋਸੇਯੋਗ ਹਨ, ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ
+\[
+  \sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1], \sFmla{\False}{!A}[1]
+  \]
+  ਲਈ ਬੰਦ !!{tableau} ਹੈ, ਤਾਂ $!B_1, \dots, !B_n \Entails !A$। ਇਸਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਨਾ ਵੱਧ ਸੌਖਾ ਹੈ: ਜੇਕਰ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$ ਅਤੇ ਅਜਿਹੀ ਦੁਨੀਆ~$w$ ਹੋਣ ਕਿ ਸਾਰੇ $i=1$, \dots,~$n$ ਲਈ $\mSat{M}{!B_i}[w]$, ਪਰ $\mSat/{M}{!A}[w]$, ਤਾਂ ਕੋਈ ਵੀ !!{tableau} ਬੰਦ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਅਜਿਹਾ ਪ੍ਰਤਿ-ਮਾਡਲ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ !![obl]{tableau} ਦੀਆਂ ਸ਼ੁਰੂ ਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਸਬੂਤ ਦੀ ਰਣਨੀਤੀ ਇਹ ਦਿਖਾਉਣ ਦੀ ਹੈ ਕਿ ਜਦੋਂ ਵੀ !![obl]{tableau} ਦੀ ਕਿਸੇ ਸ਼ਾਖਾ 'ਤੇ ਸਾਰੇ ਅਗੇਤਰ ਵਾਲੇ !!{formula}s ਇਕੱਠੇ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ, ਤਾਂ ਨਿਯਮ ਦੀ ਕਿਸੇ ਵੀ ਵਰਤੋਂ ਨਾਲ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੀ ਵਧੀ ਹੋਈ ਸ਼ਾਖਾ ਮਿਲਦੀ ਹੈ ਜੋ ਆਪ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਕਿਉਂਕਿ ਬੰਦ ਸ਼ਾਖਾਵਾਂ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ, ਇਸ ਲਈ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula}s ਦੇ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੇ ਸਮੂਹ ਲਈ ਬਣੇ ਕਿਸੇ ਵੀ !![obl]{tableau} ਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸ਼ਾਖਾ ਖੁੱਲ੍ਹੀ ਹੋਣੀ ਜ਼ਰੂਰੀ ਹੈ।
+
+  ਮੋਡੈਲਿਟੀ ਵਾਲੀ ਸਥਿਤੀ ਵਿੱਚ ਇਹ ਰਣਨੀਤੀ ਵਰਤਣ ਲਈ ਸਾਨੂੰ ``ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ'' ਦੀ ਪਰਿਭਾਸ਼ਾ ਸੰਬੰਧ-ਮਾਡਲਾਂ ਅਤੇ ਅਗੇਤਰਾਂ 'ਤੇ ਵੀ ਲਾਗੂ ਕਰਨੀ ਪਵੇਗੀ। ਪਰ ਇੱਕ ਵਾਰ ਇਹ ਕਰ ਲਈਏ, ਤਾਂ ਸਬੂਤ ਸਿੱਧਾ ਹੈ।
+\end{explain}
+
+\begin{defn}
+  ਮੰਨ ਲਓ $P$ ਅਗੇਤਰਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ, ਭਾਵ $P \subseteq (\PosInt)^*
+  \setminus \{\emptyseq\}$, ਅਤੇ~$\mModel{M}$ ਇੱਕ ਮਾਡਲ ਹੈ। ਫਲਨ~$f\colon P \to W$ ਨੂੰ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸਮੂਹ~$P$ \emph{ਦਾ ਅਰਥ} (interpretation) ਕਹਿੰਦੇ ਹਾਂ, ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਜਦੋਂ ਵੀ ਅਗੇਤਰ $\sigma$ ਅਤੇ $\sigma.n$ ਦੋਵੇਂ ਸਮੂਹ~$P$ ਵਿੱਚ ਹੋਣ, ਤਾਂ $Rf(\sigma)f(\sigma.n)$।
+
+  ਅਗੇਤਰਾਂ ਦੇ ਸਮੂਹ~$P$ ਲਈ ਜੋ ਅਰਥ ਲਿਆ ਹੈ, ਉਸਦੇ ਹਵਾਲੇ ਨਾਲ ਅਸੀਂ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦੇ ਸਕਦੇ ਹਾਂ:
+  \begin{enumerate}
+  \item ਮਾਡਲ $\mModel{M}$, ਫ਼ਾਰਮੂਲੇ $\sFmla{\True}{!A}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!A}[f(\sigma)]$।
+  \item ਮਾਡਲ $\mModel{M}$, ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{!A}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M}{!A}[f(\sigma)]$।
+  \end{enumerate}
+\end{defn}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਸੰਬੰਧ $R$ ਨਿੱਜਵਾਚਕ ਅਤੇ ਸਕਰਮਕ ਹੈ, ਅਤੇ $\sigma.{*}$ ਨਾਲ ਅਸੀਂ ਅਗੇਤਰ $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} ਦੱਸਦੇ ਹਾਂ, ਇਸ ਲਈ $Rf(\sigma)f(\sigma.{*})$ ਵੀ ਹੈ।
+
+\begin{defn}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ ਅਤੇ ਇਹਨਾਂ ਫ਼ਾਰਮੂਲਿਆਂ ਵਿੱਚ ਜਿਹੜੇ ਅਗੇਤਰ ਆਉਂਦੇ ਹਨ, ਉਹਨਾਂ ਦਾ ਸਮੂਹ $P(\Gamma)$ ਹੈ। ਮੰਨ ਲਓ ਕਿ ਫਲਨ $f$, ਮਾਡਲ $\mModel{M}$ ਵਿੱਚ ਸਮੂਹ~$P(\Gamma)$ ਦਾ ਅਰਥ ਹੈ। ਜੇਕਰ ਮਾਡਲ $\mModel{M}$, ਫਲਨ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸਮੂਹ~$\Gamma$ ਵਿਚਲੇ ਹਰੇਕ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula} ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਮਾਡਲ $\mModel{M}$, ਫਲਨ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸਮੂਹ $\Gamma$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਅਤੇ ਇਸਨੂੰ $\mSat{M}{\Gamma}[f]$ ਲਿਖਦੇ ਹਾਂ। ਸਮੂਹ $\Gamma$ ਨੂੰ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ} (satisfiable) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਮਾਡਲ~$\mModel{M}$ ਅਤੇ ਸਮੂਹ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਅਰਥ~$f$ ਹਨ ਜਿਹਨਾਂ ਲਈ $\mSat{M}{\Gamma}[f]$।
+\end{defn}
+
+\begin{prop}
+  ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ !![obl]{formula}~$!A$ ਅਤੇ ਇੱਕ ਅਗੇਤਰ~$\sigma$ ਲਈ ਸਮੂਹ $\Gamma$ ਵਿੱਚ $\sFmla{\True}{!A}[\sigma]$ ਅਤੇ $\sFmla{\False}{!A}[\sigma.{*}]$ ਦੋਵੇਂ ਹੋਣ, ਜਾਂ ਇਸੇ ਸਮੂਹ ਵਿੱਚ $\sFmla{\True}{\lfalse}[\sigma]$ ਹੋਵੇ, ਤਾਂ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{prop}
+
+\begin{proof}
+  ਕਿਉਂਕਿ ਹਮੇਸ਼ਾ $\mSat/{M}{\lfalse}[f(\sigma)]$, ਇਸ ਲਈ ਜਿਸ ਸਮੂਹ $\Gamma$ ਵਿੱਚ $\sFmla{\True}{\lfalse}$ ਹੋਵੇ, ਉਹ ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+
+  ਅਜਿਹਾ ਮਾਡਲ~$\mModel{M}$ ਅਤੇ ਸਮੂਹ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਅਰਥ~$f$ ਵੀ ਨਹੀਂ ਹੋ ਸਕਦੇ ਕਿ ਦੋਵੇਂ—ਜੇਕਰ $\mSat{M}{!A}[f(\sigma)]$, ਤਾਂ \olref[sem][rel]{prop:true-monotonic} ਤੋਂ, ਕਿਉਂਕਿ $Rf(\sigma)(\sigma.{*})$, ਇਸ ਲਈ $\mSat{M}{!A}[f(\sigma)]$। ਸੋ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ ਕਿ $\mSat{M}{!A}[f(\sigma)]$ ਅਤੇ $\mSat/{M}{!A}[f(\sigma.{*})]$ ਦੋਵੇਂ ਸੱਚ ਹੋਣ।
+\end{proof}
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
+  \ollabel{thm:tableau-soundness}
+  ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ, ਤਾਂ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ !![obl]{tableau} ਦੀ ਸ਼ਾਖਾ ਨੂੰ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੀ ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸ ਸ਼ਾਖਾ ਦੇ !![obl]{signed formula}s ਦਾ ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਜੇਕਰ !![obl]{tableau} ਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ, ਤਾਂ ਉਸ !![obl]{tableau} ਨੂੰ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ ਕਹਾਂਗੇ।
+
+ਅਸੀਂ ਇਹ ਦਿਖਾਵਾਂਗੇ: ਜੇਕਰ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਵਰਤ ਕੇ ਅਸੀਂ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੇ !![obl]{tableau} ਨੂੰ ਅੱਗੇ ਵਧਾਈਏ, ਤਾਂ ਹਮੇਸ਼ਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ !!{tableau} ਹੀ ਮਿਲਦਾ ਹੈ। ਇਸ ਨਾਲ ਥਿਊਰਮ ਸਿੱਧ ਹੋ ਜਾਵੇਗੀ: ਹਰੇਕ ਬੰਦ !!{tableau} ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ ਵਰਤ ਕੇ ਉਸ !![obl]{tableau} ਤੋਂ ਬਣਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ ਸਮੂਹ~$\Gamma$ ਵਿੱਚੋਂ ਲਈਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਹੁੰਦੀਆਂ ਹਨ। ਇਸ ਲਈ ਜੇਕਰ ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੁੰਦਾ, ਤਾਂ ਇਸਦੇ ਲਈ ਬਣਿਆ ਹਰੇਕ !!{tableau} ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੁੰਦਾ। ਪਰ ਇਹ ਸਪਸ਼ਟ ਹੈ ਕਿ ਬੰਦ !!{tableau} ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਕਿਉਂਕਿ ਉਸਦੀਆਂ ਸਾਰੀਆਂ ਸ਼ਾਖਾਵਾਂ ਬੰਦ ਹਨ ਅਤੇ ਬੰਦ ਸ਼ਾਖਾਵਾਂ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ।
+
+ਮੰਨ ਲਓ ਕਿ ਸਾਡੇ ਕੋਲ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲਾ !!{tableau} ਹੈ, ਭਾਵ ਅਜਿਹਾ !!{tableau} ਜਿਸਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਜਾਂ ਤਾਂ ਇੱਕ ਸ਼ਾਖਾ 'ਤੇ !!{signed formula}s ਜੁੜਦੇ ਹਨ ਜਾਂ ਇੱਕ ਸ਼ਾਖਾ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ। ਜੇਕਰ !![obl]{tableau} ਵਿੱਚ ਅਜਿਹੀ ਸ਼ਾਖਾ ਹੈ ਜੋ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ ਅਤੇ ਜਿਸਨੂੰ ਇਸ ਵਾਰੀ ਨਿਯਮ ਅੱਗੇ ਨਹੀਂ ਵਧਾਉਂਦਾ, ਤਾਂ ਵਧਾਏ ਹੋਏ !![obl]{tableau} ਵਿੱਚ ਵੀ ਉਹ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ; ਇਸ ਲਈ ਵਧਾਇਆ ਹੋਇਆ ਟੈਬਲੋ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਸੋ ਸਾਨੂੰ ਸਿਰਫ਼ ਉਹ ਸਥਿਤੀ ਦੇਖਣੀ ਪਵੇਗੀ ਜਿਸ ਵਿੱਚ ਅਸੀਂ ਨਿਯਮ ਉਸ ਸ਼ਾਖਾ 'ਤੇ ਵਰਤਦੇ ਹਾਂ ਜੋ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ।
+
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਉਸ ਸ਼ਾਖਾ ਦੇ !![obl]{signed formula}s ਦਾ ਸਮੂਹ ਹੈ ਅਤੇ ਅਸੀਂ !![obl]{signed formula} $\sFmla{S}{!A}[\sigma] \in \Gamma$ 'ਤੇ ਨਿਯਮ ਵਰਤਦੇ ਹਾਂ। ਜੇਕਰ ਨਿਯਮ ਨਾਲ ਸ਼ਾਖਾ ਨਹੀਂ ਵੰਡਦੀ, ਤਾਂ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਵਧੀ ਹੋਈ ਸ਼ਾਖਾ, ਭਾਵ ਨਿਯਮ ਦੇ ਸਿੱਟਿਆਂ ਸਮੇਤ ਸਮੂਹ $\Gamma$, ਅਜੇ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਜੇਕਰ ਨਿਯਮ ਸ਼ਾਖਾ ਨੂੰ ਵੰਡ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਬਣੀਆਂ ਦੋਹਾਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ।
+\begin{enumerate}
+\item ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਣ ਲਈ ਅਸੀਂ ਨਿਯਮ $\TRule{\True}{\lnot}$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$ 'ਤੇ ਵਰਤਦੇ ਹਾਂ। ਫਿਰ ਵਧੀ ਹੋਈ ਸ਼ਾਖਾ 'ਤੇ ਇਹ !!{signed formula}s ਹਨ: $\Gamma \cup
+  \{\sFmla{\False}{!B}[\sigma.{*}]\}$। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$। ਖ਼ਾਸ ਕਰਕੇ, $\mSat{M}{\lnot !B}[f(\sigma)]$। ਇਸ ਲਈ ਹਰੇਕ ਅਜਿਹੀ ਦੁਨੀਆ $w$ ਵਾਸਤੇ ਜਿਸ ਲਈ $Rf(\sigma)w$, ਸਾਨੂੰ $\mSat/{M}{!B}[w]$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਦੁਨੀਆ $f(\sigma.{*})$ ਵੀ ਇਹਨਾਂ ਵਿੱਚ ਹੈ। ਸੋ ਮਾਡਲ $\mModel{M}$, ਫਲਨ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ $\sFmla{\False}{!B}[\sigma.{*}]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਣ ਲਈ ਅਸੀਂ ਨਿਯਮ $\TRule{\False}{\lnot}$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{\lnot !B}[\sigma] \in \Gamma$ 'ਤੇ ਵਰਤਦੇ ਹਾਂ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\item ਨਿਯਮ $\TRule{\True}{\land}$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ $\sFmla{\True}{!B \land !C}[\sigma] \in \Gamma$ 'ਤੇ ਵਰਤਣ ਨਾਲ ਸ਼ਾਖਾ ਅੱਗੇ ਵਧਦੀ ਹੈ ਅਤੇ ਇਸ 'ਤੇ ਦੋ ਨਵੇਂ !!{signed formula}s ਆ ਜਾਂਦੇ ਹਨ: $\sFmla{\True}{!B}[\sigma]$ ਅਤੇ $\sFmla{\True}{!C}[\sigma]$। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat{M}{!B \land
+    !C}[f(\sigma)]$। ਫਿਰ $\mSat{M}{!B}[f(\sigma)]$ ਅਤੇ $\mSat{M}{!C}[f(\sigma)]$। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਮਾਡਲ $\mModel{M}$, ਫਲਨ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ $\sFmla{\True}{!B}[\sigma]$ ਅਤੇ $\sFmla{\True}{!C}[\sigma]$ ਦੋਹਾਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਣ ਲਈ ਅਸੀਂ ਨਿਯਮ $\TRule{\False}{\lor}$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{!B \lor !C} \in \Gamma$ 'ਤੇ ਵਰਤਦੇ ਹਾਂ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\item ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਣ ਲਈ ਅਸੀਂ ਨਿਯਮ $\TRule{\False}{\lif}$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ 'ਤੇ ਵਰਤਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ ਦੋ ਨਵੇਂ !!{signed formula}s ਆ ਜਾਂਦੇ ਹਨ: $\sFmla{\True}{!B}[\sigma.n]$ ਅਤੇ $\sFmla{\False}{!C}[\sigma.n]$। ਇੱਥੇ $\sigma.n$ ਸ਼ਾਖਾ 'ਤੇ ਨਵਾਂ ਅਗੇਤਰ ਹੈ, ਭਾਵ $\sigma.n \notin P(\Gamma)$।
+  
+  ਕਿਉਂਕਿ ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$ ਅਤੇ ਸਮੂਹ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਅਰਥ~$f$ ਹਨ ਜਿਹਨਾਂ ਲਈ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat/{M}{!B \lif !C}[f(\sigma)]$। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਮੂਹ $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਸਮੂਹ $P(\Gamma)
+  \cup \{\sigma.n\}$ ਦਾ ਅਰਥ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+  
+  ਕਿਉਂਕਿ $\mSat/{M}{!B \lif !C}[f(\sigma)]$, ਇਸ ਲਈ ਅਜਿਹੀ ਦੁਨੀਆ $w \in W$ ਹੈ ਜਿਸ ਲਈ $Rf(\sigma)w$ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat/{M}{!C}[w]$ ਦੋਵੇਂ ਸੱਚ ਹਨ। ਮੰਨ ਲਓ ਕਿ ਫਲਨ $f'$ ਫਲਨ $f$ ਵਰਗਾ ਹੀ ਹੈ, ਬੱਸ ਇਸ ਵਿੱਚ $f'(\sigma.n)
+  = w$ ਹੈ। ਕਿਉਂਕਿ $f'(\sigma) = f(\sigma)$ ਅਤੇ $Rf(\sigma)w$, ਇਸ ਲਈ $Rf'(\sigma)f'(\sigma.n)$, ਸੋ $f'$ ਸਮੂਹ $P(\Gamma) \cup \{\sigma.n\}$ ਦਾ ਅਰਥ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ $\mSat{M}{!B}[f'(\sigma.n)]$ ਅਤੇ $\mSat/{M}{!C}[f'(\sigma.n)]$। ਕਿਉਂਕਿ ਹਰੇਕ ਅਗੇਤਰ $\sigma' \in
+  P(\Gamma)$ ਲਈ $f(\sigma') = f'(\sigma')$ ਹੈ, ਇਸ ਲਈ $\mSat{M}{\Gamma}[f']$। ਸੋ ਜੋੜਾ $\mModel{M}, f'$ ਸਮੂਹ $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
+\end{enumerate}
+ਹੁਣ ਆਓ ਉਹ ਸੰਭਵ ਕਦਮ ਦੇਖੀਏ ਜਿਹਨਾਂ ਦੇ ਦੋ ਅਧਾਰ ਹਨ।
+\begin{enumerate}
+\item ਨਿਯਮ $\TRule{\False}{\land}$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ 'ਤੇ ਵਰਤਣ ਨਾਲ ਸ਼ਾਖਾ ਅੱਗੇ ਵਧਦੀ ਹੈ ਅਤੇ ਦੋ ਸ਼ਾਖਾਵਾਂ ਬਣਦੀਆਂ ਹਨ: ਖੱਬੀ ਸ਼ਾਖਾ $\sFmla{\False}{!B}[\sigma]$ ਤੋਂ ਅੱਗੇ ਵਧਦੀ ਹੈ ਅਤੇ ਸੱਜੀ ਸ਼ਾਖਾ $\sFmla{\False}{!C}[\sigma]$ ਤੋਂ। ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\Gamma}[f]$, ਖ਼ਾਸ ਕਰਕੇ $\mSat/{M}{!B \land !C}[f(\sigma)]$। ਫਿਰ $\mSat/{M}{!B}[f(\sigma)]$ ਜਾਂ $\mSat/{M}{!C}[f(\sigma)]$। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਜੋੜਾ $\mModel{M}, f$ ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{!B}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਭਾਵ ਖੱਬੀ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਜੋੜਾ $\mModel{M}, f$ ਫ਼ਾਰਮੂਲੇ $\sFmla{\False}{!C}[\sigma]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ, ਭਾਵ ਸੱਜੀ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ।
+\item ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਣ ਲਈ ਅਸੀਂ ਨਿਯਮ $\TRule{\True}{\lor}$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ $\sFmla{\True}{!B \lor !C}[\sigma] \in \Gamma$ 'ਤੇ ਵਰਤਦੇ ਹਾਂ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\item ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਣ ਲਈ ਅਸੀਂ ਨਿਯਮ $\TRule{\True}{\lif}$ ਨੂੰ ਫ਼ਾਰਮੂਲੇ $\sFmla{\True}{!B \lif !C}[\sigma] \in \Gamma$ 'ਤੇ ਵਰਤਦੇ ਹਾਂ: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[int][tab][sou]{thm:tableau-soundness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $\Gamma \Entails !A$।
+\end{cor}
+
+\begin{proof}
+  ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ ਅਜਿਹੇ ਫ਼ਾਰਮੂਲੇ $!B_1$, \dots, $!B_n \in
+  \Gamma$ ਹਨ ਜਿਹਨਾਂ ਲਈ ਸਮੂਹ $\Delta = \{\sFmla{\False}{!A}[1], \sFmla{\True}{!B_1}[1],
+  \dots, \sFmla{\True}{!B_n}[1]\}$ ਦਾ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ। ਅਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ $\Gamma \Entails !A$। ਮੰਨ ਲਓ ਕਿ ਇਉਂ ਨਹੀਂ ਹੈ; ਫਿਰ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$ ਅਤੇ ਅਜਿਹੀ ਦੁਨੀਆ $w$ ਹਨ ਕਿ ਸਾਰੇ $i=1$, \dots,~$n$ ਲਈ $\mSat{M}{!B_i}[w]$, ਪਰ $\mSat/{M}{!A}[w]$। ਮੰਨ ਲਓ ਕਿ $f(1) = w$; ਫਿਰ ਫਲਨ $f$, ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸਮੂਹ~$P(\Delta)$ ਦਾ ਅਰਥ ਹੈ, ਅਤੇ ਮਾਡਲ $\mModel{M}$, ਫਲਨ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸਮੂਹ~$\Delta$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ। ਪਰ \olref{thm:tableau-soundness} ਤੋਂ ਸਮੂਹ $\Delta$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਕਿਉਂਕਿ ਇਸਦੇ ਲਈ ਬੰਦ !!{tableau} ਹੈ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਸੋ ਆਖ਼ਰ $\Gamma \Proves !A$ ਹੋਣਾ ਹੀ ਹੈ।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+ਜੇਕਰ $\Proves !A$, ਤਾਂ ਫ਼ਾਰਮੂਲਾ $!A$ ਹਰੇਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੈ।
+\end{cor}
+
+\end{document}

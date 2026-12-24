@@ -1,0 +1,424 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{sat}
+
+\olsection{\article{structure} \printtoken{S}{structure} ਵਿੱਚ \article{formula} \printtoken{S}{formula} ਕਦੋਂ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ}
+
+\begin{explain}
+ਇੱਕ ਪਾਸੇ ਪਦਾਂ ਅਤੇ !![obl]{formula}s ਵਰਗੇ ਵਿਅੰਜਕ ਹਨ, ਅਤੇ ਦੂਜੇ ਪਾਸੇ
+!!{structure}s। ਇਹਨਾਂ ਨੂੰ ਜੋੜਨ ਵਾਲੀਆਂ ਬੁਨਿਆਦੀ ਧਾਰਨਾਵਾਂ ਹਨ ਪਦ ਦਾ
+\emph{!!{value}} (value) ਅਤੇ !![obl]{formula} ਦਾ \emph{ਸੰਤੁਸ਼ਟ ਹੋਣਾ}
+(satisfaction)। ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਕਹੀਏ, ਤਾਂ ਪਦ ਦਾ !!{value}
+!![obl]{structure} ਦਾ ਇੱਕ !!{element} ਹੈ। ਜੇ ਪਦ ਸਿਰਫ਼ ਇੱਕ ਅਚਲ-ਚਿੰਨ੍ਹ ਹੈ,
+ਤਾਂ ਉਸਦਾ !!{value} ਉਹ ਚੀਜ਼ ਹੈ ਜੋ !!{structure} ਉਸ ਅਚਲ-ਚਿੰਨ੍ਹ ਨੂੰ ਮੁੱਲ
+ਵਜੋਂ ਦਿੰਦੀ ਹੈ। ਜੇ ਪਦ !![obl]{function}s ਨਾਲ ਬਣਿਆ ਹੈ, ਤਾਂ ਉਸਦੇ !![obl]{value}
+ਦਾ ਹਿਸਾਬ ਅਚਲ-ਚਿੰਨ੍ਹਾਂ ਦੇ !![obl]{value}s ਅਤੇ ਪਦ ਵਿਚਲੇ ਫਲਨ-ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਦਿੱਤੇ
+ਫਲਨਾਂ ਤੋਂ ਲਾਉਂਦੇ ਹਾਂ। ਜੇ ਵਿਧੇਅ-ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਦਿੱਤੇ ਅਰਥ ਨਾਲ ਇੱਕ !!{formula},
+!![obl]{structure} ਦੀ ਪ੍ਰਾਂਤ ਵਿੱਚ ਸੱਚ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਉਹ ਫ਼ਾਰਮੂਲਾ ਉਸ
+!![obl]{structure} ਵਿੱਚ \emph{ਸੰਤੁਸ਼ਟ} ਹੁੰਦਾ ਹੈ। ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ
+ਆਗਮਨ ਨਾਲ ਦਿੰਦੇ ਹਾਂ: !!{structure} ਜਿਵੇਂ ਤੈਅ ਕੀਤੀ ਹੈ, ਉਸ ਤੋਂ ਸਿੱਧਾ ਪਤਾ
+ਲੱਗਦਾ ਹੈ ਕਿ ਪਰਮਾਣੂ !!{formula}s ਕਦੋਂ ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ। ਪੇਚੀਦਾ !!{formula}
+ਕਦੋਂ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ, ਇਹ ਅਸੀਂ ਮੁੱਖ ਸੰਯੋਜਕ ਜਾਂ ਪਰਿਮਾਣਵਾਚਕ ਤੋਂ ਅਤੇ ਇਸ ਗੱਲ
+ਤੋਂ ਤੈਅ ਕਰਦੇ ਹਾਂ ਕਿ ਠੀਕ ਅੰਦਰਲੇ !!{subformula}s ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ ਜਾਂ ਨਹੀਂ।
+
+ਪਰਿਮਾਣਵਾਚਕਾਂ ਦੀ ਗੱਲ ਇੱਥੇ ਜ਼ਰਾ ਔਖੀ ਹੈ। ਪਰਿਮਾਣਵਾਚਕ ਵਾਲੇ !![obl]{formula}
+ਦੇ ਠੀਕ ਅੰਦਰਲੇ ਉਪ-ਫ਼ਾਰਮੂਲੇ ਵਿੱਚ ਇੱਕ ਮੁਕਤ !!{variable} ਹੁੰਦਾ ਹੈ, ਅਤੇ
+!!{structure}s, !![obl]{variable}s ਦੇ !!{value}s ਨਹੀਂ ਦੱਸਦੀਆਂ।
+ਇਸ ਔਖ ਨੂੰ ਦੂਰ ਕਰਨ ਲਈ ਅਸੀਂ \emph{ਚਲ-ਨਿਯੁਕਤੀਆਂ} (variable assignment)
+ਵੀ ਲੈਂਦੇ ਹਾਂ। ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸਿਰਫ਼ !![obl]{structure} ਦੇ ਹਵਾਲੇ
+ਨਾਲ ਨਹੀਂ, ਸਗੋਂ !![obl]{structure} ਅਤੇ !!{variable}-ਨਿਯੁਕਤੀ ਦੋਹਾਂ ਦੇ ਹਵਾਲੇ ਨਾਲ ਦਿੰਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{defn}[ਚਲ-ਨਿਯੁਕਤੀ]
+ਬਣਤਰ~$\Struct{M}$ ਲਈ \emph{ਚਲ-ਨਿਯੁਕਤੀ}~$s$ ਉਹ ਫਲਨ ਹੈ ਜਿਹੜਾ ਹਰੇਕ
+!![obl]{variable} ਨੂੰ ਪ੍ਰਾਂਤ~$\Domain M$ ਦਾ ਇੱਕ !!{element} ਮੁੱਲ ਵਜੋਂ ਦਿੰਦਾ ਹੈ,
+ਭਾਵ $s\colon \Var \to \Domain M$।
+\end{defn}
+
+\begin{explain}
+ਇੱਕ !!{structure} ਹਰੇਕ !![obl]{constant} ਨੂੰ ਇੱਕ !!{value} ਦਿੰਦੀ ਹੈ,
+ਅਤੇ ਚਲ-ਨਿਯੁਕਤੀ ਹਰੇਕ ਚਲ ਨੂੰ ਇੱਕ ਮੁੱਲ ਦਿੰਦੀ ਹੈ। ਪਰ ਅਸੀਂ ਇਹਨਾਂ ਤੋਂ ਬਣੇ ਪਦਾਂ ਨੂੰ
+ਵੀ !![obl]{domain} ਦੇ !![obl]{element}s ਦੇ ਨਾਂ ਵਜੋਂ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹਾਂ।
+ਇਸ ਲਈ ਅਸੀਂ ਪਦਾਂ ਦੇ !![obl]{value} ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਦਿੰਦੇ ਹਾਂ।
+!![obl]{constant}s ਅਤੇ ਚਲਾਂ ਦੇ ਮੁੱਲ ਉਹੀ ਹਨ ਜੋ !!{structure} ਜਾਂ ਚਲ-ਨਿਯੁਕਤੀ
+ਦੱਸਦੀ ਹੈ। ਵੱਧ ਪੇਚੀਦਾ ਪਦਾਂ ਦੇ ਮੁੱਲ ਦਾ ਹਿਸਾਬ ਉਹਨਾਂ ਫਲਨਾਂ ਤੋਂ ਰਿਕਰਸਿਵ ਢੰਗ ਨਾਲ
+ਲਾਉਂਦੇ ਹਾਂ ਜਿਹੜੇ !!{structure}, !![obl]{function}s ਨੂੰ ਦਿੰਦੀ ਹੈ।
+\end{explain}
+
+\begin{defn}[ਪਦਾਂ ਦਾ !!{value}]
+ਜੇਕਰ $t$ ਭਾਸ਼ਾ~$\Lang L$ ਦਾ ਪਦ ਹੈ, $\Struct M$ ਭਾਸ਼ਾ~$\Lang L$ ਲਈ
+ਇੱਕ !!{structure} ਹੈ ਅਤੇ $s$ ਬਣਤਰ~$\Struct M$ ਲਈ !!{variable}-ਨਿਯੁਕਤੀ
+ਹੈ, ਤਾਂ ਪਦ ਦਾ \emph{!!{value}}~$\Value{t}{M}[s]$ ਇਸ ਤਰ੍ਹਾਂ ਤੈਅ ਕਰਦੇ ਹਾਂ:
+\begin{enumerate}
+\item \indcase{t}{c}{$\Value{\indfrm}{M}[s] = \Assign{\indcomplex}{M}$।}
+\item \indcase{t}{x}{$\Value{\indfrm}{M}[s] = s(\indcomplex)$।}
+\item \indcase{t}{\Atom{f}{t_1, \ldots, t_n}}{
+\[
+\Value{\indfrm}{M}[s] = \Assign{f}{M}(\Value{t_1}{M}[s], \ldots,
+\Value{t_n}{M}[s]).
+\]
+}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[$x$-ਰੂਪ]
+ਮੰਨ ਲਓ $s$ ਬਣਤਰ~$\Struct M$ ਲਈ !!{variable}-ਨਿਯੁਕਤੀ ਹੈ। ਉਸੇ ਬਣਤਰ~$\Struct M$
+ਲਈ ਕੋਈ ਵੀ !!{variable}-ਨਿਯੁਕਤੀ~$s'$ ਲਓ ਜਿਹੜੀ~$s$ ਤੋਂ ਵੱਖਰੀ ਹੈ ਤਾਂ ਵੱਧ ਤੋਂ ਵੱਧ
+ਚਲ~$x$ ਨੂੰ ਦਿੱਤੇ ਮੁੱਲ ਵਿੱਚ। ਅਜਿਹੀ ਨਿਯੁਕਤੀ ਨੂੰ~$s$ ਦਾ \emph{$x$-ਰੂਪ}
+($x$-variant) ਕਹਿੰਦੇ ਹਾਂ। ਜੇਕਰ $s'$ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਦਾ $x$-ਰੂਪ ਹੈ,
+ਤਾਂ ਅਸੀਂ $\varAssign{s'}{s}{x}$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{explain}
+ਧਿਆਨ ਦਿਓ ਕਿ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਦੇ $x$-ਰੂਪ ਲਈ~$x$ ਨੂੰ ਵੱਖਰਾ ਮੁੱਲ ਦੇਣਾ
+\emph{ਜ਼ਰੂਰੀ} ਨਹੀਂ ਹੈ। ਅਸਲ ਵਿੱਚ ਹਰੇਕ ਚਲ-ਨਿਯੁਕਤੀ ਆਪਣਾ ਹੀ $x$-ਰੂਪ ਹੈ।
+\end{explain}
+
+\begin{defn}
+ਜੇਕਰ $s$ ਬਣਤਰ~$\Struct M$ ਲਈ !!{variable}-ਨਿਯੁਕਤੀ ਹੈ ਅਤੇ
+$m \in \Domain{M}$, ਤਾਂ ਚਲ-ਨਿਯੁਕਤੀ~$\Subst{s}{m}{x}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[\Subst{s}{m}{x}(y) = \begin{cases}
+    m & \text{ਜੇਕਰ } y \ident x\\
+    s(y) & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}.
+  \end{cases}\]
+\end{defn}
+
+ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, $\Subst{s}{m}{x}$ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਦਾ ਉਹ ਖ਼ਾਸ
+$x$-ਰੂਪ ਹੈ ਜਿਹੜਾ ਚਲ~$x$ ਨੂੰ ਪ੍ਰਾਂਤ ਦਾ !!{element}~$m$ ਮੁੱਲ ਵਜੋਂ ਦਿੰਦਾ
+ਹੈ। ਚਲ~$x$ ਤੋਂ ਬਿਨਾਂ ਬਾਕੀ ਹਰੇਕ !![obl]{variable} ਨੂੰ ਇਹ ਉਹੀ ਮੁੱਲ
+ਦਿੰਦਾ ਹੈ ਜੋ $s$ ਦਿੰਦੀ ਹੈ।
+
+\begin{defn}[ਸੰਤੁਸ਼ਟ ਹੋਣਾ]
+\ollabel{defn:satisfaction}
+!!{variable}-ਨਿਯੁਕਤੀ~$s$ ਦੇ ਹਵਾਲੇ ਨਾਲ !![obl]{formula}~$!A$ ਦਾ
+!![obl]{structure}~$\Struct M$ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋਣਾ ਅਸੀਂ ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ
+$\Sat{M}{!A}[s]$ ਲਿਖਦੇ ਹਾਂ। ਇਸਦੀ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ।
+(ਅਸੀਂ $\Sat/{M}{!A}[s]$ ਦਾ ਮਤਲਬ ``$\Sat{M}{!A}[s]$ ਨਹੀਂ'' ਲੈਂਦੇ ਹਾਂ।)
+\begin{enumerate}
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{$\Sat/{M}{\indfrm}[s]$।}}{}
+
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\Sat{M}{\indfrm}[s]$।}}{}
+
+\item \indcase{!A}{\Atom{R}{t_1, \dots, t_n}}{$\Sat{M}{\indfrm}[s]$
+  ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\langle \Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s] \rangle \in
+  \Assign{R}{M}$।}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Sat{M}{\indfrm}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  $\Value{t_1}{M}[s] = \Value{t_2}{M}[s]$।}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}{$\Sat{M}{\indfrm}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\Sat/{M}{!B}[s]$।}}{}
+
+\tagitem{prvAnd}{%
+  \indcase{!A}{(!B \land !C)}{$\Sat{M}{\indfrm}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\Sat{M}{!B}[s]$ ਵੀ ਹੋਵੇ ਅਤੇ $\Sat{M}{!C}[s]$ ਵੀ।}}{}
+
+\tagitem{prvOr}{%
+  \indcase{!A}{(!B \lor !C)}{$\Sat{M}{\indfrm}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\Sat{M}{!B}[s]$ ਜਾਂ $\Sat{M}{!C}[s]$ ਹੋਵੇ (ਜਾਂ ਦੋਵੇਂ ਹੋਣ)।}}{}
+
+\tagitem{prvIf}{%
+  \indcase{!A}{(!B \lif !C)}{$\Sat{M}{\indfrm}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\Sat/{M}{!B}[s]$ ਜਾਂ $\Sat{M}{!C}[s]$ ਹੋਵੇ (ਜਾਂ ਦੋਵੇਂ ਹੋਣ)।}}{}
+
+\tagitem{prvIff}{%
+  \indcase{!A}{(!B \liff !C)}{$\Sat{M}{\indfrm}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    ਜਾਂ ਤਾਂ $\Sat{M}{!B}[s]$ ਅਤੇ $\Sat{M}{!C}[s]$ ਦੋਵੇਂ ਹੋਣ, ਜਾਂ ਨਾ
+    $\Sat{M}{!B}[s]$ ਹੋਵੇ, ਨਾ $\Sat{M}{!C}[s]$।}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[x][!B]}{$\Sat{M}{\indfrm}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ
+    !![obl]{element}~$m \in \Domain M$ ਲਈ $\Sat{M}{!B}[\Subst{s}{m}{x}]$ ਹੋਵੇ।}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[x][!B]}{$\Sat{M}{\indfrm}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ
+    ਇੱਕ !![obl]{element}~$m \in \Domain M$ ਲਈ $\Sat{M}{!B}[\Subst{s}{m}{x}]$ ਹੋਵੇ।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ਚਲ-ਨਿਯੁਕਤੀਆਂ ਆਖ਼ਰੀ
+\iftag{notprvEx,notprvAll}{ਮੱਦ}{ਦੋ ਮੱਦਾਂ} ਵਿੱਚ ਅਹਿਮ ਹਨ।\iftag{prvAll}{ ਅਸੀਂ
+$\lforall[x][!B(x)]$ ਦੇ ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਨਹੀਂ ਦੇ ਸਕਦੇ:
+``ਹਰੇਕ $m \in
+\Domain{M}$ ਲਈ $\Sat{M}{!B(m)}$।''}{}\iftag{prvEx}{ ਅਸੀਂ
+$\lexists[x][!B(x)]$ ਦੇ ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਨਹੀਂ ਦੇ ਸਕਦੇ:
+``ਘੱਟੋ-ਘੱਟ ਇੱਕ $m \in
+\Domain{M}$ ਲਈ $\Sat{M}{!B(m)}$।''}{} ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਜੇ $m \in
+\Domain M$ ਹੈ, ਤਾਂ $m$ ਭਾਸ਼ਾ ਦਾ ਚਿੰਨ੍ਹ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ $!B(m)$~!!{formula}
+ਨਹੀਂ ਹੈ (ਭਾਵ $\Subst{!B}{m}{x}$ ਬਣਦਾ ਹੀ ਨਹੀਂ)। ਅਸੀਂ ਇਹ ਵੀ ਨਹੀਂ ਮੰਨ
+ਸਕਦੇ ਕਿ ਸਾਡੇ ਹੱਥ ਵਿੱਚ ਅਜਿਹੇ !!{constant}s ਜਾਂ ਪਦ ਹਨ ਜਿਹੜੇ~$\Struct{M}$
+ਦੇ ਹਰੇਕ !![obl]{element} ਦਾ ਨਾਂ ਹੋਣ, ਕਿਉਂਕਿ !![obl]{structure}s ਦੀ
+ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਅਜਿਹੀ ਕੋਈ ਸ਼ਰਤ ਨਹੀਂ ਹੈ। ਮਿਆਰੀ ਭਾਸ਼ਾ ਵਿੱਚ !![obl]{constant}s
+ਦਾ ਸਮੂਹ !!{denumerable} ਹੈ। ਸੋ ਜੇ $\Domain{M}$ !!{enumerable} ਨਹੀਂ ਹੈ,
+ਤਾਂ ਹਰੇਕ ਚੀਜ਼ ਨੂੰ ਨਾਂ ਦੇਣ ਲਈ !!{constant}s ਵੀ ਕਾਫ਼ੀ ਨਹੀਂ ਹਨ।
+
+ਅਸੀਂ ਇਹ ਸਵਾਲ !!{variable}-ਨਿਯੁਕਤੀਆਂ ਲੈ ਕੇ ਹੱਲ ਕਰਦੇ ਹਾਂ। ਇਹਨਾਂ ਨਾਲ ਅਸੀਂ
+ਚਲਾਂ ਨੂੰ ਪ੍ਰਾਂਤ ਦੇ !![obl]{element}s ਨਾਲ ਸਿੱਧਾ ਜੋੜ ਸਕਦੇ ਹਾਂ।
+ਫਿਰ ਅਸੀਂ ਇਹ ਨਹੀਂ ਕਹਿੰਦੇ ਕਿ, ਮਿਸਾਲ ਵਜੋਂ,
+\iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} ਬਣਤਰ~$\Struct M$
+ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!B(m)}$
+\iftag{prvEx}{ਘੱਟੋ-ਘੱਟ ਇੱਕ $m \in
+\Domain{M}$ ਲਈ ਹੋਵੇ}{ਹਰੇਕ $m \in \Domain{M}$ ਲਈ ਹੋਵੇ}।
+ਇਸਦੀ ਥਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਇਹ ਬਣਤਰ~$\Struct M$ ਵਿੱਚ \emph{ਚਲ-ਨਿਯੁਕਤੀ}~$s$
+\emph{ਦੇ ਹਵਾਲੇ ਨਾਲ} ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+\iftag{prvEx}{ਘੱਟੋ-ਘੱਟ ਇੱਕ}{ਹਰੇਕ} $m \in \Domain M$ ਲਈ ਫ਼ਾਰਮੂਲਾ
+$!B(x)$ ਚਲ-ਨਿਯੁਕਤੀ~$\Subst{s}{m}{x}$ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ।
+\end{explain}
+
+\begin{ex}
+ਮੰਨ ਲਓ $\Lang{L} = \{a, b, f, R\}$ ਹੈ, ਜਿੱਥੇ $a$ ਅਤੇ $b$
+!!{constant}s ਹਨ, $f$~ਦੋ ਥਾਵਾਂ ਵਾਲਾ !!{function} ਹੈ ਅਤੇ $R$~ਦੋ ਥਾਵਾਂ
+ਵਾਲਾ !!{predicate} ਹੈ। ਹੇਠਾਂ ਦਿੱਤੀ !!{structure}~$\Struct{M}$ ਨੂੰ ਦੇਖੋ:
+\begin{enumerate}
+\item $\Domain M = \{1, 2, 3, 4\}$।
+\item $\Assign{a}{M} = 1$।
+\item $\Assign{b}{M} = 2$।
+\item ਜੇ $x+y \le 3$ ਹੋਵੇ, ਤਾਂ $\Assign{f}{M}(x, y) = x+y$; ਨਹੀਂ ਤਾਂ $= 3$।
+\item $\Assign{R}{M} = \{\tuple{1, 1}, \tuple{1, 2}, \tuple{2, 3}, \tuple{2, 4}\}$।
+\end{enumerate}
+ਫਲਨ $s(x) = 1$, ਜਿਹੜਾ ਹਰੇਕ !![obl]{variable} ਨੂੰ $1 \in \Domain{M}$
+ਮੁੱਲ ਦਿੰਦਾ ਹੈ, ਬਣਤਰ~$\Struct{M}$ ਲਈ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ।
+
+ਤਾਂ
+\begin{align*}
+\Value{f(a,b)}{M}[s] & = \Assign{f}{M}(\Value{a}{M}[s], \Value{b}{M}[s]).
+\intertext{ਕਿਉਂਕਿ $a$ ਅਤੇ $b$ !!{constant}s ਹਨ, ਇਸ ਲਈ $\Value{a}{M}[s] = \Assign{a}{M} = 1$ ਅਤੇ $\Value{b}{M}[s] = \Assign{b}{M} = 2$। ਸੋ}
+\Value{f(a,b)}{M}[s] & = \Assign{f}{M}(1, 2) = 1+2 = 3.
+\intertext{ਪਦ $f(f(a,b),a)$ ਦੇ ਮੁੱਲ ਦਾ ਹਿਸਾਬ ਲਾਉਣ ਲਈ ਸਾਨੂੰ ਇਹ ਦੇਖਣਾ ਪਵੇਗਾ:}
+\Value{f(f(a,b),a)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
+\Value{a}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
+\intertext{ਕਿਉਂਕਿ $3+1 > 3$ ਹੈ। ਕਿਉਂਕਿ $s(x) = 1$ ਹੈ ਅਤੇ $\Value{x}{M}[s] = s(x)$, ਇਸ ਲਈ ਸਾਨੂੰ ਇਹ ਵੀ ਮਿਲਦਾ ਹੈ:}
+\Value{f(f(a,b),x)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
+\Value{x}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
+\end{align*}
+
+ਪਰਮਾਣੂ !!{formula}~$R(t_1, t_2)$ ਉਦੋਂ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਦੋਂ ਉਸਦੇ
+ਪਦਾਂ ਦੇ ਮੁੱਲਾਂ ਦਾ ਜੋੜਾ, ਭਾਵ $\tuple{\Value{t_1}{M}[s],
+  \Value{t_2}{M}[s]}$, ਸੰਬੰਧ~$\Assign{R}{M}$ ਦਾ !!{element} ਹੋਵੇ।
+ਸੋ, ਮਿਸਾਲ ਵਜੋਂ, $\Sat{M}{R(b,f(a,b))}[s]$ ਹੈ ਕਿਉਂਕਿ
+$\tuple{\Value{b}{M},
+  \Value{f(a,b)}{M}} = \tuple{2, 3} \in \Assign{R}{M}$।
+ਪਰ $\Sat/{M}{R(x, f(a,b))}[s]$ ਹੈ ਕਿਉਂਕਿ
+$\tuple{1, 3} \notin \Assign{R}{M}$।
+
+ਜੇ ਫ਼ਾਰਮੂਲਾ~$!A$ ਪਰਮਾਣੂ ਨਹੀਂ ਹੈ, ਤਾਂ ਪਤਾ ਕਰੋ ਕਿ ਉਸਦਾ ਮੁੱਖ ਸੰਯੋਜਕ ਕਿਹੜਾ ਹੈ।
+ਫਿਰ ਆਗਮਨ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ ਦੀਆਂ ਉਸ 'ਤੇ ਲਾਗੂ ਹੋਣ ਵਾਲੀਆਂ ਮੱਦਾਂ ਤੋਂ ਪਤਾ ਕਰੋ ਕਿ
+ਫ਼ਾਰਮੂਲਾ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਮਿਸਾਲ ਵਜੋਂ, $R(a, a) \lif (R(b,
+x) \lor R(x, b))$ ਦਾ ਮੁੱਖ ਸੰਯੋਜਕ~$\lif$ ਹੈ, ਅਤੇ
+\begin{align*}
+  & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }\\
+  & \qquad
+  \Sat/{M}{R(a,a)}[s] \text{ ਜਾਂ } \Sat{M}{R(b, x) \lor R(x, b)}[s]
+  \intertext{ਕਿਉਂਕਿ $\Sat{M}{R(a,a)}[s]$ ਹੈ (ਕਿਉਂਕਿ $\tuple{1,1} \in \Assign{R}{M}$ ਹੈ), ਇਸ ਲਈ ਹਾਲੇ ਜਵਾਬ ਤੈਅ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਪਹਿਲਾਂ ਇਹ ਪਤਾ ਕਰਨਾ ਪਵੇਗਾ ਕਿ $\Sat{M}{R(b, x) \lor R(x, b)}[s]$ ਹੈ ਜਾਂ ਨਹੀਂ:}
+  & \Sat{M}{R(b, x) \lor R(x, b)}[s] \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }\\
+  & \qquad \Sat{M}{R(b,x)}[s] \text{ ਜਾਂ } \Sat{M}{R(x, b)}[s]
+  \intertext{ਅਤੇ ਇਹ ਗੱਲ ਸੱਚ ਹੈ, ਕਿਉਂਕਿ $\Sat{M}{R(x, b)}[s]$ ਹੈ (ਕਿਉਂਕਿ $\tuple{1,2} \in \Assign{R}{M}$ ਹੈ)।}
+\end{align*}
+
+ਯਾਦ ਕਰੋ ਕਿ~$s$ ਦਾ $x$-ਰੂਪ ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ ਜਿਹੜੀ $s$ ਤੋਂ ਵੱਖਰੀ
+ਹੈ ਤਾਂ ਵੱਧ ਤੋਂ ਵੱਧ ਚਲ~$x$ ਨੂੰ ਦਿੱਤੇ ਮੁੱਲ ਵਿੱਚ। ਪ੍ਰਾਂਤ~$\Domain{M}$ ਦੇ
+ਹਰੇਕ !![obl]{element} ਲਈ~$s$ ਦਾ ਇੱਕ $x$-ਰੂਪ ਹੈ:
+\begin{align*}
+  s_1 & = \Subst{s}{1}{x}, &
+  s_2 & = \Subst{s}{2}{x},\\
+  s_3 & = \Subst{s}{3}{x}, &
+  s_4 & = \Subst{s}{4}{x}.
+\end{align*}
+ਸੋ, ਮਿਸਾਲ ਵਜੋਂ, $s_2(x) = 2$ ਹੈ ਅਤੇ ਚਲ~$x$ ਤੋਂ ਬਿਨਾਂ ਹਰੇਕ ਚਲ~$y$
+ਲਈ $s_2(y) = s(y) = 1$ ਹੈ। ਬਣਤਰ~$\Struct{M}$ ਲਈ~$s$ ਦੇ ਇਹੀ ਸਾਰੇ
+$x$-ਰੂਪ ਹਨ, ਕਿਉਂਕਿ $\Domain{M} = \{1, 2, 3, 4\}$ ਹੈ।
+ਖ਼ਾਸ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ $s_1 = s$ ਹੈ ($s$~ਹਮੇਸ਼ਾ ਆਪਣਾ $x$-ਰੂਪ ਹੁੰਦਾ ਹੈ)।
+
+\iftag{prvEx}{ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣਿਆ !!{formula}~$\lexists[x][!A(x)]$
+  ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਪਤਾ ਕਰਨ ਲਈ ਦੇਖਣਾ ਪਵੇਗਾ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ
+  $m \in \Domain
+  M$ ਲਈ $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ ਹੈ ਜਾਂ ਨਹੀਂ। ਸੋ,
+\[
+  \Sat{M}{\lexists[x][(R(b,x) \lor R(x,b))]}[s],
+  \]
+  ਕਿਉਂਕਿ $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$ ਹੈ
+  ($\Subst{s}{3}{x}$ ਨਾਲ ਵੀ ਕੰਮ ਬਣ ਜਾਂਦਾ)। ਪਰ
+\[
+  \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s]
+  \]
+  ਕਿਉਂਕਿ ਅਸੀਂ ਕੋਈ ਵੀ $m \in \Domain{M}$ ਲਈਏ,
+  $\Sat/{M}{R(b,x) \land R(x,b)}[\Subst{s}{m}{x}]$ ਹੈ।}{}
+
+\iftag{prvAll}{``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣਿਆ !!{formula}~$\lforall[x][!A(x)]$
+  ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਪਤਾ ਕਰਨ ਲਈ ਦੇਖਣਾ ਪਵੇਗਾ ਕਿ ਹਰੇਕ $m \in \Domain M$
+  ਲਈ $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ ਹੈ ਜਾਂ ਨਹੀਂ। ਸੋ,
+\[
+  \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s],
+  \]
+  ਕਿਉਂਕਿ $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ ਹਰੇਕ $m \in
+  \Domain M$ ਲਈ ਹੈ। ਜਦੋਂ $m = 1$ ਹੈ, ਤਾਂ $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$
+  ਹੈ, ਇਸ ਲਈ ਦੂਜਾ ਹਿੱਸਾ ਸੱਚ ਹੈ। ਜਦੋਂ $m = 2$, $3$ ਜਾਂ~$4$ ਹੈ, ਤਾਂ
+  $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$ ਹੈ, ਇਸ ਲਈ ਪਹਿਲਾ ਹਿੱਸਾ ਝੂਠ ਹੈ। ਪਰ
+\[
+  \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s]
+  \]
+  ਕਿਉਂਕਿ $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$ ਹੈ
+  (ਕਿਉਂਕਿ $\Sat{M}{R(a, x)}[\Subst{s}{2}{x}]$ ਅਤੇ $\Sat/{M}{R(x,
+  a)}[\Subst{s}{2}{x}]$ ਦੋਵੇਂ ਹਨ)।}{}
+
+\iftag{defEx}{ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣਿਆ !!{formula}~$\lexists[x][!A(x)]$
+  ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਪਤਾ ਕਰਨ ਲਈ ਦੇਖਣਾ ਪਵੇਗਾ ਕਿ
+  $\Sat{M}{\lnot \lforall[x][\lnot !A(x)]}[s]$ ਹੈ ਜਾਂ ਨਹੀਂ। ਮਿਸਾਲ ਵਜੋਂ,
+\[
+  \Sat{M}{\lexists[x][(R(b,x) \lor R(x,b))]}[s].
+  \]
+  ਪਹਿਲਾਂ, $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$ ਹੈ
+  ($\Subst{s}{3}{x}$ ਨਾਲ ਵੀ ਕੰਮ ਬਣ ਜਾਂਦਾ)। ਸੋ
+  $\Sat/{M}{\lnot(R(b,x) \lor R(x,b))}[\Subst{s}{1}{x}]$ ਹੈ।
+  ਇਸ ਲਈ $\Sat/{M}{\lforall[x][\lnot(R(b,x) \lor R(x,b))]}[s]$ ਹੈ, ਅਤੇ
+  ਇਸ ਤੋਂ $\Sat{M}{\lnot\lforall[x][\lnot(R(b,x) \lor
+  R(x,b))]}[s]$ ਮਿਲਦਾ ਹੈ। ਦੂਜੇ ਪਾਸੇ,
+\[
+  \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s].
+  \]
+  ਇਹ ਇਸ ਲਈ ਕਿ $\Sat{M}{\lforall[x][\lnot(R(b,x) \land
+  R(x,b))]}[s]$ ਹੈ। ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਅਜਿਹਾ ਕੋਈ $m \in \Domain M$ ਨਹੀਂ
+  ਜਿਸ ਲਈ $\Sat{M}{R(b,x) \land
+  R(x,b)}[\Subst{s}{m}{x}]$ ਹੋਵੇ। ਇਹਨਾਂ ਉਦਾਹਰਣਾਂ ਤੋਂ ਤੁਸੀਂ ਸ਼ਾਇਦ ਅੰਦਾਜ਼ਾ
+  ਲਾ ਸਕਦੇ ਹੋ ਕਿ $\Sat{M}{\lexists[x][!A(x)]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  ਘੱਟੋ-ਘੱਟ ਇੱਕ $m \in \Domain
+  M$ ਲਈ $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ ਹੋਵੇ।}{}
+
+\iftag{defAll}{``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਨਾਲ ਬਣਿਆ !!{formula}~$\lforall[x][!A(x)]$
+  ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਪਤਾ ਕਰਨ ਲਈ ਦੇਖਣਾ ਪਵੇਗਾ ਕਿ
+  $\Sat{M}{\lnot\lexists[x][\lnot !A(x)]}[s]$ ਹੈ ਜਾਂ ਨਹੀਂ। ਮਿਸਾਲ ਵਜੋਂ,
+\[
+  \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s],
+  \]
+  ਪਹਿਲਾਂ, ਹਰੇਕ $m \in
+  \Domain M$ ਲਈ $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ ਹੈ
+  ($\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$ ਹੈ ਅਤੇ $m = 2$, $3$ ਜਾਂ~$4$ ਲਈ
+  $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$ ਹੈ)।
+  ਇਸ ਤਰ੍ਹਾਂ ਅਜਿਹਾ ਕੋਈ $m \in \Domain M$ ਨਹੀਂ ਜਿਸ ਲਈ
+  $\Sat{M}{\lnot(R(x,a) \lif R(a,x))}[\Subst{s}{m}{x}]$ ਹੋਵੇ।
+  ਇਸ ਲਈ $\Sat/{M}{\lexists[x][\lnot(R(x,a) \lif R(a,x))]}[s]$ ਹੈ,
+  ਅਤੇ ਇਸ ਤੋਂ $\Sat{M}{\lnot\lexists[x][\lnot(R(x,a) \lif R(a,x))]}[s]$
+  ਮਿਲਦਾ ਹੈ। ਦੂਜੇ ਪਾਸੇ,
+\[
+  \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s],
+  \]
+  ਕਿਉਂਕਿ $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$ ਹੈ, ਅਤੇ ਇਸ ਲਈ
+  $\Sat{M}{\lexists[x][\lnot(R(a,x) \lif R(x,a))]}[s]$ ਹੈ। ਇਹਨਾਂ ਉਦਾਹਰਣਾਂ
+  ਤੋਂ ਤੁਸੀਂ ਸ਼ਾਇਦ ਅੰਦਾਜ਼ਾ ਲਾ ਸਕਦੇ ਹੋ ਕਿ $\Sat{M}{\lforall[x][!A(x)]}[s]$
+  ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ $m \in \Domain
+  M$ ਲਈ $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ ਹੋਵੇ।}{}
+
+ਹੁਣ ਇਸ ਤੋਂ ਵੱਧ ਪੇਚੀਦਾ ਇੱਕ ਸਥਿਤੀ ਦੇਖੋ:
+\[
+\lforall[x][(R(a,x) \lif \lexists[y][R(x,y)])].
+\]
+ਕਿਉਂਕਿ $\Sat/{M}{R(a,x)}[\Subst{s}{3}{x}]$ ਅਤੇ
+$\Sat/{M}{R(a,x)}[\Subst{s}{4}{x}]$ ਹਨ, ਸਿਰਫ਼ $m = 1$ ਅਤੇ $m = 2$
+ਵਾਲੀਆਂ ਸਥਿਤੀਆਂ ਹੀ ਦਿਲਚਸਪ ਹਨ। ਇਹਨਾਂ ਵਿੱਚ ਸਾਨੂੰ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੇ ਦੂਜੇ ਹਿੱਸੇ
+ਵੱਲ ਧਿਆਨ ਦੇਣਾ ਪਵੇਗਾ। ਕੀ $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{1}{x}]$
+ਹੈ? ਜੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹਾ $n \in \Domain M$ ਹੈ ਜਿਸ ਲਈ
+$\Sat{M}{R(x,y)}[\Subst{\Subst{s}{1}{x}}{n}{y}]$ ਹੈ, ਤਾਂ ਹਾਂ।
+ਅਸਲ ਵਿੱਚ ਜੇ ਅਸੀਂ $n = 1$ ਲਈਏ, ਤਾਂ $\Subst{\Subst{s}{1}{x}}{n}{y} = \Subst{s}{1}{y} =
+s$ ਹੈ। ਕਿਉਂਕਿ $s(x) = 1$, $s(y) = 1$, ਅਤੇ $\tuple{1,1} \in \Assign{R}{M}$
+ਹੈ, ਇਸ ਲਈ ਜਵਾਬ ਹਾਂ ਹੈ।
+
+ਹੁਣ ਇਹ ਪਤਾ ਕਰਨ ਲਈ ਕਿ $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{2}{x}]$
+ਹੈ ਜਾਂ ਨਹੀਂ, ਸਾਨੂੰ !!{variable}-ਨਿਯੁਕਤੀਆਂ
+$\Subst{\Subst{s}{2}{x}}{n}{y}$ ਦੇਖਣੀਆਂ ਪੈਣਗੀਆਂ। ਇੱਥੇ $n = 1$ ਲਈ
+ਇਹ ਚਲ-ਨਿਯੁਕਤੀ~$s_2 = \Subst{s}{2}{x}$ ਹੈ, ਜਿਸ ਨਾਲ $R(x,y)$ ਸੰਤੁਸ਼ਟ
+ਨਹੀਂ ਹੁੰਦਾ ($s_2(x) =
+2$, $s_2(y) = 1$, ਅਤੇ $\tuple{2,1}\notin \Assign{R}{M}$)।
+ਪਰ $\Subst{\Subst{s}{2}{x}}{3}{y} = \Subst{s_2}{3}{y}$ ਨੂੰ ਦੇਖੋ।
+ਇੱਥੇ $\Sat{M}{R(x,y)}[\Subst{s_2}{3}{y}]$ ਹੈ ਕਿਉਂਕਿ $\tuple{2,3} \in
+\Assign{R}{M}$ ਹੈ, ਅਤੇ ਇਸ ਲਈ $\Sat{M}{\lexists[y][R(x,y)]}[s_2]$ ਹੈ।
+
+ਸੋ ਹਰੇਕ $m \in \Domain M$ ਲਈ ਜਾਂ ਤਾਂ
+$\Sat/{M}{R(a,x)}[\Subst{s}{m}{x}]$ ਹੈ (ਜੇ $m = 3$, $4$ ਹੋਵੇ) ਜਾਂ
+$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{m}{x}]$ ਹੈ (ਜੇ $m = 1$, $2$ ਹੋਵੇ)।
+ਇਸ ਲਈ
+\[
+\Sat{M}{\lforall[x][(R(a,x) \lif \lexists[y][R(x,y)])]}[s].
+\]
+ਦੂਜੇ ਪਾਸੇ,
+\[
+\Sat/{M}{\lexists[x][(R(a,x) \land \lforall[y][R(x,y)])]}[s].
+\]
+ਸਿਰਫ਼ $m = 1$ ਅਤੇ $m =
+2$ ਲਈ $\Sat{M}{R(a,x)}[\Subst{s}{m}{x}]$ ਹੈ। ਪਰ~$m$ ਦੇ ਇਹਨਾਂ ਦੋਹਾਂ
+ਮੁੱਲਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਲਈ ਅੱਗੋਂ ਅਜਿਹਾ ਇੱਕ $n \in
+\Domain M$ ਹੈ ਜਿਸ ਲਈ $\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$ ਹੈ।
+ਜਿਵੇਂ, ਜੇ $m=1$ ਹੈ, ਤਾਂ $n=4$ ਲਓ, ਅਤੇ ਜੇ $m=2$ ਹੈ, ਤਾਂ $n=1$ ਲਓ।
+ਇਸ ਲਈ $m = 1$ ਅਤੇ $m =
+2$ ਦੋਹਾਂ ਲਈ $\Sat/{M}{\lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$ ਹੈ।
+ਮੁੱਕਦੀ ਗੱਲ, ਅਜਿਹਾ ਕੋਈ $m \in \Domain M$ ਨਹੀਂ ਜਿਸ ਲਈ
+$\Sat{M}{R(a,x)
+\land \lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$ ਹੋਵੇ।
+\end{ex}
+
+\iftag{defEx}{%
+\begin{prop}\ollabel{prop:sat-ex}
+$\Sat{M}{\lexists[x][!B(x)]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $s$ ਦਾ ਅਜਿਹਾ
+$x$-ਰੂਪ $s'$ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{!B(x)}[s']$ ਹੋਵੇ।
+\end{prop}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+}{}
+
+\tagprob{defEx}
+\begin{prob}
+  \olref[fol][syn][sat]{prop:sat-ex} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\iftag{defAll}{%
+\begin{prop}\ollabel{prop:sat-all}
+$\Sat{M}{\lforall[x][!B(x)]}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਦੇ
+ਹਰੇਕ $x$-ਰੂਪ~$s'$ ਲਈ $\Sat{M}{!B(x)}[s']$ ਹੋਵੇ।
+\end{prop}
+
+\begin{proof}
+  ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+}{}
+
+\tagprob{defAll}
+\begin{prob}
+  \olref[fol][syn][sat]{prop:sat-all} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\begin{prob}
+ਮੰਨ ਲਓ $\Lang L = \{c, f, A\}$ ਹੈ, ਜਿਸ ਵਿੱਚ ਇੱਕ !!{constant},
+ਇੱਕ ਥਾਂ ਵਾਲਾ ਇੱਕ !!{function} ਅਤੇ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕ !!{predicate} ਹੈ।
+ਮੰਨ ਲਓ !!{structure}~$\Struct{M}$ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\item $\Domain M = \{1, 2, 3\}$।
+\item $\Assign{c}{M} = 3$।
+\item $\Assign{f}{M}(1) = 2, \Assign{f}{M}(2) = 3, \Assign{f}{M}(3) = 2$।
+\item $\Assign{A}{M} = \{\tuple{1, 2}, \tuple{2, 3}, \tuple{3, 3}\}$।
+\end{enumerate}
+(a) ਮੰਨ ਲਓ ਹਰੇਕ !![obl]{variable}~$v$ ਲਈ $s(v) = 1$ ਹੈ। ਪਤਾ ਕਰੋ ਕਿ
+ਹੇਠਲੀ ਗੱਲ ਸੱਚ ਹੈ ਜਾਂ ਨਹੀਂ:
+\[
+\Sat{M}{\lexists[x][(A(f(z), c) \lif \lforall[y][(A(y, x) \lor A(f(y),
+      x))])]}[s]
+\]
+ਸਮਝਾਓ ਕਿ ਜਵਾਬ ਹਾਂ ਜਾਂ ਨਾਂਹ ਕਿਉਂ ਹੈ।
+
+(b) ਅਜਿਹੀ ਵੱਖਰੀ ਬਣਤਰ ਅਤੇ !!{variable}-ਨਿਯੁਕਤੀ ਦਿਓ ਜਿਹਨਾਂ ਨਾਲ
+!!{formula} ਸੰਤੁਸ਼ਟ ਨਾ ਹੋਵੇ।
+\end{prob}
+
+\end{document}

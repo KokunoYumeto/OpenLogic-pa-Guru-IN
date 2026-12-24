@@ -1,0 +1,70 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representable-comp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{req}{rpc}
+\olsection{$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਏ ਜਾ ਸਕਣ ਵਾਲੇ ਫਲਨ ਕੰਪਿਊਟੇਬਲ ਹਨ}
+
+ਅਸੀਂ ਸਿੱਧ ਕਰਾਂਗੇ ਕਿ ਜਿਹੜਾ ਵੀ ਫਲਨ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਉਹ ਕੰਪਿਊਟੇਬਲ ਹੈ। ਪਹਿਲਾਂ ਸਾਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਏ ਜਾ ਸਕਣ ਵਾਲੇ ਫਲਨਾਂ ਬਾਰੇ ਇੱਕ ਲੈਮਾ ਸਿੱਧ ਕਰਨਾ ਪਵੇਗਾ।
+
+\begin{lem}\ollabel{lem:rep-q}
+ਜੇਕਰ ਫਲਨ $f(x_0,
+  \dots, x_k)$ ਸਿਧਾਂਤ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!A(x_0, \dots, x_k, y)$ ਹੈ ਕਿ
+\[
+  \Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})
+  \quad\text{ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ}\quad m = f(n_0, \dots, n_k).
+  \]
+\end{lem}
+
+\begin{proof}
+``ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a} ਤੋਂ ਮਿਲਦੀ ਹੈ। ``ਕੇਵਲ ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ ਇਉਂ ਦੇਖੀ ਜਾ ਸਕਦੀ ਹੈ: ਮੰਨ ਲਓ ਕਿ $\Th{Q} \Proves !A_f(\num{n_0},
+\dots, \num{n_k}, \num{m})$ ਪਰ $m \neq f(n_0, \dots, n_k)$। ਮੰਨ ਲਓ ਕਿ $l =
+f(n_0, \dots, n_k)$। \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a} ਤੋਂ $\Th{Q}
+\Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{l})$। \olref[int]{defn:representable-fn}\olref[int]{defn:rep:b} ਤੋਂ ਸਾਨੂੰ $\lforall[y][(!A_f(\num{n_0}, \dots, \num{n_k}, y) \lif \num{l} =
+y)]$ ਮਿਲਦਾ ਹੈ। ਤਰਕ ਅਤੇ ਇਹ ਪਰਿਕਲਪਨਾ ਵਰਤ ਕੇ ਕਿ $\Th{Q} \Proves
+!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$, ਸਾਨੂੰ $\Th{Q}
+\Proves \eq[\num{l}][\num{m}]$ ਮਿਲਦਾ ਹੈ। ਦੂਜੇ ਪਾਸੇ, \olref[bre]{lem:q-proves-neq} ਤੋਂ $\Th{Q} \Proves
+\eq/[\num{l}][\num{m}]$। ਸੋ $\Th{Q}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਪਰ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ, ਕਿਉਂਕਿ ਮਿਆਰੀ ਮਾਡਲ $\Th{Q}$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ (\olref[int][def]{def:standard-model} ਦੇਖੋ), ਭਾਵ $\Sat{N}{\Th{Q}}$। ਅਤੇ ਭਰੋਸੇਯੋਗਤਾ ਦੀ ਥਿਊਰਮ ਤੋਂ, ਜਿਹੜੇ ਸਿਧਾਂਤ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੇ ਹਨ, ਉਹ ਹਮੇਸ਼ਾ ਅਵਿਰੋਧੀ ਹੁੰਦੇ ਹਨ (\tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+prfSC/{fol:seq:sou:cor:consistency-soundness},
+prfND/{fol:ntd:sou:cor:consistency-soundness},
+prfTab/{fol:tab:sou:cor:consistency-soundness}})।
+\end{proof}
+
+\begin{lem}
+ਜਿਹੜਾ ਵੀ ਫਲਨ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਉਹ ਕੰਪਿਊਟੇਬਲ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਦੇਖੀਏ ਕਿ ਇਹ ਗੱਲ ਸੱਚ ਕਿਉਂ ਹੈ। ਫਲਨ~$f$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਨ ਲਈ ਅਸੀਂ ਇਹ ਕਰਦੇ ਹਾਂ। ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ ਦੇ ਹਰ ਸੰਭਵ !![obl]{derivation}~$\delta$ ਨੂੰ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਲਿਖੋ। ਇਹ ਮਸ਼ੀਨ ਵਾਂਗ ਕਰਨਾ ਸੰਭਵ ਹੈ। ਹਰੇਕ ਦੀ ਜਾਂਚ ਕਰੋ ਕਿ ਕੀ ਉਹ~$!A_f(\num{n_0}, \dots,
+\num{n_k}, \num{m})$ ਦੀ ਸ਼ਕਲ ਦੇ ਕਿਸੇ !![obl]{formula} ਦਾ !!{derivation} ਹੈ। ਇਹ ਉਹ !!{formula} ਹੈ ਜੋ \olref{lem:rep-q} ਮੁਤਾਬਕ~$\Th{Q}$ ਵਿੱਚ ਫਲਨ $f$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਜੇਕਰ ਉਹ ਅਜਿਹਾ ਨਿਗਮਨ ਹੈ, ਤਾਂ \olref{lem:rep-q} ਤੋਂ $m = f(n_0, \dots, n_k)$, ਅਤੇ ਸਾਨੂੰ~$f$ ਦਾ ਮੁੱਲ ਮਿਲ ਗਿਆ। ਖੋਜ ਮੁੱਕ ਜਾਂਦੀ ਹੈ ਕਿਉਂਕਿ $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k},
+\num{f(n_0, \dots, n_k)})$। ਸੋ ਆਖ਼ਰ ਸਾਨੂੰ ਠੀਕ ਕਿਸਮ ਦਾ ਇੱਕ $\delta$ ਮਿਲ ਜਾਂਦਾ ਹੈ।
+
+ਇਹ ਗੱਲ ਅਜੇ ਠੀਕ-ਠੀਕ ਨਹੀਂ ਕਹੀ ਗਈ, ਕਿਉਂਕਿ ਸਾਡਾ ਤਰੀਕਾ ਸਿਰਫ਼ ਸੰਖਿਆਵਾਂ 'ਤੇ ਕੰਮ ਕਰਨ ਦੀ ਥਾਂ !![obl]{derivation}s ਅਤੇ !![obl]{formula}s 'ਤੇ ਕੰਮ ਕਰਦਾ ਹੈ। ਅਸੀਂ ਇਹ ਵੀ ਠੀਕ-ਠੀਕ ਨਹੀਂ ਸਮਝਾਇਆ ਕਿ ``ਹਰ ਸੰਭਵ !![obl]{derivation} ਨੂੰ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਲਿਖਣਾ'' ਮਸ਼ੀਨ ਵਾਂਗ ਕਿਉਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਪਰ ਜਿਵੇਂ ਅਸੀਂ ਦੇਖਿਆ ਹੈ, ਪਦਾਂ, !![obl]{formula}s ਅਤੇ !![obl]{derivation}s ਨੂੰ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਦੇ ਕੋਡ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਅਸੀਂ ਹਿਸਾਬ ਦਾ ਇੱਕ ਪੱਕਾ ਮਾਡਲ ਵੀ ਪੇਸ਼ ਕੀਤਾ ਹੈ: ਪੂਰੇ ਰਿਕਰਸਿਵ ਫਲਨ। ਅਤੇ ਅਸੀਂ ਦੇਖਿਆ ਹੈ ਕਿ ਸੰਬੰਧ $\Prf[\Th{Q}](d,y)$ (ਮੁੱਢਲਾ) ਰਿਕਰਸਿਵ ਹੈ। ਇਹ ਸੰਬੰਧ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $d$, ਸਿਧਾਂਤ~$\Th{Q}$ ਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਗੋਡਲ ਸੰਖਿਆ~$y$ ਵਾਲੇ !![obl]{formula} ਦੇ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ। ਸਾਨੂੰ ਦੋ ਹੋਰ ਮੁੱਢਲੇ ਰਿਕਰਸਿਵ ਫਲਨਾਂ ਦੀ ਲੋੜ ਪਵੇਗੀ: $\fn{num}$ (\olref[art][trm]{prop:num-primrec}) ਅਤੇ $\fn{Subst}$ (\olref[art][sub]{prop:subst-primrec})। ਇਹਨਾਂ ਤੋਂ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਦੇ ਤਰੀਕੇ ਨਾਲ~$f$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਇਸ ਲਈ ਫਲਨ $f$ ਰਿਕਰਸਿਵ ਹੈ।
+
+ਪਹਿਲਾਂ ਇਹ ਪਰਿਭਾਸ਼ਾ ਦਿਓ:
+\begin{multline*}
+  A(n_0, \dots, n_k, m) = \\
+  \fn{Subst}(\fn{Subst}(\dots\fn{Subst}(\Gn{!A_f}, \fn{num}(n_0), \Gn{x_0}),\\ \dots),
+  \fn{num}(n_k),  \Gn{x_k}), \fn{num}(m), \Gn{y})
+\end{multline*}
+ਇਹ ਦੇਖਣ ਨੂੰ ਔਖਾ ਜਿਹਾ ਲੱਗਦਾ ਹੈ, ਪਰ ਇਹ ਸਿਰਫ਼ ਫਲਨ $A(n_0, \dots, n_k,
+m) = \Gn{!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})}$ ਹੈ।
+
+ਹੁਣ ਸੰਬੰਧ~$R(n_0, \dots, n_k, s)$ ਨੂੰ ਦੇਖੋ। ਇਹ ਉਦੋਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜਦੋਂ $(s)_0$, ਸਿਧਾਂਤ~$\Th{Q}$ ਤੋਂ ਫ਼ਾਰਮੂਲੇ $!A_f(\num{n_0}, \dots, \num{n_k}, \num{(s)_1})$ ਦੇ ਇੱਕ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੋਵੇ:
+\[
+R(n_0, \dots, n_k, s) \quad\text{ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ}\quad \Prf[\Th{Q}]((s)_0, A(n_0,
+\dots, n_k, (s)_1))
+\]
+ਜੇਕਰ ਸਾਨੂੰ ਅਜਿਹਾ~$s$ ਮਿਲ ਜਾਵੇ ਜਿਸ ਲਈ $R(n_0, \dots, n_k, s)$ ਲਾਗੂ ਹੋਵੇ, ਤਾਂ ਸਾਨੂੰ ਸੰਖਿਆਵਾਂ ਦਾ ਇੱਕ ਜੋੜਾ ਮਿਲ ਗਿਆ: $(s)_0$ ਅਤੇ~$(s)_1$। ਇੱਥੇ $(s)_0$ ਫ਼ਾਰਮੂਲੇ~$A_f(\num{n_0}, \dots,
+\num{n_k}, (s)_1)$ ਦੇ ਇੱਕ !![obl]{derivation} ਦੀ ਗੋਡਲ ਸੰਖਿਆ ਹੈ। ਸੋ~$s$ ਨੂੰ ਲੱਭਣਾ ਗ਼ੈਰ-ਰਸਮੀ ਸਬੂਤ ਵਿੱਚ $d$ ਅਤੇ $m$ ਦਾ ਜੋੜਾ ਲੱਭਣ ਵਾਂਗ ਹੈ। ਅਤੇ ਅਜਿਹੇ $s$ ਨੂੰ ``ਲੱਭਣ'' ਵਾਲੇ ਕੰਪਿਊਟੇਬਲ ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਦੇ ਤਰੀਕੇ ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ $R$ ਬਾਕਾਇਦਾ ਹੈ: ਹਰੇਕ $n_0$, \dots, $n_k$ ਲਈ ਕਥਨ $\Th{Q} \Proves !A_f(\num{n_0}, \dots,
+\num{n_k}, \num{f(n_0, \dots, n_k)})$ ਦਾ ਇੱਕ !!{derivation}~$\delta$ ਹੈ। ਇਸ ਲਈ ਜੇਕਰ $s = \tuple{\Gn{\delta}, f(n_0, \dots, n_k)}$, ਤਾਂ $R(n_0, \dots, n_k, s)$ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਸੋ ਅਸੀਂ $f$ ਨੂੰ ਇਉਂ ਲਿਖ ਸਕਦੇ ਹਾਂ:
+\[
+f(n_0,\dots,n_{k}) = (\umin{s}{R(n_0, \dots, n_k, s)})_1.
+\]
+\end{proof}
+
+\end{document}

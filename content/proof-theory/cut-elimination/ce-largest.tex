@@ -1,0 +1,204 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-largest
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{cut}{inv}
+
+\olsection{ਸਭ ਤੋਂ ਵੱਡੇ ਕੱਟ ਹਟਾਉਣਾ}
+
+\olref[seq][inv]{lem:G3c-invert} ਦੇ ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ ਦਿਖਾਇਆ ਕਿ ਜੇਕਰ \Log{G3c} ਕਿਸੇ ਤਰਕ ਵਾਲੇ ਨਿਯਮ (\RightR{\lexists} ਅਤੇ \LeftR{\lforall} ਤੋਂ ਬਿਨਾਂ) ਦਾ ਸਿੱਟਾ !!{prove}s, ਤਾਂ ਇਹ !![obl]{proof} ਦੀ !!{height} ਵਧਾਏ ਬਿਨਾਂ ਉਸ ਨਿਯਮ ਦਾ ਹਰੇਕ ਅਧਾਰ ਵੀ !!{prove}s। ਅਸੀਂ ਇਸ ਤੋਂ ਅੱਗੇ ਜਾ ਕੇ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਇਹ ਗੱਲ $\Log{G3c} +
+\CutCS$ ਲਈ ਵੀ ਸੱਚ ਹੈ।
+
+ਪਹਿਲਾਂ ਵਾਂਗ, \CutCS{} ਦੇ ਕਿਸੇ ਕਦਮ ਵਿੱਚ ਕੱਟ-!![obl]{formula} ਦੀ ਡੂੰਘਾਈ ਨੂੰ ਅਸੀਂ \emph{ਕੱਟ ਦਾ ਰੈਂਕ} (cut rank) ਮੰਨਦੇ ਹਾਂ।
+
+\begin{lem}\ollabel{lem:inv-G3c-cut}
+ਜੇਕਰ ਤਰਕ ਵਾਲਾ ਨਿਯਮ~$R$ ਨਾ ਤਾਂ \RightR{\lexists} ਹੈ, ਨਾ \LeftR{\lforall}, ਅਤੇ $\Log{G3c} + \CutCS$ ਇੱਕ !!{proof}~$\pi$ ਨਾਲ ਉਸਦਾ ਸਿੱਟਾ !!{prove}s, ਤਾਂ ਇਹ ਹਰੇਕ ਅਧਾਰ ਵੀ !!{proof}~$\pi'$ ਨਾਲ !!{prove}s (ਜਾਂ !!{proof}s~$\pi'$ ਅਤੇ $\pi''$ ਨਾਲ, ਇਸ ਮੁਤਾਬਕ ਕਿ ਨਿਯਮ ਦਾ ਇੱਕ ਅਧਾਰ ਹੈ ਜਾਂ ਦੋ)। ਇੰਨਾ ਹੀ ਨਹੀਂ, (a)~$\pheight{\pi'}\le\pheight{\pi}$ (ਅਤੇ $\pheight{\pi''}\le\pheight{\pi}$) ਹੈ, ਅਤੇ (b)~$\pi'$ (ਅਤੇ $\pi''$) ਵਿੱਚ \CutCS{} ਦੇ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ ਅਤੇ ਉਹਨਾਂ ਦੇ ਰੈਂਕ ਬਿਲਕੁਲ ਉਹੀ ਹਨ ਜੋ~$\pi$ ਵਿੱਚ ਹਨ।
+\end{lem}
+
+\begin{proof}
+ਇਹ ਗੱਲ \zcref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant} ਦੇ ਸਬੂਤ ਦੇਖਣ ਨਾਲ ਪਤਾ ਲੱਗਦੀ ਹੈ। ਉਹ ਸਬੂਤ~$\pheight{\pi}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਸੀ। ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ ਅਸੀਂ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਦੀ ਥਾਂ ਦੂਜਾ ਸਵੈ-ਸਿੱਧ ਰੱਖਿਆ ਸੀ। ਸੋ ਸ਼ਰਤਾਂ (a) ਅਤੇ~(b) ਆਪਣੇ ਆਪ ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਜੇਕਰ~$\pi$ ਦਾ ਆਖ਼ਰੀ ਨਿਯਮ~$R$ ਸੀ, ਤਾਂ ਉਸਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!!{proof}s ਹੀ ਉਹ !!{proof}s~$\pi_i$ ਹਨ ਜਿਹੜੇ ਸਾਨੂੰ ਚਾਹੀਦੇ ਹਨ, ਅਤੇ ਦੋਵੇਂ ਸ਼ਰਤਾਂ (a) ਅਤੇ~(b) ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ~$\pi$ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s 'ਤੇ ਵਰਤੀ, ਭਾਵ ਉਹਨਾਂ 'ਤੇ ਜਿਹੜੇ ਆਖ਼ਰੀ ਕਦਮ~$R$ ਦੇ ਅਧਾਰਾਂ ਤੱਕ ਲੈ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਫਿਰ ਮਿਲੇ ਨਤੀਜਿਆਂ 'ਤੇ ਉਹੀ ਨਿਯਮ $R$ ਵਰਤਿਆ। ਨਵੇਂ ਨਿਗਮਨ ਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!![obl]{proof}s ਲਈ ਸ਼ਰਤਾਂ (a) ਅਤੇ~(b) ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਪੂਰੇ ਨਿਗਮਨ ਲਈ ਵੀ (a) ਅਤੇ~(b) ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਹੁਣ ਸਿਰਫ਼ ਉਹ ਸਥਿਤੀ ਜਾਂਚਣੀ ਬਾਕੀ ਹੈ ਜਿਸ ਵਿੱਚ ਆਖ਼ਰੀ ਕਦਮ~\CutCS{} ਹੈ। ਇੱਥੇ ਵੀ ਅਸੀਂ ਸਿਰਫ਼ ਇੱਕ ਉਦਾਹਰਣ ਦੇਖਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ $\pi$, \LeftR{\land} ਦੇ ਸਿੱਟੇ $!B \land !C, \Gamma \Sequent
+\Delta$ ਦਾ ਇੱਕ !!{proof} ਹੈ ਅਤੇ~\CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, !B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ $\pi_1$ ਅਤੇ~$\pi_2$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ (ਇਹ ਵੀ $\LeftR{\land}$ ਦੇ ਸਿੱਟੇ ਦੇ ਨਮੂਨਿਆਂ ਦੇ !!{proof}s ਹਨ) ਅਤੇ ਇਸ ਤੋਂ ਸਾਨੂੰ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $!B, !C, \Gamma \fCenter
+\Delta, !A$ ਅਤੇ $!A, !B, !C, \Gamma \fCenter \Delta$ ਦੇ !!{proof}s $\pi_1'$ ਅਤੇ~$\pi_2'$ ਮਿਲਦੇ ਹਨ। ਇਹਨਾਂ ਨੂੰ \CutCS{} ਨਾਲ ਜੋੜ ਕੇ ਸਾਨੂੰ~$\pi'$ ਮਿਲਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਸਪਸ਼ਟ ਹੈ ਕਿ (a) ਅਤੇ~(b) ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ।
+\end{proof}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਜੇ ਅਸੀਂ \CutCS{} ਦੀ ਥਾਂ \Cut{} ਵਰਤਦੇ, ਤਾਂ ਇਹ ਤਰੀਕਾ ਨਾ ਚੱਲਦਾ, ਕਿਉਂਕਿ ਆਖ਼ਰੀ !![obl]{proof} ਦੇ ਸਿੱਟੇ ਦੇ ਖੱਬੇ ਹਿੱਸੇ ਵਿੱਚ $!B, !C, \Gamma$ ਦੀਆਂ ਦੋ ਕਾਪੀਆਂ ਅਤੇ ਸੱਜੇ ਹਿੱਸੇ ਵਿੱਚ $\Delta$ ਦੀਆਂ ਦੋ ਕਾਪੀਆਂ ਹੁੰਦੀਆਂ। ਸਾਨੂੰ ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦੇ ਨਿਯਮ ਦੇ ਜਾਇਜ਼ ਹੋਣ ਦਾ ਸਹਾਰਾ ਲੈਣਾ ਪੈਂਦਾ, ਪਰ \olref[seq][inv]{prop:G3c-cont-adm} ਦਾ ਸਬੂਤ ਨਿਯਮਾਂ ਦੇ ਉਲਟਾਉਣਯੋਗ ਹੋਣ ਵਾਲੇ ਲੈਮੇ ਨੂੰ ਵਰਤਦਾ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਸਾਡੀ ਦਲੀਲ ਚੱਕਰ ਕੱਟ ਕੇ ਉੱਥੇ ਹੀ ਆ ਜਾਂਦੀ।
+
+\zcref{pt:cut:inv:lem:inv-G3c-cut} ਨਾਲ ਅਸੀਂ ਕੱਟ ਹਟਾਉਣ ਦਾ ਇੱਕ ਹੋਰ ਸਬੂਤ ਦੇ ਸਕਦੇ ਹਾਂ। ਇਸ ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ \CutCS{} ਦੇ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਕਦਮ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਨਹੀਂ ਹਟਾਉਂਦੇ, ਸਗੋਂ ਸਭ ਤੋਂ ਵੱਡੇ ਰੈਂਕ ਵਾਲੇ \CutCS{} ਕਦਮ ਹਟਾਉਂਦੇ ਹਾਂ। ਭਾਵ ਅਸੀਂ $\Log{G3c} + \CutCS$ ਦੇ ਇੱਕ !!{proof}~$\pi$ ਤੋਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ ਅਤੇ ਉਸ ਵਿੱਚੋਂ ਇੱਕ ਕੱਟ ਹਟਾਉਂਦੇ ਹਾਂ, ਭਾਵੇਂ ਉਹ ਕਿਤੇ ਵੀ ਹੋਵੇ (ਹੋ ਸਕਦਾ ਹੈ ਉਸਦੀ ਥਾਂ ਘੱਟ ਰੈਂਕ ਵਾਲੇ ਕੱਟ ਰੱਖੀਏ)---ਅਤੇ ਜਦੋਂ ਤੱਕ ਕੋਈ ਕੱਟ ਬਾਕੀ ਹੈ, ਇਹੀ ਕਰਦੇ ਰਹਿੰਦੇ ਹਾਂ। ਸ਼ਰਤ ਸਿਰਫ਼ ਇਹ ਹੈ ਕਿ ਜਿਹੜੇ ਕੱਟ ਨੂੰ ਅਸੀਂ ਹਟਾਉਣ ਲੱਗੇ ਹਾਂ, ਉਸਦੇ ਉੱਪਰ ਉਸੇ ਜਾਂ ਉਸ ਤੋਂ ਵੱਡੇ ਰੈਂਕ ਦਾ ਕੋਈ ਵੀ ਕੱਟ ਨਾ ਆਵੇ।
+
+\begin{lem}\ollabel{lem:max-cut-red-G3c}
+ਜੇਕਰ $\pi$, $\Log{G3c}+\CutCS$ ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ ਜੋ ਰੈਂਕ~$n$ ਦੇ ਇੱਕ \CutCS{} ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਬਾਕੀ ਸਿਰਫ਼~$\Log{G3c}$ ਦੇ ਨਿਯਮ ਅਤੇ ਰੈਂਕ $<n$ ਦੇ \CutCS{} ਕਦਮ ਵਰਤਦਾ ਹੈ, ਤਾਂ~$\Log{G3c} + \CutCS$ ਵਿੱਚ ਬਿਲਕੁਲ ਉਸੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ ਇੱਕ ਨਿਗਮਨ~$\pi'$ ਹੈ ਜਿਸ ਵਿੱਚ ਹਰੇਕ \CutCS{} ਕਦਮ ਦਾ ਰੈਂਕ~$<n$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+!!{proof}~$\pi$ ਇਸ ਤਰ੍ਹਾਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਅਸੀਂ~$!A$ ਦੀ ਸ਼ਕਲ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡਦੇ ਹਾਂ।
+
+ਮੰਨ ਲਓ ਕਿ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ ਸ਼ਰਤ ਮੁਤਾਬਕ~$\pi_1$ ਅਤੇ $\pi_2$ ਵਿੱਚ ਹਰੇਕ \CutCS{} ਕਦਮ ਦਾ ਰੈਂਕ $<
+\depth{!A} = 0$ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ, ਇਸ ਲਈ~$\pi_1$ ਜਾਂ~$\pi_2$ ਵਿੱਚ ਕੋਈ ਵੀ \CutCS{} ਕਦਮ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਅਸੀਂ $\pheight{\pi_2}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਦਾ ਬਿਨਾਂ ਕੱਟ ਵਾਲਾ ਨਿਗਮਨ ਹੈ। ਜੇਕਰ $\pheight{\pi_2} = 0$, ਤਾਂ $!A,
+\Gamma \Sequent \Delta$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ। ਜੇਕਰ $!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ $!C$, $\Gamma$ ਅਤੇ $\Delta$ ਦੋਹਾਂ ਦਾ !!{element} ਹੈ, ਅਤੇ $\Gamma
+\Sequent \Delta$ ਆਪ ਹੀ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ। ਜੇਕਰ $!A$ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ $\Delta = \Delta, !A$ ਹੈ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ $\pi_1$, $\Gamma \Sequent
+\Delta', !A, !A$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। \olref[seq][inv]{prop:G3c-cont-adm} (ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦੇ ਨਿਯਮ ਦਾ ਜਾਇਜ਼ ਹੋਣਾ) ਵਰਤ ਕੇ ਸਾਨੂੰ $\Gamma \Sequent
+\Delta', !A$ ਦਾ ਬਿਨਾਂ ਕੱਟ ਵਾਲਾ ਨਿਗਮਨ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ $\pheight{\pi_2} > 0$, ਤਾਂ $\pi_2$ ਨਿਯਮ~$R$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਉਸ ਨਿਯਮ ਦਾ ਕੋਈ ਇੱਕ ਅਧਾਰ ਲਓ: ਇਹ $!A, \Gamma',
+\Pi \Sequent \Delta', \Lambda$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਇੱਥੇ $\Pi$ ਅਤੇ $\Lambda$, ਨਿਯਮ~$R$ ਦੇ ਐਕਟਿਵ !!{formula}s ਹਨ। \olref[seq][adm]{prop:weak-G3c-adm} ਨੂੰ~$\pi_1$ ਅਤੇ $\pi_2$ 'ਤੇ ਵਰਤਣ ਨਾਲ ਸਾਨੂੰ $\Gamma, \Gamma',
+\Pi \Sequent \Delta, \Delta', \Lambda, !A$ ਅਤੇ $!A, \Gamma, \Gamma',
+\Pi \Sequent \Delta, \Delta', \Lambda$ ਦੇ !!{proof}s ਮਿਲਦੇ ਹਨ, ਜਿਹਨਾਂ 'ਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ। ਇਸ ਤੋਂ ਨਿਯਮ~$R$ ਦੇ ਹਰੇਕ ਅਧਾਰ ਲਈ $\Gamma, \Gamma', \Pi
+\Sequent \Delta, \Delta', \Lambda$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ। ਨਿਯਮ $R$ ਵਰਤਣ ਨਾਲ $\Gamma, \Gamma \Sequent \Delta, \Delta$ ਮਿਲਦਾ ਹੈ, ਅਤੇ \olref[seq][inv]{prop:G3c-cont-adm} ਤੋਂ $\Gamma \Sequent \Delta$ ਦਾ ਬਿਨਾਂ ਕੱਟ ਵਾਲਾ ਨਿਗਮਨ ਮਿਲਦਾ ਹੈ।
+
+ਜੇਕਰ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ, ਤਾਂ ਅਸੀਂ~$!A$ ਦੇ !![obl]{main operator} ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡਦੇ ਹਾਂ। ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ \olref{lem:inv-G3c-cut} ਵਰਤ ਕੇ ਉਹਨਾਂ ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਨਿਯਮਾਂ ਦੇ ਅਧਾਰਾਂ ਦੇ !!{proof}s ਲੈਂਦੇ ਹਾਂ ਜਿਹਨਾਂ ਦਾ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ $!A$ ਹੈ। ਫਿਰ ਅਸੀਂ \olref[top]{lem:cut-adm-G3c} ਦੇ ਸਬੂਤ ਦੀ ਸਥਿਤੀ~E ਵਾਂਗ ਅੱਗੇ ਵਧਦੇ ਹਾਂ।
+\begin{enumerate}
+  \item $!A \ident \lnot !B$। !!{proof}s $\pi_1$ ਅਤੇ $\pi_2$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\Gamma \Sequent \Delta, \lnot !B$ ਅਤੇ $\lnot !B, \Gamma \Sequent
+  \Delta$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ। \olref{lem:inv-G3c-cut} ਤੋਂ $!B, \Gamma \Sequent
+  \Delta$ ਅਤੇ $\Gamma \Sequent \Delta, !B$ ਦੇ !!{proof}s $\pi_1'$ ਅਤੇ $\pi_2'$ ਮਿਲਦੇ ਹਨ। !!{proof}~$\pi'$ ਇਹ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \lor !C)$। !!{proof}s $\pi_1$ ਅਤੇ $\pi_2$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\Gamma \Sequent \Delta, !B \lor !C$ ਅਤੇ $!B \lor !C, \Gamma
+  \Sequent \Delta$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ। \olref{lem:inv-G3c-cut} ਤੋਂ (\RightR{\lor} ਨੂੰ~$\pi_1$ 'ਤੇ ਉਲਟਾ ਕੇ), $\Gamma \Sequent \Delta, !B, !C$ ਦਾ ਇੱਕ !!{proof} $\pi_1'$ ਮਿਲਦਾ ਹੈ। \olref{lem:inv-G3c-cut} ਤੋਂ (\LeftR{\lor} ਨੂੰ~$\pi_2$ 'ਤੇ ਉਲਟਾ ਕੇ), $!B, \Gamma \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof} $\pi_2'$ ਅਤੇ $!C, \Gamma \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof} $\pi_2''$ ਮਿਲਦਾ ਹੈ। \olref[seq][adm]{prop:weak-G3c-adm} ਨੂੰ $\pi_2''$ 'ਤੇ ਵਰਤ ਕੇ ਸਾਨੂੰ $!C, \Gamma \Sequent \Delta, !B$ ਦਾ ਇੱਕ !!{proof}~$\pi_2'''$ ਵੀ ਮਿਲਦਾ ਹੈ। !!{proof}~$\pi'$ ਇਹ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta, !B, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, \Gamma \fCenter \Delta, !B$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \land !C)$। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+  \item $!A \ident (!B \lif !C)$। !!{proof}s $\pi_1$ ਅਤੇ $\pi_2$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\Gamma \Sequent \Delta, !B \lif !C$ ਅਤੇ $!B \lif !C, \Gamma
+  \Sequent \Delta$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ। \olref{lem:inv-G3c-cut} ਤੋਂ (\RightR{\lif} ਨੂੰ~$\pi_1$ 'ਤੇ ਉਲਟਾ ਕੇ), $!B, \Gamma \Sequent \Delta, !C$ ਦਾ ਇੱਕ !!{proof} $\pi_1'$ ਮਿਲਦਾ ਹੈ। \olref{lem:inv-G3c-cut} ਤੋਂ (\LeftR{\lif} ਨੂੰ~$\pi_2$ 'ਤੇ ਉਲਟਾ ਕੇ), $\Gamma \Sequent \Delta, !B$ ਦਾ ਇੱਕ !!{proof} $\pi_2'$ ਅਤੇ $!C, \Gamma \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof} $\pi_2''$ ਮਿਲਦਾ ਹੈ। \olref[seq][adm]{prop:weak-G3c-adm} ਨੂੰ $\pi_2''$ 'ਤੇ ਵਰਤ ਕੇ ਸਾਨੂੰ $!C, !B, \Gamma \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof}~$\pi_2'''$ ਵੀ ਮਿਲਦਾ ਹੈ। !!{proof}~$\pi'$ ਇਹ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident \lforall[x][!B(x)]$। !!{proof}s $\pi_1$ ਅਤੇ $\pi_2$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ ਅਤੇ $\lforall[x][!B(x)], \Gamma \Sequent \Delta$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ। \olref{lem:inv-G3c-cut} ਤੋਂ $\Gamma
+  \Sequent \Delta, !B(c)$ ਦਾ ਇੱਕ !!{proof}~$\pi_1'$ ਮਿਲਦਾ ਹੈ।
+
+  ਹੁਣ !!{proof}~$\pi_2$ ਨੂੰ ਦੇਖੋ। ਇਹ $\lforall[x][!B(x)],
+  \Gamma \Sequent \Delta$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਨਿਗਮਨ~$\pi_2$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਤੋਂ ਉੱਪਰ ਵੱਲ ਜਾਓ ਅਤੇ ਕਿਸੇ ਸੀਕਵੈਂਟ ਦੇ ਖੱਬੇ ਪਾਸੇ $\lforall[x][!B(x)]$ ਦੀ ਉਸ ਹਰੇਕ ਥਾਂ 'ਤੇ ਨਿਸ਼ਾਨ ਲਾਓ ਜਿਹੜੀ~$\pi_2$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਵਿੱਚ $\lforall[x][!B(x)]$ ਦੀ ਥਾਂ ਤੱਕ ``ਲੈ ਜਾਂਦੀ ਹੈ''। ਭਾਵ: (a)~$\pi_2$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਵਿੱਚ $\lforall[x][!B(x)]$ 'ਤੇ ਨਿਸ਼ਾਨ ਲਾਓ। (b)~ਜੇਕਰ $\lforall[x][!B(x)]$ ਕਿਸੇ ਨਿਯਮ ਦੇ ਸਿੱਟੇ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਆਉਂਦਾ ਹੈ ਅਤੇ ਉਸ 'ਤੇ ਨਿਸ਼ਾਨ ਲੱਗਾ ਹੈ, ਤਾਂ ਨਿਯਮ ਦੇ ਅਧਾਰ ਵਿੱਚ, ਜਾਂ ਜੇਕਰ ਦੋ ਅਧਾਰ ਹਨ ਤਾਂ ਦੋਹਾਂ ਵਿੱਚ, ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਥਾਂ 'ਤੇ ਨਿਸ਼ਾਨ ਲਾਓ। (c)~ਜੇਕਰ $\lforall[x][!B(x)]$, \LeftR{\lforall} ਨਿਯਮ ਦੇ ਸਿੱਟੇ ਵਿੱਚ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ ਉਸ 'ਤੇ ਨਿਸ਼ਾਨ ਲੱਗਾ ਹੈ, ਤਾਂ ਅਧਾਰ ਵਿੱਚ $\lforall[x][!B(x)]$ ਅਤੇ $!B(t)$ ਦੀਆਂ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਐਕਟਿਵ ਥਾਵਾਂ 'ਤੇ ਨਿਸ਼ਾਨ ਲਾਓ।
+  
+  ਹੁਣ $\lforall[x][!B(x)]$ ਦੀਆਂ ਇਹ ਸਾਰੀਆਂ ਨਿਸ਼ਾਨ ਲੱਗੀਆਂ ਥਾਵਾਂ ਦੇਖੋ। \LeftR{\lforall} ਤੋਂ ਬਿਨਾਂ ਕਿਸੇ ਵੀ ਹੋਰ ਨਿਯਮ ਵਿੱਚ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਥਾਂ ਐਕਟਿਵ ਨਹੀਂ ਹੈ (ਸਿਰਫ਼ \LeftR{\lforall} ਦੇ ਐਕਟਿਵ !![obl]{formula}s 'ਤੇ ਨਿਸ਼ਾਨ ਲੱਗਦੇ ਹਨ)। ਨਿਗਮਨ $\pi_2$ ਵਿੱਚ ਜਿੱਥੇ ਵੀ $\lforall[x][!B(x)]$ 'ਤੇ ਨਿਸ਼ਾਨ ਲੱਗਾ ਹੈ, ਉੱਥੋਂ ਇਸਨੂੰ ਮਿਟਾ ਦਿਓ। ਜੇਕਰ ਇਸ ਤਰ੍ਹਾਂ ਠੀਕ !!{proof} ਮਿਲਦਾ ਹੈ, ਤਾਂ $\lforall[x][!B(x)]$ ਦੀਆਂ ਨਿਸ਼ਾਨ ਲੱਗੀਆਂ ਥਾਵਾਂ ਕਦੇ ਐਕਟਿਵ ਨਹੀਂ ਸਨ; ਉਹ ਸਾਰੀਆਂ ਸਿੱਧੀਆਂ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਆਈਆਂ ਸਨ। !!{proof}~$\Gamma \Sequent \Delta$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਅਸੀਂ $\pi$ ਦੀ ਥਾਂ ਇਸਨੂੰ ਰੱਖ ਸਕਦੇ ਹਾਂ। ਅਸੀਂ ਸਭ ਤੋਂ ਵੱਡੇ ਰੈਂਕ ਦਾ ਇੱਕ ਕੱਟ ਹਟਾ ਦਿੱਤਾ ਹੈ।
+
+  ਨਹੀਂ ਤਾਂ ਜੋ ਮਿਲਿਆ ਹੈ ਉਹ ਠੀਕ ਨਿਗਮਨ ਨਹੀਂ ਹੈ, ਕਿਉਂਕਿ ਅਸੀਂ $\lforall[x][!B(x)]$ ਵਾਲੇ ਉਹ !!{formula}s ਮਿਟਾ ਦਿੱਤੇ ਹਨ ਜਿਹੜੇ \LeftR{\lforall} ਦੇ ਕੁਝ ਕਦਮਾਂ ਵਿੱਚ ਐਕਟਿਵ ਸਨ। ਇਸ ਨਾਲ ਉਹ ਇਸ ਸ਼ਕਲ ਦੇ ``ਕਦਮ'' ਬਣ ਗਏ ਹਨ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_t$}
+  \Deduce$!B(t), \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਅਜਿਹੇ ਹਰੇਕ ``ਕਦਮ'' ਦੀ ਥਾਂ ਇਹ ਰੱਖੋ
+\[
+  \AxiomC{}
+  \RightLabel{$\Subst{\pi_1'}{t}{c}[\Pi \Sequent \Lambda]$}
+  \Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B(t)$
+  \AxiomC{}
+  \RightLabel{$\pi_t[\Gamma \Sequent \Delta]$}
+  \Deduce$!B(t), \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \DisplayProof
+  \]
+  ਅਤੇ ਉਸਦੇ ਹੇਠਾਂ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੇ ਖੱਬੇ ਪਾਸੇ $\Gamma$ ਅਤੇ ਸੱਜੇ ਪਾਸੇ $\Delta$ ਜੋੜੋ। ਇਹ ਉਦੋਂ ਤੱਕ ਦੁਹਰਾਓ ਜਦੋਂ ਤੱਕ \LeftR{\lforall} ਦੇ ਉਹਨਾਂ ਸਾਰੇ ``ਕਦਮਾਂ'' ਦੀ ਥਾਂ, ਜਿਹਨਾਂ ਦੇ ਅਧਾਰ ਵਿੱਚ $!B(t)$ 'ਤੇ ਨਿਸ਼ਾਨ ਹੈ, ਕਿਸੇ ਇੱਕ ਫ਼ਾਰਮੂਲੇ~$!B(t)$ 'ਤੇ \CutCS{} ਦਾ ਕਦਮ ਨਾ ਆ ਜਾਵੇ। ਮਿਲੇ ਹੋਏ !![obl]{proof} ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ (ਅਤੇ ਹੁਣ ਇਹ ਠੀਕ !!{proof} ਹੈ) $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ। ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦੇ ਨਿਯਮ ਦੇ ਜਾਇਜ਼ ਹੋਣ ਦਾ ਸਹਾਰਾ ਲੈ ਕੇ ਇਸਨੂੰ~$\Gamma
+  \Sequent \Delta$ ਦੇ ਇੱਕ !![obl]{proof} ਵਿੱਚ ਬਦਲੋ ਅਤੇ $\pi$ ਦੀ ਥਾਂ ਇਸਨੂੰ ਰੱਖੋ। ਅਸੀਂ $\lforall[x][!B(x)]$ 'ਤੇ ਇੱਕ ਕੱਟ ਦੀ ਥਾਂ $!B(t)$ 'ਤੇ ਕੱਟ ਰੱਖ ਦਿੱਤੇ ਹਨ (ਹੋ ਸਕਦਾ ਹੈ ਕਈ ਹੋਣ), ਪਰ ਇਹ ਸਾਰੇ ਘੱਟ ਰੈਂਕ ਦੇ ਹਨ। ਜਿਹੜੇ ਕੱਟ ਪਹਿਲਾਂ ਹੀ $\pi_1$ ਜਾਂ $\pi_2$ ਵਿੱਚ ਆਉਂਦੇ ਸਨ, ਉਹ ਅਜੇ ਵੀ ਹਨ, ਪਰ ਉਹ ਸਾਰੇ ਵੀ ਘੱਟ ਰੈਂਕ ਦੇ ਹਨ।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref{lem:max-cut-red-G3c} ਦੇ ਸਬੂਤ ਵਿੱਚ ਉਹ ਸਥਿਤੀ ਜਾਂਚੋ ਜਿੱਥੇ $!A \ident (!B \land !C)$ ਹੈ। ਭਾਵ, ਮੰਨ ਲਓ ਕਿ ਇੱਕ !!{proof}~$\pi$ ਹੈ ਜੋ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ਜੇਕਰ $\pi_1$ ਅਤੇ $\pi_2$ ਵਿੱਚ ਸਿਰਫ਼ ਰੈਂਕ $<\depth{!B
+\land !C}$ ਵਾਲੇ ਕੱਟ ਹਨ, ਤਾਂ ਦਿਖਾਓ ਕਿ $\Gamma \Sequent \Delta$ ਦਾ ਅਜਿਹਾ ਇੱਕ !!{proof}~$\pi'$ ਹੈ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ ਰੈਂਕ $<\depth{!B \land !C}$ ਵਾਲੇ ਕੱਟ ਹਨ।
+\end{prob}
+
+
+
+\olref{lem:max-cut-red-G3c} ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਕਿਸੇ !![obl]{proof} ਵਿੱਚ ਸਭ ਤੋਂ ਉੱਚੇ ਰੈਂਕ ਦੇ \CutCS{} ਕਦਮ ਦੀ ਥਾਂ ਘੱਟ ਰੈਂਕ ਦੇ \CutCS{} ਕਦਮ ਰੱਖੇ ਜਾ ਸਕਦੇ ਹਨ। ਅਸੀਂ ਇਸ ਲੈਮੇ ਨੂੰ ਫਿਰ ਵਰਤ ਕੇ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਕਿਸੇ !![obl]{proof} ਵਿੱਚੋਂ ਕਿੰਨੇ ਵੀ \CutCS{} ਕਦਮ ਹਟਾਏ ਜਾ ਸਕਦੇ ਹਨ। ਇਸ ਲਈ ਲੈਮੇ ਨੂੰ ਵਾਰੋ-ਵਾਰੀ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਉਹਨਾਂ ਉਪ-!![obl]{proof}s 'ਤੇ ਵਰਤਦੇ ਹਾਂ ਜਿਹੜੇ ਸਭ ਤੋਂ ਵੱਡੇ ਰੈਂਕ ਵਾਲੇ~\CutCS{} 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ।
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-largest}
+$\Log{G3c} + \CutCS$ ਦੇ ਕਿਸੇ ਵੀ !![obl]{proof} $\pi$ ਨੂੰ~\Log{G3c} ਦੇ ਨਿਗਮਨ ਵਿੱਚ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਪਹਿਲਾਂ ਅਸੀਂ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ~$\pi$ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਡੇ ਰੈਂਕ ਵਾਲੇ ਸਾਰੇ ਕੱਟ ਹਟਾਏ ਜਾ ਸਕਦੇ ਹਨ। ਮੰਨ ਲਓ ਕਿ $d$,~$\pi$ ਵਿੱਚ ਆਉਂਦੇ ਕੱਟਾਂ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਰੈਂਕ ਹੈ, ਅਤੇ $n$ ਰੈਂਕ~$d$ ਵਾਲੇ ਕੱਟਾਂ ਦੀ ਗਿਣਤੀ ਹੈ। ਸਬੂਤ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਹੈ। ਜੇਕਰ $n=0$, ਤਾਂ ਸਿੱਧ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ। ਜੇਕਰ $n>0$, ਤਾਂ ਰੈਂਕ~$d$ ਵਾਲਾ ਸਭ ਤੋਂ ਉੱਪਰਲਾ ਕੋਈ ਇੱਕ ਕੱਟ ਲਓ, ਅਤੇ ਮੰਨ ਲਓ ਕਿ ਉਸ 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਉਪ-!!{proof} $\pi_1$ ਹੈ। \olref{lem:max-cut-red-G3c} ਤੋਂ ਬਿਲਕੁਲ ਉਸੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ ਇੱਕ !!{proof}~$\pi_1'$ ਹੈ ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਕੱਟ ਰੈਂਕ $<d$ ਦੇ ਹਨ। ਨਿਗਮਨ~$\pi$ ਵਿੱਚ $\pi_1$ ਦੀ ਥਾਂ $\pi_1'$ ਰੱਖੋ। ਇਸ ਤੋਂ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਰੈਂਕ~$d$ ਵਾਲੇ $n-1$ ਕੱਟ ਹਨ, ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+
+  ਹੁਣ ਨਤੀਜਾ~$d$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ $d=0$, ਤਾਂ ਸਾਰੇ ਕੱਟ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਿਆਂ 'ਤੇ ਹਨ, ਅਤੇ ਪਿਛਲੇ ਨਤੀਜੇ ਤੋਂ ਇਹ ਸਾਰੇ ਹਟਾਏ ਜਾ ਸਕਦੇ ਹਨ। ਜੇਕਰ $d>0$, ਤਾਂ ਪਿਛਲੇ ਨਤੀਜੇ ਤੋਂ ਇੱਕ ਨਿਗਮਨ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਰੈਂਕ $d$ ਵਾਲੇ ਸਾਰੇ ਕੱਟਾਂ ਦੀ ਥਾਂ ਰੈਂਕ~$<d$ ਵਾਲੇ ਕੱਟ ਰੱਖੇ ਗਏ ਹਨ। ਕਿਉਂਕਿ $d$,~$\pi$ ਵਿੱਚ ਕੱਟਾਂ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਰੈਂਕ ਸੀ, ਇਸ ਲਈ ਸਾਨੂੰ ਇੱਕ ਨਿਗਮਨ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਕੱਟਾਂ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਰੈਂਕ $<d$ ਹੈ, ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+\end{proof}
+
+\end{document}

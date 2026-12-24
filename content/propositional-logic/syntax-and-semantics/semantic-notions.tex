@@ -1,0 +1,80 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pl}{syn}{sem}
+
+\olsection{ਅਰਥ-ਵਿਗਿਆਨ ਦੇ ਸੰਕਲਪ}
+
+ਅਸੀਂ ਅਰਥ-ਵਿਗਿਆਨ ਦੇ ਹੇਠਲੇ ਸੰਕਲਪਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ:
+
+\begin{defn}
+\begin{enumerate}
+\item ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮੁੱਲ-ਵੰਡ~$\pAssign{v}$ ਲਈ $\pSat{v}{!A}$ ਹੈ, ਤਾਂ !!{formula}~$!A$ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ} (satisfiable)। ਜੇਕਰ ਕੋਈ ਵੀ ਅਜਿਹੀ ਮੁੱਲ-ਵੰਡ $\pAssign{v}$ ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ $\pSat{v}{!A}$ ਹੋਵੇ, ਤਾਂ ਉਹ \emph{ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ} (unsatisfiable)।
+\item ਜੇਕਰ ਹਰੇਕ !![obl]{valuation}~$\pAssign{v}$ ਲਈ $\pSat{v}{!A}$ ਹੈ, ਤਾਂ !!{formula}~$!A$ ਇੱਕ \emph{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ} (tautology) ਹੈ।
+\item ਜੇਕਰ !!{formula}~$!A$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ ਪਰ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ, ਤਾਂ ਉਹ \emph{ਸਥਿਤੀ 'ਤੇ ਨਿਰਭਰ} (contingent) ਹੈ।
+\item ਮੰਨ ਲਓ $\Gamma$ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ। $\Gamma \Entails !A$ (``$!A$ ਸਮੂਹ $\Gamma$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ'') ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਅਜਿਹੀ !![obl]{valuation}~$\pAssign{v}$ ਲਈ $\pSat{v}{!A}$ ਹੋਵੇ ਜਿਸ ਲਈ $\pSat{v}{\Gamma}$ ਹੈ।
+\item ਮੰਨ ਲਓ $\Gamma$ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ। ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੀ !!{valuation}~$\pAssign{v}$ ਹੈ ਜਿਸ ਲਈ $\pSat{v}{\Gamma}$ ਹੈ, ਤਾਂ $\Gamma$ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ}; ਨਹੀਂ ਤਾਂ $\Gamma$ \emph{ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ}।
+\end{enumerate}
+\end{defn}
+
+\begin{prob}
+ਹੇਠਲੇ ਚਾਰਾਂ !![obl]{formula}s ਵਿੱਚੋਂ ਹਰੇਕ ਲਈ ਪਤਾ ਕਰੋ ਕਿ ਕੀ ਉਹ (a) ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, (b) ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਅਤੇ (c) ਸਥਿਤੀ 'ਤੇ ਨਿਰਭਰ ਹੈ।
+\begin{enumerate}
+  \item \( ( \Obj p_0 \lif ( \lnot \Obj p_1 \lif \lnot \Obj p_0 ) ) \)।
+  \item \( ( ( \Obj p_0 \land \lnot \Obj p_1 ) \lif ( \lnot \Obj p_0 \land \Obj p_2 )) \liff ( ( \Obj p_2 \lif \Obj p_0 ) \lif ( \Obj p_0 \lif \Obj p_1 )) \)।
+  \item \( ( \Obj p_0 \liff \Obj p_1 ) \lif ( \Obj p_2 \liff \lnot \Obj p_1 ) \)।
+  \item \( (( \Obj p_0 \liff ( \lnot \Obj p_1 \land \Obj p_2 )) \lor ( \Obj p_2 \lif ( \Obj p_0 \liff \Obj p_1 ))) \)।
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:semanticalfacts}
+\begin{enumerate}
+\item $!A$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\emptyset \Entails !A$।
+\item ਜੇਕਰ $\Gamma \Entails !A$ ਅਤੇ $\Gamma \Entails !A \lif !B$, ਤਾਂ $\Gamma \Entails !B$।
+\item ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ $\Gamma$ ਦਾ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+\item \ollabel{def:monotonicity} ਨਾ ਘਟਣ ਦਾ ਗੁਣ: ਜੇਕਰ $\Gamma \subseteq \Delta$ ਅਤੇ $\Gamma \Entails !A$, ਤਾਂ $\Delta \Entails !A$ ਵੀ।
+\item \ollabel{def:Cut} ਸਕਰਮਕ ਹੋਣਾ: ਜੇਕਰ $\Gamma \Entails !A$ ਅਤੇ $\Delta \cup \{ !A\} \Entails !B$, ਤਾਂ $\Gamma \cup \Delta \Entails
+  !B$।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{prop:semanticalfacts} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prop}\ollabel{prop:entails-unsat}
+  $\Gamma \Entails !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \cup \{\lnot !A\}$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{prop}
+
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{prop:entails-unsat} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{thm}[ਅਰਥ-ਵਿਗਿਆਨ ਵਿੱਚ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ]
+  \ollabel{thm:sem-deduction}
+  $\Gamma \Entails !A \lif !B$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \cup \{!A\} \Entails !B$।
+\end{thm}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{thm:sem-deduction} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\end{document}

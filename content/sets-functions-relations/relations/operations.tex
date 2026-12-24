@@ -1,0 +1,74 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: operations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{rel}{ops}
+\olsection{ਸੰਬੰਧਾਂ 'ਤੇ ਸੰਕਿਰਿਆਵਾਂ}
+
+ਸੰਬੰਧਾਂ ਨੂੰ ਬਦਲਣਾ ਜਾਂ ਇਕੱਠੇ ਕਰਨਾ ਅਕਸਰ ਕੰਮ ਆਉਂਦਾ ਹੈ।
+\olref[sfr][rel][ord]{prop:stricttopartial} ਵਿੱਚ ਅਸੀਂ ਸੰਬੰਧਾਂ ਦੀ \emph{ਸੰਘ} ਦੇਖੀ ਸੀ।
+ਇਹ ਬੱਸ ਦੋ ਸੰਬੰਧਾਂ ਦੀ ਸੰਘ ਹੈ, ਜਦੋਂ ਉਹਨਾਂ ਨੂੰ ਜੋੜਿਆਂ ਦੇ ਸਮੂਹ ਮੰਨਿਆ ਜਾਵੇ।
+ਇਸੇ ਤਰ੍ਹਾਂ \olref[sfr][rel][ord]{prop:partialtostrict} ਵਿੱਚ ਅਸੀਂ ਸੰਬੰਧਾਂ ਦਾ ਆਪਸੀ ਅੰਤਰ ਦੇਖਿਆ ਸੀ।
+ਇਹ ਹਨ ਕੁਝ ਹੋਰ ਸੰਕਿਰਿਆਵਾਂ ਜੋ ਅਸੀਂ ਸੰਬੰਧਾਂ 'ਤੇ ਕਰ ਸਕਦੇ ਹਾਂ।
+
+\begin{defn}\ollabel{relationoperations}
+ਮੰਨ ਲਓ ਕਿ $R$ ਅਤੇ $S$ ਸੰਬੰਧ ਹਨ ਅਤੇ $A$ ਕੋਈ ਵੀ ਸਮੂਹ ਹੈ।
+
+ਸੰਬੰਧ $R$ ਦਾ \emph{ਉਲਟ ਸੰਬੰਧ} (inverse) $R^{-1} = \Setabs{\tuple{y, x}}{\tuple{x,
+    y} \in R}$ ਹੈ।
+
+ਸੰਬੰਧਾਂ $R$ ਅਤੇ $S$ ਦਾ \emph{ਅੱਗੇ-ਪਿੱਛੇ ਜੋੜਿਆ ਸੰਬੰਧ} (relative product) $(R \mid S) =
+\{\tuple{x, z} : \exists y(Rxy \land Syz)\}$ ਹੈ।
+
+ਸਮੂਹ $A$ ਤੱਕ ਸੰਬੰਧ $R$ ਦਾ \emph{ਹੱਦਬੰਦ ਰੂਪ} (restriction) $\funrestrictionto{R}{A}= R
+\cap A^2$ ਹੈ।
+
+ਸਮੂਹ $A$ 'ਤੇ ਸੰਬੰਧ $R$ \emph{ਲਾਗੂ ਕਰਨ ਨਾਲ ਮਿਲਿਆ ਸਮੂਹ} (application) $\funimage{R}{A} = \{y :
+(\exists x \in A)Rxy\}$ ਹੈ।
+\end{defn}
+
+\begin{ex}
+ਮੰਨ ਲਓ ਕਿ $S \subseteq \Int^2$ ਸਮੂਹ~$\Int$ 'ਤੇ ਠੀਕ ਅਗਲੀ ਸੰਖਿਆ ਦਾ ਸੰਬੰਧ ਹੈ, ਭਾਵ
+$S = \Setabs{\tuple{x, y} \in \Int^2}{x + 1 = y}$, ਸੋ $Sxy$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x + 1 = y$।
+
+ਸੰਬੰਧ $S^{-1}$ ਸਮੂਹ $\Int$ 'ਤੇ ਠੀਕ ਪਿਛਲੀ ਸੰਖਿਆ ਦਾ ਸੰਬੰਧ ਹੈ, ਭਾਵ
+$\Setabs{\tuple{x,y}\in\Int^2}{x -1 =y}$।
+
+ਸੰਬੰਧ $S\mid S$ ਦਾ ਰੂਪ ਇਹ ਹੈ:
+$ \Setabs{\tuple{x,y}\in\Int^2}{x + 2 =y}$।
+
+ਸੰਬੰਧ $\funrestrictionto{S}{\Nat}$ ਸਮੂਹ~$\Nat$ 'ਤੇ ਠੀਕ ਅਗਲੀ ਸੰਖਿਆ ਦਾ ਸੰਬੰਧ ਹੈ।
+
+ਸਮੂਹ $\funimage{S}{\{1,2,3\}}$ ਉਹੀ ਹੈ ਜੋ $\{2, 3, 4\}$।
+\end{ex}
+
+\begin{defn}[ਸਕਰਮਕ ਕਲੋਜ਼ਰ]
+ਮੰਨ ਲਓ ਕਿ $R \subseteq A^2$ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ ਹੈ।
+	
+ਸੰਬੰਧ~$R$ ਦਾ \emph{ਸਕਰਮਕ ਕਲੋਜ਼ਰ} (transitive closure) $R^+ = \bigcup_{0 < n \in
+\Nat} R^n$ ਹੈ।
+ਇੱਥੇ ਅਸੀਂ ਰਿਕਰਸਿਵ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ: $R^1 = R$ ਅਤੇ $R^{n+1} = R^n
+\mid R$।
+
+ਸੰਬੰਧ $R$ ਦਾ \emph{ਨਿੱਜਵਾਚਕ ਸਕਰਮਕ ਕਲੋਜ਼ਰ} (reflexive transitive closure) $R^* = R^+ \cup
+\Id{A}$ ਹੈ।
+\end{defn}
+
+\begin{ex}
+ਠੀਕ ਅਗਲੀ ਸੰਖਿਆ ਦਾ ਸੰਬੰਧ $S \subseteq \Int^2$ ਲਓ।
+$S^2xy$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x + 2 =
+y$, ਅਤੇ $S^3xy$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x + 3 = y$, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ।
+ਸੋ $S^+xy$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ $n \geq 1$ ਲਈ $x + n = y$।
+ਭਾਵ, $S^+xy$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x < y$, ਅਤੇ $S^*xy$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x \le
+y$।
+\end{ex}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ $R$ ਦਾ ਸਕਰਮਕ ਕਲੋਜ਼ਰ ਸੱਚਮੁੱਚ ਸਕਰਮਕ ਹੈ।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,65 @@
+% Part: model-theory
+% Chapter: basics
+% Section: reducts-and-expansions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{bas}{red}
+\section{ਚਿੰਨ੍ਹ-ਘਟਾਅ ਅਤੇ ਚਿੰਨ੍ਹ-ਵਾਧਾ}
+
+ਅਕਸਰ ਸਾਂਝੇ ਚਿੰਨ੍ਹਾਂ ਵਾਲੀਆਂ ਭਾਸ਼ਾਵਾਂ ਦੀ ਤੁਲਨਾ ਕਰਨੀ ਕੰਮ ਆਉਂਦੀ ਹੈ, ਜਾਂ ਜ਼ਰੂਰੀ ਹੁੰਦੀ ਹੈ। ਇਹੀ ਗੱਲ
+ਇਹਨਾਂ ਭਾਸ਼ਾਵਾਂ ਦੀਆਂ !![obl]{structure}s ਦੀ ਤੁਲਨਾ ਬਾਰੇ ਵੀ ਹੈ। ਸਭ ਤੋਂ ਆਮ ਸਥਿਤੀ ਉਹ ਹੈ ਜਦੋਂ
+ਇੱਕ !![obl]{language}~$\Lang{L}$ ਦੇ ਸਾਰੇ ਚਿੰਨ੍ਹ ਦੂਜੀ !![obl]{language}~$\Lang{L'}$ ਵਿੱਚ ਵੀ ਹੋਣ,
+ਭਾਵ $\Lang{L} \subseteq
+\Lang{L'}$। ਉਦੋਂ ਅਸੀਂ ਭਾਸ਼ਾ $\Lang{L}$ ਦੀ ਕਿਸੇ ਵੀ !![obl]{structure}~$\Struct{M}$ ਦਾ ਚਿੰਨ੍ਹ-ਵਾਧਾ ਕਰ ਕੇ
+ਭਾਸ਼ਾ $\Lang{L'}$ ਦੀ !!{structure} ਬਣਾ ਸਕਦੇ ਹਾਂ। ਨਵੇਂ ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਅਰਥ ਦੇ ਦਿੰਦੇ ਹਾਂ ਅਤੇ ਸਾਂਝੇ ਚਿੰਨ੍ਹਾਂ
+ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ਉਵੇਂ ਦੀ ਉਵੇਂ ਰਹਿਣ ਦਿੰਦੇ ਹਾਂ। ਦੂਜੇ ਪਾਸੇ, ਭਾਸ਼ਾ $\Lang{L'}$ ਦੀ ਬਣਤਰ~$\Struct{M'}$ ਤੋਂ
+ਭਾਸ਼ਾ $\Lang{L}$ ਦੀ ਬਣਤਰ ਲੈਣ ਲਈ ਸਾਨੂੰ ਬੱਸ ਉਹਨਾਂ ਚਿੰਨ੍ਹਾਂ ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ``ਭੁੱਲਣੀ'' ਪੈਂਦੀ ਹੈ ਜਿਹੜੇ
+ਭਾਸ਼ਾ~$\Lang{L}$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦੇ।
+
+\begin{defn}
+\ollabel{defn:reduct}
+ਮੰਨ ਲਓ $\Lang L \subseteq \Lang L'$ ਹੈ। ਬਣਤਰ $\Struct M$ ਭਾਸ਼ਾ $\Lang L$ ਦੀ !!{structure} ਹੈ ਅਤੇ
+ਬਣਤਰ $\Struct M'$ ਭਾਸ਼ਾ $\Lang L'$ ਦੀ !!{structure} ਹੈ। ਅਸੀਂ $\Struct M$ ਨੂੰ ਬਣਤਰ $\Struct M'$ ਦਾ
+ਭਾਸ਼ਾ $\Lang L$ ਤੱਕ \emph{ਚਿੰਨ੍ਹ-ਘਟਾਅ} (reduct) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹੇਠਲੀਆਂ ਸ਼ਰਤਾਂ
+ਪੂਰੀਆਂ ਹੋਣ। ਠੀਕ ਇਹਨਾਂ ਹੀ ਸ਼ਰਤਾਂ ਹੇਠ $\Struct M'$ ਨੂੰ ਬਣਤਰ $\Struct M$ ਦਾ ਭਾਸ਼ਾ $\Lang L'$ ਤੱਕ
+\emph{ਚਿੰਨ੍ਹ-ਵਾਧਾ} (expansion) ਕਹਿੰਦੇ ਹਾਂ:
+\begin{enumerate}
+\item $\Domain{M} = \Domain{M'}$।
+\item ਹਰੇਕ !![obl]{constant}~$c \in \Lang L$ ਲਈ $\Assign{c}{M} =
+  \Assign{c}{M'}$।
+\item ਹਰੇਕ !![obl]{function}~$f \in \Lang L$ ਲਈ $\Assign{f}{M} =
+  \Assign{f}{M'}$।
+\item ਹਰੇਕ !![obl]{predicate}~$P \in \Lang L$ ਲਈ $\Assign{P}{M} =
+  \Assign{P}{M'}$।
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:reduct}
+ਜੇਕਰ ਭਾਸ਼ਾ $\Lang{L}$ ਦੀ !!{structure}~$\Struct{M}$, ਭਾਸ਼ਾ $\Lang{L'}$ ਦੀ !![obl]{structure}~$\Struct{M'}$
+ਦਾ ਚਿੰਨ੍ਹ-ਘਟਾਅ ਹੈ, ਤਾਂ ਭਾਸ਼ਾ $\Lang{L}$ ਦੇ ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ:
+\[
+\Sat{M}{!A} \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \Sat{M'}{!A}.
+\]
+\end{prop}
+
+\begin{proof}
+  ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[mod][bas][red]{prop:reduct} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{defn}
+ਮੰਨ ਲਓ $\Struct{M}$ ਭਾਸ਼ਾ $\Lang{L}$ ਦੀ ਬਣਤਰ ਹੈ। ਭਾਸ਼ਾ $\Lang{L}$ ਵਿੱਚ $n$ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕੋ
+!!{predicate}~$P$ ਜੋੜਨ ਨਾਲ ਇਸਦਾ ਵਧਿਆ ਰੂਪ $\Lang{L'} =
+\Lang{L} \cup \{P\}$ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ $R \subseteq \Domain{M}^n$, $n$ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ ਹੈ, ਤਾਂ
+ਬਣਤਰ~$\Struct{M}$ ਦੇ ਉਸ ਚਿੰਨ੍ਹ-ਵਾਧੇ~$\Struct{M'}$ ਨੂੰ ਅਸੀਂ $\Expan{M}{R}$ ਲਿਖਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ
+$\Assign{P}{M'} = R$ ਹੈ।
+\end{defn}
+
+\end{document}

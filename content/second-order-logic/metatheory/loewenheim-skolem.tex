@@ -1,0 +1,40 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: loewenheim-skolem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{met}{lst}
+
+\olsection{ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਥਿਊਰਮ ਸੱਚ ਨਹੀਂ ਹੈ}
+
+\begin{explain}
+(ਹੇਠਾਂ ਜਾਣ ਵਾਲੀ) ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਥਿਊਰਮ ਕਹਿੰਦੀ ਹੈ ਕਿ !![obl]{sentence}s ਦੇ ਜਿਸ ਵੀ ਸਮੂਹ ਦਾ ਅਨੰਤ ਮਾਡਲ ਹੈ, ਉਸਦਾ ਇੱਕ !!{enumerable} ਮਾਡਲ ਵੀ ਹੈ। ਇਹ ਵੀ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦਾ ਨਤੀਜਾ ਹੈ: ਪੂਰਨਤਾ ਦੇ ਸਬੂਤ ਨਾਲ !![obl]{sentence}s ਦੇ ਕਿਸੇ ਵੀ ਅਵਿਰੋਧੀ ਸਮੂਹ ਦਾ ਇੱਕ ਮਾਡਲ ਬਣਦਾ ਹੈ, ਅਤੇ ਉਹ ਮਾਡਲ !!{enumerable} ਹੈ। ਉੱਪਰ ਜਾਣ ਵਾਲੀ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਥਿਊਰਮ ਵੀ ਹੈ। ਇਹ ਪੱਕਾ ਕਰਦੀ ਹੈ ਕਿ ਜੇ !![obl]{sentence}s ਦੇ ਕਿਸੇ ਸਮੂਹ ਦਾ !!{denumerable} ਮਾਡਲ ਹੈ, ਤਾਂ ਉਸਦਾ !!{nonenumerable} ਮਾਡਲ ਵੀ ਹੈ। ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਦੋਵੇਂ ਥਿਊਰਮਾਂ ਸੱਚ ਨਹੀਂ ਹਨ।
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-no-ls} ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਥਿਊਰਮ ਸੱਚ ਨਹੀਂ ਹੈ: ਅਜਿਹੇ !!{sentence}s ਹਨ ਜਿਹਨਾਂ ਦੇ ਅਨੰਤ ਮਾਡਲ ਹਨ ਪਰ ਕੋਈ !!{enumerable} ਮਾਡਲ ਨਹੀਂ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਯਾਦ ਕਰੋ ਕਿ ਵਾਕ
+\[
+\fn{Count} \ident \lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+ਕਿਸੇ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦੀ ਪ੍ਰਾਂਤ $\Domain{M}$ !!{enumerable} ਹੈ। ਸੋ $\lnot\fn{Count}$, ਬਣਤਰ~$\Struct{M}$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Domain{M}$ !!{nonenumerable} ਹੈ। ਅਜਿਹੀਆਂ !!{structure}s ਹਨ---ਕੋਈ ਵੀ !!{nonenumerable} ਸਮੂਹ !!{domain} ਵਜੋਂ ਲਓ, ਮਿਸਾਲ ਵਜੋਂ $\Pow{\Nat}$ ਜਾਂ~$\Real$। ਸੋ $\lnot \fn{Count}$ ਦੇ ਅਨੰਤ ਮਾਡਲ ਹਨ ਪਰ ਕੋਈ !!{enumerable} ਮਾਡਲ ਨਹੀਂ ਹੈ।
+\end{proof}
+
+\begin{thm}
+ਅਜਿਹੇ !!{sentence}s ਹਨ ਜਿਹਨਾਂ ਦੇ !!{denumerable} ਮਾਡਲ ਹਨ ਪਰ ਕੋਈ !!{nonenumerable} ਮਾਡਲ ਨਹੀਂ ਹੈ।
+\end{thm}
+
+\begin{proof}
+$\fn{Count} \land \fn{Inf}$, ਸਮੂਹ $\Nat$ ਵਿੱਚ ਸੱਚ ਹੈ ਪਰ ਅਜਿਹੀ ਕਿਸੇ ਵੀ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ਸੱਚ ਨਹੀਂ ਹੈ ਜਿਸਦੀ ਪ੍ਰਾਂਤ $\Domain{M}$ !!{nonenumerable} ਹੈ।
+\end{proof}
+
+
+\end{document}

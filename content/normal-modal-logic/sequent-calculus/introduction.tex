@@ -1,0 +1,43 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{seq}{int}
+
+\olsection{ਜਾਣ-ਪਛਾਣ}
+
+ਕਥਨ-ਤਰਕ ਦੇ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਨੂੰ
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{ ਅਤੇ~}{}}{}%
+\iftag{prvDiamond}{$\Diamond$}{} ਨਾਲ ਕੰਮ ਕਰਨ ਵਾਲੇ ਵਾਧੂ ਨਿਯਮ ਜੋੜ ਕੇ ਵਧਾ ਸਕਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, ਤਰਕ~$\Log{K}$ ਲਈ ਅਸੀਂ \Log{LK} ਦੇ ਨਾਲ ਇਹ ਵੀ ਲੈਂਦੇ ਹਾਂ:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{%
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{%
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{%
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+ਤਰਕ~$\Log{K}$ ਦੇ ਵਧਾਏ ਹੋਏ ਰੂਪਾਂ ਲਈ ਹੋਰ ਨਿਯਮ ਵੀ ਜੋੜਨੇ ਪੈਂਦੇ ਹਨ।
+
+ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ ਹਰੇਕ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦਾ ਅਜਿਹਾ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਹੈ। ਤਰਕ $\Log{S5}$ ਅਰਥਾਂ ਪੱਖੋਂ ਸੌਖਾ ਹੈ (ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਬਿਲਕੁਲ ਵਰਤੇ ਬਿਨਾਂ ਦੇ ਸਕਦੇ ਹਾਂ)। ਇਸਦੇ ਲਈ ਵੀ ਇਹ ਪਤਾ ਨਹੀਂ ਕਿ \Log{LK} ਤੋਂ ਅਜਿਹਾ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਬਣ ਸਕਦਾ ਹੈ ਜੋ \Cut{} ਨਿਯਮ ਤੋਂ ਬਿਨਾਂ ਪੂਰਨ ਹੋਵੇ। ਪਰ ਇਸਦਾ ਇੱਕ ਬਿਨਾਂ ਕੱਟ ਵਾਲਾ, ਪੂਰਨ \emph{ਹਾਈਪਰਸੀਕਵੈਂਟ} (hypersequent) ਕੈਲਕੁਲਸ ਹੈ।
+
+\end{document}

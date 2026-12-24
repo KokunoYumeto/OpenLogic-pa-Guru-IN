@@ -1,0 +1,64 @@
+% Section: truth-in-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{syn}{tru}
+
+\olsection{ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੋਣਾ}
+
+ਕਦੇ-ਕਦੇ ਅਸੀਂ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਕਿਸੇ ਦਿੱਤੇ ਮਾਡਲ ਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ ਕਿਹੜੇ !!{formula}s ਸੱਚ ਹਨ। ਆਓ, ਇਸ ਲਈ ਇੱਕ ਲਿਖਣ-ਢੰਗ ਲਿਆਈਏ।
+
+\begin{defn}
+  ਮਾਡਲ $M = \tuple{W, R,
+    V}$ ਵਿੱਚ ਇੱਕ !![obl]{formula}~$!A$ ਦਾ \emph{ਸੱਚ ਹੋਣਾ} (true in a model) ਅਸੀਂ $\mSat{M}{!A}$ ਲਿਖਦੇ ਹਾਂ। ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ $w \in W$ ਲਈ $\mSat{M}{!A}[w]$ ਹੋਵੇ।
+\end{defn}
+
+\begin{prop}\ollabel{prop:truthfacts}
+  \begin{enumerate}
+  \item ਜੇਕਰ $\mSat{M}{!A}$ ਹੈ, ਤਾਂ $\mSat/{M}{\lnot !A}$ ਹੈ, ਪਰ ਖੰਡਨ ਦੇ ਸੱਚ ਨਾ ਹੋਣ ਤੋਂ ਮੂਲ ਫ਼ਾਰਮੂਲੇ ਦਾ ਸੱਚ ਹੋਣਾ \emph{ਨਹੀਂ} ਨਿਕਲਦਾ।
+  \item ਜੇਕਰ $\mSat{M}{!A \lif !B}$ ਹੈ, ਤਾਂ $\mSat{M}{!A}$ ਕੇਵਲ ਤਾਂ ਹੀ ਜੇਕਰ $\mSat{M}{!B}$। ਪਰ ਇਸ ਸ਼ਰਤ ਦੇ ਪੂਰਾ ਹੋਣ ਤੋਂ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦਾ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੋਣਾ \emph{ਨਹੀਂ} ਨਿਕਲਦਾ।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਜੇਕਰ $\mSat{M}{!A}$ ਹੈ, ਤਾਂ $!A$, ਸਮੂਹ $W$ ਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੈ। ਕਿਉਂਕਿ $W \neq \emptyset$, ਇਸ ਲਈ $\mSat{M}{\lnot!A}$ ਹੋ ਨਹੀਂ ਸਕਦਾ। ਨਹੀਂ ਤਾਂ $!A$ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਵੀ ਹੁੰਦਾ ਅਤੇ ਝੂਠ ਵੀ।
+
+    ਦੂਜੇ ਪਾਸੇ, ਜੇਕਰ $\mSat/{M}{\lnot !A}$ ਹੈ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਦੁਨੀਆ $w \in W$ ਵਿੱਚ $!A$ ਸੱਚ ਹੈ। ਇਸ ਤੋਂ ਇਹ ਨਹੀਂ ਨਿਕਲਦਾ ਕਿ \emph{ਹਰੇਕ}~$w \in W$ ਲਈ $\mSat{M}{!A}[w]$ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, \olref[rel]{fig:simple} ਦੇ ਮਾਡਲ ਵਿੱਚ $\mSat/{M}{\lnot p}$ ਹੈ, ਅਤੇ $\mSat/{M}{p}$ ਵੀ ਹੈ।
+  \item ਮੰਨ ਲਓ $\mSat{M}{!A \lif !B}$ ਹੈ ਅਤੇ $\mSat{M}{!A}$ ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\mSat{M}{!B}$ ਹੈ, ਕੋਈ ਵੀ ਦੁਨੀਆ $w \in W$ ਲਓ। ਤਾਂ $\mSat{M}{!A \lif !B}[w]$ ਅਤੇ $\mSat{M}{!A}[w]$ ਦੋਵੇਂ ਹਨ, ਇਸ ਲਈ $\mSat{M}{!B}[w]$ ਹੈ। ਕਿਉਂਕਿ ਅਸੀਂ ਕੋਈ ਵੀ ਦੁਨੀਆ $w$ ਲਈ ਸੀ, ਇਸ ਲਈ $\mSat{M}{!B}$ ਹੈ।
+
+    ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਵਿਲੋਮ ਸੱਚ ਨਹੀਂ ਹੈ, ਸਾਨੂੰ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$ ਲੱਭਣਾ ਪਵੇਗਾ ਜਿਸ ਵਿੱਚ $\mSat{M}{!A}$ ਕੇਵਲ ਤਾਂ ਹੀ ਜੇਕਰ $\mSat{M}{!B}$, ਪਰ $\mSat/{M}{!A \lif !B}$ ਹੈ। ਫਿਰ \olref[rel]{fig:simple} ਦਾ ਮਾਡਲ ਦੇਖੋ: $\mSat/{M}{p}$ ਹੈ, ਇਸ ਲਈ (ਖਾਲੀ ਹੋਣ ਕਰਕੇ) $\mSat{M}{p}$ ਕੇਵਲ ਤਾਂ ਹੀ ਜੇਕਰ $\mSat{M}{q}$। ਪਰ $\mSat/{M}{p \lif
+      q}$ ਹੈ, ਕਿਉਂਕਿ ਦੁਨੀਆ~$w_1$ ਵਿੱਚ $p$ ਸੱਚ ਹੈ ਅਤੇ $q$ ਝੂਠ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  ਉਸ ਭਾਸ਼ਾ ਲਈ ਹੇਠਲਾ ਮਾਡਲ $\mModel{M}$ ਦੇਖੋ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ $p_1$, $p_2$, $p_3$ ਹੀ !!{propositional variable}s ਹਨ:
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]left:\mTrue{p_1}\\\mFalse{p_2}\\\mFalse{p_3}}]
+            {$w_1$} ; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mFalse{p_3}},
+        below right=of w1]  {$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mTrue{p_3}},
+        above right=of w2] {$w_3$};
+      \draw[reflexive above] (w3) to (w3); 
+      \draw[->] (w1) to (w2);
+      \draw[->] (w2) to (w3);
+      \draw[->] (w1) to (w3); 
+    \end{tikzpicture}
+  \end{center}
+  ਕੀ ਹੇਠਲੇ !!{formula}s ਅਤੇ ਸਾਂਚੇ ਮਾਡਲ $\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹਨ, ਭਾਵ $\mModel{M}$ ਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹਨ? ਸਮਝਾਓ।
+  \begin{enumerate}
+  \item $p\lif \Diamond p$ (ਜਦੋਂ $p$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ);
+  \item $!A\lif \Diamond !A$ (ਕੋਈ ਵੀ ਫ਼ਾਰਮੂਲਾ $!A$ ਲਓ);
+  \item $\Box p \lif p$ (ਜਦੋਂ $p$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ);
+  \item $\lnot p \lif \Diamond \Box p$ (ਜਦੋਂ $p$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ);
+  \item $\Diamond \Box !A$ (ਕੋਈ ਵੀ ਫ਼ਾਰਮੂਲਾ $!A$ ਲਓ);
+  \item $\Box \Diamond p$ (ਜਦੋਂ $p$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ)।
+  \end{enumerate}
+\end{prob}
+
+\end{document}

@@ -1,0 +1,310 @@
+% Part: turing-machines 
+% Chapter: undecidability 
+% Section: verification
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{tur}{und}{ver} 
+\olsection{ਮਸ਼ੀਨ ਦਰਸਾਉਣ ਵਾਲੇ ਵਾਕਾਂ ਦੀ ਪਰਖ}
+
+\begin{explain}
+ਸਾਡਾ ਦਰਸਾਉਣ ਦਾ ਤਰੀਕਾ ਕੰਮ ਕਰਦਾ ਹੈ, ਇਹ ਪਰਖਣ ਲਈ ਸਾਨੂੰ ਦੋ ਗੱਲਾਂ ਸਿੱਧ ਕਰਨੀਆਂ ਪੈਣਗੀਆਂ।
+ਪਹਿਲਾਂ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਰੁਕਦੀ ਹੈ, ਤਾਂ ਸ਼ਰਤਬੱਧ ਕਥਨ
+$!T(M, w) \lif !E(M, w)$ ਵੈਧ ਹੈ। ਫਿਰ ਸਾਨੂੰ ਇਸਦਾ ਵਿਲੋਮ ਦਿਖਾਉਣਾ ਹੈ, ਭਾਵ ਜੇਕਰ
+ਸ਼ਰਤਬੱਧ ਕਥਨ $!T(M, w) \lif !E(M, w)$ ਵੈਧ ਹੈ, ਤਾਂ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਚਲਾਉਣ
+ਨਾਲ ਸੱਚਮੁੱਚ ਆਖ਼ਰ ਰੁਕ ਜਾਂਦੀ ਹੈ।
+
+ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਸਿੱਧ ਕਰਨ ਦੀਆਂ ਰਣਨੀਤੀਆਂ ਬਹੁਤ ਵੱਖਰੀਆਂ ਹਨ। ਪਹਿਲੇ ਨਤੀਜੇ ਲਈ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ
+ਕਿ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦਾ ਇੱਕ !!{sentence} (ਭਾਵ $!T(M, w) \lif !E(M, w)$) ਵੈਧ ਹੈ।
+ਇਸਦਾ ਸਭ ਤੋਂ ਸੌਖਾ ਤਰੀਕਾ ਇੱਕ !!{derivation} ਦੇਣਾ ਹੈ। ਪਰ ਸਾਡਾ ਸਬੂਤ ਹਰੇਕ $M$ ਅਤੇ $w$
+ਲਈ ਚੱਲਣਾ ਚਾਹੀਦਾ ਹੈ। ਸੋ ਅਸਲ ਵਿੱਚ ਕੋਈ ਇੱਕੋ !!{sentence} ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ ਸਾਨੂੰ ਇੱਕ !!{derivation} ਦੇਣਾ ਹੈ, ਅਜਿਹੇ ਵਾਕ ਤਾਂ ਅਨੰਤ ਹਨ। ਇਸ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ ਅਸੀਂ ਆਗਮਨ ਨਾਲ ਇਹ ਸਿੱਧ
+ਕਰ ਸਕਦੇ ਹਾਂ: ਮਸ਼ੀਨ $M$ ਅਤੇ ਇਨਪੁੱਟ~$w$ ਜਿਹੋ ਜਿਹੇ ਵੀ ਹੋਣ ਅਤੇ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਰੁਕਣ ਲਈ ਮਸ਼ੀਨ
+$M$ ਜਿੰਨੇ ਵੀ ਕਦਮ ਲਵੇ, ਸ਼ਰਤਬੱਧ ਕਥਨ $!T(M, w) \lif !E(M, w)$ ਦਾ ਇੱਕ !!{derivation}
+ਜ਼ਰੂਰ ਹੋਵੇਗਾ।
+
+ਸੁਭਾਵਿਕ ਹੀ, ਸਾਡਾ ਆਗਮਨ ਉਹਨਾਂ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ 'ਤੇ ਚੱਲੇਗਾ ਜੋ ਮਸ਼ੀਨ $M$ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ
+ਤੱਕ ਪਹੁੰਚਣ ਤੋਂ ਪਹਿਲਾਂ ਲੈਂਦੀ ਹੈ। ਆਗਮਨ ਦੇ ਸਬੂਤ ਵਿੱਚ ਅਸੀਂ ਸਿੱਧ ਕਰਾਂਗੇ ਕਿ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਮਸ਼ੀਨ
+$M$ ਦੇ ਦੌਰ ਦੇ ਹਰੇਕ ਕਦਮ~$n$ ਲਈ $!T(M, w) \Entails !C(M, w, n)$ ਹੈ। ਇੱਥੇ
+$!C(M, w, n)$ ਠੀਕ-ਠੀਕ ਬਿਆਨ ਕਰਦਾ ਹੈ ਕਿ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਚੱਲੀ ਮਸ਼ੀਨ $M$ ਦੀ~$n$ ਕਦਮਾਂ
+ਤੋਂ ਬਾਅਦ ਕੀ ਪੂਰੀ ਹਾਲਤ ਹੈ। ਹੁਣ ਜੇ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ, ਮੰਨ ਲਓ, $n$ ਕਦਮਾਂ ਤੋਂ
+ਬਾਅਦ ਰੁਕਦੀ ਹੈ, ਤਾਂ ਵਾਕ $!C(M, w, n)$ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਬਿਆਨ ਕਰੇਗਾ। ਅਸੀਂ ਇਹ ਵੀ
+ਦਿਖਾਵਾਂਗੇ ਕਿ ਜਦੋਂ ਵੀ ਵਾਕ $!C(M, w, n)$ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਬਿਆਨ ਕਰਦਾ ਹੈ,
+ਉਦੋਂ $!C(M, w, n)
+\Entails !E(M, w)$ ਹੈ। ਸੋ ਜੇ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਰੁਕਦੀ ਹੈ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$
+ਲਈ ਮਸ਼ੀਨ $M$, $n$~ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਵਿੱਚ ਹੋਵੇਗੀ। ਇਸ ਲਈ $!T(M, w)
+\Entails !C(M, w, n)$ ਹੈ, ਜਿੱਥੇ ਵਾਕ $!C(M, w, n)$ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਬਿਆਨ ਕਰਦਾ ਹੈ।
+ਅਤੇ ਕਿਉਂਕਿ ਉਸ ਸਥਿਤੀ ਵਿੱਚ $!C(M, w, n) \Entails !E(M, w)$ ਹੈ, ਇਸ ਲਈ ਸਾਨੂੰ
+$!T(M, w) \Entails !E(M, w)$ ਮਿਲਦਾ ਹੈ, ਭਾਵ $\Entails !T(M, w)
+\lif !E(M, w)$।
+
+ਵਿਲੋਮ ਦੀ ਰਣਨੀਤੀ ਬਹੁਤ ਵੱਖਰੀ ਹੈ। ਇੱਥੇ ਅਸੀਂ ਮੰਨਦੇ ਹਾਂ ਕਿ $\Entails !T(M, w) \lif !E(M, w)$
+ਹੈ ਅਤੇ ਸਾਨੂੰ ਸਿੱਧ ਕਰਨਾ ਹੈ ਕਿ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਰੁਕਦੀ ਹੈ। ਪਰਿਕਲਪਨਾ ਤੋਂ
+$!T(M, w) \Entails !E(M,
+w)$ ਮਿਲਦਾ ਹੈ। ਭਾਵ ਵਾਕ $!E(M, w)$ ਹਰੇਕ ਉਸ !![obl]{structure} ਵਿੱਚ ਸੱਚ ਹੈ ਜਿਸ ਵਿੱਚ ਵਾਕ
+$!T(M,
+w)$ ਸੱਚ ਹੈ। ਸੋ ਅਸੀਂ ਇੱਕ ਅਜਿਹੀ !!{structure}~$\Struct{M}$ ਬਿਆਨ ਕਰਾਂਗੇ ਜਿਸ ਵਿੱਚ
+$!T(M, w)$ ਸੱਚ ਹੈ। ਉਸਦੀ ਪ੍ਰਾਂਤ $\Nat$ ਹੋਵੇਗੀ ਅਤੇ ਸਾਰੇ ਵਿਧੇਅ-ਚਿੰਨ੍ਹਾਂ $\Obj Q_q$ ਅਤੇ
+$\Obj S_\sigma$ ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਮਸ਼ੀਨ~$M$ ਦੇ ਦੌਰ ਦੀਆਂ ਪੂਰੀਆਂ ਹਾਲਤਾਂ
+ਤੋਂ ਮਿਲੇਗੀ। ਸੋ ਮਿਸਾਲ ਵਜੋਂ, $\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਮਸ਼ੀਨ $T$ ਇਨਪੁੱਟ~$w$ ਨਾਲ $n$ ਕਦਮ ਚੱਲਣ ਤੋਂ ਬਾਅਦ ਅਵਸਥਾ~$q$ ਵਿੱਚ ਹੈ ਅਤੇ ਖ਼ਾਨਾ~$m$ ਪੜ੍ਹ
+ਰਹੀ ਹੈ। ਹੁਣ ਪਰਿਕਲਪਨਾ ਤੋਂ $!T(M, w) \Entails !E(M, w)$ ਹੈ, ਅਤੇ ਜਿਵੇਂ ਅਸੀਂ ਬਣਤਰ ਬਣਾਈ ਹੈ,
+ਉਸ ਮੁਤਾਬਕ $\Sat{M}{!T(M,
+  w)}$ ਹੈ। ਇਸ ਲਈ $\Sat{M}{!E(M, w)}$ ਹੈ। ਪਰ $\Sat{M}{!E(M, w)}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+ਅਜਿਹਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ $n \in \Domain{M} = \Nat$ ਹੈ ਕਿ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਚੱਲ ਕੇ
+$n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਵਿੱਚ ਹੈ।
+\end{explain}
+
+\begin{defn}
+ਹੇਠਲੇ !![obl]{sentence} ਨੂੰ $!C(M, w, n)$ ਕਹਿੰਦੇ ਹਾਂ:
+\[ 
+\Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land
+\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]
+\]
+ਇੱਥੇ $q$, ਪਲ~$n$ 'ਤੇ ਮਸ਼ੀਨ $M$ ਦੀ ਅਵਸਥਾ ਹੈ ਅਤੇ ਮਸ਼ੀਨ $M$ ਪਲ~$n$ 'ਤੇ ਖ਼ਾਨਾ~$m$ ਪੜ੍ਹ
+ਰਹੀ ਹੈ। ਹਰੇਕ $0
+\le i \le k$ ਲਈ ਖ਼ਾਨੇ~$i$ ਵਿੱਚ ਪਲ~$n$ 'ਤੇ ਚਿੰਨ੍ਹ~$\sigma_i$ ਹੈ। ਇੱਥੇ $k$ ਦੋ ਖ਼ਾਨਿਆਂ
+ਵਿੱਚੋਂ ਵੱਧ ਨੰਬਰ ਵਾਲਾ ਹੈ: ਪਲ~$0$ 'ਤੇ ਟੇਪ ਦਾ ਸਭ ਤੋਂ ਸੱਜਾ ਗ਼ੈਰ-ਖਾਲੀ ਖ਼ਾਨਾ, ਜਾਂ $n$ ਕਦਮਾਂ
+ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਸੱਜਾ ਖ਼ਾਨਾ ਜਿੱਥੇ ਹੈੱਡ ਜਾ ਚੁੱਕਾ ਹੈ।
+\end{defn}
+
+\begin{lem}\ollabel{lem:halt-config-implies-halt}
+ਜੇਕਰ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਚੱਲੀ ਮਸ਼ੀਨ $M$, $n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਵਿੱਚ ਹੈ,
+ਤਾਂ $!C(M, w, n) \Entails !E(M, w)$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ $n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਰੁਕਦੀ ਹੈ। ਫਿਰ ਅਜਿਹੀ ਇੱਕ
+ਅਵਸਥਾ~$q$, ਇੱਕ ਖ਼ਾਨਾ~$m$, ਅਤੇ ਇੱਕ ਚਿੰਨ੍ਹ~$\sigma$ ਹੈ ਕਿ:
+\begin{enumerate}
+\item $n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਮਸ਼ੀਨ $M$ ਅਵਸਥਾ~$q$ ਵਿੱਚ ਹੈ ਅਤੇ ਖ਼ਾਨਾ~$m$ ਪੜ੍ਹ ਰਹੀ ਹੈ,
+  ਜਿਸ 'ਤੇ~$\sigma$ ਲਿਖਿਆ ਹੈ।
+\item ਅਗਲਾ ਕਦਮ ਦੱਸਣ ਵਾਲੇ ਫਲਨ $\delta(q, \sigma)$ ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ।
+\end{enumerate}
+ਵਾਕ $!C(M, w, n)$ ਇਸ ਪੂਰੀ ਹਾਲਤ ਦਾ ਬਿਆਨ ਹੈ ਅਤੇ ਉਸ ਵਿੱਚ ਮੱਦਾਂ $\Obj Q_{q}(\num{m}, \num{n})$
+ਅਤੇ $\Obj
+S_{\sigma}(\num{m}, \num{n})$ ਹੋਣਗੀਆਂ। ਇਹਨਾਂ ਮੱਦਾਂ ਨੂੰ ਇਕੱਠਾ ਲੈਣ ਨਾਲ $!E(M,
+w)$ ਨਿਕਲਦਾ ਹੈ:
+\[
+\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
+\]
+ਕਿਉਂਕਿ $\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m},
+\num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
+\num{n}) \land \Obj S_\sigma(\num{m}, \num{n}))$ ਹੈ, ਕਿਉਂ ਜੋ $\tuple{q',\sigma'} \in X$ ਹੈ।
+\end{proof}
+
+\begin{explain}
+ਸੋ ਜੇ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ $w$ 'ਤੇ ਰੁਕਦੀ ਹੈ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$ ਲਈ $!C(M,
+w, n) \Entails !E(M,w)$ ਹੈ। ਹੁਣ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਕਿਸੇ ਵੀ ਪਲ~$n$ ਲਈ
+$!T(M, w) \Entails !C(M, w, n)$ ਹੈ।
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:config}
+ਹਰੇਕ $n$ ਲਈ, ਜੇਕਰ ਮਸ਼ੀਨ $M$, $n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਨਹੀਂ ਰੁਕੀ, ਤਾਂ $!T(M, w)
+\Entails !C(M, w, n)$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਪਹਿਲਾ ਕਦਮ (induction basis): ਜੇਕਰ $n = 0$, ਤਾਂ ਵਾਕ $!C(M, w, 0)$ ਦੇ ``ਅਤੇ'' ਵਾਲੇ
+ਹਿੱਸੇ ਵਾਕ $!T(M, w)$ ਦੇ ਵੀ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸੇ ਹਨ। ਇਸ ਲਈ ਇਹ ਉਸਦੇ ਤਾਰਕਿਕ ਨਤੀਜੇ ਹਨ।
+
+ਆਗਮਨ ਪਰਿਕਲਪਨਾ (inductive hypothesis): ਜੇਕਰ ਮਸ਼ੀਨ $M$, $n$ਵੇਂ ਕਦਮ ਤੋਂ ਪਹਿਲਾਂ ਨਹੀਂ ਰੁਕੀ,
+ਤਾਂ $!T(M,w) \Entails !C(M, w, n)$ ਹੈ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ ਵਾਕ
+$!C(M, w, n)$ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਬਿਆਨ ਨਹੀਂ ਕਰਦਾ, ਤਾਂ $!T(M, w) \Entails
+!C(M, w, n+1)$ ਹੈ।
+
+ਮੰਨ ਲਓ ਕਿ $n > 0$ ਹੈ ਅਤੇ~$n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ, ਇਨਪੁੱਟ $w$ ਨਾਲ ਚਲਾਈ ਹੋਈ ਮਸ਼ੀਨ $M$
+ਅਵਸਥਾ~$q$ ਵਿੱਚ ਹੈ ਅਤੇ ਖ਼ਾਨਾ~$m$ ਪੜ੍ਹ ਰਹੀ ਹੈ। ਮਸ਼ੀਨ $M$,~$n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਨਹੀਂ ਰੁਕਦੀ,
+ਇਸ ਲਈ ਮਸ਼ੀਨ~$M$ ਦੇ ਪ੍ਰੋਗਰਾਮ ਵਿੱਚ ਹੇਠਲੀਆਂ ਤਿੰਨ ਸ਼ਕਲਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਦੀ ਹਦਾਇਤ ਜ਼ਰੂਰ ਹੈ:
+
+\begin{enumerate}
+\item \ollabel{right} $\delta(q, \sigma) = \tuple{q', \sigma', \TMright}$
+
+\item \ollabel{left} $\delta(q, \sigma) = \tuple{q', \sigma', \TMleft}$
+
+\item \ollabel{stay} $\delta(q, \sigma) = \tuple{q', \sigma', \TMstay}$
+\end{enumerate}
+
+ਅਸੀਂ ਇਹਨਾਂ ਤਿੰਨਾਂ ਸਥਿਤੀਆਂ ਨੂੰ ਵਾਰੋ-ਵਾਰੀ ਦੇਖਾਂਗੇ।
+
+\begin{enumerate}
+\item ਮੰਨ ਲਓ ਕਿ ਸ਼ਕਲ~\olref{right} ਦੀ ਇੱਕ ਹਦਾਇਤ ਹੈ।
+  \olref[rep]{defn:tm-descr}\olref[rep]{rep-right} ਤੋਂ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x,
+  y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x',
+  y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))  
+\intertext{ਵਾਕ $!T(M,w)$ ਦਾ ਇੱਕ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ ਹੈ। ਇਸਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੇਠਲਾ !!{sentence} ਹੈ (``ਹਰੇਕ'' ਤੋਂ ਇੱਕ ਨਮੂਨਾ ਲਓ: ਚਲ~$x$ ਲਈ $\num{m}$ ਅਤੇ ਚਲ~$y$ ਲਈ $\num{n}$):}
+& (\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+\num{n})) \lif {}\\
+& \qquad (\Obj Q_{q'}(\num{m}', \num{n}') \land
+\Obj S_{\sigma'}(\num{m}, \num{n}') \land !A(\num{m}, \num{n})).
+\intertext{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $!T(M, w) \Entails !C(M, w, n)$ ਹੈ, ਭਾਵ:}
+& \Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land \\
+& \qquad\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]\\
+\intertext{ਕਿਉਂਕਿ $n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਟੇਪ ਦੇ ਖ਼ਾਨੇ~$m$ ਵਿੱਚ ਚਿੰਨ੍ਹ~$\sigma$ ਹੈ, ਇਸ ਲਈ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ~$\Obj S_\sigma(\num{m}, \num{n})$ ਹੈ। ਸੋ ਇਸਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਇਹ ਹੈ:}
+& \Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+   \num{n})
+\intertext{ਹੁਣ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ:}
+& \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
+& \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+ਇਸ ਤਰ੍ਹਾਂ ਮਿਲਦਾ ਹੈ। ਪਹਿਲੀ ਲਾਈਨ ਪਿਛਲੇ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੇ ਦੂਜੇ ਹਿੱਸੇ ਤੋਂ ਸਿੱਧੀ ਮਿਲਦੀ ਹੈ, ਮੋਡਸ
+ਪੋਨੈਂਸ ਨਾਲ। ਵਿਚਕਾਰਲੀ ਲਾਈਨ ਵਿੱਚ (ਜਿਸ ਵਿੱਚ $\Obj S_{\sigma_m}(\num{m},\num{n}')$ ਨਹੀਂ
+ਹੈ) ਹਰੇਕ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ ਵਾਕ~$!C(M, w, n)$ ਵਿੱਚ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸੇ
+ਨੂੰ $!A(\num{m},
+\num{n})$ ਨਾਲ ਇਕੱਠਾ ਲੈਣ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+
+ਜੇਕਰ $m < k$ ਹੈ, ਤਾਂ $!T(M,w) \Proves \num{m} < \num {k}$ ਹੈ
+(\olref[rep]{prop:mlessk}), ਅਤੇ ਸੰਬੰਧ~$<$ ਦੇ ਸਕਰਮਕ ਹੋਣ ਤੋਂ ਸਾਨੂੰ
+$\lforall[x][(\num{k} < x \lif \num{m} < x)]$ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ $m = k$, ਤਾਂ
+$\lforall[x][(\num{k} < x \lif \num{m} < x)]$ ਸਿਰਫ਼ ਤਰਕ ਤੋਂ ਹੀ ਮਿਲਦਾ ਹੈ।
+ਫਿਰ ਆਖ਼ਰੀ ਲਾਈਨ ਸਾਨੂੰ ਵਾਕ $!C(M, w,
+n)$ ਵਿੱਚ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸੇ ਤੋਂ, ਵਾਕ
+$\lforall[x][(\num{k} < x \lif \num{m} < x)]$ ਤੋਂ, ਅਤੇ ਫ਼ਾਰਮੂਲੇ
+$!A(\num{m},
+\num{n})$ ਤੋਂ ਮਿਲਦੀ ਹੈ। ਜੇਕਰ $m<k$, ਤਾਂ ਇਹ ਪਹਿਲਾਂ ਹੀ $!C(M, w, n+1)$ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $m=k$ ਹੈ। ਉਸ ਸਥਿਤੀ ਵਿੱਚ $n+1$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਹੈੱਡ ਖ਼ਾਨੇ~$k+1$ 'ਤੇ
+ਵੀ ਜਾ ਚੁੱਕਾ ਹੈ, ਜੋ ਹੁਣ ਉਹਨਾਂ ਖ਼ਾਨਿਆਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਸੱਜਾ ਹੈ ਜਿਹਨਾਂ 'ਤੇ ਹੈੱਡ ਗਿਆ ਹੈ। ਸੋ
+ਵਾਕ $!C(M, w, n+1)$ ਵਿੱਚ ਇੱਕ ਨਵਾਂ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ $\Obj
+S_\TMblank(\num{k}',\num{n}')$ ਹੈ, ਅਤੇ ਆਖ਼ਰੀ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ
+$\lforall[x][(\num{k}' < x \lif \Obj S_\TMblank(x, \num{n}'))]$ ਹੈ। ਸਾਨੂੰ ਇਹ
+ਪਰਖਣਾ ਹੈ ਕਿ ਇਹ ਦੋਵੇਂ !!{sentence}s ਵੀ ਨਿਕਲਦੇ ਹਨ।
+
+ਸਾਨੂੰ ਪਹਿਲਾਂ ਹੀ $\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x,
+  \num{n}'))]$ ਮਿਲ ਚੁੱਕਾ ਹੈ। ਖ਼ਾਸ ਕਰਕੇ, ਇਸ ਤੋਂ ਸਾਨੂੰ $\num{k} < \num{k}' \lif
+\Obj S_\TMblank(\num{k}', \num{n}')$ ਮਿਲਦਾ ਹੈ। ਸਵੈ-ਸਿੱਧ $\lforall[x][x <
+  x']$ ਤੋਂ ਸਾਨੂੰ $\num{k} < \num{k}'$ ਮਿਲਦਾ ਹੈ। ਮੋਡਸ ਪੋਨੈਂਸ ਤੋਂ
+$\Obj
+S_\TMblank(\num{k}',\num{n}')$ ਮਿਲਦਾ ਹੈ।
+
+ਨਾਲੇ ਕਿਉਂਕਿ $!T(M,w) \Proves \num{k} < \num{k}'$ ਹੈ, ਇਸ ਲਈ ਸੰਬੰਧ~$<$ ਦੇ ਸਕਰਮਕ
+ਹੋਣ ਵਾਲੇ ਸਵੈ-ਸਿੱਧ ਤੋਂ ਸਾਨੂੰ $\lforall[x][(\num{k}' < x \lif \Obj
+  S_\TMblank(x, \num{n}'))]$ ਮਿਲਦਾ ਹੈ। (ਇਹ ਤੁਸੀਂ ਆਪ ਪਰਖ ਕੇ ਦੇਖੋ।)
+
+\item ਮੰਨ ਲਓ ਕਿ ਸ਼ਕਲ~\olref{left} ਦੀ ਇੱਕ ਹਦਾਇਤ ਹੈ।
+  ਫਿਰ \olref[rep]{defn:tm-descr}\olref[rep]{rep-left} ਤੋਂ
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
+    S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x, y') \land \Obj
+  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+  \land !A(\num{0}, y)))
+\intertext{ਵਾਕ $!T(M,w)$ ਦਾ ਇੱਕ ``ਅਤੇ'' ਵਾਲਾ ਹਿੱਸਾ ਹੈ। ਜੇਕਰ $m>0$ ਹੈ, ਤਾਂ ਮੰਨ ਲਓ $l = m - 1$ ਹੈ (ਭਾਵ $m = l+1$)। ਉੱਪਰਲੇ !![obl]{sentence} ਦੇ ਪਹਿਲੇ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸੇ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਇਹ ਹੈ:}
+& (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
+\lif {} \\
+& \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
+\num{n}') \land !A(\num{l}, \num{n}))
+\intertext{ਨਹੀਂ ਤਾਂ ਮੰਨ ਲਓ $l = m = 0$ ਹੈ ਅਤੇ ਹੇਠਲਾ !!{sentence} ਦੇਖੋ, ਜੋ ਦੂਜੇ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸੇ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ:}
+& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+!A(\num{0}, \num{n}))) 
+\intertext{ਦੋਹਾਂ ਵਾਕਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਵੀ ਇੱਕ ਤੋਂ ਇਹ ਨਿਕਲਦਾ ਹੈ:}
+&  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
+& \qquad  \lforall[x][(\num{k} < x
+  \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+ਪਹਿਲਾਂ ਵਾਂਗ ਹੀ। (ਧਿਆਨ ਦਿਓ ਕਿ ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $\num{l}' \ident \num{l+1}
+\ident \num{m}$ ਹੈ ਅਤੇ ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ $\num{l} \ident \num{0}$ ਹੈ।) ਪਰ ਇਹ ਤਾਂ
+$!C(M, w, n+1)$ ਹੀ ਹੈ।
+
+\item ਸਥਿਤੀ \olref{stay} ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹੈ।
+\end{enumerate}
+ਅਸੀਂ ਦਿਖਾ ਦਿੱਤਾ ਹੈ ਕਿ ਕਿਸੇ ਵੀ~$n$ ਲਈ $!T(M, w) \Entails !C(M, w, n)$ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[tur][und][ver]{lem:config} ਦੇ ਸਬੂਤ ਦੀ ਸਥਿਤੀ~\olref[tur][und][ver]{stay} ਪੂਰੀ ਕਰੋ।
+\end{prob}
+
+\begin{prob}
+ਇੱਕ !!{derivation} ਦਿਓ ਜੋ $\Obj S_{\sigma_i}(\num{i}, \num{n})$ ਅਤੇ $!A(m, n)$
+ਤੋਂ $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ ਕੱਢੇ (ਮੰਨ ਲਓ ਕਿ $i \neq
+m$, ਭਾਵ ਜਾਂ ਤਾਂ $i < m$ ਜਾਂ $m < i$ ਹੈ)।
+\end{prob}
+
+\begin{prob}
+ਇੱਕ !!{derivation} ਦਿਓ ਜੋ $\lforall[x][(\num{k} < x \lif \Obj
+  S_\TMblank(x, \num{n}'))]$, ਵਾਕ $\lforall[x][x < x']$, ਅਤੇ ਵਾਕ
+$\lforall[x][\lforall[y][\lforall[z][ ((x < y \land y < z) \lif x <
+      z)]]]$ ਤੋਂ $\lforall[x][(\num{k}' < x \lif \Obj
+  S_\TMblank(x, \num{n}'))]$ ਕੱਢੇ।
+\end{prob}
+
+
+\begin{lem}
+\ollabel{lem:valid-if-halt}
+ਜੇਕਰ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਰੁਕਦੀ ਹੈ, ਤਾਂ ਸ਼ਰਤਬੱਧ ਕਥਨ $!T(M, w) \lif
+!E(M, w)$ ਵੈਧ ਹੈ।
+\end{lem}
+
+\begin{proof}
+\olref{lem:config} ਤੋਂ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਕਿਸੇ ਵੀ ਪਲ~$n$ ਲਈ ਮਸ਼ੀਨ $M$ ਦੀ ਉਸ ਪਲ~$n$ ਦੀ
+ਪੂਰੀ ਹਾਲਤ ਦਾ ਬਿਆਨ~$!C(M, w, n)$ ਵਾਕ~$!T(M, w)$ ਦਾ ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ। ਮੰਨ ਲਓ ਕਿ
+ਮਸ਼ੀਨ $M$, $k$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਰੁਕਦੀ ਹੈ। ਉਸ ਵੇਲੇ ਉਹ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$m \in \Nat$ ਲਈ
+ਖ਼ਾਨਾ~$m$ ਪੜ੍ਹ ਰਹੀ ਹੋਵੇਗੀ। ਫਿਰ ਵਾਕ $!C(M, w, k)$ ਮਸ਼ੀਨ~$M$ ਦੀ ਰੁਕਣ ਵਾਲੀ ਪੂਰੀ ਹਾਲਤ ਦਾ
+ਬਿਆਨ ਹੈ। ਭਾਵ ਵਾਕ ਵਿੱਚ $\Obj Q_q(\num{m}, \num{k})$ ਅਤੇ $\Obj
+S_\sigma(\num{m}, \num{k})$ ਦੋਵੇਂ ``ਅਤੇ'' ਵਾਲੇ ਹਿੱਸੇ ਹਨ, ਅਤੇ $\delta(q,\sigma)$
+ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ \olref{lem:halt-config-implies-halt} ਤੋਂ
+$!C(M, w, k) \Entails !E(M,
+w)$ ਹੈ। ਪਰ ਕਿਉਂਕਿ $!T(M, w) \Entails !C(M, w, k)$ ਹੈ, ਇਸ ਲਈ ਸਾਨੂੰ
+$!T(M, w)
+\Entails !E(M, w)$ ਮਿਲਦਾ ਹੈ। ਇਸ ਲਈ ਸ਼ਰਤਬੱਧ ਕਥਨ $!T(M, w) \lif !E(M, w)$ ਵੈਧ ਹੈ।
+\end{proof}
+
+
+\begin{explain}
+ਆਪਣੇ ਦਾਅਵੇ ਦੀ ਪਰਖ ਪੂਰੀ ਕਰਨ ਲਈ ਸਾਨੂੰ ਉਲਟੀ ਦਿਸ਼ਾ ਵੀ ਸਿੱਧ ਕਰਨੀ ਪਵੇਗੀ, ਭਾਵ ਇਹ ਕਿ ਜੇਕਰ ਸ਼ਰਤਬੱਧ ਕਥਨ
+$!T(M, w) \lif !E(M, w)$ ਵੈਧ ਹੈ, ਤਾਂ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਚਲਾਉਣ ਨਾਲ ਸੱਚਮੁੱਚ
+ਰੁਕ ਜਾਂਦੀ ਹੈ।
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:halt-if-valid}
+ਜੇਕਰ $\Entails !T(M, w) \lif !E(M, w)$ ਹੈ, ਤਾਂ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ 'ਤੇ ਰੁਕਦੀ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਭਾਸ਼ਾ $\Lang L_M$ ਦੀ !!{structure}~$\Struct M$ ਦੇਖੋ, ਜਿਸਦੀ ਪ੍ਰਾਂਤ~$\Nat$ ਹੈ।
+ਇਹ ਬਣਤਰ $\Obj 0$ ਦਾ ਅਰਥ~$0$, ਚਿੰਨ੍ਹ $\prime$ ਦਾ ਅਰਥ ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ, ਅਤੇ ਚਿੰਨ੍ਹ
+$<$ ਦਾ ਅਰਥ ``ਤੋਂ ਛੋਟਾ'' ਵਾਲਾ ਸੰਬੰਧ ਲੈਂਦੀ ਹੈ, ਅਤੇ ਵਿਧੇਅ $\Obj Q_q$ ਅਤੇ~$\Obj S_\sigma$
+ਦਾ ਅਰਥ ਇਸ ਤਰ੍ਹਾਂ ਲੈਂਦੀ ਹੈ:
+\begin{align*}
+  \Assign{\Obj Q_q}{M} & =
+\Setabs{\tuple{m, n}}{\begin{array}{ll}\text{ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ,~$n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ,}\\ \text{ਮਸ਼ੀਨ $M$ ਅਵਸਥਾ $q$ ਵਿੱਚ ਹੈ ਅਤੇ ਖ਼ਾਨਾ~$m$ ਪੜ੍ਹ ਰਹੀ ਹੈ}\end{array}} \\
+\Assign{\Obj S_\sigma}{M} & = \Setabs{\tuple{m, n}}{\begin{array}{ll}
+\text{ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ, $n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ,}\\ \text{ਮਸ਼ੀਨ $M$ ਦੇ ਖ਼ਾਨੇ~$m$ ਵਿੱਚ ਚਿੰਨ੍ਹ~$\sigma$ ਹੈ}\end{array}}
+\end{align*}
+ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਅਸੀਂ !!{structure}~$\Struct{M}$ ਨੂੰ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਉਂਦੇ ਹਾਂ ਕਿ ਇਹ ਇਨਪੁੱਟ~$w$
+ਨਾਲ ਚਲਾਈ ਹੋਈ ਮਸ਼ੀਨ $M$ ਦੇ ਅਸਲ ਕੰਮ ਨੂੰ ਕਦਮ-ਦਰ-ਕਦਮ ਬਿਆਨ ਕਰਦੀ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ
+$\Sat{M}{!T(M, w)}$ ਹੈ। ਜੇਕਰ $\Entails !T(M, w) \lif !E(M, w)$ ਹੈ, ਤਾਂ
+$\Sat{M}{!E(M, w)}$ ਵੀ ਹੈ, ਭਾਵ:
+\[
+\Sat{M}{\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]}.
+\]
+ਕਿਉਂਕਿ $\Domain{M} = \Nat$ ਹੈ, ਇਸ ਲਈ ਅਜਿਹੇ $m$ ਅਤੇ $n \in \Nat$ ਜ਼ਰੂਰ ਹਨ ਜਿਹਨਾਂ ਲਈ
+$\Sat{M}{\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m},
+\num{n})}$ ਹੈ, ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੇ~$q$ ਅਤੇ~$\sigma$ ਲਈ ਜਿਹਨਾਂ 'ਤੇ $\delta(q, \sigma)$
+ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ। ਬਣਤਰ~$\Struct M$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਈ ਹੋਈ
+ਮਸ਼ੀਨ $M$,~$n$ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਅਵਸਥਾ~$q$ ਵਿੱਚ ਹੈ ਅਤੇ ਚਿੰਨ੍ਹ~$\sigma$ ਪੜ੍ਹ ਰਹੀ ਹੈ।
+ਅਗਲਾ ਕਦਮ ਦੱਸਣ ਵਾਲੇ ਫਲਨ ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ, ਭਾਵ ਮਸ਼ੀਨ~$M$ ਰੁਕ ਗਈ ਹੈ।
+\end{proof}
+
+\end{document}

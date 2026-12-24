@@ -1,0 +1,78 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: cuts
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{arith}{cuts}
+\olsection{$\Rat$ ਤੋਂ $\Real$ ਤੱਕ}
+
+ਮੁੱਕਦੀ ਗੱਲ ਇਹ ਹੈ ਕਿ ਪੂਰਨਤਾ ਦਾ ਗੁਣ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਵਾਸਤਵਿਕ ਸੰਖਿਆ-ਰੇਖਾ ਦਾ ਕੋਈ ਵੀ ਬਿੰਦੂ $\alpha$ ਉਸ ਰੇਖਾ ਨੂੰ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਐਨ ਠੀਕ ਵੰਡਦਾ ਹੈ। ਇੱਕ ਹਿੱਸੇ ਦੀ ਸਭ ਤੋਂ ਛੋਟੀ ਉੱਪਰਲੀ ਹੱਦ $\alpha$ ਹੈ ਅਤੇ ਦੂਜੇ ਦੀ ਸਭ ਤੋਂ ਵੱਡੀ ਹੇਠਲੀ ਹੱਦ $\alpha$ ਹੈ। ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਤੋਂ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ \emph{ਬਣਾਉਣ} ਲਈ ਡੇਡੇਕਿੰਡ ਨੇ ਸੁਝਾਅ ਦਿੱਤਾ ਕਿ ਅਸੀਂ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ ਨੂੰ ਬੱਸ ਉਹ \emph{ਡੇਡੇਕਿੰਡ ਕੱਟ} (cut) ਮੰਨ ਲਈਏ ਜੋ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਦਾ ਵਿਭਾਜਨ ਕਰਦੇ ਹਨ। ਭਾਵ, $\sqrt{2}$ ਨੂੰ ਅਸੀਂ ਉਹ \emph{ਡੇਡੇਕਿੰਡ ਕੱਟ} ਮੰਨਦੇ ਹਾਂ ਜਿਹੜਾ $< \sqrt{2}$ ਵਾਲੀਆਂ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਨੂੰ $> \sqrt{2}$ ਵਾਲੀਆਂ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਤੋਂ ਵੱਖ ਕਰਦਾ ਹੈ।
+
+ਆਓ, ਇਹ ਗੱਲ ਜ਼ਰਾ ਸਾਫ਼ ਕਰੀਏ। ਜੇ ਅਸੀਂ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਨੂੰ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਕੱਟੀਏ, ਤਾਂ ਸਿਰਫ਼ \emph{ਹੇਠਲਾ} ਹਿੱਸਾ ਦੇਖ ਕੇ ਹੀ ਪੱਕਾ ਪਤਾ ਲੱਗ ਜਾਂਦਾ ਹੈ ਕਿ ਅਸੀਂ ਕਿਹੜਾ ਵਿਭਾਜਨ ਕੀਤਾ ਹੈ। ਸੋ ਠੀਕ-ਠੀਕ ਕਹਿਣ ਲਈ ਅਸੀਂ ਇਹ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ:
+
+\begin{defn}[ਡੇਡੇਕਿੰਡ ਕੱਟ]
+ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਦੇ ਸ਼ੁਰੂ ਦਾ ਕੋਈ ਵੀ ਉਚਿਤ ਹਿੱਸਾ $\alpha$ ਇੱਕ \emph{ਡੇਡੇਕਿੰਡ ਕੱਟ} ਹੈ ਜੇਕਰ ਉਹ ਗ਼ੈਰ-ਖਾਲੀ ਹੋਵੇ ਅਤੇ ਉਸਦਾ ਕੋਈ ਵੀ ਸਭ ਤੋਂ ਵੱਡਾ ਤੱਤ ਨਾ ਹੋਵੇ। ਭਾਵ, $\alpha$ ਡੇਡੇਕਿੰਡ ਕੱਟ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ:
+\begin{enumerate}
+	\item \emph{ਗ਼ੈਰ-ਖਾਲੀ, ਉਚਿਤ}: $\emptyset \neq \alpha \subsetneq \Rat$।
+	\item \emph{ਸ਼ੁਰੂ ਦਾ ਹਿੱਸਾ}: ਹਰੇਕ $p,q \in \Rat$ ਲਈ, ਜੇਕਰ $p < q \in \alpha$, ਤਾਂ $p \in \alpha$।
+	\item \emph{ਕੋਈ ਸਭ ਤੋਂ ਵੱਡਾ ਤੱਤ ਨਹੀਂ}: ਹਰੇਕ $p \in \alpha$ ਲਈ ਇੱਕ ਅਜਿਹਾ $q \in \alpha$ ਹੈ ਜਿਸ ਲਈ $p < q$।
+\end{enumerate}
+ਤਾਂ $\Real$ ਡੇਡੇਕਿੰਡ ਕੱਟਾਂ ਦਾ ਸਮੂਹ ਹੈ।
+\end{defn}
+
+ਸੋ ਹੁਣ ਅਸੀਂ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ $\sqrt{2} = \Setabs{p \in \Rat}{p^2 < 2\text{
+ਜਾਂ }p < 0}$। ਬੇਸ਼ੱਕ, ਸਾਨੂੰ ਪਰਖਣਾ ਪਵੇਗਾ ਕਿ ਇਹ ਡੇਡੇਕਿੰਡ ਕੱਟ \emph{ਹੈ}। ਪਰ ਇਹ ਕੰਮ ਅਸੀਂ \olref[check]{sec} ਲਈ ਛੱਡਦੇ ਹਾਂ।
+
+ਪਹਿਲਾਂ ਵਾਂਗ, ਚੀਜ਼ਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਮਗਰੋਂ ਹੁਣ ਸਾਨੂੰ ਉਹਨਾਂ 'ਤੇ ਬੁਨਿਆਦੀ ਫਲਨਾਂ ਅਤੇ ਸੰਬੰਧਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਪਵੇਗੀ। ਅਸੀਂ ਇੱਕ ਸੌਖੇ ਸੰਬੰਧ ਤੋਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ:
+\begin{align*}
+	\alpha \leq \beta \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }\alpha \subseteq \beta
+\end{align*}
+ਕ੍ਰਮ ਦੀ ਇਸ ਪਰਿਭਾਸ਼ਾ ਨਾਲ ਅਸੀਂ ਮੁੱਖ ਨਤੀਜਾ \emph{ਕਹਿ} ਸਕਦੇ ਹਾਂ: ਡੇਡੇਕਿੰਡ ਕੱਟਾਂ ਦੇ ਸਮੂਹ ਵਿੱਚ ਪੂਰਨਤਾ ਦਾ ਗੁਣ ਹੈ। ਪੂਰੀ ਤਰ੍ਹਾਂ ਖੋਲ੍ਹ ਕੇ ਕਹੀਏ ਤਾਂ ਗੱਲ ਇਉਂ ਹੈ। ਜੇਕਰ $S$ ਡੇਡੇਕਿੰਡ ਕੱਟਾਂ ਦਾ ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ ਹੈ ਅਤੇ ਉਸਦੀ ਕੋਈ ਉੱਪਰਲੀ ਹੱਦ ਹੈ, ਤਾਂ $S$ ਦੀ ਸਭ ਤੋਂ ਛੋਟੀ ਉੱਪਰਲੀ ਹੱਦ ਹੈ। ਹੋਰ ਖੋਲ੍ਹ ਕੇ ਕਹੀਏ ਤਾਂ ਅਜਿਹਾ ਇੱਕ ਡੇਡੇਕਿੰਡ ਕੱਟ $\lambda$ ਹੈ ਜੋ $S$ ਦੀ ਉੱਪਰਲੀ ਹੱਦ ਹੈ, ਭਾਵ $(\forall \alpha \in S)\alpha \subseteq
+\lambda$, ਅਤੇ $\lambda$ ਅਜਿਹੇ ਕੱਟਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਹੈ, ਭਾਵ $(\forall \beta \in \Real)((\forall \alpha \in S)\alpha \subseteq \beta \lif \lambda \subseteq \beta)$। ਹੁਣ ਇਹ ਰਿਹਾ ਨਤੀਜੇ ਦਾ ਸਬੂਤ:
+
+\begin{thm}\ollabel{realcompleteness}
+ਡੇਡੇਕਿੰਡ ਕੱਟਾਂ ਦੇ ਸਮੂਹ ਵਿੱਚ ਪੂਰਨਤਾ ਦਾ ਗੁਣ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $S$ ਡੇਡੇਕਿੰਡ ਕੱਟਾਂ ਦਾ ਕੋਈ ਵੀ ਗ਼ੈਰ-ਖਾਲੀ ਸਮੂਹ ਹੈ ਜਿਸਦੀ ਉੱਪਰਲੀ ਹੱਦ ਹੈ। ਮੰਨ ਲਓ $\lambda
+= \bigcup S$।
+ਪਹਿਲਾਂ ਅਸੀਂ ਦਾਅਵਾ ਕਰਦੇ ਹਾਂ ਕਿ $\lambda$ ਇੱਕ ਡੇਡੇਕਿੰਡ ਕੱਟ ਹੈ:
+\begin{enumerate}
+\item ਕਿਉਂਕਿ $S$ ਗ਼ੈਰ-ਖਾਲੀ ਹੈ, ਇਸ ਲਈ $S$ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਡੇਡੇਕਿੰਡ ਕੱਟ ਹੈ। ਸੋ $\emptyset \neq \lambda$। ਕਿਉਂਕਿ $S$ ਡੇਡੇਕਿੰਡ ਕੱਟਾਂ ਦਾ ਸਮੂਹ ਹੈ, ਇਸ ਲਈ $\lambda
+\subseteq \Rat$। ਕਿਉਂਕਿ $S$ ਦੀ ਉੱਪਰਲੀ ਹੱਦ ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਇੱਕ $p \in \Rat$ ਹੈ ਜੋ ਕਿਸੇ ਵੀ ਡੇਡੇਕਿੰਡ ਕੱਟ $\alpha \in S$ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਸੋ $p\notin \lambda$, ਅਤੇ ਇਸ ਲਈ $\lambda \subsetneq \Rat$।
+\item ਮੰਨ ਲਓ $p < q \in \lambda$। ਸੋ ਅਜਿਹਾ ਇੱਕ $\alpha \in S$ ਹੈ ਜਿਸ ਲਈ $q \in \alpha$। ਕਿਉਂਕਿ $\alpha$ ਡੇਡੇਕਿੰਡ ਕੱਟ ਹੈ, ਇਸ ਲਈ $p \in \alpha$। ਸੋ $p \in \lambda$।
+\item ਮੰਨ ਲਓ $p \in \lambda$। ਸੋ ਅਜਿਹਾ ਇੱਕ $\alpha \in S$ ਹੈ ਜਿਸ ਲਈ $p \in \alpha$। ਕਿਉਂਕਿ $\alpha$ ਡੇਡੇਕਿੰਡ ਕੱਟ ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਇੱਕ $q \in
+\alpha$ ਹੈ ਜਿਸ ਲਈ $p < q$। ਸੋ $q \in \lambda$।
+\end{enumerate}
+ਇਸ ਨਾਲ ਦਾਅਵਾ ਸਿੱਧ ਹੋਇਆ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਸਪਸ਼ਟ ਹੈ ਕਿ $(\forall \alpha \in S)\alpha
+\subseteq \bigcup S = \lambda$, ਭਾਵ $\lambda$ ਸਮੂਹ $S$ ਦੀ ਉੱਪਰਲੀ ਹੱਦ ਹੈ। ਸੋ ਹੁਣ ਮੰਨ ਲਓ $\beta \in \mathbb{R}$ ਵੀ ਇੱਕ ਉੱਪਰਲੀ ਹੱਦ ਹੈ, ਭਾਵ $(\forall \alpha \in S)\alpha \subseteq \beta$। ਕੋਈ ਵੀ $p \in \Rat$ ਲਓ। ਜੇਕਰ $p \in \lambda$ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਇੱਕ $\alpha \in S$ ਹੈ ਜਿਸ ਲਈ $p \in \alpha$। ਸੋ $p \in \beta$। ਹਰੇਕ ਤੱਤ ਲਈ ਇਹੀ ਗੱਲ ਹੈ, ਇਸ ਲਈ $\lambda \subseteq \beta$। ਸੋ $\lambda$, ਸਮੂਹ $S$ ਦੀ \emph{ਸਭ ਤੋਂ ਛੋਟੀ} ਉੱਪਰਲੀ ਹੱਦ ਹੈ।
+\end{proof}
+
+ਸੋ ਸਾਨੂੰ ਕੁਝ ਅਜਿਹੀਆਂ ਚੀਜ਼ਾਂ ਮਿਲ ਗਈਆਂ ਜਿਹਨਾਂ ਵਿੱਚ ਪੂਰਨਤਾ ਦਾ ਗੁਣ ਹੈ। ਇਹ ਗੱਲ ਕਹਿਣ ਦਾ ਇੱਕ ਢੰਗ ਹੈ: ਸਾਡੇ ਡੇਡੇਕਿੰਡ ਕੱਟਾਂ ਵਿੱਚ ਕੋਈ ``ਖੱਪਾ'' ਨਹੀਂ ਹੈ। (ਸੋ ਜੇ ਅਸੀਂ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਦੀ ਥਾਂ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਹੋਰ ``ਕੱਟ'' ਲਈਏ, ਤਾਂ ਕੋਈ ਦਿਲਚਸਪ ਨਵੀਂ ਚੀਜ਼ ਨਹੀਂ ਮਿਲੇਗੀ।)
+
+ਅੱਗੇ ਸਾਨੂੰ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ 'ਤੇ ਕੁਝ ਸੰਕਿਰਿਆਵਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਪਵੇਗੀ। ਅਸੀਂ ਪਹਿਲਾਂ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਨੂੰ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ ਅੰਦਰ ਜੜਦੇ ਹਾਂ। ਇਸ ਲਈ ਅਸੀਂ ਤੈਅ ਕਰਦੇ ਹਾਂ ਕਿ ਹਰੇਕ $p \in \Rat$ ਲਈ $p_\Real =
+\Setabs{q \in \Rat}{q < p}$। ਫਿਰ ਅਸੀਂ ਇਹ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦਿੰਦੇ ਹਾਂ:
+\begin{align*}
+	\alpha + \beta &= \Setabs{p + q}{p \in \alpha \land q \in \beta}\\
+	\alpha \times \beta &= 
+	\Setabs{p \times q}{0 \leq p \in \alpha \land 0 \leq q \in \beta} \cup 0^\mathbb{R} & \text{ਜੇਕਰ }\alpha, \beta \geq 0_\Real
+\end{align*}
+ਗੁਣੇ ਦੀਆਂ ਬਾਕੀ ਸਥਿਤੀਆਂ ਲਈ ਪਹਿਲਾਂ ਇਹ ਲਓ: %
+\begin{align*}
+	-\alpha &= \Setabs{p - q}{p < 0 \land q \notin \alpha}
+\end{align*}
+ਅਤੇ ਫਿਰ ਇਹ ਤੈਅ ਕਰੋ:
+\begin{align*}
+	\alpha \times \beta &\defis 
+	\begin{cases}
+		\mathord{-}\alpha \times \mathord{-}\beta &\text{ਜੇਕਰ }\alpha < 0_\Real\text{ ਅਤੇ }\beta < 0_\Real\\
+		\mathord{-}(\mathord{-}\alpha \times \beta) &\text{ਜੇਕਰ }\alpha < 0_\Real \text{ ਅਤੇ }\beta > 0_\Real\\
+		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{ਜੇਕਰ }\alpha > 0_\Real \text{ ਅਤੇ }\beta < 0_\Real
+	\end{cases}
+\end{align*}
+ਫਿਰ ਸਾਨੂੰ ਪਰਖਣਾ ਪਵੇਗਾ ਕਿ ਹਰੇਕ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਹਮੇਸ਼ਾ ਇੱਕ ਡੇਡੇਕਿੰਡ ਕੱਟ ਹੀ ਮਿਲਦਾ ਹੈ। ਅਖ਼ੀਰ ਵਿੱਚ ਇਸ ਗੱਲ ਦਾ ਇੱਕ ਸੌਖਾ (ਪਰ ਲੰਮਾ) ਸਬੂਤ ਦੇਣਾ ਪਵੇਗਾ ਕਿ ਇਉਂ ਪਰਿਭਾਸ਼ਾ ਦੇਣ 'ਤੇ ਡੇਡੇਕਿੰਡ ਕੱਟ ਠੀਕ ਉਵੇਂ ਹੀ ਕੰਮ ਕਰਦੇ ਹਨ ਜਿਵੇਂ ਉਹਨਾਂ ਨੂੰ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ। ਪਰ ਇਹ ਸਾਰਾ ਕੰਮ ਅਸੀਂ \olref[check]{sec} ਲਈ ਛੱਡਦੇ ਹਾਂ।
+\end{document}

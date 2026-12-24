@@ -1,0 +1,88 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: second-incompleteness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{inp}{2in}
+
+\olsection{ਅਪੂਰਨਤਾ ਦੀ ਦੂਜੀ ਥਿਊਰਮ}
+
+ਅਸੀਂ ਇਹ ਦਾਅਵਾ ਕਿਵੇਂ ਕਹਿ ਸਕਦੇ ਹਾਂ ਕਿ $\Th{PA}$ ਆਪਣੇ ਅਵਿਰੋਧੀ ਹੋਣ ਦਾ ਵਾਕ ਨਹੀਂ ਕੱਢਦਾ? ਇਹ ਕਹਿਣ ਦਾ ਕਿ $\Th{PA}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਮਤਲਬ ਇਹੀ ਹੈ ਕਿ $\Th{PA} \Proves \eq[0][1]$। ਸੋ ਅਵਿਰੋਧੀ ਹੋਣ ਦਾ ਵਾਕ $\OCon[\Th{PA}]$ ਅਸੀਂ !!{sentence} $\lnot
+\OProv[\Th{PA}](\gn{\eq[0][1]})$ ਲੈ ਸਕਦੇ ਹਾਂ। ਫਿਰ ਅਗਲੀ ਥਿਊਰਮ ਸਾਡਾ ਕੰਮ ਕਰ ਦਿੰਦੀ ਹੈ:
+
+\begin{thm}
+\ollabel{thm:second-incompleteness}
+ਜੇਕਰ $\Th{PA}$ ਨੂੰ ਅਵਿਰੋਧੀ ਮੰਨੀਏ, ਤਾਂ $\Th{PA}$, ਵਾਕ $\OCon[\Th{PA}]$ ਨਹੀਂ ਕੱਢਦਾ।
+\end{thm}
+
+ਇਹ ਧਿਆਨ ਵਿੱਚ ਰੱਖਣਾ ਜ਼ਰੂਰੀ ਹੈ ਕਿ ਥਿਊਰਮ ਇਸ ਗੱਲ 'ਤੇ ਟਿਕੀ ਹੈ ਕਿ ਅਸੀਂ $\OCon[\Th{PA}]$ ਨੂੰ ਕਿਸ ਖ਼ਾਸ ਰੂਪ ਵਿੱਚ ਦਰਸਾਇਆ ਹੈ (ਭਾਵ, ਅਸੀਂ $\OProv[\Th{PA}](y)$ ਨੂੰ ਕਿਸ ਖ਼ਾਸ ਰੂਪ ਵਿੱਚ ਦਰਸਾਇਆ ਹੈ)। ਅਸੀਂ ਸਿਰਫ਼ ਇਹ ਗੱਲ ਵਰਤਾਂਗੇ ਕਿ $\OProv[\Th{PA}](y)$ ਦਾ ਚੁਣਿਆ ਰੂਪ !![obl]{derivability} ਦੀਆਂ ਤਿੰਨੇ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ। ਸੋ ਥਿਊਰਮ ਨੂੰ ਹਰ ਅਜਿਹੇ ਸਿਧਾਂਤ ਤੱਕ ਵਿਆਪਕ ਬਣਾ ਸਕਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ !![obl]{derivability} ਦਾ ਅਜਿਹਾ ਵਿਧੇਅ ਹੋਵੇ ਜਿਸਦੇ ਇਹ ਗੁਣ ਹਨ।
+
+ਗੋਡਲ ਦੀ ਦਲੀਲ ਦਾ ਖਾਕਾ ਪੜ੍ਹ ਕੇ ਗੱਲ ਸਮਝ ਆਉਂਦੀ ਹੈ, ਕਿਉਂਕਿ ਥਿਊਰਮ ਇਉਂ ਨਿਕਲਦੀ ਹੈ ਜਿਵੇਂ ਕਿਸੇ ਚੰਗੇ ਚੁਟਕਲੇ ਦੀ ਆਖ਼ਰੀ ਸਤਰ। ਗੱਲ ਇਉਂ ਹੈ। ਮੰਨ ਲਓ $!G_\Th{PA}$ ਉਹ ਗੋਡਲ ਵਾਕ ਹੈ ਜੋ ਅਸੀਂ \olref[1in]{thm:first-incompleteness} ਦੇ ਸਬੂਤ ਵਿੱਚ ਬਣਾਇਆ ਸੀ। ਅਸੀਂ ਦਿਖਾਇਆ ਹੈ ਕਿ ``ਜੇਕਰ $\Th{PA}$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Th{PA}$, ਵਾਕ $!G_\Th{PA}$ ਨਹੀਂ ਕੱਢਦਾ।'' ਜੇ ਅਸੀਂ ਇਸ ਗੱਲ ਨੂੰ $\Th{PA}$ \emph{ਦੇ ਅੰਦਰ} ਰਸਮੀ ਰੂਪ ਦੇਈਏ, ਤਾਂ ਸਾਨੂੰ ਇਸਦਾ ਨਿਗਮਨ ਮਿਲਦਾ ਹੈ:
+\[
+\OCon[\Th{PA}] \lif \lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}}).
+\]
+ਹੁਣ ਮੰਨ ਲਓ $\Th{PA}$, ਵਾਕ $\OCon[\Th{PA}]$ !!{derive}s। ਤਾਂ ਉਹ $\lnot
+\Prov[\Th{PA}](\gn{!G_\Th{PA}})$ !!{derive}s। ਪਰ ਕਿਉਂਕਿ $!G_\Th{PA}$ ਇੱਕ ਗੋਡਲ ਵਾਕ ਹੈ, ਇਸ ਲਈ ਇਹ $!G_\Th{PA}$ ਦੇ ਸਮਤੁੱਲ ਹੈ। ਸੋ $\Th{PA}$, ਵਾਕ $!G_\Th{PA}$ !!{derive}s।
+
+ਪਰ: ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਜੇ $\Th{PA}$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਉਹ $!G_\Th{PA}$ ਨਹੀਂ ਕੱਢਦਾ!{} ਸੋ ਜੇ $\Th{PA}$ ਅਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਉਹ $\OCon[\Th{PA}]$ ਨਹੀਂ ਕੱਢ ਸਕਦਾ।
+
+ਦਲੀਲ ਨੂੰ ਹੋਰ ਪੱਕੇ ਰੂਪ ਵਿੱਚ ਕਹਿਣ ਲਈ, ਅਸੀਂ $!G_\Th{PA}$ ਨੂੰ~$\Th{PA}$ ਦਾ ਗੋਡਲ ਵਾਕ ਲਵਾਂਗੇ ਅਤੇ !![obl]{derivability} ਦੀਆਂ ਸ਼ਰਤਾਂ (P1)--(P3) ਵਰਤ ਕੇ ਦਿਖਾਵਾਂਗੇ ਕਿ $\Th{PA}$, ਵਾਕ $\OCon[\Th{PA}] \lif
+!G_\Th{PA}$ !!{derive}s। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗੇਗਾ ਕਿ $\Th{PA}$, ਵਾਕ $\OCon[\Th{PA}]$ ਨਹੀਂ ਕੱਢਦਾ। ਇਹ ਰਿਹਾ $\Th{PA}$ ਦੇ ਅੰਦਰਲੇ ਸਬੂਤ ਦਾ ਖਾਕਾ। (ਸੌਖ ਲਈ ਅਸੀਂ $\Th{PA}$ ਵਾਲੇ ਹੇਠਲੇ ਇੰਡੈਕਸ ਛੱਡ ਦਿੰਦੇ ਹਾਂ।)
+\begin{align}
+& !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
+& \qquad\text{$!G$ ਇੱਕ ਗੋਡਲ ਵਾਕ ਹੈ}\notag \\
+& !G \lif \lnot \OProv(\gn{!G}) \ollabel{G2-2}\\
+  & \qquad\text{\olref{G2-1} ਤੋਂ} \notag\\
+& !G \lif
+  (\OProv(\gn{!G}) \lif \lfalse) \ollabel{G2-3}\\
+  & \qquad\text{\olref{G2-2} ਤੋਂ ਤਰਕ ਨਾਲ}\notag\\
+& \OProv(\gn{
+    !G \lif
+    (\OProv(\gn{!G}) \lif \lfalse)
+  }) \ollabel{G2-4}\\
+  & \qquad\text{\olref{G2-3} ਤੋਂ ਸ਼ਰਤ P1 ਵਰਤ ਕੇ} \notag\\
+& \OProv(\gn{!G}) \lif
+  \OProv(\gn{
+    (\OProv(\gn{!G}) \lif \lfalse)
+    }) \ollabel{G2-5}\\
+  & \qquad\text{\olref{G2-4} ਤੋਂ ਸ਼ਰਤ P2 ਵਰਤ ਕੇ} \notag\\
+& \OProv(\gn{!G}) \lif (\OProv(\gn{\OProv(\gn{!G})}) \lif \OProv(\gn{\lfalse})) \ollabel{G2-6}\\
+  & \qquad\text{\olref{G2-5} ਤੋਂ ਸ਼ਰਤ P2 ਅਤੇ ਤਰਕ ਵਰਤ ਕੇ} \notag\\
+& \OProv(\gn{!G}) \lif 
+  \OProv(\gn{\OProv(\gn{!G})}) \ollabel{G2-7}\\
+   & \qquad\text{P3 ਤੋਂ} \notag\\
+& \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
+  & \qquad \text{\olref{G2-6} ਅਤੇ \olref{G2-7} ਤੋਂ ਤਰਕ ਨਾਲ}\notag\\
+& \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
+  & \qquad\text{\olref{G2-8} ਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਅਤੇ $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
+& \OCon \lif !G \notag\\
+  & \qquad\text{\olref{G2-1} ਅਤੇ \olref{G2-9} ਤੋਂ ਤਰਕ ਨਾਲ}\notag
+\end{align}
+ਉੱਪਰ ਅਸੀਂ ਤਰਕ ਵਰਤਣ ਵੇਲੇ ਕਥਨ-ਤਰਕ ਦੇ ਸਿਰਫ਼ ਬੁਨਿਆਦੀ ਤੱਥ ਵਰਤੇ ਹਨ। ਜਿਵੇਂ, \olref{G2-3} ਵਿੱਚ $\Proves \lnot!A \liff (!A\lif
+\lfalse)$ ਵਰਤਿਆ ਹੈ ਅਤੇ \olref{G2-8} ਵਿੱਚ $!A \lif (!B \lif !C), !A \lif !B
+\Proves !A \lif !C$ ਵਰਤਿਆ ਹੈ। \olref{G2-5} ਅਤੇ \olref{G2-6} ਵਿੱਚ ਅਸੀਂ ਸ਼ਰਤ~P2, ਭਾਵ $\OProv(\gn{!A \lif !B}) \lif
+(\OProv(\gn{!A}) \lif \OProv(\gn{!B}))$, ਦੇ ਨਮੂਨੇ ਵਰਤੇ ਹਨ। ਪਹਿਲੇ ਵਿੱਚ $!A \ident
+!G$ ਅਤੇ $!B \ident \OProv(\gn{!G}) \lif \lfalse$ ਹਨ; ਦੂਜੇ ਵਿੱਚ $!A
+\ident \OProv(\gn{!G})$ ਅਤੇ $!B \ident \lfalse$ ਹਨ।
+
+ਅਪੂਰਨਤਾ ਦੀ ਦੂਜੀ ਥਿਊਰਮ ਦਾ ਵੱਧ ਅਮੂਰਤ ਰੂਪ ਇਹ ਹੈ:
+
+\begin{thm}
+\ollabel{thm:second-incompleteness-gen}
+ਮੰਨ ਲਓ $\Th{T}$ ਕੋਈ ਵੀ ਅਵਿਰੋਧੀ, !!{axiomatized} ਸਿਧਾਂਤ ਹੈ ਜਿਸ ਵਿੱਚ $\Th{Q}$ ਸ਼ਾਮਲ ਹੈ, ਅਤੇ $\OProv[\Th{T}](y)$ ਕੋਈ ਵੀ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜੋ $\Th{T}$ ਲਈ !![obl]{derivability} ਦੀਆਂ ਸ਼ਰਤਾਂ P1--P3 ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ। ਤਾਂ $\Th{T}$, ਵਾਕ~$\OCon[T]$ ਨਹੀਂ ਕੱਢਦਾ।
+\end{thm}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ $\Th{PA}$, ਵਾਕ $!G_{\Th{PA}} \lif \OCon[\Th{PA}]$ !!{derive}s।
+\end{prob}
+
+\begin{digress}
+ਇਸ ਸਾਰੀ ਗੱਲ ਤੋਂ ਸਿੱਖਿਆ ਇਹ ਮਿਲਦੀ ਹੈ ਕਿ ਗਣਿਤ ਲਈ ਕੋਈ ਵੀ ``ਵਾਜਬ'' ਅਵਿਰੋਧੀ ਸਿਧਾਂਤ ਆਪਣੇ ਅਵਿਰੋਧੀ ਹੋਣ ਦਾ ਵਾਕ ਨਹੀਂ ਕੱਢ ਸਕਦਾ। ਮੰਨ ਲਓ $\Th{T}$ ਗਣਿਤ ਦਾ ਅਜਿਹਾ ਸਿਧਾਂਤ ਹੈ ਜਿਸ ਵਿੱਚ $\Th{Q}$ ਅਤੇ ਹਿਲਬਰਟ ਦੀਆਂ ``ਸੀਮਿਤ ਤਰੀਕਿਆਂ ਵਾਲੀਆਂ'' ਦਲੀਲਾਂ (ਉਹ ਜੋ ਵੀ ਹੋਣ) ਸ਼ਾਮਲ ਹਨ। ਤਾਂ ਪੂਰਾ $\Th{T}$ ਵੀ $\Th{T}$ ਦੇ ਅਵਿਰੋਧੀ ਹੋਣ ਦਾ ਵਾਕ ਨਹੀਂ ਕੱਢ ਸਕਦਾ। ਫਿਰ ਸੀਮਿਤ ਤਰੀਕਿਆਂ ਵਾਲਾ ਉਸਦਾ ਹਿੱਸਾ ਤਾਂ $\Th{T}$ ਦੇ ਅਵਿਰੋਧੀ ਹੋਣ ਦਾ ਵਾਕ ਕੱਢ ਹੀ ਨਹੀਂ ਸਕਦਾ। ਇਸ ਮਾਅਨੇ ਵਿੱਚ ``ਸਾਰੇ ਗਣਿਤ'' ਦੇ ਅਵਿਰੋਧੀ ਹੋਣ ਦਾ ਕੋਈ ਸੀਮਿਤ ਤਰੀਕਿਆਂ ਵਾਲਾ ਸਬੂਤ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+
+``ਸੀਮਿਤ ਤਰੀਕਿਆਂ ਵਾਲਾ'' ਦੇ ਅਰਥ ਲਾਉਣ ਵਿੱਚ ਕੁਝ ਖੁੱਲ੍ਹ ਹੈ। ਗੋਡਲ ਆਪਣੇ 1931 ਦੇ ਪਰਚੇ ਵਿੱਚ ਇਹ ਸੰਭਵ ਮੰਨਦਾ ਹੈ ਕਿ ਜਿਸ ਕੰਮ ਨੂੰ ਅਸੀਂ ``ਸੀਮਿਤ ਤਰੀਕਿਆਂ ਵਾਲਾ'' ਸਮਝੀਏ, ਉਹ ਸ਼ਾਇਦ ਉਸ ਕਿਸਮ ਦੇ ਗਣਿਤ ਤੋਂ ਬਾਹਰ ਹੋਵੇ ਜਿਸਨੂੰ ਹਿਲਬਰਟ ਰਸਮੀ ਰੂਪ ਦੇਣਾ ਚਾਹੁੰਦਾ ਸੀ। ਪਰ ਗੋਡਲ ਇੱਥੇ ਖੁੱਲ੍ਹਦਿਲੀ ਵਰਤ ਰਿਹਾ ਸੀ। ਅੱਜ ਇਹ ਦੇਖਣਾ ਔਖਾ ਹੈ ਕਿ ਸਾਨੂੰ ਅਜਿਹਾ ਕੀ ਮਿਲ ਸਕਦਾ ਹੈ ਜਿਸਨੂੰ ਵਾਜਬ ਤੌਰ 'ਤੇ ਸੀਮਿਤ ਤਰੀਕਿਆਂ ਵਾਲਾ ਕਹਿ ਸਕੀਏ ਪਰ, ਮਿਸਾਲ ਵਜੋਂ, $\Th{ZFC}$ ਵਿੱਚ ਰਸਮੀ ਰੂਪ ਨਾ ਦੇ ਸਕੀਏ, ਭਾਵ ਚੋਣ ਦੇ ਸਵੈ-ਸਿੱਧ ਸਮੇਤ ਜ਼ਰਮੇਲੋ–ਫ੍ਰੈਂਕਲ ਸਮੂਹ ਸਿਧਾਂਤ ਵਿੱਚ।
+\end{digress}
+
+\end{document}

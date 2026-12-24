@@ -1,0 +1,26 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{z}{union}
+\olsection{ਸੰਘ}
+
+\olref[sth][z][sep]{prop:intersectionsexist} ਤੋਂ ਸਾਨੂੰ ਕਾਟਾਂ ਮਿਲੀਆਂ। ਪਰ ਜੇ ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਕਿਸੇ
+ਵੀ ਸਮੂਹ ਦੀ ਸੰਘ ਲੈ ਸਕੀਏ, ਤਾਂ ਸਾਨੂੰ ਇੱਕ ਹੋਰ ਸਵੈ-ਸਿੱਧ ਤੈਅ ਕਰਨਾ ਪਵੇਗਾ:
+
+\begin{axiom}[ਸੰਘ]
+ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਲਈ ਸੰਘ $\bigcup A =
+\Setabs{x}{(\exists b \in A) x \in b}$ ਹੁੰਦੀ ਹੈ।
+\[
+	\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b)
+\]
+\end{axiom}
+
+ਸਮੂਹ ਪੜਾਅ-ਦਰ-ਪੜਾਅ ਜਮ੍ਹਾਂ ਹੁੰਦੇ ਹਨ: ਇਸ ਧਾਰਨਾ ਤੋਂ ਅਸੀਂ ਇਸ ਸਵੈ-ਸਿੱਧ ਨੂੰ ਵੀ ਸਹੀ ਠਹਿਰਾ ਸਕਦੇ ਹਾਂ।
+ਮੰਨ ਲਓ $A$ ਇੱਕ ਸਮੂਹ ਹੈ। ਸੋ $A$ ਕਿਸੇ ਪੜਾਅ $S$ 'ਤੇ ਬਣਦਾ ਹੈ (\stageshier{} ਤੋਂ)।
+$A$ ਦਾ ਹਰੇਕ ਮੈਂਬਰ $S$ ਤੋਂ \emph{ਪਹਿਲਾਂ} ਬਣਿਆ ਸੀ (\stagesacc{} ਤੋਂ)। ਸੋ ਇਸੇ ਦਲੀਲ ਨਾਲ $A$ ਦੇ
+ਹਰੇਕ ਮੈਂਬਰ ਦਾ ਹਰੇਕ ਮੈਂਬਰ ਵੀ $S$ ਤੋਂ ਪਹਿਲਾਂ ਬਣਿਆ ਸੀ। ਇਸ ਲਈ \emph{ਉਹ} ਸਾਰੇ ਸਮੂਹ $S$ ਤੋਂ ਪਹਿਲਾਂ
+ਹੱਥ ਵਿੱਚ ਹਨ ਅਤੇ ਅਸੀਂ ਉਹਨਾਂ ਨੂੰ ਪੜਾਅ $S$ 'ਤੇ ਇੱਕ ਸਮੂਹ ਵਿੱਚ ਰੱਖ ਸਕਦੇ ਹਾਂ। ਅਤੇ ਉਹ ਸਮੂਹ ਹੀ
+$\bigcup A$ ਹੈ।
+
+\end{document}

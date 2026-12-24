@@ -1,0 +1,77 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: segments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nor}{seg}
+
+\olsection{ਸਿਲਸਿਲੇ ਅਤੇ ਕੱਟ}
+
+!!{proof} ਵਿੱਚ ਇੱਕ !!{introduction} ਨਿਯਮ ਤੋਂ ਬਾਅਦ ਇੱਕ !!{elimination} ਨਿਯਮ ਆਵੇ, ਤਾਂ ਇਹ ਇੱਕ ਬੇਲੋੜਾ ਚੱਕਰ (detour) ਹੈ। !![obl]{proof} ਨੂੰ ਨਾਰਮਲ ਰੂਪ ਤੱਕ ਲਿਆਉਣ ਦਾ ਮਤਲਬ ਹੈ ਅਜਿਹੇ ਚੱਕਰ ਹਟਾਉਣਾ। ਪਰ \Elim{\lor} ਅਤੇ \Elim{\lexists} ਕਰਕੇ ``ਉਹ ਬੇਲੋੜਾ ਚੱਕਰ ਜਿਸਨੂੰ ਅਸੀਂ ਹਟਾਉਣਾ ਹੈ'' ਦੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਥੋੜ੍ਹੀ ਗੁੰਝਲਦਾਰ ਹੋ ਜਾਂਦੀ ਹੈ। ਦਿੱਕਤ ਇਹ ਹੈ। ਇਹਨਾਂ ਨਿਯਮਾਂ ਕਰਕੇ ਇਹ ਪੱਕਾ ਨਹੀਂ ਕਿ ਕਿਸੇ ਬੇਲੋੜੇ ਚੱਕਰ ਵਿੱਚ !!{elimination} ਨਿਯਮ, !!{introduction} ਨਿਯਮ ਦੇ \emph{ਠੀਕ ਪਿੱਛੋਂ} ਆਵੇਗਾ। ਵਿਚਕਾਰ \Elim{\lor} ਜਾਂ \Elim{\lexists} ਹੋ ਸਕਦਾ ਹੈ, ਜਿਵੇਂ:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+ਅਸਲ ਵਿੱਚ, \Intro{\lif} ਅਤੇ \Elim{\lif} ਦੇ ਵਿਚਕਾਰ \Elim{\lor} ਜਾਂ \Elim{\lexists} ਦੇ ਕਿੰਨੇ ਵੀ ਕਦਮ ਹੋ ਸਕਦੇ ਹਨ, ਜਿਵੇਂ:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+ਇਸ ਉਦਾਹਰਣ ਤੋਂ ਤਾਂ ਇਹ ਵੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਇੱਕੋ \Elim{\lif} ਕਈ ਬੇਲੋੜੇ ਚੱਕਰਾਂ ਵਿੱਚ ਆ ਸਕਦਾ ਹੈ, ਕਿਉਂਕਿ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਤੋਂ ਵੱਧ~\Intro{\lif} ਹਨ। ਇਹਨਾਂ ਸਾਰੀਆਂ ਸੰਭਾਵਨਾਵਾਂ ਨੂੰ ਧਿਆਨ ਵਿੱਚ ਰੱਖਣ ਲਈ ਅਸੀਂ \Log{N1i} ਦੇ !![obl]{proof} ਵਿੱਚ !![obl]{formula}s ਦੀਆਂ ਥਾਵਾਂ ਦੇ ਖ਼ਾਸ ਕਿਸਮ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਨਾਲ ਬੇਲੋੜੇ ਚੱਕਰਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ। ਇਹਨਾਂ ਅਨੁਕ੍ਰਮਾਂ ਨੂੰ \emph{ਸਿਲਸਿਲੇ} (segments) ਕਹਿੰਦੇ ਹਨ। ਸਾਡੀ ਉਦਾਹਰਣ ਵਿੱਚ ਇਹ~$!A \lif !B$ ਦੀਆਂ ਥਾਵਾਂ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ, ਜਿਸ ਵਿੱਚ $\Elim{\lor}$ ਜਾਂ $\Elim{\lexists}$ ਦੇ ਸਿੱਟੇ ਤੋਂ ਬਾਅਦ ਉਸਦਾ ਸਹਾਇਕ ਅਧਾਰ ਆਉਂਦਾ ਹੈ। ਉਦਾਹਰਣ ਵਿੱਚ ਅਜਿਹੇ ਦੋ ਸਿਲਸਿਲੇ ਹਨ, ਅਤੇ ਹਰੇਕ ਵਿੱਚ~$!A \lif !B$ ਤਿੰਨ ਥਾਵਾਂ 'ਤੇ ਆਉਂਦਾ ਹੈ। ਹੁਣ ਪੱਕੀ ਪਰਿਭਾਸ਼ਾ ਦੇਖੋ।
+
+\begin{defn}
+\Log{N1i} ਦੇ ਇੱਕ !![obl]{proof}~$\delta$ ਵਿੱਚ \emph{ਸਿਲਸਿਲਾ} ਇੱਕੋ !![obl]{formula}~$!A$ ਦੀਆਂ $\delta$ ਵਿੱਚ ਆਉਂਦੀਆਂ ਥਾਵਾਂ $!A_1$, \dots, $!A_n$ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ, ਜਿਸ ਲਈ:
+\begin{enumerate}
+  \item $!A_1$ ਨਾ \Elim{\lor} ਦਾ ਸਿੱਟਾ ਹੈ, ਨਾ \Elim{\lexists} ਦਾ;
+  \item $!A_n$ ਨਾ \Elim{\lor} ਦਾ ਸਹਾਇਕ ਅਧਾਰ ਹੈ, ਨਾ \Elim{\lexists} ਦਾ;
+  \item $i = 1$, \dots,~$n-1$ ਲਈ, $!A_i$, \Elim{\lor} ਜਾਂ \Elim{\lexists} ਦਾ ਸਹਾਇਕ ਅਧਾਰ ਹੈ ਅਤੇ $!A_{i+1}$ ਉਸੇ ਕਦਮ ਦਾ ਸਿੱਟਾ ਹੈ।
+\end{enumerate}
+ਉਸ ਸਿਲਸਿਲੇ ਦੀ \emph{ਲੰਬਾਈ} (length)~$n$ ਹੈ।
+\end{defn}
+
+ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ ਹਰੇਕ ਸਿਲਸਿਲਾ ਹਟਾਉਣ ਵਾਲਾ ਹੈ (ਭਾਵ, ਬੇਲੋੜਾ ਚੱਕਰ ਹੈ)। ਜਿਹੜੇ ਸਿਲਸਿਲੇ ਹਟਾਉਣ ਵਾਲੇ ਹਨ, ਉਹਨਾਂ ਨੂੰ \emph{ਕੱਟ} (cuts) ਕਹਿੰਦੇ ਹਨ।
+
+\begin{defn}
+\emph{ਕੱਟ} ਉਹ ਸਿਲਸਿਲਾ ਹੈ ਜਿਸ ਵਿੱਚ $!A_n$ ਇੱਕ !!{elimination} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਹੈ, ਅਤੇ ਜਾਂ ਤਾਂ $n=1$ ਹੈ ਅਤੇ $!A_1 = !A_n$ ਕਿਸੇ !!{introduction} ਨਿਯਮ ਦੇ ਕਦਮ ਜਾਂ~\FalseInt{} ਦਾ ਸਿੱਟਾ ਹੈ, ਜਾਂ~$n>1$ ਹੈ।
+\end{defn}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਕੱਟ ਵਾਲੇ ਸਿਲਸਿਲੇ ਦਾ ਕਿਸੇ !!{introduction} ਨਿਯਮ ਦੇ ਸਿੱਟੇ ਤੋਂ ਸ਼ੁਰੂ ਹੋਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਸਿਰਫ਼ ਇਹ ਜ਼ਰੂਰੀ ਹੈ ਕਿ ਸਿਲਸਿਲਾ ਕਿਸੇ !!{elimination} ਨਿਯਮ ਦੇ ਮੁੱਖ ਅਧਾਰ 'ਤੇ ਖ਼ਤਮ ਹੋਵੇ। ਪਰ ਲੰਬਾਈ~$1$ ਵਾਲੇ ਸਿਲਸਿਲੇ ਨੂੰ ਕੱਟ ਗਿਣਨ ਲਈ ਉਸਦਾ ਕਿਸੇ !!{introduction} ਨਿਯਮ ਦਾ ਸਿੱਟਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ।
+
+\begin{defn}
+ਕੱਟ ਦਾ \emph{ਰੈਂਕ} (rank)~$\depth{!A}$ ਹੈ। ਇੱਕ !![obl]{proof}~$\delta$ ਦਾ \emph{ਕੱਟ ਦਾ ਰੈਂਕ} (cut rank)~$\cutrank{\delta}$ ਉਸ ਵਿੱਚ ਆਉਂਦੇ ਕੱਟਾਂ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਰੈਂਕ ਹੈ। $\delta$ ਵਿੱਚ ਕਿਸੇ ਕੱਟ ਨੂੰ \emph{ਸਭ ਤੋਂ ਵੱਡਾ} (maximal) ਕਹਿੰਦੇ ਹਨ ਜੇਕਰ ਉਸਦਾ ਰੈਂਕ~$\cutrank{\delta}$ ਹੈ, ਭਾਵ ਉਸਦਾ ਰੈਂਕ ਸਭ ਤੋਂ ਵੱਡਾ ਹੈ। $\delta$ ਦੀ \emph{ਕੱਟ ਦੀ ਲੰਬਾਈ} (cut length) ਉਸਦੇ ਸਾਰੇ ਸਭ ਤੋਂ ਵੱਡੇ ਕੱਟਾਂ ਦੀਆਂ ਲੰਬਾਈਆਂ ਦਾ ਜੋੜ ਹੈ।
+\end{defn}
+
+\end{document}

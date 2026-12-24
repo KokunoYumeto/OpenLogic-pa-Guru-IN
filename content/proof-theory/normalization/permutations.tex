@@ -1,0 +1,215 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: permutations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nor}{per}
+
+\olsection{ਅਦਲਾ-ਬਦਲੀ ਵਾਲੇ ਰੂਪਾਂਤਰਨ}
+
+\Log{N1i} ਵਿੱਚ ਕੱਟ ਉਹ ਸਿਲਸਿਲੇ ਹਨ ਜੋ ਕਿਸੇ !!{elimination} ਨਿਯਮ ਦੇ ਮੁੱਖ ਅਧਾਰ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ। ਨਾਰਮਲ ਰੂਪ ਤੱਕ ਲਿਆਉਣ ਦੇ ਸਬੂਤ ਵਿੱਚ ਇੱਕ ਸਥਿਤੀ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਸਭ ਤੋਂ ਵੱਡੇ ਕੱਟਾਂ ਦੀ ਲੰਬਾਈ ਘਟਾਈਏ, ਅਤੇ ਨਾਲ ਹੀ !![obl]{proof} ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ ਵੀ। ਲੰਬਾਈ $>1$ ਵਾਲਾ ਕੱਟ ਕਈ ਤਰੀਕਿਆਂ ਨਾਲ ਖ਼ਤਮ ਹੋ ਸਕਦਾ ਹੈ। ਇਹ ਇਸ ਗੱਲ 'ਤੇ ਟਿਕਿਆ ਹੈ ਕਿ ਕੱਟ ਵਿੱਚ !!{formula}~$!A$ ਦੀ ਆਖ਼ਰੀ ਥਾਂ ਕਿਸਦਾ ਸਿੱਟਾ ਹੈ (\Elim{\lor} ਜਾਂ \Elim{\lexists}), ਅਤੇ ਉਹ ਕਿਸ !!{elimination} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਹੈ।
+
+ਮਿਸਾਲ ਵਜੋਂ, ਜੇ ਇਹ ਕਦਮ \Elim{\lor} ਅਤੇ \Elim{\land} ਦੇ ਹਨ, ਤਾਂ $!A \ident !B \lor !C$ ਹੈ ਅਤੇ ਇੱਕ ਉਪ-!!{proof}~$\delta_1$ ਹੈ ਜੋ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\]
+ਕੱਟ ਵਿੱਚ !![obl]{formula} ਦੀ ਆਖ਼ਰੀ ਥਾਂ~$!A_n$, \Elim{\lor} ਦਾ ਸਿੱਟਾ ਹੈ, ਭਾਵ ਹੇਠਲਾ $!B \land !C$। !![obl]{formula} ਦੀ ਆਖ਼ਰੀ ਤੋਂ ਪਹਿਲੀ ਥਾਂ~$!A_{n-1}$, \Elim{\lor} ਦੇ ਸਹਾਇਕ ਅਧਾਰਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ।
+
+ਇਸ ਕੱਟ ਦੀ ਲੰਬਾਈ ਘਟਾਉਣ ਲਈ ਅਸੀਂ \Elim{\lor} ਅਤੇ \Elim{\land} ਦੇ ਕਦਮਾਂ ਦਾ ਕ੍ਰਮ ਬਦਲ ਸਕਦੇ ਹਾਂ (ਉਹਨਾਂ ਦੀ ``ਅਦਲਾ-ਬਦਲੀ'' ਕਰ ਸਕਦੇ ਹਾਂ)। ਭਾਵ, $\delta$ ਵਿੱਚ ਉਪ-ਨਿਗਮਨ~$\delta_1$ ਦੀ ਥਾਂ ਅਸੀਂ ਇਹ ਰੱਖਦੇ ਹਾਂ:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\]
+ਜਿਹੜੇ ਕੱਟ ਪਹਿਲਾਂ \Elim{\lor} ਤੋਂ ਹੇਠਾਂ \Elim{\land} ਦੇ ਅਧਾਰ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਸਨ, ਉਹ ਹੁਣ \Elim{\lor} ਦੇ ਸਹਾਇਕ ਅਧਾਰਾਂ ਦੇ ਉੱਪਰਲੇ \Elim{\land} ਦੇ ਕਦਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦੇ ਅਧਾਰ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੇ ਹਨ। ਭਾਵ, ਹਰੇਕ ਦੀ ਲੰਬਾਈ~$1$ ਘਟ ਗਈ ਹੈ।
+
+ਇੰਨਾ ਹੀ ਨਹੀਂ, ਜਿਹੜਾ ਵੀ ਕੱਟ ਪੂਰਾ ਦਾ ਪੂਰਾ $\delta_2$, $\delta_3$ ਜਾਂ $\delta_4$ ਵਿੱਚ ਹੈ, ਜਾਂ $\delta$ ਵਿੱਚ~$\delta_1$ ਤੋਂ ਬਿਲਕੁਲ ਬਾਹਰ ਹੈ, ਉਹ ਨਹੀਂ ਬਦਲਦਾ। ਉਸ ਵਿੱਚ ਬਿਲਕੁਲ ਉਹੀ !!{formula}s ਹਨ ਅਤੇ ਉਹ ਬਿਲਕੁਲ ਉਹਨਾਂ ਹੀ ਕਦਮਾਂ ਵਿੱਚੋਂ ਲੰਘਦਾ ਹੈ। ਇਸ ਲਈ, ਖ਼ਾਸ ਕਰਕੇ, ਉਸਦਾ ਰੈਂਕ ਅਤੇ ਲੰਬਾਈ~$\delta$ ਵਿੱਚ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਕੱਟ ਦੇ ਰੈਂਕ ਅਤੇ ਲੰਬਾਈ ਦੇ ਬਰਾਬਰ ਹਨ। ਇਸ ਲਈ ਨਵੇਂ !![obl]{proof} ਦਾ ਕੱਟ ਦਾ ਰੈਂਕ ਨਹੀਂ ਵਧਿਆ, ਅਤੇ ਨਵੇਂ !![obl]{proof} ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ ਪੁਰਾਣੇ !![obl]{proof} ਨਾਲੋਂ ਘੱਟ ਹੈ।
+
+\begin{prob}
+ਅਦਲਾ-ਬਦਲੀ ਵਾਲੇ ਰੂਪਾਂਤਰਨ ਤੋਂ ਬਾਅਦ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕੱਟ ਦੀ ਲੰਬਾਈ~$1$ ਘਟਦੀ ਹੈ। ਜੇਕਰ ਅਸੀਂ \Elim{\land} ਨੂੰ ਇੱਕ~\Elim{\lor} ਦੇ ਪਾਰ ਲੈ ਜਾਈਏ, ਤਾਂ ਅਸਲ ਵਿੱਚ ਦੋ ਕੱਟ ਵਾਲੇ ਸਿਲਸਿਲਿਆਂ ਦੀ ਲੰਬਾਈ ਘਟਦੀ ਹੈ। ਸੋ ਇਸ ਸਥਿਤੀ ਵਿੱਚ !![obl]{proof} ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ ਘੱਟੋ-ਘੱਟ~$2$ ਘਟਦੀ ਹੈ। ਕੀ ਅਜਿਹੀ ਸਿਰਫ਼ ਇੱਕ ਅਦਲਾ-ਬਦਲੀ ਨਾਲ ਕਿਸੇ !![obl]{proof} ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ~$2$ ਤੋਂ ਵੱਧ ਘਟ ਸਕਦੀ ਹੈ? ਕੀ ਕੱਟ ਦਾ \emph{ਰੈਂਕ} ਘਟ ਸਕਦਾ ਹੈ?
+\end{prob}
+
+ਕਿਸੇ !!{elimination} ਨਿਯਮ ਨੂੰ \Elim{\lor} ਜਾਂ \Elim{\lexists} ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਲੈ ਜਾਣ ਨੂੰ \emph{ਅਦਲਾ-ਬਦਲੀ ਵਾਲਾ ਰੂਪਾਂਤਰਨ} (permutation conversion) ਕਹਿੰਦੇ ਹਨ। ਨਿਯਮਾਂ ਦੇ ਕੁਝ ਜੋੜਿਆਂ ਲਈ ਪੈਟਰਨ \olref{tab:permutation-conversions} ਵਿੱਚ ਦਿੱਤੇ ਹਨ। (ਬਾਕੀ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹਨ।)
+
+
+{\small
+\begin{longtable}{@{}l@{}}
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad$\longrightarrow$\\[8ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B(t)$}
+\DisplayProof
+\\
+\caption{\Log{N1i} ਲਈ ਅਦਲਾ-ਬਦਲੀ ਵਾਲੇ ਕੁਝ ਰੂਪਾਂਤਰਨ।
+  \ollabel{tab:permutation-conversions}}
+\end{longtable}
+}
+
+\begin{prob}
+\Elim{\lor} ਤੋਂ ਬਾਅਦ \Elim{\lor} ਜਾਂ \Elim{\lnot} ਆਵੇ, ਤਾਂ ਅਦਲਾ-ਬਦਲੀ ਵਾਲੇ ਰੂਪਾਂਤਰਨ ਦਿਓ।
+\end{prob}
+
+\begin{prob}
+\Elim{\lexists} ਤੋਂ ਬਾਅਦ \Elim{\exists} ਆਵੇ, ਤਾਂ ਅਦਲਾ-ਬਦਲੀ ਵਾਲੇ ਰੂਪਾਂਤਰਨ ਦਿਓ। ਸਮਝਾਓ ਕਿ ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਆਈਗਨ-ਚਲ ਦੀ ਕੋਈ ਵੀ ਸ਼ਰਤ ਕਿਉਂ ਨਹੀਂ ਟੁੱਟਦੀ।
+\end{prob}
+
+ਸਾਨੂੰ ਤਸੱਲੀ ਕਰ ਲੈਣੀ ਚਾਹੀਦੀ ਹੈ ਕਿ ਅਦਲਾ-ਬਦਲੀ ਵਾਲਾ ਰੂਪਾਂਤਰਨ ਵਰਤਣ ਨਾਲ ਕਿਤੇ ਆਈਗਨ-ਚਲ ਦੀ ਕੋਈ ਸ਼ਰਤ ਤਾਂ ਨਹੀਂ ਟੁੱਟਦੀ। ਇਹ ਦੇਖੋ:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+ਜੇ ਅਸੀਂ ਇਸਦੀ ਥਾਂ ਇਹ ਰੱਖੀਏ:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\]
+ਤਾਂ ਸਾਨੂੰ ਫ਼ਿਕਰ ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਆਈਗਨ-ਚਲ~$c$ ਮਿਸਾਲ ਵਜੋਂ~$!D$ ਵਿੱਚ ਆਉਂਦਾ ਹੋਵੇ। ਆਖ਼ਰ, ਪਰਿਕਲਪਨਾ $!D$ ਪਹਿਲੇ~$\Elim{\lexists}$ ਤੋਂ ਉੱਪਰ ਹੀ ਨਿਪਟ ਜਾਂਦੀ ਹੈ। ਇਸ ਲਈ ਪਹਿਲੇ !![obl]{proof} ਵਿੱਚ ਇਹ $c$, \Elim{\exists} ਦੇ ਕਦਮ ਦੇ ਮੁੱਖ ਅਧਾਰ ਤੋਂ ਉੱਪਰ ਕਿਸੇ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਅਤੇ ਉੱਥੇ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ। ਪਰ ਨਵੇਂ !![obl]{proof} ਵਿੱਚ $!D$ ਤਾਂ~\Elim{\lexists} ਦੇ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ ਹੀ ਨਿਪਟਦੀ ਹੈ, ਇਸ ਲਈ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਟੁੱਟ ਜਾਵੇਗੀ। ਪਰ ਯਾਦ ਕਰੋ ਕਿ ਅਸੀਂ ਆਪਣੇ !![obl]{proof}s ਨੂੰ ਬਾਕਾਇਦਾ ਮੰਨਦੇ ਹਾਂ: ਹਰੇਕ ਆਈਗਨ-ਚਲ ਸਿਰਫ਼ ਇੱਕ ਕਦਮ ਦਾ ਆਈਗਨ-ਚਲ ਹੈ ਅਤੇ !![obl]{proof} ਵਿੱਚ \Elim{\lexists} ਦੇ ਸਹਾਇਕ ਅਧਾਰ ਤੋਂ ਉੱਪਰ ਹੀ ਆਉਂਦਾ ਹੈ। ਖ਼ਾਸ ਕਰਕੇ, $c$ ਨਾ $\delta_3$ ਵਿੱਚ ਆ ਸਕਦਾ ਹੈ, ਨਾ~$\delta_4$ ਵਿੱਚ।
+
+ਇਹ ਉਦਾਹਰਣ ਇੱਕ ਹੋਰ ਗੱਲ ਦਿਖਾਉਂਦੀ ਹੈ: ਧਿਆਨ ਦਿਓ ਕਿ ਨਵੇਂ !![obl]{proof} ਵਿੱਚ~$\delta_5$ ਦੀਆਂ ਦੋ ਕਾਪੀਆਂ ਹਨ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜੇ $\delta_5$ ਵਿੱਚ ਕੋਈ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਹੈ, ਤਾਂ ਅਸੀਂ ਕੱਟ ਦੀ ਲੰਬਾਈ \emph{ਨਹੀਂ} ਘਟਾਈ! ਇਸ ਲਈ ਸਾਨੂੰ ਧਿਆਨ ਰੱਖਣਾ ਪਵੇਗਾ ਕਿ ਅਦਲਾ-ਬਦਲੀ ਵਾਲਾ ਰੂਪਾਂਤਰਨ ਉਦੋਂ ਹੀ ਵਰਤੀਏ ਜਦੋਂ ਸਾਨੂੰ ਪਤਾ ਹੋਵੇ ਕਿ $\delta_5$ ਵਿੱਚ ਕੋਈ ਵੀ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਨਹੀਂ ਹੈ। ਇਹ ਪੱਕਾ ਕਰਨ ਲਈ ਅਸੀਂ ਹਮੇਸ਼ਾ ਇੱਕ \emph{ਸਭ ਤੋਂ ਉੱਪਰਲਾ} (topmost) ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਚੁਣਾਂਗੇ। ਭਾਵ, ਅਜਿਹਾ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਜਿਸਦੇ ਉਪ-!![obl]{proof} (ਇਸ ਸਥਿਤੀ ਵਿੱਚ~$\delta_1$) ਵਿੱਚ ਕੋਈ ਵੀ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਉਸ ਉਪ-!![obl]{proof} ਦੇ ਆਖ਼ਰੀ ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਖ਼ਤਮ ਨਾ ਹੁੰਦਾ ਹੋਵੇ। ਇਸ ਤਰ੍ਹਾਂ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ ਕਿ~$\delta_5$ ਵਿੱਚ ਹੋਰ ਸਭ ਤੋਂ ਵੱਡੇ ਕੱਟ ਹੋਣ (ਨਾ ਹੀ $\delta_2$, $\delta_3$ ਜਾਂ~$\delta_4$ ਵਿੱਚ)।
+
+\end{document}

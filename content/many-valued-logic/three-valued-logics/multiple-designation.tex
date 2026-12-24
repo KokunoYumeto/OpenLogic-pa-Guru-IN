@@ -1,0 +1,162 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: multiple-designation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{thr}{mul}
+
+\olsection{$\True$ ਦੇ ਨਾਲ ਹੋਰ ਮੁੱਲ ਵੀ ਸੱਚ ਗਿਣਨਾ}
+
+ਹੁਣ ਤੱਕ ਅਸੀਂ ਜਿਹੜੇ ਤਰਕ ਦੇਖੇ ਹਨ, ਉਹਨਾਂ ਸਾਰਿਆਂ ਵਿੱਚ ਸੱਚ ਗਿਣੇ ਜਾਣ ਵਾਲੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V^+ = \{\True\}$ ਸੀ। ਭਾਵ, ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਸੀ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦਾ ਸੱਚ-ਝੂਠ ਦਾ ਮੁੱਲ~$\True$ ਸੀ। ਪਰ ਅਸੀਂ ਇਹ ਵੀ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਸੱਚ ਗਿਣਨ ਲਈ ਬੱਸ ਇੰਨਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਉਸਦਾ ਮੁੱਲ~$\False$ ਨਾ ਹੋਵੇ। ਫਿਰ, ਮਿਸਾਲ ਵਜੋਂ, ਮੈਟ੍ਰਿਕਸ ਵਿੱਚ $V^+ = \{\True, \Undef\}$ ਰੱਖ ਕੇ ਸਾਨੂੰ ਇੱਕ ਤਰਕ ਮਿਲੇਗਾ।
+
+\begin{defn}
+\emph{ਵਿਰੋਧਾਭਾਸ ਦੇ ਤਰਕ} (logic of paradox)~$\LogLP$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਇਹ ਮੈਟ੍ਰਿਕਸ ਵਰਤਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+  \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
+  \item $\True$ ਅਤੇ $\Undef$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਭਾਵ $V^+ = \{\True, \Undef\}$।
+  \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਮਜ਼ਬੂਤ ਕਲੇਨੀ ਤਰਕ ਵਾਲੇ ਹੀ ਹਨ।
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+ਹਾਲਡੇਨ ਦੇ \emph{ਬੇਮਤਲਬ ਗੱਲਾਂ ਦੇ ਤਰਕ} (logic of nonsense)~$\LogHal$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਇਹ ਮੈਟ੍ਰਿਕਸ ਵਰਤਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ $\lnot$, $\land$, $\lor$, $\lif$ ਅਤੇ $1$ ਥਾਂ ਵਾਲਾ ਸੰਯੋਜਕ~$+$ ਹਨ।
+  \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
+  \item $\True$ ਅਤੇ $\Undef$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਭਾਵ $V^+ = \{\True, \Undef\}$।
+  \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਕਮਜ਼ੋਰ ਕਲੇਨੀ ਤਰਕ ਵਾਲੇ ਹੀ ਹਨ, ਅਤੇ ਨਾਲ ``ਬੇਮਤਲਬ ਹੈ'' ਵਾਲਾ ਸੰਯੋਜਕ ਹੈ:
+  \begin{center}
+\begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+ਭਾਵੇਂ ਇਹਨਾਂ ਦੀਆਂ ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਕਲੇਨੀ ਤਰਕਾਂ ਵਾਲੀਆਂ ਹੀ ਹਨ, ਉਹਨਾਂ ਤਰਕਾਂ ਦੇ ਉਲਟ ਇਹਨਾਂ ਵਿੱਚ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ \emph{ਹਨ}।
+
+\begin{prop}\ollabel{prop:LP-taut-CL}
+ਤਰਕ $\LogLP$ ਦੇ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਬਿਲਕੁਲ ਉਹੀ ਹਨ ਜੋ ਕਲਾਸੀਕਲ ਕਥਨ-ਤਰਕ ਦੇ ਹਨ।
+\end{prop}
+
+\begin{proof}
+  \olref[syn][sub]{prop:mvl-cl} ਤੋਂ, ਜੇਕਰ $\Entails[\LogLP] !A$, ਤਾਂ
+  $\Entails[\LogCL] !A$। ਉਲਟੀ ਦਿਸ਼ਾ ਸਿੱਧ ਕਰਨ ਲਈ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਜੇਕਰ ਅਜਿਹੀ !!{valuation}~$\pAssign v\colon \PVar \to \{\False, \True,
+  \Undef\}$ ਹੈ ਜਿਸ ਲਈ $\pValue v(!A)[\LogKs] = \False$ ਹੈ, ਤਾਂ ਅਜਿਹੀ !!{valuation}~$\pAssign {v'}\colon \PVar \to \{\False, \True\}$ ਹੈ ਜਿਸ ਲਈ $\pValue {v'}(!A)[\LogCL] = \False$ ਹੈ। ਇਸ ਨਾਲ $\LogLP$ ਲਈ ਨਤੀਜਾ ਸਿੱਧ ਹੋ ਜਾਂਦਾ ਹੈ, ਕਿਉਂਕਿ $\LogKs$ ਅਤੇ $\LogLP$ ਵਿੱਚ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਉਹੀ ਹਨ, ਅਤੇ $\LogLP$ ਵਿੱਚ ਸਿਰਫ਼ ਮੁੱਲ $\False$ ਨੂੰ ਸੱਚ ਨਹੀਂ ਗਿਣਦੇ (ਇਹੀ $\LogLP$ ਅਤੇ~$\LogKs$ ਵਿਚਲਾ ਇੱਕੋ ਫ਼ਰਕ ਹੈ)। ਇਸ ਲਈ, ਜੇਕਰ $\Entails/[\LogLP] !A$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ !![obl]{valuation}~$\pAssign v$ ਲਈ $\pValue v(!A)[\LogLP] = \pValue
+  v[\LogKs](!A) = \False$ ਹੈ। ਜਿਹੜਾ ਦਾਅਵਾ ਅਸੀਂ ਸਿੱਧ ਕਰ ਰਹੇ ਹਾਂ, ਉਸ ਤੋਂ $\pValue{v'}[\LogCL](!A) = \False$ ਮਿਲਦਾ ਹੈ, ਭਾਵ $\Entails/[\LogCL] !A$।
+  
+  ਦਾਅਵਾ ਸਿੱਧ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਅਸੀਂ $\pAssign {v'}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+\[
+    \pAssign {v'}(p) = 
+    \begin{cases}
+    \True & \text{ਜੇਕਰ } \pAssign {v}(p) \in \{\True, \Undef\}\\
+    \False & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ।}
+  \end{cases}
+  \]
+  ਹੁਣ ਅਸੀਂ $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਵਾਂਗੇ ਕਿ (a)~ਜੇਕਰ $\pValue v(!A)[\LogKs]
+  = \False$ ਹੈ, ਤਾਂ $\pValue {v'}(!A)[\LogCL] = \False$ ਹੈ, ਅਤੇ (b)~ਜੇਕਰ $\pValue v(!A)[\LogKs] = \True$ ਹੈ, ਤਾਂ $\pValue {v'}(!A)[\LogCL] =
+  \True$ ਹੈ।
+  \begin{enumerate}
+    \item ਪਹਿਲਾ ਕਦਮ: $!A \ident p$। \olref[syn][val]{defn:pValue} ਤੋਂ $\pValue v(!A)[\LogKs]
+    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$ ਹੈ, ਜਿਸ ਤੋਂ (a) ਅਤੇ~(b) ਦੋਵੇਂ ਮਿਲਦੇ ਹਨ।
+    
+    ਆਗਮਨ ਕਦਮ ਲਈ ਇਹ ਸਥਿਤੀਆਂ ਦੇਖੋ:
+    \item $!A \ident \lnot !B$। 
+    \begin{enumerate}
+      \item ਮੰਨ ਲਓ ਕਿ $\pValue v(\lnot!B)[\LogKs] = \False$ ਹੈ। $\tf{\lnot}[\LogKs]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\pValue v(!B)[\LogKs]  =
+      \True$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਸਥਿਤੀ~(b) ਤੋਂ ਸਾਨੂੰ $\pValue
+      {v'}(!B)[\LogCL]  = \True$ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ $\pValue {v'}(\lnot !B)[\LogCL] = \False$ ਹੈ।
+      \item ਮੰਨ ਲਓ ਕਿ $\pValue v(\lnot!B)[\LogKs] = \True$ ਹੈ। $\tf{\lnot}[\LogKs]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\pValue v(!B)[\LogKs]  =
+      \False$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਸਥਿਤੀ~(a) ਤੋਂ ਸਾਨੂੰ $\pValue
+      {v'}(!B)[\LogCL]  = \False$ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ $\pValue {v'}(\lnot !B)[\LogCL] = \True$ ਹੈ।
+    \end{enumerate}
+
+    \item $!A \ident (!B \land !C)$।
+    \begin{enumerate}
+      \item ਮੰਨ ਲਓ ਕਿ $\pValue v(!B \land !C)[\LogKs] = \False$ ਹੈ। $\tf{\land}[\LogKs]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਜਾਂ ਤਾਂ $\pValue v(!B)[\LogKs]  =
+      \False$ ਹੈ ਜਾਂ $\pValue v(!B)[\LogKs]  = \False$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਸਥਿਤੀ~(a) ਤੋਂ ਸਾਨੂੰ $\pValue {v'}(!B)[\LogCL]  = \False$
+      ਜਾਂ $\pValue {v'}(!C)[\LogCL]  = \False$ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ $\pValue {v'}(!B \land
+      !C)[\LogCL] = \False$ ਹੈ।
+      \item ਮੰਨ ਲਓ ਕਿ $\pValue v(!B \land !C)[\LogKs] = \True$ ਹੈ। $\tf{\land}[\LogKs]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\pValue v(!B)[\LogKs]  =
+      \True$ ਹੈ ਅਤੇ $\pValue v(!B)[\LogKs]  = \True$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਸਥਿਤੀ~(b) ਤੋਂ ਸਾਨੂੰ $\pValue {v'}(!B)[\LogCL]  = \True$
+      ਅਤੇ $\pValue {v'}(!C)[\LogCL]  = \True$ ਮਿਲਦੇ ਹਨ, ਇਸ ਲਈ $\pValue {v'}(!B \land
+      !C)[\LogCL] = \True$ ਹੈ।
+    \end{enumerate}
+  \end{enumerate}
+
+  ਬਾਕੀ ਦੋ ਸਥਿਤੀਆਂ ਇਸੇ ਤਰ੍ਹਾਂ ਹਨ ਅਤੇ ਉਹਨਾਂ ਦੇ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ। ਇੱਕ ਹੋਰ ਤਰੀਕਾ ਹੈ। ਇਸ ਸਬੂਤ ਨਾਲ ਉਹਨਾਂ ਸਾਰੇ !![obl]{formula}s ਲਈ ਨਤੀਜਾ ਸਿੱਧ ਹੋ ਗਿਆ ਹੈ ਜਿਹਨਾਂ ਵਿੱਚ ਸਿਰਫ਼ $\lnot$ ਅਤੇ~$\land$ ਹਨ। ਹੁਣ ਅਸੀਂ ਇਸ ਗੱਲ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ $\LogKs$ ਅਤੇ $\LogCL$ ਦੋਹਾਂ ਵਿੱਚ, ਕਿਸੇ ਵੀ ਮੁੱਲ-ਵੰਡ $\pAssign v$ ਲਈ, $\pValue v(!B \lor
+  !C) = \pValue v(\lnot(\lnot!B \land \lnot !C))$ ਹੈ ਅਤੇ $\pValue v(!B \lif
+  !C) = \pValue v(\lnot(!B \land \lnot !C))$ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][thr][mul]{prop:LP-taut-CL} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ, ਭਾਵ ਉਹਨਾਂ ਸਥਿਤੀਆਂ ਲਈ (a) ਅਤੇ~(b) ਸਿੱਧ ਕਰੋ ਜਿਹਨਾਂ ਵਿੱਚ $!A \ident (!B \lor !C)$ ਹੈ ਅਤੇ ਜਿਹਨਾਂ ਵਿੱਚ $!A \ident (!B \lif !C)$ ਹੈ।
+\end{prob}
+
+\begin{prob}
+ਸਿੱਧ ਕਰੋ ਕਿ ਕਲਾਸੀਕਲ ਤਰਕ ਦਾ ਹਰੇਕ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ~$\LogHal$ ਵਿੱਚ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ।
+\end{prob}
+
+ਭਾਵੇਂ ਇਹਨਾਂ ਦੇ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਕਲਾਸੀਕਲ ਤਰਕ ਵਾਲੇ ਹੀ ਹਨ, ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣ ਦੇ ਸੰਬੰਧ ਵੱਖਰੇ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਤਰਕ $\LogLP$ \emph{ਸਵੈ-ਵਿਰੋਧ ਝੱਲਣ ਵਾਲਾ} (paraconsistent) ਹੈ: ਇਸ ਵਿੱਚ $\lnot p, p \Entails/ q$ ਹੈ, ਇਸ ਲਈ ``ਝੂਠ ਤੋਂ ਸਭ ਕੁਝ'' ਵਾਲਾ ਨਿਯਮ $\lnot !A, !A \Entails !B$ ਹਰ ਹਾਲ ਵਿੱਚ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦਾ। ($!A$ ਅਤੇ $!B$ ਦੀਆਂ ਕੁਝ ਸਥਿਤੀਆਂ ਵਿੱਚ ਇਹ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਜਿਵੇਂ ਜੇ $!B$~ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੋਵੇ।)
+
+\begin{prob}
+  ਹੇਠਲੇ ਸੰਬੰਧਾਂ ਵਿੱਚੋਂ ਕਿਹੜੇ (a)~$\LogLP$ ਵਿੱਚ ਅਤੇ ਕਿਹੜੇ (b)~$\LogHal$ ਵਿੱਚ ਲਾਗੂ ਹੁੰਦੇ ਹਨ? ਹਰੇਕ ਲਈ ਸੱਚ-ਝੂਠ ਦੀ ਇੱਕ ਸਾਰਣੀ ਦਿਓ।
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot q, p \lif q \Entails \lnot p$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+    \item $p \lif q, q\lif r \Entails p \lif r$
+  \end{enumerate}
+\end{prob}
+
+ਜੇ ਤੁਸੀਂ $\LogLuk[3]$ ਵਿੱਚ $\Undef$ ਨੂੰ ਵੀ ਸੱਚ ਗਿਣੋ, ਤਾਂ ਕੀ ਹੋਵੇਗਾ?
+
+\begin{defn}
+  \emph{3 ਮੁੱਲਾਂ ਵਾਲੇ ਆਰ-ਮਿੰਗਲ} (3-valued R-Mingle) ਤਰਕ~$\LogRM[3]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਇਹ ਮੈਟ੍ਰਿਕਸ ਵਰਤਦੇ ਹਾਂ:
+  \begin{enumerate}
+    \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ $\lfalse$, $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+    \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
+    \item $\True$ ਅਤੇ $\Undef$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਭਾਵ $V^+ = \{\True, \Undef\}$।
+    \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ~$\LogLuk[3]$ ਵਾਲੇ ਹੀ ਹਨ।
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  ਹੇਠਲੇ ਸੰਬੰਧਾਂ ਵਿੱਚੋਂ ਕਿਹੜੇ $\LogRM[3]$ ਵਿੱਚ ਲਾਗੂ ਹੁੰਦੇ ਹਨ?
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+ਕਦੇ-ਕਦੇ ਸਿਰਫ਼ ਇਹ ਬਦਲਣ ਨਾਲ ਕਿ ਕਿਹੜੇ ਮੁੱਲ ਸੱਚ ਗਿਣੇ ਜਾਣ, ਵੱਖਰੀਆਂ ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਤੋਂ ਵੀ ਉਹੀ ਤਰਕ (ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣ ਦਾ ਉਹੀ ਸੰਬੰਧ) ਮਿਲ ਸਕਦਾ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਗੋਡਲ ਤਰਕ ਵਿੱਚ ਜੇ ਅਸੀਂ~$\{\True\}$ ਦੀ ਥਾਂ $V^+ = \{\True,
+\Undef\}$ ਲਈਏ, ਤਾਂ ਇੰਝ ਹੀ ਹੁੰਦਾ ਹੈ।
+
+\begin{prop}\ollabel{prop:gl-udes}
+  ਜਿਸ ਮੈਟ੍ਰਿਕਸ ਵਿੱਚ $V = \{\False, \Undef,\True\}$, $V^+=\{\True,
+  \Undef\}$ ਅਤੇ $3$ ਮੁੱਲਾਂ ਵਾਲੇ ਗੋਡਲ ਤਰਕ ਦੇ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਹਨ, ਉਸ ਤੋਂ ਕਲਾਸੀਕਲ ਤਰਕ ਦੀ ਪਰਿਭਾਸ਼ਾ ਮਿਲਦੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਸਵਾਲ।
+\end{proof}
+
+\begin{prob}
+  ਤਰਕ~$\Log L$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਗੋਡਲ ਤਰਕ ਵਾਂਗ ਹੀ ਲਓ, ਬੱਸ $V^+=\{\True,\Undef\}$ ਰੱਖੋ। ਦਿਖਾਓ ਕਿ ਜੇਕਰ $\Gamma \Entails/[\Log L] !B$, ਤਾਂ $\Gamma \Entails/[\LogCL] !B$। ਇਸ ਤਰ੍ਹਾਂ \olref[mvl][thr][mul]{prop:gl-udes} ਸਿੱਧ ਕਰੋ। \olref[mvl][thr][mul]{prop:LP-taut-CL} ਦਾ ਤਰੀਕਾ ਵਰਤੋ, ਪਰ ਗੁਣ (a) ਅਤੇ~(b) ਸਿੱਧ ਕਰਨ ਦੀ ਥਾਂ ਦਿਖਾਓ ਕਿ $\pValue v(!A)[\LogGod] = \False$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\pValue {v'}(!A)[\LogCL] = \False$ ਹੈ (ਅਤੇ ਇਸ ਲਈ $\pValue
+  v(!A)[\LogGod] \in \{\True,\Undef\}$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\pValue {v'}(!A)[\LogCL] =
+  \True$ ਹੈ)। ਸਮਝਾਓ ਕਿ ਇਸ ਨਾਲ ਸਾਧਯ ਕਿਉਂ ਸਿੱਧ ਹੁੰਦਾ ਹੈ।
+\end{prob}
+
+\end{document}

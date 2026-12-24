@@ -1,0 +1,213 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: tableaux
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{ps}{tab}
+
+\olsection{ਟੈਬਲੋ}
+
+ਟੈਬਲੋ ਪ੍ਰਣਾਲੀਆਂ !![obl]{proof}s ਦੀਆਂ ਪ੍ਰਣਾਲੀਆਂ ਹਨ ਅਤੇ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ
+ਨਾਲ ਇਹਨਾਂ ਦਾ ਨੇੜਲਾ ਸੰਬੰਧ ਹੈ। ਇਹ ਨਿਗਮਨ ਦੀ ਖੋਜ ਲਈ ਖ਼ਾਸ ਤੌਰ 'ਤੇ ਢੁਕਵੀਆਂ
+ਹਨ, ਭਾਵੇਂ ਅਸੀਂ ਖੋਜ ਹੱਥ ਨਾਲ ਕਰੀਏ ਜਾਂ ਇਹਨਾਂ ਪ੍ਰਣਾਲੀਆਂ ਨੂੰ ਸਾਫ਼ਟਵੇਅਰ ਵਿੱਚ
+ਚਲਾ ਕੇ। ਟੈਬਲੋ ਵਿੱਚ ਅਸੀਂ ਸੀਕਵੈਂਟਾਂ ਦੇ ਰੁੱਖ ਨਹੀਂ ਬਣਾਉਂਦੇ: ਇੱਥੇ ਇੱਕ
+!!{proof}, !![obl]{formula}s ਦਾ ਰੁੱਖ ਹੁੰਦਾ ਹੈ। ਪਰ ਕੁਦਰਤੀ ਨਿਗਮਨ ਤੋਂ ਉਲਟ,
+ਟੈਬਲੋ ਦੇ ਨਿਯਮ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਦੇ ਨਿਯਮਾਂ ਦਾ ਅਕਸ ਹਨ। ਟੈਬਲੋ ਦਾ !!{proof}
+ਅਸਲ ਵਿੱਚ ਮਾਡਲ ਦੀ ਖੋਜ ਹੀ ਹੈ, ਜੋ ਇੱਥੇ ਸਾਫ਼ ਦਿੱਸਦੀ ਹੈ। ਇਸ ਲਈ ਇਹਨਾਂ ਨੂੰ
+ਕਦੇ-ਕਦੇ \emph{ਅਰਥਾਂ ਵਾਲੇ} ਟੈਬਲੋ (semantic tableaux) ਕਹਿੰਦੇ ਹਨ। ਇਹਨਾਂ
+ਨੂੰ ਕਦੇ-ਕਦੇ \emph{ਸੱਚ-ਝੂਠ ਦੇ ਰੁੱਖ} (truth trees) ਵੀ ਕਹਿੰਦੇ ਹਨ।
+
+\emph{ਨਿਸ਼ਾਨ ਵਾਲਾ} ਟੈਬਲੋ (signed tableau) ਨਿਸ਼ਾਨ ਵਾਲੇ !![obl]{formula}s
+ਦਾ ਰੁੱਖ ਹੈ। ਇਹਨਾਂ ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਸ਼ਕਲ $\sFmla{\True}{!A}$ ਜਾਂ
+$\sFmla{\False}{!A}$ ਹੋ ਸਕਦੀ ਹੈ। ਰੁੱਖ ਹੇਠਾਂ ਵੱਲ ਵਧਦੇ ਹਨ। ਇਹ ਉਹਨਾਂ
+!![obl]{formula}s ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ ਜੋ ਦੱਸਦੇ ਹਨ ਕਿ ਅਸੀਂ ਕੀ !!{prove}
+ਚਾਹੁੰਦੇ ਹਾਂ। ਉਦਾਹਰਣ ਵਜੋਂ, ਜੇਕਰ ਅਸੀਂ ਸੀਕਵੈਂਟ $!A, !B \Sequent !C, !D$
+!!{prove} ਚਾਹੁੰਦੇ ਹਾਂ, ਤਾਂ ਟੈਬਲੋ ਦੀ ਸ਼ੁਰੂਆਤ
+$\sFmla{\True}{!A}, \sFmla{\True}{!B},
+\sFmla{\False}{!C}, \sFmla{\False}{!D}$ ਤੋਂ ਹੋਵੇਗੀ। ਜਿਸ !![obl]{structure}
+ਵਿੱਚ ਫ਼ਾਰਮੂਲੇ $!A$ ਅਤੇ~$!B$ ਸੱਚ ਹਨ ਅਤੇ ਫ਼ਾਰਮੂਲੇ $!C$ ਅਤੇ~$!D$ ਝੂਠ ਹਨ,
+ਉਹ ਅਜਿਹੀ !!{structure} ਹੈ ਜੋ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ ਸੀਕਵੈਂਟ $!A, !B \Sequent !C, !D$
+ਵੈਧ ਨਹੀਂ ਹੈ।
+
+ਟੈਬਲੋ ਦੇ ਪੱਤੇ (ਸਭ ਤੋਂ ਹੇਠਲੇ ਨੋਡ) ਨੂੰ ਅਸੀਂ ਸ਼ਾਖਾ ਵਧਾਉਣ ਵਾਲੇ ਨਿਯਮਾਂ ਨਾਲ
+ਵਧਾ ਸਕਦੇ ਹਾਂ। ਇਹ ਨਿਯਮ ਜਾਂ ਤਾਂ ਉਸੇ ਸ਼ਾਖਾ ਵਿੱਚ ਹੋਰ ਨੋਡ ਜੋੜਦੇ ਹਨ ਜਾਂ ਪੱਤੇ
+ਦੇ ਦੋ ਬੱਚੇ ਉਸਦੇ ਹੇਠਾਂ ਜੋੜ ਕੇ ਸ਼ਾਖਾ ਨੂੰ ਦੋ ਨਵੀਆਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡ ਦਿੰਦੇ
+ਹਨ। ਇਹ ਨਿਯਮ ਉਸੇ ਸ਼ਾਖਾ ਵਿੱਚ ਪੱਤੇ ਤੋਂ ਉੱਪਰ ਆਉਂਦੇ ਕਿਸੇ ਵੀ ਨਿਸ਼ਾਨ ਵਾਲੇ
+!![obl]{formula} 'ਤੇ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਕਲਾਸੀਕਲ ਟੈਬਲੋ ਪ੍ਰਣਾਲੀ \Log{Tc} ਲਈ
+ਸ਼ਾਖਾ ਵਧਾਉਣ ਵਾਲੇ ਨਿਯਮ \olref{tab:Tc} ਵਿੱਚ ਦਿੱਤੇ ਹਨ।
+
+\subfile{rules-Tc}
+
+ਜਿਵੇਂ ਤੁਸੀਂ ਦੇਖ ਸਕਦੇ ਹੋ, ਇਹ ਤਾਂ \Log{G3c} ਦੇ ਹੀ ਨਿਯਮ ਹਨ, ਬੱਸ ਉੱਪਰੋਂ
+ਹੇਠਾਂ ਉਲਟੇ ਹੋਏ ਹਨ। ਨਿਸ਼ਾਨ $\True$ ਦੱਸਦਾ ਹੈ ਕਿ !!{formula} ਸੀਕਵੈਂਟ ਦੇ
+ਖੱਬੇ ਹਿੱਸੇ ਵਿੱਚ ਮੁੱਖ ਹੈ, ਅਤੇ $\False$ ਦੱਸਦਾ ਹੈ ਕਿ ਸੱਜੇ ਹਿੱਸੇ ਵਿੱਚ ਮੁੱਖ ਹੈ।
+
+ਟੈਬਲੋ ਦੀ ਸ਼ਾਖਾ \emph{ਬੰਦ} (closed) ਹੈ, ਜੇਕਰ ਉਸ ਵਿੱਚ $\sFmla{\True}{!A}$
+ਅਤੇ $\sFmla{\False}{!A}$ ਦੋਵੇਂ ਹੋਣ ਜਾਂ ਉਸ ਵਿੱਚ $\sFmla{\True}{\lfalse}$
+ਹੋਵੇ। ਜੇਕਰ ਹਰੇਕ ਸ਼ਾਖਾ ਬੰਦ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਪੂਰਾ ਟੈਬਲੋ ਬੰਦ ਹੈ।
+ਉਦਾਹਰਣ ਵਜੋਂ, ਇੱਥੇ ਸੀਕਵੈਂਟ $!A \lor (!B \land !C) \Sequent (!A \lor !B) \land
+(!A \lor !C)$ ਲਈ ਇੱਕ ਬੰਦ ਟੈਬਲੋ ਹੈ, ਭਾਵ ਉਹ ਟੈਬਲੋ ਜਿਸਦੀ ਸ਼ੁਰੂਆਤ
+$\sFmla{\True}{!A \lor (!B \land
+!C)}$ ਅਤੇ $\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}$ ਤੋਂ ਹੁੰਦੀ ਹੈ:
+\begin{maxwidth}
+\begin{tableau}{}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}, checked
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+            [\sFmla{\True}{\formula{C}},
+              just={\TRule{\True}{\land}[3]}
+              [\sFmla{\False}{\formula{A}},
+                just={\TRule{\False}{\lor}[4]}
+                [\sFmla{\False}{\formula{B}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+              [\sFmla{\True}{\formula{C}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\False}{\formula{A}},
+                  just={\TRule{\False}{\lor}[4]}
+                  [\sFmla{\False}{\formula{C}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{maxwidth}
+
+ਟਿੱਕ ਦੱਸਦੇ ਹਨ ਕਿ ਜਿਸ !![obl]{formula} 'ਤੇ ਟਿੱਕ ਲੱਗਾ ਹੈ, ਉਸ 'ਤੇ ਉਸ ਨਾਲ
+ਮੇਲ ਖਾਂਦਾ ਨਿਯਮ ਹੇਠਾਂ ਦੀਆਂ ਸਾਰੀਆਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ।
+ਚਿੰਨ੍ਹ $\otimes$ ਦੱਸਦਾ ਹੈ ਕਿ ਸ਼ਾਖਾ ਬੰਦ ਹੈ। ਨਿਯਮਾਂ ਤੋਂ ਪਿੱਛੋਂ ਦਿੱਤੇ ਲਾਈਨ
+ਨੰਬਰ ਦੱਸਦੇ ਹਨ ਕਿ ਨਿਯਮ ਕਿਹੜੇ ਨਿਸ਼ਾਨ ਵਾਲੇ !![obl]{formula}s 'ਤੇ ਵਰਤਿਆ ਗਿਆ
+ਹੈ (ਭਾਵ ਉਸੇ ਸ਼ਾਖਾ ਵਿੱਚ ਦੱਸੀ ਗਈ ਲਾਈਨ ਦੇ !![obl]{formula} 'ਤੇ)।
+
+ਟੈਬਲੋ ਵਿੱਚ ਨਿਗਮਨ ਦੀ ਖੋਜ ਸੌਖੀ ਹੈ। ਅਸੀਂ ਟੈਬਲੋ ਨੂੰ ਇੱਕ-ਇੱਕ ਪੜਾਅ ਕਰਕੇ
+ਬਣਾਉਂਦੇ ਹਾਂ। ਪੜਾਅ $0$ 'ਤੇ ਬੱਸ ਸ਼ੁਰੂ ਦੇ !!{formula}s ਸਭ ਤੋਂ ਉੱਪਰ ਲਿਖ ਦਿਓ।
+ਪੜਾਅ $n+1$ 'ਤੇ ਹਰੇਕ ਪੱਤੇ ਲਈ ਇਹ ਕਰੋ: ਪਹਿਲਾ (ਸਭ ਤੋਂ ਉੱਪਰਲਾ) ਨਿਸ਼ਾਨ ਵਾਲਾ
+ਫ਼ਾਰਮੂਲਾ ਲੱਭੋ ਜੋ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਨਾ ਹੋਵੇ, ਜਿਸ 'ਤੇ ਹਾਲੇ ਟਿੱਕ ਨਾ ਲੱਗਿਆ ਹੋਵੇ
+ਅਤੇ ਜੋ $\sFmla{\True}{\lforall}$ ਜਾਂ $\sFmla{\False}{\lexists}$ ਦੀ ਸ਼ਕਲ
+ਦਾ ਨਾ ਹੋਵੇ। ਉਸ ਫ਼ਾਰਮੂਲੇ 'ਤੇ ਸ਼ਾਖਾ ਵਧਾਉਣ ਵਾਲਾ ਨਿਯਮ ਵਰਤੋ। ਜਿਹੜੀਆਂ ਸ਼ਾਖਾਵਾਂ
+ਵਿੱਚ ਉਹ ਨਿਸ਼ਾਨ ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਜਦੋਂ ਉਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਵਿੱਚ ਨਿਯਮ ਵਰਤ
+ਚੁੱਕੇ ਹੋਵੋ, ਤਾਂ ਫ਼ਾਰਮੂਲੇ 'ਤੇ ਟਿੱਕ ਲਾ ਦਿਓ। (ਉੱਪਰਲੀ ਉਦਾਹਰਣ ਇਸੇ ਐਲਗੋਰਿਦਮ
+ਨਾਲ ਬਣੀ ਹੈ।)
+
+ਨਿਸ਼ਾਨ ਵਾਲੇ ਜਿਹੜੇ !!{formula}s $\sFmla{\True}{\lforall}$ ਅਤੇ
+$\sFmla{\False}{\lexists}$ ਦੀ ਸ਼ਕਲ ਦੇ ਹਨ, ਉਹਨਾਂ 'ਤੇ ਕਦੇ ਟਿੱਕ ਨਹੀਂ
+ਲਾਉਂਦੇ, ਇਸ ਲਈ ਇਹਨਾਂ ਲਈ ਵੱਖਰਾ ਢੰਗ ਵਰਤਣਾ ਪੈਂਦਾ ਹੈ। ਜੇਕਰ ਅਜਿਹੇ ਫ਼ਾਰਮੂਲੇ
+ਹੋਣ, ਤਾਂ ਸਾਨੂੰ ਇਹ ਪੱਕਾ ਕਰਨਾ ਪੈਂਦਾ ਹੈ ਕਿ $\TRule{\True}{\forall}$ ਅਤੇ
+$\TRule{\False}{\lexists}$ ਨਿਯਮ ਆਖ਼ਰ ਉਹਨਾਂ ਸਾਰੇ ਪਦਾਂ ਲਈ ਵਰਤੇ ਜਾਣ ਜਿਹਨਾਂ
+ਲਈ ਇਹ ਨਿਯਮ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, ਇਹ ਅਸੀਂ ਇੰਝ ਪੱਕਾ ਕਰ ਸਕਦੇ ਹਾਂ:
+ਹਰੇਕ ਪੜਾਅ 'ਤੇ ਹਰੇਕ ਸ਼ਾਖਾ ਵਿੱਚ ਇਸ ਸ਼ਕਲ ਦੇ ਸਾਰੇ ਫ਼ਾਰਮੂਲਿਆਂ 'ਤੇ ਇਹ ਨਿਯਮ
+ਵਰਤੋ (ਪਹਿਲਾਂ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਉਸ ਨਿਸ਼ਾਨ ਵਾਲੇ !![obl]{formula} ਨਾਲ ਕੰਮ ਕਰ
+ਲਓ ਜੋ ਇਸ ਸ਼ਕਲ ਦਾ ਨਹੀਂ ਹੈ)। ਵਰਤਣ ਲਈ ਪਦ $t$ ਉਹ ਪਹਿਲਾ ਪਦ~$t$ ਹੈ ਜੋ ਸ਼ਾਖਾ
+'ਤੇ ਪਹਿਲਾਂ ਤੋਂ ਆਉਂਦੇ !![obl]{constant}s (ਜਾਂ, ਜੇਕਰ ਕੋਈ !!{constant}
+ਨਹੀਂ ਆਉਂਦਾ, ਤਾਂ $\Obj
+c_0$) ਅਤੇ ਸ਼ੁਰੂ ਦੇ !![obl]{formula}s ਵਿੱਚ ਆਉਂਦੇ !![obl]{function}s ਤੋਂ
+ਬਣ ਸਕਦਾ ਹੈ, ਅਤੇ ਜਿਸ ਲਈ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਨਿਸ਼ਾਨ ਵਾਲਾ !!{formula}
+$\sFmla{\True}{!B(t)}$ ਜਾਂ~$\sFmla{\False}{!B(t)}$ ਸ਼ਾਖਾ 'ਤੇ ਪਹਿਲਾਂ ਤੋਂ
+ਨਹੀਂ ਆਉਂਦਾ।
+
+ਜੇਕਰ ਨਿਗਮਨ ਦੀ ਇਸ ਖੋਜ ਨਾਲ ਬੰਦ ਟੈਬਲੋ ਨਹੀਂ ਬਣਦਾ, ਤਾਂ ਜਾਂ ਤਾਂ ਟੈਬਲੋ ਵਿੱਚ
+ਇੱਕ ਸੀਮਿਤ ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਹੁੰਦੀ ਹੈ ਜਿਸ ਵਿੱਚ $\sFmla{\True}{\lforall}$ ਅਤੇ
+$\sFmla{\False}{\lexists}$ ਦੀ ਸ਼ਕਲ ਵਾਲਿਆਂ ਤੋਂ ਬਿਨਾਂ, ਬਾਕੀ ਸਾਰੇ
+ਗ਼ੈਰ-ਪਰਮਾਣੂ !![obl]{formula}s 'ਤੇ ਟਿੱਕ ਲੱਗੇ ਹੁੰਦੇ ਹਨ। ਇਹਨਾਂ ਦੋਹਾਂ ਸ਼ਕਲਾਂ
+ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਅਸੀਂ ਹਰੇਕ ਮੌਜੂਦ ਪਦ ਲਈ ਵਰਤ ਚੁੱਕੇ ਹੁੰਦੇ ਹਾਂ।
+ਜਾਂ ਫਿਰ ਖੋਜ ਤੋਂ ਹਰੇਕ ਨੋਡ 'ਤੇ ਸੀਮਿਤ ਟਾਹਣੀਆਂ ਵਾਲਾ ਇੱਕ ਅਨੰਤ ਰੁੱਖ ਬਣਦਾ ਹੈ,
+ਜਿਸ ਵਿੱਚ ਇੱਕ ਅਨੰਤ ਸ਼ਾਖਾ ਹੋਣੀ ਹੀ ਹੈ। ਠੀਕ ਜਿਵੇਂ \olref[cpl]{sec} ਵਿੱਚ
+ਕੀਤਾ ਸੀ, ਉਵੇਂ ਅਸੀਂ ਇੱਕ !![obl]{structure}~$\Struct{M}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ
+ਤਰ੍ਹਾਂ ਦੇ ਸਕਦੇ ਹਾਂ: ਜੇਕਰ ਨਿਸ਼ਾਨ ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ $\sFmla{\True}{!A}$ ਸ਼ਾਖਾ
+'ਤੇ ਆਉਂਦਾ ਹੈ, ਤਾਂ $\Sat{M}{!A}$; ਅਤੇ ਜੇਕਰ $\sFmla{\False}{!A}$ ਆਉਂਦਾ
+ਹੈ, ਤਾਂ $\Sat/{M}{!A}$। ($\Theta =
+\Setabs{!A}{\sFmla{\True}{!A} \text{ ਸ਼ਾਖਾ 'ਤੇ ਹੈ}}$ ਅਤੇ $\Xi =
+\Setabs{!A}{\sFmla{\False}{!A} \text{ ਸ਼ਾਖਾ 'ਤੇ ਹੈ}}$ ਲਓ।)
+
+ਹਰੇਕ ਨੋਡ ਨੂੰ ਇੱਕ ਸੀਕਵੈਂਟ ਦੇ ਕੇ ਅਸੀਂ ਨਿਗਮਨ ਦੀ ਖੋਜ ਦੇ ਇਸ ਤਰੀਕੇ ਨਾਲ ਬਣੇ
+ਟੈਬਲੋਆਂ ਦਾ ਸੌਖੇ ਹੀ \Log{G3c} ਦੇ ਨਿਗਮਨਾਂ ਵਿੱਚ ਅਨੁਵਾਦ ਕਰ ਸਕਦੇ ਹਾਂ। ਜੇਕਰ ਸ਼ੁਰੂ
+ਦੇ ਫ਼ਾਰਮੂਲੇ ਸੀਕਵੈਂਟ $\Gamma \Sequent
+\Delta$ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਹਨ, ਤਾਂ ਸ਼ੁਰੂ ਦੇ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ 'ਤੇ ਸੀਕਵੈਂਟ
+$\Gamma \Sequent
+\Delta$ ਦਾ ਲੇਬਲ ਲਾਓ। ਜੇਕਰ ਨਿਸ਼ਾਨ ਵਾਲੇ !![obl]{formula}
+$\sFmla{\True}{!A}$ 'ਤੇ ਸ਼ਾਖਾ ਵਧਾਉਣ ਵਾਲਾ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਈ ਜਾਂਦੀ
+ਹੈ, ਤਾਂ ਪੱਤੇ ਦਾ ਲੇਬਲ ਸੀਕਵੈਂਟ $!A, \Pi \Sequent \Lambda$ ਹੁੰਦਾ ਹੈ।
+ਅਤੇ ਜੇਕਰ ਨਿਯਮ ਨਿਸ਼ਾਨ ਵਾਲੇ !![obl]{formula} $\sFmla{\False}{!A}$ 'ਤੇ
+ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਪੱਤੇ ਦਾ ਲੇਬਲ ਸੀਕਵੈਂਟ $\Pi \Sequent
+\Lambda, !A$ ਹੁੰਦਾ ਹੈ। ਜਿੱਥੇ ਟੈਬਲੋ ਵਿੱਚ \TRule{\True}{\star} ਨਿਯਮ
+ਵਰਤਦੇ ਹੋ, ਉੱਥੇ ਸੀਕਵੈਂਟ 'ਤੇ \LeftR{\star} ਨਿਯਮ ਵਰਤੋ (ਜਿਸ ਵਿੱਚ $!A$
+ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਹੈ); ਜਿੱਥੇ \TRule{\False}{\star} ਨਿਯਮ ਵਰਤਦੇ ਹੋ, ਉੱਥੇ
+\RightR{\star} ਨਿਯਮ ਵਰਤੋ। ਟੈਬਲੋ ਵਿੱਚ ਜੋੜੇ ਗਏ ਜਿਹੜੇ ਨੋਡ ਇਸ ਵਰਤੋਂ ਨਾਲ
+ਮੇਲ ਖਾਂਦੇ ਹਨ, ਉਹਨਾਂ ਦੇ ਲੇਬਲ ਬਣਦੇ ਸੀਕਵੈਂਟ ਨਿਯਮ ਦੇ ਅਧਾਰ ਹਨ। ਜਦੋਂ ਟੈਬਲੋ
+$\sFmla{\True}{!A}$ ਅਤੇ $\sFmla{\False}{!A}$ ਨਾਲ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ, ਤਾਂ
+ਆਖ਼ਰੀ ਪੱਤੇ ਦਾ ਲੇਬਲ $!A, \Pi \Sequent \Lambda,
+!A$ ਦੀ ਸ਼ਕਲ ਦਾ ਸੀਕਵੈਂਟ ਹੋਵੇਗਾ। ਟੈਬਲੋ ਵਿੱਚ ਕਿਤੇ-ਕਿਤੇ ਲਗਾਤਾਰ ਆਉਂਦੇ
+ਨੋਡਾਂ ਨੂੰ ਇੱਕੋ ਸੀਕਵੈਂਟ ਮਿਲੇਗਾ; ਦੁਹਰਾਏ ਹੋਏ ਸੀਕਵੈਂਟ ਹਟਾ ਦਿਓ।
+ਉਦਾਹਰਣ ਵਜੋਂ, ਉੱਪਰਲੇ ਟੈਬਲੋ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਨਾਲ ਇਹ !!{proof} ਮਿਲਦਾ ਹੈ:
+
+\begin{maxwidth}
+$
+\Axiom$!A \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !B$
+\Axiom$!A \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!A \fCenter (!A \lor !B) \land (!A \lor !C)$
+\Axiom$!B, !C \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !B$
+\Axiom$!B, !C \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!A \lor (!B \land !C) \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\DisplayProof$
+\end{maxwidth}
+
+\end{document}

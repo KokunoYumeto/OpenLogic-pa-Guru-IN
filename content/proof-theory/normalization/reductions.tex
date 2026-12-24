@@ -1,0 +1,271 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: reductions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nor}{red}
+
+\olsection{ਰਿਡਕਸ਼ਨ ਵਾਲੇ ਰੂਪਾਂਤਰਨ}
+
+ਜੇ \Log{N1i} ਦੇ ਕਿਸੇ !![obl]{proof} ਵਿੱਚ ਕੱਟ ਦੀ ਲੰਬਾਈ~$1$ ਹੈ, ਤਾਂ ਉਸ ਸਿਲਸਿਲੇ ਵਿੱਚ !![obl]{formula} ਦੀ ਸਿਰਫ਼ ਇੱਕ ਥਾਂ ਹੈ। ਉਹ !!{formula} ਇੱਕ !!{introduction} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਸਿੱਟਾ ਵੀ ਹੈ ਅਤੇ ਇੱਕ !!{elimination} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਵੀ। ਨਾਰਮਲ ਰੂਪ ਤੱਕ ਲਿਆਉਣ ਦੇ ਸਬੂਤ ਵਿੱਚ ਅਜਿਹੇ ਕੱਟਾਂ ਨੂੰ ``ਘਟਾਉਣ'' ਲਈ ਅਸੀਂ ਉਸ ਉਪ-!![obl]{proof} ਦੀ ਥਾਂ, ਜੋ ਅਜਿਹੇ !!{introduction}/!!{elimination} ਦੇ ਜੋੜੇ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਇੱਕ ਨਵਾਂ !!{proof} ਰੱਖਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚੋਂ ਇਹਨਾਂ ਦੋਹਾਂ ਕਦਮਾਂ ਨੂੰ ਹਟਾ ਦਿੱਤਾ ਹੈ। ਇਉਂ ਬਦਲਣ ਨਾਲ ਨਵੇਂ ਕੱਟ ਬਣ ਸਕਦੇ ਹਨ। ਪਰ ਅਸੀਂ ਤਸੱਲੀ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ ਨਵੇਂ ਕੱਟਾਂ ਦਾ ਰੈਂਕ ਉਸ ਕੱਟ ਦੇ ਰੈਂਕ ਨਾਲੋਂ ਘੱਟ ਹੈ ਜਿਸਦੀ ਰਿਡਕਸ਼ਨ ਹੋ ਰਹੀ ਹੈ। ਇਸ ਲਈ ਜਾਂ ਤਾਂ ਨਵੇਂ !![obl]{proof} ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ ਘੱਟ ਹੈ (ਕਿਉਂਕਿ ਲੰਬਾਈ~$1$ ਦਾ ਇੱਕ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਹਟਾ ਦਿੱਤਾ ਹੈ), ਜਾਂ !![obl]{proof} ਦਾ ਕੱਟ ਦਾ ਰੈਂਕ ਘਟ ਗਿਆ ਹੈ (ਜੇ ਉਹੀ ਸਿਰਫ਼ ਇੱਕ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਸੀ)।
+
+ਮਿਸਾਲ ਵਜੋਂ, ਜੇ ਇਹ ਕਦਮ \Intro{\lif} ਅਤੇ \Elim{\lif} ਦੇ ਹਨ, ਤਾਂ $!A \ident !B \lif !C$ ਹੈ ਅਤੇ ਇੱਕ ਉਪ-!!{proof}~$\delta_1$ ਹੈ ਜੋ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+ਇਹ ਕੱਟ ਹਟਾਉਣ ਲਈ ਅਸੀਂ~$\delta$ ਵਿੱਚ ਉਪ-ਨਿਗਮਨ~$\delta_1$ ਦੀ ਥਾਂ ਇਹ ਰੱਖਦੇ ਹਾਂ:
+\[
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\DeduceC{$!C$}
+\DisplayProof
+\]
+$\Subst{\delta_2}{\delta_3}{!B^x}$ ਤੋਂ ਸਾਡਾ ਮਤਲਬ ਉਹ !!{proof} ਹੈ ਜੋ~$\delta_2$ ਵਿੱਚ ਲੇਬਲ~$x$ ਵਾਲੀ ਹਰੇਕ ਪਰਿਕਲਪਨਾ~$!B$ ਦੀ ਥਾਂ ਪੂਰਾ !!{proof}~$\delta_3$ ਰੱਖਣ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਇਸ !![obl]{proof} ਵਿੱਚ ਹੁਣ ਲੇਬਲ~$x$ ਵਾਲੀ~$!B$ ਦੀ ਸ਼ਕਲ ਦੀ ਕੋਈ ਵੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾ ਨਹੀਂ ਹੈ। ਇਸ ਵਿੱਚ ਲੇਬਲ~$x$ ਵਾਲੀ ਕੋਈ ਹੋਰ ਪਰਿਕਲਪਨਾ ਵੀ ਨਹੀਂ ਹੈ, ਕਿਉਂਕਿ ਅਸੀਂ ਆਮ ਵਾਂਗ ਮੰਨਦੇ ਹਾਂ ਕਿ ਕੋਈ ਵੀ ਦੋ !!{formula}s ਇੱਕੋ ਲੇਬਲ ਨਾਲ ਪਰਿਕਲਪਨਾਵਾਂ ਵਜੋਂ ਨਹੀਂ ਆਉਂਦੇ। ਇਸ ਲਈ ਨਵੇਂ !![obl]{proof} ਵਿੱਚ ਬਿਲਕੁਲ ਉਹੀ ਚਾਲੂ ਪਰਿਕਲਪਨਾਵਾਂ ਹਨ ਜੋ~$\delta_1$ ਵਿੱਚ ਹਨ। $\delta_2$ ਵਿੱਚ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਉਣ ਵਾਲਾ ਹਰੇਕ ਕਦਮ~$\Subst{\delta_2}{\delta_3}{!B^x}$ ਵਿੱਚ ਬਿਲਕੁਲ ਉਹੀ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਉਂਦਾ ਹੈ। ਅਤੇ~$\delta_3$ ਵਿੱਚ ਪਰਿਕਲਪਨਾਵਾਂ ਨਿਪਟਾਉਣ ਵਾਲੇ ਹਰੇਕ ਕਦਮ ਦੀਆਂ ਇੱਕ ਤੋਂ ਵੱਧ ਕਾਪੀਆਂ ਵੀ ਬਣ ਸਕਦੀਆਂ ਹਨ, ਜੋ~$\Subst{\delta_2}{\delta_3}{!B^x}$ ਵਿੱਚ ਉਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨੂੰ ਨਿਪਟਾਉਂਦੀਆਂ ਹਨ।
+
+ਜਿਹੜਾ ਵੀ ਕੱਟ ਪੂਰਾ ਦਾ ਪੂਰਾ $\delta_2$, $\delta_3$ ਜਾਂ $\delta_4$ ਵਿੱਚ ਹੈ, ਜਾਂ $\delta$ ਵਿੱਚ~$\delta_1$ ਤੋਂ ਬਿਲਕੁਲ ਬਾਹਰ ਹੈ, ਉਹ ਨਹੀਂ ਬਦਲਦਾ। ਉਸ ਵਿੱਚ ਬਿਲਕੁਲ ਉਹੀ !!{formula}s ਹਨ ਅਤੇ ਉਹ ਬਿਲਕੁਲ ਉਹਨਾਂ ਹੀ ਕਦਮਾਂ ਵਿੱਚੋਂ ਲੰਘਦਾ ਹੈ। ਇਸ ਲਈ ਖ਼ਾਸ ਕਰਕੇ ਉਸਦਾ ਰੈਂਕ ਅਤੇ ਲੰਬਾਈ~$\delta$ ਵਿੱਚ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਕੱਟ ਦੇ ਰੈਂਕ ਅਤੇ ਲੰਬਾਈ ਦੇ ਬਰਾਬਰ ਹਨ। ਅਸੀਂ ਲੰਬਾਈ~$1$ ਦਾ ਇੱਕ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਹਟਾ ਦਿੱਤਾ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਜਾਂ ਤਾਂ ਕੱਟ ਦੀ ਲੰਬਾਈ ਘਟਾਈ ਹੈ, ਜਾਂ ਕੱਟ ਦਾ ਰੈਂਕ ਘਟਾਇਆ ਹੈ (ਜੇ~$\delta$ ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ~$1$ ਸੀ ਅਤੇ ਇਹੀ ਸਿਰਫ਼ ਇੱਕ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਸੀ)।
+
+ਪਰ ਦੋ ਗੱਲਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ:
+\begin{enumerate}
+  \item ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ $!B^x$ ਦੀ ਥਾਂ $\delta_3$ ਰੱਖ ਕੇ ਅਸੀਂ~$\delta_3$ ਵਿਚਲੇ ਸਾਰੇ ਕੱਟਾਂ ਦੀਆਂ ਕਾਪੀਆਂ ਵਧਾ ਦਿੱਤੀਆਂ ਹਨ। ਜੇਕਰ ਉਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਸੀ, ਤਾਂ ਨਵੇਂ !![obl]{proof} ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ ਪੁਰਾਣੇ !![obl]{proof} ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ ਨਾਲੋਂ ਵੱਧ ਹੋ ਸਕਦੀ ਹੈ। ਸਾਨੂੰ ਪੱਕਾ ਕਰਨਾ ਪਵੇਗਾ ਕਿ ਇਹ ਨਾ ਹੋਵੇ। ਇਸ ਲਈ ਅਸੀਂ ਰਿਡਕਸ਼ਨ ਵਾਲੇ ਰੂਪਾਂਤਰਨ ਸਿਰਫ਼ \emph{ਸਭ ਤੋਂ ਸੱਜੇ} (rightmost) ਸਭ ਤੋਂ ਵੱਡੇ ਕੱਟਾਂ 'ਤੇ ਵਰਤਦੇ ਹਾਂ। ਭਾਵ, ਅਜਿਹੇ ਕੱਟਾਂ 'ਤੇ ਜਿਹਨਾਂ ਲਈ~$\delta$ ਵਿੱਚ, ਘਟਾਏ ਜਾ ਰਹੇ ਕੱਟ ਦੇ ਸੱਜੇ ਪਾਸੇ ਦੀ ਕਿਸੇ ਵੀ ਸ਼ਾਖਾ 'ਤੇ ਕੋਈ ਵੀ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਨਹੀਂ ਹੈ। ਜੇਕਰ~$\delta_3$ ਵਿੱਚ ਕੋਈ ਕੱਟ ਹੁੰਦਾ, ਤਾਂ ਉਹ ਇੱਥੇ ਘਟਾਏ ਜਾ ਰਹੇ ਕੱਟ ਦੇ ਸੱਜੇ ਪਾਸੇ ਹੁੰਦਾ। ਇਸ ਲਈ ਜਿਸ ਕੱਟ 'ਤੇ ਅਸੀਂ ਕੰਮ ਕਰ ਰਹੇ ਹੁੰਦੇ ਉਹ ਸਭ ਤੋਂ ਸੱਜਾ ਕੱਟ ਨਾ ਹੁੰਦਾ। ਹਮੇਸ਼ਾ ਸਭ ਤੋਂ ਸੱਜੇ ਕੱਟ ਚੁਣ ਕੇ ਅਸੀਂ ਪੱਕਾ ਕਰਦੇ ਹਾਂ ਕਿ ਜਾਂ ਤਾਂ !![obl]{proof} ਦੀ ਕੱਟ ਦੀ ਲੰਬਾਈ ਘਟੇ, ਜਾਂ ਕੱਟ ਦਾ ਰੈਂਕ ਵੀ ਘਟ ਜਾਵੇ।
+  \item ਜੇਕਰ $\delta_2$ ਵਿੱਚ ਕੋਈ ਪਰਿਕਲਪਨਾ $!B^x$ ਇੱਕ !!{elimination} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਹੈ, ਅਤੇ~$\delta_3$ ਦਾ ਆਖ਼ਰੀ ਨਿਯਮ \Elim{\lor}, \Elim{\lexists} ਜਾਂ ਕੋਈ !!{introduction} ਨਿਯਮ ਹੈ, ਤਾਂ ਅਜਿਹੀ ਪਰਿਕਲਪਨਾ ਦੀ ਥਾਂ 'ਤੇ $\delta_2$ ਨੂੰ~$\delta_3$ ਦੀ ਕਲਮ ਲਾਉਣ ਨਾਲ ਅਸੀਂ ਇੱਕ ਨਵਾਂ ਕੱਟ ਬਣਾ ਦਿੱਤਾ ਹੈ। ਜੋ~$\delta_2$ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ ਪਰਿਕਲਪਨਾ ਸੀ, ਉਹ ਹੁਣ ਲੰਬਾਈ~$1$ ਦਾ ਕੱਟ ਹੈ (ਇੱਕ !!{introduction} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਸਿੱਟਾ ਅਤੇ ਇੱਕ !!{elimination} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ), ਜਾਂ ਕੱਟ ਵਾਲੇ ਸਿਲਸਿਲੇ ਵਿੱਚ !![obl]{formula} ਦੀ ਆਖ਼ਰੀ ਥਾਂ ਹੈ (ਇੱਕ !!{elimination} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਅਤੇ~\Elim{\lor} ਜਾਂ \Elim{\lexists} ਦਾ ਸਿੱਟਾ)। ਜੇਕਰ $!B^x$, \Elim{\lor} ਜਾਂ \Elim{\lexists} ਦਾ ਸਹਾਇਕ ਅਧਾਰ ਸੀ, ਤਾਂ ਉਹ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਸਿਲਸਿਲੇ ਵਿੱਚ !![obl]{formula} ਦੀ ਪਹਿਲੀ ਥਾਂ ਸੀ, ਅਤੇ ਹੋ ਸਕਦਾ ਹੈ ਉਹ ਸਿਲਸਿਲਾ ਕੱਟ ਵੀ ਹੋਵੇ। ਨਵੇਂ !![obl]{proof} ਵਿੱਚ ਉਹ ਸਿਲਸਿਲਾ ਹੁਣ ਵੱਧ ਲੰਮਾ ਹੋ ਸਕਦਾ ਹੈ। ਪਰ ਧਿਆਨ ਦਿਓ ਕਿ ਇਸ ਨਵੇਂ ਕੱਟ ਜਾਂ ਪਹਿਲਾਂ ਤੋਂ ਚਲੇ ਆ ਰਹੇ ਕੱਟ ਵਾਲੇ ਸਿਲਸਿਲੇ ਦਾ !!{formula}~$!B$ ਹੈ, ਅਤੇ $\depth{!B} < \depth{!B \lif !C}$ ਹੈ। ਇਸ ਲਈ ਭਾਵੇਂ ਅਸੀਂ ਸ਼ਾਇਦ ਕੱਟ ਜੋੜ ਦਿੱਤੇ ਹੋਣ ਜਾਂ ਕੱਟਾਂ ਦੀ ਲੰਬਾਈ ਵਧਾ ਦਿੱਤੀ ਹੋਵੇ, ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਸਭ ਤੋਂ ਵੱਡਾ ਕੱਟ ਨਹੀਂ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਅਸੀਂ ਜਾਂ ਤਾਂ ਕੱਟ ਦਾ ਰੈਂਕ ਘਟਾਇਆ ਹੈ, ਜਾਂ, ਜੇਕਰ ਉਸੇ ਰੈਂਕ ਦੇ ਕੱਟ ਬਚੇ ਹਨ, ਕੱਟ ਦੀ ਲੰਬਾਈ ਘਟਾਈ ਹੈ।
+\end{enumerate}
+
+ਲੰਬਾਈ~$1$ ਦੇ ਕੱਟ ਨੂੰ ਘਟਾਉਣ ਦੇ ਤਰੀਕੇ ਨੂੰ \emph{ਰਿਡਕਸ਼ਨ ਵਾਲਾ ਰੂਪਾਂਤਰਨ} (reduction conversion), ਜਾਂ \emph{ਬੇਲੋੜਾ ਚੱਕਰ ਹਟਾਉਣ ਵਾਲਾ ਰੂਪਾਂਤਰਨ}, ਕਹਿੰਦੇ ਹਨ। ਨਿਯਮਾਂ ਦੇ ਕੁਝ ਜੋੜਿਆਂ ਲਈ ਪੈਟਰਨ \olref{tab:reduction-conversions} ਵਿੱਚ ਦਿੱਤੇ ਹਨ। (ਬਾਕੀ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹਨ।)
+
+\begin{table}
+\begin{multline*}
+\bottomAlignProof
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\DisplayProof}\qquad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{y}$}
+\RightLabel{$\delta_4$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_3}{\delta_2}{!B^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\\[2ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(c)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\Subst{\delta_2}{t}{c}$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\DisplayProof}
+\\[4ex]
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{$\Subst{\Subst{\delta_3}{t}{c}}{\delta_2}{!B(t)^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\end{multline*}
+\caption{\Log{N1i} ਲਈ ਰਿਡਕਸ਼ਨ ਵਾਲੇ ਕੁਝ ਰੂਪਾਂਤਰਨ।}
+\ollabel{tab:reduction-conversions}
+\end{table}
+
+\begin{prob}
+\Intro{\lnot} ਤੋਂ ਬਾਅਦ \Elim{\lnot} ਆਵੇ, ਤਾਂ ਰਿਡਕਸ਼ਨ ਵਾਲਾ ਰੂਪਾਂਤਰਨ ਦਿਓ।
+\end{prob}
+
+ਇੱਕ ਸਥਿਤੀ ਅਜੇ ਦੇਖਣ ਵਾਲੀ ਹੈ। ਕੱਟ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਉਹ ਸਥਿਤੀ ਵੀ ਆਉਂਦੀ ਹੈ ਜਿੱਥੇ ਕੱਟ ਦੀ ਲੰਬਾਈ~$1$ ਹੈ ਅਤੇ $!A$, \FalseInt{} ਦਾ ਸਿੱਟਾ ਵੀ ਹੈ ਅਤੇ ਕਿਸੇ !!{elimination} ਨਿਯਮ ਦੇ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਵੀ। ਇਸ ਸਥਿਤੀ ਨੂੰ ਅਸੀਂ ਉਵੇਂ ਹੀ ਹੱਲ ਕਰਦੇ ਹਾਂ ਜਿਵੇਂ ਉਦੋਂ, ਜਦੋਂ $!A$ ਕਿਸੇ !!{introduction} ਨਿਯਮ ਦਾ ਸਿੱਟਾ ਹੋਵੇ। ਮਿਸਾਲ ਵਜੋਂ, ਇਹ ਬਦਲੀ ਕਰੋ:
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{ਦੀ ਥਾਂ}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!C$}
+\DisplayProof
+\]
+ਜਿੱਥੇ $!A \ident (!B \lor
+!C)$ ਜਾਂ $!A \ident \lexists[x][!B(x)]$ ਹੋਵੇ, ਉੱਥੇ ਸਾਨੂੰ ਥੋੜ੍ਹਾ ਧਿਆਨ ਰੱਖਣਾ ਪਵੇਗਾ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇ ਅਸੀਂ
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{x}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad\text{ਦੀ ਥਾਂ}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!D$}
+\DisplayProof
+\]
+ਰੱਖੀਏ, ਤਾਂ ਹੋ ਸਕਦਾ ਹੈ ਅਸੀਂ ਇੱਕ ਨਵਾਂ ਕੱਟ ਬਣਾ ਰਹੇ ਹੋਈਏ ਜਿਸਦਾ ਕੱਟ-!!{formula}~$!D$ ਹੋਵੇ, ਅਤੇ ਇਸ ਗੱਲ ਦਾ ਕੋਈ ਭਰੋਸਾ ਨਹੀਂ ਕਿ $\depth{!D} < \depth{!B \lor !C}$ ਹੋਵੇ!{} ਸੋ ਇੱਥੇ ਵੀ ਸਾਨੂੰ ਉਵੇਂ ਹੀ ਕਰਨਾ ਪਵੇਗਾ ਜਿਵੇਂ ਅਸੀਂ \Intro{\lor}/\Elim{\lor} ਦੀ ਰਿਡਕਸ਼ਨ ਲਈ ਕੀਤਾ ਸੀ, ਅਤੇ ਉਸਦੀ ਥਾਂ ਇਹ ਰੱਖਣਾ ਪਵੇਗਾ:
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\DisplayProof
+\quad\text{ਜਾਂ}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!C$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\DisplayProof
+\]
+
+\end{document}

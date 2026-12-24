@@ -1,0 +1,295 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{seq}{pro}}
+      {\olfileid[pa]{pl}{seq}{pro}}
+
+\olsection{\usetoken{obl p}{derivation} ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
+
+\begin{ex}
+ਸੀਕਵੈਂਟ $!A \land !B \Sequent !A$ ਲਈ ਇੱਕ $\Log{LK}$-!!{derivation} ਦਿਓ।
+
+ਜਿਹੜਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਸਾਨੂੰ ਚਾਹੀਦਾ ਹੈ, ਉਸਨੂੰ !![obl]{derivation} ਦੇ ਹੇਠਾਂ ਲਿਖ ਕੇ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+ਅੱਗੇ ਅਸੀਂ ਪਤਾ ਕਰਨਾ ਹੈ ਕਿ ਕਿਸ ਕਿਸਮ ਦੇ ਕਦਮ ਦਾ ਹੇਠਲਾ ਸੀਕਵੈਂਟ ਇਸ ਸ਼ਕਲ ਦਾ ਹੋ ਸਕਦਾ ਹੈ। ਇਹ ਢਾਂਚੇ ਵਾਲਾ ਨਿਯਮ ਹੋ ਸਕਦਾ ਹੈ, ਪਰ ਪਹਿਲਾਂ ਤਰਕ ਵਾਲਾ ਨਿਯਮ ਲੱਭਣਾ ਚੰਗਾ ਹੈ। ਹੇਠਲੇ ਸੀਕਵੈਂਟ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ ਤਾਰਕਿਕ ਸੰਯੋਜਕ, $\land$, ਆਉਂਦਾ ਹੈ। ਸੋ ਅਸੀਂ $\land$ ਵਾਲਾ ਨਿਯਮ ਲੱਭ ਰਹੇ ਹਾਂ। ਅਤੇ ਕਿਉਂਕਿ ਚਿੰਨ੍ਹ $\land$ ਖੱਬੇ ਹਿੱਸੇ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਨਿਯਮ \LeftR{\land} ਵੱਲ ਦੇਖਦੇ ਹਾਂ।
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+\LeftR{\land} ਵਾਲੇ ਕਦਮ ਦਾ ਉੱਪਰਲਾ ਸੀਕਵੈਂਟ ਕੀ ਹੋ ਸਕਦਾ ਸੀ? ਦੋ ਚੋਣਾਂ ਹਨ: ਸੀਕਵੈਂਟ $!A
+\Sequent !A$ ਜਾਂ ਸੀਕਵੈਂਟ $!B \Sequent !A$। ਸਪਸ਼ਟ ਹੈ ਕਿ $!A \Sequent !A$ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਹੈ (ਇਹ ਚੰਗੀ ਗੱਲ ਹੈ), ਜਦਕਿ $!B \Sequent !A$ ਬਾਰੇ ਇਹ ਨਹੀਂ ਕਹਿ ਸਕਦੇ ਕਿ ਉਹ ਹਰ ਹਾਲ ਵਿੱਚ !!{derivable} ਹੈ। ਅਸੀਂ ਉੱਪਰਲਾ ਸੀਕਵੈਂਟ ਭਰ ਦਿੰਦੇ ਹਾਂ:
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+ਹੁਣ ਸੀਕਵੈਂਟ $!A
+\land !B \Sequent !A$ ਦਾ ਨਿਯਮਾਂ ਮੁਤਾਬਕ $\Log{LK}$-!!{derivation} ਬਣ ਗਿਆ ਹੈ।
+\end{ex}
+
+\begin{ex}
+ਸੀਕਵੈਂਟ $\lnot !A \lor !B
+\Sequent !A \lif !B$ ਲਈ ਇੱਕ $\Log{LK}$-!!{derivation} ਦਿਓ।
+
+ਜਿਹੜਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਚਾਹੀਦਾ ਹੈ, ਉਸਨੂੰ !![obl]{derivation} ਦੇ ਹੇਠਾਂ ਲਿਖ ਕੇ ਸ਼ੁਰੂ ਕਰੋ।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A \lor !B \fCenter !A \lif !B$
+\end{prooftree}
+ਤਰਕ ਦਾ ਅਜਿਹਾ ਨਿਯਮ ਲੱਭਣ ਲਈ ਜੋ ਇਹ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੇ ਸਕੇ, ਅਸੀਂ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੇ ਤਾਰਕਿਕ ਸੰਯੋਜਕ ਦੇਖਦੇ ਹਾਂ: $\lnot$, $\lor$ ਅਤੇ $\lif$। ਹੁਣੇ ਸਾਨੂੰ ਸਿਰਫ਼ $\lor$ ਅਤੇ $\lif$ ਨਾਲ ਮਤਲਬ ਹੈ, ਕਿਉਂਕਿ ਇਹ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਵਿੱਚ !![obl]{sentence}s ਦੇ !!{main operator}s ਹਨ। ਚਿੰਨ੍ਹ $\lnot$ ਕਿਸੇ ਹੋਰ ਸੰਯੋਜਕ ਦੇ ਘੇਰੇ ਵਿੱਚ ਹੈ, ਸੋ ਉਸਨੂੰ ਪਿੱਛੋਂ ਦੇਖਾਂਗੇ। ਇਸ ਲਈ ਆਖ਼ਰੀ ਕਦਮ ਵਾਸਤੇ ਤਰਕ ਵਾਲੇ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਸਾਡੀਆਂ ਚੋਣਾਂ ਹਨ ਨਿਯਮ \LeftR{\lor} ਅਤੇ ਨਿਯਮ \RightR{\lif}। ਉਂਝ ਦੋਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਨਿਯਮ ਚੁਣ ਸਕਦੇ ਹਾਂ, ਪਰ ਆਓ ਨਿਯਮ \RightR{\lif} ਚੁਣੀਏ (ਹੋਰ ਕਿਸੇ ਕਾਰਨ ਕਰਕੇ ਨਹੀਂ ਤਾਂ ਇਸ ਲਈ ਕਿ ਦੋ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡਣਾ ਕੁਝ ਚਿਰ ਟਲ ਜਾਂਦਾ ਹੈ)। ਹੇਠਲਾ ਸੀਕਵੈਂਟ ਦੇ ਸਕਣ ਵਾਲੇ \RightR{\lif} ਕਦਮਾਂ ਦੀ ਸ਼ਕਲ ਮੁਤਾਬਕ ਇੱਥੇ ਇਹੋ ਲਿਖਣਾ ਪਵੇਗਾ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}} \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+
+ਜੇ ਅਸੀਂ ਵਾਕ $\lnot !A \lor !B$ ਨੂੰ ਖੱਬੇ ਹਿੱਸੇ ਦੇ ਬਾਹਰਲੇ ਸਿਰੇ 'ਤੇ ਲੈ ਆਈਏ, ਤਾਂ ਨਿਯਮ \LeftR{\lor} ਵਰਤ ਸਕਦੇ ਹਾਂ। ਨਿਯਮ ਦੇ ਸਾਂਚੇ ਮੁਤਾਬਕ ਉੱਪਰ ਦੋ ਸੀਕਵੈਂਟ ਬਣਨੇ ਚਾਹੀਦੇ ਹਨ, ਇਸ ਤਰ੍ਹਾਂ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\AxiomC{}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+ਯਾਦ ਕਰੋ ਕਿ ਅਸੀਂ ਉੱਪਰ ਵੱਲ ਤੁਰ ਕੇ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟਾਂ ਤੱਕ ਪਹੁੰਚਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਹਾਂ। ਜਾਪਦਾ ਹੈ ਕਿ ਅਸੀਂ ਕਾਫ਼ੀ ਨੇੜੇ ਹਾਂ!{} ਸੱਜੀ ਸ਼ਾਖਾ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਤੋਂ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦਾ ਇੱਕ ਕਦਮ ਅਤੇ ਥਾਂ ਬਦਲਣ ਦਾ ਇੱਕ ਕਦਮ ਹੀ ਦੂਰ ਹੈ। ਬੱਸ, ਫਿਰ ਇਹ ਸ਼ਾਖਾ ਪੂਰੀ ਹੈ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+
+ਹੁਣ ਖੱਬੀ ਸ਼ਾਖਾ ਦੇਖੀਏ। ਕਿਸੇ ਵੀ !![obl]{sentence} ਵਿੱਚ ਆਉਣ ਵਾਲਾ ਇੱਕੋ ਤਾਰਕਿਕ ਸੰਯੋਜਕ ਖੱਬੇ ਹਿੱਸੇ ਦੇ !![obl]{sentence}s ਵਿਚਲਾ ਚਿੰਨ੍ਹ $\lnot$ ਹੈ। ਸੋ ਇੱਥੇ ਅਸੀਂ ਨਿਯਮ \LeftR{\lnot} ਵਰਤਣਾ ਹੈ।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+ਜਿਵੇਂ ਅਸੀਂ ਸੱਜੀ ਸ਼ਾਖਾ ਪੂਰੀ ਕੀਤੀ ਸੀ, ਉਵੇਂ ਹੀ ਖੱਬੀ ਸ਼ਾਖਾ ਪੂਰੀ ਕਰਨ ਲਈ ਵੀ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦਾ ਅਤੇ ਥਾਂ ਬਦਲਣ ਦਾ ਇੱਕ-ਇੱਕ ਕਦਮ ਹੀ ਬਾਕੀ ਹੈ।
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ !A \fCenter !A, !B$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+\end{ex}
+
+\begin{ex}
+ਸੀਕਵੈਂਟ $\lnot !A \lor \lnot !B
+\Sequent \lnot (!A \land !B)$ ਦਾ ਇੱਕ $\Log{LK}$-!!{derivation} ਦਿਓ।
+
+ਉੱਪਰਲੇ ਤਰੀਕੇ ਵਰਤਦਿਆਂ ਅਸੀਂ ਹੇਠਾਂ ਉਹ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਲਿਖ ਕੇ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ ਜੋ ਸਾਨੂੰ ਚਾਹੀਦਾ ਹੈ।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B) $
+\end{prooftree}
+ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੇ !![obl]{sentence}s ਵਿੱਚ ਜਿਹੜੇ ਮੁੱਖ ਸੰਯੋਜਕ ਸਾਡੇ ਹੱਥ ਵਿੱਚ ਹਨ, ਉਹ ਹਨ ਚਿੰਨ੍ਹ $\lor$ ਅਤੇ ਚਿੰਨ੍ਹ $\lnot$। ਇੱਥੇ ਨਿਯਮ \LeftR{\lor} ਜਾਂ ਨਿਯਮ \RightR{\lnot}, ਦੋਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਪਰ ਅਸੀਂ ਨਿਯਮ \RightR{\lnot} ਨਾਲ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਇਸ ਨਾਲ ਦੋ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡਣਾ ਕੁਝ ਚਿਰ ਟਲ ਜਾਂਦਾ ਹੈ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+ਹੁਣ ਸਾਡੇ ਕੋਲ ਚੋਣ ਹੈ ਕਿ ਨਿਯਮ \LeftR{\land} ਨੂੰ ਦੇਖੀਏ ਜਾਂ ਨਿਯਮ \LeftR{\lor} ਨੂੰ। ਆਓ ਦੇਖੀਏ ਕਿ ਨਿਯਮ \LeftR{\land} ਵਰਤਣ ਨਾਲ ਕੀ ਹੁੰਦਾ ਹੈ। ਅਸੀਂ ਸੀਕਵੈਂਟ $!A,
+\lnot !A \lor \lnot !B \Sequent \quad$ ਜਾਂ ਸੀਕਵੈਂਟ $!B, \lnot !A \lor \lnot !B \Sequent \quad$ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਨਾਲ ਸ਼ੁਰੂ ਕਰ ਸਕਦੇ ਹਾਂ। ਵਾਕਾਂ $!A$ ਅਤੇ $!B$ ਦੇ ਪੱਖੋਂ !!{derivation} ਦੋਹੀਂ ਪਾਸੀਂ ਇੱਕੋ ਜਿਹਾ ਹੈ, ਇਸ ਲਈ ਆਓ ਪਹਿਲਾ ਸੀਕਵੈਂਟ ਲਈਏ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+!!{derivation} ਨੂੰ ਹੋਰ ਭਰਦਿਆਂ ਅਸੀਂ ਦੇਖਦੇ ਹਾਂ ਕਿ ਇੱਕ ਔਕੜ ਆ ਖੜ੍ਹੀ ਹੁੰਦੀ ਹੈ:
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !A, !A \fCenter$
+\AxiomC{}
+\RightLabel{?}
+\UnaryInf$!A \fCenter !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !B, !A \fCenter$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+ਸੱਜੀ ਸ਼ਾਖਾ ਦੇ ਉੱਪਰਲੇ ਸਿਰੇ ਨੂੰ ਹੋਰ ਤੋੜ ਨਹੀਂ ਸਕਦੇ, ਨਾ ਹੀ ਢਾਂਚੇ ਵਾਲੇ ਕਦਮਾਂ ਰਾਹੀਂ ਉਸਨੂੰ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ ਤੱਕ ਲਿਜਾ ਸਕਦੇ ਹਾਂ। ਸੋ ਇਹ ਠੀਕ ਰਾਹ ਨਹੀਂ ਹੈ। ਇਸ ਤੋਂ ਸਾਫ਼ ਹੈ ਕਿ ਉੱਪਰ ਨਿਯਮ \LeftR{\land} ਵਰਤਣਾ ਗ਼ਲਤੀ ਸੀ। ਜਿੱਥੇ ਪਹਿਲਾਂ ਸਾਂ, ਉੱਥੇ ਮੁੜ ਕੇ ਇਸਦੀ ਥਾਂ ਨਿਯਮ \LeftR{\lor} ਵਰਤੀਏ, ਤਾਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \land !B \fCenter $
+
+\AxiomC{}
+\UnaryInf$\lnot !B, !A \land !B \fCenter $
+
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+ਹੁਣ ਹਰੇਕ ਸ਼ਾਖਾ ਪਹਿਲਾਂ ਵਾਂਗ ਪੂਰੀ ਕਰੀਏ, ਤਾਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{prooftree}
+\Axiom$ !A \fCenter!A$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B \fCenter !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \land !B \fCenter $
+
+\Axiom$ !B \fCenter !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B \fCenter !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, !A \land !B \fCenter $
+
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+(ਇਹਨਾਂ ਕਦਮਾਂ ਵਿੱਚ ਅਸੀਂ $\land$ ਵਾਲੇ ਨਿਯਮ $\lnot$ ਵਾਲੇ ਨਿਯਮਾਂ ਤੋਂ ਹੇਠਾਂ ਵੀ ਵਰਤ ਸਕਦੇ ਸੀ ਅਤੇ ਫਿਰ ਵੀ ਨਿਯਮਾਂ ਮੁਤਾਬਕ !!{derivation} ਮਿਲਦਾ।)
+\end{ex}
+
+\begin{ex}
+ਹੁਣ ਤੱਕ ਅਸੀਂ ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦਾ ਨਿਯਮ ਨਹੀਂ ਵਰਤਿਆ, ਪਰ ਕਦੇ-ਕਦੇ ਇਸਦੀ ਲੋੜ ਪੈਂਦੀ ਹੈ। ਇਹ ਇੱਕ ਅਜਿਹੀ ਉਦਾਹਰਣ ਹੈ। ਮੰਨ ਲਓ ਅਸੀਂ ਸੀਕਵੈਂਟ $\quad \Sequent !A \lor \lnot !A$ ਕੱਢਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਨਿਯਮ $\RightR{\lor}$ ਨੂੰ ਉਲਟੀ ਦਿਸ਼ਾ ਵਿੱਚ ਵਰਤਣ ਨਾਲ ਇਹਨਾਂ ਦੋਹਾਂ !![obl]{derivation}s ਵਿੱਚੋਂ ਇੱਕ ਮਿਲੇਗਾ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \fCenter !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\DisplayProof\qquad\bottomAlignProof
+\AxiomC{}
+\UnaryInf$!A \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \fCenter \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਦੋਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ 'ਤੇ ਖ਼ਤਮ ਨਹੀਂ ਹੁੰਦਾ। ਤਰੀਕਾ ਇਹ ਸਮਝਣ ਵਿੱਚ ਹੈ ਕਿ ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦਾ ਨਿਯਮ ਕਿਸੇ !![obl]{sentence} ਦੀਆਂ ਦੋ ਕਾਪੀਆਂ ਨੂੰ ਇੱਕ ਕਰਨ ਦਿੰਦਾ ਹੈ। ਸੋ ਜਦੋਂ ਅਸੀਂ ਨਿਗਮਨ ਲੱਭ ਰਹੇ ਹਾਂ, ਭਾਵ ਹੇਠਾਂ ਤੋਂ ਉੱਪਰ ਜਾ ਰਹੇ ਹਾਂ, ਤਾਂ ਵਾਕ $!A \lor \lnot
+!A$ ਦੀ ਇੱਕ ਕਾਪੀ ਅਧਾਰ ਵਿੱਚ ਰੱਖ ਸਕਦੇ ਹਾਂ, ਜਿਵੇਂ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+ਹੁਣ ਨਿਯਮ $\RightR{\lor}$ ਦੂਜੀ ਵਾਰ ਵਰਤ ਸਕਦੇ ਹਾਂ ਅਤੇ~$\lnot
+!A$ ਵੀ ਲੈ ਸਕਦੇ ਹਾਂ। ਇਸ ਤਰ੍ਹਾਂ ਪੂਰਾ !!{derivation} ਮਿਲ ਜਾਂਦਾ ਹੈ।
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !A, \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+\end{ex}
+
+\begin{prob}
+ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{derivation}s ਦਿਓ:
+\begin{enumerate}
+\item $!A \land (!B \land !C) \Sequent (!A \land !B) \land !C$।
+\item $!A \lor (!B \lor !C) \Sequent (!A \lor !B) \lor !C$।
+\item $!A \lif (!B \lif !C) \Sequent !B \lif (!A \lif !C)$।
+\item $!A \Sequent \lnot\lnot !A$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{derivation}s ਦਿਓ:
+\begin{enumerate}
+\item $(!A \lor !B) \lif !C \Sequent !A \lif !C$।
+\item $(!A \lif !C) \land (!B \lif !C) \Sequent (!A \lor !B) \lif !C$।
+\item $\Sequent \lnot(!A \land \lnot !A)$।
+\item $!B \lif !A \Sequent \lnot !A \lif \lnot !B$।
+\item $\Sequent (!A \lif \lnot !A) \lif \lnot !A$।
+\item $\Sequent \lnot(!A \lif !B) \lif \lnot !B$।
+\item $!A \lif !C \Sequent \lnot (!A \land \lnot !C)$।
+\item $!A \land \lnot !C \Sequent \lnot (!A \lif !C)$।
+\item $!A \lor !B, \lnot !B \Sequent !A$।
+\item $\lnot !A \lor \lnot !B \Sequent \lnot(!A \land !B)$।
+\item $\Sequent (\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)$।
+\item $\Sequent \lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{derivation}s ਦਿਓ:
+\begin{enumerate}
+\item $\lnot(!A \lif !B) \Sequent !A$।
+\item $\lnot(!A \land !B) \Sequent \lnot !A \lor \lnot !B$।
+\item $!A \lif !B \Sequent \lnot !A \lor !B$।
+\item $\Sequent \lnot \lnot !A \lif !A$।
+\item $!A \lif !B, \lnot !A \lif !B \Sequent !B$।
+\item $(!A \land !B) \lif !C \Sequent (!A \lif !C) \lor (!B \lif !C)$।
+\item $(!A \lif !B) \lif !A \Sequent !A$।
+\item $\Sequent (!A \lif !B) \lor (!B \lif !C)$।
+\end{enumerate}
+(ਪਹਿਲੇ, ਦੂਜੇ ਅਤੇ ਚੌਥੇ ਤੋਂ ਬਿਨਾਂ ਬਾਕੀ ਸਾਰਿਆਂ ਲਈ ਦੋ ਨੂੰ ਇੱਕ ਕਰਨ ਦੇ ਨਿਯਮ ਦੀ ਲੋੜ ਹੈ।)
+\end{prob}
+\end{document}

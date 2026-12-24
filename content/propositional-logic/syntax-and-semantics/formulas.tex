@@ -1,0 +1,125 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pl}{syn}{fml}
+
+\olsection{ਕਥਨ-ਤਰਕ ਦੇ \usetoken{P}{formula}}
+
+ਕਥਨ-ਤਰਕ ਦੇ !!{formula}s ਬਣਾਉਣ ਲਈ ਅਸੀਂ \emph{!!{propositional variable}s} (propositional variable)\iftag{prvFalse}{\iftag{prvTrue}{,}{ ਅਤੇ} ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$}{}\iftag{prvTrue}{\iftag{prvFalse}{
+    ਅਤੇ}{ ਅਤੇ} ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\ltrue$}{} ਲੈਂਦੇ ਹਾਂ ਅਤੇ ਉਹਨਾਂ 'ਤੇ \emph{ਤਾਰਕਿਕ ਸੰਯੋਜਕ} ਲਾਉਂਦੇ ਹਾਂ।
+
+\begin{enumerate}
+\item !![obl]{propositional variable}s $\Obj p_0$, $\Obj p_1$, \dots\ ਦਾ ਇੱਕ !!{denumerable} (countably infinite) ਸਮੂਹ~$\PVar$।
+\tagitem{prvFalse}{!![obl]{falsity} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$।}{}
+\tagitem{prvTrue}{!![obl]{truth} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\ltrue$।}{}
+\item ਤਾਰਕਿਕ ਸੰਯੋਜਕ (logical connectives):
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+\item ਵਿਸਰਾਮ-ਚਿੰਨ੍ਹ: (, ), ਅਤੇ ਕਾਮਾ।
+\end{enumerate}
+
+ਕਥਨ-ਤਰਕ ਦੀ ਇਸ ਭਾਸ਼ਾ ਨੂੰ ਅਸੀਂ $\Lang L_0$ ਲਿਖਦੇ ਹਾਂ।
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+ਉੱਪਰਲੇ ਮੁੱਢਲੇ ਸੰਯੋਜਕਾਂ ਤੋਂ ਇਲਾਵਾ ਅਸੀਂ ਹੇਠਲੇ \emph{ਪਰਿਭਾਸ਼ਿਤ} ਚਿੰਨ੍ਹ (defined symbols) ਵੀ ਵਰਤਦੇ ਹਾਂ:
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}।}{}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
+\begin{explain}
+ਪਰਿਭਾਸ਼ਿਤ ਚਿੰਨ੍ਹ ਰਸਮੀ ਤੌਰ 'ਤੇ ਭਾਸ਼ਾ ਦਾ ਹਿੱਸਾ ਨਹੀਂ ਹੁੰਦਾ। ਅਸੀਂ ਇਸਨੂੰ ਲਿਖਤ ਛੋਟੀ ਕਰਨ ਦੇ ਇੱਕ ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਵਜੋਂ ਵਰਤਦੇ ਹਾਂ। ਜਿਹੜੇ ਫ਼ਾਰਮੂਲੇ ਸਿਰਫ਼ ਮੁੱਢਲੇ ਚਿੰਨ੍ਹਾਂ ਨਾਲ ਕਾਫ਼ੀ ਲੰਮੇ ਹੋ ਜਾਣ, ਉਹਨਾਂ ਨੂੰ ਇਸ ਨਾਲ ਛੋਟਾ ਕਰਕੇ ਲਿਖ ਸਕਦੇ ਹਾਂ। ਇਹ ਤਾਂ ਸਾਫ਼ ਹੀ ਹੈ ਕਿ ਇਸਦਾ ਫ਼ਾਇਦਾ ਹੈ। ਪਰ ਵੱਡਾ ਫ਼ਾਇਦਾ ਇਹ ਹੈ ਕਿ ਸਬੂਤ ਛੋਟੇ ਹੋ ਜਾਂਦੇ ਹਨ। ਜੇ ਕੋਈ ਚਿੰਨ੍ਹ ਮੁੱਢਲਾ ਹੈ, ਤਾਂ ਸਬੂਤਾਂ ਵਿੱਚ ਉਸਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਦੇਖਣਾ ਪੈਂਦਾ ਹੈ। ਇਸ ਲਈ ਮੁੱਢਲੇ ਚਿੰਨ੍ਹ ਜਿੰਨੇ ਵੱਧ ਹੋਣ, ਸਬੂਤ ਓਨੇ ਹੀ ਲੰਮੇ ਹੋਣਗੇ।
+\end{explain}
+\end{tagblock}
+
+
+\begin{intro}
+ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਸਾਡੇ ਉੱਪਰ ਵਰਤੇ ਸ਼ਬਦਾਂ ਅਤੇ ਚਿੰਨ੍ਹਾਂ ਤੋਂ ਵੱਖਰੇ ਸ਼ਬਦਾਂ ਅਤੇ ਚਿੰਨ੍ਹਾਂ ਨਾਲ ਜਾਣੂ ਹੋਵੋ। ਤਰਕ ਦੀਆਂ ਕਿਤਾਬਾਂ (ਅਤੇ ਅਧਿਆਪਕ) ਆਮ ਤੌਰ 'ਤੇ ``ਖੰਡਨ'' ਲਈ $\sim$, $\neg$ ਅਤੇ~!\ ਵਿੱਚੋਂ ਕੋਈ ਚਿੰਨ੍ਹ ਵਰਤਦੇ ਹਨ, ਅਤੇ ``ਅਤੇ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ'' ਲਈ $\wedge$, $\cdot$ ਅਤੇ $\&$ ਵਿੱਚੋਂ ਕੋਈ ਚਿੰਨ੍ਹ। ``ਸ਼ਰਤਬੱਧ ਕਥਨ'' ਜਾਂ ``ਇੱਕ ਗੱਲ ਤੋਂ ਦੂਜੀ ਦਾ ਨਿਕਲਣਾ'' ਲਿਖਣ ਲਈ ਆਮ ਚਿੰਨ੍ਹ $\rightarrow$, $\Rightarrow$ ਅਤੇ $\supset$ ਹਨ।
+\iftag{prvIff,defIff}{``ਦੋ-ਤਰਫ਼ਾ ਸ਼ਰਤਬੱਧ ਕਥਨ'', ``ਦੋਹੀਂ ਪਾਸੀਂ ਇੱਕ ਗੱਲ ਤੋਂ ਦੂਜੀ ਦਾ ਨਿਕਲਣਾ'' ਜਾਂ ``(ਸਾਦੀ) ਸਮਤੁੱਲਤਾ'' ਲਈ ਚਿੰਨ੍ਹ $\leftrightarrow$, $\Leftrightarrow$ ਅਤੇ $\equiv$ ਹਨ।}{}
+\iftag{prvFalse,defFalse}{ਝੂਠ ਦੇ ਚਿੰਨ੍ਹ $\lfalse$ ਦੇ ਵੱਖ-ਵੱਖ ਨਾਂ ਹਨ: ``ਫ਼ਾਲਸਿਟੀ'', ``ਫ਼ਾਲਸੁਮ'', ``ਐਬਸਰਡਿਟੀ'' ਜਾਂ ``ਬੌਟਮ''।}{}
+\iftag{prvTrue,defTrue}{ਸੱਚ ਦੇ ਚਿੰਨ੍ਹ $\ltrue$ ਦੇ ਵੱਖ-ਵੱਖ ਨਾਂ ਹਨ: ``ਟਰੂਥ'', ``ਵੇਰੁਮ'' ਜਾਂ ``ਟੌਪ''।}{}
+\end{intro}
+
+\begin{defn}[ਫ਼ਾਰਮੂਲਾ]
+\ollabel{defn:formulas}
+ਕਥਨ-ਤਰਕ ਦੇ \emph{!![obl]{formula}s} (formula) ਦੇ ਸਮੂਹ~$\Frm[L_0]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+\tagitem{prvTrue}{$\ltrue$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+\item ਹਰੇਕ !!{propositional variable}~$\Obj p_i$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।
+
+\tagitem{prvNot}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\lnot !A$ ਵੀ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvAnd}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \land
+  !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvOr}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \lor !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvIf}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \lif !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvIff}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \liff !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{limitClause}{ਇਹਨਾਂ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਕੋਈ !!{formula} ਨਹੀਂ ਹੈ।}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+!![obl]{formula}s ਦੀ ਇਹ ਪਰਿਭਾਸ਼ਾ ਇੱਕ \emph{ਆਗਮਨ ਵਾਲੀ ਪਰਿਭਾਸ਼ਾ} (inductive definition) ਹੈ। ਅਸਲ ਵਿੱਚ ਅਸੀਂ !![obl]{formula}s ਦਾ ਸਮੂਹ ਅਨੰਤ ਪੜਾਵਾਂ ਵਿੱਚ ਬਣਾਉਂਦੇ ਹਾਂ। ਪਹਿਲੇ ਪੜਾਅ 'ਤੇ ਅਸੀਂ ਸਾਰੇ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਫ਼ਾਰਮੂਲੇ ਮੰਨ ਲੈਂਦੇ ਹਾਂ। ਇਹ ਪਰਿਭਾਸ਼ਾ ਦੀਆਂ ਪਹਿਲੀਆਂ ਕੁਝ ਸਥਿਤੀਆਂ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ, ਭਾਵ
+\iftag{prvTrue}{$\ltrue$, }{}%
+\iftag{prvFalse}{$\lfalse$, }{}%
+ਅਤੇ $\Obj p_i$ ਵਾਲੀਆਂ ਸਥਿਤੀਆਂ ਨਾਲ। ਸੋ ਇਸ ਸ਼ਕਲ ਦੇ ਕਿਸੇ ਵੀ !![obl]{formula} ਨੂੰ ``ਪਰਮਾਣੂ !!{formula}'' (atomic formula) ਕਹਿੰਦੇ ਹਾਂ।
+
+ਪਰਿਭਾਸ਼ਾ ਦੀਆਂ ਬਾਕੀ ਸਥਿਤੀਆਂ ਅਜਿਹੇ ਨਿਯਮ ਦਿੰਦੀਆਂ ਹਨ ਜਿਹਨਾਂ ਨਾਲ ਪਹਿਲਾਂ ਬਣੇ !![obl]{formula}s ਤੋਂ ਨਵੇਂ !!{formula}s ਬਣਾ ਸਕਦੇ ਹਾਂ। ਦੂਜੇ ਪੜਾਅ 'ਤੇ ਅਸੀਂ ਇਹਨਾਂ ਨਿਯਮਾਂ ਨਾਲ ਪਰਮਾਣੂ !![obl]{formula}s ਤੋਂ !!{formula}s ਬਣਾ ਸਕਦੇ ਹਾਂ। ਤੀਜੇ ਪੜਾਅ 'ਤੇ ਅਸੀਂ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਿਆਂ ਅਤੇ ਦੂਜੇ ਪੜਾਅ 'ਤੇ ਮਿਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਤੋਂ ਨਵੇਂ ਫ਼ਾਰਮੂਲੇ ਬਣਾਉਂਦੇ ਹਾਂ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ। ਜਿਹੜਾ ਵਿਅੰਜਕ ਆਖ਼ਰ ਕਿਸੇ ਅਜਿਹੇ ਪੜਾਅ 'ਤੇ ਬਣ ਜਾਵੇ, ਉਹ !!{formula} ਹੈ। ਇਸ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਕੋਈ ਵਿਅੰਜਕ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ।
+\end{explain}
+
+ਜਦੋਂ ਅਸੀਂ $!B$ ਅਤੇ $!C$ ਤੋਂ ਦੋ ਥਾਵਾਂ ਵਾਲੇ ਸੰਯੋਜਕ~$\ast$ ਨਾਲ ਬਣਿਆ ਫ਼ਾਰਮੂਲਾ $(!B \ast !C)$ ਲਿਖਦੇ ਹਾਂ, ਤਾਂ ਅਕਸਰ ਸਭ ਤੋਂ ਬਾਹਰਲੀਆਂ ਬਰੈਕਟਾਂ ਦੀ ਜੋੜੀ ਛੱਡ ਕੇ ਸਿਰਫ਼~$!B \ast !C$ ਲਿਖਾਂਗੇ।
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
+\begin{defn}
+ਪਰਿਭਾਸ਼ਿਤ ਸੰਯੋਜਕਾਂ ਨਾਲ ਬਣੇ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਇਸ ਤਰ੍ਹਾਂ ਸਮਝੋ:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff}
+
+\tagitem{defTrue}{\iftag{prvFalse}{$\lnot\lfalse$ ਨੂੰ}{$(!A \lor \lnot !A)$ ਨੂੰ, ਜਿੱਥੇ~$!A$ ਕੋਈ ਇੱਕ ਤੈਅ ਪਰਮਾਣੂ !!{formula} ਹੈ,} ਛੋਟਾ ਕਰਕੇ $\ltrue$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defFalse}{\iftag{prvTrue}{$\lnot\ltrue$ ਨੂੰ}{$(!A \land \lnot !A)$ ਨੂੰ, ਜਿੱਥੇ~$!A$ ਕੋਈ ਇੱਕ ਤੈਅ ਪਰਮਾਣੂ !!{formula} ਹੈ,} ਛੋਟਾ ਕਰਕੇ $\lfalse$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defNot}{$!A \lif \lfalse$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\lnot !A$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defOr}{\iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$} ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \lor !B$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defAnd}{\iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$} ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \land !B$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defIf}{\iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$} ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \lif !B$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defIff}{$(!A \lif !B) \land (!B
+  \lif !A)$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \liff !B$ ਲਿਖਦੇ ਹਾਂ।}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+\begin{defn}[ਲੜੀਆਂ ਦਾ ਹੂ-ਬ-ਹੂ ਇੱਕੋ ਹੋਣਾ]
+ਚਿੰਨ੍ਹ $\ident$ ਦੱਸਦਾ ਹੈ ਕਿ ਚਿੰਨ੍ਹਾਂ ਦੀਆਂ ਦੋ ਲੜੀਆਂ ਹੂ-ਬ-ਹੂ ਇੱਕੋ ਹਨ (syntactic identity)। ਭਾਵ, $!A \ident !B$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਇੱਕੋ ਲੰਬਾਈ ਦੀਆਂ ਚਿੰਨ੍ਹਾਂ ਦੀਆਂ ਲੜੀਆਂ ਹਨ ਅਤੇ ਹਰੇਕ ਥਾਂ 'ਤੇ ਦੋਹਾਂ ਵਿੱਚ ਇੱਕੋ ਚਿੰਨ੍ਹ ਹੈ।
+\end{defn}
+
+ਚਿੰਨ੍ਹ $\ident$ ਦੇ ਦੋਹੀਂ ਪਾਸੀਂ ਅਜਿਹੀਆਂ ਲੜੀਆਂ ਵੀ ਹੋ ਸਕਦੀਆਂ ਹਨ ਜੋ ਸਿਰੇ ਨਾਲ ਸਿਰਾ ਜੋੜ ਕੇ ਬਣੀਆਂ ਹੋਣ। ਜਿਵੇਂ, $!A \ident (!B \lor !C)$ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਚਿੰਨ੍ਹਾਂ ਦੀ ਲੜੀ~$!A$ ਉਹੀ ਲੜੀ ਹੈ ਜੋ ਇਸ ਕ੍ਰਮ ਵਿੱਚ ਸਿਰੇ ਨਾਲ ਸਿਰਾ ਜੋੜ ਕੇ ਬਣਦੀ ਹੈ: ਇੱਕ ਖੁੱਲ੍ਹੀ ਬਰੈਕਟ, ਲੜੀ $!B$, ਚਿੰਨ੍ਹ $\lor$, ਲੜੀ~$!C$ ਅਤੇ ਇੱਕ ਬੰਦ ਬਰੈਕਟ। ਜੇ ਇਹ ਗੱਲ ਹੈ, ਤਾਂ ਸਾਨੂੰ ਪਤਾ ਹੈ ਕਿ $!A$ ਦਾ ਪਹਿਲਾ ਚਿੰਨ੍ਹ ਖੁੱਲ੍ਹੀ ਬਰੈਕਟ ਹੈ, $!A$ ਵਿੱਚ $!B$ ਇੱਕ ਉਪ-ਲੜੀ ਵਜੋਂ ਹੈ (ਦੂਜੇ ਚਿੰਨ੍ਹ ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ), ਉਸ ਉਪ-ਲੜੀ ਤੋਂ ਬਾਅਦ $\lor$ ਹੈ, ਆਦਿ।
+
+\end{document}

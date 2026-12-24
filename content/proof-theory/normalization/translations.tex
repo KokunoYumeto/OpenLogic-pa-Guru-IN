@@ -1,0 +1,218 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nor}{tr}
+
+\olsection{ਨਾਰਮਲ \Log{N2i}-\usetoken{obl p}{proof} ਅਤੇ \Log{G2i} ਵਿਚਕਾਰ ਅਨੁਵਾਦ}
+
+\Log{N2i} ਦੇ !![obl]{proof}s ਦਾ \Log{G2i} ਦੇ !![obl]{proof}s ਵਿੱਚ ਅਨੁਵਾਦ ਕਰ ਸਕਦੇ ਹਾਂ, ਅਤੇ \Log{G2i} ਦੇ !![obl]{proof}s ਦਾ \Log{N2i} ਦੇ !![obl]{proof}s ਵਿੱਚ ਵੀ। ਪਹਿਲੀ ਗੱਲ, ਬਿਨਾਂ ਕੱਟ ਵਾਲੇ \Log{2i} ਦੇ !![obl]{proof}s ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਨਾਲ ਨਾਰਮਲ \Log{N2i}-!!{proof}s ਮਿਲਦੇ ਹਨ।
+
+ਨਤੀਜਾ ਦੱਸਣ ਲਈ ਸਾਨੂੰ ਇੱਕ ਸ਼ਬਦ ਚਾਹੀਦਾ ਹੈ, ਤਾਂ ਜੋ~\Log{N2i} ਅਤੇ~\Log{G2i} ਵਿੱਚ ਸੀਕਵੈਂਟਾਂ ਦੇ ਖੱਬੇ ਹਿੱਸਿਆਂ ਨੂੰ ਸੌਖਿਆਂ ਇੱਕ ਦੂਜੇ ਨਾਲ ਜੋੜ ਸਕੀਏ। ਲੇਬਲ ਵਾਲੇ !![obl]{formula}s ਦਾ ਸਮੂਹ~$\Gamma'$, ਬਿਨਾਂ ਲੇਬਲ ਵਾਲੇ !![obl]{formula}s ਦੇ ਬਹੁ-ਸਮੂਹ~$\Gamma$ ਨਾਲ \emph{ਮੇਲ ਖਾਂਦਾ ਹੈ} (corresponds to), ਜੇਕਰ ਹਰੇਕ !![obl]{formula}~$!A$ ਲਈ, ਸਮੂਹ~$\Gamma'$ ਵਿੱਚ $x : !A$ ਦੀ ਸ਼ਕਲ ਦੇ !![obl]{element}s ਦੀ ਗਿਣਤੀ, $\Gamma$ ਵਿੱਚ~$!A$ ਦੀ ਗਿਣਤੀ ਨਾਲੋਂ ਘੱਟ ਜਾਂ ਉਸਦੇ ਬਰਾਬਰ ਹੈ।
+
+\begin{cor}
+ਜੇਕਰ $\Log{G2i} \Proves \Gamma \Sequent \Delta$, ਤਾਂ $\Gamma' \Sequent !C$ ਦਾ ਇੱਕ ਨਾਰਮਲ \Log{N2c}-!!{proof}~$\delta$ ਹੈ ਜਿਸ ਵਿੱਚ ਲੇਬਲ ਵਾਲੇ !![obl]{formula}s ਦਾ ਸਮੂਹ~$\Gamma'$, ਬਹੁ-ਸਮੂਹ~$\Gamma$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ। ਭਾਵ, ਹਰੇਕ !![obl]{formula}~$!A$ ਲਈ, ਸਮੂਹ~$\Gamma'$ ਵਿੱਚ $x : !A$ ਦੀ ਸ਼ਕਲ ਦੇ !![obl]{element}s ਦੀ ਗਿਣਤੀ, $\Gamma$ ਵਿੱਚ~$!A$ ਦੀ ਗਿਣਤੀ (ਭਾਵ,~$!A$ ਦੀਆਂ ਕਾਪੀਆਂ ਦੀ ਗਿਣਤੀ) ਨਾਲੋਂ ਘੱਟ ਜਾਂ ਉਸਦੇ ਬਰਾਬਰ ਹੈ।
+\end{cor}
+
+\begin{proof}
+\olref[nat][tgi]{prop:G2i-to-N2i} ਦਾ ਸਬੂਤ ਦੇਖੋ: ਅਸੀਂ !!{introduction}s ਨਿਯਮ !![obl]{proof}s ਦੇ ਅਖੀਰ 'ਤੇ ਜੋੜਦੇ ਹਾਂ, ਅਤੇ !!{elimination}s ਨਿਯਮ ਸਿਰਫ਼ !![obl]{proof}s ਦੇ ਸਿਖਰ 'ਤੇ। ਇਸ ਲਈ ਅਸੀਂ ਕਦੇ ਵੀ ਇੱਕ !!{elimination} ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਕੋਈ !!{introduction} ਨਿਯਮ ਨਹੀਂ ਲਿਆਉਂਦੇ।
+\end{proof}
+
+ਪਰ \olref[nat][tgi]{prop:G2i-to-N2i} ਵਿੱਚ ਦਿੱਤੇ \Cut{} ਨਿਯਮ ਦੇ ਅਨੁਵਾਦ ਨਾਲ \Log{N2i}-!![obl]{proof}~$\delta$ ਵਿੱਚ ਕੱਟ ਆ ਸਕਦੇ ਹਨ। ਜੇ ਕੋਈ \Log{G2i} ਦਾ !!{proof}, \Cut{} 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਉਸਦੇ ਠੀਕ ਉੱਪਰਲੇ ਉਪ-!!{proof}s $\pi_1$ ਅਤੇ $\pi_2$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\Gamma_1
+\Sequent !A$ ਅਤੇ $!A, \Gamma_2 \Sequent \Delta_2$ ਦੇ ਹਨ, ਤਾਂ ਅਸੀਂ~$\pi_1$ ਦੇ ਅਨੁਵਾਦ $\delta_1$ ਦੀ ਕਲਮ ਉਹਨਾਂ ਸਵੈ-ਸਿੱਧਾਂ $x:!A
+\Sequent !A$ 'ਤੇ ਲਾਉਂਦੇ ਹਾਂ ਜੋ~$\pi_2$ ਦੇ ਅਨੁਵਾਦ~$\delta_2$ ਵਿੱਚ ਆਉਂਦੇ ਹਨ। ਜੇ $\delta_1$ ਇੱਕ !!{introduction} ਨਿਯਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਜਿਸਦਾ ਮੁੱਖ !!{formula}~$!A$ ਹੈ, ਅਤੇ~$\delta_2$ ਵਿੱਚ ਸਵੈ-ਸਿੱਧ $x:!A \Sequent !A$ ਕਿਸੇ !!{elimination} ਨਿਯਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਹੈ, ਤਾਂ ਇਸ ਨਾਲ~$\delta$ ਵਿੱਚ ਇੱਕ ਕੱਟ ਬਣ ਜਾਵੇਗਾ।
+
+\Log{N2i} ਦੇ !![obl]{proof}s ਦਾ~\Log{G2i} ਦੇ !![obl]{proof}s ਵਿੱਚ ਵੀ ਅਨੁਵਾਦ ਹੋ ਸਕਦਾ ਹੈ। \olref[nat][tni]{prop:N2-to-G2} ਦੇ ਸਬੂਤ ਵਿੱਚ, \Elim{\land}, \Elim{\lif}, \Elim{\lnot} ਅਤੇ \Elim{\lforall} ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਨਾਲ ਮਿਲਦੇ \Log{G2i} ਦੇ !![obl]{proof} ਵਿੱਚ~\Cut{} ਦੇ ਕਦਮ ਆ ਜਾਂਦੇ ਹਨ। ਪਰ ਜੇ ਉਹ \Log{N2i}-!!{proof} ਜਿਸ ਤੋਂ ਅਸੀਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ, ਤਾਂ ਇਸ ਤੋਂ ਬਚਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+
+ਮੰਨ ਲਓ $S_1$, \dots,~$S_n$ ਇੱਕ \Log{N2i}-!![obl]{proof}~$\delta$ ਵਿੱਚ ਸੀਕਵੈਂਟਾਂ ਦੀਆਂ ਥਾਵਾਂ ਦੀ ਸੂਚੀ ਹੈ। ਇਸਨੂੰ \emph{ਸ਼ਾਖਾ} (branch) ਕਹਾਂਗੇ ਜੇ $S_1$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ, ਅਤੇ ਜਦੋਂ ਵੀ $S_i$ ਕਿਸੇ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਹੈ, ਤਾਂ $S_{i+1}$ ਉਸਦਾ ਸਿੱਟਾ ਹੈ। ਭਾਵ, ਸ਼ਾਖਾ~$\delta$ ਵਿੱਚ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਹੇਠਾਂ ਵੱਲ ਸੀਕਵੈਂਟਾਂ ਦੇ ਰਾਹ 'ਤੇ ਚੱਲਦੀ ਹੈ, ਪਰ !!{elimination}s ਨਿਯਮਾਂ ਦੇ ਸਹਾਇਕ ਅਧਾਰਾਂ 'ਤੇ ਰੁਕ ਜਾਂਦੀ ਹੈ। $\delta$ ਦੀ \emph{ਮੁੱਖ ਸ਼ਾਖਾ} (main branch) ਉਹ ਸ਼ਾਖਾ ਹੈ ਜਿਸ ਵਿੱਚ $S_n$ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਹੈ। ਹਰੇਕ !![obl]{proof}~$\delta$ ਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮੁੱਖ ਸ਼ਾਖਾ ਹੋਣੀ ਜ਼ਰੂਰੀ ਹੈ, ਕਿਉਂਕਿ ਹਰੇਕ ਨਿਯਮ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮੁੱਖ ਅਧਾਰ ਹੈ (ਸਿਰਫ਼ \Intro{\land} ਦੇ ਦੋ ਹਨ)।
+
+
+\begin{prop}\ollabel{prop:normal-N2i-to-G2i} ਜੇਕਰ $\delta$,~$\Gamma \Sequent !A$ ਦਾ ਇੱਕ ਨਾਰਮਲ $\Log{N2c}$ ਜਾਂ $\Log{N2i}$-!!{proof} ਹੈ, ਤਾਂ $\Gamma' \Sequent \Delta$ ਦਾ ਇੱਕ (ਬਿਨਾਂ ਕੱਟ ਵਾਲਾ) $\Log{G2c}$-!!{proof}
+($\Log{G2i}$-!!{proof})~$\pi$ ਹੈ। ਇੱਥੇ $\Gamma'$ ਉਹਨਾਂ !![obl]{formula}s ਦਾ ਬਹੁ-ਸਮੂਹ ਹੈ ਜੋ $\Gamma$ ਤੋਂ ਲੇਬਲ ਹਟਾ ਕੇ ਮਿਲਦੇ ਹਨ। ਜੇਕਰ $!A$,~$\lfalse$ ਨਹੀਂ ਹੈ, ਤਾਂ $\Delta = \{!A\}$; ਅਤੇ ਜੇਕਰ ਉਹ ਹੈ, ਤਾਂ $\Delta = \emptyset$।
+\end{prop}
+
+\begin{proof}
+ਇਸ ਵਾਰ ਆਗਮਨ, ਸੀਕਵੈਂਟ $\Gamma \Sequent !A$ ਦੇ !![obl]{proof}~$\delta$ ਵਿੱਚ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ 'ਤੇ ਹੈ। ਜੇਕਰ~$\delta$ ਵਿੱਚ ਕੋਈ ਵੀ ਕਦਮ ਨਹੀਂ ਹੈ, ਤਾਂ ਉਹ ਸਵੈ-ਸਿੱਧ $x:!A \Sequent !A$ ਹੈ ਅਤੇ $\pi$ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਸਵੈ-ਸਿੱਧ $!A \Sequent !A$ ਹੈ, ਜਾਂ ਜੇਕਰ $!A
+\ident \lfalse$, ਤਾਂ $\lfalse \Sequent \ $ ਹੈ।
+
+ਜੇਕਰ $\delta$ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਜੇਕਰ $R$ ਕੋਈ !!{introduction} ਨਿਯਮ ਜਾਂ~\FalseInt{} ਹੈ, ਤਾਂ ਅਨੁਵਾਦ ਬਿਲਕੁਲ ਉਵੇਂ ਹੀ ਹੁੰਦਾ ਹੈ ਜਿਵੇਂ \olref[nat][tni]{prop:N2-to-G2} ਦੇ ਸਬੂਤ ਵਿੱਚ, ਅਤੇ~\Cut{} ਦੀ ਲੋੜ ਨਹੀਂ ਪੈਂਦੀ।
+
+  \item ਜੇਕਰ~$\delta$ ਦਾ ਆਖ਼ਰੀ ਨਿਯਮ~$R$ ਇੱਕ !!{elimination} ਨਿਯਮ ਹੈ, ਤਾਂ ਇਹ ਗੱਲਾਂ ਧਿਆਨ ਵਿੱਚ ਰੱਖੋ:
+  \begin{enumerate}
+    \item $\delta$ ਦੀ ਕੋਈ ਮੁੱਖ ਸ਼ਾਖਾ ਕਿਸੇ ਵੀ !!{introduction} ਨਿਯਮ ਵਿੱਚੋਂ ਨਹੀਂ ਲੰਘਦੀ, ਕਿਉਂਕਿ ਨਹੀਂ ਤਾਂ ਮੁੱਖ ਸ਼ਾਖਾ 'ਤੇ ਇੱਕ !!{introduction} ਨਿਯਮ ਜਾਂ~\FalseInt{} ਤੋਂ ਬਾਅਦ ਇੱਕ !!{elimination} ਨਿਯਮ ਹੁੰਦਾ, ਅਤੇ $\delta$ ਨਾਰਮਲ ਨਾ ਹੁੰਦਾ।
+    \item ਕਿਉਂਕਿ~$\delta$ ਦੀਆਂ ਮੁੱਖ ਸ਼ਾਖਾਵਾਂ 'ਤੇ ਕੋਈ ਵੀ !!{introduction} ਨਿਯਮ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਸਿਰਫ਼ ਇੱਕ ਮੁੱਖ ਸ਼ਾਖਾ ਹੈ। (ਸਿਰਫ਼ \Intro{\land} ਦੇ ਦੋ ਮੁੱਖ ਅਧਾਰ ਹਨ, ਇਸ ਲਈ ਇੱਕ ਤੋਂ ਵੱਧ ਮੁੱਖ ਸ਼ਾਖਾਵਾਂ ਹੁੰਦੀਆਂ, ਤਾਂ ਉਹਨਾਂ ਨੂੰ ਕਿਸੇ \Intro{\land} ਨਿਯਮ ਦੇ ਅਧਾਰਾਂ ਵਿੱਚੋਂ ਲੰਘਣਾ ਪੈਂਦਾ।)
+    \item ਜੇਕਰ ਮੁੱਖ ਸ਼ਾਖਾ ਵਿੱਚ \Elim{\lor} ਜਾਂ \Elim{\lexists} ਦਾ ਮੁੱਖ ਅਧਾਰ ਆਉਂਦਾ ਹੈ, ਤਾਂ ਅਜਿਹਾ ਸਿਰਫ਼ ਇੱਕ ਨਿਯਮ ਹੈ ਅਤੇ ਉਹ ਆਖ਼ਰੀ ਨਿਯਮ ਹੈ, ਭਾਵ~$R$। (ਨਹੀਂ ਤਾਂ ਮੁੱਖ ਸ਼ਾਖਾ ਵਿੱਚ ਕੋਈ \Elim{\lor} ਜਾਂ \Elim{\lexists} ਨਿਯਮ ਹੁੰਦਾ ਜਿਸਦਾ ਸਿੱਟਾ ਕਿਸੇ !!{elimination} ਨਿਯਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਹੁੰਦਾ। ਫਿਰ ਨਿਗਮਨ ਨਾਰਮਲ ਨਾ ਹੁੰਦਾ, ਕਿਉਂਕਿ ਅਸੀਂ ਅਦਲਾ-ਬਦਲੀ ਵਾਲਾ ਰੂਪਾਂਤਰਨ ਵਰਤ ਸਕਦੇ ਹੁੰਦੇ।)
+  \item \Elim{\lor} ਅਤੇ \Elim{\lexists} ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਵੀ !!{elimination} ਨਿਯਮ ਪਰਿਕਲਪਨਾਵਾਂ ਨਹੀਂ ਨਿਪਟਾਉਂਦਾ, ਭਾਵ ਸੀਕਵੈਂਟਾਂ ਦਾ ਖੱਬਾ ਸੰਦਰਭ ਨਹੀਂ ਬਦਲਦਾ। \Elim{\lor} ਅਤੇ \Elim{\lexists} ਸਿਰਫ਼ ਉਹਨਾਂ ਪਰਿਕਲਪਨਾਵਾਂ ਨੂੰ ਨਿਪਟਾਉਂਦੇ ਹਨ ਜੋ ਕਿਸੇ ਸਹਾਇਕ ਅਧਾਰ ਤੋਂ ਉੱਪਰ ਹੁੰਦੀਆਂ ਹਨ। ਭਾਵ, ਇਹ ਨਿਯਮ ਸਿਰਫ਼ ਆਪਣੇ ਸਹਾਇਕ ਅਧਾਰਾਂ ਦਾ ਖੱਬਾ ਸੰਦਰਭ ਬਦਲਦੇ ਹਨ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਜੇਕਰ~$\delta$ ਦੀ ਮੁੱਖ ਸ਼ਾਖਾ 'ਤੇ ਸੀਕਵੈਂਟ $S_i$ ਦਾ ਸੰਦਰਭ~$\Gamma_1$ ਹੈ, ਤਾਂ ਜਿਸ ਕਦਮ ਦਾ ਮੁੱਖ ਅਧਾਰ $S_i$ ਹੈ ਉਸਦੇ ਸਿੱਟੇ~$S_{i+1}$ ਦਾ ਸੰਦਰਭ $\Gamma_1' \supseteq \Gamma_1$ ਹੈ।
+  \item ਇਸ ਲਈ, ਜੇਕਰ ਮੁੱਖ ਸ਼ਾਖਾ ਦਾ ਸਭ ਤੋਂ ਉੱਪਰਲਾ ਸੀਕਵੈਂਟ~$S_1$, $x: !C \Sequent !C$ ਹੈ, ਤਾਂ $x:!C \in \Gamma$ ਹੈ।
+  \end{enumerate}
+  ਹੁਣ ਅਸੀਂ~$!C$ ਦੀ ਸ਼ਕਲ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ। ਕਿਉਂਕਿ ਮੁੱਖ ਸ਼ਾਖਾ ਦਾ ਹਰੇਕ $S_i$ ਕਿਸੇ !!{elimination} ਨਿਯਮ ਦਾ ਮੁੱਖ ਅਧਾਰ ਹੈ, ਇਸ ਲਈ ਇਹ ਗੱਲ $x:!C \Sequent !C$ 'ਤੇ ਵੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+
+  \item $!C \ident !D \land !E$। ਫਿਰ $\delta$ ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\[
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  ਮੁੱਖ ਸ਼ਾਖਾ ਵਿੱਚ $x:!D \land !E \Sequent !D$ ਆਉਂਦਾ ਹੈ, ਪਰ \Intro{\lif} ਜਾਂ \Intro{\lnot} ਦਾ ਕੋਈ ਵੀ ਮੁੱਖ ਅਧਾਰ, ਜਾਂ \Elim{\lor} ਜਾਂ \Elim{\lexists} ਦਾ ਕੋਈ ਵੀ ਸਹਾਇਕ ਅਧਾਰ ਨਹੀਂ ਆਉਂਦਾ। ਇਸ ਲਈ $x:!D
+  \land !E$ ਵਿੱਚ ਸੰਦਰਭ ਦੇ !!{formula}s ਸਾਰੀ ਮੁੱਖ ਸ਼ਾਖਾ 'ਤੇ ਨਹੀਂ ਬਦਲਦੇ। ਇਸੇ ਲਈ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੇ ਸੰਦਰਭ ਵਿੱਚ~$x:!D \land !E$ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਅਸੀਂ !![obl]{proof} $\delta$ ਨੂੰ ਇੱਕ !![obl]{proof}~$\delta_1$ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ \Elim{\land} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਉਪ-!![obl]{proof} ਦੀ ਥਾਂ $x:!D \Sequent !D$ ਰੱਖਦੇ ਹਾਂ, ਅਤੇ ਮੁੱਖ ਸ਼ਾਖਾ ਦੇ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੇ ਸੰਦਰਭ ਵਿੱਚ $x:!D \land !E$ ਦੀ ਥਾਂ $x:!D$ ਰੱਖਦੇ ਹਾਂ। ਭਾਵ, ਇਉਂ ਬਦਲਦੇ ਹਾਂ:
+\[
+  \bottomAlignProof
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \quad\text{ ਦੀ ਥਾਂ }\quad
+  \bottomAlignProof
+  \Axiom$x:!D \fCenter !D$
+  \Deduce$x:!D, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ $\delta_1$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਕਿਉਂਕਿ $\delta$ ਵਿੱਚ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ, $\delta'$ ਵਿੱਚ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ ਤੋਂ~$1$ ਵੱਧ ਹੈ।
+
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $x:!D, \Gamma_1 \Sequent !A$ ਦਾ ਇੱਕ \Log{G2i}-!!{proof} $\pi_1$ ਹੈ।
+  \LeftR{\land} ਵਰਤਣ ਨਾਲ ਸਾਨੂੰ !!{proof}~$\pi$ ਮਿਲਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  ਜੇਕਰ $!A \ident \lfalse$, ਤਾਂ ਅਸੀਂ ਇੱਕ \RightR{\Weakening} ਜੋੜਦੇ ਹਾਂ, ਜਿਵੇਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  \item ਜੇਕਰ $!C \ident !D \lor !E$, ਤਾਂ ਇਹ \Elim{\lor} ਦਾ ਮੁੱਖ ਅਧਾਰ ਹੀ ਹੋਣਾ ਹੈ, ਅਤੇ ਇਹ ਕਦਮ ਮੁੱਖ ਸ਼ਾਖਾ ਦਾ ਆਖ਼ਰੀ ਨਿਯਮ~$R$ ਹੀ ਹੋਣਾ ਹੈ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, $\delta$ ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\[
+  \Axiom$x:!D \lor !E \fCenter !D \lor !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$y:!D, \Gamma_1 \fCenter!A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \RightLabel{\Elim{\lor}}
+  \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ !![obl]{proof}s $\delta_1$ ਅਤੇ $\delta_2$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ। ਸਾਨੂੰ $!D, \Gamma_1' \Sequent !A$ ਅਤੇ $!E, \Gamma_2' \Sequent !A$ ਦੇ \Log{G2i}-!!{proof}s, ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\pi_1$ ਅਤੇ $\pi_2$, ਮਿਲਦੇ ਹਨ। ਅਸੀਂ~$\pi$ ਲੈਣ ਲਈ $\LeftR{\lor}$ ਵਰਤਦੇ ਹਾਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  ਜੇਕਰ $\Elim{\lor}$, $y: !D$ ਜਾਂ $z: !E$ ਨੂੰ ਨਾ ਨਿਪਟਾਏ (ਭਾਵ, ਇਹ ਸਹਾਇਕ ਅਧਾਰਾਂ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਨਾ ਹੋਣ), ਜਾਂ ਜੇਕਰ~$!A$, $\lfalse$ ਹੋਵੇ, ਤਾਂ ਸਾਨੂੰ \LeftR{\Weakening} ਅਤੇ \RightR{\Weakening} ਦੇ ਕੁਝ ਕਦਮ ਜੋੜਨੇ ਪੈਂਦੇ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!D, \Gamma_1' \fCenter $
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  
+  \item $!C \ident !D \lif !E$। ਫਿਰ $\delta$ ਦੀ ਸ਼ਕਲ ਇਹ ਹੈ:
+\[
+  \Axiom$x:!D \lif !E \fCenter !D \lif !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter!D$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  ਇੱਥੇ ਧਿਆਨ ਦਿਓ ਕਿ ਮੁੱਖ ਸ਼ਾਖਾ ਵਿੱਚ $x:!D \lif !E,
+  \Gamma_1 \Sequent !E$ ਆਉਂਦਾ ਹੈ, ਪਰ ਉਸ ਵਿੱਚ ਨਾ \Intro{\lif} ਜਾਂ \Intro{\lnot} ਦਾ ਕੋਈ ਮੁੱਖ ਅਧਾਰ ਹੈ, ਨਾ \Elim{\lor} ਜਾਂ \Elim{\lexists} ਦਾ ਕੋਈ ਸਹਾਇਕ ਅਧਾਰ। ਇਸ ਲਈ $x:!D \lif !E, \Gamma_1$ ਵਿੱਚ ਸੰਦਰਭ ਦੇ !!{formula}s ਸਾਰੀ ਮੁੱਖ ਸ਼ਾਖਾ 'ਤੇ ਨਹੀਂ ਬਦਲਦੇ। ਇਸੇ ਲਈ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੇ ਸੰਦਰਭ ਵਿੱਚ~$x:!D \lif !E, \Gamma_1$ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਇੰਨਾ ਹੀ ਨਹੀਂ, ਅਸੀਂ !![obl]{proof} ਦੇ ਟੁਕੜੇ $\delta_2$ ਨੂੰ ਇੱਕ ਠੀਕ !![obl]{proof}~$\delta_2'$ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਇਸ ਲਈ \Elim{\lif} 'ਤੇ ਖ਼ਤਮ ਹੋਣ ਵਾਲੇ ਉਪ-!![obl]{proof} ਦੀ ਥਾਂ $x:!E \Sequent !E$ ਰੱਖਦੇ ਹਾਂ, ਅਤੇ ਮੁੱਖ ਸ਼ਾਖਾ ਦੇ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੇ ਸੰਦਰਭ ਵਿੱਚ $x:!D \lif !E,
+  \Gamma_1$ ਦੀ ਥਾਂ $x:!E$ ਰੱਖਦੇ ਹਾਂ। ਭਾਵ, ਇਉਂ ਬਦਲਦੇ ਹਾਂ:
+\[
+  \bottomAlignProof
+  \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \quad\text{ ਦੀ ਥਾਂ }\quad
+  \bottomAlignProof
+  \Axiom$x:!E \fCenter !E$
+  \RightLabel{$\delta_2'$}
+  \Deduce$x:!E, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ $\delta_1$ ਅਤੇ $\delta_2'$ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਕਿਉਂਕਿ $\delta$ ਵਿੱਚ ਕਦਮਾਂ ਦੀ ਗਿਣਤੀ, $\delta_1$ ਅਤੇ~$\delta_2$ ਦੇ ਕਦਮਾਂ ਦੀਆਂ ਗਿਣਤੀਆਂ ਦਾ ਜੋੜ ਹੈ, ਅਤੇ ਮੁੱਖ ਸ਼ਾਖਾ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ \Elim{\lif} ਦਾ ਕਦਮ ਗਿਣਨ ਲਈ ਉਸ ਵਿੱਚ~$1$ ਹੋਰ ਜੋੜਨਾ ਪੈਂਦਾ ਹੈ। (ਜੇਕਰ ਉਹ ਕਦਮ $\delta$ ਦਾ ਆਖ਼ਰੀ ਨਿਯਮ~$R$ ਵੀ ਹੈ, ਤਾਂ $\delta_1$ ਵਿੱਚ $0$ ਕਦਮ ਹਨ।)
+
+  ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ \Log{G2i}-!!{proof}s $\pi_1$ ਅਤੇ $\pi_2$ ਹਨ, ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\Gamma_1 \Sequent !D$ ਅਤੇ $!E, \Gamma_1' \Sequent !A$ ਦੇ।
+  \LeftR{\lif} ਵਰਤਣ ਨਾਲ ਸਾਨੂੰ !!{proof}~$\pi$ ਮਿਲਦਾ ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  ਜੇਕਰ $!D$ ਅਤੇ/ਜਾਂ $!A \ident \lfalse$ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ \RightR{\Weakening} ਦੇ ਇੱਕ ਜਾਂ ਦੋ ਕਦਮ ਜੋੜਦੇ ਹਾਂ, ਜਿਵੇਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+
+\end{enumerate}
+ਬਾਕੀ ਸਥਿਤੀਆਂ ਇਸੇ ਤਰ੍ਹਾਂ ਹੱਲ ਹੁੰਦੀਆਂ ਹਨ ਅਤੇ ਉਹ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹਨ।
+\end{proof}
+
+\begin{cor}
+ਕਿਸੇ ਨਾਰਮਲ \Log{N1i} ਜਾਂ \Log{N2i}-!![obl]{proof} ਵਿੱਚ ਆਉਣ ਵਾਲਾ ਹਰੇਕ !!{formula}, ਆਖ਼ਰੀ !![obl]{formula} ਜਾਂ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ ਇੱਕ !!{subformula} ਹੈ।
+\end{cor}
+
+\begin{proof}
+  \olref{prop:normal-N2i-to-G2i} ਤੋਂ, ਹਰੇਕ ਨਾਰਮਲ \Log{N2i}-!![obl]{proof} ਦਾ ਇੱਕ \Log{G2i}-!![obl]{proof} ਵਿੱਚ ਅਨੁਵਾਦ ਹੋ ਸਕਦਾ ਹੈ। ਸਬੂਤ ਨੂੰ ਦੇਖਣ ਨਾਲ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ \Log{N2i}-!![obl]{proof} ਵਿੱਚ ਆਉਣ ਵਾਲਾ ਹਰੇਕ !!{formula}, \Log{G2i}-!![obl]{proof} ਵਿੱਚ ਵੀ ਆਉਂਦਾ ਹੈ। \Log{G2i} ਵਿੱਚ \Cut{} ਨਿਯਮ ਨਾ ਹੋਣ ਕਰਕੇ ਉਸ ਵਿੱਚ !![obl]{subformula}s ਵਾਲਾ ਗੁਣ ਹੈ।
+\end{proof}
+
+\end{document}

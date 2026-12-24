@@ -1,0 +1,248 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: provability
+
+% verification of properties of provability needed for maximally 
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{axd}{prv}}
+      {\olfileid[pa]{pl}{axd}{prv}}
+
+\olsection{\usetoken{obl s}{derivability} ਦੇ ਗੁਣ}
+
+\begin{prop}[ਨਾ ਘਟਣ ਦਾ ਗੁਣ] ਜੇਕਰ $\Gamma \subseteq \Delta$ ਅਤੇ $\Gamma \Proves !A$, ਤਾਂ $\Delta \Proves !A$ ਵੀ। \end{prop}
+
+\begin{proof} ਕੋਈ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$, ਸਮੂਹ~$\Delta$ ਦਾ ਵੀ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ ਹੈ। ਇਸ ਲਈ $\Gamma_0 \Proves !A$ ਦਾ ਇੱਕ !!{derivation} ਇਹ ਵੀ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\Delta \Proves !A$। \end{proof}
+
+\begin{prop}\ollabel{prop:provability} $\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma\cup \{\lnot!A \}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। \end{prop}
+
+\begin{prop}\ollabel{prop:provability-properties} \begin{enumerate}
+\item \ollabel{prop:provability-contr} ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\Gamma
+\cup \{ !A\} \Proves \lfalse$, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+
+\item \ollabel{prop:provability-lnot} ਜੇਕਰ $\Gamma \cup \{!A\}
+\Proves \lfalse$, ਤਾਂ $\Gamma \Proves \lnot !A$।
+
+\item \ollabel{prop:provability-exhaustive} ਜੇਕਰ $\Gamma \cup \{!A\}
+\Proves \lfalse$ ਅਤੇ $\Gamma \cup \{\lnot !A\} \Proves
+\lfalse$, ਤਾਂ $\Gamma \Proves \lfalse$।
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-left} ਜੇਕਰ $\Gamma \cup \{!A\}
+\Proves \lfalse$ ਅਤੇ $\Gamma \cup \{!B\} \Proves
+\lfalse$, ਤਾਂ $\Gamma \cup \{!A \lor !B\} \Proves \lfalse$।}{}
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-right} ਜੇਕਰ $\Gamma
+\Proves !A$ ਜਾਂ $\Gamma \Proves !B$, ਤਾਂ $\Gamma
+\Proves !A \lor !B$।}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-left} ਜੇਕਰ $\Gamma
+\Proves !A \land !B$, ਤਾਂ $\Gamma \Proves !A$ ਅਤੇ
+$\Gamma \Proves !B$।}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-right} ਜੇਕਰ $\Gamma
+\Proves !A$ ਅਤੇ $\Gamma \Proves !B$, ਤਾਂ $\Gamma
+\Proves !A \land !B$।}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-mp} ਜੇਕਰ $\Gamma \Proves
+!A$ ਅਤੇ $\Gamma \Proves !A \lif !B$, ਤਾਂ $\Gamma
+\Proves !B$।}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-lif} ਜੇਕਰ $\Gamma \Proves
+\lnot !A$ ਜਾਂ $\Gamma \Proves !B$, ਤਾਂ $\Gamma \Proves
+!A \lif !B$।}{} \end{enumerate} \end{prop}
+
+\begin{proof}
+\begin{enumerate}
+\item ਮੰਨ ਲਓ ਕਿ $\Gamma_0 \cup \{!A\} \Proves \lfalse$।
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & hyp. \\
+2. & $\Gamma_1 \Proves !A$ & hyp.\\ 
+3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & cut \\ 
+\end{derivation}
+
+ਕਿਉਂਕਿ $\Gamma_0 \subseteq \Gamma$ ਅਤੇ $\Gamma_1 \subseteq \Gamma$, ਇਸ ਲਈ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, ਅਤੇ ਇਸ ਤੋਂ $\Gamma \Proves \lfalse$।
+
+\item ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$।
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ\\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
+4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\ 
+\end{derivation}
+
+\item ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ $\Gamma \cup \{ !A \} \Proves \lfalse$ ਅਤੇ $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$।
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\
+2. & $\Gamma_0 \Proves !A \lif \lfalse$ & ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ \\ 
+3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & hyp\\ 
+4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
+5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4\\ 
+6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & Cut 3, 5 \\
+\end{derivation}
+
+ਕਿਉਂਕਿ $\Gamma_0 \subseteq \Gamma$ ਅਤੇ $\Gamma_1 \subseteq \Gamma$, ਇਸ ਲਈ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$। ਇਸ ਤੋਂ $\Gamma \Proves \lfalse$।
+
+\tagitem{defOr}{}{
+\iftag{probOr}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}}
+
+\tagitem{defOr}{}{\iftag{probOr}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{
+ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ $\Gamma_0 \Proves !A$।
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+ਇਸ ਲਈ $\Gamma \Proves !A \lor !B$। ਜਦੋਂ $\Gamma \Proves
+!B$ ਹੋਵੇ, ਤਾਂ ਸਬੂਤ ਇਸੇ ਤਰ੍ਹਾਂ ਚੱਲਦਾ ਹੈ।}}
+
+\tagitem{defAnd}{}{\iftag{probAnd}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{
+ਮੰਨ ਲਓ ਕਿ $\Gamma_0 \Proves !A \land !B$।
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A \land !B$ & hyp \\ 
+2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+ਇਸ ਲਈ $\Gamma \Proves !A$। ਇਸੇ ਤਰ੍ਹਾਂ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਇੱਕ !!{derivation} ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\Gamma \Proves !B$।}}
+
+\tagitem{defAnd}{}{\iftag{probAnd}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}}
+
+\tagitem{defIf}{}{\iftag{probIf}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਅਸੀਂ ਦੋਵੇਂ ਗੱਲਾਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ: $\Gamma_0 \Proves !A$ ਅਤੇ $\Gamma_0 \Proves !A \lif !B $।
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves !A \lif !B $ & hyp\\ 
+3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
+\end{derivation}
+
+ਕਿਉਂਕਿ $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, ਇਸ ਲਈ $\Gamma
+\Proves !B$।}}
+
+\tagitem{defIf}{}{\iftag{probIf}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves \lnot !A$।
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves \lnot !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1,
+2\\ \end{derivation}
+
+ਜਦੋਂ $\Gamma \Proves !B$ ਹੋਵੇ, ਤਾਂ ਸਬੂਤ ਇਸੇ ਤਰ੍ਹਾਂ ਚੱਲਦਾ ਹੈ:
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !B$ & hyp \\ 
+2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2\\
+\end{derivation}
+}}
+
+\end{enumerate}
+\end{proof}
+
+\begin{probtag}{probOr,probAnd,probIf} \olref[fol][axd][prv]{prop:provability-properties} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{probtag}
+
+\begin{thm}[``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦਾ ਨਿਯਮ] \ollabel{thm:Generalization} ਜੇਕਰ $\Gamma \Proves
+!A$ ਅਤੇ $\Gamma$ ਦੇ ਕਿਸੇ ਵੀ !![obl]{formula} ਵਿੱਚ $x$ ਮੁਕਤ ਨਹੀਂ ਹੈ, ਤਾਂ $\Gamma
+\Proves \lforall[x][!A]$।
+\end{thm}
+
+\begin{proof} ਅਸੀਂ $\mathsf{Thm}_\Gamma$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਸਿੱਧ ਕਰਦੇ ਹਾਂ: ਜੇਕਰ $!A$ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $\lforall[x][!A]$ ਵੀ ਸਵੈ-ਸਿੱਧ ਹੈ। ਜੇਕਰ $!A\in \Gamma$, ਤਾਂ $x$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ $!A \lif \lforall[x][!A]$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ (\textbf{Ax3}), ਅਤੇ ਮੋਡਸ ਪੋਨੈਂਸ ਤੋਂ $\Gamma
+\Proves \lforall[x][!A]$ ਮਿਲਦਾ ਹੈ। ਹੁਣ ਮੰਨ ਲਓ ਕਿ $!A$ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ ਮਿਲਦਾ ਹੈ, ਕਿਉਂਕਿ $\Gamma \Proves !B$ ਅਤੇ $\Gamma \Proves !B \lif !A$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma \Proves \lforall[x][!B]$ ਅਤੇ $\Gamma \Proves
+\lforall[x][( !B \lif !A)]$ ਮਿਲਦੇ ਹਨ। ਪਰ \textbf{Ax2} ਤੋਂ ਇਹ ਵੀ ਮਿਲਦਾ ਹੈ:
+\[ \Gamma \Proves
+\lforall[x][( !B \lif !A)] \lif (\lforall[x][ !B] \lif \lforall[x][!A]), \]
+ਅਤੇ ਮੋਡਸ ਪੋਨੈਂਸ ਦੋ ਵਾਰ ਵਰਤਣ ਨਾਲ $\Gamma \Proves \lforall[x][!A]$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ। \end{proof}
+
+\begin{thm}\ollabel{thm:WeakGen} (\emph{ਅਚਲ-ਚਿੰਨ੍ਹਾਂ ਲਈ ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦਾ ਕਮਜ਼ੋਰ ਨਿਯਮ})
+ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $c$ ਇੱਕ ਅਜਿਹਾ !!{constant} ਹੈ ਜੋ $\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਤਾਂ ਅਜਿਹਾ ਇੱਕ ਚਲ $x$ ਹੈ ਜੋ $!A$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ ਅਤੇ ਜਿਸ ਲਈ $\Gamma
+\Proves \lforall[x][\Subst{!A}{x}{c}]$, ਅਤੇ ਨਿਗਮਨ ਵਿੱਚ $c$ ਨਹੀਂ ਆਉਂਦਾ।
+\end{thm}
+
+\begin{proof} ਮੰਨ ਲਓ ਕਿ $!A_1,\ldots,!A_n$ ਸਮੂਹ $\Gamma$ ਤੋਂ $!A$ ਦਾ ਨਿਗਮਨ ਹੈ, ਇਸ ਲਈ $!A=!A_n$। ਅਜਿਹਾ ਇੱਕ ਚਲ $x$ ਚੁਣੋ ਜੋ $!A_1,\ldots,!A_n$ ਵਿੱਚੋਂ ਕਿਸੇ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਅਤੇ ਇਹ ਨਵਾਂ ਅਨੁਕ੍ਰਮ ਦੇਖੋ: $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}.$ ਅਜਿਹਾ ਅਨੁਕ੍ਰਮ $\Gamma$ ਤੋਂ $\Subst{!A}{x}{c}$ ਦਾ ਨਿਗਮਨ ਹੈ। ਅਸਲ ਵਿੱਚ, ਹਰੇਕ $i=1,\ldots,n$ ਲਈ:
+\begin{itemize}
+\item ਜੇਕਰ $!A$ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $\Subst{!A_i}{x}{c}$ ਵੀ ਸਵੈ-ਸਿੱਧ ਹੈ;
+\item ਜੇਕਰ $!A_i \in \Gamma$, ਤਾਂ ਕਿਉਂਕਿ $c$, $\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ $\Subst{!A_i}{x}{c} = !A_i \in \Gamma$;
+\item ਜੇਕਰ $!A_i$, ਫ਼ਾਰਮੂਲਿਆਂ $!A_j$ ਅਤੇ $!A_j \lif !A_i$ ਤੋਂ ਮਿਲਦਾ ਹੈ, ਤਾਂ $\Subst{!A_i}{x}{c}$ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ $\Subst{!A_j}{x}{c}$ ਅਤੇ $\Subst{(!A_j \lif !A_i)}{x}{c}
+= \Subst{!A_j}{x}{c} \lif \Subst{!A_i}{x}{c}$ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{itemize} ਸਪਸ਼ਟ ਹੈ ਕਿ !!{constant} $c$ ਹੁਣ ਨਵੇਂ ਅਨੁਕ੍ਰਮ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Gamma'$ ਵਿੱਚ $\Gamma$ ਦੇ ਉਹ !!{formula}s ਹਨ ਜੋ $\Subst{!A}{x}{c}$ ਦੇ !![obl]{derivation} ਵਿੱਚ ਆਉਂਦੇ ਹਨ। ਤਾਂ $\Gamma'$ ਦੇ ਕਿਸੇ ਵੀ !![obl]{formula} ਵਿੱਚ $x$ ਮੁਕਤ ਨਹੀਂ ਹੈ ਅਤੇ $\Gamma' \Proves \Subst{!A}{x}{c}$। ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦੇ ਨਿਯਮ (\olref{thm:Generalization}) ਤੋਂ $\Gamma'
+\Proves \lforall[x][\Subst{!A}{x}{c}]$, ਅਤੇ ਇਸ ਤੋਂ ਨਾ ਘਟਣ ਦੇ ਗੁਣ ਕਰਕੇ $\Gamma \Proves
+\lforall[x][\Subst{!A}{x}{c}]$। ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+\end{proof}
+
+\begin{explain}
+\olref{thm:WeakGen} ਵਿੱਚ ਸ਼ਰਤ ਹੈ ਕਿ $x$, $!A$ ਵਿੱਚ (ਕਿਸੇ ਵੀ ਥਾਂ) ਨਾ ਆਵੇ। ਸਾਡਾ ਮਕਸਦ ਉਸਦੀ ਥਾਂ ਇਹ ਕਮਜ਼ੋਰ ਸ਼ਰਤਾਂ ਰੱਖਣਾ ਹੈ: $x$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਾ ਹੋਵੇ ਅਤੇ $!A$ ਵਿੱਚ $c$ ਲਈ !!{free for} ਹੋਵੇ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਕੰਮ ਬੰਨ੍ਹੇ ਹੋਏ !![obl]{variable} ਦਾ ਨਾਂ ਬਦਲ ਕੇ ਹੋ ਸਕਦਾ ਹੈ --- ਇਸ ਲਈ ਪਹਿਲਾਂ ਅਸੀਂ ਇਹੀ ਗੱਲ ਸਿੱਧ ਕਰਨ ਲੱਗੇ ਹਾਂ।
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:free-for}
+ਜੇਕਰ $x$, $!A$ ਵਿੱਚ $c$ ਲਈ ਮੁਕਤ ਹੈ ਅਤੇ $y$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ, ਤਾਂ $x$, $\Subst{!A}{y}{c}$ ਵਿੱਚ $y$ ਲਈ !!{free for} ਹੈ।
+\end{lem}
+
+\begin{proof} ਜੇਕਰ $x$, $\Subst{!A}{y}{x}$ ਵਿੱਚ $y$ ਲਈ !!{free for} ਨਹੀਂ ਹੈ, ਤਾਂ $\Subst{!A}{y}{c}$ ਵਿੱਚ $y$ ਦੀਆਂ ਮੁਕਤ ਥਾਵਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਥਾਂ ਪਰਿਮਾਣਵਾਚਕ $\lforall[x]$ ਦੇ ਘੇਰੇ ਵਿੱਚ ਆਉਂਦੀ ਹੈ। ਪਰ ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $y$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ ਅਜਿਹੀਆਂ ਸਾਰੀਆਂ ਥਾਵਾਂ $\Subst{}{y}{c}$ ਵਾਲੀ ਥਾਂ ਰੱਖਣ ਨਾਲ ਹੀ ਮਿਲਦੀਆਂ ਹਨ। ਸੋ $c$ ਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਥਾਂ $\lforall[x]$ ਦੇ ਘੇਰੇ ਵਿੱਚ ਹੈ ਅਤੇ $x$, $!A$ ਵਿੱਚ $c$ ਲਈ !!{free for} ਨਹੀਂ ਹੈ।
+\end{proof}
+
+\begin{lem}[ਬੰਨ੍ਹੇ ਹੋਏ ਚਲ ਦਾ ਨਾਂ ਬਦਲਣਾ]
+\ollabel{lem:ChangeBdVar}
+ਜੇਕਰ $x$ ਅਤੇ $y$ ਵਿੱਚੋਂ ਕੋਈ ਵੀ $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ ਅਤੇ ਦੋਵੇਂ $!A$ ਵਿੱਚ $c$ ਲਈ !!{free for} ਹਨ, ਤਾਂ $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+\lforall[y][\Subst{!A}{y}{c}]$ (ਅਤੇ ਨਿਗਮਨ ਵਿੱਚ $c$ ਨਹੀਂ ਆਉਂਦਾ)।
+\end{lem}
+
+\begin{proof}
+ਪਰਿਕਲਪਨਾਵਾਂ ਮੁਤਾਬਕ $y$, $!A$ ਵਿੱਚ $c$ ਲਈ !!{free for} ਹੈ ਅਤੇ $x$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ ਪਿਛਲੇ \olref{lem:free-for} ਤੋਂ $y$, $\Subst{!A}{x}{c}$ ਵਿੱਚ $x$ ਲਈ !!{free for} ਹੈ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $\lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{x}{c} \Subst{}{y}{x}$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ (\textbf{Ax1})। ਕਿਉਂਕਿ $x$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ $\Subst{!A}{x}{c} \Subst{}{y}{x} = \Subst{!A}{y}{c}$, ਅਤੇ ਇਸ ਤੋਂ ਮਿਲਦਾ ਹੈ:
+\[
+\Proves \lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{y}{c}, 
+\]
+ਅਤੇ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਤੋਂ $\lforall[x][\Subst{!A}{x}{c}] \Proves
+\Subst{!A}{y}{c}$ ਮਿਲਦਾ ਹੈ। ਕਿਉਂਕਿ $y$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਉਹ $\lforall[x][\Subst{!A}{x}{c}]$ ਵਿੱਚ ਵੀ ਮੁਕਤ ਨਹੀਂ ਹੈ। ਸੋ ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦੇ ਨਿਯਮ ਤੋਂ $\lforall[x][\Subst{!A}{x}{c}] \Proves \lforall[y][\Subst{!A}{y}{c}]$, ਅਤੇ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਮੁੜ ਵਰਤਣ ਨਾਲ $\Proves
+\lforall[x][\Subst{!A}{x}{c}] \lif \lforall[y][\Subst{!A}{y}{c}]$ ਮਿਲਦਾ ਹੈ। $\Proves \lforall[y][\Subst{!A}{y}{c}] \lif \lforall[x]
+[\Subst{!A}{x}{c}]$ ਦਾ ਸਬੂਤ ਬਿਲਕੁਲ ਸਮਮਿਤਈ ਹੈ, ਇਸ ਲਈ ਸਿੱਟਾ Taut ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{thm}[ਅਚਲ-ਚਿੰਨ੍ਹਾਂ ਲਈ ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦਾ ਮਜ਼ਬੂਤ ਨਿਯਮ]
+\ollabel{thm:StrongGen}
+ਜੇਕਰ $\Gamma \Proves !A$, !!{constant} $c$, $\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਅਤੇ $x$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ ਪਰ $!A$ ਵਿੱਚ $c$ ਲਈ !!{free for} ਹੈ, ਤਾਂ $\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$।
+\end{thm}
+
+\begin{proof}
+ਕਿਉਂਕਿ $\Gamma \Proves !A$ ਅਤੇ $c$, $\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ ``ਹਰੇਕ'' ਤੱਕ ਪਹੁੰਚਣ ਦੇ ਕਮਜ਼ੋਰ ਨਿਯਮ ਤੋਂ ਇੱਕ ਅਜਿਹਾ !!{variable} $y$ ਮਿਲਦਾ ਹੈ ਜੋ $!A$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ ਅਤੇ ਜਿਸ ਲਈ $\Gamma \Proves \lforall[y][\Subst{!A}{y}{c}]$। ਕਿਉਂਕਿ $y$, $!A$ ਵਿੱਚ (ਕਿਸੇ ਵੀ ਥਾਂ) ਨਹੀਂ ਆਉਂਦਾ, ਇਸ ਲਈ ਉਹ $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ ਅਤੇ $!A$ ਵਿੱਚ $c$ ਲਈ !!{free for} ਵੀ ਹੈ। ਹੁਣ ਜੇਕਰ (ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ) $x$, $!A$ ਵਿੱਚ ਮੁਕਤ ਨਹੀਂ ਹੈ ਅਤੇ $!A$ ਵਿੱਚ $c$ ਲਈ !!{free for} ਹੈ, ਤਾਂ ਬੰਨ੍ਹੇ ਹੋਏ !![obl]{variable} ਦਾ ਨਾਂ ਬਦਲਣ ਦੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਇਸ ਲਈ $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+\lforall[y][\Subst{!A}{y}{c}]$, ਜਿਸ ਤੋਂ $\Gamma \Proves
+\lforall[x][\Subst{!A}{x}{c}]$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{thm}
+\ollabel{thm:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{ਜੇਕਰ $\Gamma \Proves !A(t)$, ਤਾਂ $\Gamma \Proves
+  \lexists[x][!A(x)]$।}{}
+\tagitem{prvAll}{ਜੇਕਰ $\Gamma \Proves \lforall[x][!A(x)]$, ਤਾਂ $\Gamma
+  \Proves !A(t)$।}{}
+\end{tagenumerate}
+\end{thm}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{}
+\tagitem{prvAll} {ਮੰਨ ਲਓ ਕਿ $\Gamma_0 \Proves \lforall[x][!A(x)]$।
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & hyp. \\
+2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\ 
+3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\ 
+\end{derivation}
+}{}
+
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

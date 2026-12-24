@@ -1,0 +1,180 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: minimization-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{req}{min}
+\olsection{ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣਾ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ}
+
+ਬਿਨਾਂ ਹੱਦ ਦੀ ਖੋਜ ਨੂੰ ਦੇਖੀਏ। ਮੰਨ ਲਓ ਕਿ ਫਲਨ $g(x, z)$ ਬਾਕਾਇਦਾ ਹੈ ਅਤੇ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਮਿਸਾਲ ਵਜੋਂ !![obl]{formula}~$!A_g(x, z, y)$ ਨਾਲ। ਮੰਨ ਲਓ ਕਿ $f$ ਦੀ ਪਰਿਭਾਸ਼ਾ $f(z) = \umin{x}{[g(x, z) = 0]}$ ਹੈ। ਅਸੀਂ $f$ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਇੱਕ !!{formula}~$!A_f(z, y)$ ਲੱਭਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਫਲਨ $f(z)$ ਦਾ ਮੁੱਲ ਉਹ ਸੰਖਿਆ~$x$ ਹੈ ਜਿਸ ਲਈ (a) $g(x, z) = 0$ ਹੈ, ਅਤੇ (b) ਜੋ ਅਜਿਹੀ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਹੈ, ਭਾਵ ਹਰੇਕ $w < x$ ਲਈ $g(w, z) \neq 0$। ਸੋ ਇਹ ਇੱਕ ਸੁਭਾਵਿਕ ਚੋਣ ਹੈ:
+\[
+!A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
+  !A_g(w, z, \Obj 0))].
+\]
+ਬੇਸ਼ੱਕ, ਵਿਆਪਕ ਸਥਿਤੀ ਵਿੱਚ ਸਾਨੂੰ $z$ ਦੀ ਥਾਂ $z_0$, \dots, $z_k$ ਰੱਖਣੇ ਪੈਣਗੇ।
+
+ਇਸ ਵਾਰ ਵੀ ਸਬੂਤ ਵਿੱਚ ਸਾਨੂੰ ਉਹਨਾਂ ਗੱਲਾਂ ਬਾਰੇ ਕੁਝ ਲੈਮੇ ਚਾਹੀਦੇ ਹਨ ਜਿਹਨਾਂ ਨੂੰ ਕੱਢਣ ਲਈ $\Th{Q}$ ਕਾਫ਼ੀ ਮਜ਼ਬੂਤ ਹੈ।
+
+\begin{lem}
+\ollabel{lem:succ} ਹਰੇਕ !![obl]{constant}~$a$ ਅਤੇ ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ~$n$ ਲਈ,
+\[
+\Th{Q} \Proves \eq[(a' + \num n)][(a + \num n)'].
+\]
+\end{lem}
+
+\begin{proof}
+ਸਬੂਤ, ਹਮੇਸ਼ਾ ਵਾਂਗ, $n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਹੈ। ਪਹਿਲੇ ਕਦਮ ਵਿੱਚ, ਜਿੱਥੇ $n =
+0$, ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Th{Q}$ ਵਾਕ $\eq[(a' + \Obj 0)][(a + \Obj
+0)']$ ਕੱਢਦਾ ਹੈ। ਪਰ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align}
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][a'] \quad \text{ਸਵੈ-ਸਿੱਧ $Q_4$ ਤੋਂ}
+  \ollabel{step1}\\
+  \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{ਸਵੈ-ਸਿੱਧ $Q_4$ ਤੋਂ}
+  \ollabel{step2} \\
+  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{\olref{step2} ਤੋਂ}
+  \ollabel{step3} \\
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
+  \text{\olref{step1} ਅਤੇ \olref{step3} ਤੋਂ}\notag
+\end{align}
+ਆਗਮਨ ਕਦਮ ਵਿੱਚ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਅਸੀਂ $\Th{Q}
+\Proves \eq[(a' + \num n)][(a + \num n)']$ ਦਿਖਾ ਚੁੱਕੇ ਹਾਂ। ਕਿਉਂਕਿ $\num{n+1}$ ਤਾਂ $\num{n}'$ ਹੀ ਹੈ, ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Th{Q}$ ਵਾਕ $\eq[(a' + \num{n}')][(a + \num{n}')']$ ਕੱਢਦਾ ਹੈ। ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align}
+  \Th{Q} & \Proves \eq[(a' + \num n')][(a' + \num n)'] \quad
+  \text{ਸਵੈ-ਸਿੱਧ $!Q_5$ ਤੋਂ} \ollabel{step5}\\
+  \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
+  \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ} \ollabel{step6}\\
+  \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
+  \text{\olref{step5} ਅਤੇ \olref{step6} ਤੋਂ।} \notag
+\end{align}
+\end{proof}
+
+ਇਹ ਗੱਲ ਫਿਰ ਕਹਿਣੀ ਬਣਦੀ ਹੈ ਕਿ ਇਹ ਉਸ ਦਾਅਵੇ ਨਾਲੋਂ ਕਮਜ਼ੋਰ ਹੈ ਕਿ $\Th{Q}$ ਵਾਕ $\lforall[x][\lforall[y][(x' + y) = (x + y)']]$ ਕੱਢਦਾ ਹੈ। ਭਾਵੇਂ ਇਹ !!{sentence}~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, $\Th{Q}$ ਇਸਨੂੰ ਨਹੀਂ ਕੱਢਦਾ।
+
+\begin{lem}
+\ollabel{lem:less-zero}
+$\Th{Q} \Proves \lforall[x][\lnot x < \Obj 0]$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਸਬੂਤ ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਦਿੰਦੇ ਹਾਂ (ਭਾਵ, ਰਸਮੀ !!{derivation} ਕਿਵੇਂ ਬਣਾਉਣਾ ਹੈ, ਇਸ ਬਾਰੇ ਸਿਰਫ਼ ਇਸ਼ਾਰੇ ਦਿੰਦੇ ਹਾਂ)।
+
+ਸਾਨੂੰ ਕਿਸੇ ਵੀ~$a$ ਲਈ $\lnot a < \Obj 0$ ਕੱਢਣਾ ਹੈ। ਚਿੰਨ੍ਹ $<$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਸਾਨੂੰ $\Th{Q}$ ਵਿੱਚ $\lnot
+\lexists[y][\eq[(y'+a)][\Obj 0]]$ ਕੱਢਣਾ ਪਵੇਗਾ। ਅਸੀਂ $\lexists[y][\eq[(y'+a)][\Obj 0]]$ ਨੂੰ ਪਰਿਕਲਪਨਾ ਲੈ ਕੇ ਇੱਕ ਸਵੈ-ਵਿਰੋਧ ਦਿਖਾਵਾਂਗੇ। ਮੰਨ ਲਓ ਕਿ $\eq[(b'+a)][\Obj 0]$। ਸਵੈ-ਸਿੱਧ $!Q_3$ ਵਰਤ ਕੇ ਸਾਨੂੰ $\eq[a][\Obj 0] \lor \lexists[y][\eq[a][y']]$ ਮਿਲਦਾ ਹੈ। ਅਸੀਂ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ।
+
+ਪਹਿਲੀ ਸਥਿਤੀ: $\eq[a][\Obj 0]$ ਸੱਚ ਹੈ। ਵਾਕ $\eq[(b'+a)][\Obj 0]$ ਤੋਂ ਸਾਨੂੰ $\eq[(b' + \Obj 0)][\Obj 0]$ ਮਿਲਦਾ ਹੈ। ਸਿਧਾਂਤ $\Th{Q}$ ਦੇ ਸਵੈ-ਸਿੱਧ~$!Q_4$ ਤੋਂ ਸਾਨੂੰ $\eq[(b' + \Obj 0)][b']$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ $\eq[b'][\Obj 0]$ ਵੀ। ਪਰ ਸਵੈ-ਸਿੱਧ~$!Q_2$ ਤੋਂ ਸਾਨੂੰ $\eq/[b'][\Obj 0]$ ਵੀ ਮਿਲਦਾ ਹੈ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+
+ਦੂਜੀ ਸਥਿਤੀ: ਘੱਟੋ-ਘੱਟ ਇੱਕ $c$ ਲਈ $\eq[a][c']$। ਪਰ ਫਿਰ ਸਾਨੂੰ $\eq[(b' +
+c')][\Obj 0]$ ਮਿਲਦਾ ਹੈ। ਸਵੈ-ਸਿੱਧ~$!Q_5$ ਤੋਂ ਸਾਨੂੰ $\eq[(b' + c)'][\Obj 0]$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਫਿਰ ਸਵੈ-ਸਿੱਧ~$Q_2$ ਨਾਲ ਸਵੈ-ਵਿਰੋਧ ਹੁੰਦਾ ਹੈ।
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:less-nsucc}
+ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ~$n$ ਲਈ,
+\[
+  \Th{Q} \Proves
+  \lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor
+    \eq[x][\num n]))].
+  \]
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ~$n$ 'ਤੇ ਆਗਮਨ ਵਰਤਦੇ ਹਾਂ। ਪਹਿਲਾ ਕਦਮ ਦੇਖੀਏ, ਜਦੋਂ $n = 0$ ਹੈ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਸਾਨੂੰ ਕਿਸੇ ਵੀ~$a$ ਲਈ $a < \num 1 \lif \eq[a][\Obj 0]$ ਦਿਖਾਉਣਾ ਹੈ। ਮੰਨ ਲਓ ਕਿ $a < \num 1$। ਫਿਰ $<$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਵਾਲੇ ਸਵੈ-ਸਿੱਧ ਤੋਂ ਸਾਨੂੰ $\lexists[y][\eq[(y'+a)][\Obj 0']]$ ਮਿਲਦਾ ਹੈ (ਕਿਉਂਕਿ $\num 1 \ident
+\Obj 0'$)।
+
+ਮੰਨ ਲਓ ਕਿ $b$ ਵਿੱਚ ਇਹ ਗੁਣ ਹੈ, ਭਾਵ ਸਾਨੂੰ $\eq[(b'+a)][\Obj 0']$ ਮਿਲਦਾ ਹੈ। ਸਾਨੂੰ $\eq[a][\Obj 0]$ ਦਿਖਾਉਣਾ ਹੈ। ਸਵੈ-ਸਿੱਧ~$!Q_3$ ਤੋਂ ਜਾਂ ਤਾਂ $\eq[a][\Obj 0]$, ਜਾਂ ਅਜਿਹਾ $c$ ਹੈ ਜਿਸ ਲਈ $\eq[a][c']$। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਦਿਖਾਉਣ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ। ਸੋ ਮੰਨ ਲਓ ਕਿ $\eq[a][c']$। ਫਿਰ ਸਾਨੂੰ $\eq[(b' + c')][\Obj 0']$ ਮਿਲਦਾ ਹੈ। ਸਿਧਾਂਤ $\Th{Q}$ ਦੇ ਸਵੈ-ਸਿੱਧ~$!Q_5$ ਤੋਂ ਸਾਨੂੰ $\eq[(b'+c)'][\Obj 0']$ ਮਿਲਦਾ ਹੈ। ਸਵੈ-ਸਿੱਧ~$!Q_1$ ਤੋਂ $\eq[(b' + c)][\Obj
+0]$ ਮਿਲਦਾ ਹੈ। ਪਰ ਸਵੈ-ਸਿੱਧ~$!Q_8$ ਮੁਤਾਬਕ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $c < \Obj 0$, ਜੋ \olref{lem:less-zero} ਨਾਲ ਸਵੈ-ਵਿਰੋਧ ਵਿੱਚ ਹੈ।
+
+ਹੁਣ ਆਗਮਨ ਕਦਮ। ਅਸੀਂ~$n$ ਵਾਲੀ ਸਥਿਤੀ ਮੰਨ ਕੇ $n+1$ ਵਾਲੀ ਸਥਿਤੀ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਸੋ ਮੰਨ ਲਓ ਕਿ $a < \num {n+2}$। ਫਿਰ $!Q_3$ ਵਰਤ ਕੇ ਅਸੀਂ ਦੋ ਸਥਿਤੀਆਂ ਦੇਖ ਸਕਦੇ ਹਾਂ: ਜਾਂ ਤਾਂ $\eq[a][\Obj 0]$ ਜਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$b$ ਲਈ $\eq[a][b']$। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $\eq[a][\Obj 0] \lor \dots \lor
+\eq[a][\num{n+1}]$ ਆਪਣੇ ਆਪ ਮਿਲ ਜਾਂਦਾ ਹੈ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ $b'
+< \num {n+2}$, ਭਾਵ $b' < \num{n+1}'$। ਸਵੈ-ਸਿੱਧ~$!Q_8$ ਤੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $c$ ਲਈ $\eq[(c'+b')][\num{n+1}']$। ਸਵੈ-ਸਿੱਧ $!Q_5$ ਤੋਂ $\eq[(c'+b)'][\num{n+1}']$ ਮਿਲਦਾ ਹੈ। ਸਵੈ-ਸਿੱਧ~$!Q_1$ ਤੋਂ $\eq[(c'+b)][\num{n+1}]$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ ਸਵੈ-ਸਿੱਧ~$!Q_8$ ਤੋਂ $b < \num{n+1}$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\eq[b][\Obj 0] \lor \dots \lor \eq[b][\num{n}]$। ਇਸ ਤੋਂ ਤਰਕ ਰਾਹੀਂ $\eq[b'][\Obj 0'] \lor \dots \lor \eq[b'][\num{n}']$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਫਿਰ $\eq[a][\num{1}] \lor \dots \lor \eq[a][\num{n+1}]$, ਕਿਉਂਕਿ $\eq[a][b']$।
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:trichotomy} ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ~$m$ ਲਈ,
+\[
+  \Th{Q} \Proves
+  \lforall[y][((y < \num{m} \lor \num{m} < y) \lor \eq[y][\num{m}])].
+  \]
+\end{lem}
+
+\begin{proof}
+$m$ 'ਤੇ ਆਗਮਨ ਨਾਲ। ਪਹਿਲਾਂ $m=0$ ਵਾਲੀ ਸਥਿਤੀ ਦੇਖੋ। ਸਵੈ-ਸਿੱਧ~$!Q_3$ ਤੋਂ $\Th{Q} \Proves
+\lforall[y][(\eq[y][\Obj 0] \lor \lexists[z][\eq[y][z']])]$। ਕੋਈ ਵੀ $a$ ਲਓ। ਫਿਰ ਜਾਂ ਤਾਂ $\eq[a][\Obj 0]$, ਜਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$b$ ਲਈ $\eq[a][b']$। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਸਾਨੂੰ $(a < \Obj 0 \lor \Obj
+0 < a) \lor \eq[a][\Obj 0]$ ਵੀ ਮਿਲਦਾ ਹੈ। ਪਰ ਜੇਕਰ $\eq[a][b']$, ਤਾਂ ਬਰਾਬਰੀ~$\eq$ ਦੇ ਤਰਕ ਤੋਂ $\eq[(b' +
+\Obj 0)][(a + \Obj 0)]$। ਸਵੈ-ਸਿੱਧ $!Q_4$ ਤੋਂ $\eq[(a +
+\Obj 0)][a]$, ਇਸ ਲਈ ਸਾਨੂੰ $\eq[(b' + \Obj 0)][a]$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਤੋਂ $\lexists[z][\eq[(z' + \Obj 0)][a]]$। ਸਵੈ-ਸਿੱਧ $!Q_8$ ਵਿੱਚ ਦਿੱਤੀ $<$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\Obj 0 < a$। ਜੇਕਰ $\Obj 0 < a$, ਤਾਂ $(\Obj 0 < a \lor a
+< \Obj 0) \lor \eq[a][\Obj 0]$ ਵੀ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ ਸਾਨੂੰ ਇਹ ਮਿਲਿਆ ਹੈ:
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][((y < \num{m} \lor \num{m} < y) \lor
+    \eq[y][\num{m}])]
+  \intertext{ਅਤੇ ਅਸੀਂ ਇਹ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ:}
+  \Th{Q} & \Proves \lforall[y][((y < \num{m+1} \lor \num{m+1} < y) \lor
+    \eq[y][\num{m+1}])]
+\end{align*}
+ਕੋਈ ਵੀ $a$ ਲਓ। ਸਵੈ-ਸਿੱਧ $!Q_3$ ਤੋਂ ਜਾਂ ਤਾਂ $\eq[a][\Obj 0]$ ਜਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$b$ ਲਈ $\eq[a][b']$। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਸਵੈ-ਸਿੱਧ $!Q_4$ ਤੋਂ ਸਾਨੂੰ $\eq[\num{m}' +
+a][\num{m+1}]$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ $!Q_8$ ਤੋਂ $a < \num{m+1}$।
+
+ਹੁਣ ਦੂਜੀ ਸਥਿਤੀ, $\eq[a][b']$, ਦੇਖੋ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $(b < \num{m} \lor \num{m} < b) \lor
+    \eq[b][\num{m}]$।
+
+ਪਹਿਲਾ ``ਜਾਂ'' ਵਾਲਾ ਹਿੱਸਾ $b < \num{m}$ (ਸਵੈ-ਸਿੱਧ $!Q_8$ ਤੋਂ) $\lexists[z][\eq[(z' + b)][\num{m}]]$ ਦੇ ਸਮਤੁੱਲ ਹੈ। ਮੰਨ ਲਓ ਕਿ $c$ ਵਿੱਚ ਇਹ ਗੁਣ ਹੈ। ਜੇਕਰ $\eq[(c' + b)][\num{m}]$, ਤਾਂ $\eq[(c' + b)'][\num{m}']$ ਵੀ। ਸਵੈ-ਸਿੱਧ $!Q_5$ ਤੋਂ $\eq[(c' + b)'][(c' + b')]$। ਇਸ ਲਈ $\eq[(c' +
+b')][\num{m}']$। ਹੁਣ~$c'$ ਦੀ ਥਾਂ ਹੋਂਦ ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ ਲਾਉਣ ਨਾਲ ਸਾਨੂੰ $\lexists[u][\eq[(u' + b')][\num{m+1}]]$ ਮਿਲਦਾ ਹੈ। ਇੱਥੇ ਇਹ ਗੱਲ ਧਿਆਨ ਵਿੱਚ ਰੱਖੀ ਹੈ ਕਿ $\num{m}'
+\ident \num{m+1}$। ਇਸ ਲਈ ਜੇਕਰ $b < \num{m}$, ਤਾਂ $b' < \num{m+1}$ ਅਤੇ ਇਸ ਲਈ $a < \num{m+1}$।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\num{m} < b$, ਭਾਵ $\lexists[z][\eq[(z' +
+\num{m})][b]]$। ਮੰਨ ਲਓ $c$ ਅਜਿਹਾ~$z$ ਹੈ, ਭਾਵ $\eq[(c' +
+\num{m})][b]$। ਤਰਕ ਤੋਂ $\eq[(c' + \num{m})'][b']$। ਸਵੈ-ਸਿੱਧ $!Q_5$ ਤੋਂ $\eq[(c' + \num{m}')][b']$। ਕਿਉਂਕਿ $\eq[a][b']$ ਅਤੇ $\num{m}' \ident
+\num{m+1}$, ਇਸ ਲਈ $\eq[(c' + \num{m+1})][a]$। ਸਵੈ-ਸਿੱਧ $!Q_8$ ਤੋਂ $\num{m+1} < a$।
+
+ਅਖ਼ੀਰ ਵਿੱਚ ਮੰਨ ਲਓ ਕਿ $\eq[b][\num{m}]$। ਫਿਰ ਤਰਕ ਤੋਂ $\eq[b'][\num{m}']$, ਅਤੇ ਇਸ ਲਈ $\eq[a][\num{m+1}]$।
+
+ਇਸ ਲਈ~$m$ ਅਤੇ~$b$ ਵਾਲੀ ਸਥਿਤੀ ਦੇ ਹਰੇਕ ``ਜਾਂ'' ਵਾਲੇ ਹਿੱਸੇ ਤੋਂ ਸਾਨੂੰ~$m+1$ ਅਤੇ~$a$ ਵਾਲੀ ਸਥਿਤੀ ਦਾ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹਿੱਸਾ ਮਿਲ ਜਾਂਦਾ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-minimization}
+ਜੇਕਰ ਫ਼ਾਰਮੂਲਾ $!A_g(x, z, y)$ ਫਲਨ $g(x, z)$ ਨੂੰ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਉਂਦਾ ਹੈ, ਤਾਂ ਫ਼ਾਰਮੂਲਾ
+\[
+!A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
+  !A_g(w, z, \Obj 0))]
+\]
+ਫਲਨ $f(z) = \umin{x}{[g(x, z) = 0]}$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $f(n) = m$, ਤਾਂ $\Th{Q} \Proves !A_f(\num n, \num m)$, ਭਾਵ
+\begin{align}
+  \Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0) \land \lforall[w][(w <
+    \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]. \notag
+  \intertext{ਫ਼ਾਰਮੂਲਾ $!A_g(x, z, y)$ ਫਲਨ $g(x, z)$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ ਅਤੇ ਜੇਕਰ $f(n) = m$, ਤਾਂ $g(m, n) = 0$। ਇਸ ਲਈ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ:}
+\Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0). \notag
+\intertext{ਜੇਕਰ $f(n) = m$, ਤਾਂ ਹਰੇਕ $k < m$ ਲਈ $g(k, n) \neq 0$। ਇਸ ਲਈ}
+\Th{Q} & \Proves \lnot !A_g(\num{k}, \num{n}, \Obj 0). \notag
+\intertext{ਇਸ ਤੋਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:}
+\Th{Q} & \Proves \lforall[w][(w < \num{m} \lif \lnot
+  !A_g(w, \num{n}, \Obj 0))]. \ollabel{rep-less}
+\end{align}
+ਜੇਕਰ $m = 0$, ਤਾਂ ਇਹ \olref{lem:less-zero} ਤੋਂ ਮਿਲਦਾ ਹੈ; ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਇਹ \olref{lem:less-nsucc} ਤੋਂ ਮਿਲਦਾ ਹੈ।
+
+ਹੁਣ ਦਿਖਾਈਏ ਕਿ ਜੇਕਰ $f(n) = m$, ਤਾਂ $\Th{Q} \Proves
+\lforall[y][(!A_f(\num{n}, y) \lif \eq[y][\num{m}])]$। ਇੱਥੇ ਫਿਰ ਅਸੀਂ ਦਲੀਲ ਦਾ ਗ਼ੈਰ-ਰਸਮੀ ਖਾਕਾ ਦੇਵਾਂਗੇ; ਇਸਨੂੰ ਰਸਮੀ ਰੂਪ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+
+ਮੰਨ ਲਓ ਕਿ $!A_f(\num{n}, b)$। ਇਸ ਤੋਂ ਸਾਨੂੰ (a) $!A_g(b, \num{n},
+\Obj 0)$ ਅਤੇ (b) $\lforall[w][(w < b \lif \lnot !A_g(w, \num{n}, \Obj
+  0))]$ ਮਿਲਦੇ ਹਨ। \olref{lem:trichotomy} ਤੋਂ $(b < \num{m} \lor \num{m} < b)
+\lor \eq[b][\num{m}]$। ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ $b < \num{m}$ ਅਤੇ $\num{m}
+< b$ ਦੋਹਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਤੋਂ ਸਵੈ-ਵਿਰੋਧ ਮਿਲਦਾ ਹੈ।
+
+ਜੇਕਰ $\num{m} < b$, ਤਾਂ (b) ਤੋਂ $\lnot !A_g(\num{m}, \num{n}, \Obj 0)$ ਮਿਲਦਾ ਹੈ। ਪਰ $m = f(n)$, ਇਸ ਲਈ $g(m, n) = 0$। ਅਤੇ ਕਿਉਂਕਿ $!A_g$ ਫਲਨ~$g$ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ $\Th{Q} \Proves
+!A_g(\num{m}, \num{n}, \Obj 0)$। ਸੋ ਸਾਨੂੰ ਇੱਕ ਸਵੈ-ਵਿਰੋਧ ਮਿਲਦਾ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $b < \num{m}$। \olref{rep-less} ਤੋਂ $\Th{Q} \Proves \lforall[w][(w <
+  \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]$, ਇਸ ਲਈ ਸਾਨੂੰ $\lnot !A_g(b, \num{n}, \Obj 0)$ ਮਿਲਦਾ ਹੈ। ਇਹ ਫਿਰ (a) ਨਾਲ ਸਵੈ-ਵਿਰੋਧ ਵਿੱਚ ਹੈ।
+\end{proof}
+
+\end{document}

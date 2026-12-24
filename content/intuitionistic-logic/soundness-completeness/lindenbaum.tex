@@ -1,0 +1,93 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: lindenbaum
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sc}{lin}
+
+\olsection{ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ}
+
+ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦੀ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਸਿੱਧ ਕਰਨ ਲਈ ਅਸੀਂ ਮੰਨ ਲੈਂਦੇ ਹਾਂ ਕਿ $\Gamma \Proves/ !A$ ਅਤੇ ਅਜਿਹਾ ਮਾਡਲ ਬਣਾਉਂਦੇ ਹਾਂ ਜਿਸ ਲਈ $\mSat{M}{\Gamma}$ ਅਤੇ~$\mSat/{M}{!A}$।
+
+ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਅਸੀਂ !![obl]{derivability} ਦੇ ਸੰਬੰਧ ਨੂੰ ਅਵਿਰੋਧੀ ਹੋਣ ਦੀ ਧਾਰਨਾ ਨਾਲ ਦੱਸ ਸਕਦੇ ਹਾਂ, ਕਿਉਂਕਿ !!{formula}~$!A$, !![obl]{formula}s ਦੇ ਸਮੂਹ ਤੋਂ !!{derivable} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A$ ਦਾ ਖੰਡਨ ਜੋੜਨ ਨਾਲ ਉਹ ਸਮੂਹ ਸਵੈ-ਵਿਰੋਧੀ ਹੋ ਜਾਵੇ। ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਇਉਂ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਜੇਕਰ $\lnot!A$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ ਸਾਨੂੰ ਸਿਰਫ਼ ਇਹ ਮਿਲਦਾ ਹੈ ਕਿ $\Proves \lnot\lnot !A$। ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ $\lnot\lnot!A \lif !A$ ਦਾ ਹਰ ਹਾਲ ਵਿੱਚ ਸੱਚ ਹੋਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ, ਇਸ ਲਈ ਅਸੀਂ ਇਹ ਸਿੱਟਾ ਨਹੀਂ ਕੱਢ ਸਕਦੇ ਕਿ~$\Proves
+!A$।
+
+ਸੋ ਮਾਡਲ~$\mModel{M}$ ਬਣਾਉਂਦਿਆਂ ਸਾਨੂੰ !![obl]{formula}~$!A$ ਦੇ !![obl]{nonderivability} ਦਾ ਧਿਆਨ ਰੱਖਣਾ ਪਵੇਗਾ। ਇਸੇ ਲਈ ਅਸੀਂ ਮਾਡਲ $\mModel{M}$ ਬਣਾਉਣ ਵਾਸਤੇ ਪੂਰਨ ਸਮੂਹ $\Gamma^* \supseteq \Gamma$ ਨਹੀਂ ਵਰਤ ਸਕਾਂਗੇ, ਕਿਉਂਕਿ ਹਰੇਕ ਪੂਰਨ ਸਮੂਹ $\Gamma^*$ ਲਈ $\Gamma^* \Proves !A \lor \lnot !A$।
+
+ਪੂਰਨ ਸਮੂਹ~$\Gamma^*$ ਦੀ ਥਾਂ ਅਸੀਂ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਪ੍ਰਾਈਮ ਸਮੂਹ ਦੀ ਧਾਰਨਾ ਵਰਤਾਂਗੇ:
+
+\begin{defn}\ollabel{defn:prime}
+  !![obl]{formula}s ਦੇ ਸਮੂਹ~$\Gamma$ ਨੂੰ \emph{ਪ੍ਰਾਈਮ} (prime) ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:
+  \begin{enumerate}
+  \item\ollabel{defn:prime1} ਸਮੂਹ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ, ਭਾਵ $\Gamma \Proves/ \lfalse$।
+  \item\ollabel{defn:prime2} ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $!A \in \Gamma$।
+  \item\ollabel{defn:prime3} ਜੇਕਰ $!A \lor !B \in \Gamma$, ਤਾਂ ਜਾਂ ਤਾਂ $!A \in
+    \Gamma$ ਜਾਂ $!B \in \Gamma$।
+  \end{enumerate}
+\end{defn}
+
+\begin{lem}[ਲਿੰਡਨਬਾਊਮ ਦਾ ਲੈਮਾ]
+  \ollabel{lem:lindenbaum} ਜੇਕਰ $\Gamma \Proves/ !A$, ਤਾਂ ਅਜਿਹਾ ਸਮੂਹ $\Gamma^* \supseteq \Gamma$ ਹੈ ਜੋ ਪ੍ਰਾਈਮ ਹੈ ਅਤੇ ਜਿਸ ਲਈ $\Gamma^* \Proves/ !A$।
+\end{lem}
+
+\begin{proof}
+  ਮੰਨ ਲਓ $!B_1 \lor !C_1$, $!B_2 \lor !C_2$, \dots, ਸ਼ਕਲ~$!B \lor !C$ ਵਾਲੇ ਸਾਰੇ !![obl]{formula}s ਦੀ ਸੂਚੀ ਹੈ। ਅਸੀਂ !![obl]{formula}s ਦੇ ਸਮੂਹਾਂ~$\Gamma_n$ ਦਾ ਇੱਕ ਵਧਦਾ ਅਨੁਕ੍ਰਮ ਬਣਾਵਾਂਗੇ। ਹਰੇਕ ਸਮੂਹ $\Gamma_{n+1}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ: ਸਮੂਹ $\Gamma_n$ ਵਿੱਚ ਇੱਕ ਨਵਾਂ !!{formula} ਜੋੜ ਦਿਓ। $\Gamma^*$ ਸਾਰੇ ਸਮੂਹਾਂ~$\Gamma_n$ ਦੀ ਸੰਘ ਹੋਵੇਗੀ। ਨਵੇਂ !!{formula}s ਅਸੀਂ ਇਉਂ ਚੁਣਾਂਗੇ ਕਿ ਸਮੂਹ $\Gamma^*$ ਪ੍ਰਾਈਮ ਹੋਵੇ ਅਤੇ ਫਿਰ ਵੀ $\Gamma^* \Proves/ !A$ ਰਹੇ। ਭਾਵ, ਹਰੇਕ ਕਦਮ 'ਤੇ ਸਾਨੂੰ ``ਜਾਂ'' ਵਾਲਾ ਪਹਿਲਾ ਅਜਿਹਾ ਫ਼ਾਰਮੂਲਾ~$!B_i \lor !C_i$ ਲੱਭਣਾ ਹੈ ਜੋ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰੇ:
+  \begin{enumerate}
+  \item\ollabel{gamma-1} $\Gamma_n \Proves !B_i \lor !C_i$।
+  \item\ollabel{gamma-2} $!B_i \notin \Gamma_n$ ਅਤੇ $!C_i \notin \Gamma_n$।
+  \end{enumerate}
+  ਜੇਕਰ $\Gamma_n \cup \{!B_i\}
+  \Proves/ !A$, ਤਾਂ ਅਸੀਂ ਸਮੂਹ $\Gamma_n$ ਵਿੱਚ $!B_i$ ਜੋੜਦੇ ਹਾਂ; ਨਹੀਂ ਤਾਂ $!C_i$ ਜੋੜਦੇ ਹਾਂ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਇਹ ਤਰੀਕਾ ਕੰਮ ਕਰਦਾ ਹੈ। ਫ਼ਿਲਹਾਲ, $i(n)$ ਉਸ ਸਭ ਤੋਂ ਛੋਟੇ $i$ ਨੂੰ ਲਿਖਾਂਗੇ ਜਿਸ ਲਈ \olref{gamma-1} ਅਤੇ~\olref{gamma-2} ਸੱਚ ਹਨ।
+  
+  ਅਸੀਂ $\Gamma_0 = \Gamma$ ਲੈਂਦੇ ਹਾਂ ਅਤੇ ਅੱਗੇ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+  \Gamma_{n+1} = \begin{cases}
+    \Gamma_n \cup \{!B_{i(n)}\} &
+    \text{ਜੇਕਰ $\Gamma_n \cup \{!B_{i(n)}\} \Proves/ !A$} \\
+    \Gamma_n \cup \{!C_{i(n)}\} & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+    \end{cases}\text{।}
+  \]
+  ਜੇਕਰ $i(n)$ ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ, ਭਾਵ ਜਦੋਂ ਵੀ $\Gamma_n \Proves !B \lor !C$ ਹੋਵੇ, ਤਾਂ ਜਾਂ ਤਾਂ $!B \in \Gamma_n$ ਜਾਂ $!C \in \Gamma_n$ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ $\Gamma_{n+1}
+  = \Gamma_n$ ਲੈਂਦੇ ਹਾਂ। ਹੁਣ $\Gamma^* = \bigcup_{n=0}^\infty \Gamma_n$ ਲਓ।
+
+  ਪਹਿਲਾਂ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਹਰੇਕ $n$ ਲਈ $\Gamma_n \Proves/ !A$। ਅਸੀਂ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਚੱਲਦੇ ਹਾਂ। ਜਦੋਂ $n = 0$, ਤਾਂ ਥਿਊਰਮ ਦੀ ਪਰਿਕਲਪਨਾ ਤੋਂ ਦਾਅਵਾ ਸੱਚ ਹੈ, ਭਾਵ $\Gamma \Proves/ !A$। ਜੇਕਰ $n>0$, ਤਾਂ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ $\Gamma_n \Proves/ !A$, ਤਾਂ $\Gamma_{n+1} \Proves/ !A$। ਜੇਕਰ $i(n)$ ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ, ਤਾਂ $\Gamma_{n+1} = \Gamma_n$ ਅਤੇ ਸਿੱਧ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ ਰਹਿੰਦਾ। ਸੋ ਮੰਨ ਲਓ ਕਿ $i(n)$ ਦਾ ਮੁੱਲ ਹੈ। ਸੌਖ ਲਈ $i =
+  i(n)$ ਲਓ।
+  
+  ਅਸੀਂ ਦਾਅਵੇ ਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਾਂਗੇ। ਮੰਨ ਲਓ ਕਿ $\Gamma_{n+1}
+  \Proves !A$। ਜਿਵੇਂ ਅਸੀਂ ਸਮੂਹ ਬਣਾਇਆ ਹੈ, ਜੇਕਰ $\Gamma_n \cup \{!B_i\} \Proves/ !A$, ਤਾਂ $\Gamma_{n+1} = \Gamma_n \cup
+  \{!B_i\}$; ਨਹੀਂ ਤਾਂ $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$। ਸਪਸ਼ਟ ਹੈ ਕਿ ਪਹਿਲੀ ਸਥਿਤੀ ਨਹੀਂ ਹੋ ਸਕਦੀ, ਕਿਉਂਕਿ ਫਿਰ $\Gamma_{n+1} \Proves/ !A$ ਹੁੰਦਾ। ਇਸ ਲਈ $\Gamma_n \cup
+  \{!B_i\} \Proves !A$ ਅਤੇ $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$। $i(n)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਸਾਨੂੰ $\Gamma _n \Proves !B_i \lor
+  !C_i$ ਮਿਲਦਾ ਹੈ। ਇਹ ਵੀ ਹੈ ਕਿ $\Gamma_n \cup \{!B_i\} \Proves !A$। ਨਾਲੇ $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\} \Proves !A$। ਇਸ ਲਈ $\Gamma_n
+  \Proves !A$, ਅਤੇ ਇਹੀ ਅਸੀਂ ਦਿਖਾਉਣਾ ਸੀ।
+
+  ਜੇਕਰ $\Gamma^* \Proves !A$ ਹੁੰਦਾ, ਤਾਂ ਅਜਿਹਾ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma'
+  \subseteq \Gamma^*$ ਹੁੰਦਾ ਜਿਸ ਲਈ $\Gamma' \Proves !A$। ਹਰੇਕ ਤੱਤ $!D \in
+  \Gamma'$ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$i$ ਲਈ ਸਮੂਹ $\Gamma_i$ ਵਿੱਚ ਹੋਣਾ ਹੀ ਹੈ। ਮੰਨ ਲਓ $n$ ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਵੱਡਾ ਹੈ। ਕਿਉਂਕਿ ਜੇਕਰ $i \le n$, ਤਾਂ $\Gamma_i \subseteq \Gamma_n$, ਇਸ ਲਈ $\Gamma'
+  \subseteq \Gamma_n$। ਪਰ ਫਿਰ $\Gamma_n \Proves !A$ ਹੋਵੇਗਾ, ਜੋ ਸਾਡੇ ਹੁਣੇ ਦਿੱਤੇ ਸਬੂਤ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ ਕਿ $\Gamma_n \Proves/ !A$।
+
+  ਅਖ਼ੀਰ ਵਿੱਚ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਸਮੂਹ $\Gamma^*$ ਪ੍ਰਾਈਮ ਹੈ, ਭਾਵ ਇਹ \olref{defn:prime} ਦੀਆਂ ਸ਼ਰਤਾਂ \olref{defn:prime1}, \olref{defn:prime2} ਅਤੇ~\olref{defn:prime3} ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ।
+
+  ਪਹਿਲਾਂ, $\Gamma^* \Proves/ !A$, ਇਸ ਲਈ ਸਮੂਹ $\Gamma^*$ ਅਵਿਰੋਧੀ ਹੈ ਅਤੇ \olref{defn:prime1} ਸੱਚ ਹੈ।
+
+  ਹੁਣ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਜੇਕਰ $\Gamma^* \Proves !B \lor !C$, ਤਾਂ ਜਾਂ ਤਾਂ $!B
+  \in \Gamma^*$ ਜਾਂ $!C \in \Gamma^*$। ਇਸ ਨਾਲ \olref{defn:prime3} ਸਿੱਧ ਹੁੰਦੀ ਹੈ, ਕਿਉਂਕਿ ਜੇਕਰ $!B \lor !C \in \Gamma^*$, ਤਾਂ $\Gamma^* \Proves !B 
+  \lor !C$ ਵੀ ਹੈ। ਸੋ ਮੰਨ ਲਓ ਕਿ $\Gamma^* \Proves !B \lor !C$, ਪਰ $!B
+  \notin \Gamma^*$ ਅਤੇ $!C \notin \Gamma^*$। ਕਿਉਂਕਿ $\Gamma^* \Proves
+  !B \lor !C$, ਇਸ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$ ਲਈ $\Gamma_n \Proves !B \lor !C$। ਫ਼ਾਰਮੂਲਾ $!B \lor
+  !C$ ਸਾਰੇ ``ਜਾਂ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਸੂਚੀ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਮੰਨ ਲਓ $!B_j
+  \lor !C_j$ ਵਜੋਂ। ਫ਼ਾਰਮੂਲਾ $!B_j \lor !C_j$, $i(n)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਦਿੱਤੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ: $\Gamma_n \Proves !B_j
+  \lor !C_j$, ਜਦਕਿ $!B_j \notin \Gamma_n$ ਅਤੇ $!C_j \notin \Gamma_n$। ਹਰੇਕ ਪੜਾਅ 'ਤੇ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਨ ਵਾਲੇ ``ਜਾਂ'' ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ $!B_i \lor !C_i$ ਦੀ ਗਿਣਤੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਘਟਦੀ ਹੈ (ਕਿਉਂਕਿ ਹਰੇਕ ਪੜਾਅ 'ਤੇ ਅਸੀਂ ਜਾਂ ਤਾਂ $!B_i$ ਜੋੜਦੇ ਹਾਂ ਜਾਂ $!C_i$), ਇਸ ਲਈ ਅਜਿਹਾ ਪੜਾਅ~$m$ ਆਵੇਗਾ ਜਦੋਂ $j = i(m)$। ਪਰ ਫਿਰ ਜਾਂ ਤਾਂ $!B \in \Gamma_{m+1}$ ਜਾਂ $!C \in \Gamma_{m+1}$, ਜੋ ਇਸ ਪਰਿਕਲਪਨਾ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ ਕਿ $!B \notin \Gamma^*$ ਅਤੇ $!C \notin
+  \Gamma^*$।
+
+  ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Gamma^* \Proves !B$। ਫਿਰ $\Gamma^* \Proves !B \lor
+  !B$। ਪਰ ਅਸੀਂ ਹੁਣੇ ਸਿੱਧ ਕੀਤਾ ਹੈ ਕਿ ਜੇਕਰ $\Gamma^* \Proves !B \lor !B$, ਤਾਂ $!B \in \Gamma^*$। ਇਸ ਲਈ ਸਮੂਹ $\Gamma^*$, \olref{defn:prime} ਦੀ ਸ਼ਰਤ~\olref{defn:prime2} ਪੂਰੀ ਕਰਦਾ ਹੈ।
+\end{proof}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਜੇਕਰ $\Gamma \Proves/ \bot$, ਤਾਂ ਸਮੂਹ $\Gamma$ ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਅਵਿਰੋਧੀ ਹੈ, ਭਾਵ ਅਜਿਹੀ ਮੁੱਲ-ਵੰਡ ਹੈ ਜਿਸ ਵਿੱਚ~$\Gamma$ ਦੇ ਸਾਰੇ ਫ਼ਾਰਮੂਲੇ ਸੱਚ ਹਨ।
+\end{prob}
+
+\end{document}

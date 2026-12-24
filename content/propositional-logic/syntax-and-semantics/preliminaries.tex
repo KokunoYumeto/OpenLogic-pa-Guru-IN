@@ -1,0 +1,95 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: preliminaries
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pl}{syn}{pre}
+
+\olsection{ਕੁਝ ਮੁੱਢਲੀਆਂ ਗੱਲਾਂ}
+
+\begin{thm}[\emph{!![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਦਾ ਅਸੂਲ}]
+  \ollabel{thm:induction}
+ਜੇਕਰ ਕੋਈ ਗੁਣ~$P$ ਸਾਰੇ ਪਰਮਾਣੂ !![obl]{formula}s ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਅਤੇ ਹੇਠਲੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ:
+  \begin{enumerate}
+    \tagitem{prvNot}{ਜਦੋਂ ਵੀ ਇਹ~$!A$ ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ $\lnot !A$ ਲਈ ਵੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ;}{}
+    \tagitem{prvAnd}{ਜਦੋਂ ਵੀ ਇਹ $!A$ ਅਤੇ~$!B$ ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ $(!A \land !B)$ ਲਈ ਵੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ;}{}
+    \tagitem{prvOr}{ਜਦੋਂ ਵੀ ਇਹ $!A$ ਅਤੇ~$!B$ ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ $(!A \lor !B)$ ਲਈ ਵੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ;}{}
+    \tagitem{prvIf}{ਜਦੋਂ ਵੀ ਇਹ $!A$ ਅਤੇ~$!B$ ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ $(!A \lif !B)$ ਲਈ ਵੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ;}{}
+    \tagitem{prvIff}{ਜਦੋਂ ਵੀ ਇਹ $!A$ ਅਤੇ~$!B$ ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਤਾਂ $(!A \liff !B)$ ਲਈ ਵੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ;}{}
+  \end{enumerate}
+ਤਾਂ $P$ ਹਰੇਕ !![obl]{formula} ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਗੁਣ~$P$ ਵਾਲੇ ਸਾਰੇ !![obl]{formula}s ਦਾ ਇਕੱਠ $S$ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ $S \subseteq \Frm[L_0]$। ਸਮੂਹ $S$, \olref[fml]{defn:formulas} ਦੀਆਂ ਸਾਰੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ: ਇਸ ਵਿੱਚ ਸਾਰੇ ਪਰਮਾਣੂ !!{formula}s ਹਨ ਅਤੇ ਇਹ !![obl]{operator}s ਲਈ ਬੰਦ ਹੈ। ਅਜਿਹੀ ਸਭ ਤੋਂ ਛੋਟੀ ਸ਼੍ਰੇਣੀ $\Frm[L_0]$ ਹੈ, ਇਸ ਲਈ $\Frm[L_0] \subseteq S$। ਸੋ $\Frm[L_0] = S$, ਅਤੇ ਹਰੇਕ ਫ਼ਾਰਮੂਲੇ ਵਿੱਚ ਗੁਣ~$P$ ਹੈ।
+\end{proof}
+
+\begin{prop}\ollabel{prop:balanced}
+ਸਮੂਹ~$\Frm[L_0]$ ਦਾ ਹਰੇਕ !!{formula} \emph{ਸੰਤੁਲਿਤ} (balanced) ਹੈ, ਭਾਵ ਉਸ ਵਿੱਚ ਜਿੰਨੀਆਂ ਖੱਬੀਆਂ ਬਰੈਕਟਾਂ ਹਨ, ਓਨੀਆਂ ਹੀ ਸੱਜੀਆਂ ਹਨ।
+\end{prop}
+
+\begin{prob}
+\olref[pl][syn][pre]{prop:balanced} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prop} \ollabel{prop:noinit}
+ਕਿਸੇ !![obl]{formula} ਦੇ ਸ਼ੁਰੂ ਦਾ ਕੋਈ ਵੀ ਉਚਿਤ ਹਿੱਸਾ ਆਪ !!{formula} ਨਹੀਂ ਹੈ।
+\end{prop}
+
+\begin{prob}
+\olref[pl][syn][pre]{prop:noinit} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prop}[ਇੱਕੋ ਤਰ੍ਹਾਂ ਪੜ੍ਹਿਆ ਜਾਣਾ]
+ਸਮੂਹ $ \Frm[L_0]$ ਦੇ ਕਿਸੇ ਵੀ !![obl]{formula}~$!A$ ਨੂੰ ਹੇਠਲੀਆਂ ਸ਼ਕਲਾਂ ਵਿੱਚੋਂ ਇੱਕ ਅਤੇ ਸਿਰਫ਼ ਇੱਕ ਸ਼ਕਲ ਵਿੱਚ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ ਹੈ:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$।}{}
+
+\tagitem{prvTrue}{$\ltrue$।}{}
+
+\item $\Obj p_n$, ਘੱਟੋ-ਘੱਟ ਇੱਕ $\Obj p_n \in  \PVar$ ਲਈ।
+  
+\tagitem{prvNot}{$\lnot !B$, ਘੱਟੋ-ਘੱਟ ਇੱਕ !![obl]{formula}~$!B$ ਲਈ।}{}
+
+\tagitem{prvAnd}{$(!B \land !C)$, !![obl]{formula}s $!B$ ਅਤੇ~$!C$ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਜੋੜੇ ਲਈ।}{}
+
+\tagitem{prvOr}{$(!B \lor !C)$, !![obl]{formula}s $!B$ ਅਤੇ~$!C$ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਜੋੜੇ ਲਈ।}{}
+
+\tagitem{prvIf}{$(!B \lif !C)$, !![obl]{formula}s $!B$ ਅਤੇ~$!C$ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਜੋੜੇ ਲਈ।}{}
+
+\tagitem{prvIff}{$(!B \liff !C)$, !![obl]{formula}s $!B$ ਅਤੇ~$!C$ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਜੋੜੇ ਲਈ।}{}
+\end{enumerate}
+ਇੰਨਾ ਹੀ ਨਹੀਂ, ਇਹ ਪੜ੍ਹਤ \emph{ਇੱਕੋ ਇੱਕ} ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਫ਼ਾਰਮੂਲੇ $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ। ਮਿਸਾਲ ਵਜੋਂ, ਮੰਨ ਲਓ ਕਿ $!A$ ਦੀਆਂ ਦੋ ਵੱਖਰੀਆਂ ਪੜ੍ਹਤਾਂ ਹਨ: $(!B \lif !C)$ ਅਤੇ $(!B' \lif !C')$। ਤਾਂ $!B$ ਅਤੇ $!B'$ ਇੱਕੋ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ (ਨਹੀਂ ਤਾਂ ਇੱਕ, ਦੂਜੇ ਦੇ ਸ਼ੁਰੂ ਦਾ ਉਚਿਤ ਹਿੱਸਾ ਹੋਵੇਗਾ)। ਸੋ ਜੇਕਰ $!A$ ਦੀਆਂ ਦੋਵੇਂ ਪੜ੍ਹਤਾਂ ਵੱਖਰੀਆਂ ਹਨ, ਤਾਂ ਇਸਦਾ ਇੱਕੋ ਕਾਰਨ ਹੋ ਸਕਦਾ ਹੈ: $!C$ ਅਤੇ $!C'$ ਚਿੰਨ੍ਹਾਂ ਦੇ ਇੱਕੋ ਅਨੁਕ੍ਰਮ ਦੀਆਂ ਵੱਖਰੀਆਂ ਪੜ੍ਹਤਾਂ ਹਨ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਮੁਤਾਬਕ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ।
+\end{proof}
+
+
+\begin{defn}[ਇੱਕਸਾਰ ਥਾਂ ਰੱਖਣਾ]
+ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ ਅਤੇ $\Obj p_i$ ਇੱਕ !!{propositional variable} ਹੈ, ਤਾਂ $\Subst{!A}{!B}{\Obj p_i}$ ਉਸ ਨਤੀਜੇ ਨੂੰ ਲਿਖਣ ਦਾ ਢੰਗ ਹੈ ਜੋ ਇਉਂ ਮਿਲਦਾ ਹੈ: $!A$ ਵਿੱਚ ਜਿੱਥੇ ਵੀ $\Obj p_i$ ਆਵੇ, ਉਸਦੀ ਥਾਂ $!B$ ਰੱਖੋ। ਇਸੇ ਤਰ੍ਹਾਂ, $\Obj p_1$, \dots,~$\Obj p_n$ ਦੀ ਥਾਂ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ !!{formula}s $!B_1$, \dots,~$!B_n$ ਇਕੱਠੇ ਰੱਖਣ (simultaneous substitution) ਨੂੰ ਅਸੀਂ $\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{prob}
+ਹੇਠਲੇ ਪੰਜਾਂ !![obl]{formula}s ਵਿੱਚੋਂ ਹਰੇਕ ਲਈ ਪਤਾ ਕਰੋ ਕਿ ਉਸ !![obl]{formula} ਨੂੰ ਥਾਂ ਰੱਖਣ ਦੇ ਨਤੀਜੇ \( \Subst{!A}{!B}{\Obj p_i} \) ਵਜੋਂ ਲਿਖ ਸਕਦੇ ਹਾਂ ਜਾਂ ਨਹੀਂ। ਇੱਥੇ \( !A \) ਦੀ ਥਾਂ ਇਹਨਾਂ ਤਿੰਨਾਂ ਨੂੰ ਵਾਰੀ-ਵਾਰੀ ਲਓ: (i) \( \Obj p_0 \); (ii) \( ( \lnot \Obj p_0 \land \Obj
+ p_1) \); ਅਤੇ (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj
+ p_2 ) \)। ਹਰੇਕ ਸਥਿਤੀ ਲਈ ਦੱਸੋ ਕਿ ਕਿਸਦੀ ਥਾਂ ਕੀ ਰੱਖਣਾ ਹੈ।
+  \begin{enumerate}
+    \item \( \Obj p_1 \)
+    \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \)
+    \item \( ( ( \Obj p_0 \lor \Obj p_1 ) \land \Obj p_2 )  \)
+    \item \( \lnot ( ( \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \)
+    \item \( (( \lnot ( \Obj p_0 \lif \Obj p_1 ) \lif ( \Obj p_0 \lor \Obj p_1 )) \land \lnot ( \Obj p_0 \land \Obj p_1 )) \)
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+ਆਗਮਨ ਨਾਲ $\Subst{!A}{!B}{p}$ ਦੀ ਗਣਿਤਕ ਤੌਰ 'ਤੇ ਪੱਕੀ ਪਰਿਭਾਸ਼ਾ ਦਿਓ।
+\end{prob}
+
+\end{document}
+

@@ -1,0 +1,163 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: standard-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{mar}{stm}
+\olsection{ਅੰਕਗਣਿਤ ਦੇ ਮਿਆਰੀ ਮਾਡਲ}
+
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ~$\Lang{L_A}$ ਸੰਖਿਆਵਾਂ ਬਾਰੇ ਗੱਲ ਕਰਨ ਲਈ ਹੈ, ਖ਼ਾਸ ਕਰਕੇ ਪ੍ਰਾਕ੍ਰਿਤਿਕ
+ਸੰਖਿਆਵਾਂ ਬਾਰੇ। ਸੋ ``ਉਹ'' ਮਿਆਰੀ ਮਾਡਲ~$\Struct{N}$ ਖ਼ਾਸ ਹੈ: ਅਸੀਂ ਇਸੇ ਮਾਡਲ ਦੀ ਗੱਲ ਕਰਨੀ ਚਾਹੁੰਦੇ
+ਹਾਂ। ਪਰ ਤਰਕ ਵਿੱਚ ਅਕਸਰ ਸਾਡਾ ਮਤਲਬ ਸਿਰਫ਼ ਬਣਤਰ ਦੇ ਗੁਣਾਂ ਨਾਲ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਕੋਈ ਵੀ ਦੋ ਆਈਸੋਮੌਰਫ਼ਿਕ
+!![obl]{structure}s ਦੇ ਇਹ ਗੁਣ ਸਾਂਝੇ ਹੁੰਦੇ ਹਨ। ਸੋ ਅਸੀਂ ਜ਼ਰਾ ਖੁੱਲ੍ਹ ਲੈ ਸਕਦੇ ਹਾਂ: ਜਿਹੜੀ ਵੀ !!{structure}
+ਬਣਤਰ~$\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ, ਉਸਨੂੰ ``ਮਿਆਰੀ'' ਮੰਨ ਸਕਦੇ ਹਾਂ।
+
+\begin{defn}
+ਜੇਕਰ ਭਾਸ਼ਾ $\Lang{L_A}$ ਦੀ ਕੋਈ !!{structure} ਬਣਤਰ~$\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ, ਤਾਂ ਉਸਨੂੰ
+\emph{ਮਿਆਰੀ} (standard) ਕਹਿੰਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:standard-domain}
+ਜੇਕਰ ਇੱਕ !!{structure}~$\Struct{M}$ ਮਿਆਰੀ ਹੈ, ਤਾਂ ਉਸਦੀ ਪ੍ਰਾਂਤ ਮਿਆਰੀ ਸੰਖਿਆ-ਪਦਾਂ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ ਹੈ,
+ਭਾਵ:
+\[
+\Domain{M} = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}
+\]
+\end{prop}
+
+\begin{proof}
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਹਰੇਕ ਮਿਆਰੀ ਸੰਖਿਆ-ਪਦ ਲਈ $\Value{\num{n}}{M} \in \Domain{M}$। ਸਾਨੂੰ ਬੱਸ ਇਹ
+ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਹਰੇਕ $x \in \Domain{M}$ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$ ਲਈ $\Value{\num{n}}{M}$ ਦੇ ਬਰਾਬਰ ਹੈ।
+ਕਿਉਂਕਿ ਬਣਤਰ $\Struct{M}$ ਮਿਆਰੀ ਹੈ, ਇਸ ਲਈ ਇਹ ਬਣਤਰ~$\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ। ਮੰਨ ਲਓ
+$g\colon \Nat \to \Domain{M}$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਤਾਂ $g(n) = g(\Value{\num{n}}{N}) =
+\Value{\num{n}}{M}$। ਪਰ ਹਰੇਕ $x \in \Domain{M}$ ਲਈ ਅਜਿਹਾ~$n
+\in \Nat$ ਹੈ ਕਿ $g(n) = x$, ਕਿਉਂਕਿ ਫਲਨ $g$ !!{surjective} ਹੈ।
+\end{proof}
+
+\begin{explain}
+ਜੇ ਭਾਸ਼ਾ $\Lang{L_A}$ ਦੀ ਬਣਤਰ~$\Struct{M}$ ਮਿਆਰੀ ਹੈ, ਤਾਂ ਉਸਦੀ !![obl]{domain} ਦੇ ਸਾਰੇ ਤੱਤਾਂ ਨੂੰ
+ਮਿਆਰੀ ਸੰਖਿਆ-ਪਦਾਂ $\num{0}$, $\num{1}$, $\num{2}$, \dots\ ਨਾਲ ਨਾਂ ਦਿੱਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਇਹ ਪਦ ਹਨ:
+$\Obj{0}$, $\Obj{0}'$, $\Obj{0}''$, ਆਦਿ। ਬੇਸ਼ੱਕ, ਇਸਦਾ ਮਤਲਬ ਇਹ ਨਹੀਂ ਕਿ ਪ੍ਰਾਂਤ $\Domain{M}$
+ਦੇ !!{element}s \emph{ਹਨ ਹੀ} ਸੰਖਿਆਵਾਂ। ਮਤਲਬ ਸਿਰਫ਼ ਇਹ ਹੈ ਕਿ ਜਿਵੇਂ~$\Domain{N}$ ਦੀਆਂ ਸੰਖਿਆਵਾਂ ਨੂੰ
+ਪਦਾਂ ਨਾਲ ਚੁਣ ਸਕਦੇ ਹਾਂ, ਉਵੇਂ ਹੀ ਇਹਨਾਂ ਤੱਤਾਂ ਨੂੰ ਵੀ ਚੁਣ ਸਕਦੇ ਹਾਂ।
+\end{explain}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ \olref[mod][mar][stm]{prop:standard-domain} ਦਾ ਵਿਲੋਮ ਝੂਠ ਹੈ। ਭਾਵ ਇੱਕ ਅਜਿਹੀ
+!![obl]{structure}~$\Struct{M}$ ਦੀ ਉਦਾਹਰਣ ਦਿਓ ਜਿਸਦੀ ਪ੍ਰਾਂਤ
+$\Domain{M} = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$ ਹੋਵੇ ਪਰ ਜੋ ਬਣਤਰ~$\Struct{N}$ ਨਾਲ
+ਆਈਸੋਮੌਰਫ਼ਿਕ ਨਾ ਹੋਵੇ।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:thq-standard}
+ਜੇਕਰ $\Sat{M}{\Th{Q}}$ ਅਤੇ $\Domain{M} = \Setabs{\Value{\num{n}}{M}}{n
+  \in \Nat}$, ਤਾਂ $\Struct{M}$ ਮਿਆਰੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\Struct{M}$ ਬਣਤਰ~$\Struct{N}$ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ। ਫਲਨ $g\colon \Nat \to \Domain{M}$
+ਨੂੰ ਦੇਖੋ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ $g(n) = \Value{\num{n}}{M}$ ਹੈ। ਪਰਿਕਲਪਨਾ ਤੋਂ, ਫਲਨ $g$ !!{surjective} ਹੈ।
+ਇਹ !!{injective} ਵੀ ਹੈ: ਜਦੋਂ ਵੀ $n \neq m$, ਤਾਂ $\Th{Q} \Proves
+\eq/[\num{n}][\num{m}]$। ਸੋ ਕਿਉਂਕਿ $\Sat{M}{\Th{Q}}$, ਜਦੋਂ ਵੀ $n \neq
+m$, ਤਾਂ $\Sat{M}{\eq/[\num{n}][\num{m}]}$। ਇਸ ਲਈ ਜੇਕਰ $n \neq m$, ਤਾਂ
+$\Value{\num{n}}{M} \neq
+\Value{\num{m}}{M}$, ਭਾਵ $g(n) \neq g(m)$।
+
+ਸਾਨੂੰ ਇਹ ਵੀ ਪਰਖਣਾ ਹੈ ਕਿ $g$ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।
+\begin{enumerate}
+\item ਕਿਉਂਕਿ $\Assign{\Obj{0}}{N} = 0$, ਇਸ ਲਈ $g(\Assign{\Obj{0}}{N}) = g(0)$।
+  ਫਲਨ~$g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $g(0) =
+  \Value{\num{0}}{M}$। ਪਰ $\num{0}$ ਬੱਸ $\Obj{0}$ ਹੀ ਹੈ, ਅਤੇ ਜਦੋਂ ਕੋਈ ਪਦ !!{constant} ਹੋਵੇ,
+  ਤਾਂ ਉਸਦਾ ਮੁੱਲ ਉਹੀ ਹੁੰਦਾ ਹੈ ਜੋ !!{structure} ਉਸ !![obl]{constant} ਨੂੰ ਦਿੰਦੀ ਹੈ। ਭਾਵ
+  $\Value{\Obj{0}}{M} = \Assign{\Obj{0}}{M}$। ਇਸ ਲਈ $g(\Assign{\Obj{0}}{N}) = \Assign{\Obj{0}}{M}$,
+  ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+\item ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ $\prime$, ਪ੍ਰਾਂਤ~$\Nat$ ਉੱਤੇ ਅਗਲੀ ਸੰਖਿਆ ਦੇਣ ਵਾਲਾ ਫਲਨ ਹੈ, ਇਸ ਲਈ
+  $g(\Assign{\prime}{N}(n)) = g(n+1)$। ਫਿਰ ਫਲਨ~$g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $g(n+1) =
+  \Value{\num{n+1}}{M}$। ਪਰ $\num{n+1}$ ਅਤੇ $\num{n}'$ ਇੱਕੋ ਪਦ ਹਨ, ਇਸ ਲਈ
+  $\Value{\num{n+1}}{M} =
+  \Value{\num{n}'}{M}$। ਮੁੱਲ ਦੇਣ ਵਾਲੇ ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਇਹ ਮੁੱਲ
+  $= \Assign{\prime}{M}(\Value{\num{n}}{M})$ ਹੈ। ਕਿਉਂਕਿ
+    $\Value{\num{n}}{M} = g(n)$ ਹੈ, ਇਸ ਲਈ ਸਾਨੂੰ $g(\Assign{\prime}{N}(n)) =
+  \Assign{\prime}{M}(g(n))$ ਮਿਲਦਾ ਹੈ।
+\item ਬਣਤਰ $\Struct{N}$ ਵਿੱਚ $+$, ਪ੍ਰਾਂਤ~$\Nat$ ਉੱਤੇ ਜੋੜ ਦਾ ਫਲਨ ਹੈ, ਇਸ ਲਈ
+  $g(\Assign{+}{N}(n,m)) = g(n+m)$। ਫਿਰ ਫਲਨ~$g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $g(n+m) =
+  \Value{\num{n+m}}{M}$। ਪਰ $\Th{Q} \Proves
+  \num{n+m} = (\num{n} + \num{m})$, ਇਸ ਲਈ $\Value{\num{n+m}}{M} =
+  \Value{\num{n}+\num{m}}{M}$। ਮੁੱਲ ਦੇਣ ਵਾਲੇ ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਇਹ ਮੁੱਲ
+  $=
+  \Assign{+}{M}(\Value{\num{n}}{M},\Value{\num{m}}{M})$ ਹੈ। ਕਿਉਂਕਿ
+    $\Value{\num{n}}{M} = g(n)$ ਅਤੇ $\Value{\num{m}}{M} = g(m)$, ਇਸ ਲਈ ਸਾਨੂੰ
+  $g(\Assign{+}{N}(n, m)) = \Assign{+}{M}(g(n), g(m))$ ਮਿਲਦਾ ਹੈ।
+\item $g(\Assign{\times}{N}(n, m)) = \Assign{\times}{M}(g(n), g(m))$: ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\item $\tuple{n,m} \in \Assign{<}{N}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $n < m$। ਜੇਕਰ $n < m$, ਤਾਂ
+  $\Th{Q} \Proves \num{n} < \num{m}$, ਅਤੇ $\Sat{M}{\num{n} <
+  \num{m}}$ ਵੀ। ਇਸ ਲਈ $\tuple{\Value{\num{n}}{M}, \Value{\num{m}}{M}} \in
+  \Assign{<}{M}$, ਭਾਵ $\tuple{g(n), g(m)} \in \Assign{<}{M}$। ਜੇਕਰ $n
+  \not< m$, ਤਾਂ $\Th{Q} \Proves \lnot \num{n} < \num{m}$ ਅਤੇ ਇਸ ਤੋਂ
+  $\Sat/{M}{\num{n} < \num{m}}$। ਇਸ ਲਈ ਪਹਿਲਾਂ ਵਾਂਗ
+  $\tuple{g(n), g(m)} \notin \Assign{<}{M}$। ਦੋਵੇਂ ਗੱਲਾਂ ਇਕੱਠੀਆਂ ਕਰੀਏ, ਤਾਂ
+  $\tuple{n,m} \in \Assign{<}{N}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\tuple{g(n), g(m)} \in
+  \Assign{<}{M}$।
+\end{enumerate}
+\end{proof}
+
+\begin{explain}
+ਭਾਸ਼ਾ $\Lang{L_A}$ ਦੀ ਕਿਸੇ ਵੀ ਹੋਰ !![obl]{structure}~$\Struct{M}$ ਦੀ ਪ੍ਰਾਂਤ ਤੱਕ $\Nat$ ਤੋਂ ਮੈਪਿੰਗ
+ਬਣਾਉਣ ਦਾ ਸਭ ਤੋਂ ਸਿੱਧਾ ਤਰੀਕਾ ਫਲਨ~$g$ ਹੈ। ਆਖ਼ਰ ਅਜਿਹੀ ਹਰੇਕ ਬਣਤਰ $\Struct{M}$ ਵਿੱਚ !!{element}s
+ਹਨ ਜਿਹਨਾਂ ਦੇ ਨਾਂ $\num{0}$, $\num{1}$, $\num{2}$, ਆਦਿ ਹਨ। ਸੋ ਇਸ ਵਿੱਚ ਹੈਰਾਨੀ ਦੀ ਗੱਲ ਨਹੀਂ ਕਿ
+ਜੇ $\Struct{M}$ ਵਿੱਚ ਇਹਨਾਂ $\num{n}$ ਬਾਰੇ ਘੱਟੋ-ਘੱਟ ਕੁਝ ਬੁਨਿਆਦੀ ਕਥਨ ਉਵੇਂ ਹੀ ਸੱਚ ਹੋਣ ਜਿਵੇਂ~$\Struct{N}$
+ਵਿੱਚ, ਅਤੇ $g$ ਇੱਕ-ਇੱਕ ਅਤੇ ਔਨਟੂ ਵੀ ਹੋਵੇ, ਤਾਂ ਉਹ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਬਣ ਜਾਂਦਾ ਹੈ। ਅਸਲ ਵਿੱਚ, ਜੇ ਪ੍ਰਾਂਤ
+$\Domain{M}$ ਵਿੱਚ $\num{n}$ ਦੇ ਨਾਂ ਵਾਲਿਆਂ ਤੋਂ ਬਿਨਾਂ ਹੋਰ ਕੋਈ !!{element} ਨਹੀਂ, ਤਾਂ ਇਹੀ ਇੱਕੋ ਇੱਕ
+ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:thq-unique-iso}
+ਜੇਕਰ ਬਣਤਰ $\Struct{M}$ ਮਿਆਰੀ ਹੈ, ਤਾਂ \olref{prop:thq-standard} ਦੇ ਸਬੂਤ ਵਿੱਚ ਦਿੱਤਾ ਫਲਨ $g$ ਬਣਤਰ
+$\Struct{N}$ ਤੋਂ ਬਣਤਰ~$\Struct{M}$ ਤੱਕ ਇੱਕੋ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ $h\colon \Nat \to \Domain{M}$ ਬਣਤਰਾਂ $\Struct{N}$ ਅਤੇ~$\Struct{M}$ ਵਿਚਕਾਰ ਇੱਕ
+ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ। ਅਸੀਂ~$n$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ $g = h$। ਜੇਕਰ $n = 0$, ਤਾਂ
+ਫਲਨ~$g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $g(0) = \Assign{\Obj{0}}{M}$। ਪਰ ਕਿਉਂਕਿ $h$ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ,
+ਇਸ ਲਈ $h(0) =
+h(\Assign{\Obj{0}}{N}) =\Assign{\Obj{0}}{M}$, ਸੋ $g(0) = h(0)$।
+
+ਹੁਣ $n+1$ ਵਾਲੀ ਸਥਿਤੀ ਦੇਖੋ। ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+  g(n+1) & = \Value{\num{n+1}}{M} \text{ $g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+  & = \Value{\num{n}'}{M} \text{ ਕਿਉਂਕਿ $\num{n+1}\ident \num{n}'$}\\
+  & = \Assign{\prime}{M}(\Value{\num{n}}{M}) 
+    \text{ $\Value{t'}{M}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+  & = \Assign{\prime}{M}(g(n))  \text{ $g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+  & = \Assign{\prime}{M}(h(n)) \text{ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+  & = h(\Assign{\prime}{N}(n)) \text{ ਕਿਉਂਕਿ $h$ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ}\\
+  & = h(n+1)
+\end{align*}
+\end{proof}
+
+\begin{explain}
+ਕਿਸੇ ਵੀ !!{denumerable} ਸਮੂਹ~$M$ ਲਈ $\Nat$ ਅਤੇ $M$ ਵਿਚਕਾਰ ਇੱਕ !!{bijection} ਹੈ। ਸੋ ਅਜਿਹਾ ਹਰੇਕ
+ਸਮੂਹ~$M$ ਕਿਸੇ ਮਿਆਰੀ ਮਾਡਲ~$\Struct{M}$ ਦੀ !!{domain} ਬਣ ਸਕਦਾ ਹੈ। ਅਸਲ ਵਿੱਚ, ਜਦੋਂ ਤੁਸੀਂ
+$\Assign{\Obj{0}}{M}$ ਲਈ ਕੋਈ ਚੀਜ਼ $z \in
+M$ ਅਤੇ $\Assign{\prime}{M}$ ਲਈ ਢੁਕਵਾਂ ਫਲਨ $s$ ਚੁਣ ਲੈਂਦੇ ਹੋ, ਤਾਂ $+$, $\times$ ਅਤੇ $<$ ਦੀਆਂ
+ਅਰਥ-ਨਿਯੁਕਤੀਆਂ ਪਹਿਲਾਂ ਹੀ ਤੈਅ ਹੋ ਜਾਂਦੀਆਂ ਹਨ। ਸਿਰਫ਼ ਉਹ ਫਲਨ~$s\colon M \to M \setminus \{z\}$
+ਮਿਆਰੀ ਮਾਡਲ ਵਿੱਚ~$\Assign{\prime}{M}$ ਵਜੋਂ ਢੁਕਵੇਂ ਹਨ ਜਿਹੜੇ !!{injective} ਵੀ ਹਨ ਅਤੇ !!{surjective} ਵੀ।
+ਫਲਨ $s$ ਦੇ ਵਿਸਥਾਰ ਵਿੱਚ~$z$ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਕਿਉਂਕਿ ਨਹੀਂ ਤਾਂ $\lforall[x][\eq/[\Obj 0][x']]$ ਝੂਠ
+ਹੋਵੇਗਾ। ਇਹ !!{sentence} ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਇਸ ਲਈ ਬਣਤਰ $\Struct{M}$ ਵਿੱਚ ਵੀ ਇਸਦਾ ਸੱਚ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਫਲਨ~$s$ ਦਾ !!{injective} ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ, ਕਿਉਂਕਿ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਅਗਲੀ ਸੰਖਿਆ
+ਦੇਣ ਵਾਲਾ ਫਲਨ~$\Assign{\prime}{N}$ ਇੱਕ-ਇੱਕ ਹੈ। ਇਹ ਗੱਲ ਕਿ $\Assign{\prime}{N}$ !!{injective} ਹੈ,
+ਇੱਕ ਅਜਿਹੇ !![obl]{sentence} ਵਿੱਚ ਕਹੀ ਗਈ ਹੈ ਜੋ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਸੱਚ ਹੈ। ਫਲਨ $s$ ਦਾ
+!!{surjective} ਹੋਣਾ ਵੀ ਜ਼ਰੂਰੀ ਹੈ, ਨਹੀਂ ਤਾਂ ਅਜਿਹਾ $x \in M \setminus \{z\}$ ਹੋਵੇਗਾ ਜੋ ਫਲਨ~$s$ ਦੀ
+ਪ੍ਰਾਂਤ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਭਾਵ !!{sentence} $\lforall[x][(\eq[x][\Obj 0] \lor
+\lexists[y][\eq[y'][x]])]$ ਬਣਤਰ~$\Struct{M}$ ਵਿੱਚ ਝੂਠ ਹੋਵੇਗਾ, ਪਰ ਬਣਤਰ~$\Struct{N}$ ਵਿੱਚ ਤਾਂ
+ਇਹ ਸੱਚ ਹੈ।
+\end{explain}
+
+
+\end{document}

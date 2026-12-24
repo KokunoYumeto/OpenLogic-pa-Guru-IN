@@ -1,0 +1,150 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-G2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{nat}{tgi}
+
+\olsection{\Log{G2i} ਤੋਂ \Log{N2i} ਵਿੱਚ ਅਨੁਵਾਦ}
+
+\Log{G2i} ਵਿੱਚ ਸੀਕਵੈਂਟਾਂ ਦੇ ਖੱਬੇ ਹਿੱਸੇ !![obl]{formula}s ਦੇ ਬਹੁ-ਸਮੂਹ~$\Gamma$ ਹਨ, ਜਦਕਿ \Log{N2i} ਵਿੱਚ ਸੀਕਵੈਂਟਾਂ ਦੇ ਖੱਬੇ ਹਿੱਸੇ ਲੇਬਲ ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਸਮੂਹ~$\Gamma'$ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਹਰੇਕ ਲੇਬਲ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਆਉਂਦਾ ਹੈ। ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਲੇਬਲ ਵਾਲੇ !![obl]{formula}s ਦਾ ਸਮੂਹ~$\Gamma'$, ਬਹੁ-ਸਮੂਹ~$\Gamma$ \emph{ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ} (corresponds to), ਜੇਕਰ ਹਰੇਕ !![obl]{formula}~$!A$ ਲਈ,~$\Gamma'$ ਵਿੱਚ $x : !A$ ਦੀ ਸ਼ਕਲ ਦੇ !![obl]{element}s ਦੀ ਗਿਣਤੀ~$\Gamma$ ਵਿੱਚ~$!A$ ਦੀ ਗਿਣਤੀ (ਭਾਵ~$!A$ ਦੀਆਂ ਕਾਪੀਆਂ ਦੀ ਗਿਣਤੀ) ਤੋਂ ਘੱਟ ਜਾਂ ਉਸਦੇ ਬਰਾਬਰ ਹੈ।
+
+\begin{prop}\ollabel{prop:G2i-to-N2i}
+ਜੇਕਰ $\Log{G2i} + \Cut \Proves \Gamma \Sequent \Delta$, ਤਾਂ $\Log{N2i}
+\Proves \Gamma' \Sequent !C$ ਹੈ। ਇੱਥੇ ਜੇਕਰ $\Delta$ ਖਾਲੀ ਹੈ, ਤਾਂ $!C \ident \lfalse$ ਹੈ; ਨਹੀਂ ਤਾਂ $\Delta = \{!A\}$ ਹੈ। ਸਮੂਹ $\Gamma'$,~$\Gamma$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $\pi$, \Log{G2ci} ਵਿੱਚ $\Gamma \Sequent \Delta$ ਦਾ ਇੱਕ !!{proof} ਹੈ, ਤਾਂ ਅਜਿਹਾ ਇੱਕ~$\Gamma'$ ਹੈ ਜੋ~$\Gamma$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ ਅਤੇ~\Log{N2i} ਵਿੱਚ~$\Gamma' \Sequent !C$ ਦਾ ਇੱਕ !!{proof}~$\delta$ ਹੈ। ਅਸੀਂ ਇਹ $n = \pheight{\pi}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਉਂਦੇ ਹਾਂ।
+
+  ਜੇਕਰ $n = 0$, ਤਾਂ $\pi$ ਸਵੈ-ਸਿੱਧ ਹੈ। ਜੇਕਰ ਇਹ ਸਵੈ-ਸਿੱਧ $\lfalse \Sequent
+  \quad$ ਹੈ, ਤਾਂ $\delta$ ਸਵੈ-ਸਿੱਧ $x:\lfalse \Sequent \lfalse$ ਹੈ, ਭਾਵ $\Gamma' = \{x:\lfalse\}$ ਅਤੇ $!C \ident \lfalse$ ਹਨ। ਜੇਕਰ $\pi$, $!A \Sequent !A$ ਦੀ ਸ਼ਕਲ ਦਾ ਸਵੈ-ਸਿੱਧ ਹੈ, ਤਾਂ $\delta$, $x: !A \Sequent !A$ ਹੈ।
+  
+  ਜੇਕਰ $n>0$, ਤਾਂ $\pi$ ਨਿਯਮ~$R$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਯਕੀਨੀ ਬਣਾਉਂਦੀ ਹੈ ਕਿ ਉਸ ਨਿਯਮ ਦੇ ਅਧਾਰਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{proof}s~\Log{N2c} ਵਿੱਚ ਹਨ। ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਉਹਨਾਂ ਨਿਗਮਨਾਂ ਵਿੱਚ ਨਿਪਟਾਉਣ ਦੇ ਸਾਰੇ ਲੇਬਲ ਵੱਖ-ਵੱਖ ਹਨ, ਅਤੇ ਜੇਕਰ ਲੇਬਲ $x$ ਨਿਪਟਾਇਆ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਇਹ ਸਿਰਫ਼ ਉਸਨੂੰ ਨਿਪਟਾਉਣ ਵਾਲੇ ਕਦਮ ਤੋਂ ਉੱਪਰ ਆਉਂਦਾ ਹੈ (ਲੋੜ ਪਏ ਤਾਂ ਲੇਬਲ ਬਦਲ ਕੇ)। ਫਿਰ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਇਹਨਾਂ !![obl]{proof}s ਨੂੰ ਕਿਵੇਂ ਜੋੜੀਏ ਕਿ ਢੁਕਵੇਂ $\Gamma' \Sequent !C$ ਦੇ ਨਿਗਮਨ ਮਿਲਣ। ਅਸੀਂ~$R$ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡਦੇ ਹਾਂ।
+
+  \begin{enumerate}
+    \item ਜੇਕਰ $R$, \RightR{\Weakening} ਹੈ, ਤਾਂ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter !A$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ $\pi_1$ 'ਤੇ ਵਰਤਣ ਨਾਲ~$\Gamma' \Sequent \lfalse$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ। ਅਸੀਂ $\FalseInt$ ਵਰਤ ਕੇ $\Gamma' \Sequent !A$ ਦਾ ਇੱਕ !!{proof} ਲੈਂਦੇ ਹਾਂ।
+    \item ਜੇਕਰ $R$, \LeftR{\Weakening} ਹੈ, ਤਾਂ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ $\pi_1$ 'ਤੇ ਵਰਤਣ ਨਾਲ~$\Gamma' \Sequent !C$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ। ਇਸੇ ਨੂੰ ਅਸੀਂ $\delta$ ਵਜੋਂ ਲੈਂਦੇ ਹਾਂ। ਧਿਆਨ ਦਿਓ ਕਿ ਜੇਕਰ $\Gamma'$, $\Gamma$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ, ਤਾਂ ਇਹ $!A,
+    \Gamma$ ਨਾਲ ਵੀ ਮੇਲ ਖਾਂਦਾ ਹੈ, ਕਿਉਂਕਿ $\Gamma'$ ਵਿੱਚ $x : !A$ ਦੀ ਗਿਣਤੀ $\Gamma$ ਵਿੱਚ~$!A$ ਦੀਆਂ ਕਾਪੀਆਂ ਦੀ ਗਿਣਤੀ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੈ, ਅਤੇ ਇਸ ਲਈ $\Gamma \cup \{!A\}$ ਵਿੱਚ $!A$ ਦੀਆਂ ਕਾਪੀਆਂ ਦੀ ਗਿਣਤੀ ਤੋਂ ਵੀ ਵੱਧ ਨਹੀਂ ਹੈ।
+    \item ਜੇਕਰ $R$, \LeftR{\Contraction} ਹੈ, ਤਾਂ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, !A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Contraction}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ $\pi_1$ 'ਤੇ ਵਰਤਣ ਨਾਲ~$\Pi, \Gamma' \Sequent !C$ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ। ਇੱਥੇ $\Pi \subseteq \{x : !A,
+    y:!A\}$ ਹੈ। ਜੇਕਰ $\Pi = \{x : !A, y:!A\}$ ਹੈ, ਤਾਂ~$\pi_1$ ਵਿੱਚ ਸਾਰੇ ਲੇਬਲ ਵਾਲੇ !!{formula}s $y:!A$ ਦੀ ਥਾਂ $x:!A$ ਰੱਖੋ। ਕਿਉਂਕਿ $x$,~$\pi_1$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ~$\pi_1$ ਵਿੱਚ ਕੋਈ ਕਦਮ~$x:!B$ ਦੀ ਸ਼ਕਲ ਦਾ !!{formula} ਨਹੀਂ ਨਿਪਟਾਉਂਦਾ, ਭਾਵ~$\pi_1$ ਵਿੱਚ ਕਿਸੇ ਸੀਕਵੈਂਟ ਦੇ ਖੱਬੇ ਪਾਸੇ ਦਾ ਕੋਈ ਵੀ $x:!B$ ਐਕਟਿਵ ਨਹੀਂ ਹੈ। ਇਸ ਲਈ ਮਿਲਿਆ ਨਤੀਜਾ ਹਾਲੇ ਵੀ~\Log{N2i} ਵਿੱਚ ਇੱਕ !!{proof} ਹੈ।
+    \item ਜੇਕਰ $R$, $\RightR{\lif}$ ਹੈ, ਤਾਂ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter !A \lif !B$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $x:
+    !A, \Gamma' \Sequent !B$ ਜਾਂ $\Gamma' \Sequent !B$ ਦਾ ਇੱਕ !!{proof}~$\delta_1$ ਹੈ। ਇੱਥੇ $\Gamma'$,~$\Gamma$ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ। ਅਸੀਂ \Intro{\lif} ਦੀ ਇੱਕ ਵਰਤੋਂ $\delta$ ਵਿੱਚ ਜੋੜ ਕੇ $\delta_1$ ਲੈ ਸਕਦੇ ਹਾਂ।
+    \item ਜੇਕਰ $R$, \LeftR{\lif} ਹੈ, ਤਾਂ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!B, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ $\Gamma_1'
+    \Sequent !A$ ਦਾ !!{proof} $\delta_1$ ਅਤੇ $x: !B, \Gamma_2' \Sequent !C$ ਜਾਂ $\Gamma_2' \Sequent !C$ ਦਾ !!{proof} $\delta_2$ ਮਿਲਦਾ ਹੈ। ਜੇਕਰ $\delta_2$ ਦੂਜੀ ਸ਼ਕਲ ਦਾ ਹੈ, ਤਾਂ $\delta_2$ ਨੂੰ~$\delta$ ਵਜੋਂ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਨਹੀਂ ਤਾਂ ਅਸੀਂ~$\pi_1$ ਵਿੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਅਤੇ ਨਿਪਟਾਉਣ ਦੇ ਸਾਰੇ ਲੇਬਲ ਬਦਲ ਸਕਦੇ ਹਾਂ, ਤਾਂ ਜੋ ਕੋਈ ਲੇਬਲ $\delta_1$ ਅਤੇ~$\delta_2$ ਦੋਹਾਂ ਵਿੱਚ ਨਾ ਆਵੇ। ਫਿਰ $\Gamma_1' \cup
+    \Gamma_2'$ ਦਾ ਮੇਲ $\Gamma_1 \cup \Gamma_2$ ਨਾਲ ਹੈ। ਕਿਉਂਕਿ $x:!B$,~$\delta_2$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਇਸ ਲਈ $x:!B$,~$\delta_2$ ਦੇ ਨਿਪਟਾਉਣ ਦੇ ਲੇਬਲ~$x$ ਵਾਲੇ ਕਿਸੇ ਵੀ ਕਦਮ ਵਿੱਚ ਐਕਟਿਵ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਨਿਗਮਨ~$\delta_2$ ਵਿੱਚ ਹਰੇਕ ਸਵੈ-ਸਿੱਧ $x:!B \Sequent !B$ ਦੀ ਥਾਂ !!{proof}~$\delta_3$
+\[
+    \Axiom$x: !A \lif !B \fCenter !A \lif !B$
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \Deduce$\Gamma_1' \fCenter !A$
+    \RightLabel{\Elim{\lif}}
+    \BinaryInf$x: !A \lif !B \fCenter !B$
+    \DisplayProof
+    \]
+    ਰੱਖੋ ਅਤੇ~$\delta_2$ ਵਿੱਚ ਜਿੱਥੇ ਵੀ $x:!B$ ਆਉਂਦਾ ਹੈ, ਉੱਥੇ $x:!A \lif !B$ ਰੱਖੋ। ਇਸ ਤੋਂ ਮਿਲਿਆ $\Subst{\delta_2}{\delta_3}{x:!B}$, ਸੀਕਵੈਂਟ $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$ ਦਾ ਇੱਕ !!{proof} ਹੈ।
+    \item ਜੇਕਰ $R$, \RightR{\land} ਹੈ, ਤਾਂ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma_2 \fCenter !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A \land !B$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma_1'
+    \Sequent !A$ ਦਾ ਨਿਗਮਨ $\delta_1$ ਅਤੇ $\Gamma_2' \Sequent !A$ ਦਾ ਨਿਗਮਨ $\delta_2$ ਮਿਲਦਾ ਹੈ। ਅਸੀਂ~$\pi_2$ ਵਿੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਅਤੇ ਨਿਪਟਾਉਣ ਦੇ ਸਾਰੇ ਲੇਬਲ ਬਦਲ ਕੇ ਇਹ ਯਕੀਨੀ ਬਣਾ ਸਕਦੇ ਹਾਂ ਕਿ ਕੋਈ ਲੇਬਲ $\delta_1$ ਅਤੇ $\delta_2$ ਦੋਹਾਂ ਵਿੱਚ ਨਾ ਆਵੇ। ਫਿਰ $\Gamma_1' \cup \Gamma_2'$ ਦਾ ਮੇਲ $\Gamma_1 \cup
+    \Gamma_2$ ਨਾਲ ਹੈ। ਨਿਗਮਨਾਂ $\delta_1$ ਅਤੇ~$\delta_2$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟਾਂ 'ਤੇ $\Intro{\land}$ ਵਰਤ ਕੇ ਸਾਨੂੰ ਇੱਕ !!{proof}~$\delta$ ਮਿਲਦਾ ਹੈ।
+    \item ਜੇਕਰ $R$, $\LeftR{\land}$ ਹੈ, ਤਾਂ ਮਿਸਾਲ ਵਜੋਂ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $x:
+    !A, \Gamma' \Sequent !C$ ਜਾਂ $\Gamma' \Sequent !C$ ਦਾ ਇੱਕ !!{proof}~$\delta_1$ ਹੈ। ਇੱਥੇ $\Gamma'$ ਦਾ ਮੇਲ~$\Gamma$ ਨਾਲ ਹੈ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ $\delta_1$ ਨੂੰ $\delta$ ਲੈ ਸਕਦੇ ਹਾਂ। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਧਿਆਨ ਦਿਓ ਕਿ ਕਿਉਂਕਿ $x:!A$ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਇਸ ਲਈ $x:!A$,~$\delta_1$ ਦੇ ਨਿਪਟਾਉਣ ਦੇ ਲੇਬਲ~$x$ ਵਾਲੇ ਕਿਸੇ ਵੀ ਕਦਮ ਵਿੱਚ ਐਕਟਿਵ ਨਹੀਂ ਹੈ। ਹਰੇਕ ਸਵੈ-ਸਿੱਧ $x:!A
+    \Sequent !A$ ਦੀ ਥਾਂ !!{proof}~$\delta_2$
+\[
+    \Axiom$x: !A \land !B \fCenter !A \land !B$
+    \RightLabel{\Elim{\land}}
+    \UnaryInf$x: !A \land !B \fCenter !A$
+    \DisplayProof
+    \]
+    ਰੱਖੋ, ਅਤੇ ਜਿੱਥੇ ਵੀ $x:!A$ ਆਉਂਦਾ ਹੈ, ਉੱਥੇ $x:!A \land !B$ ਰੱਖੋ, ਭਾਵ $\Subst{\delta_1}{\delta_2}{x:!A}$ ਨੂੰ ਦੇਖੋ। ਇਹ $x:!A
+    \land !B, \Gamma' \Sequent !C$ ਦਾ ਇੱਕ !!{proof} ਹੈ।
+    \item ਜੇਕਰ $R$, \Cut{} ਹੈ, ਤਾਂ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!A, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Gamma_1'
+    \Sequent !A$ ਦਾ ਨਿਗਮਨ $\delta_1$ ਅਤੇ $x:!A, \Gamma_2' \Sequent !C$ ਜਾਂ $\Gamma_2' \Sequent !C$ ਦਾ ਨਿਗਮਨ $\delta_2$ ਮਿਲਦਾ ਹੈ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ $\delta$ ਨੂੰ~$\delta_2$ ਲਓ। ਨਹੀਂ ਤਾਂ $\delta_2$ ਵਿੱਚ ਹਰੇਕ ਸਵੈ-ਸਿੱਧ $x:!A \Sequent !A$ ਦੀ ਥਾਂ $\delta_1$ ਰੱਖੋ। ਇਸ ਤੋਂ~$\delta$ ਵਜੋਂ $\Gamma_1',
+    \Gamma_2' \Sequent !C$ ਦਾ !!{proof}~$\Subst{\delta_2}{\delta_1}{x:!A}$ ਮਿਲਦਾ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

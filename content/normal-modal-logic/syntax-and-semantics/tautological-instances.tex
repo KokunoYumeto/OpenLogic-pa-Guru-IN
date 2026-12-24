@@ -1,0 +1,145 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: tautological-instances
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{syn}{tau}
+
+\olsection{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਨਮੂਨੇ}
+
+\begin{explain}
+ਜੇ ਬਿਨਾਂ ਮੋਡੈਲਿਟੀ ਵਾਲਾ ਕੋਈ ਫ਼ਾਰਮੂਲਾ ਹਰੇਕ ਮੁੱਲ-ਵੰਡ ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ ਉਹ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ (tautology) ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਹਰੇਕ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹਰੇਕ ਮਾਡਲ ਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੈ। ਪਰ ਜਿਹੜੇ !![obl]{formula}s ਵਿੱਚ $\Box$ ਅਤੇ~$\Diamond$ ਆਉਂਦੇ ਹਨ, ਉਹਨਾਂ ਲਈ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦੀ ਪਰਿਭਾਸ਼ਾ ਨਹੀਂ ਦਿੱਤੀ ਗਈ। ਮਿਸਾਲ ਵਜੋਂ, ਕੀ $\Box p \lor \lnot \Box p$---ਵਿਚਕਾਰਲਾ ਰਾਹ ਨਾ ਹੋਣ ਦੇ ਨਿਯਮ ਦਾ ਇੱਕ ਨਮੂਨਾ---ਵੈਧ ਹੈ? ਇੱਥੇ \emph{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ} (tautological instance) ਕੰਮ ਆਉਂਦਾ ਹੈ: ਇੱਕ !!{formula} ਜੋ ਕਿਸੇ (ਬਿਨਾਂ ਮੋਡੈਲਿਟੀ ਵਾਲੇ) ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣਿਆ ਨਮੂਨਾ ਹੋਵੇ। ਇਸ ਵਿੱਚ ਹੈਰਾਨੀ ਦੀ ਗੱਲ ਨਹੀਂ ਕਿ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਵੈਧ ਹੈ, ਪਰ ਇਸਦਾ ਸਬੂਤ ਫਿਰ ਵੀ ਦੇਣਾ ਪਵੇਗਾ।
+\end{explain}
+
+\begin{defn}
+  ਮੋਡੈਲਿਟੀ ਵਾਲਾ !!{formula}~$!B$ \emph{ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ} ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਅਜਿਹਾ ਬਿਨਾਂ ਮੋਡੈਲਿਟੀ ਵਾਲਾ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ~$!A$ ਹੋਵੇ ਜਿਸਦੇ !!{propositional variable}s $p_1$, \dots,~$p_n$ ਹੋਣ, ਅਤੇ ਅਜਿਹੇ !!{formula}s $!D_1$,
+  \dots,~$!D_n$ ਹੋਣ ਜਿਹਨਾਂ ਲਈ $!B \ident \SSubst{!A}{\subst{!D_1}{p_1},
+    \dots, \subst{!D_n}{p_n}}$ ਹੋਵੇ।
+\end{defn}
+
+\begin{lem}\ollabel{lem:valid-taut}
+  ਮੰਨ ਲਓ $!A$ ਬਿਨਾਂ ਮੋਡੈਲਿਟੀ ਵਾਲਾ ਇੱਕ !!{formula} ਹੈ ਜਿਸਦੇ !!{propositional variable}s $p_1$, \dots, $p_n$ ਹਨ, ਅਤੇ $!D_1$, \dots,
+  $!D_n$ ਮੋਡੈਲਿਟੀ ਵਾਲੇ !!{formula}s ਹਨ। ਕੋਈ ਵੀ ਮੁੱਲ-ਵੰਡ $\pAssign{v}$, ਮਾਡਲ $\mModel{M} = \tuple{W, R, V}$ ਅਤੇ ਦੁਨੀਆ $w \in W$ ਲਓ ਜਿਹਨਾਂ ਲਈ $\pAssign{v}(p_i) = \True$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!D_i}[w]$ ਹੈ। ਤਾਂ $\pSat{v}{!A}$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  $\mSat{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+      \subst{!D_n}{p_n}}}[w]$ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ: $\pSat/{v}{\lfalse}$ ਅਤੇ $\mSat/{M}{\lfalse}[w]$}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ: $\pSat{v}{\ltrue}$ ਅਤੇ $\mSat{M}{\ltrue}[w]$}।}{}
+  \item \indcase{!A}{p_i}{%
+\begin{align*}
+      \pSat{v}{p_i} \Leftrightarrow {} & \pAssign{v}(p_i) = \True \\
+      & \qquad \text{$\pSat{v}{p_i}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+      \Leftrightarrow {} & \mSat{M}{!D_i}[w] \\
+      &\qquad \text{ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ}\\
+      \Leftrightarrow {} & \mSat{M}{\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+      &\qquad \text{ਕਿਉਂਕਿ $\SSubst{p_i}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \ident !D_i$ ਹੈ}.
+      \end{align*}
+}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
+\begin{align*}
+        \pSat{v}{\lnot !B} \Leftrightarrow {} & \pSat/{v}{!B}\\
+        &\qquad \text{$\pSat{v}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ};\\
+        \Leftrightarrow {} & \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\pSat{v}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}.
+      \end{align*}
+}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
+\begin{align*}
+        \pSat{v}{!B \land !C} \Leftrightarrow {} &
+        \pSat{v}{!B} \text{ ਅਤੇ } \pSat{v}{!C}\\
+        &\qquad \text{$\pSat{v}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ ਅਤੇ } \\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \land !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}.
+      \end{align*}
+}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{%
+\begin{align*}
+        \pSat{v}{!B \lor !C} \Leftrightarrow{} &
+        \pSat{v}{!B} \text{ ਜਾਂ } \pSat{v}{!C}\\
+        &\qquad \text{$\pSat{v}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ};\\
+        \Leftrightarrow{} & \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ ਜਾਂ }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lor !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}.
+      \end{align*}
+}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{%
+\begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow{} &
+        \pSat/{v}{!B} \text{ ਜਾਂ } \pSat{v}{!C}\\
+        &\qquad \text{$\pSat{v}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+        \Leftrightarrow{} &
+        \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ ਜਾਂ }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lif !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}.
+      \end{align*}
+}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
+\begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \text{ਜਾਂ ਤਾਂ } \pSat{v}{!B} \text{ ਅਤੇ } \pSat{v}{!C}\\
+        & \text{ਜਾਂ } \pSat/{v}{!B} \text{ ਅਤੇ } \pSat/{v}{!C}\\
+        &\qquad \text{$\pSat{v}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+        \Leftrightarrow {} &
+        \text{ਜਾਂ ਤਾਂ } \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ ਅਤੇ }\\
+        & \qquad \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\ 
+        &  \text{ ਜਾਂ } \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ ਅਤੇ }\\
+        & \qquad \mSat/{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad\text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{(!B \liff !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}.
+      \end{align*}
+}}{}
+  \end{enumerate}
+  \end{proof}
+
+\begin{prop}\ollabel{prop:valid-taut}
+  ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਵੈਧ ਹਨ।
+\end{prop}
+
+\begin{proof}
+  ਪ੍ਰਤਿਧਨਾਤਮਕ ਕਥਨ ਸਿੱਧ ਕਰਨ ਲਈ ਮੰਨ ਲਓ $!A$ ਅਜਿਹਾ ਹੈ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮਾਡਲ $\mModel{M}$ ਦੀ ਇੱਕ ਦੁਨੀਆ~$w$ ਲਈ
+  $\mSat/{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+  \subst{!D_n}{p_n}}}[w]$ ਹੈ। ਮੁੱਲ-ਵੰਡ $\pAssign{v}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿਓ ਕਿ $\pAssign{v}(p_i) =
+  \True$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!D_i}[w]$ ਹੈ (ਅਤੇ $\pAssign{v}$ ਵਿੱਚ $q \notin \{p_1, \dots, p_n \}$ ਲਈ ਕੋਈ ਵੀ ਮੁੱਲ ਦੇ ਦਿਓ)। ਤਾਂ \olref{lem:valid-taut} ਤੋਂ $\pSat/{v}{!A}$ ਹੈ, ਇਸ ਲਈ $!A$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਨਹੀਂ ਹੈ।
+\end{proof}
+
+\end{document}

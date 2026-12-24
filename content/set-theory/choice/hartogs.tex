@@ -1,0 +1,60 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{choice}{hartogs}
+\olsection{ਆਕਾਰਾਂ ਦੀ ਤੁਲਨਾ ਕਰ ਸਕਣਾ ਅਤੇ ਹਾਰਟੋਗਸ ਦਾ ਲੈਮਾ}
+
+ਉਹ ਸੀ ਫ਼ਾਇਦੇ ਵਾਲਾ ਪਾਸਾ। ਹੁਣ ਨੁਕਸਾਨ ਵਾਲਾ ਪਾਸਾ ਦੇਖੋ। ਚੋਣ ਤੋਂ ਬਿਨਾਂ ਗੱਲ \emph{ਉਲਝ} ਜਾਂਦੀ ਹੈ। ਇਹ ਕਿਉਂ ਹੈ, ਇਸ ਲਈ \cite{Hartogs1915} ਦਾ ਇਹ ਸੋਹਣਾ ਨਤੀਜਾ ਦੇਖੋ:
+
+\begin{lem}[\emph{$\ZF$ ਵਿੱਚ}]\ollabel{HartogsLemma}
+ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਲਈ ਅਜਿਹਾ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਹੈ ਜਿਸ ਲਈ $\cardnless{\alpha}{A}$।
+\end{lem}
+
+\begin{proof}
+ਜੇਕਰ $B \subseteq A$ ਅਤੇ $R \subseteq B^2$, ਤਾਂ \olref[ord-arithmetic][using-addition]{rankcomputation} ਤੋਂ $\tuple{B, R} \subseteq
+V_{\setrank{A}+4}$। ਸੋ ਛਾਂਟਣ ਦਾ ਸਾਂਚਾ ਵਰਤ ਕੇ ਇਹ ਸਮੂਹ ਦੇਖੋ:
+\[
+	C = \Setabs{\tuple{B, R} \in V_{\setrank{A}+5}}{B\subseteq A 
+	\text{ ਅਤੇ $\tuple{B, R}$ ਇੱਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਹੈ}}
+\]
+ਬਦਲਣ ਦਾ ਸਾਂਚਾ ਅਤੇ \olref[ordinals][ordtype]{thmOrdinalRepresentation} ਵਰਤ ਕੇ ਇਹ ਸਮੂਹ ਬਣਾਓ:
+\[
+	\alpha = \Setabs{\ordtype{B, R}}{\tuple{B, R} \in C}.
+\]
+\olref[ordinals][basic]{corordtransitiveord} ਤੋਂ $\alpha$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, ਕਿਉਂਕਿ ਇਹ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਸਮੂਹ ਹੈ। ਆਖ਼ਰ, ਜੇਕਰ $\gamma \in \beta \in \alpha$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $B \subseteq R$ ਲਈ $\beta = \ordtype{B, R}$। ਫਿਰ \olref[ordinals][iso]{wellordinitialsegment} ਤੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $b
+\in B$ ਲਈ $\gamma = \ordtype{B_b, R_b}$, ਇਸ ਲਈ $\gamma \in \alpha$।
+
+ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ ਕੋਈ !!{injection} $f \colon \alpha \to A$ ਹੈ। ਫਿਰ ਇਹ ਲਓ:
+\begin{align*}
+	B &= \ran{f}\\
+	R &= \Setabs{\tuple{f(\alpha), f(\beta)} \in A \times A}{\alpha \in \beta}.
+\end{align*}
+ਸਪਸ਼ਟ ਹੈ ਕਿ $\alpha = \ordtype{B, R}$ ਅਤੇ $\tuple{B, R} \in C$। ਸੋ $\alpha
+\in \alpha$, ਜੋ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+\end{proof}
+
+ਇਸ ਤੋਂ ਇੱਕ ਡੂੰਘਾ ਨਤੀਜਾ ਮਿਲਦਾ ਹੈ:
+
+\begin{thm}[\emph{$\ZF$ ਵਿੱਚ}]
+ਇਹ ਦੋਵੇਂ ਦਾਅਵੇ ਜਾਂ ਤਾਂ ਇਕੱਠੇ ਸੱਚ ਹਨ ਜਾਂ ਇਕੱਠੇ ਝੂਠ ਹਨ:
+\begin{enumerate}
+	\item\ollabel{equivwo} ਸੁਚੱਜੇ ਕ੍ਰਮ ਦਾ ਸਵੈ-ਸਿੱਧ
+	\item\ollabel{equivcompare} ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਅਤੇ $B$ ਲਈ ਜਾਂ ਤਾਂ $\cardle{A}{B}$ ਜਾਂ
+	$\cardle{B}{A}$।
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{\olref{equivwo} $\Rightarrow$ \olref{equivcompare}।} ਸਮੂਹ $A$ ਅਤੇ $B$ ਲਓ। \olref{equivwo} ਤੋਂ ਸੁਚੱਜੇ ਕ੍ਰਮ $\tuple{A, R}$ ਅਤੇ $\tuple{B, S}$ ਮਿਲਦੇ ਹਨ। \olref[ordinals][ordtype]{thmOrdinalRepresentation} ਦੀ ਵਰਤੋਂ ਕਰਦਿਆਂ ਮੰਨ ਲਓ ਕਿ $f \colon
+\alpha \to \tuple{A, R}$ ਅਤੇ $g \colon \beta \to \tuple{B, S}$ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹਨ। \olref[sth][ordinals][basic]{ordinalsaresubsets} ਤੋਂ ਜਾਂ ਤਾਂ $\alpha \subseteq \beta$ ਜਾਂ $\beta \subseteq \alpha$। ਜੇਕਰ $\alpha \subseteq \beta$, ਤਾਂ $\comp{f^{-1}}{g} \colon A \to B$ ਇੱਕ !!{injection} ਹੈ, ਇਸ ਲਈ $\cardle{A}{B}$। ਇਸੇ ਤਰ੍ਹਾਂ, ਜੇਕਰ $\beta \subseteq \alpha$, ਤਾਂ $\cardle{B}{A}$।
+
+\emph{\olref{equivcompare} $\Rightarrow$ \olref{equivwo}।} ਸਮੂਹ $A$ ਲਓ। \olref{HartogsLemma} ਤੋਂ ਅਜਿਹਾ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ $\beta$ ਹੈ ਜਿਸ ਲਈ $\cardnless{\beta}{A}$। \olref{equivcompare} ਵਰਤਣ ਨਾਲ $\cardle{A}{\beta}$ ਮਿਲਦਾ ਹੈ। ਸੋ ਇੱਕ !!{injection} $f \colon A \to
+\beta$ ਹੈ। ਇਸ ਇੱਕ-ਇੱਕ ਫਲਨ ਰਾਹੀਂ ਅਸੀਂ $A$ ਦੇ ਤੱਤਾਂ ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾ ਸਕਦੇ ਹਾਂ। ਉਸ ਕ੍ਰਮ ਦੀ ਪਰਿਭਾਸ਼ਾ ਹੈ $\Setabs{\tuple{a, b} \in A \times A}{f(a)
+\in f(b)}$।
+\end{proof}
+\noindent
+ਇਸ ਤੋਂ ਸਿੱਧਾ ਇਹ ਨਤੀਜਾ ਮਿਲਦਾ ਹੈ: ਜੇਕਰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਦਾ ਸਵੈ-ਸਿੱਧ ਸੱਚ ਨਹੀਂ ਹੈ, ਤਾਂ ਅਜਿਹੇ ਸਮੂਹ ਹਨ ਜਿਹਨਾਂ ਦੇ ਆਕਾਰਾਂ ਦੀ \emph{ਸੱਚਮੁੱਚ ਤੁਲਨਾ ਹੀ ਨਹੀਂ ਹੋ ਸਕਦੀ}। ਸੋ ਜੇਕਰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਦਾ ਸਵੈ-ਸਿੱਧ ਸੱਚ ਨਹੀਂ ਹੈ, ਤਾਂ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਕਾਰ-ਸੂਚਕਾਂ ਦਾ ਅੰਕਗਣਿਤ ਉਲਝ ਜਾਵੇਗਾ। ਉਦਾਹਰਣ ਵਜੋਂ, ਸਾਨੂੰ ਇਹ ਖ਼ਿਆਲ ਛੱਡਣਾ ਪਵੇਗਾ ਕਿ ਜੇਕਰ $A$ ਅਤੇ $B$ ਅਨੰਤ ਹਨ, ਤਾਂ $\cardeq{\cardeq{A \disjointsum B}{A \times
+B}}{M}$, ਜਿੱਥੇ $M$, $A$ ਅਤੇ $B$ ਵਿੱਚੋਂ ਵੱਡਾ ਸਮੂਹ ਹੈ (\olref[card-arithmetic][simp]{cardplustimesmax} ਦੇਖੋ)। ਔਖ ਸਿੱਧੀ ਹੈ: ਜੇ ਅਸੀਂ $A$ ਅਤੇ $B$ ਦੇ ਆਕਾਰਾਂ ਦੀ \emph{ਤੁਲਨਾ} ਨਹੀਂ ਕਰ ਸਕਦੇ, ਤਾਂ ਇਹ ਪੁੱਛਣ ਦਾ ਕੋਈ ਮਤਲਬ ਨਹੀਂ ਕਿ ਕਿਹੜਾ ਵੱਡਾ ਹੈ।
+
+\end{document}

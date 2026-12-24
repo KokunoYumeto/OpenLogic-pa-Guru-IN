@@ -1,0 +1,95 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: sublogics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{syn}{sub}
+
+\olsection{ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ, $\LogCL$ ਦੇ ਉਪ-ਤਰਕਾਂ ਵਜੋਂ}
+
+ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਸਾਰੇ ਆਮ ਤਰਕਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਅਜਿਹੇ ਮੈਟ੍ਰਿਕਸਾਂ ਨਾਲ ਦਿੰਦੇ ਹਾਂ ਜਿਹਨਾਂ ਵਿੱਚ
+ਇਨਪੁੱਟ ਸਮੂਹ $\{\True, \False\}$ ਵਿੱਚੋਂ ਲੈਣ 'ਤੇ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਦਾ ਮੁੱਲ
+ਕਲਾਸੀਕਲ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਦੇ ਮੁੱਲ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ।
+ਖ਼ਾਸ ਕਰਕੇ, ਇਹਨਾਂ ਤਰਕਾਂ ਵਿੱਚ ਜੇ $x \in \{\True, \False\}$ ਹੈ, ਤਾਂ
+$\tf{\lnot}[\Log L](x) =
+\tf{\lnot}[\LogCL](x)$ ਹੈ। ਅਤੇ ਜੇ $\star$ ਸੰਯੋਜਕਾਂ $\land$, $\lor$ ਅਤੇ
+$\lif$ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਇੱਕ ਹੈ ਅਤੇ $x, y \in \{\True, \False\}$ ਹਨ, ਤਾਂ
+$\tf{\star}[\Log L](x,y) =
+\tf{\star}[\LogCL](x,y)$ ਹੈ। ਭਾਵ ਸੰਯੋਜਕਾਂ $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$
+ਦੇ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨਾਂ ਨੂੰ ਸਮੂਹ $\{\True,\False\}$ ਤੱਕ ਰੱਖੀਏ, ਤਾਂ ਇਹ
+ਹੂ-ਬ-ਹੂ ਕਲਾਸੀਕਲ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਹਨ।
+
+\begin{prop}\ollabel{prop:mvl-cl}
+  ਮੰਨ ਲਓ ਕਿ ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ~$\Log L$ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਸੰਯੋਜਕ $\lnot$, $\land$,
+  $\lor$ ਅਤੇ $\lif$ ਹਨ, ਕਿ $\True, \False \in
+  V$ ਹਨ, ਅਤੇ ਕਿ ਉਸਦੇ ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦੇ ਹਨ:
+  \begin{enumerate}
+    \item\ollabel{prop:not}
+    ਜੇਕਰ $x =
+    \True$ ਜਾਂ $x = \False$ ਹੈ, ਤਾਂ $\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$ ਹੈ;
+    \item\ollabel{prop:land} $\tf{\land}[\Log L](x,y) = \tf{\land}[\LogCL](x,y)$,
+    \item\ollabel{prop:lor} $\tf{\lor}[\Log L](x,y) = \tf{\lor}[\LogCL](x,y)$,
+    \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y) = \tf{\lif}[\LogCL](x,y)$,
+    ਜੇਕਰ $x, y \in \{\True, \False\}$ ਹਨ।
+  \end{enumerate}
+  ਤਾਂ ਸਮੂਹ~$V$ ਵਿੱਚ ਅਜਿਹੀ ਕਿਸੇ ਵੀ ਮੁੱਲ-ਵੰਡ $\pAssign v$ ਲਈ, ਜਿਸ ਵਾਸਤੇ
+  $\pAssign
+  v(p) \in \{\True,\False\}$ ਹੈ, $\pValue v[\Log L](!A) = \pValue
+  v[\LogCL](!A)$ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+  \item ਜੇਕਰ $!A \ident p$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ $\pValue v[\Log L](!A) =
+  \pAssign v(p) = \pValue
+  v[\LogCL](!A)$ ਹੈ।
+  \item ਜੇਕਰ $!A \ident \lnot !B$ ਹੈ, ਤਾਂ
+\begin{align*}
+    \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{\olref[val]{defn:pValue} ਤੋਂ}\\
+    & = \tf{\lnot}[\Log L](\pValue v[\LogCL](!B)) && \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+    & = \tf{\lnot}[\LogCL](\pValue v[\LogCL](!B)) 
+&&\text{ਪਰਿਕਲਪਨਾ \olref{prop:not} ਤੋਂ,}\\
+&&&\text{ਕਿਉਂਕਿ $\pValue v[\LogCL](!B) \in \{\True, \False\}$ ਹੈ,}\\
+& = \pValue v[\LogCL](!A) &&\text{\olref[val]{defn:pValue} ਤੋਂ}.
+\end{align*}
+  \item ਜੇਕਰ $!A \ident (!B \land !C)$ ਹੈ, ਤਾਂ
+\begin{align*}
+  \pValue v[\Log L](!A) & = \tf{\land}[\Log L](\pValue v[\Log L](!B), \pValue v[\Log L](!C)) & &\text{\olref[val]{defn:pValue} ਤੋਂ}\\
+  & = \tf{\land}[\Log L](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) && \text{ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+  & = \tf{\land}[\LogCL](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) 
+&&\text{ਪਰਿਕਲਪਨਾ \olref{prop:land} ਤੋਂ,}\\
+&&&\text{ਕਿਉਂਕਿ $\pValue v[\LogCL](!B),\pValue v[\LogCL](!C) \in \{\True, \False\}$ ਹਨ,}\\
+& = \pValue v[\LogCL](!A) &&\text{\olref[val]{defn:pValue} ਤੋਂ}.
+\end{align*}
+\end{enumerate}
+ਜਿਹਨਾਂ ਸਥਿਤੀਆਂ ਵਿੱਚ $!A \ident (!B \lor !C)$ ਅਤੇ $!A \ident (!B \lif !C)$ ਹਨ,
+ਉਹ ਇਸੇ ਤਰ੍ਹਾਂ ਹਨ।
+\end{proof}
+
+\begin{cor}
+  ਜੇਕਰ ਕਈ ਮੁੱਲਾਂ ਵਾਲਾ ਇੱਕ ਤਰਕ \olref{prop:mvl-cl} ਦੀਆਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ,
+  ਅਤੇ $\True \in V^+$ ਤੇ $\False \notin V^+$ ਹਨ, ਤਾਂ
+  ${\Entails[\Log L]} \subseteq {\Entails[\LogCL]}$ ਹੈ। ਭਾਵ ਜੇਕਰ $\Gamma
+  \Entails[\Log L] !B$ ਹੈ, ਤਾਂ $\Gamma \Entails[\LogCL] !B$ ਹੈ।
+  ਖ਼ਾਸ ਕਰਕੇ, ਤਰਕ $\Log L$ ਦਾ ਹਰੇਕ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਵੀ ਸਦਾ-ਸੱਚ ਹੈ।
+\end{cor}
+
+\begin{proof}
+  ਅਸੀਂ ਇਸਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਮੰਨ ਲਓ $\Gamma \Entails/[\LogCL] !B$ ਹੈ।
+  ਤਾਂ ਅਜਿਹੀ !!{valuation}~$\pAssign v\colon \PVar \to
+  \{\True, \False\}$ ਹੈ ਜਿਸ ਲਈ ਹਰੇਕ $!A \in \Gamma$ ਵਾਸਤੇ
+  $\pValue v[\LogCL](!A) = \True$ ਹੈ ਅਤੇ $\pValue v[\LogCL](!B) = \False$ ਹੈ।
+  ਕਿਉਂਕਿ $\True,
+  \False \in V$ ਹਨ, ਇਸ ਲਈ !!{valuation}~$\pAssign v$ ਤਰਕ~$\Log L$ ਲਈ ਵੀ
+  ਇੱਕ !!{valuation} ਹੈ। \olref{prop:mvl-cl} ਤੋਂ ਹਰੇਕ $!A \in \Gamma$ ਲਈ
+  $\pValue v[\Log L](!A) =
+  \True$ ਹੈ ਅਤੇ $\pValue v[\Log L](!B) = \False$ ਹੈ।
+  ਕਿਉਂਕਿ $\True \in V^+$ ਅਤੇ $\False \notin V^+$ ਹਨ, ਇਸ ਲਈ $\pAssign v
+  \Entails[\Log L] \Gamma$ ਅਤੇ $\pAssign v \Entails/[\Log L] !B$ ਹਨ,
+  ਭਾਵ $\Gamma \Entails/[\Log L] !B$ ਹੈ।
+\end{proof}
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ordinals}{ordtype}
+\olsection{ਕ੍ਰਮ ਦੀਆਂ ਕਿਸਮਾਂ ਵਜੋਂ ਕ੍ਰਮ-ਸੂਚਕ}
+
+ਹੁਣ ਸਾਡੇ ਕੋਲ ਬਦਲਣ ਦਾ ਸਾਂਚਾ ਹੈ ਅਤੇ ਅਸੀਂ $\ZFminus$ ਵਿੱਚ ਕੰਮ ਕਰ ਰਹੇ ਹਾਂ। ਸੋ ਅਖ਼ੀਰ ਅਸੀਂ ਉਹ
+ਨਤੀਜਾ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ ਜਿਸ ਤੱਕ ਪਹੁੰਚਣਾ ਸਾਡਾ ਮਕਸਦ ਸੀ:
+
+\begin{thm}\ollabel{thmOrdinalRepresentation}
+ਹਰੇਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ, ਅਤੇ ਉਹ ਕ੍ਰਮ-ਸੂਚਕ ਇੱਕੋ ਇੱਕ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\tuple{A, <}$ ਇੱਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਹੈ। \olref[basic]{ordisoidentity} ਤੋਂ ਇਹ ਵੱਧ ਤੋਂ ਵੱਧ
+ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ। ਸੋ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲੀਏ ਕਿ $\tuple{A, <}$ \emph{ਕਿਸੇ ਵੀ}
+ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਨਹੀਂ ਹੈ। ਅਸੀਂ ਪਹਿਲਾਂ ``$\tuple{A, <}$ ਨੂੰ ਜਿੰਨਾ ਹੋ ਸਕੇ ਛੋਟਾ ਕਰਾਂਗੇ''।
+ਪੂਰੀ ਗੱਲ ਇਹ ਹੈ: ਜੇਕਰ ਸ਼ੁਰੂ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਉਚਿਤ ਹਿੱਸਾ $\tuple{A_a,
+<_a}$ ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਨਹੀਂ ਹੈ, ਤਾਂ ਇਸ ਗੁਣ ਵਾਲਾ ਸਭ ਤੋਂ ਛੋਟਾ $a \in A$
+ਹੁੰਦਾ ਹੈ। ਫਿਰ $B = A_a$ ਅਤੇ $\mathord{\lessdot} =
+\mathord{<_a}$ ਲਓ। ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ $B = A$ ਅਤੇ $\mathord{\lessdot} =
+\mathord{<}$ ਲਓ।
+
+ਪਰਿਭਾਸ਼ਾ ਤੋਂ $B$ ਦੇ ਸ਼ੁਰੂ ਦਾ ਹਰੇਕ ਉਚਿਤ ਹਿੱਸਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੈ,
+ਜਿਹੜਾ, ਜਿਵੇਂ ਉੱਪਰ ਦੇਖਿਆ, ਇੱਕੋ ਇੱਕ ਹੈ। ਸੋ ਬਦਲਣ ਦੇ ਸਾਂਚੇ ਤੋਂ ਅਗਲਾ ਸਮੂਹ ਹੁੰਦਾ ਹੈ ਅਤੇ ਇੱਕ ਫਲਨ ਹੈ:
+\[
+	f = \Setabs{\tuple{\beta, b}}{b \in B\text{ ਅਤੇ }\ordeq{\beta}{\tuple{B_b, \lessdot_b}}}
+\]
+ਉਲਟਾ ਮੰਨ ਕੇ ਦਿੱਤਾ ਸਬੂਤ ਪੂਰਾ ਕਰਨ ਲਈ ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ
+$f$ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ $\alpha \to B$ ਹੈ।
+
+ਸਪਸ਼ਟ ਹੈ ਕਿ $\ran{f}
+= B$। ਅਤੇ \olref[iso]{lemordsegments} ਤੋਂ $f$ ਕ੍ਰਮ ਨੂੰ ਜਿਉਂ ਦਾ ਤਿਉਂ ਰੱਖਦਾ ਹੈ, ਭਾਵ
+$\gamma \in \beta$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $f(\gamma) \lessdot f(\beta)$।
+ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\dom{f}$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, \olref[basic]{corordtransitiveord} ਮੁਤਾਬਕ
+ਇੰਨਾ ਦਿਖਾਉਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $\dom{f}$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ। ਸੋ ਇੱਕ $\beta \in \dom{f}$ ਲਓ,
+ਭਾਵ ਘੱਟੋ-ਘੱਟ ਇੱਕ $b$ ਲਈ $\ordeq{\beta}{\tuple{B_b, \lessdot_b}}$। ਜੇਕਰ $\gamma \in
+\beta$, ਤਾਂ \olref[iso]{wellordinitialsegment} ਤੋਂ $\gamma \in \dom{f}$। ਅਸੀਂ ਕੋਈ ਵੀ ਅਜਿਹਾ
+$\gamma$ ਲਿਆ ਸੀ, ਇਸ ਲਈ $\beta \subseteq
+\dom{f}$।
+\end{proof}
+
+ਇਸ ਨਤੀਜੇ ਨਾਲ ਅਸੀਂ ਉਹ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ ਜਿਹੜੀ \olref[vn]{sec} ਤੋਂ ਦੇਣੀ ਚਾਹੁੰਦੇ ਸੀ:
+
+\begin{defn}
+ਜੇਕਰ $\tuple{A, <}$ ਇੱਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਹੈ, ਤਾਂ ਉਸਦੇ ਕ੍ਰਮ ਦੀ ਕਿਸਮ $\ordtype{A, <}$ ਉਹ ਇੱਕੋ ਇੱਕ
+ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਹੈ ਜਿਸ ਲਈ $\ordeq{\tuple{A, < }}{\alpha}$।
+\end{defn}
+
+ਇੰਨਾ ਹੀ ਨਹੀਂ, ਇਸ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਦੋ ਸੋਹਣੇ ਅਸੂਲ ਮਿਲਦੇ ਹਨ:
+
+\begin{cor}\ollabel{ordtypesworklikeyouwant}
+ਜੇਕਰ $\tuple{A, <}$ ਅਤੇ $\tuple{B, \lessdot}$ ਸੁਚੱਜੇ ਕ੍ਰਮ ਹਨ, ਤਾਂ:
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ }b \in B\text{ ਲਈ }
+	\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{।}
+\end{align*}
+\end{cor}
+
+\begin{proof}
+ਪਹਿਲੀ ਬਰਾਬਰੀ \olref[basic]{ordisoidentity} ਤੋਂ ਮਿਲਦੀ ਹੈ। ਦੂਜਾ ਦਾਅਵਾ ਸਿੱਧ ਕਰਨ ਲਈ
+ਮੰਨ ਲਓ $\ordtype{A, <} = \alpha$ ਅਤੇ $\ordtype{B,
+\lessdot} = \beta$, ਅਤੇ ਸਾਡਾ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ $f \colon \beta \to \tuple {B, \lessdot}$ ਹੈ।
+ਤਾਂ:
+\begin{align*}
+	\alpha \in \beta&\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ ਇੱਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ}\\
+	&\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ $b \in B$ ਲਈ }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{।}
+\end{align*}
+ਇਹ \olref[iso]{ordisounique}, \olref[iso]{wellordinitialsegment} ਅਤੇ
+\olref[basic]{ordissetofsmallerord} ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\end{document}

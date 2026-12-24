@@ -1,0 +1,56 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: rationals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{arith}{rat}
+\olsection{$\Int$ ਤੋਂ $\Rat$ ਤੱਕ}
+
+ਹੁਣੇ ਅਸੀਂ ਦੇਖਿਆ ਕਿ ਭੋਲੇ-ਭਾਲੇ ਸਮੂਹ ਸਿਧਾਂਤ ਦੀ ਮਦਦ ਨਾਲ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਤੋਂ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਕਿਵੇਂ ਬਣਾਈਏ। ਹੁਣ ਅਸੀਂ ਦੇਖਾਂਗੇ ਕਿ ਇਸ ਨਾਲ ਬਹੁਤ ਹੀ ਰਲਦੇ-ਮਿਲਦੇ ਤਰੀਕੇ ਨਾਲ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਤੋਂ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਕਿਵੇਂ ਬਣਾਈਏ। ਸ਼ੁਰੂ ਵਿੱਚ ਦੋ ਗੱਲਾਂ ਧਿਆਨ ਵਿੱਚ ਰੱਖੋ:
+\begin{enumerate}
+	\item ਹਰੇਕ ਪਰਿਮੇਯ ਸੰਖਿਆ ਨੂੰ $\nicefrac{i}{j}$ ਦੀ ਸ਼ਕਲ ਵਿੱਚ ਲਿਖ ਸਕਦੇ ਹਾਂ। ਇੱਥੇ $i$ ਅਤੇ $j$ ਦੋਵੇਂ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਹਨ, ਪਰ $j$ ਸਿਫ਼ਰ ਨਹੀਂ ਹੈ।
+	\item ਜਿਹੜੀ ਜਾਣਕਾਰੀ ਅਸੀਂ ਵਿਅੰਜਕ $\nicefrac{i}{j}$ ਰਾਹੀਂ ਕੋਡ ਵਿੱਚ ਬਦਲਦੇ ਹਾਂ, ਉਸੇ ਨੂੰ ਕ੍ਰਮਬੱਧ ਜੋੜੇ $\tuple{ i, j}$ ਰਾਹੀਂ ਵੀ ਕੋਡ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ।
+\end{enumerate}
+ਸਿੱਧਾ ਤਰੀਕਾ ਤਾਂ ਇਹ ਸੁੱਝਦਾ ਹੈ ਕਿ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ ਨੂੰ $\Int \times (\Int \setminus \{0_\Int\})$ ਵਿੱਚੋਂ ਲਏ ਕ੍ਰਮਬੱਧ ਜੋੜੇ \emph{ਹੀ} ਮੰਨ ਲਈਏ। ਪਰ ਪਹਿਲਾਂ ਵਾਂਗ ਇਹ ਵੀ ਕੁਝ ਜ਼ਿਆਦਾ ਭੋਲਾ-ਭਾਲਾ ਤਰੀਕਾ ਹੋਵੇਗਾ। ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ $\nicefrac{3}{2} = \nicefrac{6}{4}$ ਹੋਵੇ, ਪਰ $\tuple{ 3, 2}\neq \tuple{ 6,
+4}$। ਗੱਲ ਨੂੰ ਵਿਆਪਕ ਕਰੀਏ, ਤਾਂ ਅਸੀਂ ਇਹ ਚਾਹੁੰਦੇ ਹਾਂ:
+\[
+	\nicefrac{a}{b} = \nicefrac{c}{d} \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } a \times d = b \times c
+\]
+ਇਸ ਲਈ ਅਸੀਂ $\Int \times
+(\Int \setminus \{0_\Int\})$ 'ਤੇ ਇੱਕ {ਸਮਤੁੱਲ ਸੰਬੰਧ} ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿੰਦੇ ਹਾਂ:
+\[
+	\tuple{ a, b }\Ratequiv \tuple{ c, d} \text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }a \times d = b \times c
+\]
+ਸਾਨੂੰ ਪਰਖਣਾ ਪਵੇਗਾ ਕਿ ਇਹ ਸਮਤੁੱਲ ਸੰਬੰਧ ਹੈ। ਇਹ ਤਕਰੀਬਨ ਉਹੀ ਕੰਮ ਹੈ ਜੋ ਅਸੀਂ $\Intequiv$ ਲਈ ਕੀਤਾ ਸੀ, ਇਸ ਲਈ ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\begin{prob}
+ਦਿਖਾਓ ਕਿ $\Ratequiv$ ਇੱਕ ਸਮਤੁੱਲ ਸੰਬੰਧ ਹੈ।
+\end{prob}
+ਪਰ ਇਸ ਨਾਲ ਅਸੀਂ ਇਹ ਕਹਿ ਸਕਦੇ ਹਾਂ:
+\begin{defn}
+ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ, ਸੰਬੰਧ $\Ratequiv$ ਹੇਠ, ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਦੇ ਉਹਨਾਂ ਜੋੜਿਆਂ ਦੀਆਂ ਸਮਤੁੱਲ ਸ਼੍ਰੇਣੀਆਂ ਹਨ ਜਿਹਨਾਂ ਦਾ ਦੂਜਾ ਤੱਤ ਸਿਫ਼ਰ ਨਹੀਂ ਹੈ। ਭਾਵ $\Rat =
+\equivclass{(\Int \times (\Int\setminus \{0_\Int\}))}{\Ratequiv}$।
+\end{defn}
+
+ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਵਾਂਗ ਇੱਥੇ ਵੀ ਅਸੀਂ ਕੁਝ ਬੁਨਿਆਦੀ ਸੰਕਿਰਿਆਵਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣੀ ਚਾਹੁੰਦੇ ਹਾਂ। ਇੱਥੇ $\equivrep{i,j}{\Ratequiv}$, ਸੰਬੰਧ $\Ratequiv$ ਹੇਠਲੀ ਉਹ ਸਮਤੁੱਲ ਸ਼੍ਰੇਣੀ ਹੈ ਜਿਸਦਾ ਇੱਕ !!{element} ਜੋੜਾ $\tuple{i, j}$ ਹੈ। ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ:
+\begin{align*}
+	\equivrep{a, b}{\Ratequiv} + \equivrep{c, d}{\Ratequiv} &= \equivrep{ad + bc,  bd}{\Ratequiv}\\
+	\equivrep{a, b}{\Ratequiv} \times \equivrep{c, d}{\Ratequiv} &= \equivrep{a  c, b d}{\Ratequiv}.
+\intertext{ਇਹਨਾਂ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ 'ਤੇ $r \leq s$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਲਈ ਅਸੀਂ ਇਹ ਗੱਲ ਵਰਤਦੇ ਹਾਂ: $r \le s$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $s - r$ ਰਿਣਾਤਮਕ ਨਾ ਹੋਵੇ। ਭਾਵ $s - r$ ਨੂੰ $\nicefrac{i}{j}$ ਦੀ ਸ਼ਕਲ ਵਿੱਚ ਲਿਖ ਸਕੀਏ, ਜਿਸ ਵਿੱਚ $i$ ਗ਼ੈਰ-ਰਿਣਾਤਮਕ ਹੋਵੇ ਅਤੇ $j$ ਧਨਾਤਮਕ ਹੋਵੇ:}
+	\equivrep{a, b}{\Ratequiv} \leq \equivrep{c, d}{\Ratequiv} &\text{ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ }
+	\equivrep{c, d}{\Ratequiv} - \equivrep{a, b}{\Ratequiv} = 
+	\equivrep{i_\Int, j_\Int}{\Ratequiv}
+\end{align*}
+ਇੱਥੇ $i \in \Nat$ ਅਤੇ $0 \neq j \in \Nat$ ਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੀ ਚੋਣ ਹੋਵੇ ਜਿਸ ਨਾਲ ਇਹ ਬਰਾਬਰੀ ਬਣੇ।
+
+ਹੁਣ ਸਾਨੂੰ ਪਰਖਣਾ ਪਵੇਗਾ ਕਿ ਇਹ ਪਰਿਭਾਸ਼ਾਵਾਂ ਉਵੇਂ ਹੀ ਕੰਮ ਕਰਦੀਆਂ ਹਨ ਜਿਵੇਂ ਉਹਨਾਂ ਨੂੰ \emph{ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ}। ਇਹ ਕੰਮ ਅਸੀਂ \olref[check]{sec} ਲਈ ਛੱਡਦੇ ਹਾਂ। ਪਰ ਇਹ ਵਾਕਈ ਠੀਕ ਕੰਮ ਕਰਦੀਆਂ ਹਨ!{} ਅਖ਼ੀਰ ਵਿੱਚ ਸਾਨੂੰ ਕੋਈ ਅਜਿਹਾ ਢੰਗ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਨਾਲ ਅਸੀਂ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਨੂੰ ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ \emph{ਵਜੋਂ} ਵਰਤ ਸਕੀਏ। ਸੋ ਹਰੇਕ $i \in \Int$ ਲਈ ਅਸੀਂ ਤੈਅ ਕਰਦੇ ਹਾਂ ਕਿ $i_\Rat =
+\equivrep{i, 1_\Int}{\Ratequiv}$। ਇੱਥੇ ਵੀ ਅਸੀਂ \olref[check]{sec} ਵਿੱਚ ਜਾਂਚ ਕਰਦੇ ਹਾਂ ਕਿ ਇਹ ਸਭ ਠੀਕ ਕੰਮ ਕਰਦਾ ਹੈ।
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਕਿਸੇ ਵੀ $i, j \in \Int$ ਲਈ $(i + j)_\Rat = i_\Rat+ j_\Rat$ ਅਤੇ $(i \times j)_\Rat =
+i_\Rat \times j_\Rat$ ਅਤੇ $i \leq j \liff i_\Rat \leq j_\Rat$।
+\end{prob}
+
+\end{document}

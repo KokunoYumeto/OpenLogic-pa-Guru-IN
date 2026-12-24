@@ -1,0 +1,54 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{axd}{ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ \usetoken{P}{derivation}}}
+      {\olchapter{pl}{axd}{ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ \usetoken{P}{derivation}}}
+
+\begin{editorial}
+  ਵੱਖ-ਵੱਖ ਟੈਗ ਦੱਸਦੇ ਹਨ ਕਿ ਕਿਹੜੇ ਸੰਯੋਜਕ ਅਤੇ ਪਰਿਮਾਣਵਾਚਕ ਮੁੱਢਲੇ ਹਨ ਅਤੇ ਕਿਹੜੇ ਪਰਿਭਾਸ਼ਾ ਰਾਹੀਂ ਆਉਂਦੇ ਹਨ। ਇਹ ਪੱਕਾ ਕਰਨ ਲਈ ਅਜੇ ਕੋਈ ਕੋਸ਼ਿਸ਼ ਨਹੀਂ ਕੀਤੀ ਗਈ ਕਿ ਇਸ ਅਧਿਆਇ ਦੀ ਸਮੱਗਰੀ ਉਹਨਾਂ ਟੈਗਾਂ ਮੁਤਾਬਕ ਹੋਵੇ। ਇੱਥੇ $\liff$ ਤੋਂ ਬਿਨਾਂ ਸਾਰਿਆਂ ਨੂੰ ਮੁੱਢਲਾ ਮੰਨਿਆ ਹੈ; $\liff$ ਨੂੰ ਪਰਿਭਾਸ਼ਾ ਰਾਹੀਂ ਆਇਆ ਮੰਨਿਆ ਹੈ। ਜੇ FOL ਟੈਗ ਸੱਚ ਹੈ, ਤਾਂ ਅਸੀਂ ਪਰਿਮਾਣਵਾਚਕਾਂ ਵਾਲਾ ਰੂਪ ਦਿੰਦੇ ਹਾਂ, ਨਹੀਂ ਤਾਂ ਉਹਨਾਂ ਤੋਂ ਬਿਨਾਂ।
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{axioms-rules-propositional}
+
+\iftag{FOL}{%
+  \olimport{axioms-rules-quantifiers}
+}{}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{deduction-theorem}
+
+\iftag{FOL}{%
+  \olimport{deduction-theorem-quantifiers}
+}{}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{
+  \olimport{identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

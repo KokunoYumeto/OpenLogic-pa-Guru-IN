@@ -1,0 +1,95 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{syn}{trw}
+
+\olsection{ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੋਣਾ}
+
+ਹਰੇਕ ਮੋਡੈਲਿਟੀ ਮਾਡਲ ਤੈਅ ਕਰਦਾ ਹੈ ਕਿ ਉਸ ਵਿੱਚ ਕਿਹੜੇ ਮੋਡੈਲਿਟੀ ਵਾਲੇ !!{formula}s ਕਿਹੜੀ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹਨ। ``ਮਾਡਲ $\mModel{M}$ ਦੀ ਦੁਨੀਆ~$w$ ਵਿੱਚ !!{formula}~$!A$ ਸੱਚ ਹੈ'' ਵਾਲਾ ਸੰਬੰਧ, ਸੰਬੰਧਾਂ ਵਾਲੇ ਅਰਥ-ਨਿਯਮਾਂ ਦੀ ਬੁਨਿਆਦੀ ਗੱਲ ਹੈ। ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਹੈ। ਮੋਡੈਲਿਟੀ ਤੋਂ ਬਿਨਾਂ ਸੰਯੋਜਕਾਂ ਲਈ ਇਹ ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਨਾਲ ਦਿੱਤੀ ਜਾਂਦੀ ਜਾਣੀ-ਪਛਾਣੀ ਪਛਾਣ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ।
+
+\begin{defn}\ollabel{defn:mmodels}
+  ਮਾਡਲ~$\mModel M$ ਦੀ \emph{ਦੁਨੀਆ~$w$ ਵਿੱਚ ਇੱਕ !![obl]{formula}~$!A$ ਦਾ ਸੱਚ ਹੋਣਾ} (truth at a world) ਅਸੀਂ ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ $\mSat{M}{!A}[w]$ ਲਿਖਦੇ ਹਾਂ। ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਹ ਹੈ:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{ਕਦੇ ਵੀ $\mSat{M}{\lfalse}[w]$ ਨਹੀਂ ਹੁੰਦਾ}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{ਹਮੇਸ਼ਾ $\mSat{M}{\ltrue}[w]$ ਹੁੰਦਾ ਹੈ}।}{}
+  \item $\mSat{M}{p}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $w \in V(p)$ ਹੈ।
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat/{M}{!B}[w]$ ਹੈ}।}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat{M}{!C}[w]$ ਦੋਵੇਂ ਹਨ}।}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[w]$ ਜਾਂ $\mSat{M}{!C}[w]$ ਹੋਵੇ} (ਜਾਂ ਦੋਵੇਂ ਹੋਣ)।}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat/{M}{!B}[w]$ ਜਾਂ $\mSat{M}{!C}[w]$ ਹੋਵੇ}।}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਗੱਲ ਹੋਵੇ: ਜਾਂ ਤਾਂ $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat{M}{!C}[w]$ ਦੋਵੇਂ ਹੋਣ, ਜਾਂ ਨਾ $\mSat{M}{!B}[w]$ ਹੋਵੇ, ਨਾ $\mSat{M}{!C}[w]$}।}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Box !B}{$\mSat{M}{\indfrm}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹੇ ਹਰੇਕ $w' \in W$ ਲਈ $\mSat{M}{!B}[w']$ ਹੋਵੇ ਜਿਸ ਲਈ $Rww'$ ਹੈ।}
+  \item\ollabel{defn:sub:mmodels-diamond}
+    \indcase{!A}{\Diamond !B}{$\mSat{M}{\indfrm}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੇ $w' \in W$ ਲਈ $\mSat{M}{!B}[w']$ ਹੋਵੇ ਜਿਸ ਲਈ $Rww'$ ਹੈ।}
+  \end{enumerate}
+\end{defn}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਮੱਦ~\olref{defn:sub:mmodels-box} ਤੋਂ, ਜਦੋਂ ਵੀ ਅਜਿਹਾ ਕੋਈ~$w'$ ਨਾ ਹੋਵੇ ਜਿਸ ਲਈ $Rww'$ ਹੋਵੇ, ਤਾਂ !!{formula}~$\Box
+!B$ ਦੁਨੀਆ~$w$ ਵਿੱਚ ਸੱਚ ਹੁੰਦਾ ਹੈ। ਅਜਿਹੀ ਸਥਿਤੀ ਵਿੱਚ $\Box !B$ ਦੁਨੀਆ~$w$ ਵਿੱਚ \emph{ਖਾਲੀ ਹੋਣ ਕਰਕੇ} ਸੱਚ (vacuously true) ਹੈ। ਇਸ ਤੋਂ ਇਲਾਵਾ, $\Box !B$ ਦੁਨੀਆ~$w$ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ ਭਾਵੇਂ $!B$ ਉੱਥੇ ਸੰਤੁਸ਼ਟ ਨਾ ਹੋਵੇ। ਦੁਨੀਆ~$w$ ਵਿੱਚ $!B$ ਦੇ ਸੱਚ ਹੋਣ ਨਾਲ ਇਹ ਪੱਕਾ ਨਹੀਂ ਹੁੰਦਾ ਕਿ $\Diamond !B$ ਵੀ ਦੁਨੀਆ~$w$ ਵਿੱਚ ਸੱਚ ਹੈ। ਪਰ ਜੇ $Rww$ ਹੋਵੇ, ਜਿਵੇਂ ਜੇ $R$ ਨਿੱਜਵਾਚਕ ਹੋਵੇ, ਤਾਂ ਇਹ ਗੱਲ ਪੱਕੀ ਹੈ। ਜੇ ਅਜਿਹਾ ਕੋਈ $w'$ ਨਾ ਹੋਵੇ ਜਿਸ ਲਈ $Rww'$ ਹੋਵੇ, ਤਾਂ ਕਿਸੇ ਵੀ~$!A$ ਲਈ $\mSat/{M}{\Diamond !A}[w]$ ਹੈ।
+
+\begin{prob}
+  \olref[nml][syn][rel]{fig:simple} ਦਾ ਮਾਡਲ ਦੇਖੋ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਹੜੀਆਂ ਗੱਲਾਂ ਸੱਚ ਹਨ?
+    \begin{enumerate}
+    \item $\mSat{M}{q}[w_1]$;
+    \item $\mSat{M}{\lnot q}[w_3]$;
+    \item $\mSat{M}{p \lor q}[w_1]$;
+    \item $\mSat{M}{\Box (p \lor q)}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_3]$;
+    \item $\mSat{M}{\Box \bot}[w_3]$;
+    \item $\mSat{M}{\Diamond q}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_1]$;
+    \item $\mSat{M}{\lnot \Box\Box \lnot q}[w_1]$।
+    \end{enumerate}
+\end{prob}
+
+\begin{tagblock}{prvDiamond}
+\begin{prop}\ollabel{prop:dual}
+  \begin{enumerate}
+  \item $\mSat{M}{\Box !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ ਹੈ।
+  \item $\mSat{M}{\Diamond !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{\lnot\Box\lnot !A}[w]$ ਹੈ।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item $\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ, $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M}{\Diamond\lnot
+      !A}[w]$ ਹੈ। $\mSat{M}{\Diamond\lnot
+      !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੇ $w'$ ਲਈ $\mSat{M}{\lnot
+      !A}[w']$ ਹੋਵੇ ਜਿਸ ਲਈ $Rww'$ ਹੈ। ਇਸ ਲਈ $\mSat/{M}{\Diamond\lnot !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $Rww'$ ਵਾਲੇ ਹਰੇਕ $w'$ ਲਈ $\mSat/{M}{\lnot !A}[w']$ ਹੋਵੇ। ਇਹ ਵੀ ਹੈ ਕਿ $\mSat/{M}{\lnot !A}[w']$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!A}[w']$। ਦੋਵੇਂ ਗੱਲਾਂ ਮਿਲਾ ਕੇ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ ਕਿ $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $Rww'$ ਵਾਲੇ ਹਰੇਕ $w'$ ਲਈ $\mSat{M}{!A}[w']$ ਹੋਵੇ। ਫਿਰ $\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ, ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{\Box !A}[w]$ ਹੈ।
+    \item \iftag{probDiamond}{ਸਵਾਲ।}{$\mSat{M}{\lnot\Box\lnot !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M}{\Box\lnot !A}$ ਹੈ। $\mSat{M}{\Box\lnot !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $Rww'$ ਵਾਲੇ ਹਰੇਕ $w'$ ਲਈ $\mSat{M}{\lnot !A}[w']$ ਹੋਵੇ। ਇਸ ਲਈ $\mSat/{M}{\Box\lnot !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $Rww'$ ਵਾਲੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ $w'$ ਲਈ $\mSat/{M}{\lnot !A}[w']$ ਹੋਵੇ। ਇਹ ਵੀ ਹੈ ਕਿ $\mSat/{M}{\lnot
+        !A}[w']$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!A}[w']$। ਦੋਵੇਂ ਗੱਲਾਂ ਮਿਲਾ ਕੇ ਸਾਨੂੰ ਮਿਲਦਾ ਹੈ ਕਿ $\mSat{M}{\lnot\Box\lnot !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $Rww'$ ਵਾਲੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$w'$ ਲਈ $\mSat{M}{!A}[w']$ ਹੋਵੇ। ਫਿਰ $\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ, ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{\Diamond
+        !A}[w]$ ਹੈ।}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probDiamond}
+  \olref[nml][syn][trw]{prop:dual} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{probtag}
+\end{tagblock}
+
+\begin{prob}
+  ਮੰਨ ਲਓ $\mModel{M} = \tuple{W, R, V}$ ਇੱਕ ਮਾਡਲ ਹੈ ਅਤੇ $w_1, w_2 \in
+  W$ ਲਈ ਇਹ ਗੱਲਾਂ ਸੱਚ ਹਨ:
+  \begin{enumerate}
+  \item $w_1 \in V(p)$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $w_2 \in V(p)$ ਹੈ (ਹਰੇਕ !![obl]{propositional variable} $p$ ਲਈ); ਅਤੇ
+  \item ਹਰੇਕ $w \in W$ ਲਈ: $Rw_1w$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $Rw_2w$ ਹੈ।
+  \end{enumerate}
+  !![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਓ ਕਿ ਹਰੇਕ !![obl]{formula} $!A$ ਲਈ $\mSat{M}{!A}[w_1]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!A}[w_2]$ ਹੈ।
+\end{prob}
+
+\begin{probtag}{prvDiamond}
+  ਮੰਨ ਲਓ $\mModel{M} = \tuple{W, R, V}$ ਹੈ। ਦਿਖਾਓ ਕਿ $\mSat{M}{\lnot\Diamond !A}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+  $\mSat{M}{\Box\lnot!A}[w]$ ਹੈ।
+\end{probtag}
+
+\end{document}

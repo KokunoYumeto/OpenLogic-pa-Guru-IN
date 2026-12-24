@@ -1,0 +1,74 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{infinite}{card-sb}
+
+\olsection{ਅੰਤਿਕਾ: ਸ਼੍ਰੋਡਰ–ਬਰਨਸਟਾਈਨ ਦਾ ਸਬੂਤ}
+
+ਭੋਲੇ-ਭਾਲੇ ਸਮੂਹ ਸਿਧਾਂਤ ਨੂੰ ਛੱਡਣ ਤੋਂ ਪਹਿਲਾਂ ਸਾਨੂੰ ਇੱਕ ਆਖ਼ਰੀ ਭੋਲਾ-ਭਾਲਾ (ਪਰ ਬੜੀ ਸੂਝ ਵਾਲਾ!) ਸਬੂਤ ਦੇਖਣਾ ਹੈ। ਇਹ ਸ਼੍ਰੋਡਰ–ਬਰਨਸਟਾਈਨ ਦੀ ਥਿਊਰਮ (\olref[sfr][siz][sb]{thm:schroder-bernstein}) ਦਾ ਸਬੂਤ ਹੈ: ਜੇਕਰ $\cardle{A}{B}$ ਅਤੇ $\cardle{B}{A}$, ਤਾਂ $\cardeq{A}{B}$; ਭਾਵ, ਜੇਕਰ !!{injection}s $f \colon A \to B$ ਅਤੇ $g \colon B \to A$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ ਇੱਕ !!{bijection} $h \colon A \to B$ ਹੁੰਦਾ ਹੈ।
+
+ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ \emph{ਕਲੋਜ਼ਰਾਂ} (closure) ਬਾਰੇ ਡੇਡੇਕਿੰਡ ਦੀ ਸੋਚ ਅਪਣਾਈ ਹੈ। ਅਸਲ ਵਿੱਚ ਡੇਡੇਕਿੰਡ ਨੇ ਇਸੇ ਸੋਚ ਨੂੰ ਵਰਤ ਕੇ ਸ਼੍ਰੋਡਰ–ਬਰਨਸਟਾਈਨ ਦਾ ਇੱਕ ਸੋਹਣਾ ਸਬੂਤ ਦਿੱਤਾ ਸੀ, ਅਤੇ ਉਹੀ ਅਸੀਂ ਇੱਥੇ ਦੇਵਾਂਗੇ। ਇਹ ਸਬੂਤ \citet[pp.~157--8]{Potter2004} ਵਿੱਚ ਦਿੱਤੇ ਸਬੂਤ ਦੇ ਬਹੁਤ ਨੇੜੇ ਹੈ; ਜੇ ਤੁਸੀਂ ਥੋੜ੍ਹਾ ਵੱਖਰਾ ਪਰ ਅਸਲ ਵਿੱਚ ਇਹੋ ਜਿਹਾ ਬਿਆਨ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਉੱਥੇ ਦੇਖ ਲਓ। ਗੂਗਲ 'ਤੇ ਥੋੜ੍ਹਾ ਜਿਹਾ ਲੱਭੋਗੇ, ਤਾਂ ਤੁਹਾਨੂੰ ਇਹ ਵੀ ਯਕੀਨ ਹੋ ਜਾਵੇਗਾ ਕਿ ਇਹ ਅਜਿਹੀ ਥਿਊਰਮ ਹੈ---ਕੁਝ ਉਵੇਂ ਜਿਵੇਂ $\sqrt{2}$ ਦਾ ਪਰਿਮੇਯ ਨਾ ਹੋਣਾ---ਜਿਸਦੇ \emph{ਬਹੁਤ ਸਾਰੇ} ਦਿਲਚਸਪ ਅਤੇ ਵੱਖ-ਵੱਖ ਸਬੂਤ ਹਨ।
+
+\olref[sfr][infinite][dedekind]{Closure} ਵਰਗੇ ਚਿੰਨ੍ਹ ਵਰਤ ਕੇ ਅਸੀਂ ਹਰੇਕ ਸਮੂਹ $B$ ਅਤੇ ਹਰੇਕ ਫਲਨ~$f$ ਲਈ ਇਹ ਲਿਖਦੇ ਹਾਂ:
+\[
+\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X 
+\text{ ਅਤੇ ਸਮੂਹ $X$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ}}
+\]
+ਇਸ ਪਰਿਭਾਸ਼ਾ ਮੁਤਾਬਕ ਸਮੂਹ $\Closureofunder{f}{B}$, ਹੇਠ ਦਿੱਤੇ ਮਤਲਬ ਵਿੱਚ, ਸਭ ਤੋਂ ਛੋਟਾ ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜੋ $f$ ਲਈ ਬੰਦ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ ਸਮੂਹ~$B$ ਦੇ ਸਾਰੇ ਤੱਤ ਹਨ:
+
+\begin{lem}\ollabel{Closureprops}
+	ਕਿਸੇ ਵੀ ਫਲਨ $f$ ਅਤੇ ਕਿਸੇ ਵੀ ਸਮੂਹ $B$ ਲਈ:
+	\begin{enumerate}
+		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$; ਅਤੇ
+		\item\ollabel{Closureclosed} ਸਮੂਹ $\Closureofunder{f}{B}$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ; ਅਤੇ
+		\item\ollabel{Closuresmallest} ਜੇਕਰ ਸਮੂਹ $X$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ ਅਤੇ $B
+		\subseteq X$, ਤਾਂ $\Closureofunder{f}{B} \subseteq X$।
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ਬਿਲਕੁਲ ਉਵੇਂ ਜਿਵੇਂ \olref[sfr][infinite][dedekind]{closureproperties} ਵਿੱਚ।
+\end{proof}
+
+ਸ਼੍ਰੋਡਰ–ਬਰਨਸਟਾਈਨ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਸਾਨੂੰ ਇੱਕ ਆਖ਼ਰੀ ਗੱਲ ਦੀ ਲੋੜ ਹੈ:
+
+\begin{prop}\ollabel{sbhelper}
+ਜੇਕਰ $A \subseteq B \subseteq C$ ਅਤੇ $\cardeq{A}{C}$, ਤਾਂ $\cardeq{A}{B}$ ਅਤੇ~$\cardeq{}{C}$।
+\end{prop}
+
+\begin{proof}
+ਇੱਕ !!{bijection} $f \colon C \to A$ ਦਿੱਤਾ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ $F =
+\Closureofunder{f}{C \setminus B}$ ਲੈਂਦੇ ਹਾਂ ਅਤੇ ਪ੍ਰਾਂਤ $C$ ਵਾਲੇ ਫਲਨ $g$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ:
+\[
+	g(x) = 
+	\begin{cases}
+			f(x) &\text{ਜੇਕਰ $x \in F$}\\
+			x & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ}
+		\end{cases}
+\]
+ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਫਲਨ $g$ ਇੱਕ !!{bijection} ਹੈ ਜੋ $C \to B$ ਜਾਂਦਾ ਹੈ (ਭਾਵ, $\cardeq{B}{C}$)। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗੇਗਾ ਕਿ ਫਲਨ $\comp{f^{-1}}{g}
+\colon A \to B$ ਇੱਕ !!{bijection} ਹੈ, ਅਤੇ ਇੰਝ ਸਬੂਤ ਪੂਰਾ ਹੋ ਜਾਵੇਗਾ ($\cardeq{A}{B}$)।
+
+ਪਹਿਲਾਂ ਸਾਡਾ ਦਾਅਵਾ ਹੈ ਕਿ ਜੇਕਰ $x \in F$ ਪਰ $y\notin F$, ਤਾਂ $g(x) \neq
+g(y)$। ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ ਇਉਂ ਨਹੀਂ ਹੈ। ਤਾਂ $y = g(y) = g(x) =
+f(x)$। ਕਿਉਂਕਿ $x \in F$ ਅਤੇ \olref{Closureprops} ਤੋਂ ਸਮੂਹ $F$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੈ, ਇਸ ਲਈ $y = f(x) \in F$, ਜੋ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $g(x) = g(y)$। ਸੋ ਉੱਪਰਲੀ ਗੱਲ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ $x \in F$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $y \in F$। ਜੇਕਰ $x, y \in F$, ਤਾਂ $f(x) = g (x) = g(y) = f(y)$, ਅਤੇ ਇਸ ਲਈ $x = y$, ਕਿਉਂਕਿ ਫਲਨ $f$ ਇੱਕ !!{bijection} ਹੈ। ਜੇਕਰ $x, y \notin F$, ਤਾਂ $x = g(x) =
+g(y) = y$। ਸੋ ਫਲਨ $g$ !!{injection} ਹੈ।
+
+ਹੁਣ ਇਹ ਦਿਖਾਉਣਾ ਬਾਕੀ ਹੈ ਕਿ $\ran{g} = B$। ਸੋ ਕੋਈ ਵੀ ਤੱਤ $x \in B \subseteq C$ ਲਓ। ਜੇਕਰ $x \notin F$, ਤਾਂ $g(x) = x$। ਜੇਕਰ $x \in F$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਤੱਤ $y \in F$ ਲਈ $x = f(y)$। ਨਹੀਂ ਤਾਂ ਸਮੂਹ $F \setminus \{x\}$ ਫਲਨ $f$ ਲਈ ਬੰਦ ਹੁੰਦਾ ਅਤੇ ਉਸ ਵਿੱਚ ਸਮੂਹ $C\setminus B$ ਦੇ ਸਾਰੇ ਤੱਤ ਹੁੰਦੇ, ਪਰ \olref{Closureprops} ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ। ਹੁਣ $g(y) = f(y) = x$।
+\end{proof}
+
+ਅਖ਼ੀਰ ਵਿੱਚ, ਮੁੱਖ ਨਤੀਜੇ ਦਾ ਸਬੂਤ ਇਹ ਹੈ। ਯਾਦ ਕਰੋ ਕਿ ਜੇ ਫਲਨ $h$ ਅਤੇ ਸਮੂਹ $D$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ ਅਸੀਂ ਇਹ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦੇ ਹਾਂ: $\funimage{h}{D} = \Setabs{h(x)}{x
+\in D}$।
+
+\begin{proof}[ਸ਼੍ਰੋਡਰ–ਬਰਨਸਟਾਈਨ ਦਾ ਸਬੂਤ]
+ਮੰਨ ਲਓ ਕਿ ਫਲਨ $f \colon A \to B$ ਅਤੇ ਫਲਨ $g \colon B \to A$ ਦੋਵੇਂ !!{injection}s ਹਨ। ਕਿਉਂਕਿ $\funimage{f}{A}
+\subseteq B$, ਇਸ ਲਈ $\funimage{g}{\funimage{f}{A}} \subseteq
+g[B] \subseteq A$। ਨਾਲੇ ਫਲਨ $g$ ਅਤੇ ਫਲਨ $f$ ਦੋਵੇਂ ਇੱਕ-ਇੱਕ ਹਨ, ਇਸ ਲਈ ਫਲਨ $\comp{f}{g} \colon A \to
+\funimage{g}{\funimage{f}{A}}$ ਵੀ !!{injection} ਹੈ। ਸਗੋਂ ਫਲਨ $\comp{f}{g}$ ਇੱਕ !!{bijection} ਹੈ, ਸਿਰਫ਼ ਇਸ ਕਰਕੇ ਕਿ ਅਸੀਂ ਇਸਦੀ ਸਹਿ-ਪ੍ਰਾਂਤ ਇਉਂ ਤੈਅ ਕੀਤੀ ਹੈ। ਸੋ $\cardeq{\funimage{g}{\funimage{f}{A}}}{A}$, ਅਤੇ ਇਸ ਲਈ \olref{sbhelper} ਤੋਂ ਇੱਕ !!{bijection} $h \colon A \to
+\funimage{g}{B}$ ਹੈ। ਇਸ ਤੋਂ ਇਲਾਵਾ ਫਲਨ $g^{-1}$ ਇੱਕ !!{bijection} ਹੈ ਜੋ $\funimage{g}{B} \to B$ ਜਾਂਦਾ ਹੈ। ਸੋ ਫਲਨ $\comp{h}{g^{-1}} \colon A \to B$ ਇੱਕ !!{bijection} ਹੈ।
+\end{proof}
+
+\end{document}

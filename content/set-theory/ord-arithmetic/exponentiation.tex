@@ -1,0 +1,65 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ord-arithmetic}{expo}
+\olsection{ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੀ ਘਾਤ}
+
+ਹੁਣ ਅਸੀਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੀ ਘਾਤ ਵੱਲ ਆਉਂਦੇ ਹਾਂ। ਅਫ਼ਸੋਸ, ਇਸਦੀ ਕੋਈ \emph{ਸੋਹਣੀ} ਸਿੰਥੈਟਿਕ ਪਰਿਭਾਸ਼ਾ ਨਹੀਂ ਹੈ।
+ਬੇਸ਼ੱਕ, ਸਿੱਧੀਆਂ ਸਿੰਥੈਟਿਕ ਪਰਿਭਾਸ਼ਾਵਾਂ \emph{ਹਨ}। ਇੱਕ ਦੇਖੋ। $\text{finfun}(\alpha,\beta)$
+ਉਹਨਾਂ ਸਾਰੇ ਫਲਨਾਂ $f
+\colon \alpha \to \beta$ ਦਾ ਸਮੂਹ ਹੈ ਜਿਹਨਾਂ ਲਈ
+$\Setabs{\gamma \in
+\alpha}{f(\gamma) \neq 0}$ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ ਦੇ
+ਬਰਾਬਰ ਆਕਾਰ ਵਾਲਾ ਹੈ। ਸਮੂਹ $\text{finfun}(\alpha,\beta)$ 'ਤੇ ਇੱਕ
+ਸੁਚੱਜੇ ਕ੍ਰਮ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿਓ: $f
+\sqsubset g$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $f \neq g$ ਅਤੇ
+$f(\gamma_0) < g(\gamma_0)$। ਇੱਥੇ
+$\gamma_0 = \text{max}\Setabs{\gamma \in \alpha}{f(\gamma) \neq
+g(\gamma)}$। ਫਿਰ $\ordexpo{\alpha}{\beta}$ ਦੀ ਪਰਿਭਾਸ਼ਾ
+$\ordtype{\text{finfun}(\alpha, \beta), \sqsubset}$ ਵਜੋਂ ਦੇ
+ਸਕਦੇ ਹਾਂ। ਪੌਟਰ ਇਹ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਵਰਤਦਾ ਹੈ ਅਤੇ ਫਿਰ ਝੱਟ ਸਮਝਾਉਂਦਾ ਹੈ:
+\begin{quote}
+	ਇਹ ਕ੍ਰਮ ਅਸੀਂ ਸਿਰਫ਼ ਇਸ ਲਈ ਚੁਣਦੇ ਹਾਂ ਕਿ ਸਾਨੂੰ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੀ
+	ਘਾਤ ਦੀ ਅਜਿਹੀ ਪਰਿਭਾਸ਼ਾ ਮਿਲੇ ਜੋ ਰਿਕਰਸ਼ਨ ਦੀ ਢੁਕਵੀਂ ਸ਼ਰਤ ਪੂਰੀ
+	ਕਰਦੀ ਹੋਵੇ\ldots, ਅਤੇ ਇਸਦੀ ਤਸਵੀਰ ਮਨ ਵਿੱਚ ਬਣਾਉਣੀ ਕ੍ਰਮ ਵਾਲੇ ਜੋੜ
+	ਜਾਂ ਕ੍ਰਮ ਵਾਲੇ ਗੁਣਨਫਲ, ਦੋਹਾਂ ਨਾਲੋਂ ਕਿਤੇ ਔਖੀ ਹੈ।
+	\citep[p.~199]{Potter2004}
+\end{quote}
+ਬਿਲਕੁਲ। ਅਸੀਂ ਜੋੜ ਨੂੰ ``$\alpha$ ਦੀ ਇੱਕ ਕਾਪੀ ਅਤੇ ਉਸਦੇ ਪਿੱਛੇ
+$\beta$ ਦੀ ਇੱਕ ਕਾਪੀ'' ਕਹਿ ਕੇ ਸਮਝਾਇਆ, ਅਤੇ ਗੁਣੇ ਨੂੰ ``$\alpha$
+ਦੀਆਂ ਕਾਪੀਆਂ ਦਾ ਇੱਕ $\beta$-ਅਨੁਕ੍ਰਮ'' ਕਹਿ ਕੇ। ਪਰ
+$\text{finfun}(\alpha, \gamma)$ ਬਾਰੇ ਸਾਡੇ ਕੋਲ ਇੰਨੀ ਥੋੜ੍ਹੀ ਤੇ
+ਸਿੱਧੀ ਗੱਲ ਕਹਿਣ ਨੂੰ ਨਹੀਂ ਹੈ। ਸੋ ਇਸਦੀ ਥਾਂ ਅਸੀਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੀ
+ਘਾਤ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸਿਰਫ਼ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੀ ਰਿਕਰਸ਼ਨ \emph{ਰਾਹੀਂ}
+ਦੇਵਾਂਗੇ, ਭਾਵ:
+
+\begin{defn}\ollabel{ordexporecursion}
+\begin{align*}
+	\ordexpo{\alpha}{0} &= 1\\
+	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
+	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{ਜਦੋਂ $\beta$ ਇੱਕ ਸੀਮਾ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।}
+\end{align*}
+\end{defn}
+
+ਜੇ ਅਸੀਂ ਸਮੂਹ ਸਿਧਾਂਤ ਦੇ ਮਾਹਿਰਾਂ \emph{ਵਜੋਂ} ਕੰਮ ਕਰ ਰਹੇ ਹੁੰਦੇ,
+ਤਾਂ ਸ਼ਾਇਦ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੀ ਘਾਤ ਦੇ ਕੁਝ ਗੁਣਾਂ ਨੂੰ ਹੋਰ ਘੋਖਣਾ
+ਚਾਹੁੰਦੇ। ਪਰ ਸਾਡੇ ਕੋਲ ਕਹਿਣ ਨੂੰ ਹੋਰ ਬਹੁਤਾ ਕੁਝ ਨਹੀਂ, ਸਿਵਾਏ ਇਸ
+ਗੱਲ ਦੇ ਜਿਸ ਤੋਂ ਹੈਰਾਨੀ ਨਹੀਂ ਹੋਵੇਗੀ: ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੀ ਘਾਤ ਵਿੱਚ
+ਕ੍ਰਮ-ਵਟਾਂਦਰਾ ਗੁਣ ਨਹੀਂ ਹੈ। ਇਉਂ
+$\ordexpo{2}{\omega} =
+\bigcup_{\delta < \omega}\ordexpo{2}{\delta} = \omega$, ਜਦਕਿ
+$\ordexpo{\omega}{2} = \omega \ordtimes \omega$। ਪਰ ਸਾਨੂੰ
+ਘਾਤ ਵਿੱਚ ਕ੍ਰਮ-ਵਟਾਂਦਰਾ ਗੁਣ ਦੀ \emph{ਉਮੀਦ} ਹੀ ਨਹੀਂ ਰੱਖਣੀ ਚਾਹੀਦੀ,
+ਕਿਉਂਕਿ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੀ ਘਾਤ ਵਿੱਚ ਵੀ ਇਹ ਗੁਣ ਨਹੀਂ ਹੈ:
+$\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$।
+
+\begin{prob}
+ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦਾ ਆਗਮਨ ਵਰਤ ਕੇ ਸਿੱਧ ਕਰੋ ਕਿ ਜੇਕਰ ਅਸੀਂ ਪਰਿਭਾਸ਼ਾ
+$\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\alpha, \beta),
+\sqsubset}$ ਲਈਏ, ਤਾਂ ਸਾਨੂੰ
+\olref[sth][ord-arithmetic][expo]{ordexporecursion} ਦੀਆਂ ਰਿਕਰਸ਼ਨ
+ਸਮੀਕਰਨਾਂ ਮਿਲਦੀਆਂ ਹਨ।
+\end{prob}
+
+\end{document}

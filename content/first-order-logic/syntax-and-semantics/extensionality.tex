@@ -1,0 +1,137 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: extensionality
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{ext}
+
+\olsection{ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ}
+
+\begin{explain}
+ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ ਨੂੰ ਕਦੇ-ਕਦੇ ਸਰੋਕਾਰ ਦਾ ਨਿਯਮ ਵੀ ਕਹਿੰਦੇ ਹਨ। ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਇਸਨੂੰ ਇਉਂ ਕਹਿ ਸਕਦੇ ਹਾਂ: !![obl]{formula}~$!A$ ਦਾ !![obl]{structure}~$\Struct M$
+ਵਿੱਚ !!{variable}-ਨਿਯੁਕਤੀ~$s$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੋਣਾ ਸਿਰਫ਼ ਦੋ ਗੱਲਾਂ
+'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ। ਇੱਕ ਹੈ !![obl]{domain} ਦਾ ਆਕਾਰ। ਦੂਜੀ ਇਹ ਹੈ ਕਿ
+ਭਾਸ਼ਾ ਦੇ ਜਿਹੜੇ ਤੱਤ~$!A$ ਵਿੱਚ ਅਸਲ ਵਿੱਚ ਆਉਂਦੇ ਹਨ, ਉਹਨਾਂ ਨੂੰ ਬਣਤਰ~$\Struct M$
+ਅਤੇ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਕੀ ਅਰਥ ਅਤੇ ਮੁੱਲ ਦਿੰਦੀਆਂ ਹਨ।
+
+ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ ਦਾ ਇੱਕ ਸਿੱਧਾ ਨਤੀਜਾ ਇਹ ਹੈ: ਜੇ ਦੋ !!{structure}s~$\Struct M$
+ਅਤੇ~$\Struct M'$ ਦੀ ਪ੍ਰਾਂਤ ਇੱਕੋ ਹੋਵੇ ਅਤੇ ਦੋਵੇਂ ਵਾਕ~$!A$ ਵਿੱਚ ਆਉਣ
+ਵਾਲੇ ਭਾਸ਼ਾ ਦੇ ਹਰੇਕ ਤੱਤ ਨੂੰ ਇੱਕੋ ਅਰਥ ਦੇਣ, ਤਾਂ ਵਾਕ $!A$ ਖ਼ੁਦ ਸੱਚ ਹੈ ਜਾਂ ਨਹੀਂ,
+ਇਸ ਬਾਰੇ ਵੀ~$\Struct M$ ਅਤੇ~$\Struct M'$ ਵਿੱਚ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਹੋਵੇਗਾ।
+\end{explain}
+
+\begin{prop}[ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ]
+  \ollabel{prop:extensionality}
+  ਮੰਨ ਲਓ $!A$ ਇੱਕ !!{formula} ਹੈ, $\Struct M_1$ ਅਤੇ $\Struct M_2$
+  ਅਜਿਹੀਆਂ !!{structure}s ਹਨ ਜਿਹਨਾਂ ਲਈ $\Domain{M_1} = \Domain{M_2}$
+  ਹੈ, ਅਤੇ $s$ ਪ੍ਰਾਂਤ $\Domain{M_1} = \Domain{M_2}$ 'ਤੇ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ।
+  ਜੇਕਰ ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਆਉਣ ਵਾਲੇ ਹਰੇਕ !![obl]{constant}~$c$, ਵਿਧੇਅ-ਚਿੰਨ੍ਹ~$R$
+  ਅਤੇ !![obl]{function} $f$ ਲਈ $\Assign{c}{M_1} = \Assign{c}{M_2}$,
+  $\Assign{R}{M_1}=\Assign{R}{M_2}$ ਅਤੇ $\Assign{f}{M_1} = \Assign{f}{M_2}$
+  ਹੋਵੇ, ਤਾਂ $\Sat{M_1}{!A}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M_2}{!A}[s]$।
+\end{prop}
+
+\begin{proof}
+  ਪਹਿਲਾਂ ਸਿੱਧ ਕਰੋ (ਪਦ~$t$ 'ਤੇ ਆਗਮਨ ਨਾਲ) ਕਿ ਹਰੇਕ ਪਦ ਲਈ
+  $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$ ਹੈ। ਫਿਰ ਫ਼ਾਰਮੂਲੇ~$!A$
+  'ਤੇ ਆਗਮਨ ਨਾਲ ਸਾਧਯ ਸਿੱਧ ਕਰੋ। ਹੁਣੇ ਸਿੱਧ ਕੀਤੇ ਦਾਅਵੇ ਨੂੰ ਆਗਮਨ ਦੇ ਪਹਿਲੇ
+  ਕਦਮ ਵਿੱਚ ਵਰਤੋ (ਜਿੱਥੇ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ)।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ext]{prop:extensionality} ਦਾ ਸਬੂਤ ਵਿਸਥਾਰ ਨਾਲ ਦਿਓ।
+\end{prob}
+
+\begin{cor}[!![obl]{sentence}s ਲਈ ਮੁੱਲਾਂ ਤੋਂ ਪਛਾਣ]
+  \ollabel{cor:extensionality-sent}
+  ਮੰਨ ਲਓ $!A$ ਇੱਕ !!{sentence} ਹੈ, ਅਤੇ $\Struct{M_1}$ ਅਤੇ $\Struct{M_2}$
+  ਉਵੇਂ ਹੀ ਹਨ ਜਿਵੇਂ \olref{prop:extensionality} ਵਿੱਚ ਹਨ।
+  ਤਾਂ $\Sat{M_1}{!A}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M_2}{!A}$।
+\end{cor}
+
+\begin{proof}
+ਇਹ \olref{prop:extensionality} ਤੋਂ \olref[ass]{cor:sat-sentence} ਦੀ ਮਦਦ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+ਇਸ ਤੋਂ ਇਲਾਵਾ, ਪਦ ਦਾ ਮੁੱਲ ਕੀ ਹੈ ਜਾਂ ਕੋਈ !!{structure} ਕਿਸੇ !![obl]{formula}
+ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ ਜਾਂ ਨਹੀਂ, ਇਹ ਸਿਰਫ਼ ਉਸਦੇ ਉਪ-ਪਦਾਂ ਦੇ ਮੁੱਲਾਂ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ।
+
+\begin{prop}\ollabel{prop:ext-terms}
+ਮੰਨ ਲਓ $\Struct M$ ਇੱਕ !!{structure} ਹੈ, $t$ ਅਤੇ $t'$ ਪਦ ਹਨ, ਅਤੇ $s$
+ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ। ਤਾਂ $\Value{\Subst{t}{t'}{x}}{M}[s] =
+\Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$।
+\end{prop}
+
+\begin{proof}
+ਪਦ~$t$ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+\begin{enumerate}
+\item ਜੇਕਰ $t$ ਇੱਕ ਅਚਲ-ਚਿੰਨ੍ਹ ਹੈ, ਮਿਸਾਲ ਵਜੋਂ $t\ident c$, ਤਾਂ
+  $\Subst{t}{t'}{x} =
+  c$, ਅਤੇ $\Value{c}{M}[s] = \Assign{c}{M} =
+  \Value{c}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$।
+
+\item ਜੇਕਰ $t$, ਚਲ~$x$ ਤੋਂ ਵੱਖਰਾ ਚਲ ਹੈ, ਮਿਸਾਲ ਵਜੋਂ $t \ident y$,
+  ਤਾਂ $\Subst{t}{t'}{x} = y$, ਅਤੇ $\Value{y}{M}[s] =
+  \Value{y}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$ ਹੈ ਕਿਉਂਕਿ
+  $\varAssign{s}{\Subst{s}{\Value{t'}{M}[s]}{x}}{x}$।
+
+\item ਜੇਕਰ $t \ident x$, ਤਾਂ $\Subst{t}{t'}{x} = t'$। ਪਰ
+  $\Subst{s}{\Value{t'}{M}[s]}{x}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ
+  $\Value{x}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}] = \Value{t'}{M}[s]$।
+
+\item ਜੇਕਰ $t \ident \Atom{f}{t_1,\dots,t_n}$, ਤਾਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{multline*}
+  \Value{\Subst{t}{t'}{x}}{M}[s]  = \\
+  \begin{aligned}[b]
+& = \Value{\Atom{f}{\Subst{t_1}{t'}{x}, \dots, \Subst{t_n}{t'}{x}}}{M}[s]\\
+& \qquad    \text{ $\Subst{t}{t'}{x}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+& = \Assign{f}{M}(\Value{\Subst{t_1}{t'}{x}}{M}[s], \dots,
+    \Value{\Subst{t_n}{t'}{x}}{M}[s])\\
+    & \qquad  \text{ $\Value{\Atom{f}{\dots}}{M}[s]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
+& = \Assign{f}{M}(\Value{t_1}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}], \dots,
+   \Value{t_n}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}])\\
+& \qquad    \text{ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+& = \Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]
+    \text{ $\Value{\Atom{f}{\dots}}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}
+  \end{aligned}
+\end{multline*}
+\end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:ext-formulas}
+ਮੰਨ ਲਓ $\Struct M$ ਇੱਕ !!{structure} ਹੈ, $!A$ ਇੱਕ !!{formula} ਹੈ,
+$t'$~ਇੱਕ ਪਦ ਹੈ ਅਤੇ $s$~ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ ਹੈ। ਤਾਂ
+$\Sat{M}{\Subst{!A}{t'}{x}}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$\Sat{M}{!A}[\Subst{s}{\Value{t'}{M}[s]}{x}]$।
+\end{prop}
+
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ext]{prop:ext-formulas} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{explain}
+\zcref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}
+ਦੀ ਗੱਲ ਇਹ ਹੈ। ਮੰਨ ਲਓ ਸਾਡੇ ਕੋਲ ਪਦ $t$ ਜਾਂ !!{formula}~$!A$ ਹੈ, ਅਤੇ
+ਇੱਕ ਪਦ~$t'$ ਹੈ। ਅਸੀਂ $\Subst{t}{t'}{x}$ ਦਾ ਮੁੱਲ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ,
+ਜਾਂ ਇਹ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ $\Subst{!A}{t'}{x}$ ਕਿਸੇ !![obl]{structure}~$\Struct M$
+ਵਿੱਚ !!{variable}-ਨਿਯੁਕਤੀ~$s$ ਨਾਲ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।
+ਤਾਂ ਅਸੀਂ ਜਾਂ ਤਾਂ ਪਹਿਲਾਂ ਥਾਂ ਰੱਖ ਸਕਦੇ ਹਾਂ ਅਤੇ ਫਿਰ ਦੇਖ ਸਕਦੇ ਹਾਂ ਕਿ
+ਬਣਤਰ $\Struct{M}$ ਅਤੇ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਨਾਲ ਪਦ ਦਾ ਕੀ ਮੁੱਲ ਹੈ ਜਾਂ
+ਫ਼ਾਰਮੂਲਾ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਜਾਂ ਅਸੀਂ ਪਹਿਲਾਂ ਪਦ $t'$ ਦਾ
+ਬਣਤਰ $\Struct{M}$ ਵਿੱਚ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਦੇ ਹਵਾਲੇ ਨਾਲ ਮੁੱਲ
+$m = \Value{t'}{M}[s]$ ਤੈਅ ਕਰ ਸਕਦੇ ਹਾਂ। ਫਿਰ !!{variable}-ਨਿਯੁਕਤੀ
+ਬਦਲ ਕੇ~$\Subst{s}{m}{x}$ ਕਰ ਲੈਂਦੇ ਹਾਂ ਅਤੇ ਦੇਖਦੇ ਹਾਂ ਕਿ ਬਣਤਰ
+$\Struct{M}$ ਅਤੇ ਚਲ-ਨਿਯੁਕਤੀ~$\Subst{s}{m}{x}$ ਨਾਲ ਪਦ~$t$ ਦਾ ਮੁੱਲ
+ਕੀ ਹੈ, ਜਾਂ ਇਹ ਦੇਖਦੇ ਹਾਂ ਕਿ $\Sat{M}{!A}[\Subst{s}{m}{x}]$ ਹੈ ਜਾਂ ਨਹੀਂ।
+\zcref[S]{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}
+ਪੱਕਾ ਕਰਦੇ ਹਨ ਕਿ ਅਸੀਂ ਜਿਹੜਾ ਵੀ ਤਰੀਕਾ ਵਰਤੀਏ, ਜਵਾਬ ਇੱਕੋ ਹੋਵੇਗਾ।
+\end{explain}
+
+\end{document}

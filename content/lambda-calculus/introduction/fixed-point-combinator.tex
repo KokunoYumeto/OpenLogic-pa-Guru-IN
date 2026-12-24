@@ -1,0 +1,37 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: fixed-point-combinator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{int}{fix}
+\olsection{ਸਥਿਰ-ਬਿੰਦੂ ਕੰਬੀਨੇਟਰ}
+
+ਮੰਨ ਲਓ ਤੁਹਾਡੇ ਕੋਲ ਇੱਕ ਲੈਮਡਾ ਪਦ $g$ ਹੈ, ਅਤੇ ਤੁਹਾਨੂੰ ਅਜਿਹਾ ਹੋਰ ਪਦ $k$ ਚਾਹੀਦਾ ਹੈ ਜੋ $gk$ ਦੇ $\beta$-ਸਮਤੁੱਲ ਹੋਵੇ। ਲਿਖਣ ਦੇ ਸਾਡੇ ਤੈਅ ਤਰੀਕਿਆਂ ਅਨੁਸਾਰ, ਪਦਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਦਿਓ:
+\[
+\fn{diag}(x) = xx
+\]
+ਅਤੇ
+\[
+l(x) = g(\fn{diag}(x))
+\]
+ਭਾਵ, $l$ ਪਦ $\lambd[x][g(xx)]$ ਹੈ। ਪਦ $ll$ ਨੂੰ $k$ ਕਹੋ। ਤਾਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
+& \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
+& = gk.
+\end{align*}
+ਜੇ ਅਸੀਂ
+\[
+Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
+\]
+ਲਈਏ, ਤਾਂ $Yg$ ਅਤੇ $g(Yg)$ ਰਿਡਕਸ਼ਨ ਨਾਲ ਇੱਕੋ ਪਦ ਬਣ ਜਾਂਦੇ ਹਨ। ਇਸ ਲਈ $Yg \equiv_\beta
+g(Yg)$ ਹੈ। ਇਸਨੂੰ ``ਕਰੀ ਦਾ ਕੰਬੀਨੇਟਰ'' ਕਹਿੰਦੇ ਹਨ। ਜੇ ਇਸਦੀ ਥਾਂ ਅਸੀਂ
+\[
+Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
+\]
+ਲਈਏ, ਤਾਂ ਸਗੋਂ $Yg$ ਰਿਡਕਸ਼ਨ ਨਾਲ $g(Yg)$ ਬਣ ਜਾਂਦਾ ਹੈ, ਜੋ ਪਹਿਲੀ ਗੱਲ ਨਾਲੋਂ ਮਜ਼ਬੂਤ ਕਥਨ ਹੈ। $Y$ ਦੇ ਇਸ ਦੂਜੇ ਰੂਪ ਨੂੰ ``ਟਿਊਰਿੰਗ ਦਾ ਕੰਬੀਨੇਟਰ'' ਕਹਿੰਦੇ ਹਨ।
+
+\end{document}

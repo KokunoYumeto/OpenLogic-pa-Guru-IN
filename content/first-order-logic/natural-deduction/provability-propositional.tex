@@ -1,0 +1,128 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-propositional
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{ntd}{ppr}}
+      {\olfileid[pa]{pl}{ntd}{ppr}}
+
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕ}
+
+\begin{explain}
+ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ ਕੁਦਰਤੀ ਨਿਗਮਨ ਵਿੱਚ !![obl]{derivability} ਦਾ ਸੰਬੰਧ~$\Proves$ ਇੰਨਾ ਤਕੜਾ ਹੈ ਕਿ ਉਸ ਨਾਲ ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਬਾਰੇ ਕੁਝ ਬੁਨਿਆਦੀ ਗੱਲਾਂ ਸਿੱਧ ਕਰ ਸਕੀਏ। ਜਿਵੇਂ, $!A \land !B
+  \Proves !A$ ਅਤੇ $!A, !A \lif !B \Proves !B$ (ਮੋਡਸ ਪੋਨੈਂਸ)। ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਲਈ ਇਹਨਾਂ ਗੱਲਾਂ ਦੀ ਲੋੜ ਹੈ।
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} ਇਹ ਦੋਵੇਂ ਸੱਚ ਹਨ: $!A \land !B \Proves
+    !A$ ਅਤੇ $!A \land !B \Proves !B$।
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਅਸੀਂ ਦੋਵੇਂ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+      \AxiomC{$!A \land !B$}
+      \RightLabel{\Elim{\land}}
+      \UnaryInfC{$!A$}
+      \DisplayProof\qquad\bottomAlignProof
+      \AxiomC{$!A \land !B$}
+      \RightLabel{\Elim{\land}}
+      \UnaryInfC{$!B$}
+    \end{prooftree}
+  \item ਅਸੀਂ ਇੰਝ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+      \AxiomC{$!A$}
+      \AxiomC{$!B$}
+      \RightLabel{\Intro{\land}}
+      \BinaryInfC{$!A \land !B$}
+    \end{prooftree}
+  \end{enumerate}
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item ਵਾਕਾਂ ਦਾ ਸਮੂਹ $!A \lor !B, \lnot !A, \lnot !B$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+  \item ਇਹ ਦੋਵੇਂ ਸੱਚ ਹਨ: $!A \Proves !A \lor !B$ ਅਤੇ $!B \Proves !A \lor !B$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਇਹ !!{derivation} ਦੇਖੋ:
+\begin{prooftree}
+      \AxiomC{$!A \lor !B$}
+      \AxiomC{$\lnot !A$}
+      \AxiomC{$\Discharge{!A}{1}$}
+      \RightLabel{\Elim{\lnot}}
+      \BinaryInfC{$\lfalse$}
+      \AxiomC{$\lnot !B$}
+      \AxiomC{$\Discharge{!B}{1}$}
+      \RightLabel{\Elim{\lnot}}
+      \BinaryInfC{$\lfalse$}
+      \DischargeRule{\Elim{\lor}}{1}
+      \TrinaryInfC{$\lfalse$}
+    \end{prooftree}
+ਇਹ !![f]{undischarged}s ਪਰਿਕਲਪਨਾਵਾਂ $!A \lor !B$, $\lnot !A$ ਅਤੇ $\lnot !B$ ਤੋਂ~$\lfalse$ ਦਾ !!{derivation} ਹੈ।
+  \item ਅਸੀਂ ਦੋਵੇਂ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+      \AxiomC{$!A$}
+      \RightLabel{\Intro{\lor}}
+      \UnaryInfC{$!A \lor !B$}
+      \DisplayProof\qquad\bottomAlignProof
+      \AxiomC{$!B$}
+      \RightLabel{\Intro{\lor}}
+      \UnaryInfC{$!A \lor !B$}
+    \end{prooftree}
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left} $!A, !A \lif !B \Proves !B$।
+  \item \ollabel{prop:provability-lif-right}
+ਇਹ ਦੋਵੇਂ ਸੱਚ ਹਨ: $\lnot !A \Proves !A \lif !B$ ਅਤੇ $!B \Proves !A \lif !B$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ਅਸੀਂ ਇੰਝ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\begin{prooftree}
+      \AxiomC{$!A \lif !B$}
+      \AxiomC{$!A$}
+      \RightLabel{\Elim{\lif}}
+      \BinaryInfC{$!B$}
+    \end{prooftree}
+    
+  \item ਇਹ ਗੱਲ ਹੇਠਲੇ ਦੋ !!{derivation}s ਦਿਖਾਉਂਦੇ ਹਨ:
+\begin{prooftree}
+      \AxiomC{$\lnot !A$}
+      \AxiomC{$\Discharge{!A}{1}$}
+      \RightLabel{\Elim{\lnot}}
+      \BinaryInfC{$\lfalse$}
+      \RightLabel{\FalseInt}
+      \UnaryInfC{$!B$}
+      \DischargeRule{\Intro{\lif}}{1}
+      \UnaryInfC{$!A \lif !B$}
+      \DisplayProof\qquad\bottomAlignProof
+      \AxiomC{$!B$}
+      \RightLabel{\Intro{\lif}}
+      \UnaryInfC{$!A \lif !B$}
+    \end{prooftree}
+ਧਿਆਨ ਦਿਓ ਕਿ $\Intro{\lif}$ ਪਰਿਕਲਪਨਾ~$!A$ ਨੂੰ ਨਿਪਟਾ ਸਕਦਾ ਹੈ, ਪਰ ਨਿਪਟਾਉਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

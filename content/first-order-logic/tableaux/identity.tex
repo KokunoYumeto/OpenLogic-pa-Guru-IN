@@ -1,0 +1,102 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{tab}{ide}
+
+\olsection{\usetoken{S}{identity} ਵਾਲੇ \usetoken{P}{tableau}}
+
+!!{identity} ਵਾਲੇ !![obl]{tableau}s ਲਈ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕੁਝ ਹੋਰ ਨਿਯਮ ਚਾਹੀਦੇ ਹਨ।
+$\eq$ ਲਈ ਨਿਯਮ ਇਹ ਹਨ ($t$, $t_1$ ਅਤੇ $t_2$ ਬੰਦ ਪਦ ਹਨ):
+
+\begin{defish}
+\AxiomC{}
+\RightLabel{$\eq$}
+\UnaryInfC{\sFmla{\True}{\eq[t][t]}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\True}{\eq[t_1][t_2]}}
+\noLine
+\UnaryInfC{\sFmla{\True}{!A(t_1)}}
+\RightLabel{$\TRule{\True}{\eq}$}
+\UnaryInfC{\sFmla{\True}{!A(t_2)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\True}{\eq[t_1][t_2]}}
+\noLine
+\UnaryInfC{\sFmla{\False}{!A(t_1)}}
+\RightLabel{$\TRule{\False}{\eq}$}
+\UnaryInfC{\sFmla{\False}{!A(t_2)}}
+\DisplayProof
+\end{defish}
+ਧਿਆਨ ਦਿਓ ਕਿ ਬਾਕੀ ਸਾਰੇ ਨਿਯਮਾਂ ਤੋਂ ਉਲਟ, $\TRule{\True}{\eq}$ ਅਤੇ $\TRule{\False}{\eq}$
+ਲਈ ਸ਼ਾਖਾ 'ਤੇ ਪਹਿਲਾਂ ਹੀ \emph{ਦੋ} ਨਿਸ਼ਾਨ ਵਾਲੇ !!{formula}s ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ:
+$\sFmla{\True}{\eq[t_1][t_2]}$ ਅਤੇ $\sFmla{S}{!A(t_1)}$ ਦੋਵੇਂ।
+
+\begin{ex}
+ਜੇ $s$ ਅਤੇ $t$ ਬੰਦ ਪਦ ਹਨ, ਤਾਂ $\eq[s][t], !A(s)
+\Proves !A(t)$:
+\begin{oltableau}
+  [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+    [\sFmla{\True}{\eq[s][t]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(s)}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just={\TRule{\True}{\eq}[2, 3]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਇਸਨੂੰ ਬਰਾਬਰ ਚੀਜ਼ਾਂ ਨੂੰ ਇੱਕ-ਦੂਜੇ ਦੀ ਥਾਂ ਰੱਖ ਸਕਣ ਦੇ ਨਿਯਮ ਵਜੋਂ ਜਾਣਦੇ ਹੋਵੋ,
+ਜਾਂ ਲਾਈਬਨਿਤਸ ਦੇ ਨਿਯਮ ਵਜੋਂ।
+
+!![obl]{tableau}s ਨਾਲ ਇਹ ਸਿੱਧ ਹੁੰਦਾ ਹੈ ਕਿ ਸੰਬੰਧ $\eq$ ਸਮਮਿਤਈ ਹੈ, ਭਾਵ $\eq[s_1][s_2]
+\Proves \eq[s_2][s_1]$:
+\begin{oltableau}
+  [\sFmla{\False}{\eq[s_2][s_1]}, just = \TAss
+    [\sFmla{\True}{\eq[s_1][s_2]}, just = \TAss
+      [\sFmla{\True}{\eq[s_1][s_1]}, just = {$\eq$}
+        [\sFmla{\True}{\eq[s_2][s_1]}, just = {\TRule{\True}{\eq}[2, 3]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਇੱਥੇ ਲਾਈਨ $2$ 'ਤੇ ਨਿਯਮ $\TRule{\True}{\eq}$ ਨੂੰ ਚਾਹੀਦਾ ਪਹਿਲਾ
+!!{formula}~$\sFmla{\True}{\eq[s_1][s_2]}$ ਹੈ। ਲਾਈਨ~$3$ 'ਤੇ ਦੂਜਾ ਹੈ, ਜਿਸਦੀ ਸ਼ਕਲ
+$\sFmla{\True}{!A(s_1)}$ ਹੈ। ਫ਼ਾਰਮੂਲੇ $!A(x)$ ਲਈ $\eq[x][s_1]$ ਲਓ, ਤਾਂ $!A(s_1)$
+ਲਈ $\eq[s_1][s_1]$ ਮਿਲਦਾ ਹੈ ਅਤੇ $!A(s_2)$ ਲਈ $\eq[s_2][s_1]$।
+
+ਟੈਬਲੋਆਂ ਨਾਲ ਇਹ ਵੀ ਸਿੱਧ ਹੁੰਦਾ ਹੈ ਕਿ ਸੰਬੰਧ $\eq$ ਸਕਰਮਕ ਹੈ, ਭਾਵ $\eq[s_1][s_2],
+\eq[s_2][s_3] \Proves \eq[s_1][s_3]$:
+\begin{oltableau}
+  [\sFmla{\False}{\eq[s_1][s_3]}, just = \TAss
+    [\sFmla{\True}{\eq[s_1][s_2]}, just = \TAss
+      [\sFmla{\True}{\eq[s_2][s_3]}, just = \TAss
+        [\sFmla{\True}{\eq[s_1][s_3]}, just = {\TRule{\True}{\eq}[3, 2]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਇਸ !![obl]{tableau} ਵਿੱਚ ਨਿਯਮ $\TRule{\True}{\eq}$ ਨੂੰ ਚਾਹੀਦਾ ਪਹਿਲਾ !!{formula}
+ਲਾਈਨ~$3$ 'ਤੇ ਹੈ, ਭਾਵ $\sFmla{\True}{\eq[s_2][s_3]}$ (ਪਦ $s_2$ ਇੱਥੇ~$t_1$ ਦਾ ਕੰਮ
+ਕਰਦਾ ਹੈ ਅਤੇ ਪਦ $s_3$~ਇੱਥੇ $t_2$ ਦਾ)। ਦੂਜਾ ਫ਼ਾਰਮੂਲਾ, ਜਿਸਦੀ ਸ਼ਕਲ~$\sFmla{\True}{!A(s_2)}$
+ਹੈ, ਲਾਈਨ~$2$ 'ਤੇ ਹੈ। ਇੱਥੇ ਫ਼ਾਰਮੂਲੇ $!A(x)$ ਲਈ $\eq[s_1][x]$ ਲਓ; ਫਿਰ $!A(s_2)$
+ਲਈ $\eq[s_1][s_2]$ ਮਿਲਦਾ ਹੈ (ਭਾਵ ਲਾਈਨ~$2$), ਅਤੇ $!A(s_3)$ ਲਈ ਸਿੱਟੇ ਵਿਚਲਾ
+!!{formula}~$\eq[s_1][s_3]$ ਮਿਲਦਾ ਹੈ।
+\end{ex}
+
+\begin{prob}
+ਹੇਠ ਲਿਖਿਆਂ ਲਈ ਬੰਦ !!{tableau}s ਦਿਓ:
+\begin{enumerate}
+\item $\sFmla{\False}{\lforall[x][\lforall[y][((x = y \land !A(x))
+      \lif !A(y))]]}$
+\item $\sFmla{\False}{\lexists[x][(!A(x) \land
+    \lforall[y][(!A(y) \lif y = x)])]}$,\\
+  $\sFmla{\True}{\lexists[x][!A(x)] \land
+    \lforall[y][\lforall[z][((!A(y) \land !A(z)) \lif y = z)]]}$
+\end{enumerate}
+\end{prob}
+
+\end{document}

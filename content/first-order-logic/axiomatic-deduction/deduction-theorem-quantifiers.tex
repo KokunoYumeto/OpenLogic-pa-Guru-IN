@@ -1,0 +1,48 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: deduction-theorem-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{axd}{ddq}
+
+\olsection{ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ}
+
+\begin{thm}[ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ]
+\ollabel{thm:deduction-thm-q} ਜੇਕਰ $\Gamma \cup \{!A\} \Proves !B$,
+ਤਾਂ $\Gamma \Proves !A \lif !B$।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ ਫਿਰ $\Gamma \cup \{!A\}$ ਤੋਂ $!B$ ਦੇ !![obl]{derivation} ਦੀ ਲੰਬਾਈ 'ਤੇ ਆਗਮਨ ਕਰਦੇ ਹਾਂ।
+
+ਪਹਿਲੇ ਕਦਮ ਦਾ ਸਬੂਤ ਹੂ-ਬ-ਹੂ ਉਹੀ ਹੈ ਜੋ~\olref[ded]{thm:deduction-thm} ਦੇ ਸਬੂਤ ਵਿੱਚ ਸੀ।
+
+ਆਗਮਨ ਕਦਮ ਲਈ ਫਿਰ ਮੰਨ ਲਓ ਕਿ $\Gamma \cup \{!A\}$ ਤੋਂ $!B$ ਦਾ !!{derivation} ਕਦਮ~$!B$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਇਹ ਕਦਮ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਕਿਸੇ ਨਿਯਮ ਮੁਤਾਬਕ ਹੈ। ਜੇਕਰ ਨਿਯਮ ਮੋਡਸ ਪੋਨੈਂਸ ਹੈ, ਤਾਂ ਅਸੀਂ ਉਵੇਂ ਹੀ ਅੱਗੇ ਵਧਦੇ ਹਾਂ ਜਿਵੇਂ \olref[ded]{thm:deduction-thm} ਦੇ ਸਬੂਤ ਵਿੱਚ। ਜੇਕਰ ਨਿਯਮ \QR{} ਹੈ, ਤਾਂ ਸਾਨੂੰ ਪਤਾ ਹੈ ਕਿ $!B \ident !C \lif \lforall[x][!D(x)]$ ਅਤੇ $!C \lif !D(a)$ ਦੀ ਸ਼ਕਲ ਦਾ !!{formula} !![obl]{derivation} ਵਿੱਚ ਪਹਿਲਾਂ ਆਉਂਦਾ ਹੈ। ਇੱਥੇ $a$ ਨਾ~$!C$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਨਾ $!A$ ਵਿੱਚ, ਨਾ $\Gamma$ ਵਿੱਚ। ਇਸ ਤਰ੍ਹਾਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+  \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\
+  \intertext{ਅਤੇ ਇੱਥੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਭਾਵ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:}
+    \Gamma & \Proves !A \lif (!C \lif !D(a)).\\
+  \intertext{ਹੁਣ ਇਹ ਤੱਥ ਲਓ:}
+  & \Proves (!A \lif (!C \lif !D(a))) \lif ((!A \land !C) \lif !D(a))\\
+  \intertext{ਇਸ 'ਤੇ ਮੋਡਸ ਪੋਨੈਂਸ ਵਰਤ ਕੇ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:}
+  \Gamma & \Proves (!A \land !C) \lif !D(a).\\
+  \intertext{ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਅਜੇ ਵੀ ਲਾਗੂ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਇਸ !![obl]{derivation} ਵਿੱਚ \QR{} ਮੁਤਾਬਕ ਇੱਕ ਕਦਮ ਜੋੜ ਸਕਦੇ ਹਾਂ, ਅਤੇ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:}
+    \Gamma & \Proves (!A \land !C) \lif \lforall[x][!D(x)].\\
+    \intertext{ਸਾਨੂੰ ਇਹ ਵੀ ਮਿਲਦਾ ਹੈ:}
+    & \Proves ((!A \land !C) \lif \lforall[x][!D(x)]) \lif (!A \lif (!C \lif \lforall[x][!D(x)])),\\
+    \intertext{ਸੋ ਮੋਡਸ ਪੋਨੈਂਸ ਨਾਲ,}
+    \Gamma & \Proves !A \lif (!C \lif \lforall[x][!D(x)]),
+\end{align*}
+ਭਾਵ, $\Gamma \Proves !A \lif !B$।
+
+ਜਿਸ ਸਥਿਤੀ ਵਿੱਚ $!B$, \QR{} ਨਿਯਮ ਮੁਤਾਬਕ ਹੈ ਪਰ ਉਸਦੀ ਸ਼ਕਲ $\lexists[x][!D(x)] \lif !C$ ਹੈ, ਉਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\end{proof}
+
+\begin{prob}
+  \olref[fol][axd][ddq]{thm:deduction-thm-q} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\end{document}

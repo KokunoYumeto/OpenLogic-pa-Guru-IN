@@ -1,0 +1,42 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{tab}{sid}
+
+\olsection{\usetoken{S}{identity} ਵਾਲੇ ਟੈਬਲੋਆਂ ਦੀ ਭਰੋਸੇਯੋਗਤਾ}
+
+\begin{prop}
+ਬਰਾਬਰੀ ਦੇ ਨਿਯਮਾਂ ਵਾਲੇ !!{tableau}s ਭਰੋਸੇਯੋਗ ਹਨ: ਜੇਕਰ !![obl]{signed formula}s ਦੇ
+ਸਮੂਹ~$\Gamma$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ, ਤਾਂ ਸਮੂਹ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+\end{prop}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਵਾਂਗ, ਸਾਨੂੰ ਸਿਰਫ਼ ਇਹ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਜੇਕਰ ਕਿਸੇ !![obl]{tableau} ਦੀ ਇੱਕ ਸ਼ਾਖਾ ਸੰਤੁਸ਼ਟ
+ਹੋ ਸਕਦੀ ਹੈ, ਤਾਂ ਉਸ ਸ਼ਾਖਾ 'ਤੇ $\eq$ ਦੇ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਵਰਤਣ ਨਾਲ ਜਿਹੜੀ ਸ਼ਾਖਾ ਮਿਲਦੀ ਹੈ,
+ਉਹ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਉਸ ਸ਼ਾਖਾ 'ਤੇ ਪਏ ਨਿਸ਼ਾਨ ਵਾਲੇ
+!![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ ਅਤੇ $\Struct{M}$ ਇੱਕ !!{structure} ਹੈ ਜੋ ਸਮੂਹ~$\Gamma$
+ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+
+ਮੰਨ ਲਓ ਕਿ ਸ਼ਾਖਾ ਨੂੰ $\eq$ ਨਿਯਮ ਵਰਤ ਕੇ ਅੱਗੇ ਵਧਾਇਆ ਜਾਂਦਾ ਹੈ, ਭਾਵ ਨਿਸ਼ਾਨ ਵਾਲਾ
+!!{formula}~$\sFmla{\True}{\eq[t][t]}$ ਜੋੜ ਕੇ। ਇੱਥੇ $\Sat{M}{\eq[t][t]}$ ਆਪਣੇ ਆਪ
+ਸੱਚ ਹੈ, ਇਸ ਲਈ ਬਣਤਰ $\Struct{M}$ ਸਮੂਹ $\Gamma \cup
+\{\sFmla{\True}{\eq[t][t]}\}$ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ।
+
+ਜੇਕਰ ਸ਼ਾਖਾ ਨੂੰ $\TRule{\True}{\eq}$ ਨਿਯਮ ਨਾਲ ਅੱਗੇ ਵਧਾਉਂਦੇ ਹਾਂ, ਤਾਂ ਅਸੀਂ ਨਿਸ਼ਾਨ ਵਾਲਾ
+!!{formula}~$\sFmla{\True}{!A(t_2)}$ ਜੋੜਦੇ ਹਾਂ। ਪਰ ਸਮੂਹ $\Gamma$ ਵਿੱਚ~$\sFmla{\True}{\eq[t_1][t_2]}$
+ਅਤੇ $\sFmla{\True}{!A(t_1)}$ ਦੋਵੇਂ ਹਨ। ਇਸ ਲਈ $\Sat{M}{\eq[t_1][t_2]}$ ਅਤੇ
+$\Sat{M}{!A(t_1)}$। ਅਜਿਹੀ ਇੱਕ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਲਓ ਜਿਸ ਲਈ $s(x) = \Value{t_1}{M}$।
+\olref[syn][ass]{prop:sentence-sat-true} ਤੋਂ $\Sat{M}{!A(t_1)}[s]$। ਕਿਉਂਕਿ $\varAssign{s}{s}{x}$,
+ਇਸ ਲਈ \olref[syn][ext]{prop:ext-formulas} ਤੋਂ $\Sat{M}{!A(x)}[s]$। ਕਿਉਂਕਿ
+$\Sat{M}{\eq[t_1][t_2]}$, ਇਸ ਲਈ $\Value{t_1}{M} = \Value{t_2}{M}$, ਅਤੇ ਇਸ ਕਰਕੇ
+$s(x) = \Value{t_2}{M}$। \olref[syn][ext]{prop:ext-formulas} ਨੂੰ ਮੁੜ ਵਰਤਣ ਨਾਲ
+$\Sat{M}{!A(t_2)}[s]$ ਵੀ ਮਿਲਦਾ ਹੈ। \olref[syn][ass]{prop:sentence-sat-true} ਤੋਂ
+$\Sat{M}{!A(t_2)}$। $\TRule{\False}{\eq}$ ਵਾਲੀ ਸਥਿਤੀ ਨੂੰ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਦੇਖਦੇ ਹਾਂ।
+\end{proof}
+
+\end{document}

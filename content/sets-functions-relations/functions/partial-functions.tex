@@ -1,0 +1,64 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: partial-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[pa]{sfr}{fun}{par}
+
+\olsection{ਅੰਸ਼ਕ ਫਲਨ}
+
+\begin{explain}
+ਕਦੇ-ਕਦੇ ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਢਿੱਲ ਦੇਣੀ ਕੰਮ ਆਉਂਦੀ ਹੈ, ਤਾਂ ਜੋ ਹਰੇਕ ਸੰਭਵ ਇਨਪੁੱਟ ਲਈ ਆਊਟਪੁੱਟ ਹੋਣਾ ਜ਼ਰੂਰੀ ਨਾ ਰਹੇ।
+ਅਜਿਹੀਆਂ ਮੈਪਿੰਗਾਂ ਨੂੰ \emph{ਅੰਸ਼ਕ ਫਲਨ} (partial function) ਕਹਿੰਦੇ ਹਨ।
+\end{explain}
+
+\begin{defn}
+\emph{ਅੰਸ਼ਕ ਫਲਨ} $f \colon A \pto B$ ਇੱਕ ਮੈਪਿੰਗ ਹੈ ਜੋ~$A$ ਦੇ ਹਰੇਕ !![obl]{element} ਨਾਲ~$B$ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ !!{element} ਜੋੜਦੀ ਹੈ।
+ਜੇਕਰ $f$, $x \in A$ ਨਾਲ~$B$ ਦਾ ਇੱਕ ਤੱਤ ਜੋੜਦਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $f(x)$ ਦਾ \emph{ਮੁੱਲ ਹੈ} (defined)।
+ਨਹੀਂ ਤਾਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ \emph{ਮੁੱਲ ਨਹੀਂ ਹੈ} (undefined)।
+ਜੇਕਰ $f(x)$ ਦਾ ਮੁੱਲ ਹੈ, ਤਾਂ ਅਸੀਂ $f(x) \fdefined$ ਲਿਖਦੇ ਹਾਂ, ਨਹੀਂ ਤਾਂ $f(x) \fundefined$।
+ਅੰਸ਼ਕ ਫਲਨ~$f$ ਦੀ \emph{ਪ੍ਰਾਂਤ} (domain) ਸਮੂਹ~$A$ ਦਾ ਉਹ ਉਪ-ਸਮੂਹ ਹੈ ਜਿਸ ਵਿੱਚ ਠੀਕ ਉਹੀ ਇਨਪੁੱਟ ਹਨ ਜਿਹਨਾਂ 'ਤੇ ਫਲਨ ਦਾ ਮੁੱਲ ਹੈ, ਭਾਵ $\dom{f} = \Setabs{x \in A}{f(x) \fdefined}$।
+\end{defn}
+
+\begin{ex}
+ਹਰੇਕ ਫਲਨ $f\colon A \to B$ ਅੰਸ਼ਕ ਫਲਨ ਵੀ ਹੈ।
+ਜਿਹੜੇ ਅੰਸ਼ਕ ਫਲਨਾਂ ਦਾ~$A$ ਦੇ ਹਰੇਕ ਇਨਪੁੱਟ 'ਤੇ ਮੁੱਲ ਹੈ, ਭਾਵ ਜਿਹਨਾਂ ਨੂੰ ਹੁਣ ਤੱਕ ਅਸੀਂ ਬੱਸ ਫਲਨ ਕਿਹਾ ਹੈ, ਉਹਨਾਂ ਨੂੰ \emph{ਪੂਰੇ ਫਲਨ} (total function) ਵੀ ਕਹਿੰਦੇ ਹਨ।
+\end{ex}
+
+\begin{ex}
+ਪਰਿਭਾਸ਼ਾ $f(x) = 1/x$ ਵਾਲੇ ਅੰਸ਼ਕ ਫਲਨ $f \colon \Real \pto \Real$ ਦਾ $x = 0$ 'ਤੇ ਮੁੱਲ ਨਹੀਂ ਹੈ, ਅਤੇ ਬਾਕੀ ਹਰੇਕ ਇਨਪੁੱਟ 'ਤੇ ਮੁੱਲ ਹੈ।
+\end{ex}
+
+\begin{prob}
+ਫਲਨ $f\colon A \pto B$ ਦਿੱਤਾ ਹੋਵੇ, ਤਾਂ ਅੰਸ਼ਕ ਫਲਨ $g\colon B \pto
+A$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਉਂ ਦਿਓ: ਕਿਸੇ ਵੀ $y \in B$ ਲਈ, ਜੇਕਰ ਅਜਿਹਾ ਇੱਕੋ ਇੱਕ $x \in A$ ਹੈ ਜਿਸ ਲਈ $f(x) = y$, ਤਾਂ $g(y) = x$; ਨਹੀਂ ਤਾਂ $g(y) \fundefined$।
+ਦਿਖਾਓ ਕਿ ਜੇਕਰ $f$ ਇੱਕ-ਇੱਕ ਹੈ, ਤਾਂ ਹਰੇਕ $x \in \dom{f}$ ਲਈ $g(f(x)) = x$, ਅਤੇ ਹਰੇਕ $y \in \ran{f}$ ਲਈ $f(g(y)) = y$।
+\end{prob}
+
+\begin{defn}[ਅੰਸ਼ਕ ਫਲਨ ਦਾ ਆਲੇਖ]
+ਮੰਨ ਲਓ ਕਿ $f\colon A \pto B$ ਅੰਸ਼ਕ ਫਲਨ ਹੈ।
+ਫਲਨ~$f$ ਦਾ \emph{ਆਲੇਖ} (graph) ਸੰਬੰਧ $R_f \subseteq A \times B$ ਹੈ, ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\[
+R_f = \Setabs{\tuple{x,y}}{f(x) = y}.
+\]
+\end{defn}
+
+\begin{prop}
+ਮੰਨ ਲਓ ਕਿ $R \subseteq A \times B$ ਵਿੱਚ ਇਹ ਗੁਣ ਹੈ: ਜਦੋਂ ਵੀ $Rxy$ ਅਤੇ $Rxy'$ ਹੋਣ, ਤਾਂ $y = y'$।
+ਤਾਂ $R$ ਉਸ ਅੰਸ਼ਕ ਫਲਨ $f\colon A \pto B$ ਦਾ ਆਲੇਖ ਹੈ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ: ਜੇਕਰ ਅਜਿਹਾ $y$ ਹੈ ਜਿਸ ਲਈ $Rxy$, ਤਾਂ $f(x) = y$, ਨਹੀਂ ਤਾਂ $f(x) \fundefined$।
+ਜੇਕਰ $R$ \emph{ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ} (serial) ਵੀ ਹੈ, ਭਾਵ ਹਰੇਕ $x \in A$ ਲਈ ਅਜਿਹਾ $y \in B$ ਹੈ ਜਿਸ ਲਈ $Rxy$, ਤਾਂ $f$ ਪੂਰਾ ਫਲਨ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ ਅਜਿਹਾ $y$ ਹੈ ਜਿਸ ਲਈ $Rxy$।
+ਜੇਕਰ ਕੋਈ ਹੋਰ $y'
+\neq y$ ਹੁੰਦਾ ਜਿਸ ਲਈ $Rxy'$, ਤਾਂ $R$ ਵਾਲੀ ਸ਼ਰਤ ਟੁੱਟ ਜਾਂਦੀ।
+ਇਸ ਲਈ ਜੇਕਰ ਅਜਿਹਾ $y$ ਹੈ ਜਿਸ ਲਈ $Rxy$, ਤਾਂ ਉਹ $y$ ਇੱਕੋ ਇੱਕ ਹੈ, ਅਤੇ ਸੋ $f$ ਪੂਰੀ ਤਰ੍ਹਾਂ ਪਰਿਭਾਸ਼ਿਤ ਹੈ।
+ਸਪਸ਼ਟ ਹੈ ਕਿ $R_f = R$ ਅਤੇ ਜੇਕਰ~$R$ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਹੈ, ਤਾਂ $f$ ਪੂਰਾ ਫਲਨ ਹੈ।
+\end{proof}
+
+\end{document}

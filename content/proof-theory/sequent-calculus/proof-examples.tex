@@ -1,0 +1,282 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: proof-examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{seq}{ex}
+
+\olsection{ਨਿਗਮਨਾਂ ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
+
+ਸੀਕਵੈਂਟਾਂ ਦੇ !!{proof}s ਦੇਣ ਲਈ ਆਮ ਤੌਰ 'ਤੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਤੋਂ ਉੱਪਰ ਵੱਲ ਚੱਲਣਾ ਸੌਖਾ ਰਹਿੰਦਾ ਹੈ। ਉਸ ਵਿੱਚੋਂ ਇੱਕ !![obl]{formula} ਨੂੰ ਐਕਟਿਵ !!{formula} ਚੁਣੋ ਅਤੇ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਨਿਯਮ ਦੇ ਅਧਾਰ ਸੀਕਵੈਂਟ ਦੇ ਉੱਪਰ ਲਿਖੋ। ਫਿਰ ਇਹੋ ਕੰਮ ਦੁਹਰਾਓ, ਜਦੋਂ ਤੱਕ ਸਵੈ-ਸਿੱਧਾਂ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਜਾਂਦੇ। ਮਿਸਾਲ ਵਜੋਂ, ਮੰਨ ਲਓ ਅਸੀਂ ਇਹ ਸੀਕਵੈਂਟ ਕੱਢਣਾ ਚਾਹੁੰਦੇ ਹਾਂ:
+\[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
+$!C \lif (!D \lif !E)$ ਨੂੰ ਦੇਖੋ: ਇਹ $!A \lif !B$ ਦੀ ਸ਼ਕਲ ਦਾ ਹੈ ਅਤੇ ਸੀਕਵੈਂਟ ਦੇ ਸੱਜੇ ਪਾਸੇ ਆਉਂਦਾ ਹੈ। ਜੇ ਅਸੀਂ ਪੂਰੇ ਸੀਕਵੈਂਟ ਨੂੰ \Log{G1c} ਦੇ ਨਿਯਮ $\RightR{\lif}$ ਨਾਲ ਮਿਲਾ ਕੇ ਦੇਖੀਏ,
+\[\Axiom$ !A, \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
+\DisplayProof\]
+ਤਾਂ ਲੱਗਦਾ ਹੈ ਕਿ ਸਾਨੂੰ $\Gamma = \{!C \lif (!D \lif !E)\}$, $\Delta =
+\emptyset$, $!A \ident !C$ ਅਤੇ $!B \ident !D \lif !E$ ਲੈਣੇ ਚਾਹੀਦੇ ਹਨ। ਸੋ ਇੱਕ ਨਿਗਮਨ ਦਾ ਆਖ਼ਰੀ ਕਦਮ ਇਹ ਹੋ ਸਕਦਾ ਹੈ:
+\[\Axiom$ !C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+ਜੇ ਅਸੀਂ ਇਹੋ ਤਰੀਕਾ ਫਿਰ ਵਰਤੀਏ ਅਤੇ ਹੁਣ $!D \lif !E$ ਨੂੰ ਐਕਟਿਵ ਫ਼ਾਰਮੂਲਾ ਲਈਏ, ਤਾਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+ਹੁਣ ਸਾਨੂੰ $(!C \land !D) \lif !E$ ਵੱਲ ਧਿਆਨ ਦੇਣਾ ਹੈ ਅਤੇ \Log{G1c} ਦਾ ਨਿਯਮ $\LeftR{\lif}$ ਵਰਤਣਾ ਹੈ:
+\[\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !A \lif !B, \Gamma \fCenter \Delta$
+\DisplayProof\]
+ਇਸ ਤੋਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[\Axiom$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+ਸਭ ਤੋਂ ਉੱਪਰ ਖੱਬੇ ਪਾਸੇ ਵਾਲੇ ਸੀਕਵੈਂਟ ਵਿੱਚ !![obl]{formula} $!C \land !D$ ਨੂੰ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਲੈ ਕੇ ਅਤੇ ਨਿਯਮ $\RightR{\land}$ ਵਰਤ ਕੇ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[
+\Axiom$!D, !C \fCenter !E, !C$
+\Axiom$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+ਇੱਥੋਂ ਤੱਕ ਸਭ ਠੀਕ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ ਅਸੀਂ ਜੋ ਵੀ ਕੀਤਾ, ਉਹ \Log{G3c} ਵਿੱਚ ਵੀ ਚੱਲਦਾ ਹੈ, ਕਿਉਂਕਿ ਹੁਣ ਤੱਕ ਵਰਤੇ ਨਿਯਮ \Log{G1c} ਅਤੇ~\Log{G3c} ਵਿੱਚ ਇੱਕੋ ਜਿਹੇ ਹਨ। ਸਾਨੂੰ ਇੱਕ !![obl]{proof} ਦਾ ਅਜਿਹਾ ਟੁਕੜਾ ਮਿਲ ਗਿਆ ਹੈ ਜਿਸਦੇ ਹਰੇਕ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟ ਵਿੱਚ ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਪਾਸੇ ਇੱਕੋ !!{formula} ਹੈ। ਪਰ ਇਹ ਅਜੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਵੈ-ਸਿੱਧ ਨਹੀਂ ਹਨ।
+
+\Log{G1c} ਵਿੱਚ ਸਾਨੂੰ ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{proof}s, $!A \Sequent !A$ ਦੀ ਸ਼ਕਲ ਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਦੇਣੇ ਪੈਂਦੇ ਹਨ। ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਇਹ ਕਰਨਾ ਸੌਖਾ ਹੈ। ਜਿਵੇਂ, ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਖੱਬਾ ਸੀਕਵੈਂਟ $!D, !C \Sequent
+!E, !C$ ਇਸ ਤਰ੍ਹਾਂ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ:
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\DisplayProof
+\]
+ਕੁੱਲ ਮਿਲਾ ਕੇ, \Log{G1c} ਵਿੱਚ ਸਾਡਾ !!{proof} ਇਉਂ ਦਿਸਦਾ ਹੈ:
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\Axiom$!D \fCenter !D$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !D$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!E \fCenter !E$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!C, !E \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+ਇਸ ਨਿਗਮਨ ਦੀ ਬਣਾਵਟ (ਖ਼ਾਸ ਕਰਕੇ ਇਸਦੀ ਉਚਾਈ) ਇਸ ਗੱਲ ਤੋਂ ਸੁਤੰਤਰ ਹੈ ਕਿ $!C$, $!D$ ਅਤੇ~$!E$ ਕਿਹੜੇ !!{formula}s ਹਨ। ਅਸੀਂ ਉੱਪਰਲੇ !![obl]{proof} ਵਿੱਚ ਇਹਨਾਂ ਚਿੰਨ੍ਹਾਂ ਦੀ ਥਾਂ ਕੋਈ ਵੀ !!{formula}s ਰੱਖ ਸਕਦੇ ਹਾਂ, ਅਤੇ ਜੋ ਮਿਲੇਗਾ ਉਹ ਫਿਰ ਵੀ~\Log{G1c} ਵਿੱਚ ਇੱਕ !!{proof} ਹੋਵੇਗਾ। \Log{G1c} ਦਾ ਇਹ ਨਿਗਮਨ \emph{ਸਾਂਚੇ ਵਾਲਾ} (schematic) ਹੈ।
+
+\Log{G3c} ਵਿੱਚ ਸਵੈ-ਸਿੱਧ $!A, \Gamma \Sequent
+\Delta, !A$ ਦੀ ਸ਼ਕਲ ਦੇ ਸੀਕਵੈਂਟ ਹਨ, ਜਿਹਨਾਂ ਵਿੱਚ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਸੋ ਭਾਵੇਂ $!D, !C \Sequent
+!E, !C$, \Log{G3c} ਦਾ ਸਵੈ-ਸਿੱਧ ਲੱਗਦਾ ਹੈ ($\Gamma = \{!D\}$; $\Delta =
+\{!E\}$), ਇਹ \emph{ਸੱਚਮੁੱਚ} ਸਵੈ-ਸਿੱਧ ਤਾਂ ਹੀ ਹੈ ਜੇਕਰ $!C$ ਵਾਕਈ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਸਾਡੇ ਨਿਗਮਨ ਦਾ ਟੁਕੜਾ \Log{G3c} ਵਿੱਚ ਪੂਰਾ ਨਿਗਮਨ ਕੇਵਲ ਤਾਂ ਹੀ ਹੈ ਜੇਕਰ $!C$, $!D$ ਅਤੇ $!E$ ਸਾਰੇ ਪਰਮਾਣੂ !!{formula}s ਹਨ।
+
+ਭਾਵੇਂ ਅਸੀਂ, ਠੀਕ-ਠੀਕ ਕਹੀਏ ਤਾਂ, ਇਹ ਨਹੀਂ ਦਿਖਾਇਆ ਕਿ
+\[\Log{G1c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
+!E),\]
+ਪਰ ਅਮਲ ਵਿੱਚ ਸਾਨੂੰ ਬੱਸ ਇੰਨਾ ਹੀ ਕਰਨ ਦੀ ਲੋੜ ਹੈ (ਅਤੇ ਅਸੀਂ ਇੰਨਾ ਹੀ ਕਰ ਸਕਦੇ ਹਾਂ)। ਕਾਰਨ ਇਹ ਹੈ ਕਿ $!A, \Gamma \Sequent \Delta, !A$ ਦੀ ਸ਼ਕਲ ਦਾ ਹਰੇਕ ਸੀਕਵੈਂਟ \Log{G3c} ਵਿੱਚ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਭਾਵੇਂ $!A$ ਆਪ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਨਾ ਹੋਵੇ। ਅਸੀਂ ਇਹ $!A$ ਦੀ ਡੂੰਘਾਈ~$\depth{!A}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾ ਸਕਦੇ ਹਾਂ।
+
+\begin{defn}\ollabel{defn:depth}
+ਕਿਸੇ !![obl]{formula} ਦੀ \emph{ਡੂੰਘਾਈ} (depth)~$\depth{!A}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ:
+\begin{enumerate}
+  \item ਜੇਕਰ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ $\depth{!A} = 0$।
+  \item ਜੇਕਰ $!A \ident \lnot !B$, $!A \ident \lforall[x][A]$ ਜਾਂ
+  $!A \ident \lexists[x][A]$, ਤਾਂ $\depth{!A} = \depth{!B} + 1$।
+  \item ਜੇਕਰ $!A \ident (!B \land !C)$, $(!B \lor !C)$ ਜਾਂ $(!B \lif
+  !C)$, ਤਾਂ $\depth{!A} = \max(\depth{!B},\depth{!C}) + 1$।
+\end{enumerate}
+\end{defn}
+
+ਇਹ ਸਿੱਧ ਕਰਨਾ ਔਖਾ ਨਹੀਂ ਕਿ ਕਿਸੇ ਵੀ ਪਦ~$t$ ਲਈ $\depth{A(x)} = \depth{A(t)}$। ਸਾਡੇ ਲਈ ਅਹਿਮ ਗੱਲ ਇਹ ਹੈ ਕਿ ਕਿਸੇ ਵੀ ਨਿਯਮ ਵਿੱਚ ਮੁੱਖ !![obl]{formula} ਦੀ ਡੂੰਘਾਈ ਐਕਟਿਵ !![obl]{formula}s ਦੀ ਡੂੰਘਾਈ ਨਾਲੋਂ ਹਮੇਸ਼ਾ ਵੱਧ ਹੁੰਦੀ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ:
+\begin{align*}
+\depth{P(x)} = \depth{P(a)} & = 0,\\
+\depth{\lforall[x][P(x)]} & = 1,\\
+\depth{(\lforall[x][P(x)] \lif P(a))} & = \max(1,0) + 1 = 2.
+\end{align*}
+ਇਸ ਗੱਲ ਨੂੰ ਵਰਤ ਕੇ ਅਸੀਂ~$\depth{!A}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਕੁਝ ਨਤੀਜੇ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ, ਜਿਵੇਂ ਅਗਲਾ ਨਤੀਜਾ।
+
+\begin{prop}\ollabel{prop:G1c-axioms}
+ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ~$!A$ ਲਈ, \Log{G1c} ਵਿੱਚ $!A \Sequent !A$ ਦਾ ਇੱਕ ਅਜਿਹਾ !!{proof} ਹੈ ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਸਵੈ-ਸਿੱਧ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਿਆਂ ਵਾਲੇ ਹਨ।
+\end{prop}
+
+\begin{proof}
+  $\depth{!A}$ 'ਤੇ ਆਗਮਨ ਨਾਲ। ਜੇਕਰ $\depth{!A} = 0$ ਹੈ, ਤਾਂ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ $!A \Sequent !A$ ਪਹਿਲਾਂ ਹੀ~\Log{G1c} ਵਿੱਚ ਲੋੜੀਂਦੀ ਸ਼ਕਲ ਦਾ !!{proof} ਹੈ। ਜੇਕਰ $\depth{!A} > 0$ ਹੈ, ਤਾਂ $!A$ ਘੱਟ ਡੂੰਘਾਈ ਵਾਲੇ !![obl]{formula}s ਤੋਂ ਬਣਿਆ ਹੈ, ਜਿਵੇਂ $!A \ident \lnot !B$, $!A \ident
+  (!B \land !C)$ ਜਾਂ $!A \ident \lforall[x][A(x)]$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਹੈ ਕਿ ਹਰੇਕ ਅਜਿਹੇ ਫ਼ਾਰਮੂਲੇ $!D$ ਲਈ ਜਿਸਦੀ ਡੂੰਘਾਈ $\depth{!D} < \depth{!A}$ ਹੈ, ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਿਆਂ ਵਾਲੇ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ $\Log{G1c} \Proves !D \Sequent !D$।
+
+  ਜੇਕਰ $!A \ident \lnot !B$, ਤਾਂ $\depth{!B} < \depth{!A}$ ਹੈ ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ \Log{G1c} ਵਿੱਚ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਿਆਂ ਵਾਲੇ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ $!B \Sequent !B$ ਦਾ ਇੱਕ !!{proof}~$\pi_1$ ਹੈ। ਅਸੀਂ ਇਸਨੂੰ ਅੱਗੇ ਵਧਾ ਕੇ $\lnot !B \Sequent \lnot !B$ ਦਾ !!{proof} ਇਸ ਤਰ੍ਹਾਂ ਬਣਾ ਸਕਦੇ ਹਾਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\lnot}}
+  \UnaryInf$\lnot !B, !B \fCenter $
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\lnot !B \fCenter \lnot !B$
+  \DisplayProof
+\]
+
+  ਜੇਕਰ $!A \ident (!B \land !C)$, ਤਾਂ $\depth{!B} < \depth{!A}$ ਅਤੇ $\depth{!C} < \depth{!A}$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, \Log{G1c} ਵਿੱਚ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਿਆਂ ਵਾਲੇ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ $!B
+  \Sequent !B$ ਅਤੇ $!C \Sequent !C$ ਦੇ !!{proof}s~$\pi_1$ ਅਤੇ~$\pi_2$ ਹਨ। ਅਸੀਂ ਇਹਨਾਂ ਨੂੰ ਅੱਗੇ ਵਧਾ ਕੇ $!B \land !C \Sequent !B \land !C$ ਦਾ ਇੱਕ !!{proof} ਇਸ ਤਰ੍ਹਾਂ ਬਣਾ ਸਕਦੇ ਹਾਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C \fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C\fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$!B \land !C \fCenter !B \land !C$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B \land !C \fCenter !B$
+  \DisplayProof
+  \]
+
+  ਹੁਣ ਮੰਨ ਲਓ $!A \ident \lforall[x][B(x)]$। ਇੱਕ ਅਜਿਹਾ !!{constant}~$c$ ਲਓ ਜੋ $\lforall[x][B(x)]$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਫਿਰ $\depth{B(c)} =
+  \depth{!B(x)} < \depth{!A}$ ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ \Log{G1c} ਵਿੱਚ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਿਆਂ ਵਾਲੇ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ $!B(c)
+  \Sequent !B(c)$ ਦਾ ਇੱਕ !!{proof}~$\pi_1$ ਹੈ। ਅਸੀਂ ਇਸਨੂੰ ਅੱਗੇ ਵਧਾ ਕੇ $\lforall[x][B(x)] \Sequent \lforall[x][B(x)]$ ਦਾ ਇੱਕ !!{proof} ਇਸ ਤਰ੍ਹਾਂ ਬਣਾ ਸਕਦੇ ਹਾਂ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+
+  ਬਾਕੀ ਸਥਿਤੀਆਂ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।
+\end{proof}
+
+\begin{prob}
+  $!A \ident (!B \lor !C)$, $!A \ident (!B \lif !C)$ ਅਤੇ
+  $!A \ident \lexists[x][B(x)]$ ਵਾਲੀਆਂ ਸਥਿਤੀਆਂ ਕਰਕੇ \olref{prop:G1c-axioms} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+ਸਾਡੇ ਕੰਮ ਲਈ, $!A \ident \lnot !B$ ਵਾਲੀ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਇਹ !!{proof} ਵੀ ਵਰਤ ਸਕਦੇ ਸਾਂ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \fCenter !B$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !B, \lnot !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B \fCenter \lnot !B$
+\DisplayProof
+\]
+ਪਰ ਅਜਿਹੀਆਂ ਸੀਕਵੈਂਟ ਪ੍ਰਣਾਲੀਆਂ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਇਹ ਨਾ ਚੱਲਦਾ। ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ \Log{G1i}, \Log{G1c} ਵਰਗਾ ਹੈ। ਫ਼ਰਕ ਇਹ ਹੈ ਕਿ ਇਸ ਵਿੱਚ ਹਰੇਕ ਸੀਕਵੈਂਟ ਦੇ ਸੱਜੇ ਪਾਸੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ !!{formula} ਹੋ ਸਕਦਾ ਹੈ। ਜੇ $\Delta = \emptyset$, ਤਾਂ ਪਹਿਲਾ !!{proof}, \Log{G1i} ਵਿੱਚ ਵੀ ਇੱਕ !!{proof} ਹੋਵੇਗਾ, ਪਰ ਦੂਜਾ ਨਹੀਂ, ਕਿਉਂਕਿ ਉਸਦੇ ਇੱਕ ਸੀਕਵੈਂਟ ਦੇ ਸੱਜੇ ਪਾਸੇ $!B$ ਅਤੇ~$\lnot !B$ ਦੋਵੇਂ ਹਨ।
+
+ਧਿਆਨ ਦਿਓ ਕਿ \Log{G1c} ਵਿੱਚ ਵੀ, $!A \ident \lforall[x][!B(x)]$ ਵਾਲੀ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਨਿਯਮਾਂ ਦਾ ਕ੍ਰਮ ਬਦਲ ਕੇ ਨਹੀਂ ਵਰਤ ਸਕਦੇ ਸਾਂ। ਇਹ ਕੋਈ !!{proof} \emph{ਨਹੀਂ} ਹੈ:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$!B(c) \fCenter \lforall[x][!B(x)]$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+ਕਿਉਂਕਿ ਇੱਥੇ~$\RightR{\lforall}$ ਦੀ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਨਹੀਂ ਹੁੰਦੀ।
+
+\begin{prop}\ollabel{prop:G3c-axioms}
+$!A, \Gamma
+\Sequent \Delta, !A$ ਦੀ ਸ਼ਕਲ ਦਾ ਕੋਈ ਵੀ ਸੀਕਵੈਂਟ (ਜਿਸ ਵਿੱਚ $!A$ ਦਾ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੋਣਾ \emph{ਜ਼ਰੂਰੀ ਨਹੀਂ}) \Log{G3c} ਵਿੱਚ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਇਹ ਸਬੂਤ ਕਾਫ਼ੀ ਹੱਦ ਤੱਕ \olref{prop:G1c-axioms} ਦੇ ਸਬੂਤ ਵਰਗਾ ਹੈ, ਪਰ ਸਾਨੂੰ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਨਾਲ ਧਿਆਨ ਤੋਂ ਕੰਮ ਲੈਣਾ ਪਵੇਗਾ। $n =
+\depth{!A} = 0$ ਵਾਲੀ ਸਥਿਤੀ ਫਿਰ ਸੌਖੀ ਹੈ। ਜੇਕਰ $n=0$, ਤਾਂ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ ਅਤੇ $!A,
+\Gamma \Sequent \Delta, !A$, \Log{G3c} ਦਾ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ $n>0$। ਅਸੀਂ ਫਿਰ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਹੈ: ਹਰੇਕ ਅਜਿਹੇ ਫ਼ਾਰਮੂਲੇ $!D$ ਲਈ ਜਿਸਦੀ ਡੂੰਘਾਈ $\depth{!D} < n$ ਹੈ, ਅਤੇ ਕਿਸੇ ਵੀ $\Pi$ ਅਤੇ $\Lambda$ ਲਈ, $\Log{G3c} \Proves !D, \Pi \Sequent \Lambda, !D$। ਇਹ ਰਹੀ $!A \ident (!B \land !C)$ ਵਾਲੀ ਸਥਿਤੀ। ਅਸੀਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੋ ਵਾਰ ਵਰਤਦੇ ਹਾਂ: ਪਹਿਲੀ ਵਾਰ $!D = !B$, $\Pi = !C, \Gamma$ ਅਤੇ $\Lambda
+= \Delta$ ਲਈ, ਜਿਸ ਤੋਂ $!B, !C, \Gamma \Sequent
+\Delta, !B$ ਦਾ ਇੱਕ !!{proof}~$\pi_1$ ਮਿਲਦਾ ਹੈ। ਦੂਜੀ ਵਾਰ $!D = !C$, $\Pi = !B, \Lambda$ ਅਤੇ $\Lambda
+= \Delta$ ਲਈ, ਜਿਸ ਤੋਂ $!B, !C, \Gamma \Sequent
+\Delta, !C$ ਦਾ ਇੱਕ !!{proof}~$\pi_2$ ਮਿਲਦਾ ਹੈ। ਇਹ ਰਿਹਾ~$!B \land !C, \Gamma \Sequent
+\Delta, !B \land !C$ ਦਾ !!{proof}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+
+$!A \ident \lforall[x][!B(x)]$ ਲਈ, ਅਜਿਹਾ !!{constant} ਲਓ ਜੋ~$\lforall[x][!B(x)]$, $\Gamma$ ਜਾਂ~$\Delta$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ $!D = !B(c)$, $\Pi = \lforall[x][!B(x)], \Gamma$ ਅਤੇ $\Lambda = \Delta$ ਲਈ ਲਾਗੂ ਕਰੋ। ਇਸ ਤੋਂ $!B(c),
+\lforall[x][!B(x)], \Gamma \Sequent \Delta, !B(c)$ ਦਾ ਇੱਕ !!{proof}~$\pi_1$ ਮਿਲਦਾ ਹੈ, ਜਿਸ ਤੋਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B(c), \lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+ਅਸੀਂ~$c$ ਨੂੰ ਜਿਸ ਤਰ੍ਹਾਂ ਚੁਣਿਆ ਹੈ, ਉਸ ਕਰਕੇ $\RightR{\lforall}$ ਦੀ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  $!A \ident (!B \lif !C)$ ਅਤੇ $!A \ident
+  \lexists[x][B(x)]$ ਵਾਲੀਆਂ ਸਥਿਤੀਆਂ ਕਰਕੇ \olref{prop:G3c-axioms} ਦਾ ਸਬੂਤ ਅੱਗੇ ਵਧਾਓ।
+\end{prob}
+
+\end{document}

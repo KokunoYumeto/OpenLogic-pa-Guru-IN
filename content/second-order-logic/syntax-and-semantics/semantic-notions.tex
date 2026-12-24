@@ -1,0 +1,29 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sol}{syn}{sem}
+\olsection{ਅਰਥਾਂ ਨਾਲ ਤੈਅ ਹੋਣ ਵਾਲੀਆਂ ਗੱਲਾਂ}
+
+\begin{explain}
+ਤਰਕ ਦੀਆਂ ਕੇਂਦਰੀ ਗੱਲਾਂ, \emph{ਵੈਧਤਾ}, \emph{ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣਾ} ਅਤੇ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣਾ}, ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦੂਜੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਵੀ ਉਵੇਂ ਹੀ ਦਿੰਦੇ ਹਾਂ ਜਿਵੇਂ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ। ਫ਼ਰਕ ਸਿਰਫ਼ ਇਹ ਹੈ ਕਿ ਹੁਣ ਇਹਨਾਂ ਦੀ ਨੀਂਹ ਵਿੱਚ ਦੂਜੇ ਦਰਜੇ ਦੇ !![obl]{formula}s ਲਈ ਸੰਤੁਸ਼ਟ ਕਰਨ ਦਾ ਸੰਬੰਧ ਹੈ। ਬੇਸ਼ੱਕ, ਦੂਜੇ ਦਰਜੇ ਦਾ !!{sentence} ਉਹ !!{formula} ਹੈ ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਚਲ ਬੰਨ੍ਹੇ ਹੋਏ ਹਨ, ਸੰਬੰਧ-ਚਲ ਅਤੇ ਫਲਨ-ਚਲ ਵੀ।
+\end{explain}
+
+\begin{defn}[ਵੈਧਤਾ]
+ਵਾਕ $!A$ \emph{ਵੈਧ} (valid) ਹੈ, $\Entails !A$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ !![obl]{structure}~$\Struct M$ ਲਈ $\Sat{M}{!A}$।
+\end{defn}
+
+\begin{defn}[ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੋਣਾ]
+ਵਾਕ~$!A$, ਵਾਕਾਂ ਦੇ ਸਮੂਹ~$\Gamma$ ਦਾ \emph{ਤਾਰਕਿਕ ਨਤੀਜਾ ਹੈ} (entailment), $\Gamma
+\Entails !A$, ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ ਅਜਿਹੀ !![obl]{structure}~$\Struct M$ ਲਈ ਜਿਸ ਵਿੱਚ $\Sat{M}{\Gamma}$, ਉਸ ਵਿੱਚ $\Sat{M}{!A}$ ਵੀ ਹੈ।
+\end{defn}
+
+\begin{defn}[ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣਾ]
+ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਜਿਹੀ !!{structure}~$\Struct M$ ਹੈ ਜਿਸ ਲਈ $\Sat{M}{\Gamma}$, ਤਾਂ ਵਾਕਾਂ ਦਾ ਸਮੂਹ~$\Gamma$ \emph{ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ} (satisfiable)। ਜੇਕਰ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਤਾਂ ਉਸਨੂੰ \emph{ਅਜਿਹਾ ਸਮੂਹ ਜੋ ਸੰਤੁਸ਼ਟ ਨਾ ਹੋ ਸਕੇ} (unsatisfiable) ਕਹਿੰਦੇ ਹਨ।
+\end{defn}
+
+\end{document}

@@ -1,0 +1,167 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{tab}{cpl}
+
+\olsection{\Log{K} ਲਈ ਪੂਰਨਤਾ}
+
+\begin{explain}
+  ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ !![obl]{tableau}s ਦਾ ਤਰੀਕਾ ਪੂਰਨ ਹੈ, ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਜਦੋਂ ਵੀ $\Gamma \Proves
+  !A$ ਦਿਖਾਉਣ ਲਈ ਕੋਈ ਬੰਦ !!{tableau} ਨਹੀਂ ਹੁੰਦਾ, ਤਾਂ $\Gamma \Entails/ !A$, ਭਾਵ ਇੱਕ ਪ੍ਰਤਿ-ਮਾਡਲ ਹੁੰਦਾ ਹੈ। ਪਰ ``ਕੋਈ ਬੰਦ !!{tableau} ਨਹੀਂ ਹੈ'' ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਅਸੀਂ ਜਿਸ ਵੀ ਤਰੀਕੇ ਨਾਲ ਟੈਬਲੋ ਬਣਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ, ਉਹ ਤਰੀਕਾ ਟੈਬਲੋ ਨੂੰ ਬੰਦ ਨਹੀਂ ਕਰ ਸਕੇਗਾ। ਤਰਕੀਬ ਇਹ ਦੇਖਣ ਵਿੱਚ ਹੈ ਕਿ ਜੇ ਅਜਿਹਾ ਕੋਈ ਵੀ ਤਰੀਕਾ ਟੈਬਲੋ ਨੂੰ ਬੰਦ ਨਹੀਂ ਕਰਦਾ, ਤਾਂ ਇੱਕ ਖ਼ਾਸ, \emph{ਤਰਤੀਬਵਾਰ ਅਤੇ ਕੋਈ ਕਸਰ ਨਾ ਛੱਡਣ ਵਾਲਾ} ਤਰੀਕਾ ਵੀ ਉਸਨੂੰ ਬੰਦ ਨਹੀਂ ਕਰੇਗਾ। ਅਤੇ ਜੇ ਕੋਈ ਬੰਦ !!{tableau} ਹੋਵੇ, ਤਾਂ ਇਸ ਤਰਤੀਬਵਾਰ ਅਤੇ ਕੋਈ ਕਸਰ ਨਾ ਛੱਡਣ ਵਾਲੇ ਤਰੀਕੇ ਨਾਲ ਟੈਬਲੋ ਬੰਦ ਹੋ ਜਾਵੇਗਾ। ਇਸ ਇੱਕ ਟੈਬਲੋ ਦੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਹੀ ਉਹ ਸਾਰੀ ਜਾਣਕਾਰੀ ਮਿਲੇਗੀ ਜੋ ਪ੍ਰਤਿ-ਮਾਡਲ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਲਈ ਚਾਹੀਦੀ ਹੈ। ਇਸ ਟੈਬਲੋ ਦੀ ਇੱਕ ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਤੋਂ ਮਿਲੇ ਪ੍ਰਤਿ-ਮਾਡਲ ਦੀਆਂ ਦੁਨੀਆਵਾਂ ਉਸ ਸ਼ਾਖਾ 'ਤੇ ਵਰਤੇ ਗਏ ਸਾਰੇ ਅਗੇਤਰ ਹੋਣਗੇ। ਦੁਨੀਆ $\sigma$ ਵਿੱਚ !!{propositional variable}~$p$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਸ਼ਾਖਾ 'ਤੇ $\sFmla{\True}{p}[\sigma]$ ਆਉਂਦਾ ਹੈ।
+\end{explain}
+
+\begin{defn}
+  ਕਿਸੇ !![obl]{tableau} ਦੀ ਸ਼ਾਖਾ ਨੂੰ ਪੂਰੀ ਬਣ ਚੁੱਕੀ (complete) ਕਹਿੰਦੇ ਹਨ ਜੇਕਰ ਸ਼ਾਖਾ ਵਿੱਚ ਜਦੋਂ ਵੀ ਅਜਿਹਾ ਅਗੇਤਰ ਵਾਲਾ !!{formula} $\sFmla{S}{!A}[\sigma]$ ਹੋਵੇ ਜਿਸ 'ਤੇ ਕੋਈ ਨਿਯਮ ਵਰਤਿਆ ਜਾ ਸਕੇ, ਤਾਂ ਸ਼ਾਖਾ ਵਿੱਚ ਇਹ ਵੀ ਹੋਣ:
+  \begin{enumerate}
+    \item ਜੇਕਰ ਕਥਨ-ਤਰਕ ਦਾ ਇੱਕ ਦੇ ਹੇਠਾਂ ਇੱਕ ਲਿਖਣ ਵਾਲਾ ਨਿਯਮ ਹੋਵੇ, ਤਾਂ ਉਸਦੇ ਸਿੱਟਿਆਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਅਗੇਤਰ ਵਾਲੇ !!{formula}s;
+    \item ਜੇਕਰ ਕਥਨ-ਤਰਕ ਦਾ ਸ਼ਾਖਾ ਵੰਡਣ ਵਾਲਾ ਨਿਯਮ ਹੋਵੇ, ਤਾਂ ਉਸਦੇ ਸਿੱਟਿਆਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ !![obl]{formula}s ਵਿੱਚੋਂ ਇੱਕ;
+    \item ਜੇਕਰ ਮੋਡੈਲਿਟੀ ਦੇ ਨਿਯਮ ਲਈ ਨਵਾਂ ਅਗੇਤਰ ਚਾਹੀਦਾ ਹੋਵੇ, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੰਭਵ ਸਿੱਟਾ;
+    \item ਜੇਕਰ ਮੋਡੈਲਿਟੀ ਦੇ ਨਿਯਮ ਲਈ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਅਗੇਤਰ ਚਾਹੀਦਾ ਹੋਵੇ, ਤਾਂ ਸ਼ਾਖਾ 'ਤੇ ਆਉਂਦੇ ਹਰੇਕ ਅਗੇਤਰ ਲਈ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਸਿੱਟਾ।
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+ਮਿਸਾਲ ਵਜੋਂ, ਜਦੋਂ ਵੀ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\True}{!B
+  \land !C}$ ਹੋਵੇ, ਤਾਂ ਉਸ ਵਿੱਚ $\sFmla{\True}{!B}[\sigma]$ ਅਤੇ $\sFmla{\True}{!C}[\sigma]$ ਦੋਵੇਂ ਹੁੰਦੇ ਹਨ। ਜੇ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\True}{!B \lor !C}[\sigma]$ ਹੋਵੇ, ਤਾਂ ਉਸ ਵਿੱਚ $\sFmla{\False}{!B}[\sigma]$ ਅਤੇ $\sFmla{\True}{!C}[\sigma]$ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਹੁੰਦਾ ਹੈ। ਜੇ ਸ਼ਾਖਾ ਵਿੱਚ \iftag{prvBox}
+{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$}
+ਹੋਵੇ, ਤਾਂ ਉਸ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$ ਲਈ \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
+{$\sFmla{\True}{\Diamond}[\sigma.n]$} ਵੀ ਹੁੰਦਾ ਹੈ। ਅਤੇ ਜਦੋਂ ਵੀ ਸ਼ਾਖਾ ਵਿੱਚ \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
+{$\sFmla{\False}{\Diamond}[\sigma]$} ਹੋਵੇ, ਤਾਂ ਹਰੇਕ ਅਜਿਹੇ~$n$ ਲਈ, ਜਿਸ ਲਈ $\sigma.n$ ਸ਼ਾਖਾ 'ਤੇ ਵਰਤਿਆ ਗਿਆ ਹੈ, ਉਸ ਵਿੱਚ \iftag{prvBox}
+{$\sFmla{\True}{\Box}[\sigma.n]$}
+{$\sFmla{\False}{\Diamond}[\sigma.n]$} ਵੀ ਹੁੰਦਾ ਹੈ।
+\end{explain}
+
+\begin{prop}\ollabel{prop:complete-tableau}
+  ਹਰੇਕ ਸੀਮਿਤ ਸਮੂਹ $\Gamma$ ਲਈ ਅਜਿਹਾ ਇੱਕ !!{tableau} ਹੈ ਜਿਸਦੀ ਹਰੇਕ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਸਮੂਹ~$\Gamma$ ਲਈ ਬਣੇ ਇੱਕ !![obl]{tableau} ਦੀ ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਦੇਖੋ। ਸ਼ਾਖਾ ਵਿੱਚ ਸੀਮਿਤ ਗਿਣਤੀ ਦੇ ਅਜਿਹੇ ਅਗੇਤਰ ਵਾਲੇ !!{formula}s ਹਨ ਜਿਹਨਾਂ 'ਤੇ ਕੋਈ ਨਿਯਮ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕੋਈ ਇੱਕ ਕ੍ਰਮ ਤੈਅ ਕਰੋ (ਮੰਨ ਲਓ, ਉੱਪਰੋਂ ਹੇਠਾਂ)। ਇਸ ਕ੍ਰਮ ਵਿੱਚ ਹਰੇਕ ਅਜਿਹੇ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula} ਲਈ, ਜਿਸ ਵਾਸਤੇ ਸ਼ਰਤਾਂ (1)--(4) ਪਹਿਲਾਂ ਹੀ ਪੂਰੀਆਂ ਨਹੀਂ ਹੋਈਆਂ, ਉਹ ਨਿਯਮ ਵਰਤੋ ਜੋ ਉਸ 'ਤੇ ਵਰਤੇ ਜਾ ਸਕਦੇ ਹਨ, ਤਾਂ ਜੋ ਸ਼ਾਖਾ ਅੱਗੇ ਵਧੇ। ਕੁਝ ਸਥਿਤੀਆਂ ਵਿੱਚ ਇਸ ਨਾਲ ਸ਼ਾਖਾ ਵੰਡ ਜਾਵੇਗੀ; ਉਸ ਵੰਡ ਤੋਂ ਬਣੀ ਹਰੇਕ ਸ਼ਾਖਾ ਦੇ ਸਿਰੇ 'ਤੇ ਬਚੇ ਹੋਏ ਸਾਰੇ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula}s ਲਈ ਨਿਯਮ ਵਰਤੋ। ਕਿਉਂਕਿ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula}s ਦੀ ਗਿਣਤੀ ਸੀਮਿਤ ਹੈ ਅਤੇ ਸ਼ਾਖਾ 'ਤੇ ਵਰਤੇ ਜਾ ਚੁੱਕੇ ਅਗੇਤਰਾਂ ਦੀ ਗਿਣਤੀ ਵੀ ਸੀਮਿਤ ਹੈ, ਇਸ ਲਈ ਇਸ ਤਰੀਕੇ ਨਾਲ ਆਖ਼ਰ ਅਜਿਹੀਆਂ ਸ਼ਾਖਾਵਾਂ ਮਿਲਦੀਆਂ ਹਨ ਜੋ ਮੁੱਢਲੀ ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਂਦੀਆਂ ਹਨ (ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਕਈ ਹੋਣ)। ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ 'ਤੇ ਇਹੀ ਤਰੀਕਾ ਵਰਤੋ, ਅਤੇ ਇੰਝ ਕਰਦੇ ਜਾਓ। ਪਰ ਜਿਵੇਂ ਅਸੀਂ ਇਹਨਾਂ ਨੂੰ ਬਣਾਇਆ ਹੈ, ਉਸ ਮੁਤਾਬਕ ਹਰੇਕ ਸ਼ਾਖਾ ਬੰਦ ਹੈ।
+\end{proof}
+
+\begin{thm}[ਪੂਰਨਤਾ]
+  \ollabel{thm:tableau-completeness}
+  ਜੇਕਰ $\Gamma$ ਲਈ ਕੋਈ ਬੰਦ !!{tableau} ਨਹੀਂ ਹੈ, ਤਾਂ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਸਾਧਯ ਤੋਂ, $\Gamma$ ਲਈ ਇੱਕ ਅਜਿਹਾ !!{tableau} ਹੈ ਜਿਸਦੀ ਹਰੇਕ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਕਿਉਂਕਿ ਇਸਦਾ ਕੋਈ ਬੰਦ !!{tableau} ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਸਦਾ ਇੱਕ ਅਜਿਹਾ !!{tableau} ਹੈ ਜਿਸਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸ਼ਾਖਾ ਖੁੱਲ੍ਹੀ ਹੈ ਅਤੇ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਮੰਨ ਲਓ $\Delta$ ਉਸ ਸ਼ਾਖਾ 'ਤੇ ਅਗੇਤਰ ਵਾਲੇ !![obl]{formula}s ਦਾ ਸਮੂਹ ਹੈ ਅਤੇ $P(\Delta)$ ਉਸ ਵਿੱਚ ਆਉਂਦੇ ਅਗੇਤਰਾਂ ਦਾ ਸਮੂਹ ਹੈ।
+
+ਅਸੀਂ ਮਾਡਲ~$\mModel{M(\Delta)} = \tuple{P(\Delta), R, V}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇੰਝ ਦਿੰਦੇ ਹਾਂ: ਇਸਦੀਆਂ ਦੁਨੀਆਵਾਂ~$\Delta$ ਵਿੱਚ ਆਉਂਦੇ ਅਗੇਤਰ ਹਨ, ਪਹੁੰਚ ਦਾ ਸੰਬੰਧ ਇਹ ਹੈ:
+\[
+R\sigma\sigma' \quad \text{ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ} \quad
+\sigma'=\sigma.n \quad \text{ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$ ਲਈ ਸੱਚ ਹੈ}
+\]
+ਅਤੇ
+\[
+V(p) = \Setabs{\sigma}{\sFmla{\True}{p}[\sigma] \in \Delta}.
+\]
+ਅਸੀਂ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $\sFmla{\True}{!A}[\sigma] \in
+\Delta$, ਤਾਂ $\mSat{M(\Delta)}{!A}[\sigma]$, ਅਤੇ ਜੇਕਰ
+$\sFmla{\False}{!A}[\sigma] \in \Delta$, ਤਾਂ
+$\mSat/{M(\Delta)}{!A}[\sigma]$।
+
+\begin{enumerate}
+  \item \indcase{!A}{p}{ਜੇਕਰ $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$,
+    ਤਾਂ $\sigma \in V(p)$ ਹੈ (ਫਲਨ~$V$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ), ਇਸ ਲਈ
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+    ਜੇਕਰ $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ
+    $\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$, ਕਿਉਂਕਿ ਨਹੀਂ ਤਾਂ ਸ਼ਾਖਾ ਬੰਦ ਹੁੰਦੀ। ਇਸ ਲਈ $\sigma \notin V(p)$, ਅਤੇ ਇਸ ਤੋਂ
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}
+  \item \indcase{!A}{\lnot !B}{\iftag{probNot}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਜੇਕਰ
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\mSat/{M(\Delta)}{!B}[\sigma]$, ਇਸ ਲਈ
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      ਜੇਕਰ $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\mSat{M(\Delta)}{!B}[\sigma]$, ਇਸ ਲਈ
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{!B \land !C}{\iftag{probAnd}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਜੇਕਰ
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ ਅਤੇ
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\mSat{M(\Delta)}{!B}[\sigma]$ ਅਤੇ
+      $\mSat{M(\Delta)}{!C}[\sigma]$। ਇਸ ਲਈ
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      ਜੇਕਰ $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ ਜਾਂ ਤਾਂ
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ ਜਾਂ
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਜਾਂ ਤਾਂ
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ ਜਾਂ
+      $\mSat/{M(\Delta)}{!B}[\sigma]$। ਇਸ ਲਈ
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਜੇਕਰ
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ ਜਾਂ ਤਾਂ
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ ਜਾਂ
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਜਾਂ ਤਾਂ
+      $\mSat{M(\Delta)}{!B}[\sigma]$ ਜਾਂ
+      $\mSat{M(\Delta)}{!C}[\sigma]$। ਇਸ ਲਈ
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      ਜੇਕਰ $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ ਅਤੇ
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ ਅਤੇ
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ ਦੋਵੇਂ ਮਿਲਦੇ ਹਨ। ਇਸ ਲਈ
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਜੇਕਰ
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ ਜਾਂ ਤਾਂ
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ ਜਾਂ
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਜਾਂ ਤਾਂ
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ ਜਾਂ
+      $\mSat{M(\Delta)}{!C}[\sigma]$। ਇਸ ਲਈ
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      ਜੇਕਰ $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ ਅਤੇ
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$ ਦੋਵੇਂ ਸੱਚ ਹਨ, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\mSat{M(\Delta)}{!B}[\sigma]$ ਅਤੇ
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ ਦੋਵੇਂ ਮਿਲਦੇ ਹਨ। ਇਸ ਲਈ
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{\Box !B}{\iftag{probBox}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਜੇਕਰ
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ, ਸ਼ਾਖਾ 'ਤੇ ਵਰਤੇ ਗਏ ਹਰੇਕ ਅਗੇਤਰ $\sigma.n$ ਲਈ
+      $\sFmla{\True}{!B}[\sigma.n] \in \Delta$, ਭਾਵ ਹਰੇਕ ਅਜਿਹੇ $\sigma'
+      \in P(\Delta)$ ਲਈ ਜਿਸ ਲਈ $R\sigma\sigma'$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਹਰੇਕ ਅਜਿਹੀ ਦੁਨੀਆ $\sigma'$ ਲਈ, ਜਿਸ ਲਈ $R\sigma\sigma'$ ਹੈ, $\mSat{M(\Delta)}{!B}[\sigma']$। ਇਸ ਲਈ
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      ਜੇਕਰ $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਗੇਤਰ $\sigma.n$ ਲਈ $\sFmla{\False}{!B}[\sigma.n] \in \Delta$, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\mSat/{M(\Delta)}{!B}[\sigma.n]$। ਕਿਉਂਕਿ $R\sigma(\sigma.n)$ ਹੈ, ਇਸ ਲਈ ਅਜਿਹੀ ਇੱਕ ਦੁਨੀਆ~$\sigma'$ ਹੈ ਜਿਸ ਲਈ
+      $\mSat/{M(\Delta)}{!B}[\sigma']$। ਇਸ ਲਈ
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।}{ਜੇਕਰ
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਗੇਤਰ
+      $\sigma.n$ ਲਈ $\sFmla{\True}{!B}[\sigma.n] \in \Delta$, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+      $\mSat{M(\Delta)}{!B}[\sigma.n]$। ਕਿਉਂਕਿ $R\sigma(\sigma.n)$ ਹੈ, ਇਸ ਲਈ ਅਜਿਹੀ ਇੱਕ ਦੁਨੀਆ~$\sigma'$ ਹੈ ਜਿਸ ਲਈ
+      $\mSat{M(\Delta)}{!B}[\sigma']$। ਇਸ ਲਈ
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      ਜੇਕਰ $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, ਤਾਂ, ਕਿਉਂਕਿ ਸ਼ਾਖਾ ਪੂਰੀ ਬਣ ਚੁੱਕੀ ਹੈ, ਸ਼ਾਖਾ 'ਤੇ ਵਰਤੇ ਗਏ ਹਰੇਕ ਅਗੇਤਰ $\sigma.n$ ਲਈ $\sFmla{\False}{!B}[\sigma.n] \in \Delta$, ਭਾਵ ਹਰੇਕ ਅਜਿਹੇ
+      $\sigma' \in P(\Delta)$ ਲਈ ਜਿਸ ਲਈ $R\sigma\sigma'$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਹਰੇਕ ਅਜਿਹੀ ਦੁਨੀਆ $\sigma'$ ਲਈ, ਜਿਸ ਲਈ $R\sigma\sigma'$ ਹੈ, $\mSat/{M(\Delta)}{!B}[\sigma']$। ਇਸ ਲਈ
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+\end{enumerate}
+ਕਿਉਂਕਿ $\Gamma \subseteq \Delta$, ਇਸ ਲਈ $\mSat{M(\Delta)}{\Gamma}$।
+\end{proof}
+
+\begin{prob}
+\olref[nml][tab][cpl]{thm:tableau-completeness} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-completeness}
+ਜੇਕਰ $\Gamma \Entails !A$, ਤਾਂ $\Gamma \Proves !A$।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:weak-completeness}
+ਜੇਕਰ ਫ਼ਾਰਮੂਲਾ $!A$ ਹਰੇਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ $\Proves !A$।
+\end{cor}
+
+\end{document}

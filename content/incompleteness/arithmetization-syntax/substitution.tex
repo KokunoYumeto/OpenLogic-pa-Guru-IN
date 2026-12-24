@@ -1,0 +1,47 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{art}{sub}
+\olsection{ਥਾਂ ਰੱਖਣਾ}
+
+ਯਾਦ ਕਰੋ ਕਿ ਥਾਂ ਰੱਖਣ ਦੀ ਸੰਕਿਰਿਆ ਵਿੱਚ ਇੱਕ !![obl]{formula}~$!A$ ਅੰਦਰ !![obl]{variable}~$u$ ਦੀ ਹਰੇਕ ਮੁਕਤ ਥਾਂ 'ਤੇ ਪਦ~$t$ ਰੱਖਦੇ ਹਾਂ। ਇਸਨੂੰ $\Subst{!A}{t}{u}$ ਲਿਖਦੇ ਹਾਂ। ਜਦੋਂ ਅਸੀਂ ਇਹ ਸੰਕਿਰਿਆ !![obl]{variable}s, !![obl]{formula}s ਅਤੇ ਪਦਾਂ ਦੀਆਂ ਗੋਡਲ ਸੰਖਿਆਵਾਂ ਉੱਤੇ ਕਰਦੇ ਹਾਂ, ਤਾਂ ਇਹ ਮੁੱਢਲੀ ਰਿਕਰਸਿਵ ਸੰਕਿਰਿਆ ਹੈ।
+
+\begin{prop}\ollabel{prop:subst-primrec}
+ਅਜਿਹਾ ਇੱਕ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਫਲਨ $\fn{Subst}(x, y, z)$ ਹੈ ਜਿਸਦਾ ਇਹ ਗੁਣ ਹੈ:
+\[
+\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+\]
+\end{prop}
+
+\begin{proof}
+ਫਿਰ ਅਸੀਂ ਫਲਨ $\fn{hSubst}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਦੇ ਸਕਦੇ ਹਾਂ:
+\begin{multline*}
+\begin{aligned}
+\fn{hSubst}(x, y, z, 0) & = \emptyseq \\
+\fn{hSubst}(x, y, z, i+1) & =
+\end{aligned}\\
+\begin{cases}
+\fn{hSubst}(x, y, z, i) \concat y & \text{ਜੇਕਰ $\fn{FreeOcc}(x, z, i)$} \\
+\fn{append}(\fn{hSubst}(x, y, z, i), (x)_{i}) & \text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ।}
+\end{cases}
+\end{multline*}
+ਹੁਣ ਅਸੀਂ $\fn{Subst}(x, y, z)$ ਦੀ ਪਰਿਭਾਸ਼ਾ $\fn{hSubst}(x, y, z, \len{x})$ ਵਜੋਂ ਦੇ ਸਕਦੇ ਹਾਂ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:free-for}
+ਸੰਬੰਧ $\fn{FreeFor}(x, y, z)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ। ਇਹ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਗੋਡਲ ਸੰਖਿਆ~$y$ ਵਾਲਾ ਪਦ, ਗੋਡਲ ਸੰਖਿਆ~$x$ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਵਿੱਚ, ਗੋਡਲ ਸੰਖਿਆ~$z$ ਵਾਲੇ ਚਲ ਦੇ ਲਈ !!{free for} ਹੈ।
+\end{prop}
+
+\begin{proof} ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ। \end{proof}
+
+\begin{prob}
+\olref[inc][art][sub]{prop:free-for} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,122 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: systems-distinct
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{prf}{dis}
+
+\olsection{ਪ੍ਰਣਾਲੀਆਂ ਦਾ ਫ਼ਰਕ ਕਿਵੇਂ ਸਿੱਧ ਕਰੀਏ}
+
+\olref[prs]{sec} ਵਿੱਚ ਅਸੀਂ ਦੇਖਿਆ ਸੀ ਕਿ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀਆਂ ਦੋ ਪ੍ਰਣਾਲੀਆਂ ਅਸਲ ਵਿੱਚ ਇੱਕੋ ਪ੍ਰਣਾਲੀ ਹਨ, ਇਹ ਕਿਵੇਂ ਸਿੱਧ ਕਰੀਏ। \olref[snd]{thm:soundness} ਦੀ ਮਦਦ ਨਾਲ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀਆਂ ਦੋ ਪ੍ਰਣਾਲੀਆਂ $\Sigma$ ਅਤੇ $\Sigma'$ ਵੱਖ-ਵੱਖ ਹਨ। ਇਸ ਲਈ ਅਸੀਂ ਅਜਿਹਾ !!{formula}~$!A$ ਲੱਭਦੇ ਹਾਂ ਜਿਸ ਲਈ $\Sigma' \Proves !A$ ਹੋਵੇ ਪਰ ਜੋ~$\Sigma$ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਨਾ ਹੋਵੇ।
+
+\begin{prop}
+  $\Log{KD} \subsetneq \Log{KT}$।
+\end{prop}
+
+\begin{proof} ਬਣਾਵਟ ਦੇ ਪੱਖੋਂ ਇਹ ਉਸੇ ਤੱਥ ਦਾ ਰੂਪ ਹੈ ਜੋ ਅਰਥ ਦੇ ਪੱਖੋਂ ਇਉਂ ਹੈ: ਹਰੇਕ ਨਿੱਜਵਾਚਕ ਸੰਬੰਧ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\Log{KD} \subseteq
+  \Log{KT}$, ਸਾਨੂੰ ਦੇਖਣਾ ਹੈ ਕਿ ਜੇਕਰ $\Log{KD} \Proves !B$, ਤਾਂ $\Log{KT} \Proves !B$। ਇਹ $\Log{KT} \Proves
+  \Log{D}$ ਤੋਂ ਮਿਲਦਾ ਹੈ, ਜਿਵੇਂ \olref[prs]{prop:S5facts}\olref[prs]{prop:S5facts-KT-D} ਵਿੱਚ ਦਿਖਾਇਆ ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਉਪ-ਸਮੂਹ ਤਾਂ ਹੈ ਪਰ ਬਰਾਬਰੀ ਨਹੀਂ, ਭਰੋਸੇਯੋਗਤਾ (\olref[snd]{thm:soundness}) ਤੋਂ ਇੰਨਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਅਸੀਂ \Log{KD} ਦਾ ਅਜਿਹਾ ਮਾਡਲ ਦਿਖਾ ਦੇਈਏ ਜਿਸ ਵਿੱਚ \Ax{T}, ਭਾਵ $\Box p \lif p$, ਸੱਚ ਨਾ ਹੋਵੇ (ਇਹ ਸੌਖਾ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ), ਕਿਉਂਕਿ ਫਿਰ ਭਰੋਸੇਯੋਗਤਾ ਤੋਂ $\Log{KD}
+  \Proves/ \Box p \lif p$।
+\end{proof}
+
+\begin{prop}
+  $\Log{KB} \neq \Log{K4}$।
+\end{prop}
+
+\begin{proof}
+  ਅਸੀਂ ਇੱਕ ਸਮਮਿਤਈ ਮਾਡਲ ਬਣਾਉਂਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ \Ax{4} ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਨਮੂਨਾ ਸੱਚ ਨਹੀਂ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਨਮੂਨਾ \Log{K4} ਵਿੱਚ !!{derivable} ਹੈ ਪਰ \Log{KB} ਵਿੱਚ ਨਹੀਂ, ਇਸ ਲਈ $\Log{K4} \nsubseteq \Log{KB}$। \olref{fig:Bnot4} ਦਾ ਸਮਮਿਤਈ ਮਾਡਲ $\mModel{M}$ ਦੇਖੋ। ਕਿਉਂਕਿ ਮਾਡਲ ਸਮਮਿਤਈ ਹੈ, ਇਸ ਲਈ \Ax{K} ਅਤੇ~\Ax{B} ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹਨ (ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ \olref[syn][sch]{prop:Kvalid} ਅਤੇ \olref[frd][acc]{thm:soundschemas} ਤੋਂ)। ਪਰ $\mSat/{M}{\Box p \lif \Box\Box p}[w_1]$।
+\end{proof}
+
+\begin{figure}[htpb]
+  \centering
+\begin{tikzpicture}[modal]
+    \node[world] (w1) [label=above:\mFalse{p},
+    label={below:$\mSat{{}}{\Box p}$\\ $\mSat/{{}}{\Box\Box p}$}] {$w_1$}; 
+    \node[world] (w2) [label=above:\mTrue{p},
+      label=below:$\mSat/{{}}{\Box p}$, right=of w1]{$w_2$}; 
+    \draw[->, bend left] (w1) to (w2); 
+    \draw[->, bend left] (w2) to (w1); 
+  \end{tikzpicture}
+  \caption{ਇੱਕ ਸਮਮਿਤਈ ਮਾਡਲ ਜਿਸ ਵਿੱਚ \Ax{4} ਦਾ ਇੱਕ ਨਮੂਨਾ ਸੱਚ ਨਹੀਂ ਹੈ।}
+  \ollabel{fig:Bnot4}
+\end{figure}
+
+\begin{thm}\ollabel{thm:KTBnot45}
+  $\Log{KTB} \Proves/ \Log{4}$ ਅਤੇ $\Log{KTB} \Proves/ \Log{5}$।
+\end{thm}
+
+\begin{proof}
+  \olref[frd][acc]{thm:soundschemas} ਤੋਂ ਸਾਨੂੰ ਪਤਾ ਹੈ ਕਿ \Ax{T} ਅਤੇ \Ax{B} ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹਰੇਕ ਨਿੱਜਵਾਚਕ ਸਮਮਿਤਈ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹਨ (ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ)। ਇਸ ਲਈ ਭਰੋਸੇਯੋਗਤਾ ਤੋਂ ਇੰਨਾ ਕਾਫ਼ੀ ਹੈ ਕਿ ਅਸੀਂ ਅਜਿਹਾ ਨਿੱਜਵਾਚਕ ਸਮਮਿਤਈ ਮਾਡਲ ਲੱਭੀਏ ਜਿਸਦੀ ਇੱਕ ਦੁਨੀਆ ਵਿੱਚ~\Ax{4} ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਨਮੂਨਾ ਝੂਠ ਹੋਵੇ, ਅਤੇ~\Ax{5} ਲਈ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਕਰੀਏ। ਦੋਹਾਂ ਦਾਅਵਿਆਂ ਲਈ ਅਸੀਂ ਇੱਕੋ ਮਾਡਲ ਵਰਤਦੇ ਹਾਂ। \olref{fig:KTBnot45} ਵਿਚਲਾ ਸਮਮਿਤਈ, ਨਿੱਜਵਾਚਕ ਮਾਡਲ ਦੇਖੋ। ਤਾਂ $\mSat/{M}{\Box p \to \Box \Box
+    p}[w_1]$, ਇਸ ਲਈ \Ax{4} ਦੁਨੀਆ $w_1$ ਵਿੱਚ ਝੂਠ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ, $\mSat/{M}{\Diamond
+    \lnot p \lif \Box \Diamond \lnot p}[w_2]$, ਇਸ ਲਈ $!A = \lnot p$ ਵਾਲਾ~\Ax{5} ਦਾ ਨਮੂਨਾ ਦੁਨੀਆ~$w_2$ ਵਿੱਚ ਝੂਠ ਹੈ।
+\end{proof}
+
+\begin{figure}[htpb]
+  \centering
+\begin{tikzpicture}[modal]
+    \node[world] (w1) [label={right:\mTrue{p}},
+      label={below: $\mSat{{}}{\Box p}$\\
+        $\mSat/{{}}{\Box\Box p}$\\
+        $\mSat/{{}}{\Diamond\lnot p}$}] {$w_1$};
+    \draw[reflexive above] (w1) to (w1);
+    \node[world] (w2) [label={right:\mTrue{p}}, label={below:
+        $\mSat{{}}{\Diamond\lnot p}$\\
+        $\mSat/{{}}{\Box\Diamond\lnot p}$}, right=of w1] {$w_2$} ;
+    \draw[reflexive above] (w2) to (w2);
+    \node[world] (w3) [label={right:\mFalse{p}},right=of w2] {$w_3$};
+    \draw[reflexive above] (w3) to (w3);
+    \draw[->, bend left] (w1) to (w2);  
+    \draw[->, bend left] (w2) to (w3);  
+    \draw[->, bend left] (w3) to (w2);  
+    \draw[->, bend left] (w2) to (w1);  
+  \end{tikzpicture}
+  \caption{\olref{thm:KTBnot45} ਲਈ ਮਾਡਲ।}
+  \ollabel{fig:KTBnot45}
+\end{figure}
+
+\begin{thm}\ollabel{thm:KD5not4}
+  $\Log{KD5} \neq \Log{KT4} = \Log{S4}$।
+\end{thm}
+
+\begin{proof}
+  \olref[frd][acc]{thm:soundschemas} ਤੋਂ ਸਾਨੂੰ ਪਤਾ ਹੈ ਕਿ \Ax{D} ਅਤੇ~\Ax{5} ਦੇ ਸਾਰੇ ਨਮੂਨੇ ਹਰੇਕ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲੇ ਯੂਕਲਿਡੀ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹਨ। ਇਸ ਲਈ ਅਜਿਹਾ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਯੂਕਲਿਡੀ ਮਾਡਲ ਲੱਭਣਾ ਕਾਫ਼ੀ ਹੈ ਜਿਸਦੀ ਇੱਕ ਦੁਨੀਆ ਵਿੱਚ~\Ax{4} ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਨਮੂਨਾ ਝੂਠ ਹੋਵੇ। \olref{fig:KD5not4} ਦਾ ਮਾਡਲ ਦੇਖੋ ਅਤੇ ਧਿਆਨ ਦਿਓ ਕਿ $\mSat/{M}{\Box p
+  \lif \Box\Box p}[w_1]$।
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+\begin{tikzpicture}[modal]
+    \node[world] (w2) [label=north west:\mTrue{p}]{$w_2$} ;
+    \draw[reflexive left] (w2) to (w2);
+    \node[world] (w1) [label=right:\mFalse{p},
+      label=below:{$\mSat{{}}{\Box p}, \mSat/{{}}{\Box\Box p}$},
+      below right=of w2]{$w_1$};
+    \node[world] (w3) [label=north east:\mTrue{p}, above right=of w1]{$w_3$} ;
+    \draw[reflexive right] (w3) to (w3);
+    \node[world] (w4) [label=right:\mFalse{p},above right=of w2]{$w_4$};
+    \draw[reflexive above] (w4) to (w4);
+    \draw[->] (w1) to (w2);  
+    \draw[->] (w1) to (w3);  
+    \draw[->, bend left=15] (w2) to (w3);
+    \draw[->, bend left=15] (w3) to (w2);  
+    \draw[->, bend left=15] (w2) to (w4);
+    \draw[->, bend left=15] (w4) to (w2);  
+    \draw[->, bend left=15] (w3) to (w4);
+    \draw[->, bend left=15] (w4) to (w3);  
+  \end{tikzpicture}
+  \caption{\olref{thm:KD5not4} ਲਈ ਮਾਡਲ।}
+  \ollabel{fig:KD5not4}
+\end{figure}
+
+\begin{prob}
+  $3$ ਦੁਨੀਆਵਾਂ ਵਾਲਾ ਮਾਡਲ ਵਰਤ ਕੇ \olref[nml][prf][dis]{thm:KD5not4} ਦਾ ਇੱਕ ਹੋਰ ਸਬੂਤ ਦਿਓ।
+\end{prob}
+
+\begin{prob}
+  ਸਿਰਫ਼ ਇੱਕ ਅਜਿਹਾ ਨਿੱਜਵਾਚਕ ਅਤੇ ਸਕਰਮਕ ਮਾਡਲ ਦਿਓ ਜੋ ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਦਿਖਾਏ: $\Log{KT4} \Proves/ \Ax{B}$ ਅਤੇ $\Log{KT4} \Proves/ \Ax{5}$।
+\end{prob}
+
+\end{document}

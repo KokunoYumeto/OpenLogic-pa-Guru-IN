@@ -1,0 +1,223 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: unary-numbers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{tur}{mac}{una}
+\olsection{ਸੰਖਿਆਵਾਂ ਨੂੰ ਲਕੀਰਾਂ ਨਾਲ ਲਿਖਣਾ}
+
+\begin{explain}
+ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਆਪਣੀ ਟੇਪ 'ਤੇ ਲਿਖੇ ਚਿੰਨ੍ਹਾਂ ਦੇ ਅਨੁਕ੍ਰਮਾਂ 'ਤੇ ਕੰਮ ਕਰਦੀਆਂ ਹਨ। ਮਸ਼ੀਨ ਕਿਹੜੀ
+ਵਰਣਮਾਲਾ ਵਰਤਦੀ ਹੈ, ਇਸ 'ਤੇ ਨਿਰਭਰ ਹੈ ਕਿ ਇਹ ਅਨੁਕ੍ਰਮ ਕਿਹੜੇ-ਕਿਹੜੇ ਇਨਪੁੱਟ ਅਤੇ ਆਊਟਪੁੱਟ ਦਰਸਾ ਸਕਦੇ ਹਨ।
+ਬੇਸ਼ੱਕ ਸਾਡੀ ਖ਼ਾਸ ਦਿਲਚਸਪੀ ਉਹਨਾਂ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਵਿੱਚ ਹੈ ਜੋ \emph{ਅੰਕਗਣਿਤ ਦੇ} (arithmetical)
+ਫਲਨ ਕੰਪਿਊਟ ਕਰਦੀਆਂ ਹਨ, ਭਾਵ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦੇ ਫਲਨ। ਧਨਾਤਮਕ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਨੂੰ ਦਰਸਾਉਣ
+ਦਾ ਇੱਕ ਸੌਖਾ ਢੰਗ ਹੈ ਉਹਨਾਂ ਨੂੰ ਇੱਕੋ ਚਿੰਨ੍ਹ~$\TMstroke$ ਦੀਆਂ ਲੜੀਆਂ ਦੇ ਕੋਡ ਵਿੱਚ ਬਦਲਣਾ।
+ਜੇ $n \in \Nat$, ਤਾਂ $\TMstroke^n$ ਨੂੰ ਖਾਲੀ ਅਨੁਕ੍ਰਮ ਮੰਨੋ ਜਦੋਂ $n = 0$ ਹੋਵੇ, ਅਤੇ
+ਨਹੀਂ ਤਾਂ ਚਿੰਨ੍ਹ $\TMstroke$ ਦੀਆਂ ਪੂਰੀਆਂ $n$ ਲਕੀਰਾਂ ਦਾ ਅਨੁਕ੍ਰਮ।
+\end{explain}
+
+\begin{defn}[ਹਿਸਾਬ]
+ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M$ ਫਲਨ $f\colon \Nat^k \to \Nat$ ਨੂੰ \emph{ਕੰਪਿਊਟ ਕਰਦੀ ਹੈ} (computes)
+ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਮਸ਼ੀਨ~$M$ ਹੇਠਲੇ ਇਨਪੁੱਟ 'ਤੇ ਰੁਕੇ:
+\[
+\TMstroke^{n_1} \TMblank \TMstroke^{n_2} \TMblank \dots \TMblank \TMstroke^{n_k}
+\]
+ਅਤੇ ਰੁਕਣ ਵੇਲੇ ਆਊਟਪੁੱਟ $\TMstroke^{f(n_1, \dots, n_k)}$ ਹੋਵੇ।
+\end{defn}
+
+\begin{prob}
+  ਪਰਿਭਾਸ਼ਾ ਦਿਓ ਕਿ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M$ ਫਲਨ $f\colon \Nat^k \to \Nat^m$ ਨੂੰ ਕਦੋਂ ਕੰਪਿਊਟ ਕਰਦੀ ਹੈ।
+\end{prob}
+
+\begin{ex}\ollabel{ex:adder}
+\emph{ਜੋੜ:}
+ਆਓ, ਫਲਨ $f(n,m) = n + m$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਬਣਾਈਏ। ਇਸ ਲਈ ਸਾਨੂੰ ਅਜਿਹੀ ਮਸ਼ੀਨ
+ਚਾਹੀਦੀ ਹੈ ਜਿਸਦੀ ਟੇਪ 'ਤੇ ਸ਼ੁਰੂ ਵਿੱਚ ਚਿੰਨ੍ਹ $\TMstroke$ ਦੀਆਂ ਦੋ ਕਤਾਰਾਂ ਹੋਣ, ਇੱਕ ਦੀ ਲੰਬਾਈ $n$
+ਅਤੇ ਦੂਜੀ ਦੀ~$m$, ਅਤੇ ਜਦੋਂ ਮਸ਼ੀਨ ਰੁਕੇ ਤਾਂ ਚਿੰਨ੍ਹ $\TMstroke$ ਦੀਆਂ $n+m$ ਲਕੀਰਾਂ ਦੀ ਇੱਕੋ ਕਤਾਰ
+ਹੋਵੇ। ਇਨਪੁੱਟ ਵਿੱਚ~$\TMstroke$ ਦੀਆਂ ਦੋਹਾਂ ਕਤਾਰਾਂ ਵਿਚਕਾਰ ਇੱਕ~$\TMblank$ ਹੈ। ਸੋ ਇੱਕ ਤਰੀਕਾ ਇਹ
+ਹੋਵੇਗਾ ਕਿ ਜਿਸ ਖ਼ਾਨੇ ਵਿੱਚ $\TMblank$ ਹੈ ਉੱਥੇ ਇੱਕ ਲਕੀਰ ਲਿਖ ਦੇਈਏ, ਅਤੇ ਆਖ਼ਰੀ~$\TMstroke$ ਮਿਟਾ ਦੇਈਏ।
+\begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]
+\caption{ਫਲਨ $f(x,y) = x+y$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ}
+\ollabel{fig:adder}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+\olref[tur][mac][una]{ex:adder} ਵਾਲੀ ਮਸ਼ੀਨ ਨੂੰ ਇਨਪੁੱਟ~$\tuple{3,2}$ 'ਤੇ ਚਲਾ ਕੇ ਉਸਦੀਆਂ ਪੂਰੀਆਂ
+ਹਾਲਤਾਂ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਲਿਖੋ। ਜੇਕਰ ਮਸ਼ੀਨ $0+0$ ਕੰਪਿਊਟ ਕਰੇ, ਤਾਂ ਕੀ ਹੁੰਦਾ ਹੈ?
+\end{prob}
+
+\begin{explain}
+\olref[rep]{ex:doubler} ਵਿੱਚ ਅਸੀਂ ਇੱਕ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਦੀ ਉਦਾਹਰਣ ਦਿੱਤੀ ਸੀ ਜੋ ਇਨਪੁੱਟ ਵਜੋਂ
+ਚਿੰਨ੍ਹ~$\TMstroke$ ਦੀਆਂ ਲਕੀਰਾਂ ਦਾ ਅਨੁਕ੍ਰਮ ਲੈਂਦੀ ਹੈ ਅਤੇ ਰੁਕਣ ਵੇਲੇ ਟੇਪ 'ਤੇ ਚਿੰਨ੍ਹ~$\TMstroke$
+ਦੀਆਂ ਦੁੱਗਣੀਆਂ ਲਕੀਰਾਂ ਦਾ ਅਨੁਕ੍ਰਮ ਛੱਡਦੀ ਹੈ। ਇਹ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਹੈ।
+ਪਰ ਆਊਟਪੁੱਟ ਵਿੱਚ~$\TMstroke$ ਦੀ ਦੁੱਗਣੀ ਕਤਾਰ ਤੋਂ ਖੱਬੇ ਪਾਸੇ $\TMblank$ ਚਿੰਨ੍ਹ ਹਨ। ਇਸ ਕਰਕੇ ਮਸ਼ੀਨ
+ਅਸਲ ਵਿੱਚ ਫਲਨ $f(x) = 2x$ ਨੂੰ ਕੰਪਿਊਟ ਨਹੀਂ ਕਰਦੀ, ਭਾਵੇਂ ਤੁਸੀਂ ਸ਼ਾਇਦ ਮੰਨ ਲਿਆ ਹੋਵੇ ਕਿ ਕਰਦੀ ਹੈ।
+ਅਸੀਂ ਇਸਨੂੰ ਠੀਕ ਕਰਨ ਦੇ ਦੋ ਤਰੀਕੇ ਦੱਸਾਂਗੇ।
+\end{explain}
+
+\begin{ex}
+\olref{fig:doubler-disc} ਵਾਲੀ ਮਸ਼ੀਨ ਫਲਨ $f(x) =
+2x$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਦੀ ਹੈ। \olref[rep]{ex:doubler} ਵਾਲੀ ਮਸ਼ੀਨ ਇਨਪੁੱਟ ਨੂੰ ਮਿਟਾ ਕੇ ਉਸਦੇ ਹਰੇਕ
+$\TMstroke$ ਬਦਲੇ ਟੇਪ ਦੇ ਸੱਜੇ ਸਿਰੇ ਵੱਲ ਦੋ $\TMstroke$ ਲਿਖਦੀ ਸੀ। ਉਸਦੀ ਥਾਂ ਇਹ ਮਸ਼ੀਨ ਇਨਪੁੱਟ ਦੇ
+ਹਰੇਕ~$\TMstroke$ ਬਦਲੇ ਸੱਜੇ ਪਾਸੇ ਸਿਰਫ਼ ਇੱਕ~$\TMstroke$ ਜੋੜਦੀ ਹੈ। ਮਸ਼ੀਨ ਨੂੰ ਪਤਾ ਹੋਣਾ ਚਾਹੀਦਾ
+ਹੈ ਕਿ ਇਨਪੁੱਟ ਕਿੱਥੇ ਮੁੱਕਦਾ ਹੈ। ਇਸ ਲਈ ਉਹ ਇਨਪੁੱਟ ਅਤੇ ਨਵੀਆਂ ਲਕੀਰਾਂ ਵਿਚਕਾਰ ਇੱਕ~$\TMblank$
+ਛੱਡ ਦਿੰਦੀ ਹੈ ਅਤੇ ਐਨ ਅਖ਼ੀਰ ਵਿੱਚ ਉਸਦੀ ਥਾਂ ਇੱਕ~$\TMstroke$ ਲਿਖ ਦਿੰਦੀ ਹੈ। ਅਤੇ ਸਾਨੂੰ ਇਹ ਵੀ
+``ਯਾਦ'' ਰੱਖਣਾ ਪੈਂਦਾ ਹੈ ਕਿ ਅਸੀਂ ਇਨਪੁੱਟ ਵਿੱਚ ਕਿੱਥੇ ਹਾਂ, ਇਸ ਲਈ ਅਸੀਂ ਇਨਪੁੱਟ ਦੀ ਕਤਾਰ ਵਿੱਚ ਇੱਕ~$\TMstroke$ ਦੀ ਥਾਂ ਥੋੜ੍ਹੇ ਚਿਰ ਲਈ~$\TMblank$ ਲਿਖ ਦਿੰਦੇ ਹਾਂ।
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (0)              {$q_0$};
+  \node[state]         (1) [above of=0] {$q_1$};
+  \node[state]         (2) [above of=1] {$q_2$};
+  \node[state]         (3) [right of=2] {$q_3$};
+  \node[state]         (4) [below of=3] {$q_4$};
+  \node[state]         (5) [below of=4] {$q_5$};
+  \node[state]         (6) [above right of=4] {$q_6$};
+  \node[state]         (7) [below of=6] {$q_7$};
+  \node[state]         (8) [below of=7] {$q_8$};
+
+  \path (0) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (1)
+    (1) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (1)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (3)
+        edge node[left] {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (4)
+    (4) edge        node[left] {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (0)
+    (4) edge      node[sloped] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (6)
+    (6) edge              node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (7)
+    (7) edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (7)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (8)
+    (8) edge [loop right] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (8);
+    \end{tikzpicture}
+\]
+\caption{ਫਲਨ $f(x) = 2x$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ}
+\ollabel{fig:doubler-disc}
+\end{figure}
+\end{ex}
+
+\begin{ex}\ollabel{ex:mover}
+ਫਲਨ $f(x) = 2x$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਨ ਦਾ ਦੂਜਾ ਤਰੀਕਾ ਹੈ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਪਹਿਲੀ ਮਸ਼ੀਨ ਨੂੰ ਰੱਖਣਾ,
+ਪਰ ਅੰਤ ਵਿੱਚ ਕੁਝ ਅਵਸਥਾਵਾਂ ਅਤੇ ਹਦਾਇਤਾਂ ਜੋੜ ਦੇਣੀਆਂ। ਇਹ ਲਕੀਰਾਂ ਦੀ ਦੁੱਗਣੀ ਕਤਾਰ ਨੂੰ ਟੇਪ ਦੇ ਖੱਬੇ
+ਸਿਰੇ ਵੱਲ ਖਿਸਕਾ ਦਿੰਦੀਆਂ ਹਨ। \olref{fig:mover} ਵਾਲੀ ਮਸ਼ੀਨ ਸਿਰਫ਼ ਇਹੀ ਆਖ਼ਰੀ ਕੰਮ ਕਰਦੀ ਹੈ।
+ਇਸਨੂੰ ਅਜਿਹੀ ਟੇਪ 'ਤੇ ਚਲਾਓ ਜਿਸ ਵਿੱਚ ਪਹਿਲਾਂ~$\TMblank$ ਦੀ ਕਤਾਰ ਅਤੇ ਫਿਰ~$\TMstroke$ ਦੀ ਕਤਾਰ ਹੋਵੇ
+(ਅਤੇ ਹੈੱਡ~$\TMblank$ ਦੀ ਕਤਾਰ ਵਿੱਚ ਕਿਤੇ ਵੀ ਹੋਵੇ), ਤਾਂ ਇਹ $\TMstroke$ ਦੀਆਂ ਲਕੀਰਾਂ ਇੱਕ-ਇੱਕ ਕਰਕੇ
+ਮਿਟਾਉਂਦੀ ਹੈ ਅਤੇ ਟੇਪ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਲਿਖ ਦਿੰਦੀ ਹੈ। ਇਹ ਜਾਣਨ ਲਈ ਕਿ ਕੰਮ ਕਦੋਂ ਮੁੱਕਿਆ, ਮਸ਼ੀਨ ਪਹਿਲਾਂ
+$\TMstroke$ ਦੀ ਕਤਾਰ ਦੇ ਅੰਤ 'ਤੇ~$\TMendtape$ ਚਿੰਨ੍ਹ ਲਾ ਦਿੰਦੀ ਹੈ, ਜਿਸਨੂੰ ਅਖ਼ੀਰ ਵਿੱਚ ਮਿਟਾ ਦਿੰਦੀ ਹੈ।
+ਅਸੀਂ ਅਵਸਥਾਵਾਂ ਦੇ ਨੰਬਰ~$q_6$ ਤੋਂ ਸ਼ੁਰੂ ਕੀਤੇ ਹਨ ਤਾਂ ਜੋ ਇਹਨਾਂ ਨੂੰ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਨਾਲ ਜੋੜ
+ਸਕੀਏ। ਤੁਹਾਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਹੋਰ ਹਦਾਇਤ $\delta(q_0,
+\TMblank) = \tuple{q_6,\TMblank,\TMstay}$ ਚਾਹੀਦੀ ਹੈ, ਭਾਵ~$q_0$ ਤੋਂ~$q_6$ ਤੱਕ ਇੱਕ ਤੀਰ,
+ਜਿਸ 'ਤੇ~$\TMtrans{\TMblank}{\TMblank}{\TMstay}$ ਲਿਖਿਆ ਹੋਵੇ। (ਇੱਕ ਬਾਰੀਕ ਜਿਹੀ ਔਕੜ ਹੈ:
+ਇਸ ਤਰ੍ਹਾਂ ਬਣੀ ਮਸ਼ੀਨ ਇਨਪੁੱਟ~$x=0$ ਲਈ ਕੰਮ ਨਹੀਂ ਕਰਦੀ। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।)
+\begin{figure}
+\[
+  \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                      semithick]
+    \tikzstyle{every state}=[fill=none,draw=black,text=black]
+    \node[initial,state] (6)              {$q_6$};
+    \node[state]         (7) [right of=6] {$q_7$};
+    \node[state]         (8) [right of=7] {$q_8$};
+    \node[state]         (9) [below of=8] {$q_9$};
+    \node[state]         (10) [left of=9] {$q_{10}$};
+    \node[state]         (11) [left of=10]  {$q_{11}$};
+    \node[state]         (12) [below of=11]  {$q_{12}$};
+    \node[state]         (13) [right of=12] {$q_{13}$};
+    \node[state]         (14) [right of=13] {$q_{14}$};
+    \path
+    (6)  edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+    (7)  edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+         edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+    (8)  edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+         edge node {\TMtrans{\TMblank}{\TMendtape}{\TMleft}} (9)
+    (9)  edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (9)
+         edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (10)
+    (10) edge node[above] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (11) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (11)
+         edge node[left] {\begin{tabular}{@{}l@{}}
+          \TMtrans{\TMendtape}{\TMendtape}{\TMright}\\
+          \TMtrans{\TMstroke}{\TMstroke}{\TMright}
+         \end{tabular}} (12)
+    (12) edge node[] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (13)
+    (13) edge [loop below] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (13)
+         edge node[sloped] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (13) edge node {\TMtrans{\TMendtape}{\TMblank}{\TMstay}} (14);
+  \end{tikzpicture}
+  \]
+  \caption{ਚਿੰਨ੍ਹ $\TMstroke$ ਦੀਆਂ ਲਕੀਰਾਂ ਦੀ ਕਤਾਰ ਨੂੰ ਖੱਬੇ ਵੱਲ ਖਿਸਕਾਉਣਾ}
+  \ollabel{fig:mover}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+\olref[tur][mac][una]{ex:mover} ਵਿੱਚ ਅਸੀਂ ਇੱਕ ਮਸ਼ੀਨ ਬਿਆਨ ਕੀਤੀ ਸੀ ਜੋ
+\olref[tur][mac][rep]{ex:doubler} ਦੀ ਦੁੱਗਣਾ ਕਰਨ ਵਾਲੀ ਮਸ਼ੀਨ ਅਤੇ
+\olref[tur][mac][una]{fig:mover} ਦੀ ਖਿਸਕਾਉਣ ਵਾਲੀ ਮਸ਼ੀਨ ਨੂੰ ਜੋੜ ਕੇ ਬਣੀ ਹੈ।
+ਜੇਕਰ ਤੁਸੀਂ ਇਸ ਸਾਂਝੀ ਮਸ਼ੀਨ ਨੂੰ ਇਨਪੁੱਟ~$x=0$ 'ਤੇ, ਭਾਵ ਖਾਲੀ ਟੇਪ 'ਤੇ, ਚਲਾਓ ਤਾਂ ਕੀ ਹੁੰਦਾ ਹੈ?
+ਤੁਸੀਂ ਮਸ਼ੀਨ ਨੂੰ ਕਿਵੇਂ ਠੀਕ ਕਰੋਗੇ ਤਾਂ ਜੋ ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਉਹ ਆਊਟਪੁੱਟ~$2x=0$ ਨਾਲ ਰੁਕੇ?
+(ਇੱਕ ਅਵਸਥਾ ਅਤੇ ਅਗਲੇ ਕਦਮ ਦੀ ਇੱਕ ਹਦਾਇਤ ਜੋੜਨ ਨਾਲ ਇਹ ਕੰਮ ਹੋ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ।)
+\end{prob}
+
+\begin{prob}
+\emph{ਘਟਾਓ:} ਅਜਿਹੀ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਬਣਾਓ ਜਿਸਨੂੰ ਇਨਪੁੱਟ ਵਜੋਂ ਲਕੀਰਾਂ ਦੀਆਂ ਦੋ ਗ਼ੈਰ-ਖਾਲੀ ਲੜੀਆਂ
+ਮਿਲਣ ਅਤੇ ਉਹ ਫਲਨ $f(n,m) = n - m$ ਕੰਪਿਊਟ ਕਰੇ। ਲੜੀਆਂ ਦੀ ਲੰਬਾਈ $n$ ਅਤੇ~$m$ ਹੈ, ਜਿੱਥੇ $n >
+m$ ਹੈ।
+\end{prob}
+
+\begin{prob}
+\emph{ਬਰਾਬਰੀ:} ਹੇਠਲਾ ਫਲਨ ਕੰਪਿਊਟ ਕਰਨ ਵਾਲੀ ਇੱਕ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਬਣਾਓ:
+\[
+\fn{equality}(n,m) = 
+\begin{cases}
+  \text{1} & \text{ਜੇਕਰ $n = m$ ਹੋਵੇ} \\
+  \text{0} & \text{ਜੇਕਰ $n \neq m$ ਹੋਵੇ}
+\end{cases}
+\]
+ਇੱਥੇ~$n$ ਅਤੇ~$m \in \PosInt$ ਹਨ।
+\end{prob}
+
+\begin{prob}
+ਫਲਨ $\min(x,y)$ ਕੰਪਿਊਟ ਕਰਨ ਵਾਲੀ ਇੱਕ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਬਣਾਓ। ਇੱਥੇ $x$ ਅਤੇ $y$ ਧਨਾਤਮਕ
+ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਹਨ ਜਿਹਨਾਂ ਨੂੰ ਟੇਪ 'ਤੇ ਚਿੰਨ੍ਹ $\TMstroke$ ਦੀਆਂ ਲੜੀਆਂ ਨਾਲ ਦਰਸਾਇਆ ਗਿਆ ਹੈ।
+ਇਹਨਾਂ ਲੜੀਆਂ ਵਿਚਕਾਰ ਇੱਕ $\TMblank$ ਹੈ। ਤੁਸੀਂ ਮਸ਼ੀਨ ਦੀ ਵਰਣਮਾਲਾ ਵਿੱਚ ਹੋਰ ਚਿੰਨ੍ਹ ਵੀ ਵਰਤ ਸਕਦੇ ਹੋ।
+
+ਫਲਨ $\min$ ਆਪਣੇ ਇਨਪੁੱਟਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਛੋਟਾ ਮੁੱਲ ਚੁਣਦਾ ਹੈ। ਇਸ ਲਈ $\min(3,5)=3$ ਹੈ,
+$\min(20,16)=16$ ਹੈ, ਅਤੇ $\min(4,4)=4$ ਹੈ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ।
+\end{prob}
+
+\begin{defn}
+  ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ~$M$ ਅੰਸ਼ਕ ਫਲਨ $f\colon \Nat^k
+  \pto \Nat$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਦੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:
+  \begin{enumerate}
+    \item ਜੇਕਰ $f(n_1, \dots, n_k) = m$, ਤਾਂ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ $\TMstroke^{n_1}\concat\TMblank\concat
+    \dots \concat\TMblank\concat\TMstroke^{n_k}$ 'ਤੇ ਆਊਟਪੁੱਟ $\TMstroke^{m}$ ਨਾਲ ਰੁਕਦੀ ਹੈ।
+    \item ਜੇਕਰ $f(n_1, \dots, n_k)$ ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ, ਤਾਂ ਜਾਂ ਤਾਂ ਮਸ਼ੀਨ $M$ ਰੁਕਦੀ ਹੀ ਨਹੀਂ,
+    ਜਾਂ ਅਜਿਹੇ ਆਊਟਪੁੱਟ ਨਾਲ ਰੁਕਦੀ ਹੈ ਜੋ ਚਿੰਨ੍ਹ~$\TMstroke$ ਦੀਆਂ ਲਕੀਰਾਂ ਦੀ ਇੱਕੋ ਕਤਾਰ ਨਹੀਂ ਹੈ।
+  \end{enumerate}
+\end{defn}
+
+\end{document}

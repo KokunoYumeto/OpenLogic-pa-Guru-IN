@@ -1,0 +1,68 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{ldf}{min}
+\olsection{ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣਾ}
+
+ਪੂਰੇ ਰਿਕਰਸਿਵ ਫਲਨ ਉਹ ਹਨ ਜੋ ਬੁਨਿਆਦੀ ਫਲਨਾਂ $\Zero$, $\Succ$ ਅਤੇ $\Proj{n}{i}$
+ਤੋਂ ਸੰਯੋਜਨ, ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਅਤੇ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਨਾਲ ਮਿਲਦੇ ਹਨ।
+ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਹਰੇਕ ਪੂਰਾ ਰਿਕਰਸਿਵ ਫਲਨ !!{lambda definable} ਹੈ।
+ਇਸ ਲਈ ਦਿਖਾਉਣਾ ਪਵੇਗਾ ਕਿ ਜੇ ਕਿਸੇ !!{lambda definable}s ਫਲਨ ਤੋਂ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ
+ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਦੇ ਤਰੀਕੇ ਨਾਲ ਇੱਕ ਫਲਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਮਿਲਦੀ ਹੈ,
+ਤਾਂ ਉਹ ਫਲਨ ਆਪ ਵੀ !!{lambda definable} ਹੈ।
+
+\begin{lem}
+  \ollabel{lem:min}
+  ਜੇਕਰ ਫਲਨ $f(x_1, \dots, x_k, y)$ ਬਾਕਾਇਦਾ ਅਤੇ !!{lambda definable} ਹੈ,
+  ਤਾਂ ਇਸ ਪਰਿਭਾਸ਼ਾ ਵਾਲਾ ਫਲਨ~$h$ ਵੀ !!{lambda definable} ਹੈ:
+\[
+  h(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
+  \]
+\end{lem}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ ਲੈਮਡਾ ਪਦ~$F$ ਨਾਲ ਬਾਕਾਇਦਾ ਫਲਨ $f(\vec x, y)$ $\lambda$ ਵਿੱਚ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ।
+  ਫਲਨ~$h$ ਨੂੰ ਲੈਮਡਾ ਵਿੱਚ ਲਿਖਣ ਲਈ ਅਸੀਂ ਇੱਕ ਖੋਜ ਕਰਨ ਵਾਲਾ ਫਲਨ ਅਤੇ ਇੱਕ
+  ਸਥਿਰ-ਬਿੰਦੂ ਕੰਬੀਨੇਟਰ ਵਰਤਦੇ ਹਾਂ:
+\begin{align*}
+    \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
+        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y))]]\\
+    H & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
+  \end{align*}
+  ਇੱਥੇ $Y$ ਕੋਈ ਵੀ ਸਥਿਰ-ਬਿੰਦੂ ਕੰਬੀਨੇਟਰ ਹੈ। ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਨਾਲ ਕਹੀਏ ਤਾਂ
+  $\fn{Search}$ ਆਪਣੇ ਬਾਰੇ ਬੋਲਣ ਵਾਲਾ ਫਲਨ ਹੈ। ਇਹ~$y$ ਤੋਂ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ ਅਤੇ
+  ਜਾਂਚਦਾ ਹੈ ਕਿ $f\, \vec x\, y$ ਸਿਫ਼ਰ ਹੈ ਜਾਂ ਨਹੀਂ। ਜੇਕਰ ਸਿਫ਼ਰ ਹੈ, ਤਾਂ ਇਹ
+  ਮੁੱਲ~$y$ ਦਿੰਦਾ ਹੈ; ਨਹੀਂ ਤਾਂ $\fn{Succ}\, y$ ਨਾਲ ਆਪਣੇ ਆਪ ਨੂੰ ਮੁੜ ਸੱਦਦਾ ਹੈ।
+  ਇਸ ਤਰ੍ਹਾਂ ਪਦ $(Y \, \fn{Search}) F
+  \num{n_1}\dots\num{n_k}\,\num{0}$ ਸਭ ਤੋਂ ਛੋਟਾ~$m$ ਦਿੰਦਾ ਹੈ ਜਿਸ ਲਈ $f(n_1,
+  \dots, n_k, m) = 0$ ਹੈ।
+
+  ਖ਼ਾਸ ਕਰਕੇ, ਧਿਆਨ ਦਿਓ ਕਿ
+\begin{align*}
+    (Y \, \fn{Search}) F \num{n_1}
+    \dots\num{n_k}\, \num{m} & \red \num{m}
+    \intertext{ਜੇਕਰ $f(n_1, \dots, n_k, m) = 0$ ਹੈ, ਜਾਂ}
+    & \red (Y \, \fn{Search}) F\, \num{n_1} \dots\num{n_k}\, \num{m+1}
+    \intertext{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ। ਫਲਨ $f$ ਬਾਕਾਇਦਾ ਹੈ, ਇਸ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ $y$ ਲਈ $f(n_1, \dots, n_k, y) = 0$ ਹੈ। ਸੋ}
+    (Y \, \fn{Search}) F \num{n_1} \dots\num{n_k}\,\num{0}
+    & \red \num{h(n_1, \dots, n_k)}.
+    \end{align*}
+\end{proof}
+
+\begin{prop}
+  ਹਰੇਕ ਪੂਰਾ ਰਿਕਰਸਿਵ ਫਲਨ !!{lambda definable} ਹੈ।
+\end{prop}
+
+\begin{proof}
+ \olref[prf]{lem:basic} ਤੋਂ ਹਰੇਕ ਬੁਨਿਆਦੀ ਫਲਨ !!{lambda definable} ਹੈ।
+ ਅਤੇ \olref[prf]{lem:comp}, \olref[prf]{lem:prim} ਅਤੇ \olref{lem:min} ਤੋਂ
+ !!{lambda definable}s ਫਲਨ ਸੰਯੋਜਨ, ਮੁੱਢਲੀ ਰਿਕਰਸ਼ਨ ਅਤੇ ਬਾਕਾਇਦਾ ਫਲਨਾਂ 'ਤੇ
+ ਸਭ ਤੋਂ ਛੋਟੀ ਸੰਖਿਆ ਲੱਭਣ ਲਈ ਬੰਦ ਹਨ।
+\end{proof}
+
+\end{document}

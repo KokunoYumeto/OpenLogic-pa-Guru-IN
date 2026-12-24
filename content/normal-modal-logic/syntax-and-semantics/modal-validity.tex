@@ -1,0 +1,47 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: modal-validity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{syn}{val}
+
+\olsection{ਵੈਧਤਾ}
+
+\begin{explain}
+  ਜਿਹੜੇ !!{formula}s ਹਰੇਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹਨ, ਭਾਵ ਹਰੇਕ ਮਾਡਲ ਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹਨ, ਉਹਨਾਂ ਵਿੱਚ ਸਾਡੀ ਖ਼ਾਸ ਦਿਲਚਸਪੀ ਹੈ। ਇਹ ਉਹ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਕਥਨ ਦਰਸਾਉਂਦੇ ਹਨ ਜੋ ਸੱਚ ਰਹਿੰਦੇ ਹਨ, ਚਾਹੇ ਅਸੀਂ $\Box$ ਅਤੇ $\Diamond$ ਨੂੰ ਜਿਵੇਂ ਮਰਜ਼ੀ ਅਰਥ ਦੇਈਏ। ਬੱਸ ਅਰਥ-ਨਿਯੁਕਤੀ ਇਸ ਮਤਲਬ ਵਿੱਚ ``ਨਾਰਮਲ'' ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਕਿ ਇਹ ਸੰਭਵ ਦੁਨੀਆਵਾਂ ਵਿਚਕਾਰਲੇ ਕਿਸੇ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਤੋਂ ਬਣੇ। ਅਜਿਹੇ !![obl]{formula}s ਨੂੰ ਅਸੀਂ \emph{ਵੈਧ} (valid) ਕਹਿੰਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, $\Box(p \land q) \lif \Box p$ ਵੈਧ ਹੈ। ਪਰ ਅਜਿਹੇ !!{formula}s ਵੀ ਹਨ, ਜਿਵੇਂ $\Box p \lif p$, ਜਿਹਨਾਂ ਦੇ ਵੈਧ ਹੋਣ ਦੀ ਆਸ $\Box$ ਦੇ ਐਲੀਥਿਕ ਅਰਥ ਤੋਂ ਹੋ ਸਕਦੀ ਹੈ, ਪਰ ਉਹ ਵੈਧ ਨਹੀਂ ਹਨ। ਸੰਬੰਧ-ਮਾਡਲਾਂ ਵਿੱਚ ਦਿਲਚਸਪੀ ਦੀ ਇੱਕ ਵਜ੍ਹਾ ਇਹ ਹੈ ਕਿ ਵੱਖ-ਵੱਖ ਕਿਸਮਾਂ ਦੇ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧਾਂ ਨਾਲ $\Box$ ਅਤੇ $\Diamond$ ਦੇ ਵੱਖ-ਵੱਖ ਅਰਥ ਫੜੇ ਜਾ ਸਕਦੇ ਹਨ। ਇਸ ਤੋਂ ਸੁੱਝਦਾ ਹੈ ਕਿ ਵੈਧਤਾ ਦੀ ਪਰਿਭਾਸ਼ਾ ਸਿਰਫ਼ \emph{ਸਾਰੇ} ਮਾਡਲਾਂ ਦੇ ਹਵਾਲੇ ਨਾਲ ਹੀ ਨਹੀਂ, ਸਗੋਂ \emph{ਕਿਸੇ ਖ਼ਾਸ ਕਿਸਮ ਦੇ} ਸਾਰੇ ਮਾਡਲਾਂ ਦੇ ਹਵਾਲੇ ਨਾਲ ਵੀ ਦੇਣੀ ਚਾਹੀਦੀ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਅਸੀਂ ਦੇਖਾਂਗੇ ਕਿ $\Box p \lif p$ ਹਰੇਕ ਅਜਿਹੇ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੈ ਜਿਸਦੀ ਹਰੇਕ ਦੁਨੀਆ ਆਪਣੇ ਆਪ ਤੋਂ ਪਹੁੰਚਯੋਗ ਹੈ, ਭਾਵ ਜਿਸ ਵਿੱਚ $R$ ਨਿੱਜਵਾਚਕ ਹੈ। ਮਾਡਲਾਂ ਦੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਦੇ ਹਵਾਲੇ ਨਾਲ ਵੈਧਤਾ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਈਏ, ਤਾਂ ਇਹ ਗੱਲ ਥੋੜ੍ਹੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਕਹਿ ਸਕਦੇ ਹਾਂ: $\Box p \lif p$ ਨਿੱਜਵਾਚਕ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਵੈਧ ਹੈ।
+\end{explain}
+
+\begin{defn}
+  ਜੇਕਰ ਇੱਕ !!{formula}~$!A$ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ $\mClass{C}$ ਦੇ ਹਰੇਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੈ (ਭਾਵ $\mClass{C}$ ਦੇ ਹਰੇਕ ਮਾਡਲ ਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੈ), ਤਾਂ ਇਹ $\mClass{C}$ ਵਿੱਚ \emph{ਵੈਧ} ਹੈ। ਜੇਕਰ $!A$ ਸ਼੍ਰੇਣੀ~$\mClass{C}$ ਵਿੱਚ ਵੈਧ ਹੈ, ਤਾਂ ਅਸੀਂ $\mClass{C} \Entails !A$ ਲਿਖਦੇ ਹਾਂ। ਜੇਕਰ $!A$, \emph{ਸਾਰੇ} ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਵੈਧ ਹੈ, ਤਾਂ ਅਸੀਂ $\Entails !A$ ਲਿਖਦੇ ਹਾਂ।
+\end{defn}
+
+\begin{prop}\ollabel{prop:subset-class}
+  ਜੇਕਰ $!A$ ਸ਼੍ਰੇਣੀ $\mClass{C}$ ਵਿੱਚ ਵੈਧ ਹੈ, ਤਾਂ ਇਹ ਹਰੇਕ ਸ਼੍ਰੇਣੀ $\mClass{C}' \subseteq \mClass{C}$ ਵਿੱਚ ਵੀ ਵੈਧ ਹੈ।
+\end{prop}
+
+\begin{prop}\ollabel{prop:Nec-rule}
+  ਜੇਕਰ $!A$ ਵੈਧ ਹੈ, ਤਾਂ $\Box!A$ ਵੀ ਵੈਧ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਮੰਨ ਲਓ $\Entails !A$ ਹੈ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\Entails \Box!A$ ਹੈ, ਕੋਈ ਵੀ ਮਾਡਲ $\mModel{M} =
+  \tuple{W, R, V}$ ਅਤੇ ਦੁਨੀਆ $w \in W$ ਲਓ। ਜੇਕਰ $Rww'$ ਹੋਵੇ, ਤਾਂ $\mSat{M}{!A}[w']$ ਹੈ, ਕਿਉਂਕਿ $!A$ ਵੈਧ ਹੈ; ਇਸ ਲਈ $\mSat{M}{\Box!A}[w]$ ਵੀ ਹੈ। ਕਿਉਂਕਿ ਅਸੀਂ ਕੋਈ ਵੀ ਮਾਡਲ $\mModel{M}$ ਅਤੇ ਕੋਈ ਵੀ ਦੁਨੀਆ $w$ ਲਈ ਸੀ, ਇਸ ਲਈ $\Entails \Box!A$ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ ਹੇਠਲੇ ਫ਼ਾਰਮੂਲੇ ਵੈਧ ਹਨ:
+  \begin{enumerate}
+  \item $\Box p \lif \Box (q \lif p)$;
+  \item $\Box \lnot \lfalse$;
+  \item $\Box p \lif (\Box q \lif \Box p)$।
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ $!A \lif \Box!A$, ਉਹਨਾਂ ਮਾਡਲਾਂ $\mModel{M} = \tuple{W, R, V}$ ਦੀ ਸ਼੍ਰੇਣੀ $\mClass{C}$ ਵਿੱਚ ਵੈਧ ਹੈ ਜਿਹਨਾਂ ਵਿੱਚ $W = \{w\}$ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ ਦਿਖਾਓ ਕਿ $!B \lif \Box !A$ ਅਤੇ $\Diamond !A \lif !B$, ਉਹਨਾਂ ਮਾਡਲਾਂ $\mModel{M} = \tuple{W, R, V}$ ਦੀ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਵੈਧ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ $R = \emptyset$ ਹੈ।
+\end{prob}
+
+\end{document}

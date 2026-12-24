@@ -1,0 +1,38 @@
+% The fonts of the Punjabi text (XeLaTeX): Noto Serif Gurmukhi 2.004, which has the Latin letters too, under the
+% SIL Open Font License (fonts/OFL.txt).
+\PassOptionsToPackage{provide=*}{babel}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+% so that text copied from the PDF, or searched in it, is the text as written
+\XeTeXgenerateactualtext=1
+\AddToHook{package/babel/after}{%
+\babelprovide[import,onchar=ids fonts]{english}
+\babelfont[english]{rm}{TeX Gyre Pagella}
+\babelfont[english]{sf}{TeX Gyre Heros}
+\babelfont[english]{tt}{TeX Gyre Cursor}
+\babelprovide[import,onchar=ids fonts]{punjabi}
+\babelfont[punjabi]{rm}[Path=\olpath/locale/\ollangid/fonts/,Script=Gurmukhi,
+  BoldFont=NotoSerifGurmukhi-Bold.ttf,
+  ItalicFont=NotoSerifGurmukhi-Regular.ttf,ItalicFeatures={FakeSlant=.15},
+  BoldItalicFont=NotoSerifGurmukhi-Bold.ttf,BoldItalicFeatures={FakeSlant=.15}]{NotoSerifGurmukhi-Regular.ttf}
+\babelfont[punjabi]{sf}[Path=\olpath/locale/\ollangid/fonts/,Script=Gurmukhi,
+  BoldFont=NotoSerifGurmukhi-Bold.ttf,
+  ItalicFont=NotoSerifGurmukhi-Regular.ttf,ItalicFeatures={FakeSlant=.15},
+  BoldItalicFont=NotoSerifGurmukhi-Bold.ttf,BoldItalicFeatures={FakeSlant=.15}]{NotoSerifGurmukhi-Regular.ttf}
+\babelfont[punjabi]{tt}[Path=\olpath/locale/\ollangid/fonts/,Script=Gurmukhi,
+  BoldFont=NotoSerifGurmukhi-Bold.ttf,
+  ItalicFont=NotoSerifGurmukhi-Regular.ttf,ItalicFeatures={FakeSlant=.15},
+  BoldItalicFont=NotoSerifGurmukhi-Bold.ttf,BoldItalicFeatures={FakeSlant=.15}]{NotoSerifGurmukhi-Regular.ttf}
+}
+
+% Accented Latin letters (G\"odel, \"uber): with Script=Gurmukhi the shaper takes a ready-made letter such as o with
+% diaeresis apart and the font has no place for the accent in that script, so the accent commands give the letter followed
+% by the combining accent, which the font places (22 Dec 2026). Letters typed directly are not covered: write them as commands.
+\makeatletter
+\def\olp@accent#1{\@tfor\olp@letter:=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\do{%
+    \expandafter\let\csname\expandafter\string\csname TU\endcsname\string#1-\olp@letter\endcsname\relax}%
+  \expandafter\def\csname\expandafter\string\csname TU\endcsname\string#1-\string\i\endcsname{#1i}}
+\@tfor\olp@letters:=\`\'\^\~\"\=\.\u\v\H\r\c\d\k\do{\expandafter\olp@accent\olp@letters}
+\makeatother

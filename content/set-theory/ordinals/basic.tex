@@ -1,0 +1,192 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ordinals}{basic}
+\olsection{ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਬੁਨਿਆਦੀ ਗੁਣ}
+
+ਅਸੀਂ ਦੇਖਿਆ ਕਿ ਪਹਿਲੇ ਕੁਝ ਕ੍ਰਮ-ਸੂਚਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਹਨ। ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਸਿਧਾਂਤ ਖੜ੍ਹਾ
+ਕਰਨ ਦਾ ਮੁੱਖ ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਆਗਮਨ ਦੇ ਉਸ ਅਸੂਲ ਨੂੰ ਅੱਗੇ ਤੱਕ ਲੈ ਜਾਈਏ ਜਿਹੜਾ ਪ੍ਰਾਕ੍ਰਿਤਿਕ
+ਸੰਖਿਆਵਾਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਅਸੀਂ ਕੁਝ ਬੁਨਿਆਦੀ ਨਤੀਜਿਆਂ ਰਾਹੀਂ ਇੱਕ-ਇੱਕ ਕਦਮ ਕਰ ਕੇ ਉੱਥੇ ਪਹੁੰਚਾਂਗੇ।
+
+\begin{lem}\ollabel{ordmemberord}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ ਦਾ ਹਰੇਕ !!{element} ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\alpha$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ ਅਤੇ $b \in \alpha$। ਕਿਉਂਕਿ $\alpha$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ,
+ਇਸ ਲਈ $b \subseteq \alpha$। ਸੋ ਸੰਬੰਧ $\in$ ਸਮੂਹ $b$ ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਂਦਾ ਹੈ,
+ਕਿਉਂਕਿ $\in$ ਸਮੂਹ $\alpha$ ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਂਦਾ ਹੈ।
+
+ਇਹ ਦੇਖਣ ਲਈ ਕਿ $b$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ, ਮੰਨ ਲਓ $x \in c \in b$। ਸੋ $c \in \alpha$,
+ਕਿਉਂਕਿ $b
+\subseteq \alpha$। ਫਿਰ, ਕਿਉਂਕਿ $\alpha$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ, ਇਸ ਲਈ $c \subseteq
+\alpha$, ਅਤੇ ਇਸ ਕਰਕੇ $x \in \alpha$। ਸੋ $x, c, b \in \alpha$। ਪਰ $\in$ ਸਮੂਹ $\alpha$
+ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਂਦਾ ਹੈ। ਇਸ ਲਈ \olref[sth][ordinals][wo]{wo:strictorder} ਤੋਂ
+$\in$ ਸਮੂਹ $\alpha$ 'ਤੇ ਇੱਕ ਸਕਰਮਕ ਸੰਬੰਧ ਹੈ। ਸੋ ਕਿਉਂਕਿ $x
+\in c \in b$, ਇਸ ਲਈ $x \in b$। ਅਸੀਂ ਕੋਈ ਵੀ ਅਜਿਹਾ $x$ ਲਿਆ ਸੀ, ਇਸ ਲਈ $c \subseteq b$।
+\end{proof}
+
+\begin{cor}\ollabel{ordissetofsmallerord}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ~$\alpha$ ਲਈ $\alpha = \Setabs{\beta \in \alpha}{\beta \text{ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ}}$।
+\end{cor}
+
+\begin{proof}
+ਸਿੱਧਾ \olref{ordmemberord} ਤੋਂ।
+\end{proof}
+
+ਅਗਲੇ ਦੋ ਮੁੱਖ ਨਤੀਜਿਆਂ, \olref{ordinductionschema} ਅਤੇ \olref{ordtrichotomy}, ਦਾ ਮੋਟਾ ਸਾਰ ਇਹ ਹੈ
+ਕਿ ਮੈਂਬਰ ਹੋਣ ਦਾ ਸੰਬੰਧ ਖ਼ੁਦ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਂਦਾ ਹੈ:
+
+\begin{thm}[ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦਾ ਆਗਮਨ]\ollabel{ordinductionschema}
+ਕਿਸੇ ਵੀ ਫ਼ਾਰਮੂਲੇ $\phi(x)$ ਲਈ:
+\[
+	\text{ਜੇਕਰ }\exists \alpha \phi(\alpha)\text{, ਤਾਂ }\exists \alpha(\phi(\alpha)
+	\land  (\forall \beta \in \alpha) \lnot \phi(\beta))
+\]
+ਇੱਥੇ ਦਿਖਾਏ ਪਰਿਮਾਣਵਾਚਕਾਂ ਨੂੰ ਬਿਨਾਂ ਕਹੇ ਸਿਰਫ਼ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਤੱਕ ਸੀਮਿਤ ਰੱਖਿਆ ਗਿਆ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ $\phi(\alpha)$ ਸੱਚ ਹੈ। ਜੇਕਰ $ (\forall \beta
+\in \alpha) \lnot \phi(\beta)$, ਤਾਂ ਸਬੂਤ ਪੂਰਾ ਹੋ ਗਿਆ। ਨਹੀਂ ਤਾਂ, ਕਿਉਂਕਿ $\alpha$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ,
+ਉਸਦੇ ਜਿਹੜੇ !![obl]{element}s ਲਈ $\phi$ ਸੱਚ ਹੈ, ਉਹਨਾਂ ਵਿੱਚ $\in$ ਮੁਤਾਬਕ ਇੱਕ ਸਭ ਤੋਂ ਛੋਟਾ ਹੈ।
+ਅਤੇ \olref{ordmemberord} ਤੋਂ ਉਹ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।
+\end{proof}
+\noindent
+ਧਿਆਨ ਦਿਓ ਕਿ ਅਸੀਂ \olref{ordinductionschema} ਨੂੰ ਇਸ ਸਾਂਚੇ ਦੇ ਰੂਪ ਵਿੱਚ ਵੀ ਲਿਖ ਸਕਦੇ ਹਾਂ:
+\[
+\text{ਜੇਕਰ }\forall \alpha((\forall \beta \in \alpha)\phi(\beta) \lif 
+\phi(\alpha))\text{, ਤਾਂ }\forall \alpha\phi(\alpha)
+\]
+ਇਸ ਲਈ ਬੱਸ \olref{ordinductionschema} ਵਿੱਚ $\lnot\phi(\alpha)$ ਲਓ ਅਤੇ ਫਿਰ ਤਰਕ ਦੇ ਕੁਝ ਬੁਨਿਆਦੀ
+ਕਦਮ ਵਰਤੋ।
+
+\begin{thm}[ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦਾ ਅਸੂਲ]\ollabel{ordtrichotomy}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha$ ਅਤੇ $\beta$ ਲਈ $\alpha \in \beta \lor \alpha = \beta \lor \beta \in \alpha$।
+\end{thm}
+
+\begin{proof}
+ਸਬੂਤ ਦੋਹਰੇ ਆਗਮਨ ਨਾਲ ਹੈ, ਭਾਵ ਅਸੀਂ \olref{ordinductionschema} ਦੋ ਵਾਰ ਵਰਤਾਂਗੇ। ਅਸੀਂ ਕਹਿੰਦੇ
+ਹਾਂ ਕਿ $x$, $y$ ਨਾਲ \emph{ਤੁਲਨਾਯੋਗ} (comparable) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$x \in y \lor x = y \lor y \in x$।
+
+ਆਗਮਨ ਲਈ ਮੰਨ ਲਓ ਕਿ $\alpha$ ਵਿੱਚ ਪਿਆ ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ \emph{ਹਰੇਕ} ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਤੁਲਨਾਯੋਗ ਹੈ।
+ਦੂਜੇ ਆਗਮਨ ਲਈ ਮੰਨ ਲਓ ਕਿ $\alpha$, ਸਮੂਹ~$\beta$ ਵਿੱਚ ਪਏ ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਤੁਲਨਾਯੋਗ ਹੈ।
+ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ ਕਿ $\alpha$, ਕ੍ਰਮ-ਸੂਚਕ~$\beta$ ਨਾਲ ਤੁਲਨਾਯੋਗ ਹੈ। ਫਿਰ~$\beta$ 'ਤੇ ਆਗਮਨ ਨਾਲ
+ਪਤਾ ਲੱਗੇਗਾ ਕਿ $\alpha$ ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਤੁਲਨਾਯੋਗ ਹੈ। ਸੋ~$\alpha$ 'ਤੇ ਆਗਮਨ ਨਾਲ
+\emph{ਹਰੇਕ} ਕ੍ਰਮ-ਸੂਚਕ \emph{ਹਰੇਕ} ਕ੍ਰਮ-ਸੂਚਕ ਨਾਲ ਤੁਲਨਾਯੋਗ ਹੈ, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+ਬੱਸ ਇਹ ਮੰਨਣਾ ਕਾਫ਼ੀ ਹੈ ਕਿ $\alpha \notin \beta$ ਅਤੇ $\beta \notin
+\alpha$, ਅਤੇ ਫਿਰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\alpha = \beta$।
+
+ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ $\alpha \subseteq \beta$, ਇੱਕ $\gamma \in \alpha$ ਲਓ। \olref{ordmemberord}
+ਤੋਂ ਇਹ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ। ਸੋ ਪਹਿਲੀ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\gamma$, ਕ੍ਰਮ-ਸੂਚਕ $\beta$ ਨਾਲ
+ਤੁਲਨਾਯੋਗ ਹੈ। ਪਰ ਜੇਕਰ ਜਾਂ ਤਾਂ $\gamma
+= \beta$ ਹੋਵੇ ਜਾਂ $\beta \in \gamma$, ਤਾਂ $\beta \in \alpha$ ਹੋਵੇਗਾ (ਲੋੜ ਪੈਣ 'ਤੇ ਇਹ ਗੱਲ
+ਵਰਤ ਕੇ ਕਿ $\alpha$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ)। ਇਹ ਸਾਡੀ ਪਰਿਕਲਪਨਾ ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ।
+ਸੋ $\gamma \in \beta$। ਅਸੀਂ ਕੋਈ ਵੀ ਅਜਿਹਾ $\gamma$ ਲਿਆ ਸੀ, ਇਸ ਲਈ $\alpha \subseteq
+\beta$।
+
+ਦੂਜੀ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਵਰਤ ਕੇ ਐਨ ਇਸੇ ਤਰ੍ਹਾਂ ਦੀ ਦਲੀਲ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ $\beta \subseteq \alpha$।
+ਸੋ $\alpha = \beta$।
+\end{proof}\noindent ਸੋ ਅਸੀਂ ਕਦੇ-ਕਦਾਈਂ $\alpha \in \beta$ ਦੀ ਥਾਂ $\alpha <\beta$ ਲਿਖਾਂਗੇ,
+ਕਿਉਂਕਿ $\in$ ਇੱਕ ਕ੍ਰਮ ਦੇ ਸੰਬੰਧ ਵਾਂਗ ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ। ਇਸਦਾ ਕੋਈ ਡੂੰਘਾ ਕਾਰਨ ਨਹੀਂ ਹੈ, ਸਿਵਾਇ ਇਸਦੇ
+ਕਿ ਸਾਨੂੰ ਇਸ ਢੰਗ ਦੀ ਆਦਤ ਹੈ, ਅਤੇ $\alpha \in
+\beta \lor \alpha = \beta$ ਨਾਲੋਂ $\alpha \leq \beta$ ਲਿਖਣਾ ਸੌਖਾ ਹੈ।\footnote{ਅਸੀਂ
+$\alpha
+\mathrel{\underline{\in}} \beta$ ਵੀ ਲਿਖ ਸਕਦੇ ਸੀ, ਪਰ ਉਹ ਢੰਗ ਬਿਲਕੁਲ ਮਿਆਰੀ ਨਾ ਹੁੰਦਾ।}
+
+ਪਿਛਲੇ ਨਤੀਜਿਆਂ ਤੋਂ ਦੋ ਨਤੀਜੇ ਝੱਟ ਮਿਲ ਜਾਂਦੇ ਹਨ। ਪਹਿਲੇ ਵਿੱਚ ਅਸੀਂ ਆਪਣਾ ਨਵਾਂ ਲਿਖਣ ਦਾ ਢੰਗ ਵਰਤਦੇ ਹਾਂ:
+
+\begin{cor}\ollabel{ordordered}
+ਜੇਕਰ $\exists \alpha\phi(\alpha)$, ਤਾਂ $\exists \alpha(\phi(\alpha)
+\land \forall \beta(\phi(\beta) \lif \alpha \leq \beta))$।
+ਇੰਨਾ ਹੀ ਨਹੀਂ, ਸਾਰੇ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha, \beta, \gamma$ ਲਈ $\alpha
+\notin \alpha$ ਵੀ ਹੈ ਅਤੇ $\alpha \in \beta \in \gamma \lif \alpha \in
+\gamma$ ਵੀ।
+\end{cor}
+
+\begin{proof}
+ਐਨ \olref[wo]{wo:strictorder} ਵਾਂਗ।
+\end{proof}
+
+\begin{prob}
+\olref[sth][ordinals][basic]{ordtrichotomy} ਦੇ ਸਬੂਤ ਵਿੱਚ ``ਐਨ ਇਸੇ ਤਰ੍ਹਾਂ ਦੀ ਦਲੀਲ'' ਨੂੰ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+\begin{cor}\ollabel{corordtransitiveord}
+ਸਮੂਹ $A$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $A$ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜੋ
+ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ।
+\end{cor}
+
+\begin{proof}
+\emph{ਖੱਬੇ ਤੋਂ ਸੱਜੇ।} \olref{ordmemberord} ਤੋਂ। \emph{ਸੱਜੇ ਤੋਂ ਖੱਬੇ।}
+ਜੇਕਰ $A$ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਅਜਿਹਾ ਸਮੂਹ ਹੈ ਜੋ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ, ਤਾਂ \olref{ordinductionschema}
+ਅਤੇ \olref{ordtrichotomy} ਤੋਂ $\in$ ਸਮੂਹ $A$ ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਂਦਾ ਹੈ।
+\end{proof}
+
+ਹੁਣ, ਅਸੀਂ \olref{ordinductionschema} ਅਤੇ \olref{ordtrichotomy} ਦੀ ਗੱਲ ਮੋਟੇ ਤੌਰ 'ਤੇ ਇੰਝ ਕਹੀ ਸੀ
+ਕਿ $\in$ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਨੂੰ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਉਂਦਾ ਹੈ। ਪਰ ਅਜਿਹੇ ਦਾਅਵੇ ਬਾਰੇ ਸਾਨੂੰ
+\emph{ਬਹੁਤ ਸਾਵਧਾਨ} ਰਹਿਣਾ ਪਵੇਗਾ, ਇਸ ਨਤੀਜੇ ਕਰਕੇ:
+
+\begin{thm}[ਬੁਰਾਲੀ-ਫ਼ੋਰਤੀ ਦਾ ਵਿਰੋਧਾਭਾਸ]\ollabel{buraliforti}
+ਸਾਰੇ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਕੋਈ ਸਮੂਹ ਨਹੀਂ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ $O$ ਸਾਰੇ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਸਮੂਹ ਹੈ। ਜੇਕਰ $\alpha \in
+\beta \in O$, ਤਾਂ \olref{ordmemberord} ਤੋਂ $\alpha$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, ਇਸ ਲਈ $\alpha \in O$।
+ਸੋ $O$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ, ਅਤੇ ਇਸ ਲਈ \olref{corordtransitiveord} ਤੋਂ $O$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।
+ਇਸ ਲਈ $O \in O$, ਜੋ \olref{ordordered} ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ।
+\end{proof}
+\noindent
+ਇਸ ਨਤੀਜੇ ਦਾ ਨਾਂ \citeauthor{Burali-Forti1897} ਦੇ ਨਾਂ 'ਤੇ ਪਿਆ ਹੈ। ਪਰ ਉਹ ਕਾਂਟੋਰ ਸੀ ਜਿਸਨੇ 1899 ਵਿੱਚ---ਡੇਡੇਕਿੰਡ ਨੂੰ
+ਲਿਖੀ ਇੱਕ ਚਿੱਠੀ ਵਿੱਚ---ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਸਾਫ਼ ਦੇਖਿਆ ਕਿ ਸਾਰੇ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਸਮੂਹ ਮੰਨਣ ਵਿੱਚ
+\emph{ਸਵੈ-ਵਿਰੋਧ} ਹੈ। ਜਿਵੇਂ ਵਾਨ ਹਾਈਯਨੋਰਟ ਸਮਝਾਉਂਦਾ ਹੈ:
+\begin{quote}
+  ਬੁਰਾਲੀ-ਫ਼ੋਰਤੀ ਨੇ ਆਪ ਸਮਝਿਆ ਸੀ ਕਿ ਇਸ ਸਵੈ-ਵਿਰੋਧ ਤੋਂ, \emph{ਉਲਟਾ ਮੰਨ ਕੇ ਦਿੱਤੇ ਸਬੂਤ} ਰਾਹੀਂ,
+  ਇਹ ਸਿੱਧ ਹੁੰਦਾ ਹੈ ਕਿ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਸੁਭਾਵਿਕ ਕ੍ਰਮ ਬੱਸ ਇੱਕ ਅੰਸ਼ਕ ਕ੍ਰਮ ਹੈ।
+  \citep[p.~105]{Heijenoort1967}
+\end{quote}
+ਬੁਰਾਲੀ-ਫ਼ੋਰਤੀ ਦੀ ਗ਼ਲਤੀ ਨੂੰ ਇੱਕ ਪਾਸੇ ਰੱਖੀਏ, ਤਾਂ ਉੱਪਰਲੀ ਗੱਲ ਦਾ ਸਾਰ ਇੰਝ ਦੇ ਸਕਦੇ ਹਾਂ। ਕ੍ਰਮ-ਸੂਚਕ
+ਅਜਿਹੇ ਸਮੂਹ ਹਨ ਜਿਹੜੇ ਵੱਖੋ-ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਮੈਂਬਰ ਹੋਣ ਦੇ ਸੰਬੰਧ ਨਾਲ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਹਨ। ਅਤੇ ਉਹ ਸਾਰੇ
+ਰਲ ਕੇ ਵੀ ਇਸੇ ਸੰਬੰਧ ਨਾਲ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਿੱਚ ਹਨ (ਭਾਵੇਂ ਸਾਰੇ ਰਲ ਕੇ ਕੋਈ ਸਮੂਹ ਨਹੀਂ ਬਣਾਉਂਦੇ)।
+
+ਗੱਲ ਮੁਕਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਕੁਝ ਹੋਰ ਬੁਨਿਆਦੀ ਗੁਣ ਦੇਖੀਏ ਜਿਹੜੇ
+\olref{ordinductionschema} ਅਤੇ \olref{ordtrichotomy} ਤੋਂ ਮਿਲਦੇ ਹਨ।
+
+\begin{prop}
+ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਸਖ਼ਤ ਅਰਥ ਵਿੱਚ ਘਟਦਾ ਹਰੇਕ ਅਨੁਕ੍ਰਮ ਸੀਮਿਤ ਹੁੰਦਾ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦਾ ਅਨੁਕ੍ਰਮ $\alpha_0 > \alpha_1 > \alpha_2 > \ldots$ ਅਨੰਤ ਹੈ ਅਤੇ ਸਖ਼ਤੀ
+ਨਾਲ ਘਟਦਾ ਹੈ, ਤਾਂ ਉਸਦਾ ਕੋਈ ਵੀ $<$ ਮੁਤਾਬਕ ਮਿਨੀਮਲ ਮੈਂਬਰ ਨਹੀਂ ਹੈ, ਜੋ \olref{ordinductionschema}
+ਨਾਲ ਟਕਰਾਉਂਦਾ ਹੈ।
+\end{proof}
+
+\begin{prop}\ollabel{ordinalsaresubsets}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha, \beta$ ਲਈ $\alpha \subseteq \beta \lor \beta \subseteq \alpha$।
+\end{prop}
+
+\begin{proof}
+ਜੇਕਰ $\alpha \in \beta$, ਤਾਂ $\alpha \subseteq \beta$, ਕਿਉਂਕਿ $\beta$ ਤੱਤ ਲੈਣ ਲਈ ਬੰਦ ਹੈ।
+ਇਸੇ ਤਰ੍ਹਾਂ ਜੇਕਰ $\beta \in \alpha$, ਤਾਂ $\beta \subseteq
+\alpha$। ਅਤੇ ਜੇਕਰ $\alpha = \beta$, ਤਾਂ $\alpha \subseteq \beta$ ਅਤੇ
+$\beta \subseteq \alpha$। ਸੋ \olref{ordtrichotomy} ਤੋਂ ਸਬੂਤ ਪੂਰਾ ਹੋਇਆ।
+\end{proof}
+
+\begin{prop}\ollabel{ordisoidentity}
+ਕਿਸੇ ਵੀ ਦੋ ਕ੍ਰਮ-ਸੂਚਕਾਂ $\alpha, \beta$ ਲਈ $\alpha = \beta$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\ordeq{\alpha}{\beta}$।
+\end{prop}
+
+\begin{proof}
+ਕ੍ਰਮ-ਸੂਚਕ ਸੁਚੱਜੇ ਕ੍ਰਮ ਹਨ। ਸੋ ਇਹ ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦੇ ਅਸੂਲ (\olref[basic]{ordtrichotomy}) ਅਤੇ
+\olref[iso]{wellordnotinitial} ਤੋਂ ਸਿੱਧਾ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{prob}\ollabel{probunionordinalsordinal}
+ਸਿੱਧ ਕਰੋ ਕਿ ਜੇਕਰ $X$ ਦਾ ਹਰੇਕ ਮੈਂਬਰ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, ਤਾਂ $\bigcup X$ ਇੱਕ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ।
+\end{prob}
+
+\end{document}

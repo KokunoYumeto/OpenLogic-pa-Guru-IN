@@ -1,0 +1,258 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{fseq}
+
+\olsection{ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ}
+
+!![obl]{formula}s ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਦੇਣੀ ਅਤੇ ਉਸੇ ਦੇ ਨਾਲ ਆਗਮਨ ਰਾਹੀਂ !![obl]{formula}s ਦੇ ਗੁਣ ਸਿੱਧ ਕਰਨੇ ਇੱਕ ਸੋਹਣਾ ਅਤੇ ਕਾਰਗਰ ਤਰੀਕਾ ਹੈ। ਪਰ ਕਦੇ-ਕਦੇ
+!!{formula}s ਬਣਾਉਣ ਲਈ ਹੇਠੋਂ ਉੱਪਰ ਵੱਲ, ਇੱਕ-ਇੱਕ ਕਦਮ ਕਰਕੇ ਚੱਲਣਾ ਵੀ ਕੰਮ ਆਉਂਦਾ ਹੈ।
+ਇੱਥੇ ਅਸੀਂ ਇਸ ਲਈ \emph{ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ} (formation sequence) ਵਰਤਾਂਗੇ।
+ਪਦਾਂ ਅਤੇ !![obl]{formula}s ਦੀਆਂ ਆਗਮਨ ਵਾਲੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਦਾ ਹਵਾਲਾ ਦਿੱਤੇ ਬਿਨਾਂ
+ਉਹਨਾਂ ਨੂੰ ਇਸ ਤਰੀਕੇ ਨਾਲ ਕਿਵੇਂ ਪੇਸ਼ ਕਰੀਏ? ਇਹ ਦਿਖਾਉਣ ਲਈ ਪਹਿਲਾਂ ਅਸੀਂ ਦੇਖਦੇ ਹਾਂ ਕਿ
+ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਚਿੰਨ੍ਹਾਂ ਤੋਂ ਬਣੀ ਕੋਈ ਵੀ ਲੜੀ ਕੀ ਹੁੰਦੀ ਹੈ।
+
+\begin{defn}[ਲੜੀਆਂ]
+\ollabel{defn:string}
+ਮੰਨ ਲਓ ਕਿ $\Lang L$ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ ਹੈ। ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਚਿੰਨ੍ਹਾਂ ਦੇ
+ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਨੂੰ \emph{$\Lang
+L$ ਦੀ ਲੜੀ} ($\Lang L$-string) ਕਹਿੰਦੇ ਹਨ। ਜਦੋਂ ਸੰਦਰਭ ਤੋਂ ਸਪਸ਼ਟ ਹੋਵੇ ਕਿ
+ਭਾਸ਼ਾ~$\Lang L$ ਕਿਹੜੀ ਹੈ, ਤਾਂ ਅਸੀਂ ਅਕਸਰ $\Lang L$ ਦੀ ਲੜੀ ਨੂੰ ਸਿਰਫ਼
+\emph{ਲੜੀ} (string) ਕਹਾਂਗੇ।
+\end{defn}
+
+\begin{ex}
+ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਕੋਈ ਵੀ ਭਾਸ਼ਾ $\Lang L$ ਲਓ। $\Lang L$ ਦਾ ਹਰੇਕ !!{formula} $\Lang L$ ਦੀ ਲੜੀ ਹੁੰਦਾ ਹੈ, ਪਰ $\Lang L$ ਦੀ ਹਰੇਕ ਲੜੀ ਉਸ ਭਾਸ਼ਾ ਦਾ
+!!{formula} ਨਹੀਂ ਹੁੰਦੀ। ਉਦਾਹਰਣ ਵਜੋਂ,
+\[)(\Obj v_0\lif\lexists\]
+ਭਾਸ਼ਾ $\Lang L$ ਦੀ ਲੜੀ ਤਾਂ ਹੈ, ਪਰ $\Lang L$ ਦਾ !!{formula} ਨਹੀਂ।
+\end{ex}
+
+\begin{defn}[ਪਦਾਂ ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ]
+\ollabel{defn:fseq-trm}
+ਭਾਸ਼ਾ $\Lang L$ ਦੀਆਂ ਲੜੀਆਂ ਦਾ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ $\tuple{t_0,\dotsc,t_n}$
+ਪਦ $t$ ਦੇ \emph{ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ} ਹੈ, ਜੇਕਰ $t \ident t_n$ ਹੋਵੇ ਅਤੇ ਹਰੇਕ
+$i \leq n$ ਲਈ ਹੇਠਲੀ ਗੱਲ ਸੱਚ ਹੋਵੇ। ਜਾਂ ਤਾਂ $t_i$ ਇੱਕ !!{variable} ਜਾਂ ਇੱਕ
+!!{constant} ਹੈ, ਜਾਂ ਭਾਸ਼ਾ $\Lang
+L$ ਵਿੱਚ $k$ ਥਾਵਾਂ ਵਾਲਾ !!{function}~$f$ ਹੈ ਅਤੇ ਅਜਿਹੇ $m_0,\dotsc,m_k < i$
+ਹਨ ਜਿਹਨਾਂ ਲਈ $t_i \ident f(t_{m_0},\dotsc,t_{m_k})$।
+ਜਦੋਂ ਫ਼ਰਕ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੋਵੇ, ਤਾਂ ਪਦ ਲਈ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਨੂੰ ਅਸੀਂ
+\emph{ਪਦ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ} (term formation sequence) ਕਹਾਂਗੇ।
+\end{defn}
+
+\begin{ex}
+ਇਹ ਅਨੁਕ੍ਰਮ
+\[
+    \tuple{\Obj c_0, \Obj v_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}
+\]
+ਪਦ $\Atom{\Obj f^1_0}{\Atom{\Obj
+f^2_0}{\Obj c_0, \Obj v_0}}$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ, ਅਤੇ ਹੇਠਲਾ ਅਨੁਕ੍ਰਮ ਵੀ:
+\[
+    \tuple{\Obj v_0, \Obj c_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}.
+\]
+\end{ex}
+
+\begin{defn}[ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ]
+\ollabel{defn:fseq-frm}
+ਭਾਸ਼ਾ $\Lang L$ ਦੀਆਂ ਲੜੀਆਂ ਦਾ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ $\tuple{!A_0,\dotsc,!A_n}$
+ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ \emph{ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ} ਹੈ, ਜੇਕਰ $!A \ident !A_n$ ਹੋਵੇ
+ਅਤੇ ਹਰੇਕ $i \leq n$ ਲਈ ਹੇਠਲੀ ਗੱਲ ਸੱਚ ਹੋਵੇ। ਜਾਂ ਤਾਂ $!A_i$ ਇੱਕ ਪਰਮਾਣੂ
+!!{formula} ਹੈ, ਜਾਂ ਅਜਿਹੇ $j,k < i$ ਅਤੇ ਅਜਿਹਾ !!{variable}~$x$ ਹਨ
+ਜਿਹਨਾਂ ਲਈ ਹੇਠਲੀਆਂ ਗੱਲਾਂ ਵਿੱਚੋਂ ਇੱਕ ਸੱਚ ਹੈ:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$।}{}%
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$।}{}%
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$।}{}%
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$।}{}%
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$।}{}%
+    \tagitem{prvAll}{$!A_i \ident \lforall[x][!A_j]$।}{}%
+    \tagitem{prvEx}{$!A_i \ident \lexists[x][!A_j]$।}{}%
+\end{enumerate}
+ਜਦੋਂ ਫ਼ਰਕ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੋਵੇ, ਤਾਂ ਫ਼ਾਰਮੂਲੇ ਲਈ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਨੂੰ ਅਸੀਂ
+\emph{ਫ਼ਾਰਮੂਲੇ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ} (formula formation sequence) ਕਹਾਂਗੇ।
+\end{defn}
+
+\begin{ex}
+\[
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}
+\]
+ਫ਼ਾਰਮੂਲੇ $\lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj
+c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ, ਅਤੇ ਹੇਠਲਾ
+ਅਨੁਕ੍ਰਮ ਵੀ:
+\begin{multline*}
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \Atom{\Obj A^1_1}{\Obj c_1},\\
+    \lforall[\Obj v_1][\Atom{\Obj A^1_0}{\Obj v_0}],
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}.
+\end{multline*}
+ਦੂਜੀ ਉਦਾਹਰਣ ਤੋਂ ਦਿਸਦਾ ਹੈ ਕਿ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਵਿੱਚ ``ਫ਼ਾਲਤੂ ਸਮਾਨ'' ਵੀ ਹੋ ਸਕਦਾ
+ਹੈ: ਅਜਿਹੇ !!{formula}s ਜਿਹੜੇ ਦੁਹਰਾਏ ਗਏ ਹਨ ਜਾਂ ਫ਼ਾਰਮੂਲਾ ਬਣਾਉਣ ਵਿੱਚ ਕੰਮ ਨਹੀਂ ਆਉਂਦੇ।
+\end{ex}
+
+\begin{prop}\ollabel{prop:formed}
+ਸਮੂਹ~$\Frm[L]$ ਦੇ ਹਰੇਕ !![obl]{formula}~$!A$ ਦੇ ਬਣਨ ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਤਾਂ ਅਨੁਕ੍ਰਮ $\tuple{!A}$ ਫ਼ਾਰਮੂਲੇ~$!A$
+ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ ਫ਼ਾਰਮੂਲਿਆਂ $!B$ ਅਤੇ~$!C$ ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ
+$\tuple{!B_0,\dotsc,!B_n}$ ਅਤੇ $\tuple{!C_0,\dotsc,!C_m}$ ਹਨ।
+\begin{enumerate}
+  \tagitem{prvNot}{ਜੇਕਰ $!A \ident \lnot !B$,
+      ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$
+      ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvAnd}{ਜੇਕਰ $!A \ident (!B \land !C)$,
+      ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$
+      ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvOr}{ਜੇਕਰ $!A \ident (!B \lor !C)$,
+      ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$
+      ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvIf}{ਜੇਕਰ $!A \ident (!B \lif !C)$,
+      ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$
+      ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvIff}{ਜੇਕਰ $!A \ident (!B \liff !C)$,
+      ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$
+      ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvAll}{ਜੇਕਰ $!A \ident \lforall[x][!B]$,
+      ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,\lforall[x][!B_n]}$
+      ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+  \tagitem{prvEx}{ਜੇਕਰ $!A \ident \lexists[x][!B]$,
+      ਤਾਂ $\tuple{!B_0,\dotsc,!B_n,\lexists[x][!B_n]}$
+      ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।}{}
+\end{enumerate}
+!![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਦੇ ਅਸੂਲ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਹਰੇਕ
+!![obl]{formula} ਦੇ ਬਣਨ ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{proof}
+
+ਅਸੀਂ ਵਿਲੋਮ ਵੀ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ। ਇਹ ਅਹਿਮ ਹੈ ਕਿਉਂਕਿ ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ
+ਫ਼ਾਰਮੂਲਿਆਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਦੇ ਸਾਡੇ ਦੋਵੇਂ ਤਰੀਕੇ ਸਮਤੁੱਲ ਹਨ: ਦੋਹਾਂ ਤੋਂ ਇੱਕੋ ਨਤੀਜੇ
+ਮਿਲਦੇ ਹਨ। ਇਸਦਾ ਇਹ ਵੀ ਮਤਲਬ ਹੈ ਕਿ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਦੀ ਲੰਬਾਈ 'ਤੇ ਆਮ ਆਗਮਨ
+ਵਰਤ ਕੇ ਅਸੀਂ ਫ਼ਾਰਮੂਲਿਆਂ ਬਾਰੇ ਥਿਊਰਮਾਂ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ।
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+ਮੰਨ ਲਓ ਕਿ $\tuple{!A_0,\dotsc,!A_n}$ ਫ਼ਾਰਮੂਲੇ~$!A_n$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ
+ਹੈ ਅਤੇ $k \leq n$ ਹੈ। ਤਾਂ $\tuple{!A_0,\dotsc,!A_k}$ ਫ਼ਾਰਮੂਲੇ~$!A_k$
+ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{lem:fseq-init} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L]$ ਭਾਸ਼ਾ $\Lang L$ ਦੀਆਂ ਉਹਨਾਂ ਸਾਰੀਆਂ ਲੜੀਆਂ~$!A$ ਦਾ ਸਮੂਹ ਹੈ
+ਜਿਹਨਾਂ~$!A$ ਲਈ ਫ਼ਾਰਮੂਲੇ ਦੇ ਬਣਨ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $F$ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਚਿੰਨ੍ਹਾਂ ਦੀਆਂ ਉਹਨਾਂ ਸਾਰੀਆਂ ਲੜੀਆਂ ਦਾ ਸਮੂਹ ਹੈ
+ਜਿਹਨਾਂ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ ਹੈ। ਅਸੀਂ \olref[fol][syn][fseq]{prop:formed} ਵਿੱਚ
+ਦੇਖਿਆ ਹੈ ਕਿ $\Frm[L] \subseteq F$। ਸੋ ਹੁਣ ਅਸੀਂ ਵਿਲੋਮ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+
+ਮੰਨ ਲਓ ਕਿ $!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ $\tuple{!A_0,\dotsc,!A_n}$ ਹੈ।
+ਅਸੀਂ~$n$ 'ਤੇ ਮਜ਼ਬੂਤ ਆਗਮਨ ਨਾਲ ਸਿੱਧ ਕਰਦੇ ਹਾਂ ਕਿ $!A \in \Frm[L]$।
+ਸਾਡੀ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਹੈ ਕਿ ਚਿੰਨ੍ਹਾਂ ਦੀ ਹਰੇਕ ਲੜੀ ਜਿਸਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਦੀ
+ਲੰਬਾਈ $m < n$ ਹੋਵੇ, ਸਮੂਹ $\Frm[L]$ ਵਿੱਚ ਹੈ।
+ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ, ਜਾਂ ਤਾਂ $!A \ident !A_n$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ,
+ਜਾਂ ਅਜਿਹੇ $j,k < n$ ਜ਼ਰੂਰ ਹਨ ਜਿਹਨਾਂ ਲਈ ਹੇਠਲੀਆਂ ਗੱਲਾਂ ਵਿੱਚੋਂ ਇੱਕ ਸੱਚ ਹੈ:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A \ident \lnot !A_j$।}{}%
+    \tagitem{prvAnd}{$!A \ident (!A_j \land !A_k)$।}{}%
+    \tagitem{prvOr}{$!A \ident (!A_j \lor !A_k)$।}{}%
+    \tagitem{prvIf}{$!A \ident (!A_j \lif !A_k)$।}{}%
+    \tagitem{prvIff}{$!A \ident (!A_j \liff !A_k)$।}{}%
+    \tagitem{prvAll}{$!A \ident \lforall[x][!A_j]$।}{}%
+    \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$।}{}%
+\end{enumerate}
+ਹੁਣ ਅਸੀਂ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ। ਜੇਕਰ $!A$ ਪਰਮਾਣੂ ਫ਼ਾਰਮੂਲਾ ਹੈ, ਤਾਂ
+$!A_n \in \Frm[L_0]$। ਇਸਦੀ ਥਾਂ ਮੰਨ ਲਓ ਕਿ $!A \equiv (!A_j \land !A_k)$।
+\olref[fol][syn][fseq]{lem:fseq-init} ਤੋਂ, $\tuple{!A_0,\dotsc,!A_j}$
+ਅਤੇ $\tuple{!A_0,\dotsc,!A_k}$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਫ਼ਾਰਮੂਲਿਆਂ $!A_j$ ਅਤੇ~$!A_k$
+ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਹਨ। ਇਹ ਦੋਵੇਂ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਦੇ ਉਚਿਤ
+ਮੁੱਢਲੇ ਉਪ-ਅਨੁਕ੍ਰਮ ਹਨ, ਇਸ ਲਈ ਦੋਹਾਂ ਦੀ ਲੰਬਾਈ~$n$ ਤੋਂ ਘੱਟ ਹੈ।
+ਸੋ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $!A_j$ ਅਤੇ~$!A_k$ ਸਮੂਹ~$\Frm[L_0]$ ਵਿੱਚ ਹਨ,
+ਅਤੇ !![obl]{formula} ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $(!A_j \land !A_k)$ ਵੀ ਉਸੇ ਸਮੂਹ ਵਿੱਚ ਹੈ।
+ਬਾਕੀ ਸਥਿਤੀਆਂ ਵਿੱਚ ਵੀ ਇਹੀ ਦਲੀਲ ਚੱਲਦੀ ਹੈ।
+\end{proof}
+
+ਪਦਾਂ ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਦੇ ਗੁਣ !![obl]{formula}s ਦੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਵਰਗੇ ਹਨ।
+
+\begin{prop}
+\ollabel{prop:fseq-trm-equiv}
+$\Trm[L]$ ਭਾਸ਼ਾ $\Lang L$ ਦੀਆਂ ਉਹਨਾਂ ਸਾਰੀਆਂ ਲੜੀਆਂ $t$ ਦਾ ਸਮੂਹ ਹੈ
+ਜਿਹਨਾਂ~$t$ ਲਈ ਪਦ ਦੇ ਬਣਨ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਨੁਕ੍ਰਮ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{prop:fseq-trm-equiv} ਸਿੱਧ ਕਰੋ।
+ਇਸ਼ਾਰਾ: \olref[fol][syn][fseq]{thm:fseq-frm-equiv} ਦੇ ਸਬੂਤ ਵਰਗੀ ਰਣਨੀਤੀ ਵਰਤੋ।
+\end{prob}
+
+ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਵਿੱਚ ਦੋ ਕਿਸਮ ਦਾ ``ਫ਼ਾਲਤੂ ਸਮਾਨ'' ਆ ਸਕਦਾ ਹੈ: ਦੁਹਰਾਏ ਗਏ ਤੱਤ,
+ਅਤੇ ਅਜਿਹੇ ਤੱਤ ਜਿਹੜੇ !!{formula} ਜਾਂ ਪਦ ਬਣਾਉਣ ਵਿੱਚ ਕੰਮ ਨਹੀਂ ਆਉਂਦੇ।
+ਬਣਨ ਦੇ ਸਭ ਤੋਂ ਛੋਟੇ ਅਨੁਕ੍ਰਮਾਂ ਨੂੰ ਦੇਖ ਕੇ ਅਸੀਂ ਦੋਹਾਂ ਕਿਸਮਾਂ ਦੇ ਤੱਤ ਹਟਾ ਸਕਦੇ ਹਾਂ।
+
+\begin{defn}[ਬਣਨ ਦੇ ਸਭ ਤੋਂ ਛੋਟੇ ਅਨੁਕ੍ਰਮ]
+\ollabel{defn:minimal-fseq}
+ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ $\tuple{!A_0, \ldots, !A_n}$
+ਉਸ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ \emph{ਬਣਨ ਦਾ ਸਭ ਤੋਂ ਛੋਟਾ ਅਨੁਕ੍ਰਮ} (minimal formation sequence)
+ਹੈ, ਜੇਕਰ~$!A$ ਦੇ ਬਣਨ ਦੇ ਹਰੇਕ ਹੋਰ ਅਨੁਕ੍ਰਮ~$s$ ਦੀ ਲੰਬਾਈ~$n+1$ ਦੇ ਬਰਾਬਰ ਜਾਂ ਉਸ ਤੋਂ ਵੱਧ ਹੋਵੇ।
+
+ਇਸੇ ਤਰ੍ਹਾਂ, ਪਦ~$t$ ਦੇ ਬਣਨ ਦਾ ਅਨੁਕ੍ਰਮ $\tuple{t_0, \ldots, t_n}$
+ਉਸ ਪਦ~$t$ ਦੇ \emph{ਬਣਨ ਦਾ ਸਭ ਤੋਂ ਛੋਟਾ ਅਨੁਕ੍ਰਮ} ਹੈ,
+ਜੇਕਰ~$t$ ਦੇ ਬਣਨ ਦੇ ਹਰੇਕ ਹੋਰ ਅਨੁਕ੍ਰਮ~$s$ ਦੀ ਲੰਬਾਈ~$n+1$ ਦੇ ਬਰਾਬਰ ਜਾਂ ਉਸ ਤੋਂ ਵੱਧ ਹੋਵੇ।
+\end{defn}
+
+ਧਿਆਨ ਦਿਓ ਕਿ ਕਿਸੇ ਫ਼ਾਰਮੂਲੇ ਜਾਂ ਪਦ ਦੇ ਬਣਨ ਦੇ ਸਭ ਤੋਂ ਛੋਟੇ ਅਨੁਕ੍ਰਮ ਇੱਕ ਤੋਂ ਵੱਧ
+ਹੋ ਸਕਦੇ ਹਨ, ਪਰ ਉਹਨਾਂ ਵਿੱਚ ਲੜੀਆਂ ਠੀਕ ਉਹੀ ਹੋਣਗੀਆਂ।
+
+\begin{prop}
+\ollabel{prop:subformula-equivs}
+ਇਹ ਸਾਰੀਆਂ ਗੱਲਾਂ ਜਾਂ ਤਾਂ ਇਕੱਠੀਆਂ ਸੱਚ ਹਨ ਜਾਂ ਇਕੱਠੀਆਂ ਝੂਠ:
+\begin{enumerate}
+    \item $!B$, ਫ਼ਾਰਮੂਲੇ~$!A$ ਦਾ !!{subformula} ਹੈ।
+    \item $!B$, ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦੇ ਹਰੇਕ ਅਨੁਕ੍ਰਮ ਵਿੱਚ ਆਉਂਦਾ ਹੈ।
+    \item $!B$, ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਬਣਨ ਦੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਭ ਤੋਂ ਛੋਟੇ ਅਨੁਕ੍ਰਮ ਵਿੱਚ ਆਉਂਦਾ ਹੈ।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{prop:subformula-equivs} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{history}
+ਰੇਮੰਡ ਸਮਲੀਅਨ ਨੇ ਆਪਣੀ ਪਾਠ-ਪੁਸਤਕ \emph{First-Order Logic} \citep{Smullyan1968}
+ਵਿੱਚ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮ ਪੇਸ਼ ਕੀਤੇ ਸਨ।
+\citet{Zuckerman1973} ਨੇ ਬਣਨ ਦੇ ਅਨੁਕ੍ਰਮਾਂ ਦੇ ਕੁਝ ਹੋਰ ਗੁਣ ਸਿੱਧ ਕੀਤੇ।
+\end{history}
+
+\end{document}

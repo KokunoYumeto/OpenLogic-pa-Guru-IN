@@ -1,0 +1,412 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{tab}{pro}}
+      {\olfileid[pa]{pl}{tab}{pro}}
+
+\olsection{\usetoken{obl p}{tableau} ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
+
+\begin{ex}
+ਆਓ, !!{sentence} $(!A \land !B) \lif !A$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਲੱਭੀਏ।
+
+ਪਹਿਲਾਂ ਅਸੀਂ !![obl]{tableau} ਦੇ ਉੱਪਰ ਇਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਪਰਿਕਲਪਨਾ ਲਿਖਦੇ ਹਾਂ।
+\begin{oltableau}
+  [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
+    just = \TAss]
+\end{oltableau}
+
+ਇੱਥੇ ਸਿਰਫ਼ ਇੱਕ ਪਰਿਕਲਪਨਾ ਹੈ, ਸੋ ਸਿਰਫ਼ ਇੱਕ !!{signed formula} ਹੈ ਜਿਸ 'ਤੇ ਅਸੀਂ ਨਿਯਮ ਲਾ ਸਕਦੇ ਹਾਂ। (ਹਰੇਕ !![obl]{signed formula} 'ਤੇ ਹਮੇਸ਼ਾ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਨਿਯਮ ਲੱਗ ਸਕਦਾ ਹੈ। ਉਹ ਨਿਯਮ ਵਾਕ ਦੇ ਨਿਸ਼ਾਨ ਅਤੇ !![obl]{main operator} ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ।) ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਸਾਨੂੰ $\TRule{\False}{\lif}$ ਲਾਉਣਾ ਪਵੇਗਾ।
+\begin{oltableau}
+  [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
+    checked, just = \TAss
+    [\sFmla{\True}{\formula{A} \land \formula{B}},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{\formula{A}}, just={\TRule{\False}{\lif}[1]}]
+    ]
+  ]
+\end{oltableau}
+ਕਿਹੜੇ !![obl]{signed formula}s 'ਤੇ ਅਸੀਂ ਉਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਨਿਯਮ ਲਾ ਚੁੱਕੇ ਹਾਂ, ਇਹ ਯਾਦ ਰੱਖਣ ਲਈ ਅਸੀਂ ਵਾਕ ਕੋਲ ਟਿੱਕ ਲਾਉਂਦੇ ਹਾਂ। ਪਰ ਟਿੱਕ \emph{ਕੇਵਲ ਤਾਂ ਹੀ} ਲਾਓ ਜੇਕਰ ਨਿਯਮ ਹਰੇਕ ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਵਿੱਚ ਲੱਗ ਚੁੱਕਾ ਹੋਵੇ। ਜਦੋਂ ਕਿਸੇ !![obl]{signed formula} ਦਾ ਨਿਯਮ ਹਰੇਕ ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਵਿੱਚ ਲੱਗ ਜਾਵੇ, ਤਾਂ ਸਾਨੂੰ ਉਸ ਫ਼ਾਰਮੂਲੇ ਵੱਲ ਮੁੜ ਕੇ ਨਿਯਮ ਦੁਬਾਰਾ ਨਹੀਂ ਲਾਉਣਾ ਪਵੇਗਾ। ਇੱਥੇ ਸਿਰਫ਼ ਇੱਕ ਸ਼ਾਖਾ ਹੈ, ਸੋ ਨਿਯਮ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਲਾਉਣਾ ਪੈਂਦਾ ਹੈ। (ਧਿਆਨ ਦਿਓ ਕਿ ਟਿੱਕ ਸਿਰਫ਼ ਟੈਬਲੋ ਬਣਾਉਣ ਦੀ ਸਹੂਲਤ ਲਈ ਹਨ, ਟੈਬਲੋਆਂ ਦੀ ਰਸਮੀ ਬਣਾਵਟ ਦਾ ਹਿੱਸਾ ਨਹੀਂ ਹਨ।)
+
+ਇੱਕ ਨਵਾਂ !!{signed formula} ਹੈ ਜਿਸ 'ਤੇ ਅਸੀਂ ਨਿਯਮ ਲਾ ਸਕਦੇ ਹਾਂ: ਲਾਈਨ~$2$ ਵਾਲਾ $\sFmla{\True}{!A \land !B}$। $\TRule{\True}{\land}$ ਨਿਯਮ ਲਾਉਣ ਨਾਲ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{oltableau}
+  [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
+    checked, just = \TAss
+    [\sFmla{\True}{\formula{A} \land \formula{B}},
+      just={\TRule{\False}{\lif}[1]}, checked
+      [\sFmla{\False}{\formula{A}}, just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[2]}
+          [\sFmla{\True}{\formula{B}}, just={\TRule{\True}{\land}[2]}, close
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਹੁਣ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\True}{!A}$ (ਲਾਈਨ~$4$ 'ਤੇ) ਅਤੇ $\sFmla{\False}{!A}$ (ਲਾਈਨ~$3$ 'ਤੇ) ਦੋਵੇਂ ਹਨ, ਇਸ ਲਈ ਸ਼ਾਖਾ ਬੰਦ ਹੈ। ਕਿਉਂਕਿ ਇਹੀ ਇੱਕੋ ਸ਼ਾਖਾ ਹੈ, ਇਸ ਲਈ !!{tableau} ਬੰਦ ਹੈ। ਸਾਨੂੰ~$(!A \land !B) \lif !A$ ਲਈ ਬੰਦ !!{tableau} ਮਿਲ ਗਿਆ ਹੈ।
+\end{ex}
+
+\begin{ex}
+ਹੁਣ ਆਓ $(\lnot !A \lor !B) \lif (!A
+\lif !B)$ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਲੱਭੀਏ।
+
+ਅਸੀਂ ਇਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ:
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
+      (\formula{A} \lif \formula{B})}, just=\TAss]
+\end{oltableau}
+ਇਸ !![obl]{tableau} ਵਿਚਲੇ ਇੱਕੋ !![obl]{signed formula} ਦਾ !!{main operator}~$\lif$ ਅਤੇ ਨਿਸ਼ਾਨ~$\False$ ਹੈ। ਸੋ ਉਸ 'ਤੇ $\TRule{\False}{\lif}$ ਲਾਉਣ ਨਾਲ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B})
+      \lif (\formula{A} \lif \formula{B})}, just=\TAss, checked
+    [\sFmla{\True}{\lnot \formula{A} \lor \formula{B}},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{(\formula{A} \lif \formula{B})},
+        just={\TRule{\False}{\lif}[1]}
+      ]
+    ]
+  ]
+\end{oltableau}
+ਹੁਣ ਅਸੀਂ ਚੁਣ ਸਕਦੇ ਹਾਂ ਕਿ ਲਾਈਨ~$2$ 'ਤੇ~$\TRule{\True}{\lor}$ ਲਾਈਏ ਜਾਂ ਲਾਈਨ~$3$ 'ਤੇ $\TRule{\False}{\lif}$। ਅਸਲ ਵਿੱਚ ਕ੍ਰਮ ਨਾਲ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ, ਬਸ਼ਰਤੇ ਹਰੇਕ ਸ਼ਾਖਾ ਵਿੱਚ ਹਰੇਕ !![obl]{signed formula} 'ਤੇ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਨਿਯਮ ਲਾਇਆ ਜਾਵੇ। ਸੋ ਆਓ ਪਹਿਲਾ ਨਿਯਮ ਚੁਣੀਏ। $\TRule{\True}{\lor}$ ਨਿਯਮ ਨਾਲ !!{tableau} ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਨਿਯਮ ਦੇ ਦੋ ਸਿੱਟੇ ਦੋਹਾਂ ਨਵੀਆਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਨਵੇਂ !!{signed formula}s ਵਜੋਂ ਜੁੜਦੇ ਹਨ। ਇਸ ਤੋਂ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
+      (\formula{A} \lif \formula{B})}, just=\TAss, checked
+    [\sFmla{\True}{\lnot \formula{A} \lor \formula{B}},
+      just={\TRule{\False}{\lif}[1]}, checked
+      [\sFmla{\False}{(\formula{A} \lif \formula{B})},
+        just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\lor}[2]}]
+        [\sFmla{\True}{\formula{B}}, just={\TRule{\True}{\lor}[2]}]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਅਸੀਂ ਲਾਈਨ~$3$ 'ਤੇ $\TRule{\False}{\lif}$ ਨਿਯਮ ਅਜੇ ਨਹੀਂ ਲਾਇਆ। ਆਓ ਹੁਣ ਲਾਈਏ। ਸਮਾਂ ਬਚਾਉਣ ਲਈ ਅਸੀਂ ਇਸਨੂੰ ਦੋਹਾਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਇੱਕੋ ਵਾਰ ਲਾਉਂਦੇ ਹਾਂ। ਯਾਦ ਕਰੋ ਕਿ ਕਿਸੇ !![obl]{signed formula} ਕੋਲ ਟਿੱਕ ਅਸੀਂ ਕੇਵਲ ਤਾਂ ਹੀ ਲਾਉਂਦੇ ਹਾਂ ਜੇਕਰ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਨਿਯਮ ਹਰੇਕ ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਵਿੱਚ ਲਾ ਚੁੱਕੇ ਹੋਈਏ। ਸੋ ਜਿਸ ਵੀ ਸ਼ਾਖਾ ਵਿੱਚ ਉਹ !!{signed formula} ਹੈ ਜਿਸ 'ਤੇ ਨਿਯਮ ਲੱਗਦਾ ਹੈ, ਉਸ ਸ਼ਾਖਾ ਦੇ ਅਖ਼ੀਰ ਵਿੱਚ ਨਿਯਮ ਲਾਉਣਾ ਚੰਗਾ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਵੱਖ-ਵੱਖ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਹੋਰ ਹੇਠਾਂ ਜਾ ਕੇ ਸਾਨੂੰ ਮੁੜ ਉਸ !![obl]{signed formula} ਵੱਲ ਨਹੀਂ ਆਉਣਾ ਪਵੇਗਾ।
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
+      (\formula{A} \lif \formula{B})}, just=\TAss, checked
+    [\sFmla{\True}{\lnot \formula{A} \lor \formula{B}},
+      just={\TRule{\False}{\lif}[1]}, checked
+      [\sFmla{\False}{(\formula{A} \lif \formula{B})},
+        just={\TRule{\False}{\lif}[1]}, checked
+        [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\lor}[2]}
+          [\sFmla{\True}{\formula{A}}, just={\TRule{\False}{\lif}[3]}
+            [\sFmla{\False}{\formula{B}}, just={\TRule{\False}{\lif}[3]}]
+          ]
+        ]
+        [\sFmla{\True}{\formula{B}}, just={\TRule{\True}{\lor}[2]}
+          [\sFmla{\True}{\formula{A}}, just={\TRule{\False}{\lif}[3]}
+            [\sFmla{\False}{\formula{B}}, just={\TRule{\False}{\lif}[3]}, close]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਸੱਜੀ ਸ਼ਾਖਾ ਹੁਣ ਬੰਦ ਹੈ। ਖੱਬੀ ਸ਼ਾਖਾ ਵਿੱਚ ਅਸੀਂ ਅਜੇ ਲਾਈਨ~$4$ 'ਤੇ $\TRule{\True}{\lnot}$ ਨਿਯਮ ਲਾ ਸਕਦੇ ਹਾਂ। ਇਸ ਤੋਂ~$\sFmla{\False}{!A}$ ਮਿਲਦਾ ਹੈ ਅਤੇ ਖੱਬੀ ਸ਼ਾਖਾ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ:
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
+      (\formula{A} \lif \formula{B})}, just=\TAss, checked
+    [\sFmla{\True}{\lnot \formula{A} \lor \formula{B}},
+      just={\TRule{\False}{\lif}[1]}, checked
+      [\sFmla{\False}{(\formula{A} \lif \formula{B})},
+        just={\TRule{\False}{\lif}[1]}, checked
+        [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\lor}[2]}
+          [\sFmla{\True}{\formula{A}}, just={\TRule{\False}{\lif}[3]}
+            [\sFmla{\False}{\formula{B}}, just={\TRule{\False}{\lif}[3]}
+              [\sFmla{\False}{\formula{A}},
+                just={\TRule{\True}{\lnot}[4]}, close]
+            ]
+          ]
+        ]
+        [\sFmla{\True}{\formula{B}}, just={\TRule{\True}{\lor}[2]}
+          [\sFmla{\True}{\formula{A}}, just={\TRule{\False}{\lif}[3]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lif}[3]}, close]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+\end{ex}
+
+\begin{ex}
+ਪਰਿਕਲਪਨਾਵਾਂ ਵਜੋਂ !!{signed formula}s ਜਿੰਨੇ ਵੀ ਹੋਣ, ਅਸੀਂ ਉਹਨਾਂ ਲਈ !!{tableau} ਦੇ ਸਕਦੇ ਹਾਂ। ਅਕਸਰ ਸ਼ਾਖਾ ਨੂੰ ਵੰਡਣ ਵਾਲਾ ਇੱਕ ਤੋਂ ਵੱਧ ਨਿਯਮ ਵੀ ਲਾਉਣਾ ਪੈਂਦਾ ਹੈ। ਇੱਕ !![obl]{tableau} ਦੀਆਂ ਕਿੰਨੀਆਂ ਵੀ ਸ਼ਾਖਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਉਦਾਹਰਣ ਵਜੋਂ, ਸਮੂਹ $\{\sFmla{\True}{!A \lor (!B \land !C)}, \sFmla{\False}{(!A \lor !B) \land (!A
+  \lor !C)}\}$ ਲਈ ਇੱਕ !!{tableau} ਦੇਖੋ। ਅਸੀਂ ਪਹਿਲੀ ਪਰਿਕਲਪਨਾ 'ਤੇ $\TRule{\True}{\lor}$ ਲਾ ਕੇ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}]
+    ]
+  ]
+\end{oltableau}
+ਹੁਣ ਅਸੀਂ ਲਾਈਨ~$2$ 'ਤੇ $\TRule{\False}{\land}$ ਨਿਯਮ ਲਾ ਸਕਦੇ ਹਾਂ। ਅਸੀਂ ਇਹ ਦੋਹਾਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਇੱਕੋ ਵਾਰ ਕਰਦੇ ਹਾਂ, ਇਸ ਲਈ ਲਾਈਨ~$2$ 'ਤੇ ਟਿੱਕ ਲਾ ਸਕਦੇ ਹਾਂ:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਹੁਣ ਅਸੀਂ $\TRule{\False}{\lor}$ ਨਿਯਮ ਉਹਨਾਂ ਸਾਰੀਆਂ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਲਾ ਸਕਦੇ ਹਾਂ ਜਿਹਨਾਂ ਵਿੱਚ $!A \lor !B$ ਹੈ:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}}, just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}}, just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਸਭ ਤੋਂ ਖੱਬੀ ਸ਼ਾਖਾ ਹੁਣ ਬੰਦ ਹੈ। ਆਓ ਹੁਣ $!A \lor !C$ 'ਤੇ $\TRule{\False}{\lor}$ ਲਾਈਏ:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}, move by=2
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}, move by=2
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+ਧਿਆਨ ਦਿਓ ਕਿ ਗੱਲ ਸਾਫ਼ ਦਿਖਾਉਣ ਲਈ ਅਸੀਂ $\TRule{\False}{\lor}$ ਨੂੰ ਦੂਜੀ ਵਾਰ ਲਾਉਣ ਨਾਲ ਮਿਲੇ ਨਤੀਜੇ ਨੂੰ ਹੇਠਾਂ ਖਿਸਕਾਇਆ ਹੈ। ਇੱਥੇ ਇੰਝ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਸੀ, ਕਿਉਂਕਿ ਦੋਹਾਂ ਥਾਵਾਂ 'ਤੇ ਕਦਮ ਨੂੰ ਸਹੀ ਠਹਿਰਾਉਣ ਲਈ ਉਹੀ ਗੱਲ ਲਿਖੀ ਜਾਣੀ ਸੀ।
+
+ਦੋ ਸ਼ਾਖਾਵਾਂ ਅਜੇ ਖੁੱਲ੍ਹੀਆਂ ਹਨ ਅਤੇ ਲਾਈਨ~$3$ ਦੇ ਫ਼ਾਰਮੂਲੇ $\sFmla{\True}{!B \land !C}$ 'ਤੇ ਅਜੇ ਟਿੱਕ ਨਹੀਂ ਲੱਗਿਆ। ਉਸ 'ਤੇ $\TRule{\True}{\land}$ ਲਾ ਕੇ ਸਾਨੂੰ ਬੰਦ !!{tableau} ਮਿਲਦਾ ਹੈ:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}, checked
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}
+              [\sFmla{\True}{\formula{B}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\True}{\formula{C}},
+                  just={\TRule{\True}{\land}[3]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}
+              [\sFmla{\True}{\formula{B}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\True}{\formula{C}},
+                  just={\TRule{\True}{\land}[3]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+
+ਤੁਲਨਾ ਲਈ, ਇਹ ਪਰਿਕਲਪਨਾਵਾਂ ਦੇ ਉਸੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ ਜਿਸ ਵਿੱਚ ਨਿਯਮ ਵੱਖਰੇ ਕ੍ਰਮ ਵਿੱਚ ਲਾਏ ਹਨ:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\False}{\formula{A} \lor \formula{B}},
+        just={\TRule{\False}{\land}[2]}, checked
+        [\sFmla{\False}{\formula{A}},
+          just={\TRule{\False}{\lor}[3]}
+          [\sFmla{\False}{\formula{B}},
+            just={\TRule{\False}{\lor}[3]}
+            [\sFmla{\True}{\formula{A}},
+              just={\TRule{\True}{\lor}[1]},close
+            ]
+            [\sFmla{\True}{\formula{B} \land \formula{C}},
+              just={\TRule{\True}{\lor}[1]}, checked
+              [\sFmla{\True}{\formula{B}},
+                just={\TRule{\True}{\land}[6]}
+                [\sFmla{\True}{\formula{C}},
+                  just={\TRule{\True}{\land}[6]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+      [\sFmla{\False}{\formula{A} \lor \formula{C}},
+        just={\TRule{\False}{\land}[2]}, checked
+        [\sFmla{\False}{\formula{A}},
+          just={\TRule{\False}{\lor}[3]}
+          [\sFmla{\False}{\formula{C}},
+            just={\TRule{\False}{\lor}[3]}
+            [\sFmla{\True}{\formula{A}},
+              just={\TRule{\True}{\lor}[1]},close
+            ]
+            [\sFmla{\True}{\formula{B} \land \formula{C}},
+              just={\TRule{\True}{\lor}[1]}, checked
+              [\sFmla{\True}{\formula{B}},
+                just={\TRule{\True}{\land}[6]}
+                [\sFmla{\True}{\formula{C}},
+                  just={\TRule{\True}{\land}[6]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+\end{ex}
+
+\begin{prob}
+ਹੇਠਲੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਬੰਦ !!{tableau} ਦਿਓ:
+\begin{enumerate}
+\item $\sFmla{\True}{!A \land (!B \land !C)}, \sFmla{\False}{(!A \land !B) \land !C}$।
+\item $\sFmla{\True}{!A \lor (!B \lor !C)}, \sFmla{\False}{(!A \lor !B) \lor !C}$।
+\item $\sFmla{\True}{!A \lif (!B \lif !C)}, \sFmla{\False}{!B \lif (!A \lif !C)}$।
+\item $\sFmla{\True}{!A}, \sFmla{\False}{\lnot\lnot !A}$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ਹੇਠਲੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਬੰਦ !!{tableau} ਦਿਓ:
+\begin{enumerate}
+\item $\sFmla{\True}{(!A \lor !B) \lif !C}, \sFmla{\False}{!A \lif !C}$।
+\item $\sFmla{\True}{(!A \lif !C) \land (!B \lif !C)}, \sFmla{\False}{(!A \lor !B) \lif !C}$।
+\item $\sFmla{\False}{\lnot(!A \land \lnot !A)}$।
+\item $\sFmla{\True}{!B \lif !A}, \sFmla{\False}{\lnot !A \lif \lnot !B}$।
+\item $\sFmla{\False}{(!A \lif \lnot !A) \lif \lnot !A}$।
+\item $\sFmla{\False}{\lnot(!A \lif !B) \lif \lnot !B}$।
+\item $\sFmla{\True}{!A \lif !C}, \sFmla{\False}{\lnot (!A \land \lnot !C)}$।
+\item $\sFmla{\True}{!A \land \lnot !C}, \sFmla{\False}{\lnot (!A \lif !C)}$।
+\item $\sFmla{\True}{!A \lor !B}, \sFmla{\True}{\lnot !B}, \sFmla{\False}{!A}$।
+\item $\sFmla{\True}{\lnot !A \lor \lnot !B}, \sFmla{\False}{\lnot(!A \land !B)}$।
+\item $\sFmla{\False}{(\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)}$।
+\item $\sFmla{\False}{\lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)}$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ਹੇਠਲੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਬੰਦ !!{tableau} ਦਿਓ:
+\begin{enumerate}
+\item $\sFmla{\True}{\lnot(!A \lif !B)}, \sFmla{\False}{!A}$।
+\item $\sFmla{\True}{\lnot(!A \land !B)}, \sFmla{\False}{\lnot !A \lor \lnot !B}$।
+\item $\sFmla{\True}{!A \lif !B}, \sFmla{\False}{\lnot !A \lor !B}$।
+\item $\sFmla{\False}{\lnot \lnot !A \lif !A}$।
+\item $\sFmla{\True}{!A \lif !B}, \sFmla{\True}{\lnot !A \lif !B}, \sFmla{\False}{!B}$।
+\item $\sFmla{\True}{(!A \land !B) \lif !C}, \sFmla{\False}{(!A \lif !C) \lor (!B \lif !C)}$।
+\item $\sFmla{\True}{(!A \lif !B) \lif !A}, \sFmla{\False}{!A}$।
+\item $\sFmla{\False}{(!A \lif !B) \lor (!B \lif !C)}$।
+\end{enumerate}
+\end{prob}
+
+\end{document}

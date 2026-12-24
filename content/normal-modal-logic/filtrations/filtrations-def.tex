@@ -1,0 +1,181 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: filtrations-def
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{fil}{fil}
+
+\olsection{ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ}
+
+ਸਮੂਹ $\Gamma$ ਰਾਹੀਂ ਮਾਡਲ $\mModel{M}$ ਦੀ ``ਇੱਕੋ ਇੱਕ'' ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ
+ਦੀ ਥਾਂ ਅਸੀਂ ਇਹ ਤੈਅ ਕਰਦੇ ਹਾਂ ਕਿ ਕੋਈ ਮਾਡਲ~$\mModel{M^*}$ ਕਦੋਂ~$\mModel{M}$ ਦੀ
+ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਗਿਣਿਆ ਜਾਵੇਗਾ। ਸਾਰੀਆਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਵਿੱਚ ਦੁਨੀਆਵਾਂ ਦਾ ਸਮੂਹ~$W^*$
+ਅਤੇ ਮੁੱਲ-ਵੰਡ~$V^*$ ਇੱਕੋ ਹੁੰਦੇ ਹਨ। ਪਰ ਵੱਖ-ਵੱਖ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਵਿੱਚ ਪਹੁੰਚ ਦੇ
+ਸੰਬੰਧ~$R^*$ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ। ਫਿਰ ਵੀ, ਕਿਸੇ ਮਾਡਲ ਨੂੰ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਗਿਣਨ ਲਈ
+$R^*$ ਨੂੰ ਕੁਝ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਨੀਆਂ ਪੈਂਦੀਆਂ ਹਨ। ਇਹ ਬਿਲਕੁਲ ਉਹੀ ਸ਼ਰਤਾਂ ਹਨ
+ਜਿਹਨਾਂ ਦੀ ਸਾਨੂੰ ਮੁੱਖ ਨਤੀਜਾ ਸਿੱਧ ਕਰਨ ਲਈ ਲੋੜ ਪਵੇਗੀ: ਜੇਕਰ $!A \in
+\Gamma$, ਤਾਂ $\mSat{M}{!A}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!A}[{[w]}]$।
+
+\begin{defn}\ollabel{defn:filtration}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ ਅਤੇ $\mModel{M} = \tuple{W,
+    R, V}$। ਕਿਸੇ ਵੀ ਮਾਡਲ $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ ਨੂੰ
+  \emph{ਸਮੂਹ $\Gamma$ ਰਾਹੀਂ ਮਾਡਲ $\mModel{M}$ ਦੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ} (filtration)
+  ਕਹਿੰਦੇ ਹਾਂ ਜੇਕਰ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਹੋਣ:
+  \begin{enumerate}
+  \item $W^* = \Setabs{[w]}{w \in W}$;
+  \item \ollabel{defn:filtration-R}%
+    ਕਿਸੇ ਵੀ $u,v \in W$ ਲਈ:
+    \begin{enumerate}
+    \item \ollabel{defn:filtration-R1}%
+      ਜੇਕਰ $Ruv$, ਤਾਂ $R^*[u][v]$;
+    \tagitem{prvBox}{\ollabel{defn:filtration-R2}%
+      ਜੇਕਰ $R^*[u][v]$, ਤਾਂ ਕਿਸੇ ਵੀ $\Box !A \in \Gamma$ ਲਈ,
+      ਜੇਕਰ $\mSat{M}{\Box!A}[u]$, ਤਾਂ $\mSat{M}{!A}[v]$}{};
+    \tagitem{prvDiamond}{\ollabel{defn:filtration-R3}%
+      ਜੇਕਰ $R^*[u][v]$, ਤਾਂ ਕਿਸੇ ਵੀ $\Diamond !A \in \Gamma$ ਲਈ,
+      ਜੇਕਰ $\mSat{M}{!A}[v]$, ਤਾਂ $\mSat{M}{\Diamond!A}[u]$।}{}
+    \end{enumerate}
+  \item $V^*(p) = \Setabs{[u]}{u \in V(p)}$।
+  \end{enumerate}
+\end{defn}
+
+ਇਹ ਸੋਚਣਾ ਲਾਹੇਵੰਦ ਹੈ ਕਿ $V^*(p)$ ਕੀ ਹੈ: ਮਾਡਲ~$\mModel{M}$ ਦੀਆਂ ਜਿਹਨਾਂ
+ਦੁਨੀਆਵਾਂ~$w$ ਵਿੱਚ $p$ ਸੱਚ ਹੈ, ਉਹਨਾਂ ਸਾਰੀਆਂ ਦੀਆਂ ਸਮਤੁੱਲ ਸ਼੍ਰੇਣੀਆਂ~$[w]$
+ਦਾ ਸਮੂਹ। ਇੱਕ ਪਾਸੇ, ਜੇ $w \in V(p)$, ਤਾਂ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $[w] \in
+V^*(p)$। ਪਰ ਇਹ ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ ਜੇ $[w] \in V^*(p)$, ਤਾਂ $w \in V(p)$।
+ਜੇ $[w] \in V^*(p)$, ਤਾਂ ਸਿਰਫ਼ ਇੰਨਾ ਪੱਕਾ ਹੈ ਕਿ \emph{ਘੱਟੋ-ਘੱਟ ਇੱਕ}~$u \in V(p)$
+ਲਈ $[w] = [u]$। ਸਪਸ਼ਟ ਹੈ ਕਿ $[w] = [u]$ ਦਾ ਮਤਲਬ $w \equiv u$ ਹੈ।
+ਸੋ ਜਦੋਂ $[w] \in
+V^*(p)$, ਤਾਂ ਅਸੀਂ (ਸਿਰਫ਼) ਇੰਨਾ ਸਿੱਟਾ ਕੱਢ ਸਕਦੇ ਹਾਂ ਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ $u \in
+V(p)$ ਲਈ $w \equiv u$।
+
+\begin{thm}\ollabel{thm:filtrations}
+  ਜੇਕਰ ਮਾਡਲ $\mModel{M^*}$ ਸਮੂਹ $\Gamma$ ਰਾਹੀਂ ਮਾਡਲ $\mModel{M}$ ਦੀ
+  ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ, ਤਾਂ ਹਰੇਕ $!A \in \Gamma$ ਅਤੇ ਹਰੇਕ $w \in W$ ਲਈ
+  $\mSat{M}{!A}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!A}[{[w]}]$।
+\end{thm}
+
+\begin{proof}
+  ਅਸੀਂ ਫ਼ਾਰਮੂਲੇ $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਕਰਦੇ ਹਾਂ ਅਤੇ ਇਹ ਗੱਲ ਵਰਤਦੇ ਹਾਂ ਕਿ
+  $\Gamma$ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ। ਕਿਉਂਕਿ $!A \in \Gamma$ ਅਤੇ $\Gamma$
+  ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ, ਇਸ ਲਈ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਸਾਰੇ !!{subformula}s ਵੀ $\in
+  \Gamma$ ਹਨ। ਇਸ ਲਈ ਹਰੇਕ ਆਗਮਨ ਕਦਮ ਵਿੱਚ ਆਗਮਨ ਪਰਿਕਲਪਨਾ
+  ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ !![obl]{subformula}s 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{ਨਾ ਤਾਂ
+        $\mSat{M}{\indfrm}[w]$, ਨਾ $\mSat{M^*}{\indfrm}[{[w]}]$।}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹਨ:
+        $\mSat{M}{\indfrm}[w]$ ਅਤੇ $\mSat{M^*}{\indfrm}[{[w]}]$।}}{}
+    \item \indcase{!A}{p}{ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵਾਲੀ ਦਿਸ਼ਾ ਸਪਸ਼ਟ ਹੈ: ਜੇਕਰ
+      $\mSat{M}{\indfrm}[w]$, ਤਾਂ $w \in V(p)$, ਜਿਸ ਤੋਂ $[w]
+      \in V^*(p)$ ਮਿਲਦਾ ਹੈ, ਭਾਵ $\mSat{M^*}{\indfrm}[{[w]}]$।
+      ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਮੰਨ ਲਓ ਕਿ $\mSat{M^*}{\indfrm}[{[w]}]$, ਭਾਵ $[w] \in
+      V^*(p)$। ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $v \in V(p)$ ਲਈ $w \equiv v$।
+      ਸਪਸ਼ਟ ਹੈ ਕਿ ਫਿਰ $\mSat{M}{p}[v]$ ਵੀ ਹੈ। ਕਿਉਂਕਿ $w \equiv v$,
+      ਇਸ ਲਈ $w$ ਅਤੇ $v$ ਵਿੱਚ ਸਮੂਹ~$\Gamma$ ਦੇ ਬਿਲਕੁਲ ਉਹੀ !!{formula}s
+      ਸੱਚ ਹਨ। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $p
+      \in \Gamma$ ਅਤੇ $\mSat{M}{p}[v]$, ਇਸ ਲਈ $\mSat{M}{\indfrm}[w]$।}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}
+         {\iftag{probNot}{ਸਵਾਲ।}
+         {$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M}{!B}[w]$।
+          ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\mSat/{M}{!B}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+          $\mSat/{M^*}{!B}[{[w]}]$। ਅਖ਼ੀਰ ਵਿੱਚ, $\mSat/{M^*}{!B}[{[w]}]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{\indfrm}[{[w]}]$।}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}
+          {\iftag{probAnd}{ਸਵਾਲ।}
+          {$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!B}[w]$ ਅਤੇ
+          $\mSat{M}{!C}[w]$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\mSat{M}{!B}[w]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!B}[{[w]}]$, ਅਤੇ $\mSat{M}{!C}[w]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!C}[{[w]}]$। ਅਤੇ $\mSat{M^*}{\indfrm}[{[w]}]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!B}[{[w]}]$ ਅਤੇ
+          $\mSat{M^*}{!C}[{[w]}]$।}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}
+          {\iftag{probOr}{ਸਵਾਲ।}
+          {$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!B}[w]$ ਜਾਂ
+          $\mSat{M}{!C}[w]$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\mSat{M}{!B}[w]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!B}[{[w]}]$, ਅਤੇ $\mSat{M}{!C}[w]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!C}[{[w]}]$। ਅਤੇ $\mSat{M^*}{\indfrm}[{[w]}]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!B}[{[w]}]$ ਜਾਂ
+          $\mSat{M^*}{!C}[{[w]}]$।}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}
+          {\iftag{probIf}{ਸਵਾਲ।}
+          {$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M}{!B}[w]$ ਜਾਂ
+          $\mSat{M}{!C}[w]$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\mSat{M}{!B}[w]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!B}[{[w]}]$, ਅਤੇ $\mSat{M}{!C}[w]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!C}[{[w]}]$। ਅਤੇ $\mSat{M^*}{\indfrm}[{[w]}]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat/{M^*}{!B}[{[w]}]$ ਜਾਂ
+          $\mSat{M^*}{!C}[{[w]}]$।}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}
+          {\iftag{probIff}{ਸਵਾਲ।}
+          {$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ
+          $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat{M}{!C}[w]$ ਦੋਵੇਂ ਹੋਣ, ਜਾਂ
+          $\mSat/{M}{!B}[w]$ ਅਤੇ $\mSat/{M}{!C}[w]$ ਦੋਵੇਂ ਹੋਣ।
+          ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ, $\mSat{M}{!B}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+          $\mSat{M^*}{!B}[{[w]}]$, ਅਤੇ $\mSat{M}{!C}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+          $\mSat{M^*}{!C}[{[w]}]$। ਅਤੇ $\mSat{M^*}{\indfrm}[{[w]}]$
+          ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $\mSat{M^*}{!B}[{[w]}]$ ਅਤੇ
+          $\mSat{M^*}{!C}[{[w]}]$ ਦੋਵੇਂ ਹੋਣ, ਜਾਂ $\mSat/{M^*}{!B}[{[w]}]$
+          ਅਤੇ $\mSat/{M^*}{!C}[{[w]}]$ ਦੋਵੇਂ ਹੋਣ।}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}
+          {\iftag{probBox}{ਸਵਾਲ।}
+          {ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\indfrm}[w]$। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ
+          $\mSat{M^*}{\indfrm}[{[w]}]$, ਅਜਿਹਾ $v$ ਲਓ ਜਿਸ ਲਈ
+          $R^*[w][v]$। \olref{defn:filtration}\olref{defn:filtration-R2}
+          ਤੋਂ $\mSat{M}{!B}[v]$, ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+          $\mSat{M^*}{!B}[{[v]}]$। ਕਿਉਂਕਿ ਅਸੀਂ ਅਜਿਹਾ ਕੋਈ ਵੀ $v$ ਲਿਆ ਸੀ,
+          ਇਸ ਲਈ $\mSat{M^*}{\indfrm}[{[w]}]$।
+
+          ਹੁਣ ਉਲਟੀ ਦਿਸ਼ਾ: ਮੰਨ ਲਓ ਕਿ $\mSat{M^*}{\indfrm}[{[w]}]$ ਅਤੇ ਕੋਈ ਵੀ
+          ਅਜਿਹਾ $v$ ਲਓ ਜਿਸ ਲਈ $Rwv$। \olref{defn:filtration}\olref{defn:filtration-R1}
+          ਤੋਂ $R^*[w][v]$, ਇਸ ਲਈ $\mSat{M^*}{!B}[{[v]}]$। ਆਗਮਨ
+          ਪਰਿਕਲਪਨਾ ਤੋਂ $\mSat{M}{!B}[v]$, ਅਤੇ ਕਿਉਂਕਿ ਅਸੀਂ ਅਜਿਹਾ ਕੋਈ ਵੀ $v$
+          ਲਿਆ ਸੀ, ਇਸ ਲਈ $\mSat{M}{\indfrm}[w]$।}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}
+          {\iftag{probDiamond}{ਸਵਾਲ।}
+          {ਮੰਨ ਲਓ ਕਿ $\mSat{M}{\indfrm}[w]$। ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ $v \in W$
+          ਲਈ $Rwv$ ਅਤੇ $\mSat{M}{!B}[v]$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ
+          $\mSat{M^*}{!B}[{[v]}]$, ਅਤੇ
+          \olref{defn:filtration}\olref{defn:filtration-R1} ਤੋਂ
+          $R^*[w][v]$। ਇਸ ਲਈ $\mSat{M^*}{\indfrm}[{[w]}]$।
+
+          ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\mSat{M^*}{\indfrm}[{[w]}]$। ਤਾਂ ਅਜਿਹਾ ਇੱਕ $[v]
+          \in W^*$ ਹੈ ਜਿਸ ਲਈ $R^*[w][v]$ ਅਤੇ $\mSat{M^*}{!B}[{[v]}]$।
+          ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\mSat{M}{!B}[v]$। ਇਸ ਲਈ
+          \olref{defn:filtration}\olref{defn:filtration-R3} ਤੋਂ
+          $\mSat{M}{\indfrm}[w]$।}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[nml][fil][fil]{thm:filtrations} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+
+ਜੋ ਗੱਲ ਮਾਡਲ ਦੀਆਂ ਦੁਨੀਆਵਾਂ ਵਿੱਚ ਸੱਚ ਹੋਣ ਬਾਰੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਉਹ ਮਾਡਲ ਵਿੱਚ
+ਸੱਚ ਹੋਣ ਅਤੇ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਵੈਧ ਹੋਣ ਬਾਰੇ ਵੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।
+
+\begin{cor}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਉਪ-ਫ਼ਾਰਮੂਲਿਆਂ ਲਈ ਬੰਦ ਹੈ। ਤਾਂ:
+  \begin{enumerate}
+  \item ਜੇਕਰ ਮਾਡਲ $\mModel{M^*}$ ਸਮੂਹ $\Gamma$ ਰਾਹੀਂ ਮਾਡਲ $\mModel{M}$
+    ਦੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਹੈ, ਤਾਂ ਕਿਸੇ ਵੀ $!A \in \Gamma$ ਲਈ $\mSat{M}{!A}$
+    ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M^*}{!A}$।
+  \item ਜੇਕਰ $\mClass{C}$ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਹੈ ਅਤੇ $\Gamma(\mClass{C})$
+    ਸ਼੍ਰੇਣੀ $\mClass{C}$ ਦੇ ਮਾਡਲਾਂ ਦੀਆਂ $\Gamma$-ਫ਼ਿਲਟ੍ਰੇਸ਼ਨਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਹੈ,
+    ਤਾਂ ਕੋਈ ਵੀ !!{formula}~$!A \in \Gamma$ ਸ਼੍ਰੇਣੀ $\mClass{C}$ ਵਿੱਚ ਵੈਧ
+    ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ $\Gamma(\mClass{C})$ ਵਿੱਚ ਵੈਧ ਹੈ।
+  \end{enumerate}
+\end{cor}
+
+
+
+\end{document}

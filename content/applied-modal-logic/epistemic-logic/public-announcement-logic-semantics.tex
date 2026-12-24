@@ -1,0 +1,108 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{aml}{el}{psm}
+
+\olsection{ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਦੇ ਤਰਕ ਦੇ ਅਰਥ-ਨਿਯਮ}
+
+ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਦੇ ਤਰਕਾਂ ਲਈ ਸੰਬੰਧ-ਮਾਡਲ ਉਹੀ ਹਨ ਜੋ ਗਿਆਨ ਦੇ ਤਰਕਾਂ ਲਈ ਸਨ।
+ਪਰ ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਦੇ ਸੰਯੋਜਕ ਦੇ ਅਰਥ-ਨਿਯਮ ਨਵੇਂ ਹਨ।
+
+\begin{defn}\ollabel{defn:mmodels}
+  ਮਾਡਲ~$\mModel M = \tuple{W, R, V}$ ਦੀ \emph{ਦੁਨੀਆ~$w$ ਵਿੱਚ !![obl]{formula}~$!A$ ਦੇ ਸੱਚ ਹੋਣ} (truth at a world) ਨੂੰ
+  ਚਿੰਨ੍ਹਾਂ ਵਿੱਚ $\mSat{M}{!A}[w]$ ਲਿਖਦੇ ਹਾਂ। ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{ਕਦੇ ਵੀ $\mSat{M}{\lfalse}[w]$ ਨਹੀਂ ਹੁੰਦਾ}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{ਹਮੇਸ਼ਾ $\mSat{M}{\ltrue}[w]$ ਹੁੰਦਾ ਹੈ}।}{}
+  \item $\mSat{M}{p}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $w \in V(p)$।
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat/{M}{!B}[w]$}।}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat{M}{!C}[w]$}।}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat{M}{!B}[w]$ ਜਾਂ $\mSat{M}{!C}[w]$} (ਜਾਂ ਦੋਵੇਂ)।}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $\mSat/{M}{!B}[w]$ ਜਾਂ $\mSat{M}{!C}[w]$}।}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    ਜਾਂ ਤਾਂ $\mSat{M}{!B}[w]$ ਅਤੇ $\mSat{M}{!C}[w]$ ਦੋਵੇਂ ਸੱਚ ਹਨ,
+    ਜਾਂ ਨਾ $\mSat{M}{!B}[w]$ ਸੱਚ ਹੈ, ਨਾ $\mSat{M}{!C}[w]$}।}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+    $R_a ww'$ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਨ ਵਾਲੀ ਹਰੇਕ ਦੁਨੀਆ $w' \in W$ ਲਈ $\mSat{M}{!B}[w']$ ਹੈ}।
+  \item\ollabel{defn:sub:mmodels-pal}
+    \indcase{!A}{[!B] !C}{$\mSat{M}{\indfrm}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ:
+    ਜੇਕਰ $\mSat{M}{!B}[w]$ ਹੈ, ਤਾਂ $\mSat{M \mid !B}{!C}[w]$ ਹੈ}।
+
+  ਇੱਥੇ $\mModel M \mid !B = \tuple{W', R', V'}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+    \item $W' = \Setabs{ u \in W}{\mSat{M}{!B}[u]}$। ਸੋ ਮਾਡਲ $\mModel M \mid !B$ ਦੀਆਂ ਦੁਨੀਆਵਾਂ ਮਾਡਲ~$\mModel M$ ਦੀਆਂ ਉਹ ਦੁਨੀਆਵਾਂ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ $!B$ ਸੱਚ ਹੈ।
+    \item $R'_a = R_a \cap (W' \times W')$। ਅਸੀਂ ਹਰੇਕ ਵਿਅਕਤੀ ਲਈ ਪਹੁੰਚ ਦਾ ਸੰਬੰਧ ਬੱਸ ਉਹਨਾਂ ਦੁਨੀਆਵਾਂ ਤੱਕ ਰੱਖਦੇ ਹਾਂ ਜੋ~$W'$ ਵਿੱਚ ਰਹਿ ਗਈਆਂ ਹਨ।
+    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$। ਇਸੇ ਤਰ੍ਹਾਂ ਦੁਨੀਆਵਾਂ ਵਿੱਚ ਕਥਨ-ਚਲਾਂ ਦੀਆਂ ਮੁੱਲ-ਵੰਡਾਂ ਉਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।
+      ਇਹ ਇਸ ਖ਼ਿਆਲ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ ਜਾਣਕਾਰੀ ਨਾਲ ਜੁੜੀਆਂ ਘਟਨਾਵਾਂ ਕਥਨ-ਚਲਾਂ ਦੇ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲ ਨਹੀਂ ਬਦਲਦੀਆਂ।
+  \end{enumerate}
+
+  \end{enumerate}
+\end{defn}
+
+ਸੋ ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਦੇ ਤਰਕਾਂ ਦੀ ਖ਼ਾਸ ਗੱਲ ਇਹ ਹੈ ਕਿ ਕਦੇ-ਕਦੇ ਮਾਡਲ~$\mModel M$ ਵਿੱਚ ਇੱਕ !![obl]{formula} ਦੇ ਸੱਚ ਹੋਣ ਦਾ ਫ਼ੈਸਲਾ ਮਾਡਲ~$\mModel M$ ਤੋਂ ਵੱਖਰੇ ਮਾਡਲ ਨੂੰ ਦੇਖ ਕੇ ਹੀ ਕਰ ਸਕਦੇ ਹਾਂ।
+
+ਇਹ ਵੀ ਧਿਆਨ ਦਿਓ ਕਿ ਸਾਡੇ ਅਰਥ-ਨਿਯਮ ਐਲਾਨ ਦੇ ਸੰਯੋਜਕ ਨੂੰ $\Box$~ਸੰਯੋਜਕ ਵਾਂਗ ਲੈਂਦੇ ਹਨ।
+ਇਸ ਲਈ ਜੇ ਕਿਸੇ ਦੁਨੀਆ ਵਿੱਚ !![obl]{formula}~$!A$ ਦਾ ਸੱਚਾ ਐਲਾਨ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਤਾਂ ਉੱਥੇ $[!A]!B$ ਆਪਣੇ ਆਪ ਸੱਚ ਹੋਵੇਗਾ, ਜਿਵੇਂ ਸਾਰੇ $\Box$ ਵਾਲੇ !!{formula}s ਆਖ਼ਰੀ ਬਿੰਦੂਆਂ 'ਤੇ ਸੱਚ ਹੁੰਦੇ ਹਨ।
+
+\begin{figure}
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below left:$p, \lnot q$}]{$w_1$};
+      \node[world] (w2) [left=of w1, label={left:$\lnot p, \lnot q$}]{$w_2$};
+      \node[world] (w3) [above=of w1, label={right:$p, q$}] {$w_3$};
+      \draw[<->] (w1) to [swap] node {$b$} (w2);
+      \draw[->,loop below] (w1) to node {$a, b$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a, b$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a, b$} (w3) ;
+
+      \node[world](v1)[right of=w1, xshift=1.25in, label={right:$p, \lnot q$}]{$w'_1$};
+      \node[world](v3)[above of=v1,label={right:$p,q$}]{$w'_3$};
+      \draw[<->] (v1) to node {$a$} (v3);
+      \draw[->,loop below] (v1) to node {$a,b$} (v1);
+      \draw[->,loop above] (v3) to node {$a,b$} (v3) ;
+
+      \node(m)[below=of w1]{$\mModel M$};
+      \node(m')[below=of v1]{$\mModel M \mid p$};
+
+      \draw[-,dotted] (w1) to node {\footnotesize $p$ ਦਾ ਐਲਾਨ}(v1) ;
+
+    \end{tikzpicture}
+  \end{center}
+  \caption{$p$ ਦੇ ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਤੋਂ ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ।}
+  \ollabel{fig:announcement-example}
+\end{figure}
+
+ਅਸੀਂ ਇੱਕ !![obl]{formula} ਦੇ ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਨੂੰ ਮਾਡਲ ਛੋਟਾ ਕਰਨ ਵਜੋਂ ਦੇਖ ਸਕਦੇ ਹਾਂ, ਭਾਵ ਮਾਡਲ ਨੂੰ ਉਹਨਾਂ ਦੁਨੀਆਵਾਂ ਤੱਕ ਰੱਖਣ ਵਜੋਂ ਜਿਹਨਾਂ ਵਿੱਚ ਉਹ !!{formula} ਸੱਚ ਸੀ।
+\olref{fig:announcement-example} ਵਿੱਚ~$p$ ਦੇ ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਦੇ ਅਸਰ ਦੀ ਇੱਕ ਉਦਾਹਰਣ ਹੈ।
+ਉਸ ਮਾਡਲ ਦੀ ਇੱਕ ਧਿਆਨ ਖਿੱਚਣ ਵਾਲੀ ਗੱਲ ਇਹ ਹੈ ਕਿ ਐਲਾਨ ਨਾਲ ਵਿਅਕਤੀ~$b$ ਨੂੰ ਪਤਾ ਲੱਗ ਜਾਂਦਾ ਹੈ ਕਿ~$p$ ਸੱਚ ਹੈ, ਜਦਕਿ ਵਿਅਕਤੀ~$a$ ਲਈ ਇਹ ਗੱਲ ਨਵੀਂ ਨਹੀਂ (ਕਿਉਂਕਿ $a$ ਨੂੰ ਪਹਿਲਾਂ ਹੀ ਪਤਾ ਸੀ ਕਿ~$p$ ਸੱਚ ਹੈ)।
+
+ਹੋਰ ਰਸਮੀ ਢੰਗ ਨਾਲ ਕਹੀਏ, ਤਾਂ $\mSat{M}{\lnot \Knows_b p}[w_1]$ ਹੈ, ਪਰ $\mSat{M
+\mid p}{\Knows_b p}[w'_1]$ ਵੀ ਹੈ।
+ਇਸ ਤੋਂ $\mSat{M}{[p] \Knows_b
+p}[w_1]$ ਮਿਲਦਾ ਹੈ।
+ਪਰ ਐਲਾਨ ਦੇ ਨਤੀਜੇ ਬਾਰੇ ਅਸੀਂ ਇਸ ਤੋਂ ਵੀ ਮਜ਼ਬੂਤ ਦਾਅਵੇ ਕਰ ਸਕਦੇ ਹਾਂ।
+ਅਸਲ ਵਿੱਚ $\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$ ਹੈ।
+ਭਾਵ ਜਦੋਂ $p$ ਦਾ ਐਲਾਨ ਹੋ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਇਹ \emph{ਸਾਂਝਾ ਗਿਆਨ} (common knowledge) ਬਣ ਜਾਂਦਾ ਹੈ।
+
+ਉਂਝ ਅਸੀਂ ਸੋਚ ਸਕਦੇ ਹਾਂ ਕਿ ਕੀ ਇਹ ਗੱਲ ਹਰ ਹਾਲ ਵਿੱਚ ਸੱਚ ਹੈ ਅਤੇ ਕੀ~$!A$ ਦੇ ਸੱਚੇ ਐਲਾਨ ਨਾਲ $!A$ \emph{ਹਮੇਸ਼ਾ} ਸਾਂਝਾ ਗਿਆਨ ਬਣ ਜਾਂਦਾ ਹੈ।
+ਸ਼ਾਇਦ ਇਹ ਸੁਣ ਕੇ ਹੈਰਾਨੀ ਹੋਵੇ ਕਿ ਜਵਾਬ ਨਾਂਹ ਹੈ।
+ਸਗੋਂ ਅਜਿਹੇ !![obl]{formula}s ਦਾ ਵੀ ਸੱਚਾ ਐਲਾਨ ਕਰਨਾ ਸੰਭਵ ਹੈ ਜੋ ਐਲਾਨ ਹੁੰਦਿਆਂ ਹੀ ਸੱਚ ਨਹੀਂ ਰਹਿੰਦੇ।
+ਉਦਾਹਰਣ ਵਜੋਂ, \olref{fig:announcement-example} ਵਿੱਚ ਦੁਨੀਆ~$w_1$ ਵਿੱਚ $p \land \lnot \Knows_b p$ ਦਾ ਐਲਾਨ ਕਰਨ ਦੇ ਅਸਰ ਦੇਖੋ।
+ਅਸਲ ਵਿੱਚ $\mModel M \mid p$ ਅਤੇ $\mModel M \mid (p \land \lnot \Knows_b p)$ ਇੱਕੋ ਮਾਡਲ ਹਨ।
+ਪਰ ਜਿਵੇਂ ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਦੇਖਿਆ ਹੈ, $\mSat{M \mid p}{\Knows_b
+p}[w'_1]$ ਹੈ।
+ਇਸ ਲਈ $\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
+(p \land \lnot \Knows_b p)}[w'_1]$ ਹੈ, ਸੋ ਇਹ ਅਜਿਹਾ !!{formula} ਹੈ ਜੋ ਐਲਾਨ ਹੁੰਦਿਆਂ ਹੀ ਝੂਠ ਹੋ ਜਾਂਦਾ ਹੈ। 
+
+\end{document}

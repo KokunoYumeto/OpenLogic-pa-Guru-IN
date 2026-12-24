@@ -1,0 +1,69 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: ls-property
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mod}{lin}{lsp}
+
+\olsection{ਕੰਪੈਕਟਨੈੱਸ ਦਾ ਗੁਣ ਅਤੇ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਗੁਣ}
+
+ਹੁਣ ਅਸੀਂ ਕੰਪੈਕਟਨੈੱਸ ਅਤੇ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਦੇ ਗੁਣਾਂ ਨੂੰ ਸਿੱਧੇ ਢੰਗ ਨਾਲ ਅਮੂਰਤ ਤਰਕਾਂ ਲਈ ਵਿਆਪਕ ਬਣਾਉਂਦੇ ਹਾਂ।
+
+\begin{defn}
+ਅਮੂਰਤ ਤਰਕ $\tuple{L, \models_L}$ ਵਿੱਚ \emph{ਕੰਪੈਕਟਨੈੱਸ ਦਾ ਗੁਣ} (compactness property) ਹੈ ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਸਮੂਹ $L(\Lang{L})$ ਦੇ !![obl]{sentence}s ਦਾ ਕੋਈ ਵੀ ਸਮੂਹ $\Gamma$ ਲਓ। ਜਦੋਂ ਵੀ ਹਰੇਕ ਸੀਮਿਤ ਉਪ-ਸਮੂਹ $\Gamma_0 \subseteq \Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕੇ, ਤਾਂ ਪੂਰਾ ਸਮੂਹ ਵੀ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ।
+\end{defn}
+
+\begin{defn}
+ਤਰਕ $\tuple{L, \models_L}$ ਵਿੱਚ \emph{ਹੇਠਾਂ ਜਾਣ ਵਾਲਾ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਗੁਣ} (downward L\"owenheim--Skolem property) ਹੈ ਜੇਕਰ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਸਮੂਹ $\Gamma$ ਦਾ ਇੱਕ !!{enumerable} ਮਾਡਲ ਹੋਵੇ।
+\end{defn}
+
+
+ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਦਾ ਖ਼ਿਆਲ, ਜੋ \olref[bas][pis]{defn:partialisom} ਵਿੱਚ ਦਿੱਤਾ ਸੀ, ਨਿਰੋਲ ``ਬੀਜਗਣਿਤ ਵਾਲਾ'' ਹੈ (ਭਾਵ ਇਸਨੂੰ ਦੱਸਣ ਲਈ ਭਾਸ਼ਾ ਦੇ !![obl]{sentence}s ਦੀ ਗੱਲ ਨਹੀਂ ਕਰਨੀ ਪੈਂਦੀ, ਸਿਰਫ਼ !![obl]{structure}s ਦੀ !!{language}~$\Lang{L}$ ਦੇ ਅਚਲ-ਚਿੰਨ੍ਹਾਂ ਦੀ ਗੱਲ ਕਰਨੀ ਪੈਂਦੀ ਹੈ)। ਇਸ ਲਈ ਇਹ ਖ਼ਿਆਲ ਅਮੂਰਤ ਤਰਕਾਂ ਲਈ ਵੀ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ \olref[bas][pis]{thm:p-isom2} ਤੋਂ ਅਸੀਂ ਜਾਣਦੇ ਹਾਂ ਕਿ ਜੇ ਦੋ !!{structure}s ਅੰਸ਼ਕ ਤੌਰ 'ਤੇ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੋਣ, ਤਾਂ ਉਹ ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਕਰਦੀਆਂ ਹਨ। ਉਹ ਸਬੂਤ ਅਮੂਰਤ ਤਰਕਾਂ ਲਈ ਨਹੀਂ ਚੱਲਦਾ, ਕਿਉਂਕਿ ਕੋਈ ਵੀ $!E \in L(\Lang{L})$ ਲੈ ਲਈਏ, ਤਾਂ ਜ਼ਰੂਰੀ ਨਹੀਂ ਕਿ !![obl]{formula}s ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਦਾ ਤਰੀਕਾ ਹੱਥ ਵਿੱਚ ਹੋਵੇ। ਫਿਰ ਵੀ ਥਿਊਰਮ ਸੱਚ ਹੈ, ਬਸ਼ਰਤੇ ਕਿ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਗੁਣ ਲਾਗੂ ਹੋਵੇ।
+
+\begin{thm}
+\ollabel{thm:abstract-p-isom}
+ਮੰਨ ਲਓ $\tuple{L, \models_L}$ ਇੱਕ ਨਾਰਮਲ ਤਰਕ ਹੈ ਜਿਸ ਵਿੱਚ ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਗੁਣ ਹੈ। ਤਾਂ ਕੋਈ ਵੀ ਦੋ !!{structure}s ਜੋ ਅੰਸ਼ਕ ਤੌਰ 'ਤੇ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ, ਤਰਕ $\tuple{L,
+  \models_L}$ ਵਿੱਚ ਬਿਲਕੁਲ ਉਹੀ ਵਾਕ ਸੱਚ ਕਰਦੀਆਂ ਹਨ।
+\end{thm}
+
+\begin{proof}
+ਮੰਨ ਲਓ $\Struct{M} \simeq_p \Struct{N}$, ਪਰ ਅਜਿਹਾ ਇੱਕ ਵਾਕ $!E$ ਹੈ ਜਿਸ ਲਈ $\Struct{M} \models_L !E$ ਅਤੇ $\Struct{N} \not\models_L !E$। ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਵਾਲੇ ਗੁਣ ਤੋਂ ਅਸੀਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ ਪ੍ਰਾਂਤਾਂ $\Domain{M}$ ਅਤੇ $\Domain{N}$ ਨਾ-ਜੁੜੀਆਂ ਹਨ। ਅਤੇ ਚਿੰਨ੍ਹ-ਵਾਧੇ ਦੇ ਗੁਣ ਤੋਂ ਮੰਨ ਸਕਦੇ ਹਾਂ ਕਿ $!E \in
+L(\Lang{L})$ ਹੈ, ਜਿੱਥੇ !!{language}~$\Lang{L}$ ਸੀਮਿਤ ਹੈ। ਮੰਨ ਲਓ $\mathcal{I}$ ਬਣਤਰਾਂ $\Struct{M}$ ਅਤੇ $\Struct{N}$ ਵਿਚਕਾਰ ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ। ਇੰਨਾ ਮੰਨ ਕੇ ਚੱਲਣਾ ਵੀ ਕਾਫ਼ੀ ਹੈ ਕਿ ਜੇਕਰ $p
+\in \mathcal{I}$ ਅਤੇ $q \subseteq p$ ਹੋਵੇ, ਤਾਂ $q \in \mathcal{I}$ ਵੀ ਹੋਵੇ।
+
+ਸਮੂਹ $\Domain{M}^{<\omega}$ ਵਿੱਚ ਪ੍ਰਾਂਤ~$\Domain{M}$ ਦੇ !![obl]{element}s ਦੇ ਸਾਰੇ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ ਹਨ। ਮੰਨ ਲਓ $S$ ਸਮੂਹ $\Domain{M}^{<\omega}$ ਉੱਤੇ ਤਿੰਨ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ ਹੈ ਜੋ ਸਿਰੇ ਨਾਲ ਸਿਰਾ ਜੋੜਨ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਭਾਵ, ਜੇਕਰ $\mathbf{a}, \mathbf{b},
+\mathbf{c} \in \Domain{M}^{<\omega}$, ਤਾਂ ਕਥਨ $S(\mathbf{a}, \mathbf{b},
+\mathbf{c})$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਨੁਕ੍ਰਮ $\mathbf{c}$, ਅਨੁਕ੍ਰਮਾਂ $\mathbf{a}$ ਅਤੇ $\mathbf{b}$ ਨੂੰ ਸਿਰੇ ਨਾਲ ਜੋੜ ਕੇ ਮਿਲੇ। ਅਤੇ ਮੰਨ ਲਓ $T$ ਉਹ ਤਿੰਨ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ ਹੈ ਜਿਸ ਲਈ, ਜੇਕਰ $b \in M$ ਅਤੇ $\mathbf{a}, \mathbf{c} \in \Domain{M}^{<\omega}$, ਤਾਂ ਕਥਨ $T(\mathbf{a}, b, \mathbf{c})$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mathbf{a} =
+a_1, \dots a_n$ ਅਤੇ $\mathbf{c} = a_1, \dots a_n, b$। ਨਵੇਂ ਤਿੰਨ ਥਾਵਾਂ ਵਾਲੇ !!{predicate}s $P$ ਅਤੇ $Q$ ਚੁਣੋ ਅਤੇ !!{structure} $\Struct{M}^*$ ਬਣਾਓ, ਜਿਸਦੀ ਪ੍ਰਾਂਤ $\Domain{M} \cup \Domain{M}^{<\omega}$ ਹੋਵੇ ਅਤੇ ਜਿਸ ਵਿੱਚ ਬਣਤਰ $\Struct{M}$ ਇੱਕ ਉਪ-ਬਣਤਰ ਹੋਵੇ। ਇਸ ਵਿੱਚ $P$ ਅਤੇ $Q$ ਦੇ ਅਰਥ ਸਿਰੇ ਨਾਲ ਸਿਰਾ ਜੋੜਨ ਵਾਲੇ ਸੰਬੰਧ $S$ ਅਤੇ $T$ ਹਨ (ਸੋ ਬਣਤਰ $\Struct{M}^*$ !!{language} $\Lang{L} \cup \{ P, Q\}$ ਦੀ ਹੈ)।
+
+ਸਮੂਹ $\Domain{N}^{<\omega}$, ਸੰਬੰਧ $S'$ ਅਤੇ $T'$, ਵਿਧੇਅ-ਚਿੰਨ੍ਹ $P'$ ਅਤੇ $Q'$, ਅਤੇ ਬਣਤਰ $\Struct{N}^*$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸੇ ਤਰ੍ਹਾਂ ਦਿਓ। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $\Struct{M} \simeq_p
+\Struct{N}$ ਹੈ। ਇਸ ਲਈ ਸਮੂਹਾਂ $\Domain{M}^{<\omega}$ ਅਤੇ $\Domain{N}^{<\omega}$ ਵਿਚਕਾਰ ਇੱਕ ਸੰਬੰਧ $I$ ਹੈ, ਜਿਸ ਲਈ $I(\mathbf{a}, \mathbf{b})$ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਨੁਕ੍ਰਮ $\mathbf{a}$ ਅਤੇ $\mathbf{b}$ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹੋਣ ਅਤੇ \olref[bas][pis]{defn:partialisom} ਦੀ ਆਉਣ-ਜਾਣ ਵਾਲੀ ਸ਼ਰਤ ਪੂਰੀ ਕਰਦੇ ਹੋਣ। ਹੁਣ ਮੰਨ ਲਓ $\Struct{M}$ ਉਹ !!{structure} ਹੈ ਜਿਸਦੀ !!{domain}, ਬਣਤਰਾਂ $\Struct{M}^*$ ਅਤੇ $\Struct{N}^*$ ਦੀਆਂ !![obl]{domain}s ਦੀ ਸੰਘ ਹੈ। ਇਹ ਦੋਵੇਂ ਬਣਤਰਾਂ ਇਸਦੀਆਂ ਉਪ-!!{structure}s ਹਨ। ਇਸਦੀ !![obl]{language} ਵਿੱਚ ਇੱਕ ਵਾਧੂ ਦੋ ਥਾਵਾਂ ਵਾਲਾ !!{predicate}~$R$ ਹੈ ਜਿਸਦਾ ਅਰਥ ਸੰਬੰਧ~$I$ ਹੈ, ਅਤੇ ਉਹ !!{predicate}s ਹਨ ਜਿਹੜੇ !![obl]{domain}s $\Domain{M}^*$ ਅਤੇ~$\Domain{N}*$ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ।
+
+\begin{figure}[h]
+  \centering
+\begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+    \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+    \draw (2,2) circle (0.5cm);
+    \draw (2,2) circle (1.25cm);
+    \draw (6,2) circle (0.5cm);
+    \draw (6,2) circle (1.25cm);
+    \path node at (0.75,3.5) {\large $\Struct{M}$};
+    \path node at (2,2) {\large $\Struct{M}$};
+    \path node at (6,2) {\large $\Struct{N}$};
+    \path node at (3.5,1) {\large $\Struct{M}^*$};
+    \path node at (7.5,1) {\large $\Struct{N}^*$};
+    \node (Idom) at (2.8,2) {};
+    \node (Irng) at (5.2,2) {};
+    \draw[<->, bend left] (Idom) to node {\large $I$} (Irng) ;
+  \end{tikzpicture}
+  \caption{ਉਹ !!{structure}~$\Struct{M}$ ਜਿਸਦੇ ਅੰਦਰ ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਹੈ।}
+\end{figure}
+
+ਮੁੱਖ ਗੱਲ ਇਹ ਹੈ ਕਿ !![obl]{structure}~$\Struct{M}$ ਦੀ !![obl]{language} ਵਿੱਚ ਇੱਕ ਅਜਿਹਾ \emph{ਪਹਿਲੇ ਦਰਜੇ ਦਾ} !!{sentence} $!D_1$ ਹੈ ਜੋ ਬਣਤਰ $\Struct{M}$ ਵਿੱਚ ਸੱਚ ਹੈ ਅਤੇ ਕਹਿੰਦਾ ਹੈ ਕਿ $\Struct{M} \models_L !E$ ਅਤੇ $\Struct{N} \not\models_L !E$ (ਇਸ ਲਈ ਇੱਕ ਹਿੱਸੇ ਤੱਕ ਰੱਖਣ ਦਾ ਗੁਣ ਚਾਹੀਦਾ ਹੈ)। ਨਾਲ ਹੀ ਇੱਕ \emph{ਪਹਿਲੇ ਦਰਜੇ ਦਾ} !!{sentence} $!D_2$ ਹੈ ਜੋ ਬਣਤਰ $\Struct{M}$ ਵਿੱਚ ਸੱਚ ਹੈ ਅਤੇ ਕਹਿੰਦਾ ਹੈ ਕਿ ਅੰਸ਼ਕ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ~$I$ ਰਾਹੀਂ $\Struct{M} \simeq_p \Struct{N}$ ਹੈ। ਲੋਵੇਨਹਾਈਮ–ਸਕੋਲਮ ਗੁਣ ਤੋਂ ਵਾਕ $!D_1$ ਅਤੇ $!D_2$ ਇੱਕੋ !!{enumerable} ਮਾਡਲ $\Struct{M}_0$ ਵਿੱਚ ਇਕੱਠੇ ਸੱਚ ਹਨ। ਇਸ ਮਾਡਲ ਵਿੱਚ ਅੰਸ਼ਕ ਤੌਰ 'ਤੇ ਆਈਸੋਮੌਰਫ਼ਿਕ ਉਪ-ਬਣਤਰਾਂ $\Struct{M}_0$ ਅਤੇ $\Struct{N}_0$ ਹਨ, ਜਿਹਨਾਂ ਲਈ $\Struct{M}_0 \models_L !E$ ਅਤੇ $\Struct{N}_0
+\not\models_L !E$। ਪਰ \olref[bas][pis]{thm:p-isom1} ਤੋਂ, ਅੰਸ਼ਕ ਤੌਰ 'ਤੇ ਆਈਸੋਮੌਰਫ਼ਿਕ !!{enumerable} !!{structure}s ਅਸਲ ਵਿੱਚ ਆਈਸੋਮੌਰਫ਼ਿਕ ਹਨ। ਇਹ ਗੱਲ ਨਾਰਮਲ ਅਮੂਰਤ ਤਰਕਾਂ ਦੇ ਆਈਸੋਮੌਰਫ਼ਿਜ਼ਮ ਵਾਲੇ ਗੁਣ ਨਾਲ ਟਕਰਾਉਂਦੀ ਹੈ।
+\end{proof}
+
+\end{document}

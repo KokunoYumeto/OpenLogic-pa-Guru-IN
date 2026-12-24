@@ -1,0 +1,60 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{seq}{int}
+
+\olsection{ਜਾਣ-ਪਛਾਣ}
+
+ਕਲਾਸੀਕਲ ਤਰਕ ਦਾ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਇੱਕ ਕਾਰਗਰ ਅਤੇ ਸੌਖੀ !!{derivation} ਪ੍ਰਣਾਲੀ ਹੈ। ਜੇ ਕਿਸੇ ਕਈ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਵਾਲੇ ਮੈਟ੍ਰਿਕਸ ਵਿੱਚ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦੀ ਗਿਣਤੀ ਸੀਮਿਤ ਹੈ, ਭਾਵ $V$ ਸੀਮਿਤ ਹੈ, ਤਾਂ ਉਸ ਤਰਕ ਲਈ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਇਹ ਕਿਵੇਂ ਕਰੀਏ, ਇਸਦਾ ਤਰੀਕਾ ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਸੀਕਵੈਂਟਾਂ ਦੇ ਅਰਥ ਅਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮਾਂ ਦੀ ਸ਼ਕਲ ਦੇਖਣ ਨਾਲ ਸੁੱਝਦਾ ਹੈ।
+
+ਹੁਣ ਯਾਦ ਕਰੋ ਕਿ ਸੀਕਵੈਂਟ
+\begin{align*}
+    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
+\intertext{ਨੂੰ ਇਸ !![obl]{formula} ਵਜੋਂ ਸਮਝ ਸਕਦੇ ਹਾਂ:}
+    (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
+!B_n)
+\end{align*}
+ਭਾਵ, ਮੁੱਲ-ਵੰਡ~$\pAssign{v}$ ਸੀਕਵੈਂਟ $\Gamma \Sequent \Delta$ ਨੂੰ \emph{ਸੰਤੁਸ਼ਟ ਕਰਦੀ ਹੈ} (satisfies) ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਗੱਲ ਸੱਚ ਹੈ: ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫ਼ਾਰਮੂਲੇ $!A \in \Gamma$ ਲਈ $\pValue{v}(!A) = \False$ ਹੈ, ਜਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫ਼ਾਰਮੂਲੇ $!A \in
+\Delta$ ਲਈ $\pValue{v}(!A) = \True$ ਹੈ। ਇਸ ਅਰਥ ਮੁਤਾਬਕ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ $!A \Sequent !A$ ਹਮੇਸ਼ਾ ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ, ਕਿਉਂਕਿ ਜਾਂ ਤਾਂ $\pValue v(!A) = \True$ ਹੈ ਜਾਂ $\pValue(!A) =
+\False$ ਹੈ।
+
+ਇਹ ਹਨ ਕੈਲਕੁਲਸ~$\Log{LK}$ ਵਿੱਚ ਸ਼ਰਤਬੱਧ ਕਥਨ ਲਈ ਸਿੱਟਾ ਕੱਢਣ ਦੇ ਨਿਯਮ। ਇਹਨਾਂ ਵਿੱਚ ਅਸੀਂ $\Gamma$ ਅਤੇ $\Delta$ ਵਾਲੇ ਨਾਲ ਦੇ ਫ਼ਾਰਮੂਲੇ ਛੱਡ ਦਿੱਤੇ ਹਨ:
+
+\begin{defish}
+    \Axiom$ \fCenter !A$
+    \Axiom$ !B \fCenter $
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$ !A \lif !B \fCenter $
+    \DisplayProof
+    \hfill
+    \Axiom$ !A \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif !B $
+    \DisplayProof
+\end{defish}
+
+ਜੇ ਅਸੀਂ ਸੀਕਵੈਂਟ ਦਾ ਉੱਪਰ ਦਿੱਤਾ ਅਰਥ ਲਈਏ, ਤਾਂ ਨਿਯਮ $\LeftR{\lif}$ ਨੂੰ ਇੰਝ ਪੜ੍ਹ ਸਕਦੇ ਹਾਂ: ਜੇ $\pValue v(!A) = \True$ ਅਤੇ $\pValue v(!B) = \False$ ਹਨ, ਤਾਂ $\pValue v(!A \lif !B) = \False$ ਹੈ। ਇਸੇ ਤਰ੍ਹਾਂ ਨਿਯਮ $\RightR{\lif}$ ਕਹਿੰਦਾ ਹੈ: ਜੇ ਜਾਂ ਤਾਂ $\pValue v(!A)
+= \False$ ਹੈ ਜਾਂ $\pValue v(!B) = \True$ ਹੈ, ਤਾਂ $\pValue v(!A \lif !B) =
+\True$ ਹੈ। ਅਤੇ ਇਹ ਸ਼ਰਤਬੱਧ ਕਥਨ ਅਸਲ ਵਿੱਚ ਦੋ-ਤਰਫ਼ਾ ਸ਼ਰਤਬੱਧ ਕਥਨ ਹਨ। ਜੇ ਨਿਯਮ $\LeftR{\land}$ ਅਤੇ $\RightR{\lor}$ ਆਪਣੇ ਮਿਆਰੀ ਰੂਪ ਵਿੱਚ ਹੋਣ, ਤਾਂ ਉਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦੋ-ਤਰਫ਼ਾ ਨਹੀਂ ਹੋਣਗੇ। ਪਰ ਇਹਨਾਂ ਨਿਯਮਾਂ ਦੇ ਅਜਿਹੇ ਹੋਰ ਰੂਪ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਇਹ ਦੋ-ਤਰਫ਼ਾ ਹਨ:
+
+\begin{defish}
+    \Axiom$!A, !B, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \hfill
+    \Axiom$ \Gamma \fCenter \Delta, !A, !B$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+\end{defish}
+
+ਇਹ ਬੁਨਿਆਦੀ ਖ਼ਿਆਲ ਜਦੋਂ ਅਸੀਂ $n$ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ ਲਈ ਵਰਤਦੇ ਹਾਂ, ਤਾਂ ਅਜਿਹਾ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਮਿਲਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਦੋ ਦੀ ਥਾਂ $n$ ਥਾਵਾਂ ਹਨ, ਸੱਚ-ਝੂਠ ਦੇ ਹਰੇਕ ਮੁੱਲ ਲਈ ਇੱਕ। ਤਿੰਨ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕ ਵਿੱਚ ਜੇ $V = \{\False, \Undef, \True\}$ ਹੋਵੇ, ਤਾਂ ਸੀਕਵੈਂਟ $\Gamma \mid \Pi \mid \Delta$ ਦੀ ਸ਼ਕਲ ਦਾ ਵਿਅੰਜਕ ਹੁੰਦਾ ਹੈ। ਇਹ !![obl]{valuation}~$\pAssign v$ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੁੰਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਗੱਲ ਸੱਚ ਹੈ: ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫ਼ਾਰਮੂਲੇ $!A \in \Gamma$ ਲਈ $\pValue{v}(!A) =
+\False$ ਹੈ, ਜਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫ਼ਾਰਮੂਲੇ $!A \in \Delta$ ਲਈ $\pValue{v}(!A) = \True$ ਹੈ, ਜਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫ਼ਾਰਮੂਲੇ $!A \in \Pi$ ਲਈ $\pValue{v}(!A) = \Undef$ ਹੈ। ਇਸ ਲਈ ਸ਼ੁਰੂਆਤੀ ਸੀਕਵੈਂਟ $!A \mid !A \mid !A$ ਹਮੇਸ਼ਾ ਸੰਤੁਸ਼ਟ ਹੁੰਦੇ ਹਨ।
+
+\end{document}

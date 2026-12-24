@@ -1,0 +1,91 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: language-modal-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{syn}{lan}
+
+\olsection{ਬੁਨਿਆਦੀ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਭਾਸ਼ਾ}
+
+\begin{defn}
+ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਬੁਨਿਆਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਹ ਹਨ:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$।}{}
+  \tagitem{prvTrue}{!!{truth} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\ltrue$।}{}
+  \item !![obl]{propositional variable}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕ: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}।
+  \tagitem{prvBox}{ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕ $\Box$।}{}
+  \tagitem{prvDiamond}{ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕ $\Diamond$।}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+ਬੁਨਿਆਦੀ ਮੋਡੈਲਿਟੀ ਭਾਸ਼ਾ ਦੇ \emph{!!{formula}s} (formulas) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+\tagitem{prvTrue}{$\ltrue$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+\item ਹਰੇਕ !!{propositional variable} $\Obj p_i$ ਇੱਕ (ਪਰਮਾਣੂ) !!{formula} ਹੈ।
+
+\tagitem{prvNot}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\lnot !A$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvAnd}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \land
+  !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvOr}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \lor !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvIf}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \lif !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvIff}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ !!{formula}s ਹਨ, ਤਾਂ $(!A \liff !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvBox}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\Box !A$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{prvDiamond}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\Diamond !A$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+\tagitem{limitClause}{ਇਹਨਾਂ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਵੀ ਚੀਜ਼ !!{formula} ਨਹੀਂ ਹੈ।}{}
+\end{enumerate}
+\end{defn}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defBox,defDiamond}
+\begin{defn}
+ਪਰਿਭਾਸ਼ਾ ਰਾਹੀਂ ਮਿਲੇ ਸੰਯੋਜਕਾਂ ਨਾਲ ਬਣੇ ਫ਼ਾਰਮੂਲਿਆਂ ਨੂੰ ਇਉਂ ਸਮਝਣਾ ਹੈ:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defBox,defDiamond}
+
+\tagitem{defTrue}{\iftag{prvFalse}{$\lnot\lfalse$}{ਪਹਿਲਾਂ ਤੋਂ ਚੁਣੇ ਕਿਸੇ ਇੱਕ ਪਰਮਾਣੂ !![obl]{formula}~$!A$ ਲਈ $(!A \lor \lnot !A)$} ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\ltrue$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defFalse}{\iftag{prvTrue}{$\lnot\ltrue$}{ਪਹਿਲਾਂ ਤੋਂ ਚੁਣੇ ਕਿਸੇ ਇੱਕ ਪਰਮਾਣੂ !![obl]{formula}~$!A$ ਲਈ $(!A \land \lnot !A)$} ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\lfalse$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defNot}{$!A \lif \lfalse$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\lnot !A$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defOr}{\iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$} ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \lor !B$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defAnd}{\iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$} ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \land !B$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defIf}{\iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$} ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \lif !B$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defIff}{$(!A \lif !B) \land (!B
+  \lif !A)$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $!A \liff !B$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defBox}{$\lnot\Diamond\lnot !A$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\Box !A$ ਲਿਖਦੇ ਹਾਂ।}{}
+
+\tagitem{defDiamond}{$\lnot\Box\lnot !A$ ਨੂੰ ਛੋਟਾ ਕਰਕੇ $\Diamond !A$ ਲਿਖਦੇ ਹਾਂ।}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+ਜੇ ਇੱਕ !![obl]{formula}~$!A$ ਵਿੱਚ ਨਾ $\Box$ ਹੋਵੇ, ਨਾ $\Diamond$, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਇਹ \emph{ਬਿਨਾਂ ਮੋਡੈਲਿਟੀ ਵਾਲਾ} (modal-free) ਹੈ।
+
+\end{document}

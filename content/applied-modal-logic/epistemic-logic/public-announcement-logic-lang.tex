@@ -1,0 +1,70 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-lang
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{aml}{el}{pal}
+
+\olsection{ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਦਾ ਤਰਕ}
+
+ਗਿਆਨ ਦੇ ਗਤੀਸ਼ੀਲ ਤਰਕਾਂ ਵਿੱਚ ਅਸੀਂ ਦਰਸਾ ਸਕਦੇ ਹਾਂ ਕਿ ਸਮੇਂ ਨਾਲ ਜਾਂ ਨਵੀਂ ਜਾਣਕਾਰੀ ਮਿਲਣ 'ਤੇ ਵਿਅਕਤੀਆਂ ਦਾ ਗਿਆਨ ਕਿਵੇਂ ਬਦਲਦਾ ਹੈ।
+ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਈ ਤਰਕ ਗਿਆਨ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਨੂੰ ਜਾਣਕਾਰੀ ਨਾਲ ਜੁੜੀਆਂ \emph{ਘਟਨਾਵਾਂ} (events) ਜਾਂ \emph{ਅਪਡੇਟਾਂ} (updates) ਰਾਹੀਂ ਦਰਸਾਉਂਦੇ ਹਨ।
+ਸਭ ਤੋਂ ਬੁਨਿਆਦੀ ਕਿਸਮ ਦਾ ਅਪਡੇਟ ਖੁੱਲ੍ਹਾ ਐਲਾਨ (public announcement) ਹੈ, ਜਿਸ ਵਿੱਚ ਇੱਕ ਫ਼ਾਰਮੂਲੇ ਦਾ ਸੱਚਾ ਐਲਾਨ ਹੁੰਦਾ ਹੈ ਅਤੇ ਸਾਰੇ ਵਿਅਕਤੀ ਇਕੱਠੇ ਇਸਦੇ ਗਵਾਹ ਬਣਦੇ ਹਨ।
+ਇਹ ਕਰਨ ਲਈ ਅਸੀਂ ਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਵਧਾਉਂਦੇ ਹਾਂ:
+
+\begin{defn}
+ਮੰਨ ਲਓ $G$ ਵਿਅਕਤੀਆਂ ਲਈ ਚਿੰਨ੍ਹਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ।
+ਖੁੱਲ੍ਹੇ ਐਲਾਨਾਂ ਸਮੇਤ ਕਈ ਵਿਅਕਤੀਆਂ ਵਾਲੇ ਗਿਆਨ ਦੇ ਤਰਕ ਦੀ ਬੁਨਿਆਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਇਹ ਚੀਜ਼ਾਂ ਹਨ:
+\begin{enumerate}
+  \tagitem{prvFalse}{!![obl]{falsity} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$।}{}
+  \tagitem{prvTrue}{!![obl]{truth} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\ltrue$।}{}
+  \item !![obl]{propositional variable}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots{}।
+  \item ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕ: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}।%
+  \item ਗਿਆਨ ਦਾ ਸੰਯੋਜਕ $\Knows_a$। ਇੱਥੇ $a \in G$ ਹੈ।
+  \item ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਦਾ ਸੰਯੋਜਕ $[!B]$। ਇੱਥੇ $!B$ ਇੱਕ !!{formula} ਹੈ।
+\end{enumerate}
+\end{defn}
+
+ਖੁੱਲ੍ਹੇ ਐਲਾਨ ਦਾ ਸੰਯੋਜਕ ਬਾਕਸ ਸੰਯੋਜਕ ਵਾਂਗ ਕੰਮ ਕਰਦਾ ਹੈ, ਅਤੇ ਅਸੀਂ ਇਸੇ ਮੁਤਾਬਕ ਭਾਸ਼ਾ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਦਿੰਦੇ ਹਾਂ:
+
+\begin{defn}
+  ਗਿਆਨ ਦੇ ਤਰਕ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ \emph{!![obl]{formula}s} (formulas) ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+  \begin{enumerate}
+  \tagitem{prvFalse}{$\lfalse$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+  \tagitem{prvTrue}{$\ltrue$ ਇੱਕ ਪਰਮਾਣੂ !!{formula} ਹੈ।}{}
+
+  \item ਹਰੇਕ ਕਥਨ-ਚਲ $\Obj p_i$ ਇੱਕ (ਪਰਮਾਣੂ) !!{formula} ਹੈ।
+
+  \tagitem{prvNot}{ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ, ਤਾਂ $\lnot !A$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+  \tagitem{prvAnd}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \land
+  !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+  \tagitem{prvOr}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \lor !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+  \tagitem{prvIf}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \lif !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+  \tagitem{prvIff}{ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $(!A \liff !B)$ ਇੱਕ !!{formula} ਹੈ।}{}
+
+  \item ਜੇਕਰ $!A$ ਇੱਕ !!{formula} ਹੈ ਅਤੇ $a \in G$ ਹੈ, ਤਾਂ $\Knows_a !A$ ਇੱਕ !!{formula} ਹੈ।
+
+  \item ਜੇਕਰ $!A$ ਅਤੇ $!B$ !!{formula}s ਹਨ, ਤਾਂ $[!A] !B$ ਇੱਕ !!{formula} ਹੈ।
+
+  \tagitem{limitClause}{ਬਾਕੀ ਕੋਈ ਵੀ ਚੀਜ਼ !!{formula} ਨਹੀਂ ਹੈ।}{}
+\end{enumerate}
+\end{defn}
+
+!![obl]{formula} $[!A] !B$ ਨੂੰ ਇਉਂ ਪੜ੍ਹਨਾ ਹੈ: ``$!A$ ਦਾ ਸੱਚਾ ਐਲਾਨ ਹੋਣ ਤੋਂ ਬਾਅਦ $!B$~ਸੱਚ ਹੈ।''
+ਕਦੇ-ਕਦੇ ਖੁੱਲ੍ਹੇ ਐਲਾਨਾਂ ਦੇ ਹਵਾਲੇ ਨਾਲ ਸਾਂਝੇ ਗਿਆਨ ਦੀ ਗੱਲ ਕਰਨੀ ਵੀ ਕੰਮ ਆਉਂਦੀ ਹੈ, ਇਸ ਲਈ ਭਾਸ਼ਾ ਵਿੱਚ ਸਾਂਝੇ ਗਿਆਨ ਦਾ ਸੰਯੋਜਕ~$\CKnows_G
+!A$ ਵੀ ਹੋ ਸਕਦਾ ਹੈ।
+
+\end{document}

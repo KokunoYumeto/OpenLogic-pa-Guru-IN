@@ -1,0 +1,50 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: tableaux
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{prf}{tab}}
+      {\olfileid[pa]{pl}{prf}{tab}}
+
+\olsection{\usetoken{P}{tableau}}
+
+ਕਈ !!{derivation} ਪ੍ਰਣਾਲੀਆਂ !![obl]{sentence}s ਨੂੰ ਤਰਤੀਬ ਵਿੱਚ ਰੱਖ ਕੇ ਕੰਮ ਕਰਦੀਆਂ ਹਨ, ਪਰ !![obl]{tableau}s ਵਿੱਚ !![obl]{signed formula}s ਨਾਲ ਕੰਮ ਕਰਦੇ ਹਾਂ। !!{signed formula} (signed formula) ਇੱਕ ਜੋੜਾ ਹੈ। ਇਸ ਵਿੱਚ ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲ ਦਾ ਇੱਕ ਨਿਸ਼ਾਨ ($\True$ ਜਾਂ $\False$) ਅਤੇ ਇੱਕ !!{sentence} ਹੁੰਦਾ ਹੈ:
+\[
+\sFmla{\True}{!A} \text{ ਜਾਂ } \sFmla{\False}{!A}.
+\]
+!!{tableau} (tableau) ਹੇਠਾਂ ਵੱਲ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚ ਵੰਡਿਆ ਹੋਇਆ ਰੁੱਖ ਹੈ, ਜਿਸ ਵਿੱਚ !!{signed formula}s ਤਰਤੀਬ ਨਾਲ ਲੱਗੇ ਹੁੰਦੇ ਹਨ। ਇਹ ਕੁਝ \emph{ਪਰਿਕਲਪਨਾਵਾਂ} (assumptions) ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਅੱਗੇ ਹਰੇਕ !!{signed formula} ਆਪਣੇ ਉੱਪਰਲੇ !![obl]{signed formula}s ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ 'ਤੇ ਸਿੱਟਾ ਕੱਢਣ ਦਾ ਕੋਈ ਨਿਯਮ ਵਰਤ ਕੇ ਮਿਲਦਾ ਹੈ। ਹਰੇਕ ਨਿਯਮ ਨਾਲ ਅਸੀਂ ਇੱਕ ਜਾਂ ਵੱਧ !!{signed formula}s ਕਿਸੇ ਸ਼ਾਖਾ ਦੇ ਸਿਰੇ 'ਤੇ ਜੋੜ ਸਕਦੇ ਹਾਂ, ਜਾਂ ਦੋ !!{signed formula}s ਨਾਲੋ-ਨਾਲ ਜੋੜ ਸਕਦੇ ਹਾਂ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਸ਼ਾਖਾ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਜੋੜੇ ਗਏ ਦੋਵੇਂ !!{signed formula}s ਦੋਹਾਂ ਸ਼ਾਖਾਵਾਂ ਦੇ ਸਿਰੇ ਬਣਦੇ ਹਨ।
+
+ਜਦੋਂ ਅਸੀਂ ਕੋਈ ਨਿਯਮ ਗੁੰਝਲਦਾਰ !![obl]{signed formula} 'ਤੇ ਵਰਤਦੇ ਹਾਂ, ਤਾਂ ਅਜਿਹੇ !!{signed formula}s ਜੁੜਦੇ ਹਨ ਜੋ ਉਸਦੇ ਠੀਕ ਅੰਦਰਲੇ !!{subformula}s ਹਨ\iftag{FOL}{ (ਜਾਂ, ਪਰਿਮਾਣਵਾਚਕਾਂ ਲਈ, ਉਹਨਾਂ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣੇ ਨਮੂਨੇ)}{}। ਇਹ ਨਿਯਮ ਜੋੜਿਆਂ ਵਿੱਚ ਆਉਂਦੇ ਹਨ, ਦੋਹਾਂ ਨਿਸ਼ਾਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਲਈ ਇੱਕ ਨਿਯਮ। ਮਿਸਾਲ ਵਜੋਂ, ਨਿਯਮ $\TRule{\True}{\land}$ ਫ਼ਾਰਮੂਲੇ $\sFmla{\True}{!A \land !B}$ 'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਜਿਸ ਵੀ ਸ਼ਾਖਾ 'ਤੇ $\sFmla{\True}{!A \land !B}$ ਹੋਵੇ, ਉਸਦੇ ਸਿਰੇ 'ਤੇ ਇਹ ਨਿਯਮ ਦੋਵੇਂ !!{signed formula}s $\sFmla{\True}{!A}$ ਅਤੇ~$\sFmla{\True}{!B}$ ਜੋੜਨ ਦਿੰਦਾ ਹੈ। ਨਿਯਮ $\TRule{\False}{\land}$ ਨਾਲ ਅਸੀਂ $\sFmla{\False}{!A}$ ਅਤੇ $\sFmla{\False}{!B}$ ਨਾਲੋ-ਨਾਲ ਜੋੜ ਕੇ ਸ਼ਾਖਾ ਨੂੰ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡ ਸਕਦੇ ਹਾਂ। ਜੇ !![obl]{tableau} ਦੀ ਹਰੇਕ ਸ਼ਾਖਾ 'ਤੇ ਮੇਲ ਖਾਂਦੇ !![obl]{signed formula}s $\sFmla{\True}{!A}$ ਅਤੇ $\sFmla{\False}{!A}$ ਦਾ ਜੋੜਾ\iftag{prvTrue}{, ਜਾਂ $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, ਜਾਂ $\sFmla{\True}{\lfalse}$}{} ਹੋਵੇ, ਤਾਂ !!{tableau} ਬੰਦ (closed) ਹੈ।
+
+!![obl]{tableau}s 'ਤੇ ਟਿਕੇ ਸੰਬੰਧ $\Proves$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਹ ਹੈ: $\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਸੀਮਿਤ ਸਮੂਹ~$\Gamma_0 = \{!B_1,
+\dots, !B_n\} \subseteq \Gamma$ ਹੋਵੇ ਜਿਸ ਲਈ ਹੇਠਲੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਦਾ ਬੰਦ !!{tableau} ਬਣਦਾ ਹੋਵੇ:
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} 
+\]
+ਮਿਸਾਲ ਵਜੋਂ, ਇਹ ਬੰਦ !!{tableau} ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\Proves
+(!A \land !B) \lif !A$:
+\begin{oltableau}
+  [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}}, just = \TAss
+    [\sFmla{\True}{\formula{A} \land \formula{B}}, just = {\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{\formula{A}}, just = {\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\land}[2]}
+          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\land}[2]}, close]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+
+ਸਮੂਹ $\Gamma$, !!{tableau} ਕੈਲਕੁਲਸ ਵਿੱਚ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ ਜੇ ਹੇਠਲੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਕੋਈ ਬੰਦ !!{tableau} ਹੋਵੇ:
+\[
+\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} 
+\]
+ਇੱਥੇ $!B_i \in \Gamma$ ਕੁਝ ਚੁਣੇ ਹੋਏ ਵਾਕ ਹਨ।
+
+!!{tableau}s 1950 ਦੇ ਦਹਾਕੇ ਵਿੱਚ ਐਵਰਟ ਬੈੱਟ ਅਤੇ ਯਾਕੋ ਹਿੰਤਿਕਾ ਨੇ ਇੱਕ-ਦੂਜੇ ਤੋਂ ਅਲੱਗ ਬਣਾਏ। ਰੇਮੰਡ ਸਮਲੀਅਨ ਨੇ ਇਹਨਾਂ ਨੂੰ ਸਾਦਾ ਕੀਤਾ ਅਤੇ ਆਮ ਵਰਤੋਂ ਵਿੱਚ ਲਿਆਂਦਾ। ਇਹ ਵਰਤਣੇ ਬਹੁਤ ਸੌਖੇ ਹਨ, ਕਿਉਂਕਿ !!{tableau} ਬਣਾਉਣਾ ਬੜਾ ਤਰਤੀਬਵਾਰ ਕੰਮ ਹੈ। ਇਸੇ ਤਰਤੀਬ ਕਰਕੇ !![obl]{tableau}s ਨੂੰ ਕੰਪਿਊਟਰ 'ਤੇ ਲਾਗੂ ਕਰਨਾ ਵੀ ਸੌਖਾ ਹੈ। ਫਿਰ ਵੀ, !!{tableau} ਅਕਸਰ ਪੜ੍ਹਨਾ ਔਖਾ ਹੁੰਦਾ ਹੈ ਅਤੇ ਕਦੇ-ਕਦੇ ਸਬੂਤਾਂ ਨਾਲ ਇਸਦਾ ਨਾਤਾ ਸਮਝਣਾ ਵੀ ਸੌਖਾ ਨਹੀਂ ਹੁੰਦਾ। ਇਹ ਤਰੀਕਾ ਕਾਫ਼ੀ ਵਿਆਪਕ ਵੀ ਹੈ, ਅਤੇ ਕਈ ਵੱਖੋ-ਵੱਖਰੇ ਤਰਕਾਂ ਦੀਆਂ ਆਪਣੀਆਂ !!{tableau} ਪ੍ਰਣਾਲੀਆਂ ਹਨ। !!{tableau}s ਅਜਿਹੀਆਂ \iftag{FOL}{!![obl]{structure}s}{!![obl]{valuation}s} ਲੱਭਣ ਵਿੱਚ ਵੀ ਸਾਡੀ ਮਦਦ ਕਰਦੇ ਹਨ ਜੋ ਦਿੱਤੇ ਹੋਏ !![obl]{sentence}s (ਜਾਂ ਉਹਨਾਂ ਦੇ ਸਮੂਹਾਂ) ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦੀਆਂ ਹਨ। ਜੇ ਸਮੂਹ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਤਾਂ ਉਸ ਲਈ ਬੰਦ !!{tableau} ਨਹੀਂ ਹੋਵੇਗਾ, ਭਾਵ ਕਿਸੇ ਵੀ !![obl]{tableau} ਵਿੱਚ ਇੱਕ ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਹੋਵੇਗੀ। ਖੁੱਲ੍ਹੀ ਸ਼ਾਖਾ ਤੋਂ ਸੰਤੁਸ਼ਟ ਕਰਨ ਵਾਲੀ \iftag{FOL}{!!{structure}}{!!{valuation}} ``ਪੜ੍ਹੀ'' ਜਾ ਸਕਦੀ ਹੈ, ਬਸ਼ਰਤੇ ਕਿ ਜਿਹੜਾ ਵੀ ਨਿਯਮ ਉਸ ਸ਼ਾਖਾ 'ਤੇ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਸੀ, ਉਹ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੋਵੇ। ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਨਾਲ ਵੀ ਬੜਾ ਨੇੜਲਾ ਨਾਤਾ ਹੈ: ਅਸਲ ਵਿੱਚ ਬੰਦ !!{tableau} ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਦਾ ਸੰਖੇਪ !!{derivation} ਹੀ ਹੈ, ਬੱਸ ਉੱਪਰਲਾ ਪਾਸਾ ਹੇਠਾਂ ਕਰ ਕੇ ਲਿਖਿਆ ਹੋਇਆ।
+
+\end{document}

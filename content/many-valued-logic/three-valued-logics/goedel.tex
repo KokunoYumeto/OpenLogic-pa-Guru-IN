@@ -1,0 +1,120 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{mvl}{thr}{god}
+
+\olsection{ਗੋਡਲ ਤਰਕ}
+
+ਕੁਰਟ ਗੋਡਲ ਨੇ $n$ ਮੁੱਲਾਂ ਵਾਲੇ ਤਰਕਾਂ ਦਾ ਇੱਕ ਅਨੁਕ੍ਰਮ ਪੇਸ਼ ਕੀਤਾ।
+ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਤਰਕ ਵਿੱਚ ਉਹ ਹਰੇਕ !!{formula} ਸ਼ਾਮਲ ਹੈ ਜੋ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ
+ਤਰਕ ਵਿੱਚ ਵੈਧ ਹੈ, ਅਤੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਤਰਕ ਕਲਾਸੀਕਲ ਤਰਕ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ।
+ਇਹਨਾਂ ਵਿੱਚੋਂ ਪਹਿਲਾ ਦਿਲਚਸਪ ਤਰਕ ਇਹ ਹੈ:
+
+\begin{defn}\ollabel{defn:goedel}
+\emph{$3$ ਮੁੱਲਾਂ ਵਾਲੇ ਗੋਡਲ ਤਰਕ} (3-valued Gödel logic)~$\LogGod$ ਦੀ ਪਰਿਭਾਸ਼ਾ
+ਇਸ ਮੈਟ੍ਰਿਕਸ ਨਾਲ ਦਿੰਦੇ ਹਾਂ:
+\begin{enumerate}
+  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ ਸੰਯੋਜਕ
+  $\lfalse$, $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+  \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
+  \item ਸੱਚ ਗਿਣਿਆ ਜਾਣ ਵਾਲਾ ਇੱਕੋ ਇੱਕ ਮੁੱਲ $\True$ ਹੈ, ਭਾਵ $V^+ = \{\True\}$ ਹੈ।
+  \item ਸੰਯੋਜਕ $\lfalse$ ਲਈ $\tf{\lfalse} = \False$ ਹੈ। ਬਾਕੀ ਸੰਯੋਜਕਾਂ ਦੇ
+  ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਇਹਨਾਂ ਸਾਰਣੀਆਂ ਤੋਂ ਮਿਲਦੇ ਹਨ:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod]$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\False$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\False$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+ਤੁਸੀਂ ਦੇਖੋਗੇ ਕਿ $\land$ ਅਤੇ~$\lor$ ਲਈ ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਉਹੀ ਹਨ ਜੋ
+ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ ਅਤੇ ਮਜ਼ਬੂਤ ਕਲੇਨੀ ਤਰਕ ਵਿੱਚ ਹਨ। ਪਰ
+$\lnot$ ਅਤੇ~$\lif$ ਲਈ ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਹਰੇਕ ਤਰਕ ਵਿੱਚ ਵੱਖਰੀਆਂ ਹਨ।
+ਗੋਡਲ ਤਰਕ ਵਿੱਚ $\tf{\lnot}(\Undef) = \False$ ਹੈ। ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ ਅਤੇ
+ਕਲੇਨੀ ਤਰਕ ਦੇ ਉਲਟ, ਇੱਥੇ $\tf{\lif}(\Undef, \False) = \False$ ਹੈ।
+ਕਲੇਨੀ ਤਰਕ ਦੇ ਉਲਟ (ਪਰ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ ਵਾਂਗ), ਇੱਥੇ $\tf{\lif}(\Undef,
+\Undef) = \True$ ਹੈ।
+
+ਜਿਵੇਂ ਉੱਪਰ ਦੱਸੇ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਨਾਲ ਸੰਬੰਧ ਤੋਂ ਇਸ਼ਾਰਾ ਮਿਲਦਾ ਹੈ,
+ਤਰਕ $\LogGod[3]$ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦੇ ਨੇੜੇ ਹੈ। ਹਰੇਕ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਸੱਚਾ ਕਥਨ
+ਤਰਕ~$\LogGod[3]$ ਵਿੱਚ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਹੈ। ਅਤੇ ਅਜਿਹੇ ਕਈ ਕਲਾਸੀਕਲ ਸਦਾ-ਸੱਚ
+ਫ਼ਾਰਮੂਲੇ ਜੋ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਵੈਧ ਨਹੀਂ ਹਨ, ਤਰਕ~$\LogGod[3]$ ਵਿੱਚ ਵੀ
+ਸਦਾ-ਸੱਚ ਨਹੀਂ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ ਇਹ ਫ਼ਾਰਮੂਲੇ ਸਦਾ-ਸੱਚ ਨਹੀਂ ਹਨ:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+ਪਰ ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ ਤਰਕ $\LogGod[3]$ ਦਾ ਹਰੇਕ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਾ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ
+ਤਰਕ ਵਿੱਚ ਵੀ ਵੈਧ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ $\lnot\lnot p \lor \lnot p$ ਜਾਂ $(p
+\lif q) \lor (q \lif p)$ ਲਓ।
+
+\begin{prob}
+  ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਦੇ ਕੇ ਦਿਖਾਓ ਕਿ ਇਹ ਫ਼ਾਰਮੂਲੇ ਤਰਕ~$\LogGod[3]$ ਵਿੱਚ
+  ਸਦਾ-ਸੱਚ ਹਨ:
+\begin{align*}
+    & \lnot\lnot p \lor \lnot p\\
+    & (p \lif q) \lor (q \lif p) \\
+    & \lnot(p \land q) \lif (\lnot p \lor \lnot q) \\
+    & (p \lif q) \lor (q \lif r) \lor (r \lif s)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  ਸੱਚ-ਝੂਠ ਦੀਆਂ ਸਾਰਣੀਆਂ ਦੇ ਕੇ ਦਿਖਾਓ ਕਿ ਇਹ ਫ਼ਾਰਮੂਲੇ ਤਰਕ~$\LogGod[3]$ ਵਿੱਚ
+  ਸਦਾ-ਸੱਚ ਨਹੀਂ ਹਨ:
+\begin{align*}
+    & (p \lif q) \lif (\lnot p \lor q) \\
+    & \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+    & ((p \lif q) \lif p) \lif p \\
+    & \lnot(p \lif q) \lif (p \land \lnot q)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  ਹੇਠਲੇ ਸੰਬੰਧਾਂ ਵਿੱਚੋਂ ਕਿਹੜੇ ਗੋਡਲ ਤਰਕ ਵਿੱਚ ਲਾਗੂ ਹੁੰਦੇ ਹਨ?
+  ਹਰੇਕ ਲਈ ਸੱਚ-ਝੂਠ ਦੀ ਇੱਕ ਸਾਰਣੀ ਦਿਓ।
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

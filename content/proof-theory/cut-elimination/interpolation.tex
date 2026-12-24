@@ -1,0 +1,440 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: interpolation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{pt}{cut}{itp}
+
+\olsection{ਮਾਏਹਾਰਾ ਦਾ ਲੈਮਾ ਅਤੇ ਵਿਚਕਾਰਲੇ ਵਾਕ ਬਾਰੇ ਕ੍ਰੇਗ ਦੀ ਥਿਊਰਮ}
+
+ਵਿਲੀਅਮ ਕ੍ਰੇਗ ਦੀ ਵਿਚਕਾਰਲੇ ਵਾਕ ਦੀ ਥਿਊਰਮ ਦੱਸਦੀ ਹੈ ਕਿ ਜੇਕਰ $!A
+\Entails !B$, ਤਾਂ ਅਜਿਹਾ ਇੱਕ !!{sentence}~$!C$ ਹੈ ਜਿਸ ਲਈ $!A \Entails !C$ ਅਤੇ $!C \Entails !B$ ਹਨ। ਇਸਨੂੰ \emph{ਵਿਚਕਾਰਲਾ ਵਾਕ} (interpolant) ਕਹਿੰਦੇ ਹਨ। ਅਹਿਮ ਗੱਲ ਇਹ ਹੈ ਕਿ ਵਿਚਕਾਰਲਾ ਵਾਕ~$!C$ ਇਉਂ ਚੁਣਿਆ ਜਾ ਸਕਦਾ ਹੈ ਕਿ~$!C$ ਵਿੱਚ ਆਉਣ ਵਾਲੇ ਸਾਰੇ !!{constant}s ਅਤੇ !!{predicate}s,~$!A$ ਅਤੇ~$!B$ ਦੋਹਾਂ ਵਿੱਚ ਆਉਂਦੇ ਹੋਣ। (ਅਸੀਂ ਮੰਨਦੇ ਹਾਂ ਕਿ ਇੱਥੇ ਕੋਈ ਵੀ !!{function} ਨਹੀਂ ਵਰਤਿਆ ਜਾਂਦਾ।) ਇਸ ਹੱਦਬੰਦੀ ਤੋਂ ਬਿਨਾਂ $!A$ ਅਤੇ $!B$ ਨੂੰ ਹੀ ਵਿਚਕਾਰਲੇ ਵਾਕ ਵਜੋਂ ਲੈਣਾ ਬਿਲਕੁਲ ਸੌਖਾ ਹੁੰਦਾ।
+
+ਵਿਚਕਾਰਲੇ ਵਾਕ ਦੀ ਥਿਊਰਮ ਕਲਾਸੀਕਲ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਲਈ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਅਤੇ ਇਸਨੂੰ ਖੋਜਿਆ ਜਾਣ ਵਾਲਾ ``ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦਾ ਆਖ਼ਰੀ ਅਹਿਮ ਗੁਣ'' ਕਿਹਾ ਗਿਆ ਹੈ। ਇਹ ਮਾਡਲ ਸਿਧਾਂਤ ਵਿੱਚ ਅਤੇ ਕੰਪਿਊਟਰ ਤੋਂ ਦਲੀਲਾਂ ਕਰਵਾਉਣ ਵਿੱਚ ਅਹਿਮ ਕੰਮ ਆਉਂਦੀ ਹੈ। ਇਸਦੀ ਪਹਿਲੀ ਪ੍ਰੇਰਨਾ ਵਿਗਿਆਨ ਦੇ ਫ਼ਲਸਫ਼ੇ ਤੋਂ ਆਈ ਅਤੇ ਇਸਦੀ ਪਹਿਲੀ ਵਰਤੋਂ ਵੀ ਉੱਥੇ ਹੀ ਹੋਈ, ਕਿਉਂਕਿ ਇਸ ਨਾਲ ਅਸੀਂ ਦੇਖ ਸਕਦੇ ਹਾਂ ਕਿ ਕਿਹੜੇ ਮੁੱਢਲੇ ਸੰਕਲਪ ਵਰਤ ਕੇ ਕੋਈ ਸਿਧਾਂਤ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਬਣ ਸਕਦਾ ਹੈ ਅਤੇ ਕਿਹੜੇ ਵਰਤ ਕੇ ਨਹੀਂ। ਇਸ ਤੋਂ ਪਰਿਭਾਸ਼ਾ ਬਾਰੇ ਬੈੱਟ ਦੀ ਥਿਊਰਮ ਵੀ ਨਿਕਲਦੀ ਹੈ। ਉਹ ਦੱਸਦੀ ਹੈ ਕਿ ਜੇਕਰ ਕੋਈ ਸਿਧਾਂਤ ਕਿਸੇ ਸੰਕਲਪ ਦੀ ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦਾ ਹੈ, ਤਾਂ ਉਸਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਦੇ ਸਕਦਾ ਹੈ।
+
+ਗਣਿਤਕ ਤਰਕ ਸ਼ਾਸਤਰ ਦੇ ਕਈ ਨਤੀਜਿਆਂ ਵਾਂਗ ਵਿਚਕਾਰਲੇ ਵਾਕ ਦੀ ਥਿਊਰਮ ਵੀ ਮਾਡਲ ਸਿਧਾਂਤ ਅਤੇ ਸਬੂਤ ਸਿਧਾਂਤ, ਦੋਹਾਂ ਦੇ ਤਰੀਕਿਆਂ ਨਾਲ ਸਿੱਧ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਸਬੂਤ ਸਿਧਾਂਤ ਦੇ ਤਰੀਕਿਆਂ ਦਾ ਫ਼ਾਇਦਾ ਇਹ ਹੈ ਕਿ ਉਹ ਸਿਰਫ਼ ਇਹ ਨਹੀਂ ਦਿਖਾਉਂਦੇ ਕਿ ਇੱਕ ਵਿਚਕਾਰਲਾ ਵਾਕ ਹੈ, ਸਗੋਂ ਇੱਕ ਐਲਗੋਰਿਦਮ ਵੀ ਦਿੰਦੇ ਹਨ। ਇਹ ਐਲਗੋਰਿਦਮ $!A \Entails !B$ ਦਿਖਾਉਣ ਵਾਲੇ !![obl]{proof} ਤੋਂ ਵਿਚਕਾਰਲਾ ਵਾਕ ਕੰਪਿਊਟ ਕਰਦਾ ਹੈ, ਜਿਵੇਂ~\Log{G3c} ਵਿੱਚ $!A \Sequent !B$ ਦੇ !![obl]{proof} ਤੋਂ।
+
+ਮੰਨ ਲਓ ਕਿ $\Lang L(!A)$, ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਆਉਂਦੇ !![obl]{constant}s ਅਤੇ !![obl]{predicate}s ਦਾ ਸਮੂਹ ਹੈ ਅਤੇ $\Lang L(\Gamma) = \bigcup \Setabs{\Lang L(!A)}{!A \in
+\Gamma}$ ਹੈ। ਇਸ ਪੂਰੇ ਸੈਕਸ਼ਨ ਵਿੱਚ ਅਸੀਂ ਮੰਨਦੇ ਹਾਂ ਕਿ ਜਿਹਨਾਂ !![obl]{formula}s ਨੂੰ ਅਸੀਂ ਦੇਖ ਰਹੇ ਹਾਂ, ਉਹਨਾਂ ਵਿੱਚ ਕੋਈ ਵੀ !!{function} ਨਹੀਂ ਹੈ।
+
+\begin{thm}[ਵਿਚਕਾਰਲੇ ਵਾਕ ਬਾਰੇ ਕ੍ਰੇਗ ਦੀ ਥਿਊਰਮ]\ollabel{thm:interpolation}
+ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੀ !!{language} ਨੂੰ $\Lang L(!A)$ ਅਤੇ ਫ਼ਾਰਮੂਲੇ $!B$ ਦੀ ਭਾਸ਼ਾ ਨੂੰ $\Lang L(!B)$ ਮੰਨ ਲਓ। ਜੇਕਰ $\Log{G3c} \Proves !A \Sequent !B$, ਤਾਂ !!{language}~$\Lang L(!C) \subseteq \Lang
+L(!A) \cap \Lang L(!B)$ ਵਿੱਚ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!C$ ਹੈ ਜਿਸ ਲਈ $\Log{G3c} \Proves !A \Sequent !C$ ਅਤੇ $\Log{G3c} \Proves !C \Sequent !B$ ਹਨ।
+\end{thm}
+
+ਅਸੀਂ ਵਿਚਕਾਰਲੇ ਵਾਕ ਦੀ ਥਿਊਰਮ ਦਾ ਇੱਕ ਵੱਧ ਵਿਆਪਕ ਰੂਪ ਸਿੱਧ ਕਰਦੇ ਹਾਂ, ਤਾਂ ਜੋ~\Log{G3c} ਵਿੱਚ !![obl]{proof}s ਦੀ ਬਣਾਵਟ ਵਰਤ ਸਕੀਏ। ਇਸ ਲਈ ਕਲਪਨਾ ਕਰੋ ਕਿ ਸੀਕਵੈਂਟਾਂ ਦੇ ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਹਿੱਸੇ ਦੋ-ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੇ ਹੋਏ ਹਨ। ਅਸੀਂ $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+\maeh{\Delta_1}{\Delta_2}$ ਲਿਖ ਕੇ ਦੱਸਦੇ ਹਾਂ ਕਿ $\Gamma_1$ ਅਤੇ $\Delta_1$ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹਨ, ਅਤੇ $\Gamma_2$ ਅਤੇ $\Delta_2$ ਦੂਜੇ ਹਿੱਸੇ ਵਿੱਚ। ਫਿਰ ਹੇਠਲੇ ਲੈਮੇ ਤੋਂ ਵਿਚਕਾਰਲੇ ਵਾਕ ਦੀ ਥਿਊਰਮ ਸਿੱਧੀ ਮਿਲ ਜਾਂਦੀ ਹੈ।
+
+\begin{lem}[ਮਾਏਹਾਰਾ ਦਾ ਲੈਮਾ]\ollabel{lem:maehara}
+ਜੇਕਰ $\Log{G3c}
+\Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent \maeh{\Delta_1}{\Delta_2}$, ਤਾਂ !!{language}~$\Lang L(!C)
+\subseteq \Lang L(\Gamma_1,
+\Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$ ਵਿੱਚ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!C$ ਹੈ ਜਿਸ ਲਈ $\Log{G3c}
+\Proves \Gamma_1 \Sequent \Delta_1, !C$ ਅਤੇ $\Log{G3c} \Proves !C,
+\Gamma_2 \Sequent \Delta_2$ ਹਨ।
+\end{lem}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\pi \Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ ਹੈ। ਅਸੀਂ $n=\pheight{\pi}$ 'ਤੇ ਆਗਮਨ ਨਾਲ ਦਾਅਵਾ ਸਿੱਧ ਕਰਦੇ ਹਾਂ।
+
+  ਜੇਕਰ $n=0$, ਤਾਂ $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ ਇੱਕ ਸਵੈ-ਸਿੱਧ ਹੈ, ਅਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਰਮਾਣੂ !!{formula}~$!A$, $\Gamma_1, \Gamma_2$ ਅਤੇ $\Delta_1,
+  \Delta_2$ ਦੋਹਾਂ ਵਿੱਚ ਆਉਂਦਾ ਹੈ। ਇਸ ਮੁਤਾਬਕ ਚਾਰ ਸਥਿਤੀਆਂ ਹਨ ਕਿ $!A$ ਖੱਬੇ ਪਾਸੇ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ ਜਾਂ ਦੂਜੇ ਵਿੱਚ, ਅਤੇ ਸੱਜੇ ਪਾਸੇ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ ਜਾਂ ਦੂਜੇ ਵਿੱਚ।
+  \begin{enumerate}
+    \item $!A \in \Gamma_1$ ਅਤੇ $!A \in \Delta_1$। ਸਾਨੂੰ ਅਜਿਹਾ~$!C$ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਲਈ $\Gamma_1 \Sequent \Delta_1, !C$ ਅਤੇ $!C, \Gamma_2
+    \Sequent \Delta_2$ ਦੋਵੇਂ !!{provable}s ਹੋਣ। ਪਹਿਲਾ ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਸਵੈ-ਸਿੱਧ ਹੈ, ਭਾਵੇਂ ਅਸੀਂ~$!C$ ਜੋ ਵੀ ਚੁਣੀਏ, ਕਿਉਂਕਿ $!A$ ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਦੋਹਾਂ ਪਾਸੇ ਆਉਂਦਾ ਹੈ। ਇਹ ਯਕੀਨੀ ਬਣਾਉਣ ਦਾ ਇੱਕੋ ਇੱਕ ਰਾਹ ਹੈ ਕਿ $!C, \Gamma_2
+    \Sequent \Delta_2$ !!{provable} ਹੋਵੇ: $!C \ident \lfalse$ ਲਓ।
+    \item $!A \in \Gamma_1$ ਅਤੇ $!A \in \Delta_2$। ਤਾਂ $\Gamma_1
+    \Sequent \Delta_1, !A$ ਅਤੇ $!A, \Gamma_2 \Sequent \Delta_2$ ਦੋਵੇਂ ਸਵੈ-ਸਿੱਧ ਹਨ, ਇਸ ਲਈ ਅਸੀਂ $!C \ident !A$ ਚੁਣ ਸਕਦੇ ਹਾਂ।
+    \item $!A \in \Gamma_2$ ਅਤੇ $!A \in \Delta_1$। ਤਾਂ $!A, \Gamma_1
+    \Sequent \Delta_1$ ਅਤੇ $\Gamma_2 \Sequent \Delta_2, !A$ ਸਵੈ-ਸਿੱਧ ਹੋਣਗੇ, ਪਰ ਇਹਨਾਂ ਵਿੱਚ~$!A$ ਗ਼ਲਤ ਪਾਸੇ ਹੈ। ਸੋ $!A$ ਵਿਚਕਾਰਲਾ ਵਾਕ ਨਹੀਂ ਹੈ। ਪਰ $\RightR{\lnot}$ ਅਤੇ $\LeftR{\lnot}$ ਵਰਤ ਕੇ ਅਸੀਂ $\Gamma_1
+    \Sequent \Delta_1, \lnot!A$ ਅਤੇ $\lnot !A, \Gamma_2 \Sequent
+    \Delta_2$ ਕੱਢ ਸਕਦੇ ਹਾਂ।
+    \item $!A \in \Gamma_2$ ਅਤੇ $!A \in \Delta_2$। ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹੈ।
+  \end{enumerate}
+  ਜਿਹਨਾਂ ਸਥਿਤੀਆਂ ਵਿੱਚ $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ ਇਸ ਲਈ ਸਵੈ-ਸਿੱਧ ਹੈ ਕਿ $\lfalse \in
+  \Gamma_1$ ਜਾਂ $\lfalse \in \Gamma_2$, ਉਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹਨ।
+
+  ਜੇਕਰ $n>0$, ਤਾਂ $\pi$ ਤਰਕ ਵਾਲੇ ਨਿਯਮ ਦੇ ਇੱਕ ਕਦਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ। ਕਿਹੜਾ ਨਿਯਮ ਵਰਤਿਆ ਗਿਆ ਹੈ ਅਤੇ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ ਕਿਹੜੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ, ਇਸ ਮੁਤਾਬਕ ਸਾਨੂੰ ਸਥਿਤੀਆਂ ਵੰਡਣੀਆਂ ਪੈਣਗੀਆਂ। ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਵਰਤ ਸਕਦੇ ਹਾਂ: ਲੈਮਾ ਉਹਨਾਂ ਸਾਰੇ !![obl]{proof}s~$\pi_1$ ਲਈ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜਿਹਨਾਂ ਲਈ $\pheight{\pi_1} < n$ ਹੈ, ਭਾਵੇਂ~$\pi_1$ ਦਾ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਕਿਸੇ ਵੀ ਤਰ੍ਹਾਂ ਵੰਡਿਆ ਹੋਵੇ। ਆਓ, ਕੁਝ ਖ਼ਾਸ ਸਥਿਤੀਆਂ ਦੇਖੀਏ।
+  \begin{enumerate}
+    \item $\pi$, $\RightR{\lnot}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਮੁੱਖ ਫ਼ਾਰਮੂਲਾ~$\lnot
+    !A$ ਹੈ। ਸਾਡੇ ਸਾਹਮਣੇ ਦੋ ਸਥਿਤੀਆਂ ਹਨ: $\lnot !A$ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ ਜਾਂ ਦੂਜੇ ਵਿੱਚ, ਇਸ ਮੁਤਾਬਕ $\pi$ ਜਾਂ ਤਾਂ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lnot !A}{\Delta_2}$
+    \DisplayProof
+    \]
+    ਜਾਂ ਇਉਂ
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lnot !A}$
+    \DisplayProof
+    \]
+    ਧਿਆਨ ਦਿਓ ਕਿ ਜੇਕਰ ਮੁੱਖ !!{formula}~$\lnot !A$ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ, ਤਾਂ ਅਸੀਂ ਅਧਾਰ ਦਾ ਐਕਟਿਵ !!{formula}~$!A$ ਵੀ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਪਾਇਆ ਹੈ। ਇਹ ਚੋਣ ਅਸੀਂ ਕਰ ਸਕਦੇ ਹਾਂ। ਜੇਕਰ ਅਸੀਂ ਐਕਟਿਵ ਫ਼ਾਰਮੂਲਾ ਦੂਜੇ ਹਿੱਸੇ ਵਿੱਚ ਪਾਉਂਦੇ, ਤਾਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਫਿਰ ਵੀ ਲਾਗੂ ਹੁੰਦੀ, ਪਰ ਅਸੀਂ ਵਿਚਕਾਰਲਾ ਵਾਕ ਨਾ ਲੱਭ ਸਕਦੇ (ਸਵਾਲ: ਕੋਸ਼ਿਸ਼ ਕਰ ਕੇ ਦੇਖੋ)।
+
+    ਪਹਿਲਾਂ ਪਹਿਲੀ ਸਥਿਤੀ ਦੇਖੋ, ਜਿਸ ਵਿੱਚ $\lnot !A$ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ,~$\pi_1$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ ਇੱਕ ਵਿਚਕਾਰਲਾ ਵਾਕ ਹੈ, ਭਾਵ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!C_1$ ਹੈ ਜਿਸ ਲਈ ਇਹ ਦੋਵੇਂ ਸੀਕਵੈਂਟ
+\begin{align*}
+    !A, \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{ਅਤੇ} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ। ਸਾਨੂੰ ਅਜਿਹਾ ਇੱਕ !!{formula}~$!C$ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਲਈ ਹੇਠਲੇ ਦੋਵੇਂ ਸੀਕਵੈਂਟ !!{provable}s ਹਨ:}
+    \Gamma_1 & \Sequent \Delta_1, \lnot !A, !C &&\text{ਅਤੇ} &
+    !C, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    ਸਪਸ਼ਟ ਹੈ ਕਿ ਅਸੀਂ ਸਿੱਧਾ $!C \ident !C_1$ ਲੈ ਸਕਦੇ ਹਾਂ: ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਪਹਿਲਾਂ ਹੀ ਦੱਸ ਚੁੱਕੀ ਹੈ ਕਿ ਸੱਜੇ ਪਾਸੇ ਵਾਲਾ ਸੀਕਵੈਂਟ !!{provable} ਹੈ, ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਮਿਲੇ ਸੀਕਵੈਂਟ 'ਤੇ~$\RightR{\lnot}$ ਵਰਤਣ ਨਾਲ ਖੱਬੇ ਪਾਸੇ ਵਾਲਾ ਸੀਕਵੈਂਟ ਮਿਲਦਾ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਇਹ ਵੀ ਦੱਸਦੀ ਹੈ ਕਿ $\Lang L(!C_1) \subseteq \Lang L(!A, \Gamma_1,
+    \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$ ਹੈ। ਕਿਉਂਕਿ $\Lang L(\lnot
+    !A) = \Lang L(!A)$ ਅਤੇ $\Lang L(!C) = \Lang L(!C_1)$ ਹਨ, ਇਸ ਲਈ $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lnot !A) \cap \Lang
+    L(\Gamma_2, \Delta_2)$ ਹੈ।
+
+    ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਥੋੜ੍ਹਾ ਫ਼ਰਕ ਹੈ, ਕਿਉਂਕਿ $\lnot !A$ ਦੂਜੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ। ਅਧਾਰ ਵਿਚਲਾ ਐਕਟਿਵ !!{formula} ਵੀ ਅਸੀਂ ਦੂਜੇ ਹਿੱਸੇ ਵਿੱਚ ਪਾਉਂਦੇ ਹਾਂ ਅਤੇ ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ 'ਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਲਾਗੂ ਕਰਦੇ ਹਾਂ:
+\begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{ਅਤੇ} &
+    !C_1, !A, \Gamma_2 & \Sequent \Delta_2
+    \intertext{ਇਹ ਸੀਕਵੈਂਟ ਕੱਢੇ ਜਾ ਸਕਦੇ ਹਨ। ਜੇਕਰ ਅਸੀਂ ਇਹਨਾਂ ਵਿੱਚੋਂ ਦੂਜੇ 'ਤੇ \RightR{\lnot} ਦਾ ਨਿਯਮ ਫਿਰ ਵਰਤੀਏ, ਤਾਂ ਸਾਨੂੰ ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{proof}s ਮਿਲਦੇ ਹਨ:}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{ਅਤੇ} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2, \lnot !A
+    \end{align*}
+    ਜੇਕਰ $!C_1$ ਨੂੰ ਵਿਚਕਾਰਲਾ ਵਾਕ ਲੈਣਾ ਹੈ, ਤਾਂ ਇਹ ਫਿਰ ਬਿਲਕੁਲ ਉਹੀ ਸੀਕਵੈਂਟ ਹਨ ਜਿਹੜੇ ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ !!{provable}s ਹੋਣ; ਅਸੀਂ ਫਿਰ $!C \ident !C_1$ ਲੈਂਦੇ ਹਾਂ। ਪਹਿਲਾਂ ਵਾਂਗ $\Lang
+    L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2,
+    \Delta_2, \lnot !A)$ ਹੈ।
+    \item $\pi$, $\RightR{\lif}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਮੁੱਖ !!{formula}~$!A
+    \lif !B$ ਹੈ। ਇਸ ਵਾਰ ਵੀ ਦੋ ਸਥਿਤੀਆਂ ਹਨ, ਇਸ ਮੁਤਾਬਕ ਕਿ $!A \lif
+    !B$ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ ਜਾਂ ਦੂਜੇ ਵਿੱਚ। !!{proof}~$\pi$ ਜਾਂ ਤਾਂ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !B}{\Delta_2}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A \lif !B}{\Delta_2}$
+    \DisplayProof
+    \]
+    ਜਾਂ ਇਉਂ
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !B}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A \lif !B}$
+    \DisplayProof
+    \]
+    ਇੱਥੇ ਵੀ ਅਸੀਂ ਅਧਾਰ ਦੇ ਐਕਟਿਵ !!{formula}s ਉਸੇ ਹਿੱਸੇ ਵਿੱਚ ਪਾਏ ਹਨ ਜਿਸ ਵਿੱਚ ਸਿੱਟੇ ਦਾ ਮੁੱਖ !!{formula} ਹੈ। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਵਰਤਦੇ ਹਾਂ ਅਤੇ ਸਾਨੂੰ ਹੇਠਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{proof}s ਮਿਲਦੇ ਹਨ:
+\begin{align*}
+    !A, \Gamma_1 & \Sequent \Delta_1, !B, !C_1 &&\text{ਅਤੇ} & !C_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{ਖੱਬੇ ਪਾਸੇ ਵਾਲਾ ਸੀਕਵੈਂਟ \RightR{\lif} ਲਈ ਢੁਕਵਾਂ ਅਧਾਰ ਹੈ। ਇਸ ਲਈ ਹੇਠਲੇ ਸੀਕਵੈਂਟ !!{provable}s ਹਨ:}
+    \Gamma_1 & \Sequent \Delta_1, !A \lif !B, !C_1 &&\text{ਅਤੇ} & !C_1, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $!C_1$,~$\pi$ ਦੇ ਆਖ਼ਰੀ ਸੀਕਵੈਂਟ ਦਾ ਵੀ ਇੱਕ ਵਿਚਕਾਰਲਾ ਵਾਕ ਹੈ, ਅਤੇ ਅਸੀਂ ਫਿਰ $!C \ident !C_1$ ਲੈ ਸਕਦੇ ਹਾਂ।
+    
+    ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਵੀ ਇਹੀ ਤਰੀਕਾ ਵਰਤਦੇ ਹਾਂ।
+    \item $\pi$, $\LeftR{\lif}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਮੁੱਖ !!{formula}~$!A
+    \lif !B$ ਹੈ। ਜੇਕਰ $!A \lif !B$ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ, ਤਾਂ !!{proof}~$\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A}{\Delta_2}$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\maeh{!B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \BinaryInf$\maeh{!A \lif !B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਹੁਣ ਸਾਨੂੰ ਚਾਰ ਸੀਕਵੈਂਟ ਮਿਲਦੇ ਹਨ ਜਿਹੜੇ !!{provable}s ਹਨ: ਦੋ ਖੱਬੇ ਅਧਾਰ ਦੇ ਵਿਚਕਾਰਲੇ ਵਾਕ $!C_1$ ਲਈ ਅਤੇ ਦੋ ਦੂਜੇ ਅਧਾਰ ਦੇ ਵਿਚਕਾਰਲੇ ਵਾਕ $!C_2$ ਲਈ:
+\begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !A, !C_1 &&\text{(1)} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2 && \text{(2)}\\
+    !B, \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    !C_2, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    ਜੇਕਰ ਅਸੀਂ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦਾ ਨਿਯਮ ਵਰਤ ਕੇ~(1) ਦੇ ਸੱਜੇ ਪਾਸੇ $!C_2$ ਅਤੇ~(3) ਦੇ ਸੱਜੇ ਪਾਸੇ $!C_1$ ਜੋੜੀਏ, ਤਾਂ ਸੀਕਵੈਂਟ (1) ਅਤੇ (3),~\LeftR{\lif} ਦੇ ਅਧਾਰ ਬਣ ਸਕਦੇ ਹਨ:
+\[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !A, !C_1, !C_2$
+    \AxiomC{}
+    \Deduce$!B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \DisplayProof
+    \]
+    ਨਿਯਮ $\RightR{\lor}$ ਵਰਤ ਕੇ ਸਾਨੂੰ ਇਹ ਸੀਕਵੈਂਟ ਮਿਲਦਾ ਹੈ:
+\[
+    !A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1 \lor !C_2
+    \]
+    ਇਸ ਤੋਂ ਲੱਗਦਾ ਹੈ ਕਿ ਇਸ ਸਥਿਤੀ ਵਿੱਚ $!C_1 \lor !C_2$ ਸਾਡਾ ਵਿਚਕਾਰਲਾ ਵਾਕ ਹੋ ਸਕਦਾ ਹੈ। ਅਤੇ ਸੱਚਮੁੱਚ, ਬਾਕੀ ਸੀਕਵੈਂਟਾਂ (2) ਅਤੇ~(4) ਤੋਂ ਅਸੀਂ ਦੂਜਾ ਲੋੜੀਂਦਾ ਸੀਕਵੈਂਟ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\[
+    \AxiomC{}
+    \Deduce$!C_1, \Gamma_2 \fCenter \Delta_2$
+    \AxiomC{}
+    \Deduce$!C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lor}}
+    \BinaryInf$!C_1 \lor !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    ਹੁਣ ਸਿਰਫ਼ ਇਹ ਜਾਂਚਣਾ ਬਾਕੀ ਹੈ ਕਿ $!C_1 \lor !C_2$ ਠੀਕ ਭਾਸ਼ਾ ਵਿੱਚ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A) \cap \Lang L(\Gamma_2, \Delta_2) &\text{ਅਤੇ}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(!B, \Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{ਕਿਉਂਕਿ}
+    \Lang L(!A) & \subseteq \Lang L(!A \lif !B) &\text{ਅਤੇ}\\
+    \Lang L(!B) & \subseteq \Lang L(!A \lif !B)
+    \intertext{ਇਸ ਲਈ ਇਹ ਦੋਵੇਂ ਗੱਲਾਂ ਮਿਲਦੀਆਂ ਹਨ:}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2) &\text{ਅਤੇ}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{ਅਤੇ ਇਸ ਤੋਂ, $\Lang L (!C_1 \lor !C_2) = {}$}
+    \Lang L(!C_1) \cup \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2),
+    \end{align*}
+    ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+    ਜੇਕਰ $!A \lif !B$ ਦੂਜੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ, ਤਾਂ ਸਥਿਤੀ ਵੱਖਰੀ ਹੈ, ਪਰ ਤਰੀਕਾ ਇਸੇ ਤਰ੍ਹਾਂ ਦਾ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਫਿਰ ਚਾਰ ਸੀਕਵੈਂਟ ਮਿਲਦੇ ਹਨ ਜਿਹੜੇ !!{provable}s ਹਨ:
+\begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{(1)} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2, !A && \text{(2)}\\
+    \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    !C_2, !B, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    ਹੁਣ ਸੀਕਵੈਂਟ (2) ਅਤੇ (4)---ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦੇ ਨਿਯਮ ਨਾਲ ਕੁਝ !!{formula}s ਹੋਰ ਜੋੜ ਕੇ---\LeftR{\lif} ਦੇ ਅਧਾਰ ਬਣਦੇ ਹਨ:
+\[
+    \AxiomC{}
+    \Deduce$!C_1, !C_2, \Gamma_2 \fCenter \Delta_2, !A$
+    \AxiomC{}
+    \Deduce$!B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    ਅਸੀਂ ਫਿਰ ਇਸਨੂੰ ਅਜਿਹੇ ਸੀਕਵੈਂਟ ਵਿੱਚ ਬਦਲਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ $!C_1$ ਅਤੇ $!C_2$ ਤੋਂ ਬਣਿਆ ਸਿਰਫ਼ ਇੱਕ !!{formula} ਹੋਵੇ, ਪਰ ਇਸ ਵਾਰ ਇਹ ਖੱਬੇ ਹਿੱਸੇ ਵਿੱਚ ਚਾਹੀਦਾ ਹੈ (ਕਿਉਂਕਿ ਹੁਣ ਦੂਜੇ ਹਿੱਸੇ ਦੀ ਗੱਲ ਹੈ)। ਨਿਯਮ $\LeftR{\land}$ ਵਰਤਣ ਨਾਲ ਕੰਮ ਬਣ ਜਾਂਦਾ ਹੈ; ਸਾਨੂੰ ਵਿਚਕਾਰਲੇ ਵਾਕ ਵਜੋਂ $!C \ident
+    (!C_1 \land !C_2)$ ਲੈਣਾ ਚਾਹੀਦਾ ਹੈ। ਚੰਗੀ ਗੱਲ ਇਹ ਹੈ ਕਿ ਬਾਕੀ ਸੀਕਵੈਂਟਾਂ (1) ਅਤੇ (3) ਤੋਂ ਅਸੀਂ ਪਹਿਲੇ ਹਿੱਸੇ ਲਈ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਸੀਕਵੈਂਟ ਕੱਢ ਸਕਦੇ ਹਾਂ:
+\[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_1$
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_2$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1 \fCenter \Delta_1, !C_1 \land !C_2$
+    \DisplayProof
+    \]
+    ਪਹਿਲਾਂ ਵਾਂਗ, $\Lang L(!C_1 \land !C_2) \subseteq \Lang
+    L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2, !A \lif
+    !B)$ ਹੈ।
+
+    \item $\pi$, $\RightR{\lforall}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਮੁੱਖ !!{formula}~$\lforall[x][!A(x)]$ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+    \maeh{\Delta_1, !A(c)}{\Delta_2}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lforall[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    ਜਾਂ
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A(c)}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lforall[x][!A(x)]}$
+    \DisplayProof
+    \]
+    ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ $\Gamma_1 \Sequent \Delta_1, !A(c), !C_1$ ਅਤੇ $!C_1, \Gamma_2
+    \Sequent \Delta_2$ ਦੇ !!{proof}s ਮਿਲਦੇ ਹਨ। ਪਹਿਲੇ 'ਤੇ $\RightR{\lforall}$ ਵਰਤ ਕੇ ਅਸੀਂ $\Gamma_1 \Sequent \Delta_1, \lforall[x][!A(x)], !C_1$ ਲੈ ਸਕਦੇ ਹਾਂ। (ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੈ, ਕਿਉਂਕਿ ਇਹ~$\pi$ ਦੇ ਅਖ਼ੀਰ ਵਿੱਚ \RightR{\lforall} ਨਿਯਮ ਲਈ ਪਹਿਲਾਂ ਹੀ ਪੂਰੀ ਸੀ।) ਇਸ ਤਰ੍ਹਾਂ ਜੇਕਰ $\Lang
+    L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lforall[x][!A(x)])
+    \cap \Lang L(\Gamma_2, \Delta_2)$ ਵਾਲੀ ਸ਼ਰਤ ਪੂਰੀ ਹੈ, ਤਾਂ $!C_1$ ਇੱਕ ਵਿਚਕਾਰਲਾ ਵਾਕ ਹੋਵੇਗਾ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1,
+    \Delta_1, !A(c)) \cap \Lang L(\Gamma_2, \Delta_2)$ ਹੈ। ਸੋ ਹੁਣ ਸਵਾਲ~$c$ ਬਾਰੇ ਹੈ---ਕੀ $c$, ਫ਼ਾਰਮੂਲੇ~$!C_1$ ਵਿੱਚ ਆ ਸਕਦਾ ਹੈ? ਨਹੀਂ। ਜੇਕਰ $c$, ਫ਼ਾਰਮੂਲੇ $!C_1$ ਵਿੱਚ ਆਉਂਦਾ ਹੈ, ਤਾਂ $c \in \Lang L(\Gamma_1, \Delta_1,
+    !A(c))$ (ਜੋ ਸੱਚ ਹੈ) ਅਤੇ $c \in \Lang L(\Gamma_2,
+    \Delta_2)$ ਦੋਵੇਂ ਹੋਣਗੇ। ਪਰ ਫਿਰ $c$,~$\pi$ ਦੇ $\RightR{\lforall}$ ਕਦਮ ਦੇ ਸਿੱਟੇ ਵਿੱਚ ਆਵੇਗਾ, ਜਿਸ ਨਾਲ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਟੁੱਟ ਜਾਵੇਗੀ।
+    
+    ਦੂਜੀ ਸਥਿਤੀ ਇਸੇ ਤਰ੍ਹਾਂ ਦੀ ਹੈ।
+
+    \item $\pi$, $\RightR{\lexists}$ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ ਅਤੇ ਮੁੱਖ !!{formula}~$\lexists[x][!A(x)]$ ਹੈ। ਫਿਰ ਦੋ ਸਥਿਤੀਆਂ ਹਨ। ਅਸੀਂ ਉਹ ਸਥਿਤੀ ਦੇਖਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ $\lexists[x][!A(x)]$ ਪਹਿਲੇ ਹਿੱਸੇ ਵਿੱਚ ਹੈ, ਅਤੇ ਦੂਜੀ ਸਥਿਤੀ ਤੁਹਾਡੇ ਲਈ ਸਵਾਲ ਹੈ।
+
+    ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $\pi$ ਇਉਂ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)], !A(t)}{\Delta_2}$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਸਾਨੂੰ $\Gamma_1 \Sequent
+    \Delta_1, \lexists[x][!A(x)], !A(t), !C_1$ ਅਤੇ $!C_1, \Gamma_2
+    \Sequent \Delta_2$ ਦੇ !!{proof}s ਮਿਲਦੇ ਹਨ। ਪਹਿਲੇ 'ਤੇ $\RightR{\lexists}$ ਵਰਤ ਕੇ ਅਸੀਂ $\Gamma_1 \Sequent \Delta_1, \lexists[x][!A(x)], !C_1$ ਲੈ ਸਕਦੇ ਹਾਂ। ਇਸ ਤਰ੍ਹਾਂ ਜੇਕਰ $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$ ਵਾਲੀ ਸ਼ਰਤ ਪੂਰੀ ਹੈ, ਤਾਂ $!C_1$ ਫਿਰ ਇੱਕ ਵਿਚਕਾਰਲਾ ਵਾਕ ਹੋਵੇਗਾ। ਇੱਥੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\Lang L(!C_1)
+    \subseteq \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)], !A(t))
+    \cap \Lang L(\Gamma_2, \Delta_2)$ ਹੈ। ਹੁਣ ਯਾਦ ਕਰੋ ਕਿ ਅਸੀਂ ਮੰਨਿਆ ਸੀ ਕਿ ਕੋਈ ਵੀ !!{function} ਨਹੀਂ ਹੈ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਪਦ~$t$ ਸਿਰਫ਼ ਇੱਕ !!{constant} ਹੋ ਸਕਦਾ ਹੈ, ਭਾਵ $t \ident b$। ਜੇਕਰ $b \notin \Lang L(!C_1)$ ਜਾਂ $b \in \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)]) \cap
+    \Lang L(\Gamma_2, \Delta_2)$ ਹੈ, ਤਾਂ ਫ਼ਿਕਰ ਦੀ ਕੋਈ ਗੱਲ ਨਹੀਂ: ਅਸੀਂ $!C_1$ ਨੂੰ ਵਿਚਕਾਰਲਾ ਵਾਕ ਲੈ ਸਕਦੇ ਹਾਂ। ਪਰ ਜੇਕਰ $b \in \Lang
+    L(!C_1)$ ਅਤੇ $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$ ਹੋਵੇ, ਤਾਂ ਕੀ ਕਰੀਏ? ਪਹਿਲਾਂ,~$!C_1$ ਵਿੱਚ ਜਿੱਥੇ ਵੀ~$b$ ਆਉਂਦਾ ਹੈ, ਉੱਥੇ ਇੱਕ !!{variable}~$y$ ਰੱਖ ਕੇ ਅਸੀਂ $!C_1 \ident \Subst{!C_1'}{b}{y}$ ਲਿਖ ਸਕਦੇ ਹਾਂ, ਜਿੱਥੇ $!C_1'$ ਵਿੱਚ~$b$ ਨਹੀਂ ਹੈ। ਇਸ ਤੋਂ ਇਲਾਵਾ, ਜਾਂ ਤਾਂ $b \notin
+    \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)])$ ਹੈ ਜਾਂ $b \notin
+    \Lang L(\Gamma_2, \Delta_2)$ ਹੈ। ਅਸੀਂ ਇਹਨਾਂ ਦੋਹਾਂ ਸਥਿਤੀਆਂ ਵਿੱਚ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $!C \ident
+    \lforall[y][!C_1'(y)]$ ਜਾਂ $!C \ident \lexists[y][!C_1'(y)]$ ਲੈ ਸਕਦੇ ਹਾਂ। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter \Delta_1, \lexists[x][!A(x)], !C_1'(b)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lforall[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    ਅਤੇ
+\[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    ਸਭ ਤੋਂ ਉੱਪਰਲੇ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{proof}s ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਮਿਲਦੇ ਹਨ (ਦੂਜੇ ਵਿੱਚ ਅਸੀਂ ਖੱਬੇ ਹਿੱਸੇ ਵਿੱਚ $\lforall[y][!C_1'(y)]$ ਜੋੜਨ ਲਈ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦੇ ਨਿਯਮ ਦੇ ਜਾਇਜ਼ ਹੋਣ ਦਾ ਸਹਾਰਾ ਲੈਂਦੇ ਹਾਂ)। ਪਹਿਲੇ !![obl]{proof} ਵਿੱਚ \RightR{\lforall} ਲਈ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੈ, ਕਿਉਂਕਿ $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)])$ ਹੈ ਅਤੇ $!C_1'$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਹੀ ਇਉਂ ਦਿੱਤੀ ਸੀ ਕਿ ਇਸ ਵਿੱਚ~$b$ ਨਾ ਹੋਵੇ।
+    
+    ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ (ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਅਤੇ~$\lexists[y][!C_1'(y)]$ ਜੋੜਨ ਲਈ ਵਾਧੂ ਫ਼ਾਰਮੂਲਾ ਜੋੜਨ ਦੇ ਨਿਯਮ ਦੇ ਜਾਇਜ਼ ਹੋਣ ਤੋਂ):
+\[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    ਅਤੇ
+\[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lexists}}
+    \UnaryInf$\lexists[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    ਦੂਜੇ !![obl]{proof} ਵਿੱਚ \LeftR{\lexists} ਲਈ ਆਈਗਨ-ਚਲ ਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੈ, ਕਿਉਂਕਿ $b \notin \Lang L(\Gamma_2,
+    \Delta_2)$ ਹੈ ਅਤੇ $!C_1'$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਹੀ ਇਉਂ ਦਿੱਤੀ ਸੀ ਕਿ ਇਸ ਵਿੱਚ~$b$ ਨਾ ਹੋਵੇ।
+  \end{enumerate}
+  ਬਾਕੀ ਸਥਿਤੀਆਂ ਇਸੇ ਤਰ੍ਹਾਂ ਦੀਆਂ ਹਨ; ਇਹ ਸਵਾਲ ਤੁਹਾਡੇ ਲਈ ਹਨ।
+\end{proof}
+
+\begin{prob}
+ਮੰਨ ਲਓ ਕਿ ਸਾਡੇ ਕੋਲ ਸੰਯੋਜਕ $\lnand$ ਹੁੰਦਾ ਜਿਸਦੇ ਨਿਯਮ ਇਹ ਹੁੰਦੇ:
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnand}}
+\BinaryInf$!A \lnand !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\quad
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnand}}
+\UnaryInf$\Gamma \fCenter \Delta, !A \lnand !B$
+\DisplayProof
+\]
+\olref{lem:maehara} ਦੇ ਸਬੂਤ ਵਿੱਚ ਉਹ ਸਥਿਤੀਆਂ ਪੂਰੀਆਂ ਕਰੋ ਜਿਹਨਾਂ ਵਿੱਚ $\pi$ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਨਿਯਮ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਇਉਂ ਦਿਖਾਓ ਕਿ ਮਾਏਹਾਰਾ ਦਾ ਲੈਮਾ ਫਿਰ ਵੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।
+\end{prob}
+
+ਮਾਏਹਾਰਾ ਦਾ ਲੈਮਾ ਸਿੱਧ ਹੋ ਗਿਆ ਹੈ, ਇਸ ਲਈ ਹੁਣ ਅਸੀਂ ਇਸਨੂੰ ਵਿਚਕਾਰਲੇ ਵਾਕ ਬਾਰੇ ਕ੍ਰੇਗ ਦੀ ਥਿਊਰਮ ਸਿੱਧ ਕਰਨ ਲਈ ਵਰਤ ਸਕਦੇ ਹਾਂ।
+
+\begin{proof}[\olref{thm:interpolation} ਦਾ ਸਬੂਤ]
+  ਮੰਨ ਲਓ ਕਿ $!A \Sequent !B$ !!{provable} ਹੈ। ਸੀਕਵੈਂਟ $\maeh{!A}{\ } \Sequent \maeh{\ }{!B}$ 'ਤੇ \olref{lem:maehara} ਵਰਤੋ; ਇਸ ਤੋਂ ਵਿਚਕਾਰਲਾ ਵਾਕ~$!C$ ਮਿਲਦਾ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ $\Proves !A \Sequent !C$ ਅਤੇ $\Proves !C
+  \Sequent !B$ ਹਨ।
+\end{proof}
+
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ ਅਜਿਹੀ !!{language}~$\Lang L$ ਵਿੱਚ ਇੱਕ ਸਿਧਾਂਤ (!![obl]{sentence}s ਦਾ ਸਮੂਹ) ਹੈ ਜਿਸ ਵਿੱਚ $n$ ਥਾਵਾਂ ਵਾਲਾ {ਵਿਧੇਅ}~$R$ ਹੈ। ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ $\Gamma$,~$R$ ਦੀ \emph{ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ} (implicitly defines) ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+\begin{align*}
+\Gamma, \Gamma'
+& \Entails \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff
+R'(x_1, \dots, x_n))]],
+\intertext{ਇੱਥੇ $\Gamma'$, $\Gamma$ ਵਿੱਚ~$R$ ਦੀ ਹਰੇਕ ਥਾਂ 'ਤੇ~$R' \notin \Lang L$ ਰੱਖਣ ਨਾਲ ਮਿਲਦਾ ਹੈ। $\Gamma$,~$R$ ਦੀ \emph{ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ} (explicitly defines) ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ ਫ਼ਾਰਮੂਲਾ~$!A(x_1, \dots, x_n)$ ਹੈ ਜਿਸ ਵਿੱਚ~$R$ ਨਹੀਂ ਹੈ ਅਤੇ ਜਿਸ ਲਈ}
+\Gamma &\Entails
+\lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1,
+\dots, x_n))]].
+\end{align*}
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਜੇ $\Gamma$, $R$ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਇਹ~$R$ ਦੀ ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਵੀ ਦਿੰਦਾ ਹੈ। ਵਿਲੋਮ ਸਪਸ਼ਟ ਨਹੀਂ, ਪਰ ਫਿਰ ਵੀ ਸੱਚ ਹੈ:
+
+\begin{lem}[ਪਰਿਭਾਸ਼ਾ ਬਾਰੇ ਬੈੱਟ ਦੀ ਥਿਊਰਮ]
+  ਜੇਕਰ $\Gamma$,~$R$ ਦੀ ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਵੀ ਦਿੰਦਾ ਹੈ।
+\end{lem}
+
+\begin{proof}
+  ਮੰਨ ਲਓ ਕਿ $\Gamma$,~$R$ ਦੀ ਲੁਕਵੀਂ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ। ਉੱਪਰ ਵਾਂਗ $R'$ ਅਤੇ $\Gamma'$ ਲਓ ਅਤੇ ਮੰਨ ਲਓ ਕਿ $\Lang L' = \Lang L(\Gamma') = \Lang L \setminus \{R\}
+  \cup \{R'\}$ ਹੈ। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\begin{align*}
+    \Gamma, \Gamma' & 
+    \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
+    \liff R'(x_1, \dots, x_n))]]
+  \intertext{ਅਜਿਹੇ !!{constant}s $c_1$, \dots,~$c_n$ ਲਓ ਜੋ~$\Gamma$ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦੇ। ਨਿਯਮਾਂ ਦੇ ਉਲਟਾਉਣਯੋਗ ਹੋਣ ਵਾਲੇ ਲੈਮੇ ਤੋਂ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:}
+    \Gamma, \Gamma', R(c_1,\dots,c_n) & \Sequent  R'(c_1, \dots, c_n)
+  \intertext{ਮਾਏਹਾਰਾ ਦਾ ਲੈਮਾ ਹੇਠਲੇ ਸੀਕਵੈਂਟ 'ਤੇ ਵਰਤੋ}
+    \maeh{\Gamma, R(c_1,\dots,c_n)}{\Gamma'} & \Sequent
+      \maeh{\ }{R'(c_1, \dots, c_n)}
+  \intertext{ਤਾਂ ਜੋ ਅਜਿਹਾ~$!A \ident !A(x_1, \dots, x_n)$ ਮਿਲੇ ਜਿਸ ਲਈ}
+    \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
+    !A(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
+  \intertext{ਦੋਹਾਂ ਸੀਕਵੈਂਟਾਂ ਦੇ !!{proof}s ਹਨ। ਕਿਉਂਕਿ $\Lang L(!A) = \Lang L_1 \cap \Lang L_2 = \Lang L(\Gamma) \setminus \{R\}$ ਹੈ, ਇਸ ਲਈ $!A$ ਵਿੱਚ~$R$ ਨਹੀਂ ਹੈ। ਦੂਜੇ ਸੀਕਵੈਂਟ ਦੇ !![obl]{proof} ਵਿੱਚ ਜਿੱਥੇ ਵੀ $R'$ ਆਉਂਦਾ ਹੈ, ਉੱਥੇ~$R$ ਰੱਖਣ ਨਾਲ ਹੇਠਲੇ ਸੀਕਵੈਂਟ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ:}
+    !A(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
+  \end{align*}
+  \RightR{\lif} ਅਤੇ \RightR{\lforall} ਵਰਤ ਕੇ ਸਾਨੂੰ ਹੇਠਲੇ ਸੀਕਵੈਂਟ ਦਾ ਇੱਕ !!{proof} ਮਿਲਦਾ ਹੈ:
+\[
+    \Gamma \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1, \dots, x_n))]].
+  \]
+  ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ~$\Gamma$ ਵਿੱਚ $!A(x_1, \dots, x_n)$, $R$ ਦੀ ਸਿੱਧੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ।
+\end{proof}
+
+ਤੀਜਾ ਨਤੀਜਾ, ਜੋ ਵਿਚਕਾਰਲੇ ਵਾਕ ਵਾਲੇ ਨਤੀਜੇ ਦੇ ਸਮਤੁੱਲ ਹੈ (ਅਤੇ ਉਸੇ ਵਾਂਗ ਮਾਏਹਾਰਾ ਦੇ ਲੈਮੇ ਨਾਲ ਸਿੱਧ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ), ਇਹ ਥਿਊਰਮ ਹੈ: ਜੇਕਰ ਦੋ ਅਵਿਰੋਧੀ ਸਿਧਾਂਤਾਂ~$\Gamma_1$ ਅਤੇ $\Gamma_2$ ਵਿੱਚ ਭਾਸ਼ਾ~$\Lang L(\Gamma) \subseteq \Lang L(\Gamma_1)
+\cap \Lang L(\Gamma_2)$ ਦਾ ਇੱਕ ਪੂਰਨ ਸਿਧਾਂਤ $\Gamma$ ਹੈ, ਤਾਂ $\Gamma_1 \cup \Gamma_2$ ਅਵਿਰੋਧੀ ਹੈ।
+
+ਯਾਦ ਕਰੋ ਕਿ ਪੂਰਨ ਸਿਧਾਂਤ (complete theory) ਉਹ ਹੈ ਜਿਸਦੀ ਭਾਸ਼ਾ ਦੇ ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ ਜਾਂ ਤਾਂ $\Gamma \Proves !A$ ਜਾਂ $\Gamma \Proves \lnot !A$ ਹੈ। ਕਿਉਂਕਿ $\Gamma_1$ ਅਤੇ~$\Gamma_2$ ਦੋਵੇਂ~$\Gamma$ ਤੋਂ ਵੱਡੇ ਅਵਿਰੋਧੀ ਸਿਧਾਂਤ ਹਨ, ਇਸ ਲਈ $\Gamma$ ਅਵਿਰੋਧੀ ਹੋਣਾ ਹੀ ਹੈ। ਇਸ ਤੋਂ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਜੇਕਰ $!A$, ਭਾਸ਼ਾ $\Lang L(\Gamma_1) \cap \Lang
+L(\Gamma_2)$ ਦਾ ਇੱਕ !!{sentence} ਹੈ, ਤਾਂ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ ਕਿ $\Gamma_1 \Entails !A$ ਅਤੇ $\Gamma_2
+\Entails \lnot !A$ ਦੋਵੇਂ ਹੋਣ। ਇਹ ਦੇਖਣ ਲਈ ਮੰਨ ਲਓ ਕਿ ਅਜਿਹਾ ਇੱਕ~$!A$ ਹੈ। ਜੇਕਰ $\Gamma_1 \Entails !A$, ਤਾਂ $\Gamma \Entails !A$। ਨਹੀਂ ਤਾਂ~$\Gamma$ ਦੀ ਪੂਰਨਤਾ ਤੋਂ $\Gamma \Entails \lnot !A$ ਹੈ, ਅਤੇ ਕਿਉਂਕਿ $\Gamma \subseteq \Gamma_1$ ਹੈ, ਇਸ ਲਈ $\Gamma_1 \Entails \lnot !A$ ਹੈ, ਜਿਸ ਨਾਲ $\Gamma_1$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋ ਜਾਂਦਾ ਹੈ। ਸੋ $\Gamma \Entails !A$ ਹੈ ਅਤੇ ਕਿਉਂਕਿ $\Gamma
+\subseteq \Gamma_2$ ਹੈ, ਇਸ ਲਈ $\Gamma_2 \Entails !A$ ਹੈ। ਸੋ $\Gamma \Entails/
+\lnot !A$ ਹੈ, ਨਹੀਂ ਤਾਂ $\Gamma_2$ ਸਵੈ-ਵਿਰੋਧੀ ਹੋਵੇਗਾ।
+
+ਸਬੂਤ ਲਈ ਸਿਰਫ਼ ਇੰਨਾ ਚਾਹੀਦਾ ਹੈ ਕਿ ਸਾਂਝੀ !!{language}~$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ ਵਿੱਚ ਅਜਿਹਾ ਕੋਈ !!{sentence}~$!A$ ਨਾ ਹੋਵੇ ਜਿਸ ਲਈ $\Gamma_1
+\Entails !A$ ਅਤੇ $\Gamma_2 \Entails \lnot !A$ ਦੋਵੇਂ ਹੋਣ। ਇੱਥੇ ਅਸੀਂ ਮਾਏਹਾਰਾ ਦੇ ਲੈਮੇ ਨਾਲ ਸਬੂਤ ਸਿਧਾਂਤ ਦਾ ਤਰੀਕਾ ਵਰਤ ਕੇ ਇਹ ਸਬੂਤ ਦਿੰਦੇ ਹਾਂ।
+
+\begin{thm}[ਅਵਿਰੋਧੀ ਸਿਧਾਂਤਾਂ ਦੇ ਮੇਲ ਬਾਰੇ ਰੌਬਿਨਸਨ ਦੀ ਥਿਊਰਮ]
+ਮੰਨ ਲਓ ਕਿ $\Gamma_1$ ਅਤੇ $\Gamma_2$ ਅਵਿਰੋਧੀ ਸਿਧਾਂਤ ਹਨ ਅਤੇ !!{language} $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ ਵਿੱਚ ਅਜਿਹਾ ਕੋਈ~$!A$ ਨਹੀਂ ਹੈ ਜਿਸ ਲਈ $\Gamma_1 \Entails !A$ ਅਤੇ $\Gamma_2 \Entails \lnot !A$ ਦੋਵੇਂ ਹੋਣ। ਤਾਂ $\Gamma_1 \cup \Gamma_2$ ਅਵਿਰੋਧੀ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਇਸਦੇ ਉਲਟ ਮੰਨ ਲਓ ਕਿ $\Gamma_1 \cup \Gamma_2$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਤਾਂ ਸੀਕਵੈਂਟ $\Gamma_1, \Gamma_2 \Sequent \ $ ਦਾ ਇੱਕ !!{proof} ਹੈ। ਸੀਕਵੈਂਟ $\maeh{\Gamma_1}{\Gamma_2}
+  \Sequent \maeh{\ }{\ }$ 'ਤੇ ਮਾਏਹਾਰਾ ਦਾ ਲੈਮਾ ਵਰਤੋ। ਇਸ ਤੋਂ !!{language}~$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ ਵਿੱਚ ਅਜਿਹਾ ਇੱਕ !!{sentence}~$!A$ ਮਿਲਦਾ ਹੈ ਜਿਸ ਲਈ $\Proves \Gamma_1 \Sequent !A$ ਅਤੇ $\Proves !A, \Gamma_2 \Sequent
+  \quad$ ਹਨ। ਦੂਜੇ ਤੋਂ ਸਾਨੂੰ $\Proves \Gamma_2 \Sequent \lnot !A$ ਮਿਲਦਾ ਹੈ। ਪਰ ਅਸੀਂ ਮੰਨਿਆ ਸੀ ਕਿ ਅਜਿਹਾ ਕੋਈ !!{sentence} ਹੈ ਹੀ ਨਹੀਂ।
+\end{proof}
+
+ਉੱਪਰ ਅਸੀਂ ਬਿਨਾਂ ਕਹੇ ਇਹ ਮੰਨਿਆ ਹੈ ਕਿ ਸਿਧਾਂਤ $\Gamma$, $\Gamma_1$ ਅਤੇ $\Gamma_2$ ਸੀਮਿਤ ਹਨ। ਕੰਪੈਕਟਨੈੱਸ ਤੋਂ ਇਹ ਨਤੀਜੇ ਅਨੰਤ ਸਿਧਾਂਤਾਂ ਲਈ ਵੀ ਲਾਗੂ ਹੁੰਦੇ ਹਨ।
+
+\end{document}

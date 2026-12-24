@@ -1,0 +1,73 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: halting-states
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{tur}{mac}{hal}
+\olsection{ਰੁਕਣ ਵਾਲੀਆਂ ਅਵਸਥਾਵਾਂ}
+
+\begin{explain}
+ਅਸੀਂ ਆਪਣੀਆਂ ਮਸ਼ੀਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੱਤੀ ਹੈ ਕਿ ਉਹ ਉਦੋਂ ਹੀ ਰੁਕਣ ਜਦੋਂ ਕਰਨ ਲਈ ਕੋਈ ਹਦਾਇਤ
+ਨਾ ਹੋਵੇ। ਪਰ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨਾਂ ਨੂੰ ਦਰਸਾਉਣ ਦੇ ਆਮ ਢੰਗਾਂ ਵਿੱਚ ਇਸ ਕੰਮ ਲਈ ਖ਼ਾਸ ਤੌਰ 'ਤੇ ਇੱਕ
+\emph{ਰੁਕਣ ਵਾਲੀ ਅਵਸਥਾ} (halting state)~$h$ ਤੈਅ ਹੁੰਦੀ ਹੈ, ਜਿੱਥੇ $h \in Q$ ਹੈ।
+
+ਰੁਕਣ ਵਾਲੀ ਅਵਸਥਾ ਦਾ ਖ਼ਿਆਲ ਸੌਖਾ ਹੈ। ਜਦੋਂ ਮਸ਼ੀਨ ਆਪਣਾ ਕੰਮ ਮੁਕਾ ਚੁੱਕੀ ਹੋਵੇ (ਉਹ ਇਨਪੁੱਟ ਮਨਜ਼ੂਰ ਕਰਨ
+ਲਈ ਤਿਆਰ ਹੋਵੇ ਜਾਂ ਆਊਟਪੁੱਟ ਲਿਖ ਚੁੱਕੀ ਹੋਵੇ), ਤਾਂ ਉਹ ਅਵਸਥਾ~$h$ ਵਿੱਚ ਜਾਂਦੀ ਹੈ ਅਤੇ ਉੱਥੇ ਰੁਕ ਜਾਂਦੀ ਹੈ।
+ਕੁਝ ਮਸ਼ੀਨਾਂ ਦੀਆਂ ਰੁਕਣ ਵਾਲੀਆਂ ਦੋ ਅਵਸਥਾਵਾਂ ਹੁੰਦੀਆਂ ਹਨ, ਇੱਕ ਇਨਪੁੱਟ ਮਨਜ਼ੂਰ ਕਰਨ ਵਾਲੀ ਅਤੇ ਇੱਕ
+ਇਨਪੁੱਟ ਨਾਮਨਜ਼ੂਰ ਕਰਨ ਵਾਲੀ।
+\end{explain}
+
+\begin{ex}\emph{ਰੁਕਣ ਵਾਲੀਆਂ ਅਵਸਥਾਵਾਂ}।
+ਇਸ ਗੱਲ ਨੂੰ ਸਮਝਣ ਲਈ ਆਓ, ਜਿਸਤ ਜਾਂਚਣ ਵਾਲੀ ਮਸ਼ੀਨ ਵਿੱਚ ਇੱਕ ਤਬਦੀਲੀ ਕਰੀਏ। ਜੇ ਇਨਪੁੱਟ ਜਿਸਤ ਹੋਵੇ,
+ਤਾਂ ਮਸ਼ੀਨ ਨੂੰ ਅਵਸਥਾ~$q_0$ ਵਿੱਚ ਰੋਕਣ ਦੀ ਥਾਂ ਅਸੀਂ ਇੱਕ ਹਦਾਇਤ ਜੋੜ ਸਕਦੇ ਹਾਂ ਜੋ ਮਸ਼ੀਨ ਨੂੰ ਰੁਕਣ
+ਵਾਲੀ ਅਵਸਥਾ ਵਿੱਚ ਭੇਜ ਦੇਵੇ।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial, state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{R}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+
+ਆਓ, ਇਸ ਉਦਾਹਰਣ ਨੂੰ ਹੋਰ ਅੱਗੇ ਲੈ ਜਾਈਏ। ਜਦੋਂ ਮਸ਼ੀਨ ਨੂੰ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਇਨਪੁੱਟ ਟਾਂਕ ਹੈ, ਤਾਂ ਉਹ
+ਕਦੇ ਨਹੀਂ ਰੁਕਦੀ। ਅਸੀਂ ਚੱਕਰ ਵਿੱਚ ਪਾਉਣ ਵਾਲੀ ਹਦਾਇਤ ਦੀ ਥਾਂ ਅਜਿਹੀ ਹਦਾਇਤ ਲਾ ਸਕਦੇ ਹਾਂ ਜੋ ਮਸ਼ੀਨ
+ਨੂੰ \emph{ਨਾਮਨਜ਼ੂਰ ਕਰਨ ਵਾਲੀ} ਅਵਸਥਾ (reject state)~$r$ ਵਿੱਚ ਭੇਜ ਦੇਵੇ।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+  \node[state]         (D) [below of=B] {$r$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge node {\TMtrans{\TMblank}{\TMblank}{N}} (D)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+ਇਹੋ ਜਿਹੀਆਂ ਸਥਿਤੀਆਂ ਵਿੱਚ ਰੁਕਣ ਲਈ ਖ਼ਾਸ ਅਵਸਥਾ ਜੋੜਨਾ ਕੰਮ ਆ ਸਕਦਾ ਹੈ। ਇਸ ਨਾਲ ਸਾਫ਼ ਦਿਸਦਾ ਹੈ
+ਕਿ ਮਸ਼ੀਨ ਕਿਹੜੇ ਇਨਪੁੱਟ ਕਦੋਂ ਮਨਜ਼ੂਰ ਜਾਂ ਨਾਮਨਜ਼ੂਰ ਕਰਦੀ ਹੈ। ਪਰ ਇਹ ਧਿਆਨ ਦੇਣ ਵਾਲੀ ਗੱਲ ਹੈ ਕਿ ਇਸ
+ਤਰ੍ਹਾਂ ਰੁਕਣ ਲਈ ਖ਼ਾਸ ਅਵਸਥਾ ਜੋੜਨ ਨਾਲ ਮਸ਼ੀਨ ਦੀ ਹਿਸਾਬ ਕਰਨ ਦੀ ਸਮਰੱਥਾ ਨਹੀਂ ਵਧਦੀ। ਇਸੇ ਤਰ੍ਹਾਂ,
+ਰੁਕਣ ਨੂੰ ਘੱਟ ਰਸਮੀ ਢੰਗ ਨਾਲ ਸਮਝਣ ਦੇ ਆਪਣੇ ਲਾਭ ਹਨ। ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਹੁਣ ਤੱਕ ਵਰਤੀ ਰੁਕਣ ਦੀ
+ਪਰਿਭਾਸ਼ਾ ਨਾਲ \emph{ਰੁਕਣ ਦੇ ਸਵਾਲ} (Halting Problem) ਦਾ ਸਬੂਤ ਸਹਿਜ ਹੀ ਸਮਝ ਆਉਂਦਾ ਹੈ ਅਤੇ
+ਦੇਣਾ ਸੌਖਾ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਆਪਣੀ ਪਹਿਲੀ ਪਰਿਭਾਸ਼ਾ ਹੀ ਵਰਤਦੇ ਰਹਾਂਗੇ।
+\end{explain}
+
+\end{document}

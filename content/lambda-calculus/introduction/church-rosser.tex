@@ -1,0 +1,31 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: church-rosser
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{lam}{int}{cr}
+\olsection{ਚਰਚ–ਰੌਸਰ ਗੁਣ}
+
+\begin{thm}
+\ollabel{thm:church-rosser}
+ਮੰਨ ਲਓ $M$, $N_1$ ਅਤੇ $N_2$ ਅਜਿਹੇ ਪਦ ਹਨ ਕਿ $M \red N_1$ ਅਤੇ $M \red
+N_2$ ਹਨ। ਤਾਂ ਅਜਿਹਾ ਪਦ $P$ ਹੈ ਜਿਸ ਲਈ $N_1 \red P$ ਅਤੇ $N_2 \red P$ ਹਨ।
+\end{thm}
+
+\begin{cor}
+ਮੰਨ ਲਓ ਕਿ ਪਦ $M$ ਰਿਡਕਸ਼ਨ ਨਾਲ ਨਾਰਮਲ ਰੂਪ ਤੱਕ ਪਹੁੰਚ ਸਕਦਾ ਹੈ। ਤਾਂ ਇਹ ਨਾਰਮਲ ਰੂਪ ਇੱਕੋ ਇੱਕ ਹੈ।
+\end{cor}
+
+\begin{proof}
+ਜੇਕਰ $M \red N_1$ ਅਤੇ $M \red N_2$ ਹਨ, ਤਾਂ ਪਿਛਲੀ ਥਿਊਰਮ ਤੋਂ ਅਜਿਹਾ ਪਦ~$P$ ਹੈ ਜਿਸ ਤੱਕ $N_1$ ਅਤੇ $N_2$ ਦੋਵੇਂ ਰਿਡਕਸ਼ਨ ਨਾਲ ਪਹੁੰਚਦੇ ਹਨ। ਜੇਕਰ $N_1$ ਅਤੇ~$N_2$ ਦੋਵੇਂ ਨਾਰਮਲ ਰੂਪ ਵਿੱਚ ਹਨ, ਤਾਂ ਇਹ ਕੇਵਲ ਤਾਂ ਹੀ ਹੋ ਸਕਦਾ ਹੈ ਜੇਕਰ $N_1 \ident P \ident
+N_2$ ਹੋਵੇ।
+\end{proof}
+
+ਅਖ਼ੀਰ ਵਿੱਚ, ਅਸੀਂ ਕਹਾਂਗੇ ਕਿ ਦੋ ਪਦ $M$ ਅਤੇ~$N$ \emph{$\beta$-ਸਮਤੁੱਲ} ($\beta$-equivalent), ਜਾਂ ਸਿਰਫ਼ \emph{ਸਮਤੁੱਲ}, ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਦੋਵੇਂ ਰਿਡਕਸ਼ਨ ਨਾਲ ਇੱਕੋ ਪਦ ਬਣ ਜਾਂਦੇ ਹਨ। ਭਾਵ, ਅਜਿਹਾ ਪਦ $P$ ਹੈ ਜਿਸ ਲਈ $M
+\red P$ ਅਤੇ $N \red P$ ਹਨ। ਇਸਨੂੰ $M \equal[\beta] N$ ਲਿਖਦੇ ਹਾਂ। \olref{thm:church-rosser} ਤੋਂ ਤੁਸੀਂ ਜਾਂਚ ਸਕਦੇ ਹੋ ਕਿ $\equal[\beta]$ ਇੱਕ ਸਮਤੁੱਲ ਸੰਬੰਧ ਹੈ ਜਿਸਦਾ ਇੱਕ ਹੋਰ ਗੁਣ ਵੀ ਹੈ। ਕਿਸੇ ਵੀ ਦੋ ਪਦਾਂ $M$ ਅਤੇ~$N$ ਲਈ, ਜੇਕਰ $M \red N$ ਜਾਂ $N \red M$ ਹੈ, ਤਾਂ $M \equal[\beta] N$ ਹੈ। (ਸਗੋਂ ਇਹ ਵੀ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਇਸ ਗੁਣ ਵਾਲੇ ਸਮਤੁੱਲ ਸੰਬੰਧਾਂ ਵਿੱਚੋਂ $\equal[\beta]$ \emph{ਸਭ ਤੋਂ ਛੋਟਾ} ਹੈ।)
+
+\end{document}
+

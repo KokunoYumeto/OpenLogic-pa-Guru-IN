@@ -1,0 +1,65 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{ordinals}{idea}
+\olsection{ਕ੍ਰਮ-ਸੂਚਕ ਦਾ ਬੁਨਿਆਦੀ ਖ਼ਿਆਲ}
+
+ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਆਮ ਕ੍ਰਮ ਵਿੱਚ ਦੇਖੋ:
+\begin{center}
+\begin{tikzpicture}
+	\foreach \x/\xtext in {0, 1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+ਆਪਣੀ ਖ਼ਾਸ ਸ਼ਬਦਾਵਲੀ ਵਿੱਚ ਅਸੀਂ ਇਸਨੂੰ $\omega$-ਅਨੁਕ੍ਰਮ ($\omega$-sequence) ਕਹਿੰਦੇ ਹਾਂ। ਅਤੇ ਸੱਚਮੁੱਚ,
+ਜਦੋਂ ਅਸੀਂ ਸਮੂਹਾਂ ਦੀ ਦਰਜਾਬੰਦੀ ਦੇ ਪੜਾਅ ਬਣਾਉਣੇ ਸ਼ੁਰੂ ਕੀਤੇ ਸਨ, ਤਾਂ ਉਹਨਾਂ ਦਾ ਕ੍ਰਮ ਵੀ ਇਹੋ ਜਿਹਾ ਸੀ।
+ਪਰ ਹੁਣ ਮੰਨ ਲਓ ਅਸੀਂ $0$ ਨੂੰ ਚੁੱਕ ਕੇ ਇਸ ਅਨੁਕ੍ਰਮ ਦੇ ਅਖ਼ੀਰ 'ਤੇ ਰੱਖ ਦੇਈਏ, ਤਾਂ ਕਿ ਉਹ ਬਾਕੀ ਸਾਰੀਆਂ
+ਸੰਖਿਆਵਾਂ ਤੋਂ ਬਾਅਦ ਆਵੇ:
+\begin{center}
+\begin{tikzpicture}
+	\foreach \x/\xtext in {1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\node (bea) at (6.5, 1) {\small{$<$}};
+	\node (noa) at (7, 1) {\small{$0$}};
+	\end{tikzpicture}
+\end{center}
+ਇੱਥੇ ਚੀਜ਼ਾਂ ਤਾਂ ਉਹੀ ਹਨ, ਪਰ ਉਹਨਾਂ ਦਾ ਕ੍ਰਮ ਬੁਨਿਆਦੀ ਤੌਰ 'ਤੇ ਵੱਖਰਾ ਹੈ। ਸਾਡੇ ਪਹਿਲੇ ਕ੍ਰਮ ਵਿੱਚ ਕੋਈ
+ਆਖ਼ਰੀ ਤੱਤ ਨਹੀਂ ਸੀ। ਨਵੇਂ ਕ੍ਰਮ ਵਿੱਚ ਹੈ। ਸੱਚਮੁੱਚ, ਸਾਡਾ ਨਵਾਂ ਕ੍ਰਮ ਚੀਜ਼ਾਂ ਦੇ ਇੱਕ $\omega$-ਅਨੁਕ੍ਰਮ
+($1, 2, 3, 4, 5, \ldots$) ਤੋਂ ਬਣਿਆ ਹੈ, ਜਿਸ ਤੋਂ ਬਾਅਦ ਇੱਕ ਹੋਰ ਚੀਜ਼ ਹੈ। ਇਹ ਇੱਕ
+$\omega+1$-ਅਨੁਕ੍ਰਮ ਹੋਵੇਗਾ।
+
+ਇਹਨਾਂ ਹੀ ਚੀਜ਼ਾਂ ਨੂੰ ਵਰਤ ਕੇ ਅਸੀਂ ਹੋਰ ਕਿਸਮਾਂ ਦੇ ਕ੍ਰਮ ਵੀ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਉਦਾਹਰਣ ਵਜੋਂ, ਪਹਿਲਾਂ ਸਾਰੀਆਂ
+ਜਿਸਤ ਸੰਖਿਆਵਾਂ ਲਓ (ਉਹਨਾਂ ਦੇ ਸੁਭਾਵਿਕ ਕ੍ਰਮ ਵਿੱਚ), ਅਤੇ ਫਿਰ ਸਾਰੀਆਂ ਟਾਂਕ ਸੰਖਿਆਵਾਂ (ਉਹਨਾਂ ਦੇ ਸੁਭਾਵਿਕ
+ਕ੍ਰਮ ਵਿੱਚ):
+\begin{center}
+\begin{tikzpicture}
+	\node(a1) at (1,1) {\small{$0$}};
+	\node(a2) at (1.5,1) {\small{$<$}};
+	\node(a3) at (2,1) {\small{$2$}};
+	\node(a4) at (2.5,1) {\small{$<$}};
+	\node(a5) at (3,1) {\small{$4$}};
+	\node(a6) at (3.5,1) {\small{$<$}};
+	\node(dots) at (4,1) {\small{$\ldots$}};
+	\node(aaoe) at (4.5,1) {\small{$<$}};
+	\node(b1) at (5,1) {\small{$1$}};
+	\node(b2) at (5.5,1) {\small{$<$}};
+	\node(b3) at (6,1) {\small{$3$}};
+	\node(b4) at (6.5,1) {\small{$<$}};
+	\node(b5) at (7,1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+ਇਹ ਇੱਕ $\omega$-ਅਨੁਕ੍ਰਮ ਹੈ ਜਿਸ ਤੋਂ ਬਾਅਦ ਇੱਕ ਹੋਰ $\omega$-ਅਨੁਕ੍ਰਮ ਹੈ; ਭਾਵ ਇੱਕ
+$\omega+\omega$-ਅਨੁਕ੍ਰਮ।
+
+ਖ਼ੈਰ, ਅਸੀਂ ਇੰਝ ਅੱਗੇ ਵਧਦੇ ਰਹਿ ਸਕਦੇ ਹਾਂ। ਪਰ ਅਸੀਂ ਚਾਹੁੰਦੇ ਇਹ ਹਾਂ ਕਿ \emph{ਕ੍ਰਮਾਂ} ਬਾਰੇ ਇਸ ਸਾਰੀ ਗੱਲ ਨੂੰ ਸਮਝਣ ਦਾ ਕੋਈ ਵਿਆਪਕ ਤਰੀਕਾ ਮਿਲ ਜਾਵੇ। 
+
+\end{document}

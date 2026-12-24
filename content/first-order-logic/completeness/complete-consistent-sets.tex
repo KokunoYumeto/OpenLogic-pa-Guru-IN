@@ -1,0 +1,187 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: complete-sets
+
+% Definition of complete consistent sets. Properties of complete sets required
+% for completeness proved are in provability.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{com}{ccs}}
+      {\olfileid[pa]{pl}{com}{ccs}}
+
+\olsection{\usetoken{obl p}{sentence} ਦੇ ਪੂਰਨ ਅਵਿਰੋਧੀ ਸਮੂਹ}
+
+\begin{defn}[ਪੂਰਨ ਸਮੂਹ]
+\ollabel{def:complete-set} !![obl]{sentence}s ਦਾ ਸਮੂਹ~$\Gamma$ \emph{!!{complete}} (complete) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ ਜਾਂ ਤਾਂ $!A \in
+\Gamma$ ਜਾਂ $\lnot !A \in \Gamma$ ਹੋਵੇ।
+\end{defn}
+
+\begin{explain}
+ਵਾਕਾਂ ਦੇ !!{complete} ਸਮੂਹ ਕੋਈ ਸਵਾਲ ਬਿਨਾਂ ਜਵਾਬ ਦੇ ਨਹੀਂ ਛੱਡਦੇ। ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ $\Gamma$ ``ਦੱਸਦਾ ਹੈ'' ਕਿ $!A$ ਸੱਚ ਹੈ ਜਾਂ ਝੂਠ। !!{complete} ਸਮੂਹ ਸਿਰਫ਼ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਲਈ ਹੀ ਅਹਿਮ ਨਹੀਂ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਜਿਹੜਾ ਸਿਧਾਂਤ !!{complete} ਹੈ ਅਤੇ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਬਣ ਸਕਣ ਵਾਲਾ ਹੈ, ਉਹ ਹਮੇਸ਼ਾ ਫ਼ੈਸਲਾਯੋਗ ਹੁੰਦਾ ਹੈ।
+\end{explain}
+
+\begin{explain}
+ਪੂਰਨਤਾ ਦੇ ਸਬੂਤ ਵਿੱਚ !!{complete} ਅਵਿਰੋਧੀ ਸਮੂਹ ਅਹਿਮ ਹਨ, ਕਿਉਂਕਿ ਅਸੀਂ ਪੱਕਾ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ !![obl]{sentence}s ਦਾ ਹਰੇਕ ਅਵਿਰੋਧੀ ਸਮੂਹ~$\Gamma$ ਅਜਿਹੇ ਸਮੂਹ~$\Gamma^*$ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ ਜੋ !!{complete} ਵੀ ਹੈ ਅਤੇ ਅਵਿਰੋਧੀ ਵੀ। ਹਰੇਕ !![obl]{sentence}~$!A$ ਲਈ !!{complete} ਅਵਿਰੋਧੀ ਸਮੂਹ ਵਿੱਚ ਜਾਂ ਤਾਂ $!A$ ਹੁੰਦਾ ਹੈ ਜਾਂ ਉਸਦਾ ਖੰਡਨ $\lnot !A$, ਪਰ ਦੋਵੇਂ ਨਹੀਂ। ਇਹ ਗੱਲ ਖ਼ਾਸ ਕਰਕੇ \iftag{FOL}{ਪਰਮਾਣੂ !![obl]{sentence}s}{ਕਥਨ-ਚਲਾਂ} ਲਈ ਵੀ ਸੱਚ ਹੈ। ਸੋ \iftag{FOL}{ਭਾਸ਼ਾ ਵਿੱਚ ਢੁਕਵੇਂ !!{constant}s ਜੋੜਨ ਪਿੱਛੋਂ, ਉਸ ਭਾਸ਼ਾ ਦੇ}{ਇੱਕ} !!{complete} ਅਵਿਰੋਧੀ ਸਮੂਹ ਤੋਂ ਅਸੀਂ ਅਜਿਹੀ \iftag{FOL}{!!{structure}}{!!{valuation}} ਬਣਾ ਸਕਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ \iftag{FOL}{!![obl]{predicate}s ਦੀ ਅਰਥ-ਨਿਯੁਕਤੀ ਇਸ ਗੱਲ ਤੋਂ ਤੈਅ ਹੁੰਦੀ ਹੈ ਕਿ ਕਿਹੜੇ ਪਰਮਾਣੂ !!{sentence}s}{ਕਥਨ-ਚਲਾਂ ਨੂੰ ਦਿੱਤਾ ਸੱਚ-ਝੂਠ ਦਾ ਮੁੱਲ ਇਸ ਗੱਲ ਤੋਂ ਤੈਅ ਹੁੰਦਾ ਹੈ ਕਿ ਕਿਹੜੇ !!{propositional variable}s} ਸਮੂਹ~$\Gamma^*$ ਵਿੱਚ ਹਨ। ਫਿਰ ਅਸੀਂ ਦਿਖਾ ਸਕਦੇ ਹਾਂ ਕਿ ਇਸ \iftag{FOL}{!![obl]{structure}}{!![obl]{valuation}} ਵਿੱਚ~$\Gamma^*$ ਦੇ ਸਾਰੇ !!{sentence}s ਸੱਚ ਹਨ (ਅਤੇ ਇਸ ਲਈ~$\Gamma$ ਦੇ ਸਾਰੇ ਵਾਕ ਵੀ)। ਇਸ ਆਖ਼ਰੀ ਗੱਲ ਦੇ ਸਬੂਤ ਲਈ ਇਹਨਾਂ ਗੱਲਾਂ ਦੀ ਲੋੜ ਹੈ: $\lnot !A \in \Gamma^*$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \notin \Gamma^*$; ਅਤੇ $(!A \lor !B) \in
+\Gamma^*$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma^*$ ਜਾਂ $!B \in \Gamma^*$; ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਅੱਗੇ।
+\end{explain}
+
+ਅੱਗੇ ਅਸੀਂ ਅਕਸਰ ਬਿਨਾਂ ਜ਼ਿਕਰ ਕੀਤੇ ਇਹ ਗੁਣ ਵਰਤਾਂਗੇ ਕਿ $\Proves$ ਨਿੱਜਵਾਚਕ ਹੈ, ਨਾ ਘਟਣ ਵਾਲਾ ਹੈ ਅਤੇ ਸਕਰਮਕ ਹੈ (ਦੇਖੋ
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ptn:sec},prfND/{fol:ntd:ptn:sec},prfAX/{fol:axd:ptn:sec},prfTab/{fol:tab:ptn:sec}}}{%
+  \tagrefs{prfSC/{pl:seq:ptn:sec},prfND/{pl:ntd:ptn:sec},prfAX/{pl:axd:ptn:sec},prfTab/{pl:tab:ptn:sec}}})।
+
+\begin{prop}
+\ollabel{prop:ccs}
+ਮੰਨ ਲਓ ਕਿ $\Gamma$ !!{complete} ਅਤੇ ਅਵਿਰੋਧੀ ਹੈ। ਫਿਰ:
+\begin{enumerate}
+\item \ollabel{prop:ccs-prov-in} ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $!A \in
+  \Gamma$।
+
+\tagitem{prvAnd}{\ollabel{prop:ccs-and} $!A \land !B \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ।}{}
+
+\tagitem{prvOr}{\ollabel{prop:ccs-or} $!A \lor !B \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!A \in \Gamma$ ਜਾਂ $!B \in \Gamma$।}{}
+
+\tagitem{prvIf}{\ollabel{prop:ccs-if} $!A \lif !B \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਜਾਂ ਤਾਂ $!A \notin \Gamma$ ਜਾਂ $!B \in \Gamma$।}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ਹੇਠਲੀਆਂ ਸਾਰੀਆਂ ਮੱਦਾਂ ਲਈ ਮੰਨ ਲਓ ਕਿ $\Gamma$ !!{complete} ਅਤੇ ਅਵਿਰੋਧੀ ਹੈ।
+\begin{enumerate}
+\item ਜੇਕਰ $\Gamma \Proves !A$, ਤਾਂ $!A \in \Gamma$।
+
+ਮੰਨ ਲਓ ਕਿ $\Gamma \Proves !A$। ਇਸਦੇ ਉਲਟ ਮੰਨ ਲਓ ਕਿ $!A
+\notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ !!{complete} ਹੈ, ਇਸ ਲਈ $\lnot !A \in \Gamma$।
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:prv:prop:explicit-inc},
+    prfND/{fol:ntd:prv:prop:explicit-inc},
+    prfAX/{fol:axd:prv:prop:explicit-inc},
+    prfTab/{fol:tab:prv:prop:explicit-inc}}}{%
+  \tagrefs{prfSC/{pl:seq:prv:prop:explicit-inc},
+    prfND/{pl:ntd:prv:prop:explicit-inc},
+    prfAX/{pl:axd:prv:prop:explicit-inc},
+    prfTab/{pl:tab:prv:prop:explicit-inc}}}
+ਤੋਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਇਹ ਸਾਡੀ ਪਰਿਕਲਪਨਾ ਦੇ ਉਲਟ ਹੈ ਕਿ $\Gamma$ ਅਵਿਰੋਧੀ ਹੈ। ਇਸ ਲਈ ਇਹ ਸੱਚ ਨਹੀਂ ਹੋ ਸਕਦਾ ਕਿ $!A \notin
+\Gamma$, ਸੋ $!A \in \Gamma$।
+
+\tagitem{defAnd}{}{%
+\iftag{probAnd}{ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।}{%
+$!A \land !B \in \Gamma$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$ ਦੋਵੇਂ ਸੱਚ ਹਨ:
+
+ਪਹਿਲੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ $!A \land !B \in \Gamma$। ਫਿਰ
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
+    prfND/{fol:ntd:ppr:prop:provability-land},
+    prfAX/{fol:axd:ppr:prop:provability-land},
+    prfTab/{fol:tab:ppr:prop:provability-land}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-land},
+    prfND/{pl:ntd:ppr:prop:provability-land},
+    prfAX/{pl:axd:ppr:prop:provability-land},
+    prfTab/{pl:tab:ppr:prop:provability-land}}}
+ਦੀ ਮੱਦ~(1) ਤੋਂ $\Gamma \Proves !A$ ਅਤੇ $\Gamma \Proves !B$। \olref{prop:ccs-prov-in} ਤੋਂ $!A \in \Gamma$ ਅਤੇ $!B \in \Gamma$। ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ $!A \in \Gamma$ ਅਤੇ $!B \in
+\Gamma$।
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
+    prfND/{fol:ntd:ppr:prop:provability-land},
+    prfAX/{fol:axd:ppr:prop:provability-land},
+    prfTab/{fol:tab:ppr:prop:provability-land}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-land},
+    prfND/{pl:ntd:ppr:prop:provability-land},
+    prfAX/{pl:axd:ppr:prop:provability-land},
+    prfTab/{pl:tab:ppr:prop:provability-land}}}
+ਦੀ ਮੱਦ~(2) ਤੋਂ $\Gamma \Proves !A \land !B$। \olref{prop:ccs-prov-in} ਤੋਂ $!A \land
+!B \in \Gamma$।}}
+
+\tagitem{defOr}{}{%
+\iftag{probOr}{ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।}{%
+ਪਹਿਲਾਂ ਅਸੀਂ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਜੇਕਰ $!A \lor !B \in \Gamma$, ਤਾਂ ਜਾਂ ਤਾਂ $!A \in
+\Gamma$ ਜਾਂ $!B \in \Gamma$। ਮੰਨ ਲਓ $!A \lor !B \in \Gamma$ ਪਰ $!A
+\notin \Gamma$ ਅਤੇ $!B \notin \Gamma$। ਕਿਉਂਕਿ $\Gamma$ !!{complete} ਹੈ, ਇਸ ਲਈ $\lnot !A \in \Gamma$ ਅਤੇ $\lnot !B \in \Gamma$।
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},
+    prfND/{fol:ntd:ppr:prop:provability-lor},
+    prfAX/{fol:axd:ppr:prop:provability-lor},
+    prfTab/{fol:tab:ppr:prop:provability-lor}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lor},
+    prfND/{pl:ntd:ppr:prop:provability-lor},
+    prfAX/{pl:axd:ppr:prop:provability-lor},
+    prfTab/{pl:tab:ppr:prop:provability-lor}}}
+ਦੀ ਮੱਦ (1) ਤੋਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਇਸ ਲਈ ਜਾਂ ਤਾਂ $!A
+\in \Gamma$ ਜਾਂ $!B \in \Gamma$।
+
+ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ $!A \in \Gamma$ ਜਾਂ $!B \in
+\Gamma$।
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},
+    prfND/{fol:ntd:ppr:prop:provability-lor},
+    prfAX/{fol:axd:ppr:prop:provability-lor},
+    prfTab/{fol:tab:ppr:prop:provability-lor}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lor},
+    prfND/{pl:ntd:ppr:prop:provability-lor},
+    prfAX/{pl:axd:ppr:prop:provability-lor},
+    prfTab/{pl:tab:ppr:prop:provability-lor}}}
+ਦੀ ਮੱਦ (2) ਤੋਂ $\Gamma \Proves !A \lor !B$। \olref{prop:ccs-prov-in} ਤੋਂ $!A \lor
+!B \in \Gamma$। ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।}}
+
+\tagitem{defIf}{}{%
+\iftag{probIf}{ਇਹ ਤੁਸੀਂ ਆਪ ਕਰਕੇ ਦੇਖੋ।}{%
+ਪਹਿਲੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ $!A \lif !B \in \Gamma$, ਅਤੇ ਇਸਦੇ ਉਲਟ ਮੰਨ ਲਓ ਕਿ $!A \in \Gamma$ ਅਤੇ $!B \notin \Gamma$। ਇਹਨਾਂ ਪਰਿਕਲਪਨਾਵਾਂ ਹੇਠ $!A \lif !B \in \Gamma$ ਅਤੇ $!A \in \Gamma$।
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif}}}
+ਦੀ ਮੱਦ (1) ਤੋਂ $\Gamma \Proves !B$। ਪਰ ਫਿਰ \olref{prop:ccs-prov-in} ਤੋਂ $!B \in
+\Gamma$, ਜੋ ਇਸ ਪਰਿਕਲਪਨਾ ਦੇ ਉਲਟ ਹੈ ਕਿ $!B \notin \Gamma$।
+
+ਉਲਟੀ ਦਿਸ਼ਾ ਲਈ ਪਹਿਲਾਂ ਉਹ ਸਥਿਤੀ ਦੇਖੋ ਜਿਸ ਵਿੱਚ $!A \notin
+\Gamma$। ਕਿਉਂਕਿ $\Gamma$ !!{complete} ਹੈ, ਇਸ ਲਈ $\lnot !A \in \Gamma$।
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif}}}
+ਦੀ ਮੱਦ (2) ਤੋਂ $\Gamma \Proves !A \lif !B$। ਮੁੜ \olref{prop:ccs-prov-in} ਤੋਂ ਸਾਨੂੰ $!A \lif !B \in \Gamma$ ਮਿਲਦਾ ਹੈ। ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+ਹੁਣ ਉਹ ਸਥਿਤੀ ਦੇਖੋ ਜਿਸ ਵਿੱਚ $!B \in \Gamma$। ਫਿਰ
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif}}}
+ਦੀ ਮੱਦ (2) ਤੋਂ ਹੀ $\Gamma \Proves !A \lif !B$। \olref{prop:ccs-prov-in} ਤੋਂ $!A \lif !B \in \Gamma$।}}
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][ccs]{prop:ccs} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][ccs]{prop:ccs} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\end{document}

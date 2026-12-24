@@ -1,0 +1,101 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: second-order-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{frd}{st}
+
+\olsection{ਦੂਜੇ ਦਰਜੇ ਵਿੱਚ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਜਾ ਸਕਣਾ}
+
+ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ ਫ਼ਰੇਮ ਦਾ ਹਰੇਕ ਗੁਣ ਜਿਸਦੀ ਪਰਿਭਾਸ਼ਾ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ ਪਹਿਲੇ ਦਰਜੇ ਵਿੱਚ ਵੀ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਪਰ ਜੇ ਅਸੀਂ ਇੱਕ ਥਾਂ ਵਾਲੇ ਵਿਧੇਆਂ 'ਤੇ ਪਰਿਮਾਣਵਾਚਕ ਲਾਉਣ ਦੇਈਏ (ਭਾਵ ਦੂਜੇ ਦਰਜੇ ਵਿੱਚ ਸਿਰਫ਼ ਸਮੂਹ-ਚਲਾਂ 'ਤੇ ਪਰਿਮਾਣਵਾਚਕ ਲਾਉਣ ਦੇਈਏ), ਤਾਂ ਅਸੀਂ ਫ਼ਰੇਮਾਂ ਦੇ ਉਹਨਾਂ ਸਾਰੇ ਗੁਣਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇ ਸਕਦੇ ਹਾਂ ਜਿਹਨਾਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਜੁਗਤ ਇਹ ਹੈ ਕਿ ਜਿਹਨਾਂ ਸ਼ਰਤਾਂ ਹੇਠ ਮੋਡੈਲਿਟੀ ਵਾਲਾ ਇੱਕ !!{formula} ਕਿਸੇ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੁੰਦਾ ਹੈ, ਉਹ ਇੱਕ ਪੱਕੇ ਢੰਗ ਨਾਲ ਪਹਿਲੇ ਦਰਜੇ ਦੇ !![obl]{formula}s ਨਾਲ ਜੁੜੀਆਂ ਹਨ, ਅਤੇ ਅਸੀਂ ਇਸ ਜੋੜ ਨੂੰ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਇਸਨੂੰ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਫ਼ਾਰਮੂਲਿਆਂ ਦਾ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਫ਼ਾਰਮੂਲਿਆਂ ਵਿੱਚ ਮਿਆਰੀ ਅਨੁਵਾਦ ਕਹਿੰਦੇ ਹਨ। ਅਨੁਵਾਦ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ ਲਈ ਦੋ ਥਾਵਾਂ ਵਾਲਾ !!{predicate}~$Q$ ਹੀ ਨਹੀਂ, ਸਗੋਂ ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਆਉਂਦੇ !![obl]{propositional variable}s~$\Obj p_i$ ਲਈ ਇੱਕ ਥਾਂ ਵਾਲਾ !!{predicate}~$P_i$ ਵੀ ਹੈ।
+
+\begin{defn}
+  \emph{ਮਿਆਰੀ ਅਨੁਵਾਦ} (standard translation)~$\ST_x(!A)$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਆਗਮਨ ਨਾਲ ਇਹ ਹੈ:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$।}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$।}}{}
+  \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$।}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$।}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \land \ST_x(!C))$।}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lor \ST_x(!C))$।}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lif \ST_x(!C))$।}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \liff \ST_x(!C))$।}}{}
+  \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_x(\indfrm) =
+      \lforall[y][(\Atom{Q}{x,y} \lif \ST_y(!B))]$।}}{}
+  \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
+      \lexists[y][(\Atom{Q}{x,y} \land \ST_y(!B))]$।}}{}
+  \end{enumerate}
+\end{defn}
+
+ਮਿਸਾਲ ਵਜੋਂ, $\ST_x(\Box p \lif p)$ ਦਾ ਰੂਪ $\lforall[y][(\Atom{Q}{x,y}
+  \lif \Atom{P}{y})] \lif \Atom{P}{x}$ ਹੈ। $\ST_x(!A)$ ਦੀ ਭਾਸ਼ਾ ਲਈ ਕਿਸੇ ਵੀ !![obl]{structure} ਵਿੱਚ ਇੱਕ ਪ੍ਰਾਂਤ ਚਾਹੀਦੀ ਹੈ, $Q$ ਨੂੰ ਦੇਣ ਲਈ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕ ਸੰਬੰਧ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ ਇੱਕ ਥਾਂ ਵਾਲੇ !![obl]{predicate}s~$P_i$ ਨੂੰ ਦੇਣ ਲਈ ਪ੍ਰਾਂਤ ਦੇ ਉਪ-ਸਮੂਹ ਚਾਹੀਦੇ ਹਨ। ਭਾਵ ਅਜਿਹੀ !![obl]{structure} ਦੇ ਹਿੱਸੇ ਬਿਲਕੁਲ ਉਹੀ ਹਨ ਜੋ~$!A$ ਲਈ ਮਾਡਲ ਦੇ ਹਿੱਸੇ ਹਨ: ਪ੍ਰਾਂਤ ਦੁਨੀਆਵਾਂ ਦਾ ਸਮੂਹ ਹੈ, $Q$ ਨੂੰ ਦਿੱਤਾ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸੰਬੰਧ ਪਹੁੰਚ ਦਾ ਸੰਬੰਧ ਹੈ, ਅਤੇ $P_i$ ਨੂੰ ਦਿੱਤੇ ਉਪ-ਸਮੂਹ ਬਿਲਕੁਲ ਉਹੀ ਹਨ ਜੋ ਮੁੱਲ-ਵੰਡ~$V(\Obj p_i)$ ਦਿੰਦੀ ਹੈ। ਇਸ ਲਈ ਤੁਹਾਨੂੰ ਹੈਰਾਨੀ ਨਹੀਂ ਹੋਵੇਗੀ ਕਿ ਮੋਡੈਲਿਟੀ ਮਾਡਲ ਵਿੱਚ $!A$ ਦੇ ਸੰਤੁਸ਼ਟ ਹੋਣ ਅਤੇ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀ !![obl]{structure} ਵਿੱਚ $\ST_x(!A)$ ਦੇ ਸੰਤੁਸ਼ਟ ਹੋਣ ਦੀਆਂ ਸ਼ਰਤਾਂ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ:
+
+\begin{prop}\ollabel{prop:st}
+  ਮੰਨ ਲਓ $\mModel{M} = \tuple{W, R, V}$ ਹੈ, $\Struct{M'}$ ਪਹਿਲੇ ਦਰਜੇ ਦੀ !!{structure} ਹੈ ਜਿਸ ਵਿੱਚ $\Domain{M'} = W$, $\Assign{Q}{M'} = R$ ਅਤੇ $\Assign{P_i}{M'} = V(\Obj p_i)$ ਹਨ, ਅਤੇ $s(x) = w$ ਹੈ। ਤਾਂ
+\[
+  \mSat{M}{!A}[w] \text{ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \Sat{M'}{\ST_x(!A)}[s]
+  \]
+\end{prop}
+
+\begin{proof}
+  $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+\end{proof}
+
+\begin{prop}
+  ਮੰਨ ਲਓ $!A$ ਮੋਡੈਲਿਟੀ ਵਾਲਾ ਇੱਕ !!{formula} ਹੈ ਅਤੇ $\mModel{F} = \tuple{W, R}$ ਇੱਕ ਫ਼ਰੇਮ ਹੈ। ਮੰਨ ਲਓ $\Struct{F'}$ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਉਹ !!{structure} ਹੈ ਜਿਸ ਵਿੱਚ $\Domain{F'} = W$ ਅਤੇ $\Assign{Q}{F'} = R$ ਹਨ, ਅਤੇ $!A'$ ਦੂਜੇ ਦਰਜੇ ਦਾ ਇਹ ਫ਼ਾਰਮੂਲਾ ਹੈ:
+\[
+  \lforall[X_1][\dots\lforall[X_n][\lforall[x][
+        \SSubst{\ST_x(!A)}{\subst{X_1}{P_1}, \dots,
+          \subst{X_n}{P_n}}]]],
+  \]
+  ਇੱਥੇ $P_1$, \dots, $P_n$, ਫ਼ਾਰਮੂਲੇ~$\ST_x(!A)$ ਵਿੱਚ ਆਉਂਦੇ ਇੱਕ ਥਾਂ ਵਾਲੇ ਸਾਰੇ !!{predicate}s ਹਨ। ਤਾਂ
+\[
+  \mModel{F} \Entails !A \text{ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ } \Sat{F'}{!A'}
+  \]
+\end{prop}
+
+\begin{proof}
+  $\Sat{F'}{!A'}$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਹਰੇਕ ਅਜਿਹੀ !![obl]{structure}~$\mModel{M'}$ ਲਈ ਜਿਸ ਵਿੱਚ $i = 1$, \dots,~$n$ ਸਾਰਿਆਂ ਲਈ $\Assign{P_i}{M'} \subseteq W$ ਹੈ, ਅਤੇ ਹਰੇਕ ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ $s$ ਲਈ ਜਿਸ ਵਿੱਚ $s(x) \in W$ ਹੈ, $\Sat{M'}{\ST_x(!A)}[s]$ ਹੋਵੇ। \olref{prop:st} ਤੋਂ, ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੁੰਦੀ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਫ਼ਰੇਮ~$\mModel{F}$ 'ਤੇ ਬਣੇ ਹਰੇਕ ਮਾਡਲ~$\mModel{M}$ ਅਤੇ ਉਸਦੀ ਹਰੇਕ ਦੁਨੀਆ~$w \in W$ ਲਈ $\mSat{M}{!A}[w]$ ਹੈ, ਭਾਵ $\mModel{F} \Entails !A$ ਹੈ।
+\end{proof}
+
+\begin{defn}
+  ਫ਼ਰੇਮਾਂ ਦੀ ਸ਼੍ਰੇਣੀ~$\mClass{F}$ ਦੀ \emph{ਦੂਜੇ ਦਰਜੇ ਵਿੱਚ ਪਰਿਭਾਸ਼ਾ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ} (second-order definable) ਜੇਕਰ ਦੂਜੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਅਜਿਹਾ ਇੱਕ !!{sentence}~$!A$ ਹੋਵੇ ਜਿਸ ਲਈ ਹੇਠਲੀ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ। ਭਾਸ਼ਾ ਵਿੱਚ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸਿਰਫ਼ ਇੱਕ !!{predicate}~$P$ ਹੈ ਅਤੇ ਪਰਿਮਾਣਵਾਚਕ ਸਿਰਫ਼ ਸਮੂਹ-ਚਲਾਂ 'ਤੇ ਲੱਗਦੇ ਹਨ। ਸ਼ਰਤ ਇਹ ਹੈ: $\mModel{F} = \tuple{W, R} \in \mClass{F}$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ $\Sat{M}{!A}$ ਹੈ, ਜਿੱਥੇ $\Domain{M} = W$ ਅਤੇ $\Assign{P}{M} = R$ ਹਨ।
+\end{defn}
+
+\begin{cor}
+  ਜੇਕਰ ਫ਼ਰੇਮਾਂ ਦੀ ਕਿਸੇ ਸ਼੍ਰੇਣੀ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇੱਕ !![obl]{formula}~$!A$ ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਤਾਂ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧਾਂ ਦੀ ਉਸ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਸ਼੍ਰੇਣੀ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੂਜੇ ਦਰਜੇ ਦੇ ਸਿਰਫ਼ ਸਮੂਹ-ਚਲਾਂ ਵਾਲੇ ਕਿਸੇ ਵਾਕ ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ।
+\end{cor}
+
+\begin{proof}
+  ਪਿਛਲੇ ਸਬੂਤ ਦੇ ਦੂਜੇ ਦਰਜੇ ਦੇ ਸਿਰਫ਼ ਸਮੂਹ-ਚਲਾਂ ਵਾਲੇ ਵਾਕ~$!A'$ ਵਿੱਚ ਲੋੜੀਂਦਾ ਗੁਣ ਹੈ।
+\end{proof}
+
+ਇੱਕ ਉਦਾਹਰਣ ਵਜੋਂ, !![obl]{formula}~$\Box p \lif p$ ਨੂੰ ਫਿਰ ਦੇਖੋ। ਇਹ ਨਿੱਜਵਾਚਕ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿੰਦਾ ਹੈ। ਸਪਸ਼ਟ ਹੈ ਕਿ ਨਿੱਜਵਾਚਕ ਹੋਣ ਦੀ ਪਰਿਭਾਸ਼ਾ ਪਹਿਲੇ ਦਰਜੇ ਵਿੱਚ !![obl]{sentence}~$\lforall[x][\Atom{Q}{x,x}]$ ਨਾਲ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ। ਪਰ ਇਸਦੀ ਪਰਿਭਾਸ਼ਾ ਦੂਜੇ ਦਰਜੇ ਦੇ ਸਿਰਫ਼ ਸਮੂਹ-ਚਲਾਂ ਵਾਲੇ ਇਸ !![obl]{sentence} ਨਾਲ ਵੀ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ:
+\[
+\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})]
+    \lif \Atom{X}{x})]].
+\]
+ਬੇਸ਼ੱਕ, ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਦੋਵੇਂ ਵਾਕ ਸਮਤੁੱਲ ਹਨ। ਤੁਸੀਂ ਸਿੱਧੇ ਹੀ ਇਸ ਗੱਲ ਦਾ ਯਕੀਨ ਇਉਂ ਕਰ ਸਕਦੇ ਹੋ: ਪਹਿਲਾਂ ਮੰਨ ਲਓ ਦੂਜੇ ਦਰਜੇ ਦਾ ਵਾਕ ਇੱਕ !![obl]{structure}~$\Struct{M}$ ਵਿੱਚ ਸੱਚ ਹੈ। ਕਿਉਂਕਿ $x$ ਅਤੇ $X$ ਦੋਹਾਂ 'ਤੇ ``ਹਰੇਕ'' ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ ਲੱਗਿਆ ਹੈ, ਇਸ ਲਈ ਬਾਕੀ ਹਿੱਸਾ ਕਿਸੇ ਵੀ $x \in W$ ਅਤੇ ਸਮੂਹ~$X \subseteq W$ ਲਈ ਸੱਚ ਹੋਣਾ ਹੀ ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਸਮੂਹ $\Setabs{z}{Rxz}$ ਲਓ, ਜਿੱਥੇ $R =
+\Assign{Q}{M}$ ਹੈ। ਸੋ ਹਰੇਕ ਅਜਿਹੀ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਈ ਜਿਸ ਵਿੱਚ $s(x) \in W$ ਅਤੇ $s(X) =
+\Setabs{z}{Rxz}$ ਹਨ, $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})] \lif \Atom{X}{x}}$ ਹੈ। ਪਰ ਜਿਵੇਂ ਅਸੀਂ $s(X)$ ਚੁਣਿਆ ਹੈ, ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$ ਹੈ। ਇਹ ਗੱਲ $\Atom{Q}{x,x}$ ਦੇ ਸਮਤੁੱਲ ਹੈ, ਕਿਉਂਕਿ ਸ਼ਰਤਬੱਧ ਕਥਨ ਦਾ ਪਹਿਲਾ ਹਿੱਸਾ ਵੈਧ ਹੈ। ਕਿਉਂਕਿ ਅਸੀਂ $s(x)$ ਲਈ ਕੋਈ ਵੀ ਮੁੱਲ ਲਿਆ ਸੀ, ਇਸ ਲਈ $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$ ਹੈ ਅਤੇ ਦਿਖਾਓ ਕਿ
+$\Sat{M}{\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif
+        \Atom{X}{y})] \lif \Atom{X}{x})]]}$ ਹੈ। ਕੋਈ ਵੀ ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਲਓ, ਅਤੇ ਮੰਨ ਲਓ $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})]}[s]$ ਹੈ। ਮੰਨ ਲਓ $s'$, ਚਲ-ਨਿਯੁਕਤੀ~$s$ ਦਾ ਉਹ $y$-ਰੂਪ ਹੈ ਜਿਸ ਲਈ $s'(y)
+= s(x)$ ਹੈ। ਤਾਂ $\Sat{M}{\Atom{Q}{x,y} \lif \Atom{X}{y}}[s']$ ਹੈ, ਭਾਵ
+$\Sat{M}{\Atom{Q}{x,x} \lif \Atom{X}{x}}[s]$ ਹੈ। ਕਿਉਂਕਿ
+$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$ ਹੈ, ਇਸ ਲਈ ਪਹਿਲਾ ਹਿੱਸਾ ਸੱਚ ਹੈ ਅਤੇ ਸਾਨੂੰ $\Sat{M}{\Atom{X}{x}}[s]$ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਹੀ ਦਿਖਾਉਣਾ ਸੀ।
+
+ਕਿਉਂਕਿ ਫ਼ਰੇਮਾਂ ਦੀਆਂ ਕੁਝ ਸ਼੍ਰੇਣੀਆਂ ਦੀ ਪਰਿਭਾਸ਼ਾ ਫ਼ਾਰਮੂਲੇ ਨਾਲ ਤਾਂ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ ਪਰ ਪਹਿਲੇ ਦਰਜੇ ਵਿੱਚ ਨਹੀਂ, ਇਸ ਲਈ ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ~$!A'$ ਦੀ ਸ਼ਕਲ ਦਾ ਦੂਜੇ ਦਰਜੇ ਦਾ ਸਿਰਫ਼ ਸਮੂਹ-ਚਲਾਂ ਵਾਲਾ ਹਰੇਕ !!{sentence}, ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਕਿਸੇ !![obl]{sentence} ਦੇ ਸਮਤੁੱਲ ਹੁੰਦਾ ਹੈ। ਇਹ ਫ਼ੈਸਲਾ ਕਰਨ ਦਾ ਕੋਈ ਪੱਕਾ ਤਰੀਕਾ ਨਹੀਂ ਹੈ ਕਿ ਕਿਹੜੇ ਵਾਕ ਸਮਤੁੱਲ ਹਨ।
+
+\end{document}

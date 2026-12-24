@@ -1,0 +1,59 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: important-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{set}{imp}
+\olsection{ਕੁਝ ਖ਼ਾਸ ਸਮੂਹ}
+
+\begin{ex}
+ਸਾਡਾ ਵਾਹ ਬਹੁਤਾ ਕਰਕੇ ਅਜਿਹੇ ਸਮੂਹਾਂ ਨਾਲ ਪਵੇਗਾ ਜਿਹਨਾਂ ਦੇ !!{element}s ਗਣਿਤ ਦੀਆਂ ਚੀਜ਼ਾਂ ਹਨ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਚਾਰ ਸਮੂਹ
+ਇੰਨੇ ਅਹਿਮ ਹਨ ਕਿ ਉਹਨਾਂ ਦੇ ਆਪਣੇ ਨਾਂ ਹਨ:
+\begin{multline*}
+    \Nat = \{0, 1, 2, 3, \ldots\} \\
+    \shoveright{\text{ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ}}\\
+    \shoveleft{\Int = \{\ldots, -2, -1, 0, 1, 2, \ldots\}} \\
+    \shoveright{\text{ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ}}\\
+    \shoveleft{\Rat = \Setabs{\nicefrac{m}{n}}{m, n \in \Int\text{ ਅਤੇ }n \neq 0}}\\
+    \shoveright{\text{ਪਰਿਮੇਯ ਸੰਖਿਆਵਾਂ (rational number) ਦਾ ਸਮੂਹ}}\\
+    \shoveleft{\Real = (-\infty, \infty)}\\
+    \text{ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ (real number) ਦਾ ਸਮੂਹ, ਭਾਵ ਕੰਟੀਨੂਅਮ}
+\end{multline*}
+ਇਹ ਸਾਰੇ \emph{ਅਨੰਤ} (ਅਸੀਮਿਤ, infinite) ਸਮੂਹ ਹਨ, ਭਾਵ ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਦੇ ਅਨੰਤ !!{element}s ਹਨ।
+
+ਇੱਕ ਸਮੂਹ ਤੋਂ ਅਗਲੇ ਸਮੂਹ 'ਤੇ ਜਾਂਦਿਆਂ ਅਸੀਂ ਆਪਣੇ ਭੰਡਾਰ ਵਿੱਚ \emph{ਹੋਰ} ਸੰਖਿਆਵਾਂ ਜੋੜਦੇ ਜਾਂਦੇ ਹਾਂ। ਇੰਨਾ ਤਾਂ ਸਾਫ਼ ਹੀ ਹੈ ਕਿ
+$\Nat \subseteq \Int \subseteq \Rat \subseteq \Real$: ਆਖ਼ਰ ਹਰੇਕ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ ਸੰਪੂਰਨ ਸੰਖਿਆ ਹੈ, ਹਰੇਕ ਸੰਪੂਰਨ ਸੰਖਿਆ
+ਪਰਿਮੇਯ ਸੰਖਿਆ ਹੈ, ਅਤੇ ਹਰੇਕ ਪਰਿਮੇਯ ਸੰਖਿਆ ਵਾਸਤਵਿਕ ਸੰਖਿਆ ਹੈ। ਇਹ ਵੀ ਓਨਾ ਹੀ ਸਾਫ਼ ਹੈ ਕਿ $\Nat \subsetneq \Int
+\subsetneq \Rat$, ਕਿਉਂਕਿ $-1$ ਸੰਪੂਰਨ ਸੰਖਿਆ ਹੈ ਪਰ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆ ਨਹੀਂ, ਅਤੇ $\nicefrac{1}{2}$ ਪਰਿਮੇਯ ਹੈ ਪਰ ਸੰਪੂਰਨ
+ਸੰਖਿਆ ਨਹੀਂ। $\Rat \subsetneq \Real$, ਭਾਵ ਅਜਿਹੀਆਂ ਵਾਸਤਵਿਕ ਸੰਖਿਆਵਾਂ ਵੀ ਹਨ ਜਿਹੜੀਆਂ ਪਰਿਮੇਯ ਨਹੀਂ: ਇਹ ਗੱਲ ਓਨੀ ਸਾਫ਼ ਨਹੀਂ
+ਹੈ\oliflabeldef{sfr:arith:real:sec}{, ਪਰ ਇਸ ਵੱਲ ਅਸੀਂ \olref[arith][real]{sec} ਵਿੱਚ ਮੁੜ ਕੇ ਆਵਾਂਗੇ}{}।
+
+ਕਦੇ-ਕਦੇ ਅਸੀਂ ਧਨਾਤਮਕ ਸੰਪੂਰਨ ਸੰਖਿਆਵਾਂ ਦਾ ਸਮੂਹ $\PosInt = \{1, 2, 3, \dots\}$ ਵੀ ਵਰਤਾਂਗੇ, ਅਤੇ ਉਹ ਸਮੂਹ ਵੀ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼
+ਪਹਿਲੀਆਂ ਦੋ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਹਨ, ਭਾਵ $\Bin = \{0, 1\}$।
+\end{ex}
+
+\begin{tagblock}{compsci}
+\begin{ex}[ਲੜੀਆਂ]
+ਇੱਕ ਹੋਰ ਦਿਲਚਸਪ ਉਦਾਹਰਣ ਹੈ ਕਿਸੇ ਵਰਣਮਾਲਾ (alphabet) $A$ ਤੋਂ ਬਣੀਆਂ \emph{ਸੀਮਿਤ ਲੜੀਆਂ} (finite string) ਦਾ ਸਮੂਹ
+$A^{*}$: ਵਰਣਮਾਲਾ~$A$ ਦੇ ਤੱਤਾਂ ਦਾ ਕੋਈ ਵੀ ਸੀਮਿਤ ਅਨੁਕ੍ਰਮ~$A$ ਤੋਂ ਬਣੀ ਲੜੀ ਹੈ। ਵਰਣਮਾਲਾ~$A$ ਕੋਈ ਵੀ ਹੋਵੇ, \emph{ਖਾਲੀ ਲੜੀ
+$\Lambda$} ਨੂੰ ਵੀ ਅਸੀਂ~$A$ ਤੋਂ ਬਣੀਆਂ ਲੜੀਆਂ ਵਿੱਚ ਗਿਣਦੇ ਹਾਂ। ਜਿਵੇਂ,
+\begin{multline*}
+\Bin^*
+=\{\Lambda,0,1,00,01,10,11,\\
+000,001,010,011,100,101,110,111,0000,\ldots\}.
+\end{multline*}
+ਜੇ $x=x_{1}\ldots x_{n}\in A^{*}$ ਵਰਣਮਾਲਾ $A$ ਦੇ $n$ ``ਅੱਖਰਾਂ'' ਤੋਂ ਬਣੀ ਲੜੀ ਹੋਵੇ, ਤਾਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ ਲੜੀ ਦੀ
+\emph{ਲੰਬਾਈ}~$n$ ਹੈ, ਅਤੇ $\len{x}=n$ ਲਿਖਦੇ ਹਾਂ।
+\end{ex}
+\end{tagblock}
+
+\begin{ex}[ਅਨੰਤ ਅਨੁਕ੍ਰਮ]
+ਕਿਸੇ ਵੀ ਸਮੂਹ $A$ ਲਈ ਅਸੀਂ ਸਮੂਹ~$A^\omega$ ਵੀ ਲੈ ਸਕਦੇ ਹਾਂ, ਜਿਸ ਵਿੱਚ~$A$ ਦੇ !![obl]{element}s ਦੇ ਸਾਰੇ ਅਨੰਤ ਅਨੁਕ੍ਰਮ
+(infinite sequence) ਹਨ। ਅਨੰਤ ਅਨੁਕ੍ਰਮ $a_1a_2a_3a_4\dots$ ਚੀਜ਼ਾਂ ਦੀ ਅਜਿਹੀ ਸੂਚੀ ਹੈ ਜਿਹੜੀ ਇੱਕੋ ਪਾਸੇ ਨੂੰ ਚੱਲਦੀ ਜਾਂਦੀ ਹੈ ਅਤੇ
+ਕਦੇ ਮੁੱਕਦੀ ਨਹੀਂ, ਅਤੇ ਜਿਸਦੀ ਹਰੇਕ ਚੀਜ਼~$A$ ਦਾ !!{element} ਹੈ।
+\end{ex}
+
+\end{document}

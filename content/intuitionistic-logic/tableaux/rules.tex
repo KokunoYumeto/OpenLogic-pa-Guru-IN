@@ -1,0 +1,117 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{tab}{rul}
+
+\olsection{ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਦੇ ਨਿਯਮ}
+
+ਸੰਯੋਜਕਾਂ $\land$ ਅਤੇ $\lor$ ਲਈ ਉਹੀ ਨਿਯਮ ਹਨ ਜਿਹੜੇ ਕਥਨ-ਤਰਕ ਦੇ ਨਿਸ਼ਾਨ ਵਾਲੇ ਆਮ !![obl]{tableau}s ਲਈ ਹਨ, ਬੱਸ ਅਗੇਤਰ ਜੁੜੇ ਹਨ। ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਨਿਸ਼ਾਨ ਵਾਲੇ !![obl]{formula} $\sFmla{S}{!A}[\sigma]$ 'ਤੇ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਨਵੇਂ !!{formula}s ਬਣਦੇ ਹਨ ਅਤੇ ਉਹਨਾਂ ਦਾ ਅਗੇਤਰ ਵੀ~$\sigma$ ਹੁੰਦਾ ਹੈ। ਸਹਿਜ ਸੋਚ ਮੁਤਾਬਕ ਇਹ ਗੱਲ ਸਪਸ਼ਟ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ: ਜਿਵੇਂ, ਜੇਕਰ ਫ਼ਾਰਮੂਲਾ $!A
+\land !B$ ਅਗੇਤਰ~$\sigma$ ਵਿੱਚ (ਭਾਵ, ਇਸ ਨਾਂ ਵਾਲੀ ਦੁਨੀਆ ਵਿੱਚ) ਸੱਚ ਹੈ, ਤਾਂ $!A$ ਅਤੇ $!B$ ਦੋਵੇਂ~$\sigma$ ਵਿੱਚ ਸੱਚ ਹਨ (ਅਤੇ ਹੋਰ ਕਿਸੇ ਵੀ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਨਹੀਂ ਹਨ)। ਅਸੀਂ ਸੰਯੋਜਕਾਂ $\land$ ਅਤੇ $\lor$ ਦੇ ਨਿਯਮ \olref{tab:prop-rules} ਵਿੱਚ ਇਕੱਠੇ ਦਿੱਤੇ ਹਨ।
+
+\begin{table}
+\[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{ਸੰਯੋਜਕਾਂ $\land$ ਅਤੇ $\lor$ ਲਈ ਅਗੇਤਰ ਵਾਲੇ !![obl]{tableau}s ਦੇ ਨਿਯਮ}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+ਸ਼ਾਖਾ ਬੰਦ ਹੋਣ ਦੀ ਸ਼ਰਤ ਆਮ !![obl]{tableau}s ਵਾਲੀ ਸ਼ਰਤ ਵਰਗੀ ਹੈ, ਪਰ ਸਿਰਫ਼ !![obl]{formula}s ਦਾ ਮਿਲਣਾ ਕਾਫ਼ੀ ਨਹੀਂ, ਅਗੇਤਰ ਵੀ ਮਿਲਣੇ ਜ਼ਰੂਰੀ ਹਨ। ਅਸਲ ਵਿੱਚ, ਅਸੀਂ ਇਹ ਸ਼ਰਤ ਕੁਝ ਢਿੱਲੀ ਰੱਖ ਸਕਦੇ ਹਾਂ: ਕਿਉਂਕਿ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਮਾਡਲਾਂ ਵਿੱਚ !!{formula}s ਇੱਕ ਵਾਰ ਸੱਚ ਹੋ ਜਾਣ ਤਾਂ ਸੱਚ ਹੀ ਰਹਿੰਦੇ ਹਨ, ਇਸ ਲਈ ਇਹ ਹੋ ਨਹੀਂ ਸਕਦਾ ਕਿ ਫ਼ਾਰਮੂਲਾ $!A$ ਅਗੇਤਰ~$\sigma$ ਵਿੱਚ ਸੱਚ ਹੋਵੇ ਪਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਹੁੰਚਯੋਗ ਅਗੇਤਰ~$\sigma.{*}$ ਵਿੱਚ ਝੂਠ ਹੋਵੇ। ਇਸ ਲਈ ਜੇਕਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਗੇਤਰ $\sigma$ ਅਤੇ ਇੱਕ !![obl]{formula}~$!A$ ਲਈ ਸ਼ਾਖਾ 'ਤੇ
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{ਅਤੇ}\quad \sFmla{\False}{!A}[\sigma.{*}]
+\]
+ਦੋਵੇਂ ਹੋਣ, ਤਾਂ ਸ਼ਾਖਾ ਬੰਦ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ ਜੇਕਰ ਨਿਸ਼ਾਨ ਉਲਟੇ ਹੋਣ, ਭਾਵ ਸ਼ਾਖਾ 'ਤੇ
+\[
+\sFmla{\False}{!A}[\sigma] \quad\text{ਅਤੇ}\quad \sFmla{\True}{!A}[\sigma.{*}]
+\]
+ਦੋਵੇਂ ਹੋਣ, ਤਾਂ ਸ਼ਾਖਾ ਕੇਵਲ ਤਾਂ ਹੀ ਬੰਦ ਹੈ ਜੇਕਰ $*$ ਖਾਲੀ ਅਨੁਕ੍ਰਮ ਹੋਵੇ।
+
+ਇਸ ਤੋਂ ਇਲਾਵਾ, ਜੇਕਰ ਸ਼ਾਖਾ 'ਤੇ~$\sFmla{\True}{\bot}[\sigma]$ ਹੋਵੇ, ਤਾਂ ਸ਼ਾਖਾ ਬੰਦ ਹੈ।
+
+ਪਰਿਕਲਪਨਾਵਾਂ ਲਿਖਣ ਦੇ ਨਿਯਮ ਵੀ ਉਹੀ ਹਨ ਜਿਹੜੇ ਆਮ !![obl]{tableau}s ਲਈ ਹਨ, ਫ਼ਰਕ ਬੱਸ ਇੰਨਾ ਹੈ ਕਿ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਅਸੀਂ ਹਮੇਸ਼ਾ ਅਗੇਤਰ~$1$ ਵਰਤਦੇ ਹਾਂ। (ਅਸੀਂ ਕਿਹੜਾ ਅਗੇਤਰ ਵਰਤਦੇ ਹਾਂ, ਇਸ ਨਾਲ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ, ਬਸ਼ਰਤੇ ਕਿ ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਅਗੇਤਰ ਇੱਕੋ ਹੋਵੇ।) ਸੋ ਮਿਸਾਲ ਵਜੋਂ, ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹਨਾਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਇੱਕ ਬੰਦ ਟੈਬਲੋ ਹੈ:
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+ਸ਼ਰਤਬੱਧ ਕਥਨ~$\lif$ ਦੇ ਨਿਯਮ ਕਲਾਸੀਕਲ ਅਤੇ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਨਿਯਮਾਂ ਤੋਂ ਵੱਖਰੇ ਹਨ। ਨਿਯਮ $\TRule{\lif}{\True}$ ਉਸ ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਂਦਾ ਹੈ ਜਿਸ 'ਤੇ $\sFmla{\True}{!A \lif !B}[\sigma]$ ਹੈ: ਇਹ $\sFmla{\True}{!A}[\sigma.{*}]$ ਅਤੇ $\sFmla{\False}{!B}[\sigma.{*}]$ ਨੂੰ ਦੋ ਵੱਖ-ਵੱਖ ਸ਼ਾਖਾਵਾਂ 'ਤੇ ਜੋੜਦਾ ਹੈ। ਇਹ ਨਿਯਮ ਸਿਰਫ਼ ਉਸ ਅਗੇਤਰ~$\sigma.{*}$ ਲਈ ਵਰਤ ਸਕਦੇ ਹਾਂ ਜੋ ਉਸੇ ਸ਼ਾਖਾ 'ਤੇ \emph{ਪਹਿਲਾਂ ਹੀ} ਆਉਂਦਾ ਹੋਵੇ ਜਿਸ 'ਤੇ ਨਿਯਮ ਵਰਤਦੇ ਹਾਂ। ਅਜਿਹੇ ਅਗੇਤਰ ਨੂੰ ਅਸੀਂ (ਸ਼ਾਖਾ 'ਤੇ) ``ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ'' (used) ਕਹਾਂਗੇ। (ਕਿਉਂਕਿ $\sigma.{*}$ ਵਿੱਚ ਆਪ $\sigma$ ਵੀ ਹੈ, ਇਸ ਲਈ ਅਗੇਤਰ ਅਤੇ ਨਿਸ਼ਾਨ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ $\sFmla{\True}{!A}[\sigma]$ ਅਤੇ $\sFmla{\False}{!B}[\sigma]$ ਨੂੰ ਵੱਖ-ਵੱਖ ਸ਼ਾਖਾਵਾਂ 'ਤੇ ਜੋੜ ਕੇ ਇਹ ਨਿਯਮ ਹਮੇਸ਼ਾ ਵਰਤ ਸਕਦੇ ਹਾਂ।)
+
+ਨਿਯਮ $\TRule{\lif}{\False}$ ਉਸ ਸ਼ਾਖਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਂਦਾ ਹੈ ਜਿਸ 'ਤੇ $\sFmla{\False}{!A \lif !B}[\sigma]$ ਹੈ: ਇਹ $\sFmla{\True}{!A}[\sigma.n]$ ਅਤੇ $\sFmla{\False}{!B}[\sigma.n]$ ਦੋਵੇਂ ਉਸੇ ਸ਼ਾਖਾ 'ਤੇ ਜੋੜਦਾ ਹੈ। ਇੱਥੇ $\sigma.n$ ਸ਼ਾਖਾ ਲਈ ਨਵਾਂ ਅਗੇਤਰ ਹੈ।
+
+ਸੰਯੋਜਕ $\lnot$ ਲਈ ਨਿਯਮ ਇਸੇ ਤਰ੍ਹਾਂ ਦਿੰਦੇ ਹਾਂ ($\lnot !A$ ਦੀ ਪਰਿਭਾਸ਼ਾ, ਭਾਵ $!A \lif \lfalse$, ਵਰਤ ਕੇ)।
+
+ਨਿਯਮ \olref{tab:rules-lif-lnot} ਵਿੱਚ ਦਿੱਤੇ ਹਨ।
+
+\begin{table}
+\[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਅਗੇਤਰ ਹੈ} & \text{$\sigma.n$ ਨਵਾਂ ਅਗੇਤਰ ਹੈ}\\
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਅਗੇਤਰ ਹੈ} & \text{$\sigma.n$ ਨਵਾਂ ਅਗੇਤਰ ਹੈ}\\
+    \hline
+  \end{array}\]
+  \caption{ਸੰਯੋਜਕਾਂ $\lnot$ ਅਤੇ $\lif$ ਲਈ ਅਗੇਤਰ ਵਾਲੇ !![obl]{tableau}s ਦੇ ਨਿਯਮ}
+  \ollabel{tab:rules-lif-lnot}
+\end{table}
+
+\end{document}

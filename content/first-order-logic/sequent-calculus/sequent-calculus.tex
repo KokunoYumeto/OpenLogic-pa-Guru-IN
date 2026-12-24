@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{seq}{ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ}}
+      {\olchapter{pl}{seq}{ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ}}
+
+\begin{editorial}
+  ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਕਲਾਸੀਕਲ \iftag{FOL}{ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ}{ਕਥਨ-ਤਰਕ} ਲਈ ਗੈਂਟਸਨ ਦਾ ਮਿਆਰੀ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ LK ਪੇਸ਼ ਕੀਤਾ ਗਿਆ ਹੈ। ਇਸ ਵਿੱਚ ਹੋਰ ਉਦਾਹਰਣਾਂ ਅਤੇ ਅਭਿਆਸ ਹੋਣ ਤਾਂ ਚੰਗਾ ਹੋਵੇ। ਨਿਗਮਨ ਪ੍ਰਣਾਲੀ ਵਜੋਂ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ ਨਾਲ ਸੰਬੰਧਿਤ ਸਮੱਗਰੀ ਸ਼ਾਮਲ ਕਰਨ ਜਾਂ ਛੱਡਣ ਲਈ ``prfSC'' ਟੈਗ ਵਰਤੋ।
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{%
+  \olimport{quantifier-rules}
+}{}
+
+\olimport{structural-rules}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{%
+  \olimport{identity}
+  \olimport{soundness-identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

@@ -1,0 +1,138 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: schemas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{syn}{sch}
+
+\olsection{ਸਾਂਚੇ ਅਤੇ ਵੈਧਤਾ}
+
+\begin{defn}
+  \emph{ਸਾਂਚਾ} (schema) !![obl]{formula}s ਦਾ ਉਹ ਸਮੂਹ ਹੈ ਜਿਸ ਵਿੱਚ ਮੋਡੈਲਿਟੀ ਵਾਲੇ ਕਿਸੇ ਇੱਕ !![obl]{formula}~$!C$ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣੇ ਸਾਰੇ ਨਮੂਨੇ ਹਨ ਅਤੇ ਸਿਰਫ਼ ਉਹੀ ਹਨ, ਭਾਵ:
+\[
+  \Setabs{!B}{\lexists[!D_1], \dots, \lexists[!D_n] \left(!B =
+  \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \right) }.
+  \]
+  !![obl]{formula}~$!C$ ਨੂੰ ਸਾਂਚੇ ਦਾ \emph{ਪਛਾਣ ਵਾਲਾ} !!{formula} (characteristic formula) ਕਹਿੰਦੇ ਹਨ। !![obl]{propositional variable}s ਦੇ ਨਾਂ ਬਦਲਣ ਨਾਲ ਪੈਣ ਵਾਲਾ ਫ਼ਰਕ ਛੱਡ ਦੇਈਏ, ਤਾਂ ਇਹ ਇੱਕੋ ਇੱਕ ਹੈ। ਇੱਕ !!{formula}~$!A$ ਸਾਂਚੇ ਦਾ \emph{ਨਮੂਨਾ} (instance) ਹੈ ਜੇਕਰ ਉਹ ਉਸ ਸਮੂਹ ਦਾ ਮੈਂਬਰ ਹੈ।
+\end{defn}
+
+ਸਾਂਚੇ ਨੂੰ ਲਿਖਣ ਦਾ ਇੱਕ ਸੌਖਾ ਢੰਗ ਹੈ। $!C$ ਦੇ ਪਰਮਾਣੂ ਹਿੱਸਿਆਂ ਦੀ ਥਾਂ `$!A$', `$!B$',~\dots{} ਰੱਖਣ ਨਾਲ ਜਿਹੜਾ ਮੈਟਾ-ਭਾਸ਼ਾਈ ਵਿਅੰਜਕ ਮਿਲਦਾ ਹੈ, ਉਸ ਨਾਲ ਸਾਂਚਾ ਲਿਖਦੇ ਹਾਂ। ਮਿਸਾਲ ਵਜੋਂ, ਇਹ ਵਿਅੰਜਕ ਸਾਂਚਿਆਂ ਦੇ ਨਾਂ ਹਨ: `$!A$', `$!A \lif \Box!A$', `$!A \lif (!B \lif !A)$'। ਇਹਨਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਪਛਾਣ ਵਾਲੇ !!{formula}s ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $p$, $p \lif \Box p$ ਅਤੇ $p \lif (q
+\lif p)$ ਹਨ। ਸਾਂਚਾ `$!A$' \emph{ਸਾਰੇ} !![obl]{formula}s ਦੇ ਸਮੂਹ ਦਾ ਨਾਂ ਹੈ।
+
+\begin{defn}
+  ਇੱਕ ਸਾਂਚਾ ਮਾਡਲ ਵਿੱਚ \emph{ਸੱਚ} (true) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦਾ ਹਰੇਕ ਨਮੂਨਾ ਉੱਥੇ ਸੱਚ ਹੈ। ਸਾਂਚਾ \emph{ਵੈਧ} (valid) ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ ਹਰੇਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੈ।
+\end{defn}
+
+\begin{prop}\ollabel{prop:Kvalid}
+  ਹੇਠਲਾ ਸਾਂਚਾ \Ax{K} ਵੈਧ ਹੈ:
+\begin{equation*}
+  \Box(!A \lif !B) \lif (\Box !A \lif \Box !B). \tag{\Ax{K}}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਸਾਂਚੇ ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਹਰੇਕ ਮਾਡਲ ਦੀ ਹਰੇਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੈ। ਸੋ ਕੋਈ ਵੀ ਮਾਡਲ $\mModel{M} = \tuple{W,R,V}$ ਅਤੇ ਕੋਈ ਵੀ ਦੁਨੀਆ $w \in
+  W$ ਲਓ। ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਸ਼ਰਤਬੱਧ ਕਥਨ ਕਿਸੇ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹੈ, ਅਸੀਂ ਪਹਿਲਾ ਹਿੱਸਾ ਸੱਚ ਮੰਨ ਕੇ ਦਿਖਾਉਂਦੇ ਹਾਂ ਕਿ ਦੂਜਾ ਹਿੱਸਾ ਵੀ ਸੱਚ ਹੈ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ ਮੰਨ ਲਓ $\mSat{M}{\Box(!A \lif !B)}[w]$ ਹੈ ਅਤੇ $\mSat{M}{\Box !A}[w]$ ਹੈ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ $\mSat{M}{\Box !B}[w]$ ਹੈ। ਸੋ ਕੋਈ ਵੀ ਅਜਿਹੀ ਦੁਨੀਆ $w'$ ਲਓ ਜਿਸ ਲਈ $Rww'$ ਹੈ। ਪਹਿਲੀ ਪਰਿਕਲਪਨਾ ਤੋਂ $\mSat{M}{!A \lif !B}[w']$ ਹੈ ਅਤੇ ਦੂਜੀ ਪਰਿਕਲਪਨਾ ਤੋਂ $\mSat{M}{!A}[w']$ ਹੈ। ਇਸ ਲਈ $\mSat{M}{!B}[w']$ ਹੈ। ਕਿਉਂਕਿ ਅਸੀਂ ਕੋਈ ਵੀ ਅਜਿਹੀ ਦੁਨੀਆ $w'$ ਲਈ ਸੀ, ਇਸ ਲਈ $\mSat{M}{\Box !B}[w]$ ਹੈ।
+\end{proof}
+
+\begin{prop}\ollabel{prop:Dual-valid}
+  ਹੇਠਲਾ ਸਾਂਚਾ \Dual{} ਵੈਧ ਹੈ:
+\begin{equation*}
+  \Diamond !A \liff \lnot\Box\lnot !A. \tag{\Dual}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  ਸਵਾਲ।
+\end{proof}
+
+\begin{prob}
+  \olref[nml][syn][sch]{prop:Dual-valid} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+
+\begin{prop}\ollabel{prop:soundMP}
+  ਜੇਕਰ $!A$ ਅਤੇ $!A \lif !B$ ਦੋਵੇਂ ਕਿਸੇ ਮਾਡਲ ਦੀ ਇੱਕ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਹਨ, ਤਾਂ $!B$ ਵੀ ਉੱਥੇ ਸੱਚ ਹੈ। ਇਸ ਲਈ ਵੈਧ !!{formula}s ਮੋਡਸ ਪੋਨੈਂਸ ਲਈ ਬੰਦ ਹਨ।
+\end{prop}
+
+\begin{prop}\ollabel{prop:valid-instances}
+  ਇੱਕ !!{formula}~$!A$ ਵੈਧ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣਿਆ ਉਸਦਾ ਹਰੇਕ ਨਮੂਨਾ ਵੈਧ ਹੈ। ਭਾਵ, ਸਾਂਚਾ ਵੈਧ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦਾ ਪਛਾਣ ਵਾਲਾ !!{formula} ਵੈਧ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ``ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ ਸਪਸ਼ਟ ਹੈ, ਕਿਉਂਕਿ $!A$ ਆਪ ਹੀ ਆਪਣੇ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣਿਆ ਇੱਕ ਨਮੂਨਾ ਹੈ।
+
+  ``ਕੇਵਲ ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ ਸਿੱਧ ਕਰਨ ਲਈ ਅਸੀਂ ਇਹ ਦਿਖਾਉਂਦੇ ਹਾਂ: ਮੰਨ ਲਓ $\mModel{M} = \tuple{W, R, V}$ ਇੱਕ ਮੋਡੈਲਿਟੀ ਮਾਡਲ ਹੈ, ਅਤੇ $!B \ident
+  \SSubst{!A}{\subst{!D_1}{p_1},\dots,\subst{!D_n}{p_n}}$, ਫ਼ਾਰਮੂਲੇ~$!A$ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣਿਆ ਨਮੂਨਾ ਹੈ। ਮਾਡਲ $\mModel{M'} = \tuple{W, R,
+    V'}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ $V'(p_i) = \Setabs{w}{\mSat{M}{!D_i}[w]}$ ਰੱਖੋ। ਤਾਂ ਕਿਸੇ ਵੀ~$w \in W$ ਲਈ $\mSat{M}{!B}[w]$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M'}{!A}[w]$ ਹੈ। (ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।) ਹੁਣ ਮੰਨ ਲਓ ਕਿ $!A$ ਵੈਧ ਹੈ, ਪਰ $!A$ ਵਿੱਚ ਥਾਂ ਰੱਖਣ ਨਾਲ ਬਣਿਆ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਨਮੂਨਾ $!B$ ਵੈਧ ਨਹੀਂ। ਤਾਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਮਾਡਲ $\mModel{M} = \tuple{W, R, V}$ ਅਤੇ ਉਸਦੀ ਇੱਕ ਦੁਨੀਆ $w \in W$ ਲਈ $\mSat/{M}{!B}[w]$ ਹੈ। ਪਰ ਦਾਅਵੇ ਤੋਂ $\mSat/{M'}{!A}[w]$ ਹੈ, ਇਸ ਲਈ $!A$ ਵੈਧ ਨਹੀਂ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ।
+\end{proof}
+
+\begin{prob}
+  \olref[nml][syn][sch]{prop:valid-instances} ਦੇ ਸਬੂਤ ਵਿੱਚ ``ਕੇਵਲ ਜੇਕਰ'' ਵਾਲੇ ਹਿੱਸੇ ਦਾ ਦਾਅਵਾ ਸਿੱਧ ਕਰੋ। (ਇਸ਼ਾਰਾ: $!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਵਰਤੋ।)
+\end{prob}
+
+ਪਰ ਧਿਆਨ ਦਿਓ ਕਿ ਇਹ ਸੱਚ ਨਹੀਂ ਹੈ ਕਿ ਸਾਂਚਾ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਸਦਾ ਪਛਾਣ ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ ਸੱਚ ਹੈ। ਬੇਸ਼ੱਕ, ``ਕੇਵਲ ਜੇਕਰ'' ਵਾਲੀ ਦਿਸ਼ਾ ਸੱਚ ਹੈ: ਜੇ $!A$ ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ $!A$ ਆਪ ਵੀ $\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੈ। ਪਰ ਹੋ ਸਕਦਾ ਹੈ ਕਿ $!A$ ਮਾਡਲ~$\mModel{M}$ ਵਿੱਚ ਸੱਚ ਹੋਵੇ ਅਤੇ $!A$ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਨਮੂਨਾ $\mModel{M}$ ਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਦੁਨੀਆ ਵਿੱਚ ਝੂਠ ਹੋਵੇ। ਇੱਕ ਬਹੁਤ ਸਾਦੀ ਪ੍ਰਤਿ-ਉਦਾਹਰਣ ਲਈ, ਫ਼ਾਰਮੂਲਾ~$p$ ਅਜਿਹੇ ਮਾਡਲ ਵਿੱਚ ਦੇਖੋ ਜਿਸਦੀ ਸਿਰਫ਼ ਇੱਕ ਦੁਨੀਆ~$w$ ਹੈ ਅਤੇ $V(p) = \{w\}$ ਹੈ, ਇਸ ਲਈ $p$ ਦੁਨੀਆ~$w$ ਵਿੱਚ ਸੱਚ ਹੈ। ਪਰ $\lfalse$, ਫ਼ਾਰਮੂਲੇ~$p$ ਦਾ ਇੱਕ ਨਮੂਨਾ ਹੈ ਅਤੇ ਦੁਨੀਆ~$w$ ਵਿੱਚ ਸੱਚ ਨਹੀਂ ਹੈ।
+
+\begin{prob}
+  ਦਿਖਾਓ ਕਿ ਹੇਠਲੇ !![obl]{formula}s ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਵੈਧ ਨਹੀਂ ਹੈ:
+  \begin{enumerate}
+    \item[\Ax{D}:] \quad $\Box p \lif \Diamond p$;
+    \item[\Ax{T}:] \quad $\Box p \lif p$;
+    \item[\Ax{B}:] \quad $p \lif \Box\Diamond p$;
+    \item[\Ax{4}:] \quad $\Box p \lif \Box \Box p$;
+    \item[\Ax{5}:] \quad $\Diamond p \lif \Box \Diamond
+      p$।
+  \end{enumerate}
+\end{prob}
+
+\begin{table}[t]
+    \centering
+\begin{tabular}{| l || l |}
+      \hline
+      {\emph{ਵੈਧ ਸਾਂਚੇ}} & {\emph{ਗ਼ੈਰ-ਵੈਧ ਸਾਂਚੇ}} \\
+      \hline\hline
+      $\Box(!A \lif !B) \lif (\Diamond !A \lif \Diamond !B)$
+      & $\Box (!A \lor !B) \lif (\Box !A \lor \Box !B)$ \\
+      $\Diamond (!A \lif !B) \lif (\Box !A \lif \Diamond
+      !B)$
+      & $(\Diamond !A \land \Diamond !B) \lif \Diamond (!A
+      \land !B)$\\
+      $\Box (!A \land !B) \liff (\Box !A \land \Box !B)$
+      & $!A \lif \Box !A$ \\
+      $\Box !A \lif \Box (!B \lif !A)$
+      & $\Box \Diamond !A \lif !B$ \\
+      $\lnot \Diamond !A \lif \Box (!A \lif !B)$
+      & $\Box \Box !A \lif \Box !A$ \\
+      $\Diamond (!A \lor !B) \liff (\Diamond !A \lor
+      \Diamond !B)$
+      & $\Box \Diamond !A \lif \Diamond \Box !A$. \\
+      \hline
+    \end{tabular}
+    \caption{ਵੈਧ ਅਤੇ (ਜਾਂ?) ਗ਼ੈਰ-ਵੈਧ ਸਾਂਚੇ।}
+    \ollabel{tab:valid-invalidSchemas}
+\end{table}
+
+\begin{prob}%
+  ਸਿੱਧ ਕਰੋ ਕਿ \olref[nml][syn][sch]{tab:valid-invalidSchemas} ਦੇ ਪਹਿਲੇ ਕਾਲਮ ਦੇ ਸਾਂਚੇ ਵੈਧ ਹਨ ਅਤੇ ਦੂਜੇ ਕਾਲਮ ਵਿੱਚ ਕੋਈ ਵੀ ਸਾਂਚਾ ਵੈਧ ਨਹੀਂ ਹੈ।
+\end{prob}
+
+\begin{prob}
+  ਪਤਾ ਕਰੋ ਕਿ ਹੇਠਲੇ ਸਾਂਚਿਆਂ ਵਿੱਚੋਂ ਹਰੇਕ ਵੈਧ ਹੈ ਜਾਂ ਗ਼ੈਰ-ਵੈਧ:
+  \begin{enumerate}
+  \item $(\Diamond !A \lif \Box !B) \lif (\Box !A \lif \Box
+    !B)$;
+  \item $\Diamond(!A \lif !B) \lor \Box(!B \lif !A)$।
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  ਹੇਠਲੇ ਹਰੇਕ ਸਾਂਚੇ ਲਈ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$ ਲੱਭੋ ਜਿਸ ਵਿੱਚ !![obl]{formula} ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਸੱਚ ਹੋਵੇ:
+  \begin{enumerate}
+  \item $p \lif \Diamond\Diamond p$;
+  \item $\Diamond p \lif \Box p$।
+  \end{enumerate}
+\end{prob}
+
+\end{document}

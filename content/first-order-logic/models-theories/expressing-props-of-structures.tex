@@ -1,0 +1,68 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: expressing-props-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{mat}{exs}
+
+\olsection{\printtoken{P}{structure} ਦੇ ਗੁਣ ਦੱਸਣੇ}
+
+\begin{explain}
+ਫਲਨਾਂ ਅਤੇ ਸੰਬੰਧਾਂ 'ਤੇ ਸ਼ਰਤਾਂ ਬਿਆਨ ਕਰਨਾ ਅਕਸਰ ਕੰਮ ਆਉਂਦਾ ਹੈ ਅਤੇ ਅਹਿਮ ਵੀ ਹੈ।
+ਹੋਰ ਵਿਆਪਕ ਤੌਰ 'ਤੇ, ਇਹ ਬਿਆਨ ਕਰਨਾ ਕੰਮ ਆਉਂਦਾ ਹੈ ਕਿ ਬਣਤਰ ਵਿਚਲੇ ਫਲਨ ਅਤੇ
+ਸੰਬੰਧ ਇਹ ਸ਼ਰਤਾਂ ਪੂਰੀਆਂ ਕਰਦੇ ਹਨ। ਮਿਸਾਲ ਵਜੋਂ, ਅਸੀਂ ਉਹਨਾਂ
+!![obl]{structure}s ਵਿੱਚ ਫ਼ਰਕ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹਾਂ ਜਿਹੜੀਆਂ ਕਿਸੇ ਭਾਸ਼ਾ ਦੇ
+!![obl]{predicate}s ਦਾ ਸਾਡਾ ਚਾਹਿਆ ਹੋਇਆ ``ਮਤਲਬ'' ``ਫੜ ਲੈਂਦੀਆਂ ਹਨ'',
+ਅਤੇ ਉਹਨਾਂ ਵਿੱਚ ਜਿਹੜੀਆਂ ਇਹ ਮਤਲਬ ਨਹੀਂ ਫੜਦੀਆਂ। ਬੇਸ਼ੱਕ, ਕਿਹੜੀਆਂ !!{structure}s
+ਸਾਡੇ ``ਮਨ ਵਿਚਲੀਆਂ'' ਹਨ, ਇਹ ਤੈਅ ਕਰਨ ਦੀ ਸਾਨੂੰ ਪੂਰੀ ਖੁੱਲ੍ਹ ਹੈ। ਜਿਵੇਂ,
+ਅਸੀਂ ਤੈਅ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ !![obl]{predicate}~$\le$ ਦਾ ਅਰਥ ਇੱਕ ਕ੍ਰਮ
+ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਾਂ ਸਾਨੂੰ ਸਿਰਫ਼ ਭਾਸ਼ਾ~$\Lang L$ ਦੀਆਂ ਉਹਨਾਂ ਅਰਥ-ਨਿਯੁਕਤੀਆਂ
+ਵਿੱਚ ਦਿਲਚਸਪੀ ਹੋ ਸਕਦੀ ਹੈ ਜਿਹਨਾਂ ਦੀ ਪ੍ਰਾਂਤ ਸਮੂਹਾਂ ਤੋਂ ਬਣਦੀ ਹੈ, ਅਤੇ ਜਿਹਨਾਂ
+ਵਿੱਚ ਚਿੰਨ੍ਹ $\Obj \in$ ਨੂੰ ``ਦਾ !!{element} ਹੈ'' ਵਾਲਾ ਸੰਬੰਧ ਅਰਥ ਵਜੋਂ
+ਮਿਲਦਾ ਹੈ। ਪਰ ਕੀ ਅਸੀਂ ਇਹ ਗੱਲ ਭਾਸ਼ਾ ਦੇ !![obl]{sentence}s ਨਾਲ ਕਰ ਸਕਦੇ
+ਹਾਂ? ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, !![obl]{structure}~$\Struct M$ 'ਤੇ ਕਿਹੜੀਆਂ
+ਸ਼ਰਤਾਂ ਅਸੀਂ ਉਸੇ ਬਣਤਰ~$\Struct M$ ਦੀ ਭਾਸ਼ਾ ਦੇ ਇੱਕ !![obl]{sentence}
+(ਜਾਂ ਸ਼ਾਇਦ !![obl]{sentence}s ਦੇ ਸਮੂਹ) ਨਾਲ ਬਿਆਨ ਕਰ ਸਕਦੇ ਹਾਂ?
+ਕੁਝ ਸ਼ਰਤਾਂ ਅਜਿਹੀਆਂ ਹਨ ਜਿਹੜੀਆਂ ਅਸੀਂ ਬਿਆਨ ਨਹੀਂ ਕਰ ਸਕਾਂਗੇ। ਮਿਸਾਲ ਵਜੋਂ,
+ਭਾਸ਼ਾ~$\Lang L_A$ ਦਾ ਅਜਿਹਾ ਕੋਈ ਵਾਕ ਨਹੀਂ ਜੋ ਬਣਤਰ~$\Struct M$ ਵਿੱਚ
+ਕੇਵਲ ਤਾਂ ਹੀ ਸੱਚ ਹੋਵੇ ਜੇਕਰ $\Domain M = \Nat$ ਹੋਵੇ। ਅਸੀਂ ਇਹ ਨਹੀਂ ਕਹਿ
+ਸਕਦੇ ਕਿ ``ਪ੍ਰਾਂਤ ਵਿੱਚ ਸਿਰਫ਼ ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਹਨ''। ਪਰ !![obl]{structure}s
+ਦੀ ``ਬਣਾਵਟ ਦੇ ਗੁਣ'' ਅਜਿਹੇ ਹਨ ਜਿਹੜੇ ਸ਼ਾਇਦ ਅਸੀਂ ਬਿਆਨ ਕਰ ਸਕੀਏ।
+ਅਸੀਂ !![obl]{structure}s ਦੇ ਕਿਹੜੇ ਗੁਣ !![obl]{sentence}s ਨਾਲ ਬਿਆਨ
+ਕਰ ਸਕਦੇ ਹਾਂ? ਜਾਂ ਇਉਂ ਪੁੱਛੀਏ: ਬਣਤਰਾਂ ਦੇ ਕਿਹੜੇ ਇਕੱਠਾਂ ਬਾਰੇ ਅਸੀਂ ਕਹਿ ਸਕਦੇ
+ਹਾਂ ਕਿ ਉਹਨਾਂ ਵਿੱਚ ਠੀਕ ਉਹੀ ਬਣਤਰਾਂ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ ਦਿੱਤਾ ਹੋਇਆ !!{sentence}
+(ਜਾਂ !![obl]{sentence}s ਦਾ ਦਿੱਤਾ ਹੋਇਆ ਸਮੂਹ) ਸੱਚ ਹੈ?
+\end{explain}
+
+\begin{defn}[ਸਮੂਹ ਦਾ ਮਾਡਲ]
+ਮੰਨ ਲਓ $\Gamma$ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ !![obl]{sentence}s ਦਾ ਸਮੂਹ ਹੈ।
+ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ !!{structure}~$\Struct M$, ਸਮੂਹ~$\Gamma$ ਦਾ
+\emph{ਮਾਡਲ ਹੈ} (model of a set) ਜੇਕਰ ਹਰੇਕ $!A \in \Gamma$ ਲਈ $\Sat{M}{!A}$ ਹੋਵੇ।
+\end{defn}
+
+\begin{ex}
+ਵਾਕ $\lforall[x][x \le x]$ ਬਣਤਰ~$\Struct M$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$\Assign{\le}{M}$ ਨਿੱਜਵਾਚਕ ਸੰਬੰਧ ਹੈ। ਵਾਕ
+$\lforall[x][\lforall[y][((x \le y \land y \le x) \lif x = y)]]$
+ਬਣਤਰ~$\Struct M$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Assign{\le}{M}$
+ਪ੍ਰਤਿ-ਸਮਮਿਤਈ ਹੈ। ਵਾਕ
+$\lforall[x][\lforall[y][\lforall[z][((x \le y \land y \le z)
+      \lif x \le z)]]]$ ਬਣਤਰ~$\Struct M$ ਵਿੱਚ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ
+$\Assign{\le}{M}$ ਸਕਰਮਕ ਹੈ। ਇਸ ਤਰ੍ਹਾਂ ਸਮੂਹ
+\begin{align*}
+\{\quad &\lforall[x][x \le x], \\
+   & \lforall[x][\lforall[y][((x \le y \land y \le
+    x) \lif x = y)]], \\
+   &\lforall[x][\lforall[y][\lforall[z][((x \le y
+      \land y \le z) \lif x \le z)]]] \quad \}
+\end{align*}
+ਦੇ ਮਾਡਲ ਠੀਕ ਉਹੀ ਬਣਤਰਾਂ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ~$\Assign{\le}{M}$ ਨਿੱਜਵਾਚਕ,
+ਪ੍ਰਤਿ-ਸਮਮਿਤਈ ਅਤੇ ਸਕਰਮਕ ਹੈ, ਭਾਵ ਇੱਕ ਅੰਸ਼ਕ ਕ੍ਰਮ ਹੈ। ਇਸ ਲਈ ਅਸੀਂ ਇਹਨਾਂ
+ਵਾਕਾਂ ਨੂੰ \emph{ਅੰਸ਼ਕ ਕ੍ਰਮਾਂ ਦੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਸਿਧਾਂਤ}
+(first-order theory of partial orders) ਦੇ ਸਵੈ-ਸਿੱਧ ਮੰਨ ਸਕਦੇ ਹਾਂ।
+\end{ex}
+
+\end{document}

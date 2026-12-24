@@ -1,0 +1,44 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{int}{sc}{tru}
+
+\olsection{ਸੱਚ ਦਾ ਲੈਮਾ}
+
+ਅਗਲਾ ਲੈਮਾ ਦੱਸਦਾ ਹੈ ਕਿ ਕੈਨੋਨੀਕਲ ਮਾਡਲ ਵਿੱਚ ਸੰਤੁਸ਼ਟ ਹੋਣ ਦਾ ਇਸ ਗੱਲ ਨਾਲ ਕੀ ਸੰਬੰਧ ਹੈ ਕਿ ਕਿਹੜੇ !!{formula}s ਪ੍ਰਾਈਮ ਸਮੂਹ $\Delta$ ਦੇ !!{element}s ਹਨ।
+
+\begin{lem}\ollabel{lem:truth}
+  ਜੇਕਰ ਸਮੂਹ $\Delta$ ਪ੍ਰਾਈਮ ਹੈ, ਤਾਂ $\mSat{M(\Delta)}{!A}[\sigma]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Delta(\sigma) \Proves !A$।
+\end{lem}
+
+\begin{proof}
+  ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੀ ਬਣਾਵਟ 'ਤੇ ਆਗਮਨ ਨਾਲ।
+  \begin{enumerate}
+    \item \indcase{!A}{\lfalse}{ਕਿਉਂਕਿ ਸਮੂਹ $\Delta(\sigma)$ ਪ੍ਰਾਈਮ ਹੈ, ਇਸ ਲਈ ਇਹ ਅਵਿਰੋਧੀ ਹੈ, ਸੋ $\Delta(\sigma) \Proves/ \indfrm$। ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}
+    \item \indcase{!A}{p}{ਸੰਬੰਧ $\mSat{{}}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\mSat{M(\Delta)}{\indfrm}[\sigma]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\sigma \in V(p)$, ਭਾਵ $\Delta(\sigma) \Proves \indfrm$।}
+    \item \indcase!{!A}{\lnot !B}{}
+    \item \indcase{!A}{!B \land
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M(\Delta)}{!B}[\sigma]$ ਅਤੇ $\mSat{M(\Delta)}{!C}[\sigma]$ ਦੋਵੇਂ ਸੱਚ ਹਨ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\mSat{M(\Delta)}{!B}[\sigma]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Delta(\sigma) \Proves
+        !B$, ਅਤੇ ਫ਼ਾਰਮੂਲੇ~$!C$ ਲਈ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ। ਪਰ $\Delta(\sigma) \Proves !B$ ਅਤੇ $\Delta(\sigma) \Proves !C$ ਦੋਵੇਂ ਸੱਚ ਹਨ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Delta(\sigma)
+        \Proves \indfrm$।}
+    \item \indcase{!A}{!B \lor
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M(\Delta)}{!B}[\sigma]$ ਜਾਂ $\mSat{M(\Delta)}{!C}[\sigma]$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Delta(\sigma) \Proves !B$ ਜਾਂ $\Delta(\sigma) \Proves !C$। ਹੁਣ ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਇਹ ਗੱਲ ਸੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Delta(\sigma) \Proves \indfrm$। ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵਾਲੀ ਦਿਸ਼ਾ ਸਪਸ਼ਟ ਹੈ। ਸੱਜੇ ਤੋਂ ਖੱਬੇ ਵਾਲੀ ਦਿਸ਼ਾ ਇਸ ਗੱਲ ਤੋਂ ਮਿਲਦੀ ਹੈ ਕਿ ਸਮੂਹ $\Delta(\sigma)$ ਪ੍ਰਾਈਮ ਹੈ।}
+    \item \indcase{!A}{!B \lif !C}{ਪਹਿਲਾਂ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵਾਲੀ ਦਿਸ਼ਾ ਦਾ ਪ੍ਰਤਿਧਨਾਤਮਕ: ਮੰਨ ਲਓ ਕਿ $\Delta(\sigma) \Proves/ !B
+        \lif !C$। ਫਿਰ $\Delta(\sigma) \cup \{!B\} \Proves/
+        !C$ ਵੀ ਹੈ। ਕਿਉਂਕਿ ਘੱਟੋ-ਘੱਟ ਇੱਕ~$n$ ਲਈ ਜੋੜਾ $\tuple{!B, !C}$ ਜੋੜੇ $\tuple{!B_n, !C_n}$ ਦੇ ਬਰਾਬਰ ਹੈ, ਇਸ ਲਈ $\Delta(\sigma.n) = (\Delta(\sigma) \cup
+        \{!B\})^*$ ਅਤੇ $\Delta(\sigma.n) \Proves !B$, ਪਰ $\Delta(\sigma.n) \Proves/
+        !C$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $\mSat{M(\Delta)}{!B}[\sigma.n]$ ਅਤੇ $\mSat/{M(\Delta)}{!C}[\sigma.n]$। ਕਿਉਂਕਿ $R\sigma(\sigma.n)$, ਇਸ ਲਈ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।
+
+        ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Delta(\sigma) \Proves !B \lif !C$, ਅਤੇ ਇਹ ਵੀ ਮੰਨ ਲਓ ਕਿ $R\sigma\sigma'$। ਕਿਉਂਕਿ $\Delta(\sigma) \subseteq
+        \Delta(\sigma')$, ਇਸ ਲਈ ਜੇਕਰ $\Delta(\sigma') \Proves
+        !B$, ਤਾਂ $\Delta(\sigma') \Proves !C$। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਹਰੇਕ ਦੁਨੀਆ $\sigma'$ ਲਈ, ਜੇਕਰ $R\sigma\sigma'$, ਤਾਂ ਜਾਂ ਤਾਂ $\Delta(\sigma') \Proves/ !B$ ਜਾਂ $\Delta(\sigma') \Proves
+        !C$। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜਦੋਂ ਵੀ $R\sigma\sigma'$, ਤਾਂ ਜਾਂ ਤਾਂ $\mSat/{M(\Delta)}{!B}[\sigma']$ ਜਾਂ $\mSat{M(\Delta)}{!C}[\sigma']$, ਭਾਵ $\mSat{M(\Delta)}{\indfrm}[\sigma]$।}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

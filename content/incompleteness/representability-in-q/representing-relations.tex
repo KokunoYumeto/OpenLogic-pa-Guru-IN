@@ -1,0 +1,46 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representing-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{req}{rel}
+
+\olsection{ਸੰਬੰਧਾਂ ਨੂੰ ਦਰਸਾਉਣਾ}
+
+ਆਓ ਦੱਸੀਏ ਕਿ ਕਿਸੇ \emph{ਸੰਬੰਧ} ਦਾ ਦਰਸਾਇਆ ਜਾ ਸਕਣਾ ਕੀ ਹੈ।
+
+\begin{defn}
+\ollabel{defn:representing-relations}
+ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ 'ਤੇ ਸੰਬੰਧ $R(x_0,\dots,x_k)$ {\em ਸਿਧਾਂਤ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ} (representable), ਜੇਕਰ ਅਜਿਹਾ ਇੱਕ ਫ਼ਾਰਮੂਲਾ $!A_R(x_0,\dots,x_k)$ ਹੋਵੇ ਕਿ ਜਦੋਂ ਵੀ $R(n_0,\dots,n_k)$ ਸੱਚ ਹੋਵੇ, ਤਾਂ $\Th{Q}$ ਵਾਕ $!A_R(\num{n_0},\dots,\num{n_k})$ ਕੱਢੇ, ਅਤੇ ਜਦੋਂ ਵੀ $R(n_0,\dots,n_k)$ ਝੂਠ ਹੋਵੇ, ਤਾਂ $\Th{Q}$ ਵਾਕ $\lnot !A_R(\num{n_0},
+\dots, \num{n_k})$ ਕੱਢੇ।
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:representing-rels}
+ਕੋਈ ਸੰਬੰਧ $\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਉਹ ਕੰਪਿਊਟੇਬਲ ਹੈ।
+\end{thm}
+
+\begin{proof}
+ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵਾਲੀ ਦਿਸ਼ਾ ਲਈ ਮੰਨ ਲਓ ਕਿ ਸੰਬੰਧ $R(x_0,\dots,x_k)$ ਨੂੰ ਫ਼ਾਰਮੂਲਾ $!A_R(x_0,\dots,x_k)$ ਦਰਸਾਉਂਦਾ ਹੈ। $R$ ਨੂੰ ਕੰਪਿਊਟ ਕਰਨ ਲਈ ਇਹ ਐਲਗੋਰਿਦਮ ਹੈ: ਇਨਪੁੱਟ $n_0$, \dots,~$n_k$ 'ਤੇ ਇੱਕੋ ਵੇਲੇ $!A_R(\num{n_0}, \dots, \num{n_k})$ ਦਾ ਨਿਗਮਨ ਅਤੇ $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$ ਦਾ ਨਿਗਮਨ ਲੱਭੋ। ਸਾਡੀ ਪਰਿਕਲਪਨਾ ਤੋਂ ਖੋਜ ਵਿੱਚ ਦੋਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਨਿਗਮਨ ਜ਼ਰੂਰ ਮਿਲੇਗਾ। ਜੇਕਰ ਪਹਿਲਾ ਮਿਲੇ, ਤਾਂ ਜਵਾਬ ``ਹਾਂ'' ਦਿਓ; ਨਹੀਂ ਤਾਂ ``ਨਾਂਹ''।
+
+ਦੂਜੀ ਦਿਸ਼ਾ ਵਿੱਚ ਮੰਨ ਲਓ ਕਿ $R(x_0, \dots, x_k)$ ਕੰਪਿਊਟੇਬਲ ਹੈ। ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਫਲਨ $\Char{R}(x_0, \dots, x_k)$ ਕੰਪਿਊਟੇਬਲ ਹੈ। \olref[int]{thm:representable-iff-comp} ਤੋਂ $\Char{R}$ ਨੂੰ ਇੱਕ ਫ਼ਾਰਮੂਲਾ ਦਰਸਾਉਂਦਾ ਹੈ; ਮੰਨ ਲਓ ਉਹ $!A_{\Char{R}}(x_0, \dots, x_k,
+y)$ ਹੈ। ਮੰਨ ਲਓ ਕਿ $!A_R(x_0, \dots, x_k)$ ਉਹ ਫ਼ਾਰਮੂਲਾ ਹੈ ਜੋ $!A_{\Char{R}}(x_0,
+\dots, x_k, \num{1})$ ਹੈ। ਫਿਰ ਕੋਈ ਵੀ $n_0$, \dots,~$n_k$ ਲਓ। ਜੇਕਰ $R(n_0,
+\dots, n_k)$ ਸੱਚ ਹੈ, ਤਾਂ $\Char{R}(n_0, \dots, n_k) = 1$। ਉਸ ਸਥਿਤੀ ਵਿੱਚ $\Th{Q}$ ਵਾਕ $!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k},
+\num{1})$ ਕੱਢਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ $\Th{Q}$ ਵਾਕ $!A_R(\num{n_0}, \dots,
+\num{n_k})$ ਕੱਢਦਾ ਹੈ। ਦੂਜੇ ਪਾਸੇ, ਜੇਕਰ $R(n_0, \dots, n_k)$ ਝੂਠ ਹੈ, ਤਾਂ $\Char{R}(n_0, \dots, n_k) = 0$। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ $\Th{Q}$ ਇਹ ਵਾਕ ਕੱਢਦਾ ਹੈ:
+\[
+\lforall[y][(!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, y) \lif y =
+  \num{0})].
+\]
+ਕਿਉਂਕਿ $\Th{Q}$ ਵਾਕ $\eq/[\num{0}][\num{1}]$ ਕੱਢਦਾ ਹੈ, ਇਸ ਲਈ $\Th{Q}$ ਵਾਕ $\lnot !A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$ ਕੱਢਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ ਉਹ $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$ ਵੀ ਕੱਢਦਾ ਹੈ।
+\end{proof}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਜੇਕਰ ਸੰਬੰਧ $R$ ਸਿਧਾਂਤ~$\Th{Q}$ ਵਿੱਚ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ, ਤਾਂ~$\Char{R}$ ਵੀ ਦਰਸਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+\end{prob}
+
+\end{document}

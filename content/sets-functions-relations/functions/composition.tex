@@ -1,0 +1,58 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sfr}{fun}{cmp}
+\olsection{ਫਲਨਾਂ ਦਾ ਸੰਯੋਜਨ}
+
+\begin{explain}
+\oliflabeldef{sfr:fun:inv:sec}{ਅਸੀਂ \olref[inv]{sec} ਵਿੱਚ ਦੇਖਿਆ ਸੀ ਕਿ !![obl]{bijection}~$f$ ਦਾ ਉਲਟ ਫਲਨ~$f^{-1}$ ਆਪ ਵੀ ਇੱਕ ਫਲਨ ਹੈ।
+ਫਲਨਾਂ 'ਤੇ ਇੱਕ ਹੋਰ ਸੰਕਿਰਿਆ ਸੰਯੋਜਨ ਹੈ: ਅਸੀਂ}{ਅਸੀਂ} ਦੋ ਫਲਨਾਂ, $f$ ਅਤੇ~$g$, ਦਾ ਸੰਯੋਜਨ ਕਰਕੇ ਨਵਾਂ ਫਲਨ ਬਣਾ ਸਕਦੇ ਹਾਂ, ਭਾਵ ਪਹਿਲਾਂ $f$ ਲਾਗੂ ਕਰਕੇ ਅਤੇ ਫਿਰ~$g$।
+ਸਪਸ਼ਟ ਹੈ ਕਿ ਇਹ ਤਾਂ ਹੀ ਹੋ ਸਕਦਾ ਹੈ ਜੇ ਵਿਸਥਾਰ ਅਤੇ ਪ੍ਰਾਂਤ ਦਾ ਮੇਲ ਹੋਵੇ, ਭਾਵ~$f$ ਦਾ ਵਿਸਥਾਰ~$g$ ਦੀ ਪ੍ਰਾਂਤ ਦਾ ਉਪ-ਸਮੂਹ ਹੋਵੇ।
+\oliflabeldef{sfr:rel:ops:sec}{ਫਲਨਾਂ 'ਤੇ ਇਹ ਸੰਕਿਰਿਆ \olref[rel][ops]{sec} ਵਿੱਚ ਸੰਬੰਧਾਂ ਨੂੰ ਅੱਗੇ-ਪਿੱਛੇ ਜੋੜਨ ਦੀ ਸੰਕਿਰਿਆ ਵਰਗੀ ਹੈ।}{}
+
+ਸੰਯੋਜਨ ਦਾ ਖ਼ਿਆਲ ਸਮਝਾਉਣ ਵਿੱਚ ਸ਼ਾਇਦ ਇੱਕ ਚਿੱਤਰ ਮਦਦ ਕਰੇ।
+\olref{fig:composition} ਵਿੱਚ ਅਸੀਂ ਦੋ ਫਲਨ $f \colon A \to B$ ਅਤੇ $g \colon B \to C$, ਅਤੇ ਉਹਨਾਂ ਦਾ ਸੰਯੋਜਨ~$(\comp{f}{g})$ ਦਿਖਾਉਂਦੇ ਹਾਂ।
+ਫਲਨ $(\comp{f}{g}) \colon A \to C$, ਸਮੂਹ~$A$ ਦੇ ਹਰੇਕ !![obl]{element} ਨੂੰ~$C$ ਦੇ ਇੱਕ !!{element} ਨਾਲ ਜੋੜਦਾ ਹੈ।
+ਸਮੂਹ $A$ ਦੇ ਕਿਸੇ !![obl]{element} ਨਾਲ~$C$ ਦਾ ਕਿਹੜਾ !!{element} ਜੋੜਨਾ ਹੈ, ਇਹ ਅਸੀਂ ਇਉਂ ਦੱਸਦੇ ਹਾਂ।
+ਜੇ ਇਨਪੁੱਟ $x \in
+A$ ਦਿੱਤਾ ਹੋਵੇ, ਤਾਂ ਪਹਿਲਾਂ~$x$ 'ਤੇ ਫਲਨ $f$ ਲਾਗੂ ਕਰੋ।
+ਇਸ ਤੋਂ ਇੱਕ ਮੁੱਲ $f(x)
+= y \in B$ ਮਿਲੇਗਾ।
+ਫਿਰ~$y$ 'ਤੇ ਫਲਨ $g$ ਲਾਗੂ ਕਰੋ, ਜਿਸ ਤੋਂ ਮੁੱਲ $g(f(x)) = g(y) = z \in C$ ਮਿਲੇਗਾ।
+\begin{figure}
+  \olasset[2\olphotowidth]{assets/diagrams/composition.tikz}
+  \caption{ਦੋ ਫਲਨਾਂ $f$ ਅਤੇ~$g$ ਦਾ ਸੰਯੋਜਨ $g \circ f$।}
+  \ollabel{fig:composition}
+\end{figure}
+\end{explain}
+
+\begin{defn}[ਸੰਯੋਜਨ]
+ਮੰਨ ਲਓ ਕਿ $f\colon A \to B$ ਅਤੇ $g\colon B \to C$ ਫਲਨ ਹਨ।
+ਫਲਨ $f$ ਦਾ~$g$ ਨਾਲ \emph{ਸੰਯੋਜਨ} (composition) ਫਲਨ $\comp{f}{g} \colon A \to C$ ਹੈ, ਜਿੱਥੇ $(\comp{f}{g})(x) = g(f(x))$।
+\end{defn}
+
+\begin{ex}
+ਫਲਨ $f(x) = x + 1$ ਅਤੇ $g(x) = 2x$ ਦੇਖੋ।
+ਕਿਉਂਕਿ $(\comp{f}{g})(x) = g(f(x))$, ਇਸ ਲਈ ਹਰੇਕ ਇਨਪੁੱਟ~$x$ ਵਾਸਤੇ ਪਹਿਲਾਂ ਉਸ ਤੋਂ ਠੀਕ ਅਗਲੀ ਸੰਖਿਆ ਲਓ, ਫਿਰ ਨਤੀਜੇ ਨੂੰ ਦੋ ਨਾਲ ਗੁਣਾ ਕਰੋ।
+ਸੋ ਉਹਨਾਂ ਦਾ ਸੰਯੋਜਨ $(\comp{f}{g})(x) = 2(x+1)$ ਹੈ।
+\end{ex}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਜੇਕਰ ਫਲਨ $f \colon A \to B$ ਅਤੇ $g \colon B \to C$ ਦੋਵੇਂ !!{injective}s ਹਨ, ਤਾਂ $\comp{f}{g}\colon A \to C$ !!{injective} ਹੈ।
+\end{prob}
+
+\begin{prob}
+ਦਿਖਾਓ ਕਿ ਜੇਕਰ ਫਲਨ $f \colon A \to B$ ਅਤੇ $g \colon B \to C$ ਦੋਵੇਂ !!{surjective}s ਹਨ, ਤਾਂ $\comp{f}{g}\colon A \to C$ !!{surjective} ਹੈ।
+\end{prob}
+
+\begin{prob}
+ਮੰਨ ਲਓ ਕਿ $f \colon A \to B$ ਅਤੇ $g \colon B \to C$।
+ਦਿਖਾਓ ਕਿ $\comp{f}{g}$ ਦਾ ਆਲੇਖ $R_f \mid R_g$ ਹੈ।
+\end{prob}
+
+\end{document}

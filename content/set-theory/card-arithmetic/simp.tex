@@ -1,0 +1,114 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{sth}{card-arithmetic}{simp}
+
+\olsection{ਜੋੜ ਅਤੇ ਗੁਣੇ ਨੂੰ ਸੌਖਾ ਕਰਨਾ}
+
+ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਅਨੰਤ ਤੋਂ ਅੱਗੇ ਦੇ ਆਕਾਰ-ਸੂਚਕਾਂ ਦਾ ਜੋੜ ਅਤੇ ਗੁਣਾ \emph{ਹੱਦੋਂ ਵੱਧ} ਸੌਖੇ ਹਨ। ਗੱਲ ਇਹ ਹੈ ਕਿ ਆਕਾਰ-ਸੂਚਕ (ਕੁਝ ਖ਼ਾਸ) ਕ੍ਰਮ-ਸੂਚਕ ਹਨ, ਇਸ ਲਈ ਉਹ ਸੁਚੱਜੇ ਕ੍ਰਮ ਵਾਲੇ ਹਨ, ਅਤੇ ਇਸ ਕਰਕੇ ਅਸੀਂ ਉਹਨਾਂ ਨਾਲ ਇੱਕ ਖ਼ਾਸ ਢੰਗ ਨਾਲ ਕੰਮ ਕਰ ਸਕਦੇ ਹਾਂ। ਪਰ ਇਹ ਦਿਖਾਉਣਾ ਓਨਾ ਸੌਖਾ \emph{ਨਹੀਂ} ਹੈ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਸਾਨੂੰ ਇੱਕ ਅਜਿਹੀ ਪਰਿਭਾਸ਼ਾ ਚਾਹੀਦੀ ਹੈ ਜਿਸ ਵਿੱਚ ਥੋੜ੍ਹੀ ਤਰਕੀਬ ਲੱਗੇਗੀ:
+
+\begin{defn}
+ਅਸੀਂ ਕ੍ਰਮ-ਸੂਚਕਾਂ ਦੇ ਜੋੜਿਆਂ ਉੱਤੇ \emph{ਕੈਨੋਨੀਕਲ ਕ੍ਰਮ} (canonical ordering) $\canonord$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਇੰਝ ਦਿੰਦੇ ਹਾਂ। $\tuple{\alpha_1, \alpha_2} \canonord
+\tuple{\beta_1, \beta_2}$ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਗੱਲ ਸੱਚ ਹੈ:
+\begin{enumerate}
+	\item $\max(\alpha_1, \alpha_2) < \max(\beta_1, \beta_2)$; ਜਾਂ
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ ਅਤੇ
+	$\alpha_1 < \beta_1$; ਜਾਂ
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ ਅਤੇ
+	$\alpha_1 = \beta_1$ ਅਤੇ $\alpha_2 < \beta_2$।
+\end{enumerate}
+\end{defn}
+
+\begin{lem}
+ਕਿਸੇ ਵੀ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ $\tuple{\alpha \times \alpha, \canonord}$ ਇੱਕ ਸੁਚੱਜਾ ਕ੍ਰਮ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਸਪਸ਼ਟ ਹੈ ਕਿ $\alpha \times \alpha$ ਉੱਤੇ $\canonord$ ਕਨੈਕਟਡ ਹੈ। ਕਾਰਨ ਇਹ ਹੈ: ਮੰਨ ਲਓ ਕਿ ਨਾ ਤਾਂ ਜੋੜਾ $\tuple{\alpha_1, \alpha_2}$ ਅਤੇ ਨਾ ਹੀ ਜੋੜਾ $\tuple{\beta_1,
+\beta_2}$, $\canonord$ ਮੁਤਾਬਕ ਦੂਜੇ ਤੋਂ ਛੋਟਾ ਹੈ। ਫਿਰ $\max(\alpha_1,
+\alpha_2) = \max(\beta_1, \beta_2)$ ਅਤੇ $\alpha_1 = \beta_1$ ਅਤੇ $\alpha_2 = \beta_2$, ਇਸ ਲਈ $\tuple{\alpha_1, \alpha_2} =
+\tuple{\beta_1,  \beta_2}$।
+
+ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਕ੍ਰਮ ਸੁਚੱਜਾ ਹੈ, ਕੋਈ ਗ਼ੈਰ-ਖਾਲੀ ਉਪ-ਸਮੂਹ $X \subseteq \alpha\times\alpha$ ਲਓ। ਕਿਉਂਕਿ $\alpha$ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ, ਇਸ ਲਈ ਕੋਈ $\delta$ ਹੈ ਜੋ $\Setabs{\max(\gamma_1, \gamma_2)}{\tuple{\gamma_1,
+\gamma_2} \in X}$ ਦਾ ਸਭ ਤੋਂ ਛੋਟਾ ਮੈਂਬਰ ਹੈ। ਹੁਣ $\Setabs{\tuple{\gamma_1,\gamma_2} \in X}{\max(\gamma_1, \gamma_2) =
+\delta}$ ਵਿੱਚੋਂ ਸਿਰਫ਼ ਉਹ ਜੋੜੇ ਲਓ ਜਿਹਨਾਂ ਦਾ ਪਹਿਲਾ ਨਿਰਦੇਸ਼ ਅੰਕ ਸਭ ਤੋਂ ਛੋਟਾ ਹੈ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਜਿਸ ਜੋੜੇ ਦਾ ਦੂਜਾ ਨਿਰਦੇਸ਼ ਅੰਕ ਸਭ ਤੋਂ ਛੋਟਾ ਹੈ, ਉਹੀ $\canonord$ ਮੁਤਾਬਕ $X$ ਦਾ ਸਭ ਤੋਂ ਛੋਟਾ ਤੱਤ ਹੈ।
+\end{proof}
+\noindent
+ਹੁਣ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ, ਸੌਖੀ ਗੱਲ:
+
+\begin{prop}\ollabel{simplecardproduct}
+ਜੇਕਰ $\cardeq{\alpha}{\beta}$, ਤਾਂ $\cardeq{\alpha \times \alpha}{\beta
+\times \beta}$।
+\end{prop}
+
+\begin{proof}
+ਬੱਸ ਫਲਨ $f \colon \alpha \to \beta$ ਤੋਂ ਇਹ ਫਲਨ ਬਣਾਓ: $\tuple{\gamma_1,
+\gamma_2} \mapsto \tuple{f(\gamma_1), f(\gamma_2)}$।
+\end{proof}
+\noindent
+ਹੁਣ ਇੱਕ ਅਹਿਮ ਲੈਮਾ ਸਿੱਧ ਕਰਨ ਲਈ ਅਸੀਂ ਇਹ ਸਾਰਾ ਕੁਝ ਵਰਤਾਂਗੇ:
+\begin{lem}\ollabel{alphatimesalpha}
+ਕਿਸੇ ਵੀ ਅਨੰਤ ਕ੍ਰਮ-ਸੂਚਕ $\alpha$ ਲਈ $\cardeq{\alpha}{\alpha \times \alpha}$।
+\end{lem}
+
+\begin{proof}
+ਅਸੀਂ ਉਲਟਾ ਮੰਨ ਕੇ ਚੱਲਦੇ ਹਾਂ: ਮੰਨ ਲਓ ਕਿ $\alpha$ ਸਭ ਤੋਂ ਛੋਟਾ ਅਨੰਤ ਕ੍ਰਮ-ਸੂਚਕ ਹੈ ਜਿਸ ਲਈ ਇਹ ਗੱਲ ਝੂਠ ਹੈ। \olref[sfr][siz][zigzag]{natsquaredenumerable} ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ $\cardeq{\omega}{\omega\times\omega}$, ਇਸ ਲਈ $\omega \in \alpha$। ਇੰਨਾ ਹੀ ਨਹੀਂ, $\alpha$ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ। ਇਸ ਲਈ ਵੀ ਉਲਟਾ ਮੰਨ ਲਓ ਕਿ ਇਹ ਆਕਾਰ-ਸੂਚਕ ਨਹੀਂ ਹੈ; ਫਿਰ $\card{\alpha} \in \alpha$। ਸੋ, ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $\cardeq{\card{\alpha}}{\card{\alpha} \times \card{\alpha}}$, ਅਤੇ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\cardeq{\card{\alpha}}{\alpha}$। ਇਸ ਲਈ \olref{simplecardproduct} ਤੋਂ $\cardeq{\alpha}{\alpha\times\alpha}$।
+
+ਹੁਣ ਹਰੇਕ ਜੋੜੇ $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$ ਲਈ ਸ਼ੁਰੂ ਦਾ ਇਹ ਹਿੱਸਾ ਦੇਖੋ:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+ਮੰਨ ਲਓ ਕਿ $\gamma = \max(\gamma_1, \gamma_2)$, ਅਤੇ ਧਿਆਨ ਦਿਓ ਕਿ $\tuple{\gamma_1, \gamma_2} \canonord \tuple{\gamma+1, \gamma + 1}$। ਸੋ, ਜਦੋਂ $\gamma$ ਅਨੰਤ ਹੋਵੇ, ਤਾਂ ਦੇਖੋ:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) & 
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{, \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} ਅਤੇ \olref{simplecardproduct} ਤੋਂ}\\
+	&\approx \gamma \text{, ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ}\\
+	& \prec \alpha\text{, ਕਿਉਂਕਿ $\alpha$ ਇੱਕ ਆਕਾਰ-ਸੂਚਕ ਹੈ।}
+\end{align*}
+ਸੋ $\ordtype{\alpha\times \alpha, \canonord} \leq \alpha$, ਅਤੇ ਇਸ ਲਈ $\cardle{\alpha \times \alpha}{\alpha}$। ਸਪਸ਼ਟ ਹੈ ਕਿ $\cardle{\alpha}{\alpha \times \alpha}$, ਇਸ ਲਈ ਨਤੀਜਾ ਸ਼੍ਰੋਡਰ–ਬਰਨਸਟਾਈਨ ਤੋਂ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+ਅਖ਼ੀਰ ਅਸੀਂ ਉਸ ਨਤੀਜੇ ਤੱਕ ਆ ਗਏ ਹਾਂ ਜੋ ਗੱਲ ਸੌਖੀ ਕਰ ਦਿੰਦਾ ਹੈ:
+
+\begin{thm}\ollabel{cardplustimesmax}
+ਜੇਕਰ $\cardfont{a}, \cardfont{b}$ ਦੋ ਆਕਾਰ-ਸੂਚਕ ਹਨ, ਦੋਵੇਂ~$0$ ਤੋਂ ਵੱਖਰੇ ਹਨ ਅਤੇ ਇਹਨਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਅਨੰਤ ਹੈ, ਤਾਂ:
+\[
+	\cardfont{a}
+\cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
+\text{max}(\cardfont{a}, \cardfont{b}).
+\]
+\end{thm}
+
+\begin{proof}
+ਇੱਕ ਸਥਿਤੀ ਦੇਖਣੀ ਕਾਫ਼ੀ ਹੈ, ਕਿਉਂਕਿ ਦੂਜੀ ਵਿੱਚ ਬੱਸ ਨਾਂ ਬਦਲਣਗੇ: ਮੰਨ ਲਓ ਕਿ $\cardfont{a} = \max(\cardfont{a},
+\cardfont{b})$। ਫਿਰ $\cardfont{a}$ ਅਨੰਤ ਹੈ ਅਤੇ $1 \leq \cardfont{b}
+\leq \cardfont{a}$। ਸੋ \olref[opps]{cardopsmonotone} ਅਤੇ \olref{alphatimesalpha} ਤੋਂ:
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
+\end{proof}\noindent ਇਸੇ ਤਰ੍ਹਾਂ, ਜੇਕਰ $\cardfont{a}$ ਅਨੰਤ ਹੈ, ਤਾਂ $\leq\cardfont{a}$ ਆਕਾਰ ਵਾਲੇ ਸਮੂਹਾਂ ਦੀ $\cardfont{a}$ ਆਕਾਰ ਦੀ ਸੰਘ ਦਾ ਆਕਾਰ $\leq\cardfont{a}$ ਹੈ:
+
+\begin{prop}\ollabel{kappaunionkappasize}
+ਮੰਨ ਲਓ ਕਿ $\cardfont{a}$ ਇੱਕ ਅਨੰਤ ਆਕਾਰ-ਸੂਚਕ ਹੈ। ਹਰੇਕ ਕ੍ਰਮ-ਸੂਚਕ $\beta
+\in \cardfont{a}$ ਲਈ ਇੱਕ ਸਮੂਹ $X_\beta$ ਲਓ ਜਿਸ ਲਈ $\card{X_\beta} \leq
+\cardfont{a}$। ਤਾਂ $\card{\bigcup_{\beta \in \cardfont{a}} X_\beta}
+\leq \cardfont{a}$।
+\end{prop}
+
+\begin{proof}
+ਹਰੇਕ $\beta \in \cardfont{a}$ ਲਈ ਇੱਕ !!{injection} $f_\beta \colon
+X_\beta \to \cardfont{a}$ ਤੈਅ ਕਰੋ।\footnote{ਇਹ ਕਿਵੇਂ ``ਤੈਅ'' ਕਰਦੇ ਹਾਂ? \olref[sth][choice][countablechoice]{sec} ਦੇਖੋ।} ਹੁਣ !![obl]{injection} $g \colon
+\bigcup_{\beta \in \cardfont{a}} X_\beta \to \cardfont{a} \times
+\cardfont{a}$ ਦੀ ਪਰਿਭਾਸ਼ਾ $g(v) = \tuple{\beta, f_\beta(v)}$ ਹੈ। ਇੱਥੇ $v \in
+X_\beta$, ਅਤੇ ਹਰੇਕ $\gamma \in \beta$ ਲਈ $v \notin X_\gamma$। ਹੁਣ \olref{cardplustimesmax} ਤੋਂ $\bigcup_{\beta \in \cardfont{a}} X_\beta \preceq \cardfont{a} \times
+\cardfont{a} \approx \cardfont{a}$।
+\end{proof}
+
+\end{document}

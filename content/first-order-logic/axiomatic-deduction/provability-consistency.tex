@@ -1,0 +1,84 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[pa]{fol}{axd}{prv}}
+      {\olfileid[pa]{pl}{axd}{prv}}
+
+\olsection{\usetoken{S}{derivability} ਅਤੇ ਅਵਿਰੋਧੀ ਹੋਣਾ}
+
+ਹੁਣ ਅਸੀਂ !![obl]{derivability} ਦੇ ਸੰਬੰਧ ਦੇ ਕਈ ਗੁਣ ਸਿੱਧ ਕਰਾਂਗੇ। ਆਪਣੇ ਆਪ ਵਿੱਚ ਵੀ ਇਹ ਗੁਣ ਦਿਲਚਸਪ ਹਨ, ਪਰ ਇਹਨਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਪੂਰਨਤਾ ਦੀ ਥਿਊਰਮ ਦੇ ਸਬੂਤ ਵਿੱਚ ਕੰਮ ਆਵੇਗਾ।
+
+\begin{prop}\ollabel{prop:provability-contr}
+  ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\Gamma \cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  ਜੇਕਰ $\Gamma \cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਤਾਂ $\Gamma \cup \{!A\}
+  \Proves \lfalse$। \olref[ptn]{prop:reflexivity} ਤੋਂ ਹਰੇਕ $!B \in \Gamma$ ਲਈ $\Gamma \Proves
+  !B$। ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ, $\Gamma \Proves !A$ ਵੀ ਹੈ। ਇਸ ਲਈ ਹਰੇਕ $!B \in \Gamma \cup
+  \{!A\}$ ਲਈ $\Gamma \Proves !B$। \olref[ptn]{prop:transitivity} ਤੋਂ $\Gamma \Proves
+  \lfalse$, ਭਾਵ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਪਹਿਲਾਂ ਮੰਨ ਲਓ $\Gamma \Proves !A$। ਫਿਰ \olref[ptn]{prop:monotonicity} ਤੋਂ $\Gamma \cup \{\lnot !A\}
+\Proves !A$। \olref[ptn]{prop:reflexivity} ਤੋਂ $\Gamma \cup \{\lnot
+!A\} \Proves \lnot !A$। \olref[prp]{ax:lnot2} ਤੋਂ ਸਾਨੂੰ $\Proves \lnot !A \lif (!A \lif \lfalse)$ ਵੀ ਮਿਲਦਾ ਹੈ। ਸੋ \olref[ded]{prop:mp} ਨੂੰ ਦੋ ਵਾਰ ਵਰਤਣ ਨਾਲ $\Gamma \cup \{\lnot
+!A\} \Proves \lfalse$ ਮਿਲਦਾ ਹੈ।
+
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ $\Gamma \cup \{\lnot !A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ, ਭਾਵ $\Gamma
+\cup \{\lnot !A\} \Proves \lfalse$। ਨਿਗਮਨ ਦੀ ਥਿਊਰਮ ਤੋਂ $\Gamma
+\Proves \lnot !A \lif \lfalse$। \olref[prp]{ax:lfalse2} ਤੋਂ $\Gamma \Proves (\lnot !A \lif
+\lfalse) \lif \lnot\lnot !A$, ਸੋ \olref[ded]{prop:mp} ਤੋਂ $\Gamma
+\Proves \lnot\lnot !A$। ਕਿਉਂਕਿ $\Gamma \Proves
+\lnot\lnot !A \lif !A$ ਹੈ (\olref[prp]{ax:dne}), ਇਸ ਲਈ \olref[ded]{prop:mp} ਮੁੜ ਵਰਤਣ ਨਾਲ $\Gamma
+\Proves !A$ ਮਿਲਦਾ ਹੈ।
+\end{proof}
+
+\begin{prob}
+ਸਿੱਧ ਕਰੋ ਕਿ $\Gamma \Proves \lnot !A$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Gamma \cup \{!A\}$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  ਜੇਕਰ $\Gamma \Proves !A$ ਅਤੇ $\lnot !A \in \Gamma$, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+  \olref[prp]{ax:lnot2} ਤੋਂ $\Gamma \Proves \lnot !A \lif (!A \lif \lfalse)$।
+  \olref[ded]{prop:mp} ਨੂੰ ਦੋ ਵਾਰ ਵਰਤਣ ਨਾਲ $\Gamma \Proves \lfalse$।
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  ਜੇਕਰ $\Gamma \cup \{!A\}$ ਅਤੇ $\Gamma \cup \{\lnot !A\}$ ਦੋਵੇਂ ਸਵੈ-ਵਿਰੋਧੀ ਹਨ, ਤਾਂ $\Gamma$ ਸਵੈ-ਵਿਰੋਧੀ ਹੈ।
+\end{prop}
+
+\begin{proof}
+ਇਸਦਾ ਸਬੂਤ ਤੁਸੀਂ ਆਪ ਦਿਓ।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  \olref[fol][axd][prv]{prop:provability-exhaustive} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  \olref[pl][axd][prv]{prop:provability-exhaustive} ਸਿੱਧ ਕਰੋ।
+\end{prob}
+\tagendprob
+
+
+\end{document}

@@ -1,0 +1,28 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: canonical-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{com}{cmd}
+
+\olsection{ਕੈਨੋਨੀਕਲ ਮਾਡਲ}
+
+ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀ ਪ੍ਰਣਾਲੀ~$\Sigma$ ਦਾ \emph{ਕੈਨੋਨੀਕਲ ਮਾਡਲ} (canonical model) ਇੱਕ ਖ਼ਾਸ ਮਾਡਲ~$\mModel{M^\Sigma}$ ਹੈ ਜਿਸਦੀਆਂ ਦੁਨੀਆਵਾਂ ਸਾਰੇ ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਸਮੂਹ ਹਨ। ਇਸ ਮਾਡਲ ਦੇ ਪਹੁੰਚ ਦੇ ਸੰਬੰਧ~$R^\Sigma$ ਅਤੇ ਮੁੱਲ-ਵੰਡ $V^\Sigma$ ਦੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਅਜਿਹੀਆਂ ਹਨ ਕਿ ਦੁਨੀਆ~$\Delta$ ਵਿੱਚ ਸੱਚੇ !!{formula}s ਬਿਲਕੁਲ ਉਹੀ !!{formula}s ਹਨ ਜੋ ਮਿਲ ਕੇ~$\Delta$ ਬਣਾਉਂਦੇ ਹਨ।
+
+\begin{defn}
+  ਮੰਨ ਲਓ ਕਿ $\Sigma$ ਇੱਕ ਨਾਰਮਲ ਮੋਡੈਲਿਟੀ ਤਰਕ ਹੈ। $\Sigma$ ਦਾ \emph{ਕੈਨੋਨੀਕਲ ਮਾਡਲ} $\mModel{M}^\Sigma = \tuple{W^\Sigma, R^\Sigma,
+    V^\Sigma}$ ਹੈ। ਇੱਥੇ:
+  \begin{enumerate}
+  \item $W^\Sigma = \Setabs{ \Delta }{\Delta \text{
+      ਪੂਰਨ $\Sigma$-ਅਵਿਰੋਧੀ ਹੈ} }$।
+  \item ਸ਼ਰਤ $R^\Sigma \Delta\Delta'$ ਲਾਗੂ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ \iftag{prvBox}{$\Box^{-1}\Delta \subseteq
+      \Delta'$}{$\Diamond\Delta' \subseteq \Delta$} ਹੈ।
+  \item $V^\Sigma(p) = \Setabs{\Delta}{p \in \Delta}$।
+  \end{enumerate}
+\end{defn}
+
+
+\end{document}

@@ -1,0 +1,30 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{prf}{snd}
+
+\olsection{ਭਰੋਸੇਯੋਗਤਾ}
+
+ਜੇਕਰ ਕਿਸੇ !!{derivation} ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਜੋ ਵੀ ਕੱਢਿਆ ਜਾ ਸਕਦਾ ਹੈ ਉਹ ਵੈਧ ਹੋਵੇ, ਤਾਂ ਉਸ ਪ੍ਰਣਾਲੀ ਨੂੰ ਭਰੋਸੇਯੋਗ (sound) ਕਹਿੰਦੇ ਹਨ। ਜਦੋਂ ਅਸੀਂ ਮੋਡੈਲਿਟੀ ਤਰਕ ਦੀਆਂ ਪ੍ਰਣਾਲੀਆਂ ਨੂੰ ਦੇਖਦੇ ਹਾਂ, ਭਾਵ ਅਜਿਹੇ !!{derivation}s ਜਿਹਨਾਂ ਵਿੱਚ \Ax{K} ਤੋਂ ਇਲਾਵਾ !![obl]{formula}s $!A_1$, \dots,~$!A_n$ ਦੇ ਨਮੂਨੇ ਵੀ ਵਰਤ ਸਕਦੇ ਹਾਂ, ਤਾਂ ਸਾਡੀ ਮੰਗ ਇਹ ਹੈ: ਜੋ ਵੀ ਫ਼ਾਰਮੂਲਾ !!{derivable} ਹੋਵੇ, ਉਹ ਅਜਿਹੇ ਹਰੇਕ ਮਾਡਲ ਵਿੱਚ ਸੱਚ ਹੋਵੇ ਜਿਸ ਵਿੱਚ $!A_1$, \dots, $!A_n$ ਸਾਰੇ ਸੱਚ ਹਨ।
+
+\begin{thm}[ਭਰੋਸੇਯੋਗਤਾ ਦੀ ਥਿਊਰਮ]\ollabel{thm:soundness}
+  ਜੇਕਰ ਫ਼ਾਰਮੂਲਿਆਂ $!A_1$, \dots, $!A_n$ ਵਿੱਚੋਂ ਹਰੇਕ ਦਾ ਹਰੇਕ ਨਮੂਨਾ ਆਪਣੀ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਵੈਧ ਹੈ, ਜਿੱਥੇ ਮਾਡਲਾਂ ਦੀਆਂ ਇਹ ਸ਼੍ਰੇਣੀਆਂ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $\mClass{C}_1$, \dots, $\mClass{C}_n$ ਹਨ, ਤਾਂ $\Log{K}!A_1\dots !A_n
+  \Proves !B$ ਤੋਂ ਇਹ ਨਿਕਲਦਾ ਹੈ ਕਿ $!B$ ਮਾਡਲਾਂ ਦੀ ਸ਼੍ਰੇਣੀ $\mClass{C}_1 \cap \dots \cap \mClass{C}_n$ ਵਿੱਚ ਵੈਧ ਹੈ।
+\end{thm}
+
+\begin{proof}
+  ਨਿਗਮਨਾਂ ਦੀ ਲੰਬਾਈ 'ਤੇ ਆਗਮਨ ਨਾਲ। ਗੱਲ ਛੋਟੀ ਰੱਖਣ ਲਈ $\mClass{C} =
+  \mClass{C}_1 \cap \dots \cap \mClass{C}_n$ ਲਿਖਦੇ ਹਾਂ।
+  \begin{enumerate}
+  \item ਪਹਿਲਾ ਕਦਮ: ਜੇਕਰ $!B$ ਦਾ ਨਿਗਮਨ ਲੰਬਾਈ~$1$ ਦਾ ਹੈ, ਤਾਂ $!B$ ਜਾਂ ਤਾਂ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ ਹੈ, ਜਾਂ~\Ax{K} ਦਾ ਨਮੂਨਾ ਹੈ,\iftag{prvDiamond}{ ਜਾਂ~\Dual{} ਦਾ ਨਮੂਨਾ ਹੈ,}{} ਜਾਂ $!A_1$, \dots,~$!A_n$ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਦਾ ਨਮੂਨਾ ਹੈ। ਪਹਿਲੀ ਸਥਿਤੀ ਵਿੱਚ $!B$, $\mClass{C}$ ਵਿੱਚ ਵੈਧ ਹੈ, ਕਿਉਂਕਿ \olref[syn][tau]{prop:valid-taut} ਤੋਂ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲਿਆਂ ਦੇ ਨਮੂਨੇ ਮਾਡਲਾਂ ਦੀ \emph{ਕਿਸੇ ਵੀ} ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਵੈਧ ਹਨ। ਦੂਜੀ ਸਥਿਤੀ ਵਿੱਚ ਇਸੇ ਤਰ੍ਹਾਂ \olref[syn][sch]{prop:Kvalid}\iftag{prvDiamond}{ ਅਤੇ \olref[syn][sch]{prop:Dual-valid}}{} ਤੋਂ ਇਹ ਗੱਲ ਮਿਲਦੀ ਹੈ। ਅਖ਼ੀਰ, ਤੀਜੀ ਸਥਿਤੀ ਵਿੱਚ $!B$, $\mClass{C}_i$ ਵਿੱਚ ਵੈਧ ਹੈ ਅਤੇ $\mClass{C} \subseteq
+    \mClass{C}_i$ ਹੈ, ਇਸ ਲਈ \olref[syn][val]{prop:subset-class} ਤੋਂ $!B$, $\mClass{C}$ ਵਿੱਚ ਵੀ ਵੈਧ ਹੈ।
+  \item ਆਗਮਨ ਕਦਮ: ਮੰਨ ਲਓ ਕਿ $!B$ ਦਾ ਨਿਗਮਨ ਲੰਬਾਈ $k>1$ ਦਾ ਹੈ। ਜੇਕਰ $!B$ ਸਦਾ-ਸੱਚ ਫ਼ਾਰਮੂਲੇ ਦਾ ਨਮੂਨਾ ਹੈ ਜਾਂ $!A_1$, \dots, $!A_n$ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਦਾ ਨਮੂਨਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਪਿਛਲੇ ਕਦਮ ਵਾਂਗ ਹੀ ਚੱਲਦੇ ਹਾਂ। ਸੋ ਮੰਨ ਲਓ ਕਿ $!B$ ਪਿਛਲੇ !![obl]{formula}s $!C \lif !B$ ਅਤੇ $!C$ ਤੋਂ \MP{} ਵਰਤਣ ਨਾਲ ਮਿਲਦਾ ਹੈ। ਤਾਂ $!C \lif !B$ ਅਤੇ $!C$ ਦੋਹਾਂ ਦੇ $<k$ ਲੰਬਾਈ ਵਾਲੇ ਨਿਗਮਨ ਹਨ ਅਤੇ ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ ਦੋਵੇਂ ਸ਼੍ਰੇਣੀ~$\mClass{C}$ ਵਿੱਚ ਵੈਧ ਹਨ। \olref[syn][sch]{prop:soundMP} ਤੋਂ $!B$ ਵੀ $\mClass{C}$ ਵਿੱਚ ਵੈਧ ਹੈ। ਅਖ਼ੀਰ, ਮੰਨ ਲਓ ਕਿ $!B$ ਫ਼ਾਰਮੂਲੇ $!C$ ਤੋਂ \Nec{} ਵਰਤਣ ਨਾਲ ਮਿਲਦਾ ਹੈ (ਇਸ ਲਈ $!B = \Box!C$)। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਤੋਂ $!C$, $\mClass{C}$ ਵਿੱਚ ਵੈਧ ਹੈ ਅਤੇ \olref[syn][val]{prop:Nec-rule} ਤੋਂ~$!B$ ਵੀ ਵੈਧ ਹੈ।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

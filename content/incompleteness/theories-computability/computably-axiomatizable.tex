@@ -1,0 +1,25 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: computably-axiomatizable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{inc}{tcp}{cax}
+
+\olsection{\printtoken{P}{axiomatizable} ਸਿਧਾਂਤ}
+
+ਕਿਸੇ ਸਿਧਾਂਤ $\Th{T}$ ਨੂੰ ਅਸੀਂ \emph{!!{axiomatizable}} (axiomatizable) ਕਹਿੰਦੇ ਹਾਂ ਜੇ ਉਸਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕੰਪਿਊਟੇਬਲ ਸਮੂਹ~$A$ ਹੋਵੇ। (ਇਹ ਕਹਿਣ ਦਾ ਕਿ $A$ ਸਿਧਾਂਤ $\Th{T}$ ਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਦਾ ਸਮੂਹ ਹੈ, ਮਤਲਬ ਹੈ ਕਿ $T = \Setabs{!A}{A \Proves !A}$।) ਪ੍ਰਾਕ੍ਰਿਤਿਕ ਸੰਖਿਆਵਾਂ ਲਈ ਸਵੈ-ਸਿੱਧ ਦੇਣ ਦੇ ਕਿਸੇ ਵੀ ``ਵਾਜਬ'' ਤਰੀਕੇ ਵਿੱਚ ਇਹ ਗੁਣ ਹੋਵੇਗਾ। ਖ਼ਾਸ ਕਰਕੇ, ਹਰੇਕ ਸਿਧਾਂਤ ਜਿਸਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਦਾ ਇੱਕ ਸੀਮਿਤ ਸਮੂਹ ਹੈ, !!{axiomatizable} ਹੈ।
+
+\begin{lem}
+ਮੰਨ ਲਓ ਕਿ $\Th{T}$ ਇੱਕ !!{axiomatizable} ਸਿਧਾਂਤ ਹੈ। ਤਾਂ $\Th{T}$ ਇੱਕ !!{computably enumerable} ਸਮੂਹ ਹੈ।
+\end{lem}
+
+\begin{proof}
+ਮੰਨ ਲਓ ਕਿ $A$ ਸਿਧਾਂਤ $\Th{T}$ ਦੇ ਸਵੈ-ਸਿੱਧਾਂ ਦਾ ਇੱਕ ਕੰਪਿਊਟੇਬਲ ਸਮੂਹ ਹੈ। ਇਹ ਪਤਾ ਕਰਨ ਲਈ ਕਿ $!A \in T$ ਹੈ ਜਾਂ ਨਹੀਂ, ਬੱਸ ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ ਵਾਕ $!A$ ਦਾ ਇੱਕ !!{derivation} ਲੱਭੋ।
+
+ਇਹੀ ਗੱਲ ਥੋੜ੍ਹੇ ਹੋਰ ਢੰਗ ਨਾਲ ਕਹੀਏ। ਵਾਕ $!A$ ਸਿਧਾਂਤ $\Th{T}$ ਵਿੱਚ ਹੈ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਦੋਵੇਂ ਚੀਜ਼ਾਂ ਹੋਣ: ਸਮੂਹ $A$ ਵਿਚਲੇ ਸਵੈ-ਸਿੱਧਾਂ ਦੀ ਇੱਕ ਸੀਮਿਤ ਸੂਚੀ $!B_1$, \dots, $!B_k$, ਅਤੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ $(!B_1 \land \dots \land !B_k) \lif !A$ ਦਾ ਇੱਕ !!{derivation}। ਪਰ ਸਾਨੂੰ ਪਹਿਲਾਂ ਹੀ ਪਤਾ ਹੈ ਕਿ ਜਿਹੜੇ ਵੀ ਸਮੂਹ ਦੀ ਪਰਿਭਾਸ਼ਾ ``ਅਜਿਹਾ \dots{} ਹੈ ਕਿ \dots'' ਦੀ ਸ਼ਕਲ ਵਿੱਚ ਦਿੱਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਉਹ ਇੱਕ !!{c.e.} ਸਮੂਹ ਹੈ, ਬਸ਼ਰਤੇ ਕਿ ਦੂਜਾ ``\dots'' ਕੰਪਿਊਟੇਬਲ ਹੋਵੇ।
+\end{proof}
+
+\end{document}

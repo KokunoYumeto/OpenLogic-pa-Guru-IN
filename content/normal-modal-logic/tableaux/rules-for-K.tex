@@ -1,0 +1,275 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{nml}{tab}{rul}
+
+\olsection{\Ax{K} ਲਈ ਨਿਯਮ}
+
+ਕਥਨ-ਤਰਕ ਦੇ ਆਮ ਸੰਯੋਜਕਾਂ ਲਈ ਨਿਯਮ ਉਹੀ ਹਨ ਜੋ ਕਥਨ-ਤਰਕ ਦੇ ਨਿਸ਼ਾਨ ਵਾਲੇ ਆਮ
+!![obl]{tableau}s ਲਈ ਹਨ; ਬੱਸ ਅਗੇਤਰ ਜੁੜ ਗਏ ਹਨ। ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਨਿਸ਼ਾਨ ਵਾਲੇ
+!![obl]{formula} $\sFmla{S}{!A}[\sigma]$ 'ਤੇ ਨਿਯਮ ਵਰਤਣ ਨਾਲ ਜਿਹੜੇ ਨਵੇਂ
+!!{formula}s ਮਿਲਦੇ ਹਨ, ਉਹਨਾਂ ਦਾ ਅਗੇਤਰ ਵੀ~$\sigma$ ਹੀ ਹੁੰਦਾ ਹੈ। ਸਹਿਜ ਸੋਚ
+ਮੁਤਾਬਕ ਇਹ ਗੱਲ ਸਪਸ਼ਟ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ: ਜਿਵੇਂ ਜੇ $!A
+\land !B$, ਅਗੇਤਰ~$\sigma$ (ਦੇ ਨਾਂ ਵਾਲੀ ਦੁਨੀਆ) ਵਿੱਚ ਸੱਚ ਹੈ, ਤਾਂ $!A$ ਅਤੇ $!B$
+ਦੋਵੇਂ~$\sigma$ ਵਿੱਚ ਸੱਚ ਹਨ (ਅਤੇ ਕਿਸੇ ਹੋਰ ਦੁਨੀਆ ਵਿੱਚ ਸੱਚ ਨਹੀਂ ਹਨ)। ਕਥਨ-ਤਰਕ
+ਦੇ ਨਿਯਮ ਅਸੀਂ \olref{tab:prop-rules} ਵਿੱਚ ਇਕੱਠੇ ਦਿੱਤੇ ਹਨ।
+
+\begin{table}
+\[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \DisplayProof
+    \\[1ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid
+      \quad \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{ਕਥਨ-ਤਰਕ ਦੇ ਸੰਯੋਜਕਾਂ ਲਈ ਅਗੇਤਰ ਵਾਲੇ !![obl]{tableau}s ਦੇ ਨਿਯਮ}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+ਬੰਦ ਹੋਣ ਦੀ ਸ਼ਰਤ ਉਹੀ ਹੈ ਜੋ ਆਮ !![obl]{tableau}s ਲਈ ਹੈ। ਫ਼ਰਕ ਇੰਨਾ ਹੈ ਕਿ
+ਸਿਰਫ਼ !![obl]{formula}s ਦਾ ਹੀ ਨਹੀਂ, ਅਗੇਤਰਾਂ ਦਾ ਵੀ ਇੱਕੋ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਸੋ ਇੱਕ
+ਸ਼ਾਖਾ ਬੰਦ ਹੈ ਜੇ ਉਸ ਵਿੱਚ ਇਹ ਦੋਵੇਂ ਹੋਣ:
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{ਅਤੇ}\quad \sFmla{\False}{!A}[\sigma]
+\]
+ਇੱਥੇ $\sigma$ ਇੱਕ ਅਗੇਤਰ ਹੈ ਅਤੇ~$!A$ ਇੱਕ !!{formula}।
+
+ਪਰਿਕਲਪਨਾਵਾਂ ਲੈਣ ਦੇ ਨਿਯਮ ਵੀ ਆਮ !![obl]{tableau}s ਵਾਲੇ ਹੀ ਹਨ, ਬੱਸ
+ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਅਸੀਂ ਹਮੇਸ਼ਾ ਅਗੇਤਰ~$1$ ਵਰਤਦੇ ਹਾਂ। (ਅਸੀਂ ਜਿਹੜਾ ਮਰਜ਼ੀ
+ਅਗੇਤਰ ਲਈਏ, ਇਸ ਨਾਲ ਫ਼ਰਕ ਨਹੀਂ ਪੈਂਦਾ, ਬਸ਼ਰਤੇ ਉਹ ਸਾਰੀਆਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਇੱਕੋ ਹੋਵੇ।)
+ਸੋ, ਜਿਵੇਂ ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ ਕਿ
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹਨਾਂ ਪਰਿਕਲਪਨਾਵਾਂ ਲਈ ਇੱਕ ਬੰਦ ਟੈਬਲੋ ਹੋਵੇ:
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+ਮੋਡੈਲਿਟੀ ਸੰਯੋਜਕ \iftag{prvBox}{\iftag{prvDiamond}{$\Box$
+    ਅਤੇ}{$\Box$}}{}\iftag{prvDiamond}{~$\Diamond$}{} ਲਈ, ਜੇ ਅਸੀਂ
+ਅਗੇਤਰ~$\sigma$ ਵਾਲੇ ਇੱਕ !![obl]{formula} 'ਤੇ ਨਿਯਮ ਵਰਤੀਏ, ਤਾਂ ਨਿਯਮ ਦੇ ਸਿੱਟੇ ਦਾ
+ਅਗੇਤਰ $\sigma.n$ ਹੁੰਦਾ ਹੈ। ਪਰ ਕਿਹੜਾ $n$ ਲੈ ਸਕਦੇ ਹਾਂ, ਇਹ ਇਸ ਗੱਲ 'ਤੇ ਨਿਰਭਰ ਹੈ
+ਕਿ ਨਿਸ਼ਾਨ~$\True$ ਹੈ ਜਾਂ~$\False$।
+
+\iftag{prvBox}{ਜਿਸ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\True}{\Box !A}[\sigma]$ ਹੈ, ਨਿਯਮ
+  $\TRule{\True}{\Box}$ ਉਸਨੂੰ $\sFmla{\True}{!A}[\sigma.n]$ ਜੋੜ ਕੇ ਵਧਾਉਂਦਾ ਹੈ।%
+  \iftag{prvDiamond}{ ਇਸੇ ਤਰ੍ਹਾਂ,
+    }{}}{}\iftag{prvDiamond}{ਜਿਸ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\False}{\Diamond !A}[\sigma]$
+  ਹੈ, ਨਿਯਮ $\TRule{\False}{\Diamond}$ ਉਸਨੂੰ $\sFmla{\False}{!A}[\sigma.n]$
+  ਜੋੜ ਕੇ ਵਧਾਉਂਦਾ ਹੈ।}{}
+\iftag{notprvBox,notprvDiamond}{ਇਸ ਨਿਯਮ ਦੀ}{ਇਹਨਾਂ ਨਿਯਮਾਂ ਦੀ} ਵਰਤੋਂ ਸਿਰਫ਼
+ਅਜਿਹੇ ਅਗੇਤਰ~$\sigma.n$ ਨਾਲ ਹੋ ਸਕਦੀ ਹੈ ਜਿਹੜਾ ਉਸ ਸ਼ਾਖਾ 'ਤੇ \emph{ਪਹਿਲਾਂ ਹੀ}
+ਆ ਚੁੱਕਾ ਹੋਵੇ ਜਿਸ 'ਤੇ ਨਿਯਮ ਵਰਤ ਰਹੇ ਹਾਂ। ਅਜਿਹੇ ਅਗੇਤਰ ਨੂੰ ਉਸ ਸ਼ਾਖਾ 'ਤੇ
+``ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ'' (used) ਕਹੀਏ।
+
+\iftag{prvBox}{ਜਿਸ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\False}{\Box !A}[\sigma]$ ਹੈ, ਨਿਯਮ
+  $\TRule{\False}{\Box}$ ਉਸਨੂੰ $\sFmla{\False}{!A}[\sigma.n]$ ਜੋੜ ਕੇ ਵਧਾਉਂਦਾ ਹੈ।%
+  \iftag{prvDiamond}{ ਇਸੇ ਤਰ੍ਹਾਂ,
+    }{}}{}\iftag{prvDiamond}{ਜਿਸ ਸ਼ਾਖਾ ਵਿੱਚ $\sFmla{\True}{\Diamond !A}[\sigma]$
+  ਹੈ, ਨਿਯਮ $\TRule{\True}{\Diamond}$ ਉਸਨੂੰ $\sFmla{\True}{!A}[\sigma.n]$
+  ਜੋੜ ਕੇ ਵਧਾਉਂਦਾ ਹੈ।}{}
+ਪਰ \iftag{notprvBox,notprvDiamond}{ਇਸ ਨਿਯਮ ਦੀ}{ਇਹਨਾਂ ਨਿਯਮਾਂ ਦੀ} ਵਰਤੋਂ ਸਿਰਫ਼
+ਅਜਿਹੇ ਅਗੇਤਰ~$\sigma.n$ ਨਾਲ ਹੋ ਸਕਦੀ ਹੈ ਜਿਹੜਾ ਉਸ ਸ਼ਾਖਾ 'ਤੇ ਪਹਿਲਾਂ \emph{ਨਹੀਂ}
+ਆਇਆ ਜਿਸ 'ਤੇ ਨਿਯਮ ਵਰਤ ਰਹੇ ਹਾਂ। ਅਜਿਹੇ ਅਗੇਤਰਾਂ ਨੂੰ ਉਸ ਸ਼ਾਖਾ ਲਈ ``ਨਵੇਂ'' (new)
+ਕਹਿੰਦੇ ਹਾਂ।
+
+ਨਿਯਮ \olref{tab:rules-K} ਵਿੱਚ ਦਿੱਤੇ ਹਨ।
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+\begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[\sigma]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[\sigma]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[\sigma.n]}
+      \DisplayProof\\
+      $\sigma.n$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ & $\sigma.n$ ਨਵਾਂ ਹੈ
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[\sigma]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[\sigma]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[\sigma.n]}
+      \DisplayProof\\
+      $\sigma.n$ ਨਵਾਂ ਹੈ & $\sigma.n$ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{\Ax{K} ਲਈ ਮੋਡੈਲਿਟੀ ਦੇ ਨਿਯਮ।}
+  \ollabel{tab:rules-K}
+\end{table}
+
+ਨਿਯਮ \iftag{prvBox}{\TRule{\True}{\Box}}{\TRule{\False}{\Diamond}} ਲਈ ਇਹ
+ਪਾਬੰਦੀ ਜ਼ਰੂਰੀ ਹੈ ਕਿ ਅਗੇਤਰ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੋਵੇ। ਨਹੀਂ ਤਾਂ ਅਸੀਂ ਅੱਗੇ ਦਿੱਤੇ
+!![obl]{tableau} ਨੂੰ ਬੰਦ !!{tableau} ਗਿਣ ਲੈਂਦੇ:
+\iftag{notprvBox,notprvDiamond}{%
+  \iftag{prvBox}{%
+\begin{oltableau}
+    [\pFmla{\True}{\Box \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[1]}
+          [\pFmla{\True}{\Box\lnot\formula{A}}{1},
+            just ={\TRule{\False}{\lnot}[2]}
+            [\pFmla{\True}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\True}{\Box}[4]}
+              [\pFmla{\False}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  }{
+\begin{oltableau}
+    [\pFmla{\True}{\lnot\Diamond\lnot \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Diamond\formula{A}}{1}, just = \TAss
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Diamond}[2]}
+          [\pFmla{\False}{\Diamond\lnot\formula{A}}{1},
+            just ={\TRule{\True}{\lnot}[1]}
+            [\pFmla{\False}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\False}{\Diamond}[4]}
+              [\pFmla{\True}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}}{
+\begin{oltableau}
+    [\pFmla{\True}{\Box \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Diamond \formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[1]}
+          [\pFmla{\False}{\formula{A}}{1.1},
+            just = {\TRule{\False}{\Diamond}[2]}, close]
+        ]
+      ]
+    ]
+\end{oltableau}
+}
+
+ਪਰ $\Box \formula{A} \Entails/ \Diamond \formula{A}$, ਇਸ ਲਈ ਸਾਡੀ ਨਿਗਮਨ
+ਪ੍ਰਣਾਲੀ ਭਰੋਸੇਯੋਗ ਨਾ ਰਹਿੰਦੀ। ਇਸੇ ਤਰ੍ਹਾਂ, $\Diamond \formula{A} \Entails/
+\Box \formula{A}$। ਪਰ ਜੇ ਨਿਯਮ
+\iftag{prvBox}{\TRule{\False}{\Box}}{\TRule{\True}{\Diamond}} ਲਈ ਇਹ ਪਾਬੰਦੀ
+ਨਾ ਹੁੰਦੀ ਕਿ ਅਗੇਤਰ ਨਵਾਂ ਹੋਵੇ, ਤਾਂ ਇਹ ਇੱਕ ਬੰਦ ਟੈਬਲੋ ਹੁੰਦਾ:
+\iftag{notprvBox,notprvDiamond}{%
+  \iftag{prvBox}{%
+\begin{oltableau}
+    [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
+          [\pFmla{\False}{\Box\lnot\formula{A}}{1},
+            just ={\TRule{\True}{\lnot}[1]}
+            [\pFmla{\False}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\False}{\Box}[4]}
+              [\pFmla{\True}{\formula{A}}{1.1},
+                  just ={\TRule{\False}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  }{
+\begin{oltableau}
+    [\pFmla{\True}{\Diamond \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\lnot\Diamond\lnot\formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Diamond}[1]}
+          [\pFmla{\True}{\Diamond\lnot\formula{A}}{1},
+            just ={\TRule{\False}{\lnot}[2]}
+            [\pFmla{\True}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\True}{\Diamond}[4]}
+              [\pFmla{\False}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}}{
+\begin{oltableau}
+    [\pFmla{\True}{\Diamond \formula{A}}{1}, just = \TAss,name=one
+      [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss, name=two
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Diamond}[1]}
+          [\pFmla{\False}{\formula{A}}{1.1},
+            just = {\TRule{\False}{\Box}[2]}, close]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}
+
+\end{document}

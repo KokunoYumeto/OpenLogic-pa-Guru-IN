@@ -1,0 +1,105 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: first-order-languages
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[pa]{fol}{syn}{fol}
+
+\olsection{ਪਹਿਲੇ ਦਰਜੇ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ}
+
+
+ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੇ ਵਿਅੰਜਕ ਇੱਕ ਬੁਨਿਆਦੀ ਚਿੰਨ੍ਹ-ਭੰਡਾਰ ਤੋਂ ਬਣਦੇ ਹਨ। ਇਸ ਵਿੱਚ \emph{!!{variable}s}, \emph{!!{constant}s}, \emph{!!{predicate}s} ਅਤੇ ਕਦੇ-ਕਦੇ \emph{!!{function}s} ਹੁੰਦੇ ਹਨ। ਇਹਨਾਂ ਨੂੰ ਤਾਰਕਿਕ ਸੰਯੋਜਕਾਂ, ਪਰਿਮਾਣਵਾਚਕਾਂ ਅਤੇ ਬਰੈਕਟਾਂ ਤੇ ਕਾਮਿਆਂ ਵਰਗੇ ਵਿਸਰਾਮ-ਚਿੰਨ੍ਹਾਂ ਨਾਲ ਵਰਤ ਕੇ ਅਸੀਂ \emph{ਪਦ} ਅਤੇ \emph{!!{formula}s} ਬਣਾਉਂਦੇ ਹਾਂ।
+
+\begin{explain}
+ਆਮ ਬੋਲੀ ਵਿੱਚ ਕਹੀਏ ਤਾਂ \mbox{!!{predicate}s} (predicate symbols) ਗੁਣਾਂ ਅਤੇ ਸੰਬੰਧਾਂ ਦੇ ਨਾਂ ਹਨ। !!{constant}s (constant symbols) ਵੱਖ-ਵੱਖ ਚੀਜ਼ਾਂ ਦੇ ਨਾਂ ਹਨ, ਅਤੇ !!{function}s ਮੈਪਿੰਗਾਂ ਦੇ ਨਾਂ ਹਨ। !![obl]{identity}~$\eq$ ਤੋਂ ਬਿਨਾਂ ਇਹ ਸਾਰੇ \emph{ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ} (non-logical symbols) ਹਨ ਅਤੇ ਰਲ ਕੇ ਇੱਕ ਭਾਸ਼ਾ ਬਣਾਉਂਦੇ ਹਨ। ਕਿਸੇ ਵੀ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ~$\Lang L$ ਨੂੰ ਉਸਦੇ ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ ਤੈਅ ਕਰਦੇ ਹਨ। ਸਭ ਤੋਂ ਵਿਆਪਕ ਸਥਿਤੀ ਵਿੱਚ $\Lang L$ ਵਿੱਚ ਹਰੇਕ ਕਿਸਮ ਦੇ ਅਨੰਤ ਚਿੰਨ੍ਹ ਹੁੰਦੇ ਹਨ।
+\end{explain}
+
+ਵਿਆਪਕ ਰੂਪ ਵਿੱਚ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਵਿੱਚ ਅਸੀਂ ਹੇਠਲੇ ਚਿੰਨ੍ਹ ਵਰਤਦੇ ਹਾਂ:
+
+\begin{enumerate}
+\item ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ
+\begin{enumerate}
+\item ਤਾਰਕਿਕ ਸੰਯੋਜਕ:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{prvAll}{\ycomma $\lforall$ (``ਹਰੇਕ'' ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ)}{}%
+  \iftag{prvEx}{\ycomma $\lexists$ (ਹੋਂਦ ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ)}{}।
+\tagitem{prvFalse}{!![obl]{falsity} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\lfalse$।}{}
+\tagitem{prvTrue}{!![obl]{truth} ਲਈ ਕਥਨ-ਤਰਕ ਦਾ ਅਚਲ-ਚਿੰਨ੍ਹ~$\ltrue$।}{}
+\item ਦੋ ਥਾਵਾਂ ਵਾਲੀ !!{identity}~$\eq$।
+\item !![obl]{variable}s $\Obj v_0$, $\Obj v_1$, $\Obj
+  v_2$, \dots\ ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ।
+\end{enumerate}
+\item ਗ਼ੈਰ-ਤਾਰਕਿਕ ਚਿੰਨ੍ਹ, ਜੋ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੀ \emph{ਮਿਆਰੀ ਭਾਸ਼ਾ} (standard language) ਬਣਾਉਂਦੇ ਹਨ
+\begin{enumerate}
+\item ਹਰੇਕ $n>0$ ਲਈ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{predicate}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ: $\Obj
+  A^n_0$, $\Obj A^n_1$, $\Obj A^n_2$, \dots
+\item !![obl]{constant}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ: $\Obj c_0$, $\Obj c_1$, $\Obj
+  c_2$, \dots।
+\item ਹਰੇਕ $n>0$ ਲਈ $n$ ਥਾਵਾਂ ਵਾਲੇ !![obl]{function}s ਦਾ ਇੱਕ !!{denumerable} ਸਮੂਹ: $\Obj f^n_0$, $\Obj f^n_1$, $\Obj f^n_2$, \dots
+\end{enumerate}
+\item ਵਿਸਰਾਮ-ਚਿੰਨ੍ਹ: (, ), ਅਤੇ ਕਾਮਾ।
+\end{enumerate}
+
+ਅਸੀਂ ਆਪਣੀਆਂ ਬਹੁਤੀਆਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਅਤੇ ਨਤੀਜੇ ਪਹਿਲੇ ਦਰਜੇ ਦੇ ਤਰਕ ਦੀ ਪੂਰੀ ਮਿਆਰੀ ਭਾਸ਼ਾ ਲਈ ਦੇਵਾਂਗੇ। ਪਰ ਜਿੱਥੇ ਭਾਸ਼ਾ ਵਰਤਣੀ ਹੋਵੇ, ਉਸ ਮੁਤਾਬਕ ਅਸੀਂ ਉਸਨੂੰ ਸਿਰਫ਼ ਕੁਝ !![obl]{predicate}s, !![obl]{constant}s ਅਤੇ !![obl]{function}s ਤੱਕ ਵੀ ਸੀਮਿਤ ਕਰ ਸਕਦੇ ਹਾਂ।
+
+\begin{ex}
+ਅੰਕਗਣਿਤ ਦੀ ਭਾਸ਼ਾ~$\Lang L_A$ ਵਿੱਚ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਇੱਕੋ !!{predicate}~$<$, ਇੱਕੋ !!{constant}~$\Obj 0$, ਇੱਕ ਥਾਂ ਵਾਲਾ ਇੱਕ !!{function}~$\prime$, ਅਤੇ ਦੋ ਥਾਵਾਂ ਵਾਲੇ ਦੋ !!{function}s~$+$ ਅਤੇ~$\times$ ਹਨ।
+\end{ex}
+
+\begin{ex}
+ਸਮੂਹ ਸਿਧਾਂਤ ਦੀ ਭਾਸ਼ਾ~$\Lang L_Z$ ਵਿੱਚ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸਿਰਫ਼ ਇੱਕੋ !!{predicate}~$\in$ ਹੈ।
+\end{ex}
+
+\begin{ex}
+ਕ੍ਰਮਾਂ ਦੀ ਭਾਸ਼ਾ~$\Lang L_\le$ ਵਿੱਚ ਦੋ ਥਾਵਾਂ ਵਾਲਾ ਸਿਰਫ਼ ਇੱਕੋ !!{predicate}~$\le$ ਹੈ।
+\end{ex}
+
+ਇਹ ਵੀ ਲਿਖਣ ਦੇ ਤੈਅ ਤਰੀਕੇ ਹਨ। ਰਸਮੀ ਤੌਰ 'ਤੇ ਇਹ ਸਿਰਫ਼ ਬਦਲਵੇਂ ਨਾਂ ਹਨ। ਜਿਵੇਂ, $<$, $\in$ ਅਤੇ $\le$ ਚਿੰਨ੍ਹ $\Obj A^2_0$ ਦੇ ਬਦਲਵੇਂ ਨਾਂ ਹਨ; $\Obj 0$ ਚਿੰਨ੍ਹ $\Obj c_0$ ਦਾ, $\prime$ ਚਿੰਨ੍ਹ $\Obj f^1_0$ ਦਾ, $+$ ਚਿੰਨ੍ਹ $\Obj f^2_0$ ਦਾ, ਅਤੇ $\times$ ਚਿੰਨ੍ਹ $\Obj f^2_1$ ਦਾ।
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+ਉੱਪਰਲੇ ਮੁੱਢਲੇ ਸੰਯੋਜਕਾਂ ਅਤੇ
+\iftag{notprvEx,notprvAll}{ਪਰਿਮਾਣਵਾਚਕ}{ਪਰਿਮਾਣਵਾਚਕਾਂ} ਤੋਂ ਇਲਾਵਾ ਅਸੀਂ ਹੇਠਲੇ \emph{ਪਰਿਭਾਸ਼ਿਤ} ਚਿੰਨ੍ਹ (defined symbols) ਵੀ ਵਰਤਦੇ ਹਾਂ:
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (ਖੰਡਨ)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (``ਅਤੇ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (``ਜਾਂ'' ਵਾਲਾ ਫ਼ਾਰਮੂਲਾ)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{defAll}{\ycomma $\lforall$ (``ਹਰੇਕ'' ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ)}{}%
+  \iftag{defEx}{\ycomma $\lexists$ (ਹੋਂਦ ਵਾਲਾ ਪਰਿਮਾਣਵਾਚਕ)}{}%
+  \iftag{defFalse}{\ycomma !!{falsity}~$\lfalse$}{}%
+  \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}।}{}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{explain}
+ਪਰਿਭਾਸ਼ਿਤ ਚਿੰਨ੍ਹ ਰਸਮੀ ਤੌਰ 'ਤੇ ਭਾਸ਼ਾ ਦਾ ਹਿੱਸਾ ਨਹੀਂ ਹੁੰਦਾ। ਅਸੀਂ ਇਸਨੂੰ ਲਿਖਤ ਛੋਟੀ ਕਰਨ ਦੇ ਇੱਕ ਗ਼ੈਰ-ਰਸਮੀ ਢੰਗ ਵਜੋਂ ਵਰਤਦੇ ਹਾਂ। ਜਿਹੜੇ ਫ਼ਾਰਮੂਲੇ ਸਿਰਫ਼ ਮੁੱਢਲੇ ਚਿੰਨ੍ਹਾਂ ਨਾਲ ਕਾਫ਼ੀ ਲੰਮੇ ਹੋ ਜਾਣ, ਉਹਨਾਂ ਨੂੰ ਇਸ ਨਾਲ ਛੋਟਾ ਕਰਕੇ ਲਿਖ ਸਕਦੇ ਹਾਂ। ਇਹ ਤਾਂ ਸਾਫ਼ ਹੀ ਹੈ ਕਿ ਇਸਦਾ ਫ਼ਾਇਦਾ ਹੈ। ਪਰ ਵੱਡਾ ਫ਼ਾਇਦਾ ਇਹ ਹੈ ਕਿ ਸਬੂਤ ਛੋਟੇ ਹੋ ਜਾਂਦੇ ਹਨ। ਜੇ ਕੋਈ ਚਿੰਨ੍ਹ ਮੁੱਢਲਾ ਹੈ, ਤਾਂ ਸਬੂਤਾਂ ਵਿੱਚ ਉਸਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਦੇਖਣਾ ਪੈਂਦਾ ਹੈ। ਇਸ ਲਈ ਮੁੱਢਲੇ ਚਿੰਨ੍ਹ ਜਿੰਨੇ ਵੱਧ ਹੋਣ, ਸਬੂਤ ਓਨੇ ਹੀ ਲੰਮੇ ਹੋਣਗੇ।
+\end{explain}
+\end{tagblock}
+
+
+\begin{intro}
+ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਸਾਡੇ ਉੱਪਰ ਵਰਤੇ ਸ਼ਬਦਾਂ ਅਤੇ ਚਿੰਨ੍ਹਾਂ ਤੋਂ ਵੱਖਰੇ ਸ਼ਬਦਾਂ ਅਤੇ ਚਿੰਨ੍ਹਾਂ ਨਾਲ ਜਾਣੂ ਹੋਵੋ। ਤਰਕ ਦੀਆਂ ਕਿਤਾਬਾਂ (ਅਤੇ ਅਧਿਆਪਕ) ਆਮ ਤੌਰ 'ਤੇ ``ਖੰਡਨ'' ਲਈ $\sim$, $\neg$ ਜਾਂ~!\ ਵਰਤਦੇ ਹਨ, ਅਤੇ ``ਅਤੇ ਵਾਲੇ ਫ਼ਾਰਮੂਲੇ'' ਲਈ $\wedge$, $\cdot$ ਜਾਂ $\&$। ``ਸ਼ਰਤਬੱਧ ਕਥਨ'' ਜਾਂ ``ਇੱਕ ਗੱਲ ਤੋਂ ਦੂਜੀ ਦਾ ਨਿਕਲਣਾ'' ਲਿਖਣ ਲਈ ਆਮ ਚਿੰਨ੍ਹ $\rightarrow$, $\Rightarrow$ ਅਤੇ $\supset$ ਹਨ।
+\iftag{prvIff,defIff}{``ਦੋ-ਤਰਫ਼ਾ ਸ਼ਰਤਬੱਧ ਕਥਨ'', ``ਦੋਹੀਂ ਪਾਸੀਂ ਇੱਕ ਗੱਲ ਤੋਂ ਦੂਜੀ ਦਾ ਨਿਕਲਣਾ'' ਜਾਂ ``(ਸਾਦੀ) ਸਮਤੁੱਲਤਾ'' ਲਈ ਚਿੰਨ੍ਹ $\leftrightarrow$, $\Leftrightarrow$ ਅਤੇ $\equiv$ ਹਨ।}{}
+\iftag{prvFalse,defFalse}{ਝੂਠ ਦੇ ਚਿੰਨ੍ਹ $\lfalse$ ਦੇ ਵੱਖ-ਵੱਖ ਨਾਂ ਹਨ: ``ਫ਼ਾਲਸਿਟੀ'', ``ਫ਼ਾਲਸੁਮ'', ``ਐਬਸਰਡਿਟੀ'' ਜਾਂ ``ਬੌਟਮ''।}{}
+\iftag{prvTrue,defTrue}{ਸੱਚ ਦੇ ਚਿੰਨ੍ਹ $\ltrue$ ਦੇ ਵੱਖ-ਵੱਖ ਨਾਂ ਹਨ: ``ਟਰੂਥ'', ``ਵੇਰੁਮ'' ਜਾਂ ``ਟੌਪ''।}{}
+
+ਲਿਖਣ ਦਾ ਤੈਅ ਤਰੀਕਾ ਇਹ ਹੈ ਕਿ !![obl]{constant}s ਲਈ ਲਾਤੀਨੀ ਵਰਣਮਾਲਾ ਦੇ ਸ਼ੁਰੂ ਦੇ ਛੋਟੇ ਅੱਖਰ ਵਰਤੀਏ (ਜਿਵੇਂ $a$, $b$, $c$)। ਇਹਨਾਂ ਚਿੰਨ੍ਹਾਂ ਨੂੰ ਕਦੇ-ਕਦੇ ਨਾਂ ਵੀ ਕਹਿੰਦੇ ਹਨ। !![obl]{variable}s ਲਈ ਵਰਣਮਾਲਾ ਦੇ ਅਖ਼ੀਰ ਦੇ ਛੋਟੇ ਅੱਖਰ ਵਰਤਦੇ ਹਾਂ (ਜਿਵੇਂ $x$, $y$, $z$)। ਪਰਿਮਾਣਵਾਚਕਾਂ ਨਾਲ !!{variable}s ਲੱਗਦੇ ਹਨ, ਜਿਵੇਂ $x$। ਲਿਖਣ ਦੇ ਵੱਖ-ਵੱਖ ਢੰਗਾਂ ਵਿੱਚ ``ਹਰੇਕ'' ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਲਈ $\forall x$, $(\forall x)$, $(x)$, $\Pi x$ ਅਤੇ $\bigwedge_x$ ਹਨ, ਅਤੇ ਹੋਂਦ ਵਾਲੇ ਪਰਿਮਾਣਵਾਚਕ ਲਈ $\exists x$, $(\exists
+x)$, $(Ex)$, $\Sigma x$ ਅਤੇ $\bigvee_x$ ਹਨ।
+\end{intro}
+
+\begin{explain}
+ਅਸੀਂ ਕਥਨ-ਤਰਕ ਦੇ ਸਾਰੇ ਸੰਯੋਜਕਾਂ ਅਤੇ ਦੋਹਾਂ ਪਰਿਮਾਣਵਾਚਕਾਂ ਨੂੰ ਭਾਸ਼ਾ ਦੇ ਮੁੱਢਲੇ ਚਿੰਨ੍ਹ ਮੰਨ ਸਕਦੇ ਹਾਂ। ਇਸਦੀ ਥਾਂ ਅਸੀਂ ਮੁੱਢਲੇ ਚਿੰਨ੍ਹ ਘੱਟ ਰੱਖ ਸਕਦੇ ਹਾਂ ਅਤੇ ਬਾਕੀ !![obl]{operator}s ਨੂੰ ਪਰਿਭਾਸ਼ਿਤ ਚਿੰਨ੍ਹ ਮੰਨ ਸਕਦੇ ਹਾਂ। ਬੂਲੀਅਨ ਸੰਯੋਜਕਾਂ ਦੇ ``ਸੱਚ-ਝੂਠ ਦੇ ਫਲਨਾਂ ਲਈ ਪੂਰਨ'' ਸਮੂਹਾਂ ਵਿੱਚ $\{ \lnot, \lor \}$, $\{ \lnot, \land \}$ ਅਤੇ $\{ \lnot,
+\lif\}$ ਸ਼ਾਮਲ ਹਨ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਸਮੂਹ ਨੂੰ ਦੋਹਾਂ ਪਰਿਮਾਣਵਾਚਕਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਇੱਕ ਨਾਲ ਜੋੜ ਕੇ ਕਹਿਣ ਦੀ ਤਾਕਤ ਪੱਖੋਂ ਪੂਰਨ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਭਾਸ਼ਾ ਬਣ ਜਾਂਦੀ ਹੈ।
+
+ਸ਼ਾਇਦ ਤੁਸੀਂ ਦੋ ਹੋਰ !![obl]{operator}s ਨੂੰ ਜਾਣਦੇ ਹੋਵੋ: ਸ਼ੈਫ਼ਰ ਦੀ ਲਕੀਰ~$|$ (ਹੈਨਰੀ ਸ਼ੈਫ਼ਰ ਦੇ ਨਾਂ 'ਤੇ), ਅਤੇ ਪੀਅਰਸ ਦਾ ਤੀਰ~$\downarrow$, ਜਿਸਨੂੰ ਕੁਆਈਨ ਦੀ ਕਟਾਰ ਵੀ ਕਹਿੰਦੇ ਹਨ। ਜਦੋਂ ਇਹਨਾਂ ਨੂੰ ਇਹਨਾਂ ਦੇ ਆਮ ਅਰਥਾਂ ਵਿੱਚ, ਪਹਿਲੇ ਨੂੰ ``ਦੋਵੇਂ ਇਕੱਠੇ ਨਹੀਂ'' ਅਤੇ ਦੂਜੇ ਨੂੰ ``ਨਾ ਇਹ, ਨਾ ਉਹ'', ਪੜ੍ਹਦੇ ਹਾਂ, ਤਾਂ ਦੋਹਾਂ ਵਿੱਚੋਂ ਹਰੇਕ ਸੰਯੋਜਕ ਆਪਣੇ ਆਪ ਵਿੱਚ ਸੱਚ-ਝੂਠ ਦੇ ਫਲਨਾਂ ਲਈ ਪੂਰਨ ਹੈ।
+\end{explain}
+
+\end{document}
