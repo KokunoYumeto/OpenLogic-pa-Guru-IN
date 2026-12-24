@@ -4,7 +4,7 @@
 
 ਪੂਰੀ ਕਿਤਾਬ ਇੱਥੇ ਹੈ: ਹਰੇਕ ਪਰਿਭਾਸ਼ਾ, ਹਰੇਕ ਥਿਊਰਮ, ਹਰੇਕ ਸਬੂਤ, ਹਰੇਕ ਉਦਾਹਰਣ ਅਤੇ ਹਰੇਕ ਸਵਾਲ, ਉਹਨਾਂ ਹੀ ਫ਼ਾਰਮੂਲਿਆਂ ਨਾਲ। ਗਣਿਤ ਦੇ ਜਿਹੜੇ ਸ਼ਬਦ ਪੰਜਾਬ ਸਕੂਲ ਸਿੱਖਿਆ ਬੋਰਡ ਦੀਆਂ ਕਿਤਾਬਾਂ ਵਿੱਚ ਹਨ, ਇੱਥੇ ਵੀ ਉਹੀ ਹਨ।
 
-**[ਪੂਰੀ ਕਿਤਾਬ ਡਾਊਨਲੋਡ ਕਰੋ (PDF)](https://github.com/KokunoYumeto/OpenLogic-pa-Guru-IN/releases/latest/download/open-logic-complete-pa.pdf)** (1,068 ਪੰਨੇ)
+**[ਪੂਰੀ ਕਿਤਾਬ ਡਾਊਨਲੋਡ ਕਰੋ (PDF)](https://github.com/KokunoYumeto/OpenLogic-pa-Guru-IN/releases/latest/download/open-logic-complete-pa.pdf)** (1,101 ਪੰਨੇ)
 
 ਇਹ ਗੁਰਮੁਖੀ ਵਿੱਚ ਹੈ, ਭਾਰਤ ਦੇ ਪੰਜਾਬੀ ਪੜ੍ਹਨ ਵਾਲਿਆਂ ਲਈ। ਪਾਕਿਸਤਾਨ ਦੇ ਪੜ੍ਹਨ ਵਾਲਿਆਂ ਲਈ ਸ਼ਾਹਮੁਖੀ ਵਿੱਚ ਇੱਕ ਵੱਖਰਾ ਅਨੁਵਾਦ ਹੈ: [OpenLogic-pnb-Arab-PK](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK)।
 
