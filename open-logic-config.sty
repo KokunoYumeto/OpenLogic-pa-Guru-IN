@@ -302,7 +302,6 @@
   \ifin@\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
     {#1}{\OLP@locbreakdots@{#1}}}
 \ExplSyntaxOn
-\tl_new:N \l__olplocfit_tl
 \cs_new_protected:Npn \OLP@locbreakdots@ #1
   {
     \tl_set:Nn \l__olplocfit_tl {#1}
