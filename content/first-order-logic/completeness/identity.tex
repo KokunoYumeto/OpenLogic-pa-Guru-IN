@@ -67,18 +67,18 @@ $t_{i-1}$ ਅਤੇ $t_{i+1}$, \dots,~$t_n$ ਲਈ $\Gamma^* \Proves \Atom{R}{t_
 \end{prob}
 
 \begin{defn}
-ਮੰਨ ਲਓ ਕਿ $\Gamma^*$ ਭਾਸ਼ਾ~$\Lang L$ ਦਾ ਅਵਿਰੋਧੀ ਅਤੇ !!{complete} ਸਮੂਹ ਹੈ, $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ, ਅਤੇ $\approx$ ਉਹੀ ਸੰਬੰਧ ਹੈ ਜੋ ਪਿਛਲੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਦਿੱਤਾ ਸੀ। ਫਿਰ:
+ਮੰਨ ਲਓ ਕਿ $\Gamma^*$ ਭਾਸ਼ਾ~$\Lang L$ ਦਾ ਅਵਿਰੋਧੀ ਅਤੇ !!{complete} ਸਮੂਹ ਹੈ, $t$ ਇੱਕ ਬੰਦ ਪਦ ਹੈ, ਅਤੇ $\approx$ ਉਹੀ ਸੰਬੰਧ ਹੈ ਜੋ ਪਿਛਲੀ ਪਰਿਭਾਸ਼ਾ ਵਿੱਚ ਦਿੱਤਾ ਸੀ। ਮੰਨ ਲਓ ਕਿ $T_0$ ਭਾਸ਼ਾ~$\Lang L$ ਦੇ ਬੰਦ ਪਦਾਂ ਦਾ ਸਮੂਹ ਹੈ। ਫਿਰ:
 \[
-\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in T_0, t \approx t'}
 \]
-ਅਤੇ $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$।
+ਅਤੇ $\equivclass{T_0}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T_0}$।
 \end{defn}
 
 \begin{defn}
 \ollabel{defn:term-model-factor}
 ਮੰਨ ਲਓ $\Struct M = \Struct M(\Gamma^*)$ ਉਹ ਪਦਾਂ ਦਾ ਮਾਡਲ ਹੈ ਜੋ \olref[mod]{defn:termmodel} ਵਿੱਚ~$\Gamma^*$ ਲਈ ਦਿੱਤਾ ਸੀ। ਫਿਰ $\Struct{\equivclass{M}{\approx}}$ ਹੇਠਲੀ !!{structure} ਹੈ:
 \begin{enumerate}
-\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$।
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T_0}{\approx}$।
 \item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$।
 \item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
   \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$।
@@ -89,7 +89,7 @@ $t_{i-1}$ ਅਤੇ $t_{i+1}$, \dots,~$t_n$ ਲਈ $\Gamma^* \Proves \Atom{R}{t_
 \end{defn}
 
 \begin{explain}
-ਧਿਆਨ ਦਿਓ ਕਿ ਅਸੀਂ $\Assign{f}{\equivclass{M}{\approx}}$ ਅਤੇ $\Assign{R}{\equivclass{M}{\approx}}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਵੇਲੇ $\equivclass{\Trm[L]}{\approx}$ ਦੇ ਤੱਤਾਂ ਨੂੰ $\equivrep{t}{\approx}$ ਲਿਖਿਆ ਹੈ, ਭਾਵ ਉਹਨਾਂ ਦੇ \emph{ਨੁਮਾਇੰਦਿਆਂ} (representatives)~$t \in
+ਧਿਆਨ ਦਿਓ ਕਿ ਅਸੀਂ $\Assign{f}{\equivclass{M}{\approx}}$ ਅਤੇ $\Assign{R}{\equivclass{M}{\approx}}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਦੇਣ ਵੇਲੇ $\equivclass{T_0}{\approx}$ ਦੇ ਤੱਤਾਂ ਨੂੰ $\equivrep{t}{\approx}$ ਲਿਖਿਆ ਹੈ, ਭਾਵ ਉਹਨਾਂ ਦੇ \emph{ਨੁਮਾਇੰਦਿਆਂ} (representatives)~$t \in
 \equivrep{t}{\approx}$ ਰਾਹੀਂ ਉਹਨਾਂ ਦੀ ਗੱਲ ਕੀਤੀ ਹੈ। ਸਾਨੂੰ ਇਹ ਪੱਕਾ ਕਰਨਾ ਪਵੇਗਾ ਕਿ ਇਹ ਪਰਿਭਾਸ਼ਾਵਾਂ ਇਸ ਗੱਲ 'ਤੇ ਨਹੀਂ ਟਿਕੀਆਂ ਕਿ ਅਸੀਂ ਕਿਹੜੇ ਨੁਮਾਇੰਦੇ ਚੁਣਦੇ ਹਾਂ। ਭਾਵ, ਜੇ ਅਸੀਂ ਉਹੀ ਸਮਤੁੱਲ ਸ਼੍ਰੇਣੀਆਂ ਦੇਣ ਵਾਲੇ ਹੋਰ ਨੁਮਾਇੰਦੇ~$t'$ ਚੁਣੀਏ ($\equivrep{t}{\approx} = \equivrep{t'}{\approx}$), ਤਾਂ ਪਰਿਭਾਸ਼ਾਵਾਂ ਤੋਂ ਉਹੀ ਨਤੀਜਾ ਮਿਲੇ। ਮਿਸਾਲ ਵਜੋਂ, ਜੇ $R$ ਇੱਕ ਥਾਂ ਵਾਲਾ !!{predicate} ਹੈ, ਤਾਂ ਪਰਿਭਾਸ਼ਾ ਦੀ ਆਖ਼ਰੀ ਮੱਦ ਕਹਿੰਦੀ ਹੈ ਕਿ $\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{\Atom{R}{t}}$। ਜੇ ਕੋਈ ਹੋਰ ਪਦ~$t'$ ਹੋਵੇ ਜਿਸ ਲਈ $t \approx
 t'$ ਅਤੇ $\Sat/{M}{\Atom{R}{t'}}$, ਤਾਂ ਪਰਿਭਾਸ਼ਾ ਮੁਤਾਬਕ $\equivrep{t'}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$ ਹੋਣਾ ਪਵੇਗਾ। ਜੇ $t \approx t'$, ਤਾਂ $\equivrep{t}{\approx} =
 \equivrep{t'}{\approx}$, ਪਰ $\equivrep{t}{\approx}

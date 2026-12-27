@@ -157,21 +157,21 @@
       \hline
       ਤਰਕ & $R$ ਦੇ ਗੁਣ \dots & ਨਿਯਮ\\
       \hline
-      $\Log{T} = \Log{KT}$ & ਨਿੱਜਵਾਚਕ & $\Box$,
+      $\Log{T} = \Log{KT}$ & ਨਿੱਜਵਾਚਕ & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}
       \\ \hline
-      $\Log{D} = \Log{KD}$ & ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ & $\Box$,
+      $\Log{D} = \Log{KD}$ & ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{%
         \iftag{prvDiamond}{D}{D$\Box$}}{D$\Diamond$}
       \\ \hline
-      $\Log{K4}$ & ਸਕਰਮਕ & $\Box$,
+      $\Log{K4}$ & ਸਕਰਮਕ & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{4$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{B} = \Log{KTB}$ & ਨਿੱਜਵਾਚਕ, & $\Box$,
+      $\Log{B} = \Log{KTB}$ & ਨਿੱਜਵਾਚਕ, & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -180,7 +180,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{B$\Diamond$}{}
       \\ \hline
-      $\Log{S4} = \Log{KT4}$ & ਨਿੱਜਵਾਚਕ, & $\Box$,
+      $\Log{S4} = \Log{KT4}$ & ਨਿੱਜਵਾਚਕ, & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -189,7 +189,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{S5} = \Log{KT5}$ & ਨਿੱਜਵਾਚਕ, & $\Box$,
+      $\Log{S5} = \Log{KT5}$ & ਨਿੱਜਵਾਚਕ, & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -253,6 +253,8 @@
     \UnaryInf$\fCenter \Box\lnot!A, \lnot\Box\lnot!A$
     \RightLabel{5$\Box$}
     \UnaryInf$ \fCenter \Box\lnot!A, \Box\lnot\Box\lnot!A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$ \fCenter \Box\lnot\Box\lnot!A, \Box\lnot!A$
     \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Box\lnot!A \fCenter \Box\lnot\Box\lnot!A$
     \RightLabel{\RightR{\lif}}
@@ -278,7 +280,7 @@
 }
 \begin{ex}
 \Log{S5} ਲਈ ਸੀਕਵੈਂਟ ਕੈਲਕੁਲਸ \Cut{} ਨਿਯਮ ਤੋਂ ਬਿਨਾਂ ਪੂਰਨ ਨਹੀਂ ਹੈ; ਮਿਸਾਲ ਵਜੋਂ, \iftag{prvBox}{$\Diamond\Box !A \lif !A$}{$!A \lif
-\Box\Diamond !A$} ਤਰਕ~$\Log{S5}$ ਵਿੱਚ ਵੈਧ ਹੈ, ਪਰ \Cut{} ਤੋਂ ਬਿਨਾਂ ਇਸਦਾ ਕੋਈ ਨਿਗਮਨ ਨਹੀਂ ਹੈ। ਇਹ ਰਿਹਾ \Cut{} ਵਰਤ ਕੇ ਬਣਾਇਆ ਇੱਕ !!{derivation}:
+\Box\Diamond !A$} ਤਰਕ~$\Log{S5}$ ਵਿੱਚ ਵੈਧ ਹੈ, ਪਰ ਜਦੋਂ $!A$ ਇੱਕ !!{propositional variable} ਹੋਵੇ, ਤਾਂ \Cut{} ਤੋਂ ਬਿਨਾਂ ਇਸਦਾ ਕੋਈ ਨਿਗਮਨ ਨਹੀਂ ਹੈ। ਇਹ ਰਿਹਾ \Cut{} ਵਰਤ ਕੇ ਬਣਾਇਆ ਇੱਕ !!{derivation}, ਜੋ ਹਰੇਕ $!A$ ਲਈ ਠੀਕ ਹੈ:
 \begin{prooftree}
 \iftag{prvBox}{\iftag{prvDiamond}{%
 \Axiom$\Box !A \fCenter \Box!A$
@@ -306,6 +308,8 @@
 \UnaryInf$\Box!A \fCenter !A$
 \RightLabel{\Cut}
 \BinaryInf$ \fCenter \Box\lnot\Box!A, !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A, \Box\lnot\Box!A$
 \RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
@@ -320,11 +324,13 @@
 \UnaryInf$\lnot\Diamond!A , \Diamond!A \fCenter$
 \RightLabel{5$\Diamond$}
 \UnaryInf$\Diamond\lnot\Diamond!A , \Diamond!A\fCenter$
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$\Diamond!A, \Diamond\lnot\Diamond!A\fCenter $
 
 \RightLabel{\Cut}
-\BinaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
+\BinaryInf$!A, \Diamond\lnot\Diamond!A\fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$!A \fCenter \lnot\Diamond\lnot\Diamond!A$
 \RightLabel{\RightR{\lif}}

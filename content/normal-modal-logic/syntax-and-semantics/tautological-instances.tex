@@ -53,7 +53,7 @@
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{$\pSat{v}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}.
+        &\qquad \text{$\mSat{M}{}[w]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}.
       \end{align*}
 }}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
@@ -108,7 +108,7 @@
 }}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
 \begin{align*}
-        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
         \text{ਜਾਂ ਤਾਂ } \pSat{v}{!B} \text{ ਅਤੇ } \pSat{v}{!C}\\
         & \text{ਜਾਂ } \pSat/{v}{!B} \text{ ਅਤੇ } \pSat/{v}{!C}\\
         &\qquad \text{$\pSat{v}{}$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ}\\
@@ -116,7 +116,7 @@
         \text{ਜਾਂ ਤਾਂ } \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
             \subst{!D_n}{p_n}}}[w] \text{ ਅਤੇ }\\
         & \qquad \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
-          \subst{!D_n}{p_n}}}[w]\\ 
+          \subst{!D_n}{p_n}}}[w]\\
         &  \text{ ਜਾਂ } \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
             \subst{!D_n}{p_n}}}[w] \text{ ਅਤੇ }\\
         & \qquad \mSat/{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,

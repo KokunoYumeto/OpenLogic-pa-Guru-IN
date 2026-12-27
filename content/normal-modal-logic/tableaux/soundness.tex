@@ -72,14 +72,14 @@
 
 \begin{prop}
   ਜੇਕਰ ਕਿਸੇ !![obl]{formula}~$!A$ ਅਤੇ ਕਿਸੇ ਅਗੇਤਰ~$\sigma$ ਲਈ ਸਮੂਹ $\Gamma$
-  ਵਿੱਚ $\sFmla{\True}{!A}[\sigma]$ ਅਤੇ $\sFmla{\False}{!A}[\sigma]$ ਦੋਵੇਂ ਹਨ,
+  ਵਿੱਚ $\sFmla{\True}{!A}[\sigma]$ ਅਤੇ $\sFmla{\False}{!A}[\sigma]$ ਦੋਵੇਂ ਹਨ\iftag{prvFalse}{, ਜਾਂ ਉਸ ਵਿੱਚ $\sFmla{\True}{\lfalse}[\sigma]$ ਹੈ}{}\iftag{prvTrue}{, ਜਾਂ ਉਸ ਵਿੱਚ $\sFmla{\False}{\ltrue}[\sigma]$ ਹੈ}{},
   ਤਾਂ $\Gamma$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ।
 \end{prop}
 
 \begin{proof}
   ਅਜਿਹਾ ਕੋਈ ਮਾਡਲ~$\mModel{M}$ ਅਤੇ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਕੋਈ ਅਰਥ~$f$ ਨਹੀਂ
   ਹੋ ਸਕਦਾ ਜਿਸ ਲਈ $\mSat{M}{!A}[f(\sigma)]$ ਅਤੇ
-  $\mSat/{M}{!A}[f(\sigma)]$ ਦੋਵੇਂ ਹੋਣ।
+  $\mSat/{M}{!A}[f(\sigma)]$ ਦੋਵੇਂ ਹੋਣ।\iftag{prvFalse}{ ਹਮੇਸ਼ਾ $\mSat/{M}{\lfalse}[f(\sigma)]$ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਮਾਡਲ $\mModel{M}$, $\sFmla{\True}{\lfalse}[\sigma]$ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰ ਸਕਦਾ।}{}\iftag{prvTrue}{ ਹਮੇਸ਼ਾ $\mSat{M}{\ltrue}[f(\sigma)]$ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਮਾਡਲ $\mModel{M}$, $\sFmla{\False}{\ltrue}[\sigma]$ ਨੂੰ ਵੀ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਕਰ ਸਕਦਾ।}{}
 \end{proof}
 
 \begin{thm}[ਭਰੋਸੇਯੋਗਤਾ]
@@ -118,8 +118,7 @@
 ਹੈ ਕਿ ਵਧਾਈ ਹੋਈ ਸ਼ਾਖਾ, ਭਾਵ ਸਮੂਹ $\Gamma$ ਅਤੇ ਨਿਯਮ ਦੇ ਸਿੱਟੇ ਇਕੱਠੇ, ਹਾਲੇ ਵੀ
 ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ। ਜੇਕਰ ਨਿਯਮ ਨਾਲ ਸ਼ਾਖਾ ਵੰਡੀ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਅਸੀਂ ਦਿਖਾਉਣਾ ਹੈ
 ਕਿ ਇਸ ਤਰ੍ਹਾਂ ਬਣੀਆਂ ਦੋ ਸ਼ਾਖਾਵਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦੀ ਹੈ।
-\tagfalse{prvDiamond}
-ਪਹਿਲਾਂ ਅਸੀਂ ਸਿਰਫ਼ ਇੱਕ ਅਧਾਰ ਵਾਲੇ ਸੰਭਵ ਕਦਮ ਦੇਖਦੇ ਹਾਂ।
+ਪਹਿਲਾਂ ਅਸੀਂ ਉਹ ਨਿਯਮ ਦੇਖਦੇ ਹਾਂ ਜਿਹਨਾਂ ਨਾਲ ਸ਼ਾਖਾ ਨਹੀਂ ਵੰਡੀ ਜਾਂਦੀ।
 \begin{enumerate}
 \item ਅਸੀਂ $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$ ਉੱਤੇ
   $\TRule{\True}{\lnot}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ। ਤਾਂ ਵਧਾਈ ਹੋਈ ਸ਼ਾਖਾ
@@ -139,7 +138,7 @@
   $\mSat{M}{!C}[f(\sigma)]$। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਮਾਡਲ $\mModel{M}$,
   ਅਰਥ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ $\sFmla{\True}{!B}[\sigma]$ ਅਤੇ
   $\sFmla{\True}{!C}[\sigma]$ ਦੋਹਾਂ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
-\item ਅਸੀਂ $\sFmla{\False}{!B \lor !C} \in \Gamma$ ਉੱਤੇ
+\item ਅਸੀਂ $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ ਉੱਤੇ
   $\TRule{\False}{\lor}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ: ਸਵਾਲ।
 \item ਅਸੀਂ $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ ਉੱਤੇ
   $\TRule{\False}{\lif}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਸ਼ਾਖਾ 'ਤੇ
@@ -165,7 +164,7 @@
 \item ਅਸੀਂ $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$ ਉੱਤੇ
   $\TRule{\False}{\Box}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
   \iftag{probBox}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਇੱਕ ਨਵਾਂ
-    !!{signed formula}~$\sFmla{\False}{!A}[\sigma.n]$ ਮਿਲਦਾ ਹੈ, ਜਿੱਥੇ
+    !!{signed formula}~$\sFmla{\False}{!B}[\sigma.n]$ ਮਿਲਦਾ ਹੈ, ਜਿੱਥੇ
     $\sigma.n$ ਸ਼ਾਖਾ 'ਤੇ ਨਵਾਂ ਅਗੇਤਰ ਹੈ, ਭਾਵ $\sigma.n \notin P(\Gamma)$।
     ਕਿਉਂਕਿ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$
     ਅਤੇ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਅਰਥ~$f$ ਹੈ ਜਿਸ ਲਈ $\mSat{M}{\Gamma}[f]$,
@@ -189,7 +188,7 @@
 \item ਅਸੀਂ $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$ ਉੱਤੇ
   $\TRule{\True}{\Diamond}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ:
   \iftag{probDiamond}{ਸਵਾਲ।}{ਇਸ ਨਾਲ ਇੱਕ ਨਵਾਂ
-    !!{signed formula}~$\sFmla{\True}{!A}[\sigma.n]$ ਮਿਲਦਾ ਹੈ, ਜਿੱਥੇ
+    !!{signed formula}~$\sFmla{\True}{!B}[\sigma.n]$ ਮਿਲਦਾ ਹੈ, ਜਿੱਥੇ
     $\sigma.n$ ਸ਼ਾਖਾ 'ਤੇ ਨਵਾਂ ਅਗੇਤਰ ਹੈ, ਭਾਵ $\sigma.n \notin P(\Gamma)$।
     ਕਿਉਂਕਿ $\Gamma$ ਸੰਤੁਸ਼ਟ ਹੋ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਜਿਹਾ ਮਾਡਲ $\mModel{M}$
     ਅਤੇ $P(\Gamma)$ ਦਾ ਅਜਿਹਾ ਅਰਥ~$f$ ਹੈ ਜਿਸ ਲਈ $\mSat{M}{\Gamma}[f]$,
@@ -219,7 +218,7 @@
     $\sFmla{\False}{!B}[\sigma.n]$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।}
   }{}
 \end{enumerate}
-ਹੁਣ ਅਸੀਂ ਦੋ ਅਧਾਰਾਂ ਵਾਲੇ ਸੰਭਵ ਕਦਮ ਦੇਖੀਏ।
+ਹੁਣ ਅਸੀਂ ਉਹ ਨਿਯਮ ਦੇਖੀਏ ਜਿਹਨਾਂ ਨਾਲ ਸ਼ਾਖਾ ਵੰਡੀ ਜਾਂਦੀ ਹੈ।
 \begin{enumerate}
 \item ਅਸੀਂ $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ ਉੱਤੇ
   $\TRule{\False}{\land}$ ਨਿਯਮ ਵਰਤ ਕੇ ਸ਼ਾਖਾ ਵਧਾਉਂਦੇ ਹਾਂ। ਇਸ ਨਾਲ ਦੋ ਸ਼ਾਖਾਵਾਂ
@@ -257,7 +256,7 @@
   ਅਤੇ ਮਾਡਲ $\mModel{M}$, ਅਰਥ~$f$ ਦੇ ਹਵਾਲੇ ਨਾਲ~$\Delta$ ਨੂੰ ਸੰਤੁਸ਼ਟ ਕਰਦਾ ਹੈ।
   ਪਰ \olref{thm:tableau-soundness} ਤੋਂ ਸਮੂਹ $\Delta$ ਸੰਤੁਸ਼ਟ ਨਹੀਂ ਹੋ ਸਕਦਾ,
   ਕਿਉਂਕਿ ਉਸਦਾ ਇੱਕ ਬੰਦ !!{tableau} ਹੈ। ਇਹ ਸਵੈ-ਵਿਰੋਧ ਹੈ। ਸੋ ਆਖ਼ਰ
-  $\Gamma \Proves !A$ ਹੀ ਹੋਣਾ ਹੈ।
+  $\Gamma \Entails !A$ ਹੀ ਹੋਣਾ ਹੈ।
 \end{proof}
 
 \begin{cor}

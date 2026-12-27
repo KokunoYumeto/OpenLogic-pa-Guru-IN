@@ -35,10 +35,10 @@ $\tf{\star}[\Log L](x,y) =
     \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y) = \tf{\lif}[\LogCL](x,y)$,
     ਜੇਕਰ $x, y \in \{\True, \False\}$ ਹਨ।
   \end{enumerate}
-  ਤਾਂ ਸਮੂਹ~$V$ ਵਿੱਚ ਅਜਿਹੀ ਕਿਸੇ ਵੀ ਮੁੱਲ-ਵੰਡ $\pAssign v$ ਲਈ, ਜਿਸ ਵਾਸਤੇ
-  $\pAssign
-  v(p) \in \{\True,\False\}$ ਹੈ, $\pValue v[\Log L](!A) = \pValue
-  v[\LogCL](!A)$ ਹੈ।
+  ਤਾਂ ਸਮੂਹ~$V$ ਵਿੱਚ ਅਜਿਹੀ ਕਿਸੇ ਵੀ ਮੁੱਲ-ਵੰਡ $\pAssign v$ ਲਈ, ਜਿਸ ਵਿੱਚ
+  ਹਰੇਕ !![obl]{propositional variable}~$p$ ਲਈ $\pAssign v(p) \in \{\True,\False\}$ ਹੈ,
+  ਅਤੇ ਅਜਿਹੇ ਹਰੇਕ !![obl]{formula}~$!A$ ਲਈ, ਜੋ !![obl]{propositional variable}s ਤੋਂ ਸਿਰਫ਼
+  ਇਹੀ ਸੰਯੋਜਕ ਵਰਤ ਕੇ ਬਣਿਆ ਹੈ, $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$ ਹੈ।
 \end{prop}
 
 \begin{proof}
@@ -88,8 +88,7 @@ $\tf{\star}[\Log L](x,y) =
   ਇੱਕ !!{valuation} ਹੈ। \olref{prop:mvl-cl} ਤੋਂ ਹਰੇਕ $!A \in \Gamma$ ਲਈ
   $\pValue v[\Log L](!A) =
   \True$ ਹੈ ਅਤੇ $\pValue v[\Log L](!B) = \False$ ਹੈ।
-  ਕਿਉਂਕਿ $\True \in V^+$ ਅਤੇ $\False \notin V^+$ ਹਨ, ਇਸ ਲਈ $\pAssign v
-  \Entails[\Log L] \Gamma$ ਅਤੇ $\pAssign v \Entails/[\Log L] !B$ ਹਨ,
+  ਕਿਉਂਕਿ $\True \in V^+$ ਅਤੇ $\False \notin V^+$ ਹਨ, ਇਸ ਲਈ $\pSat{v}{\Gamma}[\Log L]$ ਅਤੇ $\pSat/{v}{!B}[\Log L]$ ਹਨ,
   ਭਾਵ $\Gamma \Entails/[\Log L] !B$ ਹੈ।
 \end{proof}
 \end{document}

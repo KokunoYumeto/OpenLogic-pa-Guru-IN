@@ -12,14 +12,14 @@
 
 \olref[acc]{sec} ਦਾ ਤਰੀਕਾ ਉਹਨਾਂ ਮਾਡਲਾਂ ਲਈ ਨਹੀਂ ਚੱਲਦਾ ਜਿਹੜੇ ਯੂਕਲਿਡੀ ਹਨ ਜਾਂ
 ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲੇ ਅਤੇ ਯੂਕਲਿਡੀ ਦੋਵੇਂ ਹਨ। \olref{fig:ser-eucl} ਦੇ ਉੱਪਰ ਵਾਲਾ ਮਾਡਲ ਦੇਖੋ,
-ਜਿਹੜਾ ਯੂਕਲਿਡੀ ਵੀ ਹੈ ਅਤੇ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਵੀ। ਮੰਨ ਲਓ ਕਿ $\Gamma = \{p, \Box p \}$।
+ਜਿਹੜਾ ਯੂਕਲਿਡੀ ਵੀ ਹੈ ਅਤੇ ਕਿਤੇ ਨਾ ਰੁਕਣ ਵਾਲਾ ਵੀ। ਮੰਨ ਲਓ ਕਿ \iftag{prvBox}{$\Gamma = \{p, \Box p \}$}{$\Gamma = \{p, \lnot p, \Diamond\lnot p, \Box p\}$}।
 ਸਮੂਹ $\Gamma$ ਰਾਹੀਂ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਲਈਏ ਤਾਂ $[w_1] = [w_3]$, ਕਿਉਂਕਿ $w_1$
 ਅਤੇ $w_3$ ਹੀ ਉਹ ਦੁਨੀਆਵਾਂ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ~$\Gamma$ ਦੇ ਬਿਲਕੁਲ ਉਹੀ ਫ਼ਾਰਮੂਲੇ
 ਸੱਚ ਹਨ। ਕਿਸੇ ਵੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ ਵਿੱਚ ਮਾਡਲ $\mModel{M}$ ਤੋਂ ਮਿਲਿਆ ਤੀਰ ਵੀ ਹੋਵੇਗਾ,
 ਜਿਵੇਂ \olref{fig:ser-eucl2} ਵਿੱਚ ਦਿਖਾਇਆ ਹੈ। ਉਹ ਮਾਡਲ ਯੂਕਲਿਡੀ ਨਹੀਂ ਹੈ।
 ਇੰਨਾ ਹੀ ਨਹੀਂ, ਅਸੀਂ ਉਸ ਮਾਡਲ ਵਿੱਚ ਤੀਰ ਜੋੜ ਕੇ ਵੀ ਉਸਨੂੰ ਯੂਕਲਿਡੀ ਨਹੀਂ ਬਣਾ ਸਕਦੇ।
 ਸਾਨੂੰ $[w_2]$ ਅਤੇ $[w_4]$ ਵਿਚਕਾਰ ਦੋਹੀਂ ਪਾਸੀਂ ਤੀਰ ਜੋੜਨੇ ਪੈਣਗੇ, ਅਤੇ ਫਿਰ
-$w_2$ ਅਤੇ~$w_5$ ਵਿਚਕਾਰ ਵੀ। ਪਰ ਫ਼ਾਰਮੂਲਾ $\Box
+$[w_2]$ ਅਤੇ~$[w_5]$ ਵਿਚਕਾਰ ਵੀ। ਪਰ ਫ਼ਾਰਮੂਲਾ $\Box
 p$ ਦੁਨੀਆ~$w_2$ ਵਿੱਚ ਸੱਚ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਜਦਕਿ $p$ ਦੁਨੀਆ~$w_5$ ਵਿੱਚ ਝੂਠ ਹੈ।
 
 \begin{figure}[htpb]
@@ -62,25 +62,26 @@ p$ ਦੁਨੀਆ~$w_2$ ਵਿੱਚ ਸੱਚ ਹੋਣਾ ਚਾਹੀਦਾ 
     \node[world] (w1)
           [label={left: \mFalse{p}},
             label={right:$[w_1]=[w_3]$},
-            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$};
     \node[world] (w2)
          [label={right: \mTrue{p}},
            label = {below: $\mSat{{}}{\Box p}$},
-           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+           right=of w1, yshift=1.5cm] {$[w_2]$};
+    \draw[reflexive above] (w2) to (w2);
     \draw[->] (w1) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
            label={below: $\mSat/{{}}{\Box p}$},
            right=of w1,yshift=-1.5cm] {$[w_4]$};
     \draw[->] (w1) to (w4);
-    \draw[reflexive above] (w4) to (w4);     
+    \draw[reflexive above] (w4) to (w4);
     \node[world] (w5)
          [label={right: \mFalse{p}},
              label=below:$\mSat/{{}}{\Box p}$,
-             right=of w4] {$[w_5]$}; 
+             right=of w4] {$[w_5]$};
     \draw[->, bend left] (w4) to (w5);
     \draw[->, bend left] (w5) to (w4);
-    \draw[reflexive above] (w5) to (w5);     
+    \draw[reflexive above] (w5) to (w5);
   \end{tikzpicture}
   \caption{\olref{fig:ser-eucl} ਵਿਚਲੇ ਮਾਡਲ ਦੀ ਫ਼ਿਲਟ੍ਰੇਸ਼ਨ।}
   \ollabel{fig:ser-eucl2}

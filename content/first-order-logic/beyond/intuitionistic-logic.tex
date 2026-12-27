@@ -66,6 +66,8 @@ a^b = \sqrt{3}^{\log_3 4} = 3^{1/2 \cdot \log_3 4} = (3^{\log_3
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -101,6 +103,7 @@ u$ ਹਾਲਤ~$u$ ਤੋਂ ਅੱਗੋਂ ਆ ਸਕਣ ਵਾਲੀ ਇੱ�
 \item $\mSat{M}{(!A \lor !B)}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\mSat{M}{!A}[w]$ ਹੋਵੇ ਜਾਂ $\mSat{M}{!B}[w]$ ਹੋਵੇ।
 \item $\mSat{M}{(!A \lif !B)}[w]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ ਇਹ ਸ਼ਰਤ ਪੂਰੀ ਹੋਵੇ: ਜਦੋਂ ਵੀ $w' \geq w$ ਅਤੇ $\mSat{M}{!A}[w']$ ਹੋਣ, ਤਾਂ $\mSat{M}{!B}[w']$ ਹੋਵੇ।
 \end{enumerate}
+($\lnot !A$, $\ltrue$ ਅਤੇ $!A \liff !B$ ਨੂੰ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $!A \lif \lfalse$, $\lfalse \lif \lfalse$ ਅਤੇ $(!A \lif !B) \land (!B \lif !A)$ ਪੜ੍ਹੋ।)
 ਇੱਕ ਚੰਗਾ ਅਭਿਆਸ ਇਹ ਹੈ ਕਿ ਕ੍ਰਿਪਕੀ ਦੀ ਅਜਿਹੀ !!{structure} ਘੜਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜੋ ਪ੍ਰਤਿ-ਉਦਾਹਰਣ ਦੇ ਕੇ ਦਿਖਾਵੇ ਕਿ $\lnot (p \land q) \lif
 (\lnot p \lor \lnot q)$ ਇੰਟਿਊਸ਼ਨਿਸਟਿਕ ਤਰਕ ਵਿੱਚ ਵੈਧ ਨਹੀਂ ਹੈ।
 

@@ -34,7 +34,7 @@
   ਰੁਕ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਅਸੀਂ ਇਸੇ ਤਰ੍ਹਾਂ ਇੱਕ ਸੀਮਿਤ ਮਾਡਲ~$\Struct M'$ ਬਣਾ ਸਕਦੇ ਹਾਂ।
   ਮੰਨ ਲਓ ਕਿ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ~$k$ ਕਦਮਾਂ ਬਾਅਦ ਰੁਕ ਜਾਂਦੀ ਹੈ।
   ਪ੍ਰਾਂਤ~$\Domain{M'}$ ਵਜੋਂ ਸਮੂਹ $\{0, \dots, n\}$ ਲਓ।
-  ਇੱਥੇ~$n$ ਲਈ~$k$ ਅਤੇ ਲੜੀ~$w$ ਦੀ ਲੰਬਾਈ ਵਿੱਚੋਂ ਵੱਡਾ ਮੁੱਲ ਲਓ। ਮੰਨ ਲਓ ਕਿ
+  ਇੱਥੇ~$n$ ਲਈ~$k$ ਅਤੇ ਲੜੀ~$w$ ਦੀ ਲੰਬਾਈ ਵਿੱਚੋਂ ਵੱਡੀ ਸੰਖਿਆ ਵਿੱਚ~$1$ ਜੋੜ ਕੇ ਮਿਲਿਆ ਮੁੱਲ ਲਓ। ਮੰਨ ਲਓ ਕਿ
 \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -67,9 +67,9 @@
 
   \begin{prob}
     ਮੰਨ ਲਓ ਕਿ $M$ ਇੱਕ ਟਿਊਰਿੰਗ ਮਸ਼ੀਨ ਹੈ ਜਿਸਦੀ ਇੱਕੋ ਇੱਕ ਅਵਸਥਾ $q_0$ ਹੈ ਅਤੇ ਜਿਸਦੀ
-    ਇੱਕੋ ਇੱਕ ਹਦਾਇਤ $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$ ਹੈ।
+    ਇੱਕੋ ਇੱਕ ਹਦਾਇਤ $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$ ਹੈ।
     ਮੰਨ ਲਓ ਕਿ ਪ੍ਰਾਂਤ $\Domain{M''} = \{0, 1, 2\}$ ਹੈ, ਮੁੱਲ $\Assign{\prime}{M''}(0) =
-    \Assign{\prime}{M'}(1) = 1$ ਅਤੇ $\Assign{\prime}{M''}(2) = 2$ ਹਨ, ਅਤੇ
+    \Assign{\prime}{M''}(1) = 1$ ਅਤੇ $\Assign{\prime}{M''}(2) = 2$ ਹਨ, ਅਤੇ
     ਸੰਬੰਧ $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$ ਹੈ।
     ਸੰਬੰਧਾਂ $\Assign{\Obj Q_{q_0}}{M''}$ ਅਤੇ $\Assign{\Obj
     S_{\TMblank}}{M''}$ ਦੇ ਨਾਲ-ਨਾਲ ਸੰਬੰਧ $\Assign{\Obj S_{\TMendtape}}{M''}$
@@ -78,7 +78,7 @@
     ਦਾ ਮੁੱਲ ਨਹੀਂ ਹੈ। ਇਹ ਪੱਕਾ ਕਰੋ ਕਿ ਬਣਤਰ~$\Struct{M''}$ ਵਿੱਚ ਹੇਠਲੀਆਂ ਦੋਵੇਂ ਗੱਲਾਂ ਸੱਚ ਹੋਣ:
 \begin{align*}
     & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
-      \land 
+      \land
       \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))] \text{\quad ਹਰੇਕ $n \in \Nat$ ਲਈ}\\
     & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
     \end{align*}
@@ -113,7 +113,7 @@
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x, y))) \land {}\\
+!A(x', y) \land !B(y'))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -147,21 +147,21 @@
   ਲਈ ਸੀ, ਸਿਰਫ਼ ਇਹ ਫ਼ਰਕ ਹੈ:
 \begin{align*}
     \Domain{M'} & = \{0, \dots, n\},\\
-    \Assign{\prime}{M'}(x) & = 
+    \Assign{\prime}{M'}(x) & =
     \begin{cases}
       x + 1 &\text{ਜੇਕਰ $x < n$ ਹੋਵੇ}\\
       n &\text{ਬਾਕੀ ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ,}
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $x < y$ ਹੋਵੇ ਜਾਂ $x = y = n$ ਹੋਵੇ।}
   \end{align*}
-  ਇੱਥੇ $n = \max(k,\len{w})$ ਹੈ, ਅਤੇ $k$ ਸਭ ਤੋਂ ਛੋਟੀ ਅਜਿਹੀ ਸੰਖਿਆ ਹੈ ਜਿਸ ਲਈ ਮਸ਼ੀਨ
+  ਇੱਥੇ $n = \max(k,\len{w}) + 1$ ਹੈ, ਅਤੇ $k$ ਸਭ ਤੋਂ ਛੋਟੀ ਅਜਿਹੀ ਸੰਖਿਆ ਹੈ ਜਿਸ ਲਈ ਮਸ਼ੀਨ
   $M$ ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ~$k$ ਕਦਮਾਂ ਬਾਅਦ ਰੁਕ ਚੁੱਕੀ ਹੁੰਦੀ ਹੈ।
   ਇਹ ਜਾਂਚ ਤੁਸੀਂ ਆਪ ਕਰੋ ਕਿ $\Sat{M'}{!T'(M,w) \land !E(M,w)}$।
 \end{proof}
 
 \begin{prob}
   \olref[tur][und][tra]{lem:halts-sat} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰਨ ਲਈ ਸਿੱਧ ਕਰੋ ਕਿ
-  $\Sat{M'}{!T(M,w) \land E(M,w)}$।
+  $\Sat{M'}{!T'(M,w) \land !E(M,w)}$।
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -172,13 +172,13 @@
 \begin{proof}
   ਅਸੀਂ ਪ੍ਰਤਿਧਨਾਤਮਕ ਸਿੱਧ ਕਰਦੇ ਹਾਂ। ਮੰਨ ਲਓ ਕਿ ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ
   ਨਹੀਂ ਰੁਕਦੀ। ਜੇਕਰ ਵਾਕ $!T'(M,w) \land !E(M,w)$ ਦਾ ਕੋਈ ਵੀ ਮਾਡਲ ਨਹੀਂ ਹੈ,
-  ਤਾਂ ਸਾਡਾ ਕੰਮ ਹੋ ਗਿਆ। ਸੋ ਮੰਨ ਲਓ ਕਿ ਬਣਤਰ $\Struct{M}$ ਵਾਕ~$!T(M,w) \land !E(M, w)$
+  ਤਾਂ ਸਾਡਾ ਕੰਮ ਹੋ ਗਿਆ। ਸੋ ਮੰਨ ਲਓ ਕਿ ਬਣਤਰ $\Struct{M}$ ਵਾਕ~$!T'(M,w) \land !E(M, w)$
   ਦਾ ਇੱਕ ਮਾਡਲ ਹੈ। ਸਾਨੂੰ ਦਿਖਾਉਣਾ ਹੈ ਕਿ ਇਹ ਮਾਡਲ ਸੀਮਿਤ ਨਹੀਂ ਹੋ ਸਕਦਾ।
 
   ਠੀਕ \olref[ver]{lem:config} ਵਾਂਗ ਅਸੀਂ ਸਿੱਧ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿ ਜੇਕਰ ਮਸ਼ੀਨ~$M$
   ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ~$n$ ਕਦਮਾਂ ਬਾਅਦ ਵੀ ਨਹੀਂ ਰੁਕੀ, ਤਾਂ $!T'(M,w)
-  \Entails !C(M, w, n) \land !B(\num{n})$।
-  ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ ਰੁਕਦੀ ਹੀ ਨਹੀਂ, ਇਸ ਲਈ ਹਰੇਕ~$n \in \Nat$ ਲਈ
+  \Entails !C(M, w, n)$, ਅਤੇ ਜੇਕਰ $n > 0$ ਹੋਵੇ, ਤਾਂ $!T'(M,w) \Entails !B(\num{n})$ ਵੀ।
+  ਮਸ਼ੀਨ $M$ ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ ਰੁਕਦੀ ਹੀ ਨਹੀਂ, ਇਸ ਲਈ ਹਰੇਕ~$n > 0$ ਲਈ
   ਸਾਨੂੰ $!T'(M,w) \Entails !C(M, w, n) \land
   !B(\num{n})$ ਮਿਲਦਾ ਹੈ। ਧਿਆਨ ਦਿਓ ਕਿ \olref[rep]{prop:mlessk} ਤੋਂ ਹਰੇਕ~$k < n$ ਲਈ
   $!T'(M,w) \Entails \num{k} < \num{n}$ ਮਿਲਦਾ ਹੈ।
@@ -191,7 +191,7 @@
 
 \begin{prob}
   \olref[tur][und][tra]{lem:sat-halts} ਦਾ ਸਬੂਤ ਪੂਰਾ ਕਰਨ ਲਈ ਸਿੱਧ ਕਰੋ ਕਿ ਜੇਕਰ ਮਸ਼ੀਨ~$M$
-  ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ~$n$ ਕਦਮਾਂ ਬਾਅਦ ਵੀ ਨਹੀਂ ਰੁਕੀ, ਤਾਂ $!T'(M,w) \Entails !B(\num{n})$।
+  ਇਨਪੁੱਟ~$w$ ਨਾਲ ਚਲਾਉਣ 'ਤੇ~$n$ ਕਦਮਾਂ ਬਾਅਦ ਵੀ ਨਹੀਂ ਰੁਕੀ ਅਤੇ $n > 0$ ਹੈ, ਤਾਂ $!T'(M,w) \Entails !B(\num{n})$।
 \end{prob}
 
 \begin{thm}[ਟ੍ਰਾਖਟੈਨਬ੍ਰੌਟ ਦੀ ਥਿਊਰਮ]

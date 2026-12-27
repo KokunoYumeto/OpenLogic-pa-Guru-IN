@@ -67,9 +67,10 @@ latexmk -r ../../../latexmkrc completeness
 - ਸਾਰਾ ਅਨੁਵਾਦ ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਿਆ ਅਤੇ ਸੁਧਾਰਿਆ (763 ਫ਼ਾਈਲਾਂ, 1,300 ਤੋਂ ਵੱਧ ਸੁਧਾਰ), ਦਸੰਬਰ 2026: Claude Opus 5.6 (Anthropic, effort extra high)।
 - ਨਮੂਨੇ ਦਾ ਅਧਿਆਇ, ਹਦਾਇਤਾਂ, ਸਾਰੇ ਹਿੱਸਿਆਂ ਨੂੰ ਜੋੜਨਾ, ਟਾਈਪਸੈਟਿੰਗ ਅਤੇ ਜਾਂਚ: Claude Opus 5.6 (Anthropic, effort max)।
 - ਟਾਈਪਸੈਟਿੰਗ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਹਿੰਦੀ ਐਡੀਸ਼ਨਾਂ ਤੋਂ ਆਈਆਂ ਹਨ: GPT-5.6 Sol (OpenAI, reasoning effort ultra), Claude Opus 5.5 ਅਤੇ Claude Opus 5.6 (Anthropic, effort max)।
+- ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ Richard Zach ਦੀਆਂ 25 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ: Claude Opus 5.6 (Anthropic, effort high); ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਿਆ: Claude Opus 5.6 (Anthropic, effort medium)।
 - ਤਾਲਮੇਲ: Floris Alderliefste।
 
-ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਦਾ ਜੋ ਰੂਪ ਇੱਥੇ ਹੈ, ਉਹ revision `1e06e297` ਹੈ।
+ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਦਾ ਜੋ ਰੂਪ ਇੱਥੇ ਹੈ, ਉਹ revision `b7816c38` ਹੈ।
 
 ਲਾਇਸੰਸ: [ਕ੍ਰੀਏਟਿਵ ਕਾਮਨਜ਼ ਐਟਰੀਬਿਊਸ਼ਨ 4.0 ਇੰਟਰਨੈਸ਼ਨਲ](https://creativecommons.org/licenses/by/4.0/)। [ਤਸਵੀਰਾਂ](https://github.com/OpenLogicProject/photos) ਦੀਆਂ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਹਨ; ਉਹ ਕਿਤਾਬ ਦੇ ਅਖੀਰ ਵਿੱਚ ਲਿਖੀਆਂ ਹਨ। ਫੌਂਟ SIL Open Font License ਹੇਠ ਹਨ (`fonts/OFL.txt`)।
 

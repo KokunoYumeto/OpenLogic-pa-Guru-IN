@@ -46,13 +46,14 @@
 \begin{defn}[ਸ਼ੁਰੂਆਤੀ ਪੂਰੀ ਹਾਲਤ]
 ਇਨਪੁੱਟ $I \in \Sigma^*$ ਲਈ ਮਸ਼ੀਨ $M$ ਦੀ \emph{ਸ਼ੁਰੂਆਤੀ ਪੂਰੀ ਹਾਲਤ} (initial configuration) ਇਹ ਹੈ:
 \[
-\tuple{\TMendtape \frown I, 1, q_0}.
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
 \]
 \end{defn}
 
 \begin{explain}
 ਚਿੰਨ੍ਹ~$\frown$ ਦਾ ਮਤਲਬ ਹੈ \emph{ਸਿਰੇ ਨਾਲ ਸਿਰਾ ਜੋੜਨਾ} (concatenation): ਇਨਪੁੱਟ ਦੀ ਲੜੀ
-ਖੱਬੇ ਸਿਰੇ ਦੇ ਚਿੰਨ੍ਹ ਦੇ ਐਨ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।
+ਖੱਬੇ ਸਿਰੇ ਦੇ ਚਿੰਨ੍ਹ ਦੇ ਐਨ ਸੱਜੇ ਪਾਸਿਓਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਆਖ਼ਰੀ~$\TMblank$ ਪੱਕਾ ਕਰਦਾ ਹੈ ਕਿ
+ਇਨਪੁੱਟ ਖਾਲੀ ਹੋਣ 'ਤੇ ਵੀ ਖ਼ਾਨਾ~$1$ ਮੌਜੂਦ ਹੋਵੇ।
 \end{explain}
 
 \begin{defn}

@@ -99,10 +99,12 @@ p}[w_1]$ ਮਿਲਦਾ ਹੈ।
 ਸ਼ਾਇਦ ਇਹ ਸੁਣ ਕੇ ਹੈਰਾਨੀ ਹੋਵੇ ਕਿ ਜਵਾਬ ਨਾਂਹ ਹੈ।
 ਸਗੋਂ ਅਜਿਹੇ !![obl]{formula}s ਦਾ ਵੀ ਸੱਚਾ ਐਲਾਨ ਕਰਨਾ ਸੰਭਵ ਹੈ ਜੋ ਐਲਾਨ ਹੁੰਦਿਆਂ ਹੀ ਸੱਚ ਨਹੀਂ ਰਹਿੰਦੇ।
 ਉਦਾਹਰਣ ਵਜੋਂ, \olref{fig:announcement-example} ਵਿੱਚ ਦੁਨੀਆ~$w_1$ ਵਿੱਚ $p \land \lnot \Knows_b p$ ਦਾ ਐਲਾਨ ਕਰਨ ਦੇ ਅਸਰ ਦੇਖੋ।
-ਅਸਲ ਵਿੱਚ $\mModel M \mid p$ ਅਤੇ $\mModel M \mid (p \land \lnot \Knows_b p)$ ਇੱਕੋ ਮਾਡਲ ਹਨ।
-ਪਰ ਜਿਵੇਂ ਅਸੀਂ ਪਹਿਲਾਂ ਹੀ ਦੇਖਿਆ ਹੈ, $\mSat{M \mid p}{\Knows_b
-p}[w'_1]$ ਹੈ।
-ਇਸ ਲਈ $\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
-(p \land \lnot \Knows_b p)}[w'_1]$ ਹੈ, ਸੋ ਇਹ ਅਜਿਹਾ !!{formula} ਹੈ ਜੋ ਐਲਾਨ ਹੁੰਦਿਆਂ ਹੀ ਝੂਠ ਹੋ ਜਾਂਦਾ ਹੈ। 
+ਕਿਉਂਕਿ $\mSat{M}{\Knows_b p}[w_3]$ ਹੈ, ਇਸ ਲਈ $\mModel M \mid (p \land \lnot \Knows_b p)$ ਉਹ ਮਾਡਲ ਹੈ ਜੋ $\mModel M \mid p$ ਵਿੱਚੋਂ ਦੁਨੀਆ~$w'_3$ ਕੱਢ ਦੇਣ ਨਾਲ ਮਿਲਦਾ ਹੈ।
+ਦੋਹਾਂ ਮਾਡਲਾਂ ਵਿੱਚ ਵਿਅਕਤੀ~$b$ ਲਈ~$w'_1$ ਤੋਂ ਸਿਰਫ਼ ਦੁਨੀਆ~$w'_1$ ਤੱਕ ਹੀ ਪਹੁੰਚ ਹੈ। ਸੋ ਜਿਵੇਂ $\mSat{M \mid p}{\Knows_b p}[w'_1]$ ਹੈ, ਉਵੇਂ ਹੀ $\mSat{M \mid (p \land \lnot \Knows_b p)}{\Knows_b p}[w'_1]$ ਵੀ ਹੈ।
+ਇਸ ਲਈ ਸਾਨੂੰ ਇਹ ਮਿਲਦਾ ਹੈ:
+\[
+\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b p)}[w'_1],
+\]
+ਸੋ ਇਹ ਅਜਿਹਾ !!{formula} ਹੈ ਜੋ ਐਲਾਨ ਹੁੰਦਿਆਂ ਹੀ ਝੂਠ ਹੋ ਜਾਂਦਾ ਹੈ। 
 
 \end{document}

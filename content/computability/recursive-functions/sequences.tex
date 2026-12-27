@@ -145,7 +145,10 @@ $(s)_i$ ਵਰਤਾਂਗੇ, ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੇ ਪਦ 
 ਗੁਣਨਖੰਡ ਹਨ। ਹਰੇਕ ਗੁਣਨਖੰਡ ਵੱਧ ਤੋਂ ਵੱਧ~$p_{k-1}$ ਹੈ ਅਤੇ ਹਰੇਕ ਦੀ ਘਾਤ ਵੱਧ
 ਤੋਂ ਵੱਧ $x+1$ ਹੈ। ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਜੇ ਅਸੀਂ ਪਰਿਭਾਸ਼ਾ ਇਹ ਦੇਈਏ:
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) = \begin{cases}
+1 & \text{ਜੇਕਰ $k=0$},\\
+p_{k-1}^{k \cdot (x+1)} & \text{ਜੇਕਰ $k>0$},
+\end{cases}
 \]
 ਤਾਂ ਉੱਪਰ ਬਿਆਨ ਕੀਤੇ ਅਨੁਕ੍ਰਮ~$s$ ਦਾ ਸੰਖਿਆ ਵਾਲਾ ਕੋਡ ਵੱਧ ਤੋਂ
 ਵੱਧ~$\fn{sequenceBound}(x,k)$ ਹੈ।
@@ -160,8 +163,9 @@ $(s)_i$ ਵਰਤਾਂਗੇ, ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੇ ਪਦ 
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
 
 \begin{prob}
@@ -182,7 +186,7 @@ $(s)_i$ ਵਰਤਾਂਗੇ, ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੇ ਪਦ 
 \begin{prop}
   \ollabel{prop:subseq}
   ਫਲਨ $\fn{subseq}(s, i, n)$ ਮੁੱਢਲਾ ਰਿਕਰਸਿਵ ਹੈ। ਇਹ $s$ ਦਾ ਉਹ ਉਪ-ਅਨੁਕ੍ਰਮ
-  ਦਿੰਦਾ ਹੈ ਜਿਸਦੀ ਲੰਬਾਈ~$n$ ਹੈ ਅਤੇ ਜੋ $i$ਵੇਂ ਤੱਤ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।
+  ਦਿੰਦਾ ਹੈ ਜਿਸਦੀ ਲੰਬਾਈ~$n$ ਹੈ ਅਤੇ ਜੋ $i$ਵੇਂ ਤੱਤ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਜੇ ਅਜਿਹਾ ਕੋਈ ਉਪ-ਅਨੁਕ੍ਰਮ ਨਾ ਹੋਵੇ, ਤਾਂ ਇਹ $0$ ਦਿੰਦਾ ਹੈ।
 \end{prop}
 
 \begin{proof}

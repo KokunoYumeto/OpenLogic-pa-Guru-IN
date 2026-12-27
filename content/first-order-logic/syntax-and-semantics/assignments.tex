@@ -89,7 +89,7 @@ $\eq[t_1][t_2]$। ਪਿਛਲੀਆਂ ਦੋਹਾਂ ਸਥਿਤੀਆਂ �
     \olref{prop:valindep} ਤੋਂ, ਹਰੇਕ $i = 1$, \dots,~$k$ ਲਈ
     $\Value{t_i}{M}[s_1] =
     \Value{t_i}{M}[s_2]$ ਹੈ। ਸੋ ਸਾਨੂੰ
-    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    $\langle \Value{t_1}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
     \in \Assign{R}{M}$ ਵੀ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ $\Sat{M}{\indfrm}[s_2]$।}
 \item
   \indcase{!A}{\eq[t_1][t_2]}{ਮੰਨ ਲਓ $\Sat{M}{\indfrm}[s_1]$ ਹੈ।
@@ -97,7 +97,7 @@ $\eq[t_1][t_2]$। ਪਿਛਲੀਆਂ ਦੋਹਾਂ ਸਥਿਤੀਆਂ �
 \begin{align*}
       \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
       & \text{(\olref{prop:valindep} ਤੋਂ)} \\
-      & = \Value{t_2}{M}[s_1] 
+      & = \Value{t_2}{M}[s_1]
       & \text{(ਕਿਉਂਕਿ $\Sat{M}{\eq[t_1][t_2]}[s_1]$ ਹੈ)}\\
       &= \Value{t_2}{M}[s_2]
       & \text{(\olref{prop:valindep} ਤੋਂ),}
@@ -105,7 +105,8 @@ $\eq[t_1][t_2]$। ਪਿਛਲੀਆਂ ਦੋਹਾਂ ਸਥਿਤੀਆਂ �
     ਇਸ ਲਈ $\Sat{M}{\eq[t_1][t_2]}[s_2]$ ਹੈ।}
 \end{enumerate}
 
-ਹੁਣ ਮੰਨ ਲਓ ਕਿ~$!A$ ਤੋਂ ਘੱਟ ਪੇਚੀਦਾ ਹਰੇਕ !![obl]{formula} $!B$ ਲਈ
+ਹੁਣ ਮੰਨ ਲਓ ਕਿ~$!A$ ਤੋਂ ਘੱਟ ਪੇਚੀਦਾ ਹਰੇਕ !![obl]{formula} $!B$ ਲਈ,
+ਅਤੇ~$!B$ ਦੇ ਮੁਕਤ ਚਲਾਂ ਨੂੰ ਇੱਕੋ ਮੁੱਲ ਦੇਣ ਵਾਲੀਆਂ ਸਾਰੀਆਂ ਚਲ-ਨਿਯੁਕਤੀਆਂ $s_1$, $s_2$ ਲਈ,
 $\Sat{M}{!B}[s_1]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!B}[s_2]$।
 ਆਗਮਨ ਕਦਮ ਵਿੱਚ ਅਸੀਂ~$!A$ ਦੇ ਮੁੱਖ ਸੰਯੋਜਕ ਮੁਤਾਬਕ ਸਥਿਤੀਆਂ ਵੰਡ ਕੇ ਦੇਖਦੇ ਹਾਂ।
 ਹਰੇਕ ਸਥਿਤੀ ਵਿੱਚ ਅਸੀਂ !![obl]{biconditional} ਦੀ ਸਿਰਫ਼ ਸਿੱਧੀ ਦਿਸ਼ਾ
@@ -182,8 +183,8 @@ $\Sat{M}{!B}[s_1]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ $\Sat{M}{!B}
       ਹਰੇਕ $m \in \Domain{M}$ ਲਈ $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$ ਹੈ।
       ਅਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਹਰੇਕ $m \in \Domain{M}$ ਲਈ
       $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ ਵੀ ਹੈ। ਸੋ ਕੋਈ ਵੀ $m \in \Domain{M}$
-      ਲਓ, ਅਤੇ $s_1' = \Subst{s}{m}{x}$ ਅਤੇ $s_2' =
-      \Subst{s}{m}{x}$ ਨੂੰ ਦੇਖੋ। ਸਾਨੂੰ $\Sat{M}{!B}[s_1']$ ਮਿਲਦਾ ਹੈ।
+      ਲਓ, ਅਤੇ $s_1' = \Subst{s_1}{m}{x}$ ਅਤੇ $s_2' =
+      \Subst{s_2}{m}{x}$ ਨੂੰ ਦੇਖੋ। ਸਾਨੂੰ $\Sat{M}{!B}[s_1']$ ਮਿਲਦਾ ਹੈ।
       ਫ਼ਾਰਮੂਲੇ~$!B$ ਦੇ ਮੁਕਤ ਚਲ, ਚਲਾਂ $x_1$, \dots, $x_n$ ਅਤੇ $x$ ਵਿੱਚੋਂ
       ਹਨ। $s_1'(x_i) = s_2'(x_i)$ ਹੈ, ਕਿਉਂਕਿ $s_1'$ ਅਤੇ $s_2'$ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ $s_1$ ਅਤੇ~$s_2$ ਦੇ $x$-ਰੂਪ ਹਨ, ਅਤੇ ਜਿਵੇਂ ਅਸੀਂ ਮੰਨਿਆ ਹੈ,
       $s_1(x_i) = s_2(x_i)$ ਹੈ। ਅਸੀਂ $s_1'$ ਅਤੇ~$s_2'$ ਜਿਵੇਂ ਤੈਅ ਕੀਤੀਆਂ
@@ -281,7 +282,7 @@ $\Sat{M}{!A}$ ਹੋਵੇ।
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}
-ਮੰਨ ਲਓ $\Lang L$ ਅਜਿਹੀ ਭਾਸ਼ਾ ਹੈ ਜਿਸ ਵਿੱਚ ਕੋਈ ਵੀ !!{function} ਨਹੀਂ।
+ਮੰਨ ਲਓ $\Lang L$ ਅਜਿਹੀ ਭਾਸ਼ਾ ਹੈ ਜਿਸ ਵਿੱਚ ਅਨੰਤ !!{constant}s ਹਨ, ਪਰ ਕੋਈ ਵੀ !!{function} ਨਹੀਂ।
 ਇੱਕ !!{structure}~$\Struct M$, ਇੱਕ !!{constant} $c$ ਅਤੇ ਇੱਕ ਤੱਤ
 $a \in \Domain M$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ $\Struct M[a/c]$ ਉਹ !!{structure} ਹੈ
 ਜਿਹੜੀ ਬਣਤਰ~$\Struct M$ ਵਰਗੀ ਹੀ ਹੈ, ਸਿਰਫ਼ $\Assign{c}{M[a/c]} = a$ ਹੈ।
@@ -335,7 +336,7 @@ $a \in \Domain M$ ਦਿੱਤੇ ਹੋਣ, ਤਾਂ $\Struct M[a/c]$ ਉਹ !
     $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$ ਹੋਵੇ।}}{}
 \end{enumerate}
 ਮੰਨ ਲਓ $x_1$, \dots, $x_n$ ਫ਼ਾਰਮੂਲੇ~$!A$ ਦੇ ਸਾਰੇ ਮੁਕਤ !!{variable}s
-ਹਨ, $c_1$, \dots, $c_n$ ਅਜਿਹੇ ਅਚਲ-ਚਿੰਨ੍ਹ ਹਨ ਜਿਹੜੇ~$!A$ ਵਿੱਚ ਨਹੀਂ
+ਹਨ, $c_1$, \dots, $c_n$ ਅਜਿਹੇ ਅਚਲ-ਚਿੰਨ੍ਹ ਹਨ ਜਿਹੜੇ ਸਾਰੇ ਇੱਕ ਦੂਜੇ ਤੋਂ ਵੱਖਰੇ ਹਨ ਅਤੇ~$!A$ ਵਿੱਚ ਨਹੀਂ
 ਆਉਂਦੇ, $a_1$, \dots, $a_n \in \Domain M$ ਹਨ, ਅਤੇ $s(x_i) = a_i$ ਹੈ।
 
 ਦਿਖਾਓ ਕਿ $\Sat{M}{!A}[s]$ ਜੇਕਰ ਅਤੇ ਕੇਵਲ ਜੇਕਰ \newline $\Struct M[a_1/c_1,\dots,a_n/c_n]

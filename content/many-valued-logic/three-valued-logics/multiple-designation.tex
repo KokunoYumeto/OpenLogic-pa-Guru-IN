@@ -15,7 +15,7 @@
 \begin{defn}
 \emph{ਵਿਰੋਧਾਭਾਸ ਦੇ ਤਰਕ} (logic of paradox)~$\LogLP$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਇਹ ਮੈਟ੍ਰਿਕਸ ਵਰਤਦੇ ਹਾਂ:
 \begin{enumerate}
-  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
+  \item ਭਾਸ਼ਾ $\Lang L_0$ ਦਾ ਉਹ ਹਿੱਸਾ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
   \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
   \item $\True$ ਅਤੇ $\Undef$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਭਾਵ $V^+ = \{\True, \Undef\}$।
   \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਮਜ਼ਬੂਤ ਕਲੇਨੀ ਤਰਕ ਵਾਲੇ ਹੀ ਹਨ।
@@ -25,7 +25,7 @@
 \begin{defn}
 ਹਾਲਡੇਨ ਦੇ \emph{ਬੇਮਤਲਬ ਗੱਲਾਂ ਦੇ ਤਰਕ} (logic of nonsense)~$\LogHal$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਇਹ ਮੈਟ੍ਰਿਕਸ ਵਰਤਦੇ ਹਾਂ:
 \begin{enumerate}
-  \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ $\lnot$, $\land$, $\lor$, $\lif$ ਅਤੇ $1$ ਥਾਂ ਵਾਲਾ ਸੰਯੋਜਕ~$+$ ਹਨ।
+  \item ਭਾਸ਼ਾ $\Lang L_0$ ਦਾ ਉਹ ਹਿੱਸਾ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ, ਅਤੇ ਜਿਸ ਵਿੱਚ $1$ ਥਾਂ ਵਾਲਾ ਸੰਯੋਜਕ~$+$ ਹੋਰ ਜੋੜਿਆ ਗਿਆ ਹੈ।
   \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
   \item $\True$ ਅਤੇ $\Undef$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਭਾਵ $V^+ = \{\True, \Undef\}$।
   \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਕਮਜ਼ੋਰ ਕਲੇਨੀ ਤਰਕ ਵਾਲੇ ਹੀ ਹਨ, ਅਤੇ ਨਾਲ ``ਬੇਮਤਲਬ ਹੈ'' ਵਾਲਾ ਸੰਯੋਜਕ ਹੈ:
@@ -65,8 +65,7 @@
   = \False$ ਹੈ, ਤਾਂ $\pValue {v'}(!A)[\LogCL] = \False$ ਹੈ, ਅਤੇ (b)~ਜੇਕਰ $\pValue v(!A)[\LogKs] = \True$ ਹੈ, ਤਾਂ $\pValue {v'}(!A)[\LogCL] =
   \True$ ਹੈ।
   \begin{enumerate}
-    \item ਪਹਿਲਾ ਕਦਮ: $!A \ident p$। \olref[syn][val]{defn:pValue} ਤੋਂ $\pValue v(!A)[\LogKs]
-    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$ ਹੈ, ਜਿਸ ਤੋਂ (a) ਅਤੇ~(b) ਦੋਵੇਂ ਮਿਲਦੇ ਹਨ।
+    \item ਪਹਿਲਾ ਕਦਮ: $!A \ident p$। \olref[syn][val]{defn:pValue} ਤੋਂ $\pValue v(!A)[\LogKs] = \pAssign v(p)$ ਅਤੇ $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$ ਹਨ, ਅਤੇ ਜੇਕਰ $\pAssign v(p) \in \{\True, \False\}$ ਹੈ, ਤਾਂ $\pAssign {v'}(p) = \pAssign v(p)$ ਹੈ। ਇਸ ਤੋਂ (a) ਅਤੇ~(b) ਦੋਵੇਂ ਮਿਲਦੇ ਹਨ।
     
     ਆਗਮਨ ਕਦਮ ਲਈ ਇਹ ਸਥਿਤੀਆਂ ਦੇਖੋ:
     \item $!A \ident \lnot !B$। 
@@ -82,11 +81,11 @@
     \item $!A \ident (!B \land !C)$।
     \begin{enumerate}
       \item ਮੰਨ ਲਓ ਕਿ $\pValue v(!B \land !C)[\LogKs] = \False$ ਹੈ। $\tf{\land}[\LogKs]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ ਜਾਂ ਤਾਂ $\pValue v(!B)[\LogKs]  =
-      \False$ ਹੈ ਜਾਂ $\pValue v(!B)[\LogKs]  = \False$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਸਥਿਤੀ~(a) ਤੋਂ ਸਾਨੂੰ $\pValue {v'}(!B)[\LogCL]  = \False$
+      \False$ ਹੈ ਜਾਂ $\pValue v(!C)[\LogKs]  = \False$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਸਥਿਤੀ~(a) ਤੋਂ ਸਾਨੂੰ $\pValue {v'}(!B)[\LogCL]  = \False$
       ਜਾਂ $\pValue {v'}(!C)[\LogCL]  = \False$ ਮਿਲਦਾ ਹੈ, ਇਸ ਲਈ $\pValue {v'}(!B \land
       !C)[\LogCL] = \False$ ਹੈ।
       \item ਮੰਨ ਲਓ ਕਿ $\pValue v(!B \land !C)[\LogKs] = \True$ ਹੈ। $\tf{\land}[\LogKs]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ $\pValue v(!B)[\LogKs]  =
-      \True$ ਹੈ ਅਤੇ $\pValue v(!B)[\LogKs]  = \True$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਸਥਿਤੀ~(b) ਤੋਂ ਸਾਨੂੰ $\pValue {v'}(!B)[\LogCL]  = \True$
+      \True$ ਹੈ ਅਤੇ $\pValue v(!C)[\LogKs]  = \True$ ਹੈ। ਆਗਮਨ ਪਰਿਕਲਪਨਾ ਦੀ ਸਥਿਤੀ~(b) ਤੋਂ ਸਾਨੂੰ $\pValue {v'}(!B)[\LogCL]  = \True$
       ਅਤੇ $\pValue {v'}(!C)[\LogCL]  = \True$ ਮਿਲਦੇ ਹਨ, ਇਸ ਲਈ $\pValue {v'}(!B \land
       !C)[\LogCL] = \True$ ਹੈ।
     \end{enumerate}
@@ -119,7 +118,7 @@
   \end{enumerate}
 \end{prob}
 
-ਜੇ ਤੁਸੀਂ $\LogLuk[3]$ ਵਿੱਚ $\Undef$ ਨੂੰ ਵੀ ਸੱਚ ਗਿਣੋ, ਤਾਂ ਕੀ ਹੋਵੇਗਾ?
+ਹੋਰ ਵੀ ਦਿਲਚਸਪ ਤਰਕ ਹਨ ਜਿਹਨਾਂ ਵਿੱਚ $\Undef$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਜਿਵੇਂ~$\LogRM[3]$।
 
 \begin{defn}
   \emph{3 ਮੁੱਲਾਂ ਵਾਲੇ ਆਰ-ਮਿੰਗਲ} (3-valued R-Mingle) ਤਰਕ~$\LogRM[3]$ ਦੀ ਪਰਿਭਾਸ਼ਾ ਲਈ ਇਹ ਮੈਟ੍ਰਿਕਸ ਵਰਤਦੇ ਹਾਂ:
@@ -127,7 +126,17 @@
     \item ਕਥਨ-ਤਰਕ ਦੀ ਮਿਆਰੀ ਭਾਸ਼ਾ $\Lang L_0$, ਜਿਸ ਵਿੱਚ $\lfalse$, $\lnot$, $\land$, $\lor$ ਅਤੇ $\lif$ ਹਨ।
     \item ਸੱਚ-ਝੂਠ ਦੇ ਮੁੱਲਾਂ ਦਾ ਸਮੂਹ $V = \{\True, \Undef, \False\}$।
     \item $\True$ ਅਤੇ $\Undef$ ਨੂੰ ਸੱਚ ਗਿਣਦੇ ਹਾਂ, ਭਾਵ $V^+ = \{\True, \Undef\}$।
-    \item ਸੱਚ-ਝੂਠ ਵਾਲੇ ਫਲਨ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ~$\LogLuk[3]$ ਵਾਲੇ ਹੀ ਹਨ।
+    \item ਸੰਯੋਜਕ~$\lif$ ਲਈ ਸੱਚ-ਝੂਠ ਵਾਲਾ ਫਲਨ ਇਸ ਸਾਰਣੀ ਤੋਂ ਮਿਲਦਾ ਹੈ:
+    \[
+    \begin{array}{c|ccc}
+      \tf{\lif} & \True & \Undef & \False\\
+      \hline
+      \True & \True & \False & \False\\
+      \Undef & \True & \Undef & \False\\
+      \False & \True & \True & \True
+    \end{array}
+    \]
+    ਸੱਚ-ਝੂਠ ਵਾਲੇ ਬਾਕੀ ਫਲਨ ਵੂਕਾਸ਼ੇਵਿਚ ਤਰਕ~$\LogLuk[3]$ ਵਾਲੇ ਹੀ ਹਨ (ਨਾਲ $\tf{\lfalse} = \False$ ਹੈ)।
   \end{enumerate}
 \end{defn}
 
