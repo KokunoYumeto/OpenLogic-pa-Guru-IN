@@ -69,9 +69,10 @@ latexmk -r ../../../latexmkrc completeness
 - ਟਾਈਪਸੈਟਿੰਗ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਹਿੰਦੀ ਐਡੀਸ਼ਨਾਂ ਤੋਂ ਆਈਆਂ ਹਨ: GPT-5.6 Sol (OpenAI, reasoning effort ultra), Claude Opus 5.5 ਅਤੇ Claude Opus 5.6 (Anthropic, effort max)।
 - ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ Richard Zach ਦੀਆਂ 25 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ: Claude Opus 5.6 (Anthropic, effort high); ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਿਆ: Claude Opus 5.6 (Anthropic, effort medium)।
 - ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ 28 ਅਤੇ 29 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ: GPT-6.2 Sol (OpenAI, reasoning effort max); ਕਿਤਾਬ ਵਿੱਚ ਪਾਉਣਾ ਅਤੇ ਜਾਂਚਣਾ: GPT-6.3 Astra (OpenAI, reasoning effort max); ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਿਆ: Claude Opus 5.6 (Anthropic, effort max)।
+- ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਵਿੱਚ 31 ਦਸੰਬਰ 2026 ਦੀਆਂ ਸੋਧਾਂ ਦਾ ਅਨੁਵਾਦ ਅਤੇ ਦੂਜੀ ਵਾਰ ਪੜ੍ਹਨਾ: Gemini 4 Carbon (Google, effort high); ਕਿਤਾਬ ਵਿੱਚ ਪਾਉਣਾ, ਜਾਂਚਣਾ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਨਾਲ ਮਿਲਾ ਕੇ ਪੜ੍ਹਨਾ: Claude Opus 5.6 (Anthropic, effort max)।
 - ਤਾਲਮੇਲ: Floris Alderliefste।
 
-ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਦਾ ਜੋ ਰੂਪ ਇੱਥੇ ਹੈ, ਉਹ revision `f7981a64` ਹੈ।
+ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਦਾ ਜੋ ਰੂਪ ਇੱਥੇ ਹੈ, ਉਹ revision `38dc3088` ਹੈ।
 
 ਲਾਇਸੰਸ: [ਕ੍ਰੀਏਟਿਵ ਕਾਮਨਜ਼ ਐਟਰੀਬਿਊਸ਼ਨ 4.0 ਇੰਟਰਨੈਸ਼ਨਲ](https://creativecommons.org/licenses/by/4.0/)। [ਤਸਵੀਰਾਂ](https://github.com/OpenLogicProject/photos) ਦੀਆਂ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਹਨ; ਉਹ ਕਿਤਾਬ ਦੇ ਅਖੀਰ ਵਿੱਚ ਲਿਖੀਆਂ ਹਨ। ਫੌਂਟ SIL Open Font License ਹੇਠ ਹਨ (`fonts/OFL.txt`)।
 

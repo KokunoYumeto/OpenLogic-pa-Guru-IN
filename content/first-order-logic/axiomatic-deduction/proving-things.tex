@@ -12,6 +12,9 @@
 
 \olsection{\usetoken{obl p}{derivation} ਦੀਆਂ ਉਦਾਹਰਣਾਂ}
 
+ਸਵੈ-ਸਿੱਧਾਂ ਤੋਂ !!{derivation}s ਲੱਭਣੇ ਬਹੁਤ ਔਖੇ ਮੰਨੇ ਜਾਂਦੇ ਹਨ। ਇਸਦਾ ਕੋਈ ਵੀ ਅਚੂਕ
+ਤਰੀਕਾ ਨਹੀਂ ਹੈ, ਪਰ ਅਸੀਂ ਕੁਝ ਉਦਾਹਰਣਾਂ ਦੇਖਾਂਗੇ।
+
 
 \begin{ex}
 ਮੰਨ ਲਓ ਅਸੀਂ $(\lnot !D \lor !E) \lif (!D \lif
@@ -23,11 +26,11 @@
 \]
 ਕਿਉਂ? MP ਦੋ ਵਾਰ ਵਰਤੀਏ ਤਾਂ ਆਖ਼ਰੀ ਹਿੱਸਾ ਮਿਲਦਾ ਹੈ, ਅਤੇ ਸਾਨੂੰ ਉਹੀ ਚਾਹੀਦਾ ਹੈ। ਅਤੇ ਇਹ ਦੇਖਣਾ ਸੌਖਾ ਹੈ ਕਿ $\lnot !D \lif (!D \lif !E)$, \olref[prp]{ax:lnot2} ਦਾ ਨਮੂਨਾ ਹੈ, ਅਤੇ $!E \lif (!D \lif !E)$, \olref[prp]{ax:lif1} ਦਾ। ਸੋ ਸਾਡਾ !!{derivation} ਇਹ ਹੈ:
 \begin{derivation}
-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
+  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
+  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
+  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
 \end{derivation}
 \end{ex}
@@ -47,11 +50,11 @@
 \MP{} ਦੋ ਵਾਰ ਵਰਤ ਕੇ ਅਸੀਂ ਸਭ ਤੋਂ ਅੰਦਰਲੇ, ਆਖ਼ਰੀ ਸ਼ਰਤਬੱਧ ਕਥਨ ਤੱਕ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ। ਫਿਰ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਸਾਨੂੰ \olref[prp]{ax:lif2} ਦਾ ਅਜਿਹਾ ਨਮੂਨਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਵਿੱਚ $!A \lif !C$ ਉਹੀ !!{formula} $!D \lif !D$ ਹੋਵੇ ਜਿਸ ਤੱਕ ਅਸੀਂ ਪਹੁੰਚਣਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਫਿਰ ਸਪਸ਼ਟ ਹੈ ਕਿ $!A$ ਅਤੇ $!C$ ਦੋਹਾਂ ਦੀ ਥਾਂ~$!D$ ਹੋਵੇਗਾ। ਹੁਣ~$!B$ ਕੀ ਲਈਏ ਕਿ $!A \lif (!B \lif !C)$ ਅਤੇ $!A \lif
 !B$, ਭਾਵ ਸਾਡੀ ਸਥਿਤੀ ਵਿੱਚ $!D \lif (!B \lif !D)$ ਅਤੇ $!D \lif !B$, ਦੋਵੇਂ !!{derivable}s ਹੋਣ? ਦੇਖੋ, $!B$ ਦੀ ਥਾਂ ਜੋ ਮਰਜ਼ੀ ਲਈਏ, ਇਹਨਾਂ ਵਿੱਚੋਂ ਪਹਿਲਾ ਤਾਂ \olref[prp]{ax:lif1} ਦਾ ਨਮੂਨਾ ਹੈ ਹੀ। ਅਤੇ ਜੇ $!B$ ਦੀ ਥਾਂ $(!D \lif !D)$ ਲਈਏ, ਤਾਂ $!D \lif !B$ ਵੀ \olref[prp]{ax:lif1} ਦਾ ਇੱਕ ਹੋਰ ਨਮੂਨਾ ਹੋਵੇਗਾ। ਸੋ ਸਾਡਾ !!{derivation} ਇਹ ਹੈ:
 \begin{derivation}
-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
+  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
+  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
+  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
   5. & $!D \lif !D$ & 3, 4, \MP
 \end{derivation}
 \end{ex}
@@ -60,13 +63,13 @@
 ਕਦੇ-ਕਦੇ ਅਸੀਂ ਦਿਖਾਉਣਾ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਕਿਸੇ !![obl]{formula} ਦਾ ਹੋਰ !![obl]{formula}s ਦੇ ਸਮੂਹ~$\Gamma$ ਤੋਂ !!{derivation} ਹੈ। ਮਿਸਾਲ ਵਜੋਂ, ਆਓ ਦਿਖਾਈਏ ਕਿ ਅਸੀਂ $\Gamma = \{!A \lif !B,
 !B \lif !C\}$ ਤੋਂ $!A \lif !C$ ਕੱਢ ਸਕਦੇ ਹਾਂ।
 \begin{derivation}
-  1. & $!A \lif !B$ & \Hyp\\
+  1. & $!A \lif !B$ & \Hyp\\*
   2. & $!B \lif !C$ & \Hyp\\
   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
+  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
+  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
   7. & $!A \lif !C$ & 1, 6, \MP
 \end{derivation}
 ਜਿਹੜੀਆਂ ਲਾਈਨਾਂ 'ਤੇ ``\Hyp'' (ਭਾਵ ``ਪਰਿਕਲਪਨਾ'') ਲਿਖਿਆ ਹੈ, ਉਹ ਦੱਸਦੀਆਂ ਹਨ ਕਿ ਉਸ ਲਾਈਨ ਦਾ !!{formula}~$\Gamma$ ਦਾ !!{element} ਹੈ।
